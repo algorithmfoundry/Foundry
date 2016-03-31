@@ -85,6 +85,102 @@ public class VectorUtilTest
     }
 
     /**
+     * Test of divideBySum method, of class VectorUtil.
+     */
+    public void testDivideBySum()
+    {
+        Vector input = new Vector2();
+        Vector inputCopy = input.clone();
+        Vector result = VectorUtil.divideBySum(input);
+        assertEquals(input, result);
+        assertNotSame(input, result);
+        assertEquals(inputCopy, input);
+
+        input = new Vector2(1.0, 0.0);
+        inputCopy = input.clone();
+        result = VectorUtil.divideBySum(input);
+        assertEquals(input, result);
+        assertNotSame(input, result);
+        assertEquals(inputCopy, input);
+
+        input = new Vector3(1.0, 3.0, 0.0);
+        inputCopy = input.clone();
+        result = VectorUtil.divideBySum(input);
+        assertEquals(new Vector3(0.25, 0.75, 0.0), result);
+        assertNotSame(input, result);
+        assertEquals(inputCopy, input);
+
+        // Negative values divide by the sum, not the 1-norm.
+        input = new Vector3(-1.0, 3.0, 0.0);
+        inputCopy = input.clone();
+        result = VectorUtil.divideBySum(input);
+        assertEquals(new Vector3(-0.5, 1.5, 0.0), result);
+        assertNotSame(input, result);
+        assertEquals(inputCopy, input);
+
+        // Values that cancel to a zero sum are not modified.
+        input = new Vector2(1.0, -1.0);
+        inputCopy = input.clone();
+        result = VectorUtil.divideBySum(input);
+        assertEquals(input, result);
+        assertNotSame(input, result);
+        assertEquals(inputCopy, input);
+
+        // Sparse vectors stay sparse.
+        input = SparseVectorFactoryMTJ.INSTANCE.createVector(10);
+        input.setElement(2, 1.0);
+        input.setElement(7, 3.0);
+        inputCopy = input.clone();
+        result = VectorUtil.divideBySum(input);
+        assertEquals(2, result.getEntryCount());
+        assertEquals(0.25, result.get(2), 0.0);
+        assertEquals(0.75, result.get(7), 0.0);
+        assertEquals(inputCopy, input);
+    }
+
+    /**
+     * Test of divideBySumEquals method, of class VectorUtil.
+     */
+    public void testDivideBySumEquals()
+    {
+        Vector input = new Vector2();
+        Vector expected = input.clone();
+        VectorUtil.divideBySumEquals(input);
+        assertEquals(expected, input);
+
+        input = new Vector2(1.0, 0.0);
+        expected = input.clone();
+        VectorUtil.divideBySumEquals(input);
+        assertEquals(expected, input);
+
+        input = new Vector3(1.0, 3.0, 0.0);
+        expected = new Vector3(0.25, 0.75, 0.0);
+        VectorUtil.divideBySumEquals(input);
+        assertEquals(expected, input);
+
+        // Negative values divide by the sum, not the 1-norm.
+        input = new Vector3(-1.0, 3.0, 0.0);
+        expected = new Vector3(-0.5, 1.5, 0.0);
+        VectorUtil.divideBySumEquals(input);
+        assertEquals(expected, input);
+
+        // Values that cancel to a zero sum are not modified.
+        input = new Vector2(1.0, -1.0);
+        expected = input.clone();
+        VectorUtil.divideBySumEquals(input);
+        assertEquals(expected, input);
+
+        // Sparse vectors stay sparse.
+        input = SparseVectorFactoryMTJ.INSTANCE.createVector(10);
+        input.setElement(2, 1.0);
+        input.setElement(7, 3.0);
+        VectorUtil.divideBySumEquals(input);
+        assertEquals(2, input.getEntryCount());
+        assertEquals(0.25, input.get(2), 0.0);
+        assertEquals(0.75, input.get(7), 0.0);
+    }
+
+    /**
      * Test of divideByNorm1 method, of class VectorUtil.
      */
     public void testDivideByNorm1()
@@ -103,10 +199,10 @@ public class VectorUtilTest
         assertNotSame(input, result);
         assertEquals(inputCopy, input);
 
-        input = new Vector3(1.0, 3.0, 0.0);
+        input = new Vector3(1.0, -3.0, 0.0);
         inputCopy = input.clone();
         result = VectorUtil.divideByNorm1(input);
-        assertEquals(new Vector3(0.25, 0.75, 0.0), result);
+        assertEquals(new Vector3(0.25, -0.75, 0.0), result);
         assertNotSame(input, result);
         assertEquals(inputCopy, input);
     }
@@ -126,8 +222,8 @@ public class VectorUtilTest
         VectorUtil.divideByNorm1Equals(input);
         assertEquals(expected, input);
 
-        input = new Vector3(1.0, 3.0, 0.0);
-        expected = new Vector3(0.25, 0.75, 0.0);
+        input = new Vector3(-1.0, 3.0, 0.0);
+        expected = new Vector3(-0.25, 0.75, 0.0);
         VectorUtil.divideByNorm1Equals(input);
         assertEquals(expected, input);
     }

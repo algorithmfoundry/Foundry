@@ -22,6 +22,7 @@ Changes since last release:
     * Added ArrayUtil.countNonZeros, gallopingSearch and createRange.
     * Added Matrix.incrementDiagonal.
     * Added VectorIntersectionIterator and VectorUtil.nextNonZeroOrNull.
+    * Added VectorUtil.divideBySum and divideBySumEquals.
     * Fixed MutableInteger and MutableLong scaledPlusEquals and scaledMinusEquals not matching scaledPlus and scaledMinus.
   * Learning:
     * Fixed linear regression regularizing the wrong number of coefficients.

@@ -75,6 +75,45 @@ public class VectorUtil
 
     /**
      * Returns a new vector whose elements are the elements of the original
+     * vector, divided by the sum of the values of the elements. If the sum is
+     * zero, then the result is just a duplicate of the input vector.
+     *
+     * @param   input
+     *      The vector to divide by its sum.
+     * @return
+     *      A new vector whose elements are the elements from the given vector,
+     *      divided by its sum.
+     * @since   4.1.0
+     */
+    public static Vector divideBySum(
+        final Vector input)
+    {
+        final Vector result = input.clone();
+        divideBySumEquals(result);
+        return result;
+    }
+
+    /**
+     * Divides all of the given elements of the vector by the sum of the
+     * elements. If the sum is zero, then the vector is not modified.
+     *
+     * @param   vector
+     *      The vector to divide the elements by the sum. It is modified by
+     *      this method.
+     * @since   4.1.0
+     */
+    public static void divideBySumEquals(
+        final Vector vector)
+    {
+        final double sum = vector.sum();
+        if (sum != 0.0)
+        {
+            vector.scaleEquals(1.0 / sum);
+        }
+    }
+
+    /**
+     * Returns a new vector whose elements are the elements of the original
      * vector, divided by the 1-norm of the vector (the sum of the absolute
      * values of the elements). If the 1-norm is zero (which means all the
      * elements are zero), then the result is just a duplicate of the input
