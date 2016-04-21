@@ -247,7 +247,7 @@ public class SparseVector
     {
         final no.uib.cipr.matrix.sparse.SparseVector internal = this.getInternalVector();
         
-        final double[] values = internal.getData();
+        final double[] values = internal.getRawData();
         final int used = internal.getUsed();
         for (int i = 0; i < used; i++)
         {
@@ -266,7 +266,7 @@ public class SparseVector
         final no.uib.cipr.matrix.sparse.SparseVector internal = this.getInternalVector();
         
         final int[] indices = internal.getRawIndex();
-        final double[] values = internal.getData();
+        final double[] values = internal.getRawData();
         final int used = internal.getUsed();
         for (int i = 0; i < used; i++)
         {
@@ -289,7 +289,7 @@ public class SparseVector
             this.getInternalVector();
         
         final int[] indices = internal.getRawIndex();
-        final double[] values = internal.getData();
+        final double[] values = internal.getRawData();
         final int used = internal.getUsed();
         final int dimensionality = internal.size();
         
@@ -329,7 +329,7 @@ public class SparseVector
         final no.uib.cipr.matrix.sparse.SparseVector internal = this.getInternalVector();
         
         final int[] indices = internal.getRawIndex();
-        final double[] values = internal.getData();
+        final double[] values = internal.getRawData();
         final int used = internal.getUsed();
         for (int i = 0; i < used; i++)
         {
@@ -344,7 +344,7 @@ public class SparseVector
         final no.uib.cipr.matrix.sparse.SparseVector internal = this.getInternalVector();
         
         final int[] indices = internal.getRawIndex();
-        final double[] values = internal.getData();
+        final double[] values = internal.getRawData();
         final int used = internal.getUsed();
         for (int i = 0; i < used; i++)
         {
