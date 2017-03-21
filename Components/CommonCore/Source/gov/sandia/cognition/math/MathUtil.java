@@ -777,6 +777,62 @@ public class MathUtil
     }
 
     /**
+     * Evaluates the softmax function on the given values and returns the
+     * output in a new array. See {@link #softmaxEquals(double[])}.
+     *
+     * @param   values
+     *      The input values. They are not modified.
+     * @return
+     *      A new array of the same length with the output of the softmax.
+     * @since   4.1.0
+     */
+    public static double[] softmax(
+        final double[] values)
+    {
+        final double[] result = values.clone();
+        softmaxEquals(result);
+        return result;
+    }
+
+    /**
+     * Evaluates the softmax function on the given values in-place. Each value
+     * x_i becomes e^x_i / \sum_j e^x_j, so the outputs are between 0 and 1 and
+     * sum to 1. The largest value is subtracted before taking exponents so that
+     * large values do not overflow, while values far below the largest one
+     * underflow to zero. If there is a NaN or a positive infinity, or every
+     * value is negative infinity, then every output is NaN.
+     *
+     * @param   values
+     *      The input values. The output is written over them.
+     * @since   4.1.0
+     */
+    public static void softmaxEquals(
+        final double[] values)
+    {
+        double max = Double.NEGATIVE_INFINITY;
+        for (final double value : values)
+        {
+            if (value > max)
+            {
+                max = value;
+            }
+        }
+
+        double sum = 0.0;
+        for (int i = 0; i < values.length; i++)
+        {
+            final double value = Math.exp(values[i] - max);
+            values[i] = value;
+            sum += value;
+        }
+
+        for (int i = 0; i < values.length; i++)
+        {
+            values[i] /= sum;
+        }
+    }
+
+    /**
      * Compares two double values to see if they are equal. It is safe on values
      * such as NaN in that if you pass two NaN values they will be equal.
      * 

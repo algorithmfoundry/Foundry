@@ -16,6 +16,8 @@ package gov.sandia.cognition.math;
 
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
+import gov.sandia.cognition.math.matrix.VectorUtil;
+import java.util.Arrays;
 import java.util.Random;
 import junit.framework.TestCase;
 
@@ -440,6 +442,66 @@ public class MathUtilTest
         }
     }
         
+    /**
+     * Test of softmax method, of class MathUtil.
+     */
+    public void testSoftmax()
+    {
+        double[] input = {1.0, -2.0, 0.0, 3.0};
+        double[] inputCopy = input.clone();
+        double[] result = MathUtil.softmax(input);
+        assertNotSame(input, result);
+        assertTrue(Arrays.equals(inputCopy, input));
+
+        // Matches the definition, e^x_i / sum_j e^x_j.
+        double sum = Math.exp(1.0) + Math.exp(-2.0) + 1.0 + Math.exp(3.0);
+        assertEquals(input.length, result.length);
+        for (int i = 0; i < input.length; i++)
+        {
+            assertEquals(Math.exp(input[i]) / sum, result[i], 1e-10);
+        }
+
+        assertEquals(0, MathUtil.softmax(new double[0]).length);
+    }
+
+    /**
+     * Test of softmaxEquals method, of class MathUtil.
+     */
+    public void testSoftmaxEquals()
+    {
+        final double nan = Double.NaN;
+        final double negative = Double.NEGATIVE_INFINITY;
+        final double positive = Double.POSITIVE_INFINITY;
+
+        // Each input is followed by its expected output.
+        final double[][][] cases = {
+            {{}, {}},
+            {{12.34}, {1.0}},
+            {{0.0, 0.0}, {0.5, 0.5}},
+            // Large values do not overflow and small ones underflow to zero.
+            {{10000.0, 0.0, 10000.0}, {0.5, 0.0, 0.5}},
+            {{-10000.0, -10000.0}, {0.5, 0.5}},
+            {{negative, 2.0}, {0.0, 1.0}},
+            {{nan, 1.0}, {nan, nan}},
+            {{1.0, nan}, {nan, nan}},
+            {{positive, 1.0}, {nan, nan}},
+            {{negative, negative}, {nan, nan}}
+        };
+        for (double[][] item : cases)
+        {
+            MathUtil.softmaxEquals(item[0]);
+            assertTrue(Arrays.equals(item[1], item[0]));
+        }
+
+        // Matches the vector version.
+        Vector vector = VectorFactory.getDenseDefault().createUniformRandom(
+            10, -5.0, 5.0, RANDOM);
+        double[] values = vector.toArray();
+        MathUtil.softmaxEquals(values);
+        assertTrue(VectorUtil.softmax(vector).equals(
+            VectorFactory.getDenseDefault().copyArray(values), 1e-10));
+    }
+
     /**
      * Test of equals method of class MathUtil.
      */

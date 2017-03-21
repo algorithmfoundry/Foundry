@@ -23,6 +23,7 @@ Changes since last release:
     * Added Matrix.incrementDiagonal.
     * Added VectorIntersectionIterator and VectorUtil.nextNonZeroOrNull.
     * Added VectorUtil.divideBySum and divideBySumEquals.
+    * Added softmax and softmaxEquals to MathUtil for arrays and VectorUtil for vectors.
     * Fixed MutableInteger and MutableLong scaledPlusEquals and scaledMinusEquals not matching scaledPlus and scaledMinus.
   * Learning:
     * Fixed linear regression regularizing the wrong number of coefficients.
@@ -30,6 +31,7 @@ Changes since last release:
     * Added DatasetUtil.createTargetEstimatePairs for model predictions.
     * Improved accuracy of distribution tails and log probabilities.
     * Fixed negative samples for small geometric and Yule-Simon parameters.
+    * Added SoftmaxFunction.
     * DiscreteSamplingUtil now throws IllegalArgumentException for empty proportions or ones without a positive sum.
     * Fixed ProbabilityMassFunctionUtil.sampleSingle ignoring all but the first weight (#87).
     * Fixed linear regression statistics accepting mismatched sample counts.
