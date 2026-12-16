@@ -50,11 +50,20 @@ public class NativeBlasHandlerTest
         assertEquals(NativeBlasHandler.isNativeBlasClassName(className),
             NativeBlasHandler.nativeBlasAvailable());
 
-        // The build forces netlib-java's pure Java BLAS for the tests.
-        if ("com.github.fommil.netlib.F2jBLAS".equals(
-            System.getProperty("com.github.fommil.netlib.BLAS")))
+        // The build picks netlib-java's BLAS for the tests: pure Java by
+        // default, or native when testing native BLAS. netlib-java falls back
+        // to pure Java if the native library fails to load, so check that it
+        // did not.
+        final String requested = System.getProperty(
+            "com.github.fommil.netlib.BLAS");
+        if ("com.github.fommil.netlib.F2jBLAS".equals(requested))
         {
             assertFalse(NativeBlasHandler.nativeBlasAvailable());
+        }
+        else if (NativeBlasHandler.isNativeBlasClassName(requested))
+        {
+            assertEquals(requested, className);
+            assertTrue(NativeBlasHandler.nativeBlasAvailable());
         }
     }
 
