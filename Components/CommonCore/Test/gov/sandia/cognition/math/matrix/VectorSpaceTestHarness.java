@@ -25,7 +25,7 @@ import static junit.framework.TestCase.assertEquals;
  * Type of Vector
  * @author krdixon
  */
-public abstract class VectorSpaceTestHarness<VectorType extends VectorSpace<VectorType,?>>
+public abstract class VectorSpaceTestHarness<VectorType extends VectorSpace<VectorType, ? extends VectorSpace.Entry>>
     extends RingTestHarness<VectorType>
 {
 
