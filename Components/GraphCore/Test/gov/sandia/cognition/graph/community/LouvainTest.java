@@ -33,11 +33,17 @@ public class LouvainTest
     /**
      * Runs the community detection and tests that modularity strictly increases
      * after each pass of the Louvain algorithm.
+     *
+     * @param   seed
+     *      The seed for Louvain's random number generator, so that each run is
+     *      repeatable.
      */
     private <NodeNameType> Louvain.LouvainHierarchy<NodeNameType> communityDetect(
-        DenseMemoryGraph<NodeNameType> graph)
+        DenseMemoryGraph<NodeNameType> graph,
+        final long seed)
     {
         Louvain<NodeNameType> louvain = new Louvain<>(graph, 10000, 0);
+        louvain.setRandomSet(seed);
         Louvain.LouvainHierarchy<NodeNameType> results
             = louvain.solveCommunities();
         // Make sure the modularity always increases
@@ -74,7 +80,7 @@ public class LouvainTest
         graph.addEdge(4, 7);
 
         // Run community detection
-        Louvain.LouvainHierarchy<Integer> results = communityDetect(graph);
+        Louvain.LouvainHierarchy<Integer> results = communityDetect(graph, 1);
 
         testSameCommunity(0, 1, results);
         testSameCommunity(0, 2, results);
@@ -147,7 +153,7 @@ public class LouvainTest
         graph.addEdge(12, 13);
 
         // Run community detection
-        Louvain.LouvainHierarchy<Integer> results = communityDetect(graph);
+        Louvain.LouvainHierarchy<Integer> results = communityDetect(graph, 1);
         testSameCommunity(0, 1, results);
         testSameCommunity(0, 2, results);
         testSameCommunity(0, 3, results);
@@ -234,6 +240,7 @@ public class LouvainTest
         // Now try seeding it with a correct answer
         Louvain<Integer> comm = new Louvain<>(graph,
             (int) 1e6, 0);
+        comm.setRandomSet(1);
         Map<Integer, Integer> truth = new HashMap<>();
         truth.put(0, 0);
         truth.put(1, 0);
@@ -278,6 +285,7 @@ public class LouvainTest
 
         // Now a wrong seed ... should still give the correct end result
         comm = new Louvain<>(graph, (int) 1e6, 0);
+        comm.setRandomSet(1);
         truth.put(2, 1);
         truth.put(4, 0);
         truth.put(5, 0);
@@ -582,9 +590,10 @@ public class LouvainTest
         // Louvain is a randomized algorithm and this graph is sufficiently
         // complex that there are various possible results.  Run Louvain lots
         // of times to see the various results are all within parameters.
+        // Each run gets its own seed, so the runs differ but are repeatable.
         for (int i = 0; i < 50; ++i)
         {
-            Louvain.LouvainHierarchy<String> results = communityDetect(graph);
+            Louvain.LouvainHierarchy<String> results = communityDetect(graph, i);
 
             // Test that various people that should be in the same community are
             // These are the communities assigned in d3 example on http://bl.ocks.org/mbostock/4062045
