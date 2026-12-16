@@ -96,6 +96,11 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.source>1.8</maven.compiler.source>
         <maven.compiler.target>1.8</maven.compiler.target>
+        <!-- The BLAS implementation netlib-java uses in tests. Pure Java by
+             default, so results don't depend on the machine. Override with
+             -Dnetlib.blas=com.github.fommil.netlib.NativeSystemBLAS to test
+             native BLAS. -->
+        <netlib.blas>com.github.fommil.netlib.F2jBLAS</netlib.blas>
     </properties>
     <build>
         <directory>Build</directory>
@@ -122,7 +127,7 @@
                         <include>**/*Test.java</include>
                     </includes>
                     <systemPropertyVariables>
-                    <com.github.fommil.netlib.BLAS>com.github.fommil.netlib.F2jBLAS</com.github.fommil.netlib.BLAS>
+                    <com.github.fommil.netlib.BLAS>${netlib.blas}</com.github.fommil.netlib.BLAS>
                     <com.github.fommil.netlib.LAPACK>com.github.fommil.netlib.F2jLAPACK</com.github.fommil.netlib.LAPACK>
                     <com.github.fommil.netlib.ARPACK>com.github.fommil.netlib.F2jARPACK</com.github.fommil.netlib.ARPACK>
                     </systemPropertyVariables>
