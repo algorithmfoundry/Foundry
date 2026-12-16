@@ -19,7 +19,7 @@ import gov.sandia.cognition.annotation.PublicationType;
 
 /**
  * This class provides a uniform interface between working with a native-coded
- * BLAS package or the jBLAS package. This code was begun from an example found
+ * BLAS package or netlib-java's pure Java BLAS package. This code was begun from an example found
  * at http://www.jeshua.me/content/code/NetlibTest.java but modified for our
  * purposes.
  * <p>
@@ -51,7 +51,7 @@ public class NativeBlasHandler
 
     /**
      * Returns true if BLAS is available in any form. This should always return
-     * true because we've included JBLAS.
+     * true because netlib-java includes a pure Java BLAS.
      *
      * @return true if BLAS is available in any form.
      */
@@ -61,15 +61,35 @@ public class NativeBlasHandler
     }
 
     /**
-     * Returns true if a native version of BLAS was found.
+     * Returns true if netlib-java is using a native version of BLAS.
      *
      * @return true if a native version of BLAS was found
      */
     public static boolean nativeBlasAvailable()
     {
-        return (BLAS.getInstance() != null)
-            && "com.github.fommil.netlib.NativeBLAS".equals(
-            BLAS.getInstance().getClass().getName());
+        final BLAS blas = BLAS.getInstance();
+        return (blas != null) && isNativeBlasClassName(blas.getClass().getName());
+    }
+
+    /**
+     * Returns true if the given class name is one of netlib-java's native BLAS
+     * implementations. netlib-java 1.1 has two: {@code NativeSystemBLAS}, which
+     * uses the system's BLAS library, and {@code NativeRefBLAS}, which uses the
+     * reference BLAS bundled with netlib-java. {@code NativeBLAS} is the name
+     * this class used to check for, and is kept in case an older netlib-java
+     * is used.
+     *
+     * @param   className
+     *      The fully qualified class name to check.
+     * @return
+     *      True if the class name is a native netlib-java BLAS implementation.
+     */
+    static boolean isNativeBlasClassName(
+        final String className)
+    {
+        return "com.github.fommil.netlib.NativeSystemBLAS".equals(className)
+            || "com.github.fommil.netlib.NativeRefBLAS".equals(className)
+            || "com.github.fommil.netlib.NativeBLAS".equals(className);
     }
 
     /**
