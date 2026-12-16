@@ -307,16 +307,24 @@ public class ProbabilityMassFunctionUtil
 
         double s = sum * random.nextDouble();
         int n = 0;
+        DataType last = null;
         for( DataType value : domain )
         {
             s -= weights[n];
+            n++;
             if( s <= 0.0 )
             {
                 return value;
             }
+            else if( weights[n - 1] > 0.0 )
+            {
+                last = value;
+            }
         }
-        return null;
-        
+
+        // Rounding can leave s a tiny bit above zero after the last weight.
+        // Return the last value with a positive weight, rather than null.
+        return last;
     }
 
     /**
