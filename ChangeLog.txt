@@ -1,6 +1,8 @@
 This file contains the change log for the Cognitive Foundry.
 
 Changes since last release:
+  * General:
+    * The combined cognitive-foundry jar now includes the Graph component, which was left out when it was added in 4.0.0.
 
 Release 4.0.1 (2019-03-05):
   * Common:
