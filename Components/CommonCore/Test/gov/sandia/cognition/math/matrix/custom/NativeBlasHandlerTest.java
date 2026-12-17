@@ -91,6 +91,7 @@ public class NativeBlasHandlerTest
      * should not change which implementation netlib-java uses.
      */
     @Test
+    @SuppressWarnings("deprecation")
     public void testSetBlasHasNoEffect()
     {
         final BLAS before = BLAS.getInstance();

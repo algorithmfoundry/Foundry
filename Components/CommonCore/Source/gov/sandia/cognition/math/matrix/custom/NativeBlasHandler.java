@@ -19,16 +19,17 @@ import gov.sandia.cognition.annotation.PublicationType;
 
 /**
  * This class provides a uniform interface between working with a native-coded
- * BLAS package or netlib-java's pure Java BLAS package. This code was begun from an example found
- * at http://www.jeshua.me/content/code/NetlibTest.java but modified for our
- * purposes.
+ * BLAS package or netlib-java's pure Java BLAS package. This code was begun
+ * from an example found at http://www.jeshua.me/content/code/NetlibTest.java
+ * but modified for our purposes.
  * <p>
  * netlib-java itself chooses between native BLAS and its pure Java BLAS when
  * it first loads, and {@link BLAS#getInstance()} returns that choice. It can be
  * controlled with the {@code com.github.fommil.netlib.BLAS} system property.
  * This class used to reach into netlib-java's static fields through
  * reflection, which did not change that choice and fails on Java 12 and later,
- * so the methods that set the BLAS implementation no longer do anything.
+ * so the methods that set the BLAS implementation no longer do anything and
+ * are deprecated.
  *
  * @author Jeremy D. Wendt
  * @since   3.4.3
@@ -46,7 +47,7 @@ public class NativeBlasHandler
      */
     public NativeBlasHandler()
     {
-        super();
+        // Nothing to set up: netlib-java chooses its BLAS when it loads.
     }
 
     /**
@@ -95,7 +96,12 @@ public class NativeBlasHandler
     /**
      * Has no effect: netlib-java uses native BLAS automatically when it is
      * available. Kept for compatibility.
+     *
+     * @deprecated  Since 4.1.0. netlib-java chooses its BLAS implementation
+     *      itself; use the {@code com.github.fommil.netlib.BLAS} system
+     *      property to control it.
      */
+    @Deprecated
     final public void setToNativeBlas()
     {
         // Nothing to do: see the class documentation.
@@ -104,7 +110,12 @@ public class NativeBlasHandler
     /**
      * Has no effect: netlib-java chooses its BLAS implementation when it
      * loads. Kept for compatibility.
+     *
+     * @deprecated  Since 4.1.0. netlib-java chooses its BLAS implementation
+     *      itself; use the {@code com.github.fommil.netlib.BLAS} system
+     *      property to control it.
      */
+    @Deprecated
     final public void setToJBlas()
     {
         // Nothing to do: see the class documentation.
