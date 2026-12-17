@@ -78,7 +78,7 @@ public class MiniBatchKMeansClustererTest
 
         this.metric = EuclideanDistanceMetric.INSTANCE;
         this.creator = VectorMeanMiniBatchCentroidClusterCreator.INSTANCE;
-        this.random = new Random();
+        this.random = new Random(1);
         this.initializer = new GreedyClusterInitializer<>(
             CosineDistanceMetric.INSTANCE, creator, random);
     }
