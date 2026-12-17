@@ -73,9 +73,10 @@ mvn -B install -pl Components/LearningCore -Dtest=ProbabilityMassFunctionUtilTes
 - Tests use netlib-java's pure Java BLAS, so results don't depend on the
   machine. `-Dnetlib.blas=com.github.fommil.netlib.NativeSystemBLAS` tests
   native BLAS instead.
-- Known failure: on Java 17 and later, `ConstructorTest.serializationTest`
-  fails because XStream 1.4.13 can't read `java.util.TreeMap` there. This is
-  waiting on the XStream upgrade. Don't paper over it.
+- On Java 9 and later the build runs tests with `--add-opens` for
+  `java.base/java.util` and `java.base/java.lang`, which XStream needs on
+  Java 17 and later to handle classes such as `TreeMap`. Don't add more
+  packages to it to make a failing test pass without understanding why.
 - GitHub Actions (`.github/workflows/build.yml`) builds and tests on Java 8,
   17, 21 and 25, and runs the matrix tests with native BLAS on Linux.
 
@@ -136,7 +137,10 @@ mvn -B install -pl Components/LearningCore -Dtest=ProbabilityMassFunctionUtilTes
   store zero entries. Check entry counts in tests, not just values.
 - **XStream.** It is only used in `gov.sandia.cognition.io` and
   `io.serialization`. Treat XML from outside as untrusted; XStream can run
-  code while reading it.
+  code while reading it. It only reads allowed classes: the Foundry's, MTJ's
+  and standard Java types (`XStreamSerializationHandler.createDefaultXStream`).
+  Don't widen that default, and never allow all types. Tests that read other
+  classes should allow them on their own `XStream` object, before reading.
 - **netlib-java** picks native or pure Java BLAS once, when it loads; nothing
   in the Foundry switches it at run time. It has no native libraries for Apple
   Silicon or 64-bit ARM Linux.
