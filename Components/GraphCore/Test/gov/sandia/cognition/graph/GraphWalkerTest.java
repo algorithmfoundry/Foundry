@@ -33,7 +33,7 @@ public class GraphWalkerTest
     {
         DirectedNodeEdgeGraph<String> g = new DenseMemoryGraph<>();
         g.addEdge("a", "b");
-        Random r = new Random();
+        Random r = new Random(1);
 
         GraphWalker.RandomWalker<String> undirected
             = new GraphWalker.RandomWalker<>(false, r);
