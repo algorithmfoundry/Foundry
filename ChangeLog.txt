@@ -5,6 +5,7 @@ Changes since last release:
     * The combined cognitive-foundry jar now includes the Graph component, which was left out when it was added in 4.0.0.
   * Learning:
     * DiscreteSamplingUtil: Sampling from proportions that are empty or do not have a positive sum now throws an IllegalArgumentException. It used to return index 0 for all-zero proportions.
+    * ProbabilityMassFunctionUtil.sampleSingle: Fixed it ignoring every weight but the first, which broke sampling in ScalarMixtureDensityModel and LinearMixtureModel (#87). It now throws an IllegalArgumentException if the weights do not have a positive sum.
 
 Release 4.0.1 (2019-03-05):
   * Common:

@@ -21,6 +21,7 @@ import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.math.ProbabilityUtil;
 import gov.sandia.cognition.math.UnivariateStatisticsUtil;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
@@ -284,7 +285,8 @@ public class ProbabilityMassFunctionUtil
      * @param <DataType>
      * Type of data to be sampled
      * @param weights
-     * Weights from which we will sample proportionately
+     * Weights from which we will sample proportionately. Must have a positive
+     * sum.
      * @param domain
      * Domain from which to return the result
      * @param random
@@ -304,19 +306,29 @@ public class ProbabilityMassFunctionUtil
         {
             sum += weights[n];
         }
+        ArgumentChecker.assertIsPositive( "weights", sum );
 
         double s = sum * random.nextDouble();
         int n = 0;
+        DataType last = null;
         for( DataType value : domain )
         {
-            s -= weights[n];
+            final double weight = weights[n];
+            n++;
+            s -= weight;
             if( s <= 0.0 )
             {
                 return value;
             }
+            else if( weight > 0.0 )
+            {
+                last = value;
+            }
         }
-        return null;
-        
+
+        // Rounding can leave s a tiny bit above zero after the last weight.
+        // Return the last value with a positive weight, rather than null.
+        return last;
     }
 
     /**

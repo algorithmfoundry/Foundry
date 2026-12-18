@@ -139,6 +139,54 @@ public class ProbabilityMassFunctionUtilTest
 
 
     /**
+     * Single sample from weights and a domain.
+     */
+    public void testSingleSampleWeights()
+    {
+        System.out.println( "Single sample from weights" );
+
+        final java.util.List<String> domain =
+            java.util.Arrays.asList( "a", "b", "c" );
+        final Random r = new Random(1);
+
+        // Only the last value has any weight, so it is the only possible
+        // sample.
+        final double[] lastOnly = { 0.0, 0.0, 1.0 };
+        for( int i = 0; i < 100; i++ )
+        {
+            assertEquals( "c",
+                ProbabilityMassFunctionUtil.sampleSingle( lastOnly, domain, r ) );
+        }
+
+        // Weights do not need to sum to one. Check the sample frequencies.
+        final double[] weights = { 1.0, 2.0, 7.0 };
+        final int numSamples = 10000;
+        final int[] counts = new int[ domain.size() ];
+        for( int i = 0; i < numSamples; i++ )
+        {
+            final String sample =
+                ProbabilityMassFunctionUtil.sampleSingle( weights, domain, r );
+            assertNotNull( sample );
+            counts[ domain.indexOf( sample ) ]++;
+        }
+        assertEquals( 0.1, counts[0] / (double) numSamples, 0.02 );
+        assertEquals( 0.2, counts[1] / (double) numSamples, 0.02 );
+        assertEquals( 0.7, counts[2] / (double) numSamples, 0.02 );
+
+        // With no positive weight there is nothing to sample.
+        try
+        {
+            ProbabilityMassFunctionUtil.sampleSingle(
+                new double[] { 0.0, 0.0, 0.0 }, domain, r );
+            fail( "Expected IllegalArgumentException for all-zero weights" );
+        }
+        catch( IllegalArgumentException e )
+        {
+            // Good.
+        }
+    }
+
+    /**
      * inverse
      */
     public void testInverse()
