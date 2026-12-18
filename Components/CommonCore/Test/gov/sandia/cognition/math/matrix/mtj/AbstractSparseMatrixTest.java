@@ -662,18 +662,18 @@ public class AbstractSparseMatrixTest extends MatrixTestHarness
         {
             for( int j = 0; j < N; j++ )
             {
-                if( Math.random() < prob )
+                if( RANDOM.nextDouble() < prob )
                 {
                     nA++;
-                    A.setElement( i, j, Math.random() );
+                    A.setElement( i, j, RANDOM.nextDouble() );
                 }
                 
                 if( i == 0 )
                 {
-                    if( Math.random() < prob )
+                    if( RANDOM.nextDouble() < prob )
                     {
                         nx++;
-                        x.setElement( j, Math.random() );
+                        x.setElement( j, RANDOM.nextDouble() );
                     }
                 }
             }            

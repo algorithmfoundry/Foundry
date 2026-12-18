@@ -29,7 +29,7 @@ import junit.framework.*;
 public class TwoMatrixEntryMTJTest
     extends TestCase
 {
-    protected Random random = new Random();
+    protected Random random = new Random(1);
     
     public TwoMatrixEntryMTJTest(
         String testName)
@@ -180,7 +180,7 @@ public class TwoMatrixEntryMTJTest
         DenseMatrix first  = DenseMatrixFactoryMTJ.INSTANCE.createUniformRandom(4, 7, -1.0, 1.0, random);
         DenseMatrix second = DenseMatrixFactoryMTJ.INSTANCE.createUniformRandom(4, 7, -1.0, 1.0, random);
         TwoMatrixEntryMTJ instance = new TwoMatrixEntryMTJ(first, second, 1, 2);
-        double value = Math.random();
+        double value = this.random.nextDouble();
         instance.setFirstValue(value);
         assertEquals(value, instance.getFirstValue());
         assertEquals(value, first.getElement(1, 2));
@@ -205,7 +205,7 @@ public class TwoMatrixEntryMTJTest
         DenseMatrix first  = DenseMatrixFactoryMTJ.INSTANCE.createUniformRandom(4, 7, -1.0, 1.0, random);
         DenseMatrix second = DenseMatrixFactoryMTJ.INSTANCE.createUniformRandom(4, 7, -1.0, 1.0, random);
         TwoMatrixEntryMTJ instance = new TwoMatrixEntryMTJ(first, second, 1, 2);
-        double value = Math.random();
+        double value = this.random.nextDouble();
         instance.setSecondValue(value);
         assertEquals(value, instance.getSecondValue());
         assertEquals(value, second.getElement(1, 2));

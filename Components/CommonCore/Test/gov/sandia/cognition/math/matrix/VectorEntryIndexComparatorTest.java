@@ -30,7 +30,7 @@ import junit.framework.*;
 public class VectorEntryIndexComparatorTest
     extends TestCase
 {
-    protected Random random = new Random();
+    protected Random random = new Random(1);
     
     public VectorEntryIndexComparatorTest(
         String testName)

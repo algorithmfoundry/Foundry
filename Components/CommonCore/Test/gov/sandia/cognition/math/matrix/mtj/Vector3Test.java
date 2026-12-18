@@ -15,6 +15,7 @@ package gov.sandia.cognition.math.matrix.mtj;
 
 import junit.framework.Test;
 import junit.framework.TestCase;
+import java.util.Random;
 import junit.framework.TestSuite;
 
 /**
@@ -23,6 +24,8 @@ import junit.framework.TestSuite;
  */
 public class Vector3Test extends TestCase
 {
+    /** The random number generator for the tests. */
+    protected Random random = new Random(1);
     
     public Vector3Test(String testName)
     {
@@ -46,8 +49,8 @@ public class Vector3Test extends TestCase
         Vector3 v1 = new Vector3();
         assertEquals( 0.0, v1.getX() );
         
-        double value = Math.random();
-        Vector3 v2 = new Vector3( value, Math.random(), Math.random() );      
+        double value = this.random.nextDouble();
+        Vector3 v2 = new Vector3( value, this.random.nextDouble(), this.random.nextDouble() );      
         assertEquals( value, v2.getX() );
     }
 
@@ -61,7 +64,7 @@ public class Vector3Test extends TestCase
         Vector3 v1 = new Vector3();
         assertEquals( 0.0, v1.getX() );
         
-        double value = Math.random();
+        double value = this.random.nextDouble();
         v1.setX( value );
         assertEquals( value, v1.getX() );
     }
@@ -76,8 +79,8 @@ public class Vector3Test extends TestCase
         Vector3 v1 = new Vector3();
         assertEquals( 0.0, v1.getY() );
         
-        double value = Math.random();
-        Vector3 v2 = new Vector3( Math.random(), value, Math.random() );      
+        double value = this.random.nextDouble();
+        Vector3 v2 = new Vector3( this.random.nextDouble(), value, this.random.nextDouble() );      
         assertEquals( value, v2.getY() );
     }
 
@@ -91,7 +94,7 @@ public class Vector3Test extends TestCase
         Vector3 v1 = new Vector3();
         assertEquals( 0.0, v1.getY() );
         
-        double value = Math.random();
+        double value = this.random.nextDouble();
         v1.setY( value );
         assertEquals( value, v1.getY() );
     }
@@ -106,8 +109,8 @@ public class Vector3Test extends TestCase
         Vector3 v1 = new Vector3();
         assertEquals( 0.0, v1.getZ() );
         
-        double value = Math.random();
-        Vector3 v2 = new Vector3( Math.random(), Math.random(), value );
+        double value = this.random.nextDouble();
+        Vector3 v2 = new Vector3( this.random.nextDouble(), this.random.nextDouble(), value );
         assertEquals( value, v2.getZ() );
     }
 
@@ -121,7 +124,7 @@ public class Vector3Test extends TestCase
         Vector3 v1 = new Vector3();
         assertEquals( 0.0, v1.getZ() );
         
-        double value = Math.random();
+        double value = this.random.nextDouble();
         v1.setZ( value );
         assertEquals( value, v1.getZ() );
     }
@@ -172,7 +175,7 @@ public class Vector3Test extends TestCase
         Vector3 v1 = new Vector3();
         assertEquals(0.0, v1.getFirst());
 
-        double value = Math.random();
+        double value = this.random.nextDouble();
         v1.setX(value);
         assertEquals(value, v1.getFirst());
     }
@@ -185,7 +188,7 @@ public class Vector3Test extends TestCase
         Vector3 v1 = new Vector3();
         assertEquals(0.0, v1.getSecond());
 
-        double value = Math.random();
+        double value = this.random.nextDouble();
         v1.setY(value);
         assertEquals(value, v1.getSecond());
     }
@@ -198,7 +201,7 @@ public class Vector3Test extends TestCase
         Vector3 v1 = new Vector3();
         assertEquals(0.0, v1.getThird());
 
-        double value = Math.random();
+        double value = this.random.nextDouble();
         v1.setZ(value);
         assertEquals(value, v1.getThird());
     }

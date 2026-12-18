@@ -31,7 +31,7 @@ import junit.framework.*;
  */
 public class RingAccumulatorTest extends TestCase
 {
-    private Random random = new Random();
+    private Random random = new Random(1);
     public RingAccumulatorTest(String testName)
     {
         super(testName);
@@ -103,9 +103,9 @@ public class RingAccumulatorTest extends TestCase
         System.out.println("scaleSum");
         
         RingAccumulator<Vector> instance = new RingAccumulator<Vector>();        
-        assertNull( instance.scaleSum( Math.random() ) );
+        assertNull( instance.scaleSum( this.random.nextDouble() ) );
         
-        double scaleFactor = Math.random();
+        double scaleFactor = this.random.nextDouble();
         Vector vector = VectorFactory.getDefault().createUniformRandom( 10, -10, 10, random );
         instance.accumulate( vector );
         assertEquals( instance.getSum(), vector );
@@ -157,7 +157,7 @@ public class RingAccumulatorTest extends TestCase
         
         RingAccumulator<Vector> instance = new RingAccumulator<Vector>();
         Vector vector1 = VectorFactory.getDefault().createUniformRandom( 10, -10, 10, random );
-        int N = (int) (Math.random() * 1000);
+        int N = (int) (this.random.nextDouble() * 1000);
         for( int i = 0; i < N; i++ )
         {
             assertEquals( instance.getCount(), i );
