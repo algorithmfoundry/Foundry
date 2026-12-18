@@ -14,8 +14,6 @@
 
 package gov.sandia.cognition.io;
 
-import com.thoughtworks.xstream.XStream;
-import com.thoughtworks.xstream.io.xml.StaxDriver;
 import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.annotation.CodeReviews;
 import gov.sandia.cognition.annotation.PublicationReference;
@@ -50,6 +48,14 @@ import java.io.Writer;
  * anything after the close of the root node (the SECOND object) is
  * considered invalid or nonexistent.  To address the limitation, refer
  * to http://xstream.codehaus.org/objectstream.html
+ * <P><P>
+ * All of the methods use the {@code XStream} object of
+ * {@link gov.sandia.cognition.io.serialization.XStreamSerializationHandler#getDefault()},
+ * which can only read the Foundry's own classes and standard Java types. That
+ * makes reading XML safer, but it is still meant for trusted or controlled
+ * sources. To read other classes, allow them on that shared object once,
+ * when the program starts, or use a handler of your own, as its
+ * documentation shows.
  *
  * @author Kevin R. Dixon
  * @since  1.0
@@ -129,8 +135,8 @@ public class XStreamSerializationHandler
         Serializable object)
         throws IOException
     {
-        XStream xmlStream = new XStream(new StaxDriver());
-        xmlStream.toXML(object, writer);
+        gov.sandia.cognition.io.serialization.XStreamSerializationHandler
+            .getDefault().getXStream().toXML(object, writer);
         return true;
     }
   
@@ -272,10 +278,11 @@ public class XStreamSerializationHandler
         InputStream stream)
         throws IOException
     {
-        InputStreamReader in = new InputStreamReader(stream);
-        Object retval = XStreamSerializationHandler.read(in);
-        in.close();
-        return retval;
+        // Close the reader it creates, also when reading fails.
+        try (InputStreamReader in = new InputStreamReader(stream))
+        {
+            return XStreamSerializationHandler.read(in);
+        }
     }
 
     /**
@@ -299,15 +306,16 @@ public class XStreamSerializationHandler
         throws IOException
     {
 
-        XStream xmlStream = new XStream(new StaxDriver());
         Object object = null;
         try
         {
-            object = xmlStream.fromXML(reader);
+            object = gov.sandia.cognition.io.serialization
+                .XStreamSerializationHandler.getDefault().getXStream()
+                .fromXML(reader);
         }
         catch (Exception e)
         {
-            throw new IOException(e.toString());
+            throw new IOException(e);
         }
 
         return object;

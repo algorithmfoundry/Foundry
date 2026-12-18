@@ -101,6 +101,9 @@
              -Dnetlib.blas=com.github.fommil.netlib.NativeSystemBLAS to test
              native BLAS. -->
         <netlib.blas>com.github.fommil.netlib.F2jBLAS</netlib.blas>
+        <!-- Extra JVM arguments for running tests. Set by the Java 9+
+             profile below. -->
+        <test.jvm.args></test.jvm.args>
     </properties>
     <build>
         <directory>Build</directory>
@@ -126,6 +129,7 @@
                     <includes>
                         <include>**/*Test.java</include>
                     </includes>
+                    <argLine>${test.jvm.args}</argLine>
                     <systemPropertyVariables>
                     <com.github.fommil.netlib.BLAS>${netlib.blas}</com.github.fommil.netlib.BLAS>
                     <com.github.fommil.netlib.LAPACK>com.github.fommil.netlib.F2jLAPACK</com.github.fommil.netlib.LAPACK>
@@ -191,6 +195,12 @@
             </activation>
             <properties>
                 <maven.compiler.release>8</maven.compiler.release>
+                <!-- XStream reads and writes some JDK classes, such as
+                     TreeMap and Random, through reflection. Since Java 17
+                     the JDK only allows that when the packages are opened,
+                     so programs that use XStream need these arguments too.
+                     Java 8 doesn't accept them. -->
+                <test.jvm.args>--add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/java.lang=ALL-UNNAMED</test.jvm.args>
             </properties>
         </profile>
         <!-- Activate with -Prelease when publishing: attaches source and
