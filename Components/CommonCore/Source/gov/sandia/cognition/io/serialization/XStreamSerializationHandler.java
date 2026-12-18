@@ -68,6 +68,13 @@ import java.util.List;
  * types before a handler reads anything: an {@code XStream} object remembers
  * the classes it has refused, so allowing one afterwards has no effect, and
  * it should not be reconfigured while another thread uses it.
+ * <BR><BR>
+ * On Java 17 and later, XStream can only read and write some JDK classes,
+ * such as {@code TreeMap} and {@code Random}, if the Java program is started
+ * with arguments that open those JDK packages to it:
+ * {@code --add-opens java.base/java.util=ALL-UNNAMED --add-opens
+ * java.base/java.lang=ALL-UNNAMED}. Without them, those classes fail with a
+ * {@code ConversionException} or {@code ExceptionInInitializerError}.
  * 
  * @author  Justin Basilico
  * @since   3.0
