@@ -252,15 +252,9 @@ public class DenseMatrix
         {
             return;
         }
+        // netlib-java chooses native or pure Java BLAS itself when it loads,
+        // so there is nothing to switch here.
         blasHandler = new NativeBlasHandler();
-        if (NativeBlasHandler.nativeBlasAvailable())
-        {
-            blasHandler.setToNativeBlas();
-        }
-        else
-        {
-            blasHandler.setToJBlas();
-        }
     }
 
     /**

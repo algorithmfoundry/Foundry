@@ -16,14 +16,20 @@ package gov.sandia.cognition.math.matrix.custom;
 import com.github.fommil.netlib.BLAS;
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
-import java.lang.reflect.Field;
-import java.lang.reflect.Modifier;
 
 /**
  * This class provides a uniform interface between working with a native-coded
- * BLAS package or the jBLAS package. This code was begun from an example found
- * at http://www.jeshua.me/content/code/NetlibTest.java but modified for our
- * purposes.
+ * BLAS package or netlib-java's pure Java BLAS package. This code was begun
+ * from an example found at http://www.jeshua.me/content/code/NetlibTest.java
+ * but modified for our purposes.
+ * <p>
+ * netlib-java itself chooses between native BLAS and its pure Java BLAS when
+ * it first loads, and {@link BLAS#getInstance()} returns that choice. It can be
+ * controlled with the {@code com.github.fommil.netlib.BLAS} system property.
+ * This class used to reach into netlib-java's static fields through
+ * reflection, which did not change that choice and fails on Java 12 and later,
+ * so the methods that set the BLAS implementation no longer do anything and
+ * are deprecated.
  *
  * @author Jeremy D. Wendt
  * @since   3.4.3
@@ -37,76 +43,16 @@ public class NativeBlasHandler
 {
 
     /**
-     * The current version of BLAS to use (a reference to javaBlas or
-     * nativeBlas)
-     */
-    private Field blasCurrent;
-
-    /**
-     * The Java BLAS implementation. Guaranteed to exist.
-     */
-    private Field javaBlas;
-
-    /**
-     * The native-code BLAS implementation. May be null if the library is not
-     * found.
-     */
-    private Field nativeBlas;
-
-    /**
-     * Initializes the BLAS instances, searching for the native BLAS
-     * implementation.
+     * Creates a new {@code NativeBlasHandler}.
      */
     public NativeBlasHandler()
     {
-        try
-        {
-            // get java blas object and make it accessible
-            Class<?> javaBlasClass = Class.forName("com.github.fommil.netlib.BLAS");
-            javaBlas = javaBlasClass.getDeclaredField("INSTANCE");
-            Field jInstance = javaBlas.getClass().getDeclaredField("modifiers");
-            jInstance.setAccessible(true);
-            jInstance.setInt(javaBlas, javaBlas.getModifiers() & ~Modifier.FINAL);
-            javaBlas.setAccessible(true);
-            blasCurrent = javaBlas;
-
-            if (nativeBlasAvailable())
-            {
-                // get native blas object and make it accessible
-                Class<?> nativeBlasClass = Class.forName(
-                    "com.github.fommil.netlib.NativeBLAS");
-                nativeBlas = nativeBlasClass.getDeclaredField("INSTANCE");
-                Field nInstance = nativeBlas.getClass().getDeclaredField(
-                    "modifiers");
-                nInstance.setAccessible(true);
-                nInstance.setInt(nativeBlas, nativeBlas.getModifiers()
-                    & ~Modifier.FINAL);
-                nativeBlas.setAccessible(true);
-                blasCurrent = nativeBlas;
-            }
-            else
-            {
-                nativeBlas = null;
-            }
-        }
-        catch (ClassNotFoundException cnfe)
-        {
-            throw new IllegalStateException("Your machine isn't set up right",
-                cnfe);
-        }
-        catch (NoSuchFieldException nsfe)
-        {
-            throw new IllegalStateException("This code has errors.", nsfe);
-        }
-        catch (IllegalAccessException iae)
-        {
-            throw new IllegalStateException("This code has errors.", iae);
-        }
+        // Nothing to set up: netlib-java chooses its BLAS when it loads.
     }
 
     /**
      * Returns true if BLAS is available in any form. This should always return
-     * true because we've included JBLAS.
+     * true because netlib-java includes a pure Java BLAS.
      *
      * @return true if BLAS is available in any form.
      */
@@ -116,49 +62,63 @@ public class NativeBlasHandler
     }
 
     /**
-     * Returns true if a native version of BLAS was found.
+     * Returns true if netlib-java is using a native version of BLAS.
      *
      * @return true if a native version of BLAS was found
      */
     public static boolean nativeBlasAvailable()
     {
-        return (BLAS.getInstance() != null)
-            && "com.github.fommil.netlib.NativeBLAS".equals(
-            BLAS.getInstance().getClass().getName());
+        final BLAS blas = BLAS.getInstance();
+        return (blas != null) && isNativeBlasClassName(blas.getClass().getName());
     }
 
     /**
-     * If native BLAS is available, this sets the BLAS library to use the native
-     * version.
+     * Returns true if the given class name is one of netlib-java's native BLAS
+     * implementations. netlib-java 1.1 has two: {@code NativeSystemBLAS}, which
+     * uses the system's BLAS library, and {@code NativeRefBLAS}, which uses the
+     * reference BLAS bundled with netlib-java. {@code NativeBLAS} is the name
+     * this class used to check for, and is kept in case an older netlib-java
+     * is used.
+     *
+     * @param   className
+     *      The fully qualified class name to check.
+     * @return
+     *      True if the class name is a native netlib-java BLAS implementation.
      */
+    static boolean isNativeBlasClassName(
+        final String className)
+    {
+        return "com.github.fommil.netlib.NativeSystemBLAS".equals(className)
+            || "com.github.fommil.netlib.NativeRefBLAS".equals(className)
+            || "com.github.fommil.netlib.NativeBLAS".equals(className);
+    }
+
+    /**
+     * Has no effect: netlib-java uses native BLAS automatically when it is
+     * available. Kept for compatibility.
+     *
+     * @deprecated  Since 4.1.0. netlib-java chooses its BLAS implementation
+     *      itself; use the {@code com.github.fommil.netlib.BLAS} system
+     *      property to control it.
+     */
+    @Deprecated
     final public void setToNativeBlas()
     {
-        if (nativeBlas != null)
-        {
-            try
-            {
-                blasCurrent.set(null, nativeBlas.get(null));
-            }
-            catch (IllegalAccessException iae)
-            {
-                throw new IllegalStateException("This code has errors.", iae);
-            }
-        }
+        // Nothing to do: see the class documentation.
     }
 
     /**
-     * Sets the BLAS library to use the Java version.
+     * Has no effect: netlib-java chooses its BLAS implementation when it
+     * loads. Kept for compatibility.
+     *
+     * @deprecated  Since 4.1.0. netlib-java chooses its BLAS implementation
+     *      itself; use the {@code com.github.fommil.netlib.BLAS} system
+     *      property to control it.
      */
+    @Deprecated
     final public void setToJBlas()
     {
-        try
-        {
-            blasCurrent.set(null, javaBlas.get(null));
-        }
-        catch (IllegalAccessException iae)
-        {
-            throw new IllegalStateException("This code has errors.", iae);
-        }
+        // Nothing to do: see the class documentation.
     }
 
 }
