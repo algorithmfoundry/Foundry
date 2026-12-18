@@ -428,7 +428,8 @@ public class PartitionalClusterer<DataType, ClusterType extends Cluster<DataType
         BinaryClusterHierarchyNode<DataType, ClusterType> root
             = this.clustersHierarchy.get(0);
         NodeCriterionPair<DataType, ClusterType> rootNodePair
-            = new NodeCriterionPair<>(root, this.clusterDivergenceFunction);
+            = new NodeCriterionPair<DataType, ClusterType>(root,
+                this.clusterDivergenceFunction);
         queue.add(rootNodePair);
         terminals.add(rootNodePair);
         while ((queue.size() > 0) && (terminals.size()
@@ -444,7 +445,7 @@ public class PartitionalClusterer<DataType, ClusterType extends Cluster<DataType
                     : node.getChildren())
                 {
                     NodeCriterionPair<DataType, ClusterType> np
-                        = new NodeCriterionPair<>(child,
+                        = new NodeCriterionPair<DataType, ClusterType>(child,
                             this.clusterDivergenceFunction);
                     int index = Collections.binarySearch(queue, np, np);
                     if (index < 0)

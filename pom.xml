@@ -10,21 +10,27 @@
     <groupId>gov.sandia.foundry</groupId>
     <artifactId>gov-sandia-foundry</artifactId>
     <packaging>pom</packaging>
-    <version>4.0.1</version>
+    <version>4.1.0-SNAPSHOT</version>
     <name>Cognitive Foundry</name>
     <description>Build intelligent systems.</description>
-    <url>http://foundry.sandia.gov</url>
+    <url>https://cognitivefoundry.org</url>
     <inceptionYear>2006</inceptionYear>
     <licenses>
         <license>
             <name>The BSD License</name>
-            <url>http://foundry.sandia.gov/license.html</url>
+            <url>https://github.com/algorithmfoundry/Foundry/blob/master/License.txt</url>
             <distribution>repo</distribution>
         </license>
     </licenses>
     <scm>
-        <url>http://foundry.sandia.gov/download.html</url>
+        <url>https://github.com/algorithmfoundry/Foundry</url>
+        <connection>scm:git:https://github.com/algorithmfoundry/Foundry.git</connection>
+        <developerConnection>scm:git:https://github.com/algorithmfoundry/Foundry.git</developerConnection>
     </scm>
+    <issueManagement>
+        <system>GitHub</system>
+        <url>https://github.com/algorithmfoundry/Foundry/issues</url>
+    </issueManagement>
     <developers>
         <developer>
             <name>Justin Basilico</name>
@@ -71,11 +77,13 @@
         <module>Components/GraphCore</module>
         <module>Components/FrameworkCore</module>
         <module>Components/FrameworkLearning</module>
+        <module>Components/CommonExamples</module>
+        <module>Components/LearningExamples</module>
+        <module>Components/TextExamples</module>
+        <module>Components/GraphExamples</module>
+        <module>Components/FrameworkExamples</module>
         <module>Tools/PackageAll</module>
     </modules>
-    <prerequisites>
-        <maven>3.2.5</maven>
-    </prerequisites>
     <dependencies>
         <dependency>
             <groupId>junit</groupId>
@@ -86,6 +94,13 @@
     </dependencies>
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.source>1.8</maven.compiler.source>
+        <maven.compiler.target>1.8</maven.compiler.target>
+        <!-- The BLAS implementation netlib-java uses in tests. Pure Java by
+             default, so results don't depend on the machine. Override with
+             -Dnetlib.blas=com.github.fommil.netlib.NativeSystemBLAS to test
+             native BLAS. -->
+        <netlib.blas>com.github.fommil.netlib.F2jBLAS</netlib.blas>
     </properties>
     <build>
         <directory>Build</directory>
@@ -93,20 +108,26 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.3</version>
+                <version>3.13.0</version>
                 <configuration>
-                    <source>1.8</source>
-                    <target>1.8</target>
                     <encoding>${project.build.sourceEncoding}</encoding>
                 </configuration>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
-                <version>2.18</version>
+                <version>3.5.2</version>
                 <configuration>
+                    <!-- Fail a module's tests if they run this long, rather
+                         than hang the build. -->
+                    <forkedProcessTimeoutInSeconds>1800</forkedProcessTimeoutInSeconds>
+                    <!-- Same as the NetBeans build: only *Test classes are tests.
+                         The *TestHarness classes are shared bases for them. -->
+                    <includes>
+                        <include>**/*Test.java</include>
+                    </includes>
                     <systemPropertyVariables>
-                    <com.github.fommil.netlib.BLAS>com.github.fommil.netlib.F2jBLAS</com.github.fommil.netlib.BLAS>
+                    <com.github.fommil.netlib.BLAS>${netlib.blas}</com.github.fommil.netlib.BLAS>
                     <com.github.fommil.netlib.LAPACK>com.github.fommil.netlib.F2jLAPACK</com.github.fommil.netlib.LAPACK>
                     <com.github.fommil.netlib.ARPACK>com.github.fommil.netlib.F2jARPACK</com.github.fommil.netlib.ARPACK>
                     </systemPropertyVariables>
@@ -115,55 +136,10 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-resources-plugin</artifactId>
-                <version>2.7</version>
+                <version>3.3.1</version>
                 <configuration>
                     <encoding>${project.build.sourceEncoding}</encoding>
                 </configuration>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-source-plugin</artifactId>
-                <version>2.4</version>
-                <executions>
-                    <execution>
-                        <id>attach-sources</id>
-                        <goals>
-                            <goal>jar</goal>
-                        </goals>
-                    </execution>
-                </executions>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-javadoc-plugin</artifactId>
-                <version>2.10.1</version>
-                <executions>
-                    <execution>
-                        <id>attach-javadocs</id>
-                        <goals>
-                            <goal>jar</goal>
-                        </goals>
-                        <configuration>
-                            <!-- Java 8 introduced strict checks on javadoc. Disable for now. -->
-                            <!-- TODO: Eventually clean up javadoc and remove this. -->
-                            <additionalparam>-Xdoclint:none</additionalparam>
-                        </configuration>
-                    </execution>
-                </executions>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-gpg-plugin</artifactId>
-                <version>1.6</version>
-                <executions>
-                    <execution>
-                        <id>sign-artifacts</id>
-                        <phase>verify</phase>
-                        <goals>
-                            <goal>sign</goal>
-                        </goals>
-                    </execution>
-                </executions>
             </plugin>
         </plugins>
         <sourceDirectory>Source</sourceDirectory>
@@ -175,12 +151,95 @@
                     <exclude>**/*.java</exclude>
                 </excludes>
             </resource>
-            <resource>
+        </resources>
+        <testResources>
+            <testResource>
                 <directory>Test</directory>
                 <excludes>
                     <exclude>**/*.java</exclude>
                 </excludes>
-            </resource>
-        </resources>
+            </testResource>
+        </testResources>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-javadoc-plugin</artifactId>
+                    <version>3.11.2</version>
+                    <configuration>
+                        <!-- Java 8 introduced strict checks on javadoc. Disable for now. -->
+                        <!-- TODO: Eventually clean up javadoc and remove this. -->
+                        <doclint>none</doclint>
+                    </configuration>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-shade-plugin</artifactId>
+                    <version>3.6.0</version>
+                </plugin>
+            </plugins>
+        </pluginManagement>
     </build>
+    <profiles>
+        <!-- On JDK 9 and later, compile against the Java 8 API, so the jars
+             run on Java 8 and later no matter which JDK does the build. JDK 8
+             itself doesn't have this option, and doesn't need it. -->
+        <profile>
+            <id>java8-api</id>
+            <activation>
+                <jdk>[9,)</jdk>
+            </activation>
+            <properties>
+                <maven.compiler.release>8</maven.compiler.release>
+            </properties>
+        </profile>
+        <!-- Activate with -Prelease when publishing: attaches source and
+             javadoc jars and signs everything, as Maven Central requires. -->
+        <profile>
+            <id>release</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-source-plugin</artifactId>
+                        <version>3.3.1</version>
+                        <executions>
+                            <execution>
+                                <id>attach-sources</id>
+                                <goals>
+                                    <goal>jar-no-fork</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-javadoc-plugin</artifactId>
+                        <executions>
+                            <execution>
+                                <id>attach-javadocs</id>
+                                <goals>
+                                    <goal>jar</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-gpg-plugin</artifactId>
+                        <version>3.2.7</version>
+                        <executions>
+                            <execution>
+                                <id>sign-artifacts</id>
+                                <phase>verify</phase>
+                                <goals>
+                                    <goal>sign</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
 </project>
