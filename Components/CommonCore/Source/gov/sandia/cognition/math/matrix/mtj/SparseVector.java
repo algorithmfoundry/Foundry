@@ -359,6 +359,27 @@ public class SparseVector
     }
 
     @Override
+    public double dotProduct(
+        final AbstractMTJVector other)
+    {
+        if (other instanceof SparseVector)
+        {
+            // MTJ's dot would count the elements the other vector does not
+            // store as zeros, so a NaN here would meet one and give NaN, but
+            // only in this order. Use the elements both store.
+            this.assertSameDimensionality(other);
+            return intersectionDotProduct(this.getInternalVector(),
+                ((SparseVector) other).getInternalVector());
+        }
+        else
+        {
+            // MTJ's dot with a dense vector visits only the stored elements
+            // of this one.
+            return super.dotProduct(other);
+        }
+    }
+
+    @Override
     public double euclideanDistanceSquared(
         final Vector other )
     {

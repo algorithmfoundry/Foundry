@@ -146,4 +146,57 @@ public class SparseVectorTest extends VectorTestHarness
         v.set(1, -10);
         assertEquals(0.0, v.getMaxValue(), 0.0);
     }
+
+    /**
+     * Tests that the dot product follows the stored-entries rule in both
+     * orders, for every mix of dense and sparse vectors: a NaN that meets an
+     * element a sparse vector does not store gives no term, but one that
+     * meets a stored zero, or a dense vector's zero, gives NaN.
+     */
+    public void testDotProductStoredEntries()
+    {
+        // x is [2, NaN, 0], which a sparse vector stores at indices 0 and 1.
+        final SparseVector sparseX = new SparseVector(3);
+        sparseX.setElement(0, 2.0);
+        sparseX.setElement(1, Double.NaN);
+        final DenseVector denseX = new DenseVector(sparseX);
+
+        // y is [3, 0, 0], which a sparse vector stores at index 0 only,
+        // unless it also stores the zero at index 1.
+        final SparseVector sparseY = new SparseVector(3);
+        sparseY.setElement(0, 3.0);
+        final SparseVector sparseYStoredZero = new SparseVector(sparseY);
+        sparseYStoredZero.getInternalVector().set(1, 0.0);
+        final DenseVector denseY = new DenseVector(sparseY);
+
+        // The NaN meets an unstored element: only 2 times 3 counts.
+        assertDotProduct(6.0, sparseX, sparseY);
+        assertDotProduct(6.0, denseX, sparseY);
+
+        // The NaN meets a stored zero.
+        assertDotProduct(Double.NaN, sparseX, sparseYStoredZero);
+        assertDotProduct(Double.NaN, denseX, sparseYStoredZero);
+        assertDotProduct(Double.NaN, sparseX, denseY);
+        assertDotProduct(Double.NaN, denseX, denseY);
+    }
+
+    /**
+     * Asserts that the dot product of two vectors, taken in both orders
+     * through the general Vector method, is the expected value.
+     *
+     * @param   expected
+     *      The expected dot product, which may be NaN.
+     * @param   first
+     *      The first vector.
+     * @param   second
+     *      The second vector.
+     */
+    protected static void assertDotProduct(
+        final double expected,
+        final Vector first,
+        final Vector second)
+    {
+        assertEquals(expected, first.dotProduct(second), 0.0);
+        assertEquals(expected, second.dotProduct(first), 0.0);
+    }
 }
