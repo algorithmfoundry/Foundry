@@ -341,11 +341,7 @@ public class CollectionUtil
     {
 
         final int num = data.size();
-        final int[] indices = new int[num];
-        for (int i = 0; i < num; i++)
-        {
-            indices[i] = i;
-        }
+        final int[] indices = ArrayUtil.createRange(num);
 
         int leftIndex = 0;
         int rightIndex = num - 1;

@@ -539,13 +539,7 @@ public class DenseVector
      */
     final public int countNonZeros()
     {
-        int nnz = 0;
-        for (final double d : values)
-        {
-            nnz += (d == 0) ? 0 : 1;
-        }
-
-        return nnz;
+        return ArrayUtil.countNonZeros(values);
     }
 
     @Override

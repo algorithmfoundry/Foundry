@@ -46,7 +46,7 @@ public class BaggingCategorizerLearnerTest
     {
         super(testName);
 
-        this.random = new Random();
+        this.random = new Random(1);
     }
 
     /**
@@ -135,7 +135,10 @@ public class BaggingCategorizerLearnerTest
             new BaggingCategorizerLearner<Vector, Boolean>();
         instance.setLearner(new Perceptron());
         instance.setRandom(random);
-        instance.setMaxIterations(5);
+        // Allow far more iterations than the out-of-bag stopping should
+        // need, so that stopping early is what ends the learning.
+        final int maxIterations = 100;
+        instance.setMaxIterations(maxIterations);
         instance.setPercentToSample(0.5);
         instance.addIterativeAlgorithmListener(
             new BaggingCategorizerLearner.OutOfBagErrorStoppingCriteria<>(2));
@@ -163,7 +166,10 @@ public class BaggingCategorizerLearnerTest
             instance.learn(data);
         assertSame(result, instance.getResult());
 
-        assertEquals(4, result.getMembers().size());
+        // The out-of-bag error should have stopped learning well before the
+        // maximum. The exact size is for the fixed random seed.
+        assertTrue(result.getMembers().size() < maxIterations);
+        assertEquals(6, result.getMembers().size());
         for (WeightedValue<?> member : result.getMembers())
         {
             assertEquals(1.0, member.getWeight(), 0.0);

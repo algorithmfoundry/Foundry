@@ -18,6 +18,7 @@ import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.annotation.CodeReviewResponse;
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
+import gov.sandia.cognition.collection.ArrayUtil;
 import gov.sandia.cognition.math.MathUtil;
 import gov.sandia.cognition.math.UnivariateScalarFunction;
 import gov.sandia.cognition.math.matrix.Vector;
@@ -489,15 +490,7 @@ public class DenseVector
     @Override
     public int countNonZeros()
     {
-        int result = 0;
-        for (final double value : this.getArray())
-        {
-            if (value != 0.0)
-            {
-                result++;
-            }
-        }
-        return result;
+        return ArrayUtil.countNonZeros(this.getArray());
     }
     
     /**

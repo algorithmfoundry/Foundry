@@ -8,6 +8,7 @@
 
 package gov.sandia.cognition.statistics;
 
+import gov.sandia.cognition.collection.ArrayUtil;
 import java.util.Random;
 import org.junit.Assert;
 
@@ -121,11 +122,7 @@ public abstract class ClosedFormIntegerDistributionTestHarness
         Assert.assertArrayEquals(s1a, s1b);
         
         // Make sure the data isn't over-written.
-        int[] r1c = new int[3 * NUM_SAMPLES + 5];
-        for (int i = 0; i < r1c.length; i++)
-        {
-            r1c[i] = i;
-        }
+        int[] r1c = ArrayUtil.createRange(3 * NUM_SAMPLES + 5);
         instance.sampleInto(new Random(1), r1c, 2, 3 * NUM_SAMPLES);
         assertEquals(0, r1c[0]);
         assertEquals(1, r1c[1]);

@@ -15,6 +15,7 @@
 package gov.sandia.cognition.math.matrix.mtj;
 
 import gov.sandia.cognition.annotation.CodeReview;
+import gov.sandia.cognition.collection.ArrayUtil;
 import gov.sandia.cognition.math.matrix.SparseVectorFactory;
 import gov.sandia.cognition.math.UnivariateScalarFunction;
 import gov.sandia.cognition.math.matrix.Vector;
@@ -22,11 +23,13 @@ import gov.sandia.cognition.math.matrix.VectorEntry;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.util.Arrays;
 
 /**
- * A vector that only stores the nonzero elements, relies on MTJ's
- * SparseVector. It has fast traversal by skipping nonzero elements but has slow 
- * indexing.
+ * A vector that stores only some of its elements, the rest being zero, and
+ * relies on MTJ's SparseVector. It may also store zeros, which compact()
+ * removes. It has fast traversal by skipping the elements it does not store,
+ * but has slow indexing.
  *
  * @author Kevin R. Dixon
  * @since  1.0
@@ -137,6 +140,205 @@ public class SparseVector
         }
     }
     
+    @Override
+    public Vector times(
+        final AbstractMTJMatrix matrix)
+    {
+        if (matrix instanceof DenseMatrix)
+        {
+            // MTJ's general multiply looks up every element of this vector.
+            // Instead, visit only the stored elements.
+            this.assertDimensionalityEquals(matrix.getNumRows());
+            final DenseVector result = new DenseVector(matrix.getNumColumns());
+            timesInto(this.getInternalVector(),
+                ((DenseMatrix) matrix).getInternalMatrix(), result.getArray());
+            return result;
+        }
+        else if (matrix instanceof SparseRowMatrix)
+        {
+            // The product is the sum, over the stored elements x of this
+            // vector, of x times the matching row.
+            this.assertDimensionalityEquals(matrix.getNumRows());
+            final no.uib.cipr.matrix.sparse.SparseVector sparse =
+                this.getInternalVector();
+            return new SparseVector(AbstractSparseMatrix.weightedSum(
+                Arrays.copyOf(sparse.getRawData(), sparse.getUsed()),
+                ((SparseRowMatrix) matrix).getInternalRowsStoredBy(sparse),
+                matrix.getNumColumns()));
+        }
+        else if (matrix instanceof SparseColumnMatrix)
+        {
+            // Each element of the product is this vector times a column, over
+            // the indices both store. They come in index order, so storing
+            // only the nonzero ones adds each to the end.
+            this.assertDimensionalityEquals(matrix.getNumRows());
+            final no.uib.cipr.matrix.sparse.FlexCompColMatrix columns =
+                ((SparseColumnMatrix) matrix).getInternalMatrix();
+            final SparseVector result = new SparseVector(
+                matrix.getNumColumns());
+            for (int j = 0; j < matrix.getNumColumns(); j++)
+            {
+                final double value = intersectionDotProduct(
+                    this.getInternalVector(), columns.getColumn(j));
+                if (value != 0.0)
+                {
+                    result.getInternalVector().set(j, value);
+                }
+            }
+            return result;
+        }
+        else
+        {
+            return super.times(matrix);
+        }
+    }
+
+    /**
+     * Takes the dot product of two MTJ sparse vectors over the intersection
+     * of their stored indices, so an element that only one of them stores
+     * gives no term. (MTJ's
+     * own dot product counts the elements the second vector does not store
+     * as zeros, which turns a NaN in the first vector into a NaN product.)
+     * It walks the vector with fewer stored elements and uses a galloping
+     * search through the other, which costs about as much as a merge when
+     * the two are alike, and far less when one stores many more elements.
+     *
+     * @param   first
+     *      The first vector.
+     * @param   second
+     *      The second vector, with the same dimensionality.
+     * @return
+     *      The dot product of the stored elements.
+     */
+    protected static double intersectionDotProduct(
+        final no.uib.cipr.matrix.sparse.SparseVector first,
+        final no.uib.cipr.matrix.sparse.SparseVector second)
+    {
+        final boolean firstIsSmaller = first.getUsed() <= second.getUsed();
+        final no.uib.cipr.matrix.sparse.SparseVector small =
+            firstIsSmaller ? first : second;
+        final no.uib.cipr.matrix.sparse.SparseVector large =
+            firstIsSmaller ? second : first;
+        final int[] smallIndices = small.getRawIndex();
+        final double[] smallValues = small.getRawData();
+        final int smallUsed = small.getUsed();
+        final int[] largeIndices = large.getRawIndex();
+        final double[] largeValues = large.getRawData();
+        final int largeUsed = large.getUsed();
+        double result = 0.0;
+        int from = 0;
+        for (int p = 0; p < smallUsed && from < largeUsed; p++)
+        {
+            final int position = ArrayUtil.gallopingSearch(
+                largeIndices, from, largeUsed, smallIndices[p]);
+            if (position >= 0)
+            {
+                result += smallValues[p] * largeValues[position];
+                from = position + 1;
+            }
+            else
+            {
+                // Not stored in the large vector. Continue from where it
+                // would go.
+                from = -position - 1;
+            }
+        }
+        return result;
+    }
+
+    /**
+     * Wraps index and value arrays in an MTJ sparse vector without copying
+     * them, removing any zero values, which stored zeros or cancellation can
+     * leave.
+     *
+     * @param   size
+     *      The dimensionality of the vector.
+     * @param   indices
+     *      The indices, distinct and in increasing order. The vector keeps
+     *      this array.
+     * @param   values
+     *      The values, the same length as indices. The vector keeps this
+     *      array.
+     * @return
+     *      The sparse vector of the nonzero values.
+     */
+    protected static no.uib.cipr.matrix.sparse.SparseVector wrapAndCompact(
+        final int size,
+        final int[] indices,
+        final double[] values)
+    {
+        final no.uib.cipr.matrix.sparse.SparseVector result =
+            new no.uib.cipr.matrix.sparse.SparseVector(
+                size, indices, values, false);
+        if (ArrayUtil.countNonZeros(values) < values.length)
+        {
+            result.compact();
+        }
+        return result;
+    }
+
+    /**
+     * Adds a scaled MTJ sparse vector into an array: result[i] += scale times
+     * element i, for each stored element i of the vector.
+     *
+     * @param   scale
+     *      The scale to multiply the vector by.
+     * @param   vector
+     *      The sparse vector.
+     * @param   result
+     *      The array to add into. Its length must be at least the
+     *      dimensionality of the vector.
+     */
+    protected static void scaledPlusInto(
+        final double scale,
+        final no.uib.cipr.matrix.sparse.SparseVector vector,
+        final double[] result)
+    {
+        final int[] indices = vector.getRawIndex();
+        final double[] values = vector.getRawData();
+        final int used = vector.getUsed();
+        for (int p = 0; p < used; p++)
+        {
+            result[indices[p]] += scale * values[p];
+        }
+    }
+
+    /**
+     * Multiplies an MTJ sparse vector by an MTJ dense matrix, visiting only
+     * the stored elements of the vector.
+     *
+     * @param   vector
+     *      The sparse vector. Its dimensionality must be the number of rows
+     *      of the matrix.
+     * @param   matrix
+     *      The dense matrix.
+     * @param   result
+     *      The array to put the product in. Its length must be the number of
+     *      columns of the matrix.
+     */
+    protected static void timesInto(
+        final no.uib.cipr.matrix.sparse.SparseVector vector,
+        final no.uib.cipr.matrix.DenseMatrix matrix,
+        final double[] result)
+    {
+        final int[] indices = vector.getRawIndex();
+        final double[] values = vector.getRawData();
+        final int used = vector.getUsed();
+        final double[] data = matrix.getData();
+        final int rowCount = matrix.numRows();
+        for (int j = 0; j < result.length; j++)
+        {
+            // The dense matrix stores its columns one after another.
+            final int offset = j * rowCount;
+            double sum = 0.0;
+            for (int p = 0; p < used; p++)
+            {
+                sum += values[p] * data[offset + indices[p]];
+            }
+            result[j] = sum;
+        }
+    }
+
     @Override
     protected no.uib.cipr.matrix.sparse.SparseVector getInternalVector()
     {
