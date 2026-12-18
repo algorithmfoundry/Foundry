@@ -41,8 +41,11 @@ public class ConstructorBasedFactory<CreatedType>
     implements Factory<CreatedType>, Cloneable
 {
 
-    /** The constructor to use to create new objects. */
-    protected Constructor<? extends CreatedType> constructor;
+    /**
+     * The constructor to use to create new objects. It is transient so that
+     * XML read by XStream cannot name a constructor for the factory to run.
+     */
+    protected transient Constructor<? extends CreatedType> constructor;
 
     /** The parameters to pass to the constructor. */
     protected Object[] parameters;

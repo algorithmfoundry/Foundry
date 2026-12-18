@@ -189,6 +189,69 @@ public class XStreamSerializationHandlerTest
 
 
     /**
+     * Tests that the static methods refuse to read classes that are not
+     * allowed.
+     *
+     * @throws  IOException
+     *      If there is an IO error.
+     */
+    public void testReadRefusesClassesNotAllowed()
+        throws IOException
+    {
+        boolean exceptionThrown = false;
+        try
+        {
+            XStreamSerializationHandler.convertFromString(
+                gov.sandia.cognition.io.serialization
+                    .XStreamSerializationHandlerTest.PROCESS_BUILDER_XML);
+        }
+        catch (IOException e)
+        {
+            exceptionThrown = true;
+            assertTrue(e.getCause() instanceof
+                com.thoughtworks.xstream.security.ForbiddenClassException);
+        }
+        finally
+        {
+            assertTrue(exceptionThrown);
+        }
+    }
+
+    /**
+     * Tests that reading from a stream closes it, also when reading fails.
+     */
+    public void testReadStreamClosesItOnFailure()
+    {
+        final boolean[] closed = { false };
+        final java.io.ByteArrayInputStream stream =
+            new java.io.ByteArrayInputStream(
+                gov.sandia.cognition.io.serialization
+                    .XStreamSerializationHandlerTest.PROCESS_BUILDER_XML
+                    .getBytes())
+            {
+                @Override
+                public void close()
+                {
+                    closed[0] = true;
+                }
+            };
+        boolean exceptionThrown = false;
+        try
+        {
+            XStreamSerializationHandler.read(stream);
+        }
+        catch (IOException e)
+        {
+            exceptionThrown = true;
+        }
+        finally
+        {
+            assertTrue(exceptionThrown);
+        }
+        assertTrue(closed[0]);
+    }
+
+    /**
      * String conversion
      */
     public void testStringConversion()

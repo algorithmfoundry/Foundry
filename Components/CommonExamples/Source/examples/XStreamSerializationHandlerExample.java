@@ -14,7 +14,8 @@
 
 package examples;
 
-import gov.sandia.cognition.io.XStreamSerializationHandler;
+import com.thoughtworks.xstream.XStream;
+import gov.sandia.cognition.io.serialization.XStreamSerializationHandler;
 import java.io.IOException;
 import java.io.Serializable;
 import java.io.StringReader;
@@ -41,12 +42,24 @@ public class XStreamSerializationHandlerExample
         final String... args)
         throws IOException
     {
+        // For safety, XStream will only read the Foundry's own classes and
+        // standard Java types unless it is told to allow others. Since the
+        // example reads its own class, make a handler with its own XStream
+        // object that allows it, so other code using the default handler is
+        // not affected. A real program would typically allow its own
+        // package, for example with the wildcard "com.example.**".
+        final XStream xstream =
+            XStreamSerializationHandler.createDefaultXStream();
+        xstream.allowTypes(new Class<?>[] { ExampleObject.class });
+        final XStreamSerializationHandler handler =
+            new XStreamSerializationHandler(xstream);
+
         // Create an object to write out.
         final ExampleObject original = new ExampleObject(14, "example");
 
         // Write out the object using the serialization handler.
         final StringWriter writer = new StringWriter();
-        XStreamSerializationHandler.write(writer, original);
+        handler.writeObject(writer, original);
         writer.close();
 
         // Show what the XML looks like.
@@ -55,8 +68,8 @@ public class XStreamSerializationHandlerExample
 
         // Now read the object back in.
         final StringReader reader = new StringReader(writer.toString());
-        final ExampleObject rebuilt = (ExampleObject) XStreamSerializationHandler.read(reader);
-        reader.close();
+        final ExampleObject rebuilt =
+            (ExampleObject) handler.readObject(reader);
 
         // The read in object should be equal to the original.
         System.out.print("Are they equal? ");
