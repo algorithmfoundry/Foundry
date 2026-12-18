@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.math.matrix.mtj;
 
+import gov.sandia.cognition.collection.ArrayUtil;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.SparseVectorFactory;
 import gov.sandia.cognition.math.matrix.Vector;
@@ -51,6 +52,33 @@ public class SparseVectorFactoryMTJ
         int dim)
     {
         return new SparseVector(dim);
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * The nonzero values are counted first, so the vector's arrays are made
+     * once at their exact size.
+     */
+    @Override
+    public SparseVector copyArray(
+        final double[] values)
+    {
+        final int nonZeroCount = ArrayUtil.countNonZeros(values);
+        final int[] indices = new int[nonZeroCount];
+        final double[] nonZeroValues = new double[nonZeroCount];
+        int p = 0;
+        for (int i = 0; i < values.length; i++)
+        {
+            if (values[i] != 0.0)
+            {
+                indices[p] = i;
+                nonZeroValues[p] = values[i];
+                p++;
+            }
+        }
+        return new SparseVector(new no.uib.cipr.matrix.sparse.SparseVector(
+            values.length, indices, nonZeroValues, false));
     }
 
     @Override

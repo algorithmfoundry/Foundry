@@ -36,5 +36,20 @@ public class SparseVectorFactoryMTJTest
     {
         return SparseVectorFactoryMTJ.INSTANCE;
     }
+
+    /**
+     * Test of copyArray storing only the nonzero values.
+     */
+    public void testCopyArrayStoresOnlyNonZeros()
+    {
+        final double[] values = { 0.0, 1.5, 0.0, -2.0, 0.0 };
+        final SparseVector result = this.createFactory().copyArray( values );
+        assertEquals( values.length, result.getDimensionality() );
+        assertEquals( 2, result.getEntryCount() );
+        for (int i = 0; i < values.length; i++)
+        {
+            assertEquals( values[i], result.getElement( i ) );
+        }
+    }
     
 }

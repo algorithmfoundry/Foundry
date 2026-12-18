@@ -15,6 +15,7 @@
 package gov.sandia.cognition.collection;
 
 import java.util.Arrays;
+import java.util.Random;
 import junit.framework.TestCase;
 
 /**
@@ -344,6 +345,49 @@ public class ArrayUtilTest
             ArrayUtil.createRange(-2, 2)));
         assertTrue(Arrays.equals(ArrayUtil.createRange(5),
             ArrayUtil.createRange(0, 5)));
+    }
+
+    /**
+     * Test of countNonZeros method, of class ArrayUtil.
+     */
+    public void testCountNonZeros()
+    {
+        assertEquals(0, ArrayUtil.countNonZeros(new double[0]));
+        assertEquals(0, ArrayUtil.countNonZeros(new double[3]));
+        assertEquals(2, ArrayUtil.countNonZeros(
+            new double[] { 0.0, 1.5, 0.0, -2.0, 0.0 }));
+        assertEquals(1, ArrayUtil.countNonZeros(new double[] { Double.NaN }));
+    }
+
+    /**
+     * Test of gallopingSearch method, of class ArrayUtil, against
+     * Arrays.binarySearch for every key and range of random sorted arrays.
+     */
+    public void testGallopingSearch()
+    {
+        final Random random = new Random(4);
+        for (int trial = 0; trial < 50; trial++)
+        {
+            // Sorted, distinct values with gaps, so some keys are missing.
+            final int[] array = new int[random.nextInt(40)];
+            for (int i = 0; i < array.length; i++)
+            {
+                array[i] = (i == 0 ? 0 : array[i - 1]) + 1 + random.nextInt(3);
+            }
+            final int maxKey = array.length == 0 ? 2 : array[array.length - 1];
+            for (int from = 0; from <= array.length; from++)
+            {
+                for (int to = from; to <= array.length; to++)
+                {
+                    for (int key = -1; key <= maxKey + 1; key++)
+                    {
+                        assertEquals(
+                            Arrays.binarySearch(array, from, to, key),
+                            ArrayUtil.gallopingSearch(array, from, to, key));
+                    }
+                }
+            }
+        }
     }
 
 }

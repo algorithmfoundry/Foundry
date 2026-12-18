@@ -126,15 +126,127 @@ public class SparseRowMatrix
     public SparseRowMatrix times(
         final AbstractMTJMatrix matrix )
     {
-        int returnRows = this.getNumRows();
-        int returnColumns = matrix.getNumColumns();
-
-        SparseRowMatrix result = new SparseRowMatrix(
-            returnRows, returnColumns );
-
-        this.timesInto( matrix, result );
+        this.assertMultiplicationDimensions( matrix );
+        final SparseRowMatrix result = new SparseRowMatrix(
+            this.getNumRows(), matrix.getNumColumns() );
+        if (matrix instanceof AbstractSparseMatrix)
+        {
+            // Multiply row by row, visiting only the stored entries. A matrix
+            // stored by column is copied by row first.
+            SparseRowMatrix right;
+            if (matrix instanceof SparseRowMatrix)
+            {
+                right = (SparseRowMatrix) matrix;
+            }
+            else
+            {
+                right = new SparseRowMatrix(
+                    matrix.getNumRows(), matrix.getNumColumns() );
+                copyStoredEntries( matrix.getInternalMatrix(),
+                    right.getInternalMatrix() );
+            }
+            final no.uib.cipr.matrix.sparse.SparseVector[] rows =
+                sparseVectorProducts( this.getInternalRows(),
+                    right.getInternalRows(), result.getNumColumns() );
+            for (int i = 0; i < rows.length; i++)
+            {
+                result.getInternalMatrix().setRow( i, rows[i] );
+            }
+        }
+        else if (matrix instanceof DenseMatrix)
+        {
+            // Multiply row by row, reusing one array for each row's product.
+            final no.uib.cipr.matrix.DenseMatrix dense =
+                ((DenseMatrix) matrix).getInternalMatrix();
+            final double[] rowProduct = new double[result.getNumColumns()];
+            for (int i = 0; i < result.getNumRows(); i++)
+            {
+                SparseVector.timesInto(
+                    this.getInternalMatrix().getRow( i ), dense,
+                    rowProduct );
+                result.getInternalMatrix().setRow( i,
+                    SparseVectorFactoryMTJ.INSTANCE.copyArray(
+                        rowProduct ).getInternalVector() );
+            }
+        }
+        else
+        {
+            // The general multiply stores every result entry, zeros included,
+            // so remove the zeros.
+            this.timesInto( matrix, result );
+            result.compact();
+        }
         return result;
+    }
 
+    @Override
+    public SparseVector times(
+        final AbstractMTJVector vector )
+    {
+        // Each element of the product is a row times the vector, over the
+        // indices both store when the vector is sparse. They come in index
+        // order, so storing only the nonzero ones adds each to the end.
+        vector.assertDimensionalityEquals( this.getNumColumns() );
+        final no.uib.cipr.matrix.Vector internal = vector.getInternalVector();
+        final no.uib.cipr.matrix.sparse.SparseVector sparse =
+            vector instanceof SparseVector
+            ? ((SparseVector) vector).getInternalVector() : null;
+        final SparseVector result = new SparseVector( this.getNumRows() );
+        for (int i = 0; i < this.getNumRows(); i++)
+        {
+            final no.uib.cipr.matrix.sparse.SparseVector row =
+                this.getInternalMatrix().getRow( i );
+            final double value = sparse != null
+                ? SparseVector.intersectionDotProduct( row, sparse )
+                : row.dot( internal );
+            if (value != 0.0)
+            {
+                result.getInternalVector().set( i, value );
+            }
+        }
+        return result;
+    }
+
+    /**
+     * Gets the MTJ vectors that store the rows of this matrix. They are not
+     * copies, so changing one changes this matrix, but the array that holds
+     * them is new, so replacing an element of it does not.
+     *
+     * @return
+     *      The rows of this matrix.
+     */
+    protected no.uib.cipr.matrix.sparse.SparseVector[] getInternalRows()
+    {
+        final no.uib.cipr.matrix.sparse.SparseVector[] rows =
+            new no.uib.cipr.matrix.sparse.SparseVector[this.getNumRows()];
+        for (int i = 0; i < rows.length; i++)
+        {
+            rows[i] = this.getInternalMatrix().getRow( i );
+        }
+        return rows;
+    }
+
+    /**
+     * Gets the MTJ vectors that store the rows of this matrix at the indices
+     * a sparse vector stores, in the same order. Like getInternalRows, they
+     * are not copies, but the array that holds them is new.
+     *
+     * @param   selector
+     *      The sparse vector whose stored indices pick the rows.
+     * @return
+     *      The selected rows of this matrix.
+     */
+    protected no.uib.cipr.matrix.sparse.SparseVector[] getInternalRowsStoredBy(
+        final no.uib.cipr.matrix.sparse.SparseVector selector)
+    {
+        final int[] indices = selector.getRawIndex();
+        final no.uib.cipr.matrix.sparse.SparseVector[] result =
+            new no.uib.cipr.matrix.sparse.SparseVector[selector.getUsed()];
+        for (int p = 0; p < result.length; p++)
+        {
+            result[p] = this.getInternalMatrix().getRow( indices[p] );
+        }
+        return result;
     }
 
     public SparseRowMatrix getSubMatrix(

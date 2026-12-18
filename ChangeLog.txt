@@ -2,6 +2,11 @@ This file contains the change log for the Cognitive Foundry.
 
 Changes since last release:
   * Common:
+    * Multiplying MTJ-based matrices and vectors where one side is sparse now visits only the stored entries, in every combination of sparse row, sparse column and dense, which is much faster (a 1000 by 1000 product at 1% density went from 4 to 9 seconds down to milliseconds). Sparse results no longer store zero entries (#34).
+    * Products use the stored entries of a sparse matrix or vector, stored zeros included, and never its entries that are not stored, so a stored zero times NaN gives NaN whichever way the matrices are stored.
+    * An MTJ SparseVector times a sparse row or column matrix now returns a SparseVector that stores only the nonzero elements, as the matrix times the vector already did, instead of a DenseVector as long as the matrix is wide.
+    * SparseVectorFactoryMTJ.copyArray now stores only the nonzero values, in arrays made once at their exact size.
+    * Added ArrayUtil.countNonZeros and ArrayUtil.gallopingSearch.
     * Added ArrayUtil.createRange, which makes the array {0, 1, ..., n - 1}, or {start, ..., end - 1}, and used it in place of the same loop in Permutation.createPermutation, CollectionUtil.findKthLargest, the custom SparseMatrix and a test harness.
 
 Release 4.0.1 (2019-03-05):
