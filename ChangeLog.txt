@@ -1,6 +1,8 @@
 This file contains the change log for the Cognitive Foundry.
 
 Changes since last release:
+  * Learning:
+    * ProbabilityMassFunctionUtil.sampleSingle: Fixed it ignoring every weight but the first, which broke sampling in ScalarMixtureDensityModel and LinearMixtureModel (#87). It now throws an IllegalArgumentException if the weights do not have a positive sum.
 
 Release 4.0.1 (2019-03-05):
   * Common:

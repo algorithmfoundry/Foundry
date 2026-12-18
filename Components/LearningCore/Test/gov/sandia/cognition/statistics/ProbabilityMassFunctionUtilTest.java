@@ -172,6 +172,18 @@ public class ProbabilityMassFunctionUtilTest
         assertEquals( 0.1, counts[0] / (double) numSamples, 0.02 );
         assertEquals( 0.2, counts[1] / (double) numSamples, 0.02 );
         assertEquals( 0.7, counts[2] / (double) numSamples, 0.02 );
+
+        // With no positive weight there is nothing to sample.
+        try
+        {
+            ProbabilityMassFunctionUtil.sampleSingle(
+                new double[] { 0.0, 0.0, 0.0 }, domain, r );
+            fail( "Expected IllegalArgumentException for all-zero weights" );
+        }
+        catch( IllegalArgumentException e )
+        {
+            // Good.
+        }
     }
 
     /**
