@@ -328,4 +328,43 @@ public class ArrayUtil
         return array == null || array.length <= 0;
     }
 
+    /**
+     * Creates an array of the integers 0 through n - 1, in order.
+     *
+     * @param   n
+     *      The length of the array. Cannot be negative.
+     * @return
+     *      The array {0, 1, ..., n - 1}.
+     */
+    public static int[] createRange(
+        final int n)
+    {
+        return createRange(0, n);
+    }
+
+    /**
+     * Creates an array of the integers start through end - 1, in order. The
+     * end is exclusive, as in IntStream.range and Arrays.copyOfRange, so the
+     * array has length end - start.
+     *
+     * @param   start
+     *      The first integer in the array.
+     * @param   end
+     *      One more than the last integer in the array. Cannot be less than
+     *      start.
+     * @return
+     *      The array {start, start + 1, ..., end - 1}.
+     */
+    public static int[] createRange(
+        final int start,
+        final int end)
+    {
+        final int[] result = new int[end - start];
+        for (int i = 0; i < result.length; i++)
+        {
+            result[i] = start + i;
+        }
+        return result;
+    }
+
 }
