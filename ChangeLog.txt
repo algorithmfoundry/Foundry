@@ -1,6 +1,8 @@
 This file contains the change log for the Cognitive Foundry.
 
 Changes since last release:
+  * Common:
+    * Added ArrayUtil.createRange, which makes the array {0, 1, ..., n - 1}, or {start, ..., end - 1}, and used it in place of the same loop in Permutation.createPermutation, CollectionUtil.findKthLargest, the custom SparseMatrix and a test harness.
 
 Release 4.0.1 (2019-03-05):
   * Common:

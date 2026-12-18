@@ -328,4 +328,22 @@ public class ArrayUtilTest
         assertFalse(ArrayUtil.isEmpty(new Object[10]));
     }
 
+    /**
+     * Test of createRange method, of class ArrayUtil.
+     */
+    public void testCreateRange()
+    {
+        assertEquals(0, ArrayUtil.createRange(0).length);
+        assertTrue(Arrays.equals(new int[] { 0 }, ArrayUtil.createRange(1)));
+        assertTrue(Arrays.equals(new int[] { 0, 1, 2, 3 },
+            ArrayUtil.createRange(4)));
+
+        assertEquals(0, ArrayUtil.createRange(3, 3).length);
+        assertTrue(Arrays.equals(new int[] { 3 }, ArrayUtil.createRange(3, 4)));
+        assertTrue(Arrays.equals(new int[] { -2, -1, 0, 1 },
+            ArrayUtil.createRange(-2, 2)));
+        assertTrue(Arrays.equals(ArrayUtil.createRange(5),
+            ArrayUtil.createRange(0, 5)));
+    }
+
 }
