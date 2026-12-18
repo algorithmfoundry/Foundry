@@ -4,7 +4,8 @@ This file is for AI coding agents (Claude, Codex, Copilot, Cursor and others)
 working on the Cognitive Foundry. People are welcome to read it too.
 `Contributing.md` has the full contribution, design, style, testing and
 documentation guidelines; follow it. This file adds the practical details an
-agent needs and the mistakes to avoid.
+agent needs, the design rules that reviews keep asking for, and the mistakes
+to avoid.
 
 ## The project
 
@@ -50,12 +51,16 @@ Components, in build order, and what each depends on:
 Maven is the build. From the top folder:
 
 ```bash
-mvn -B install                                   # build and test everything
-mvn -B install -DskipTests                       # build only
-mvn -B install -pl Components/LearningCore -am   # one component and what it needs
-mvn -B install -pl Components/LearningCore -Dtest=ProbabilityMassFunctionUtilTest -Dsurefire.failIfNoSpecifiedTests=false
+mvn -B verify                                    # build and test everything
+mvn -B verify -DskipTests                        # build only
+mvn -B verify -pl Components/LearningCore -am    # one component and what it needs
+mvn -B verify -pl Components/LearningCore -am -Dtest=ProbabilityMassFunctionUtilTest -Dsurefire.failIfNoSpecifiedTests=false
 ```
 
+- Use `verify`, not `install`. `install` copies development snapshots into the
+  local Maven repository, where other builds and checkouts can pick them up.
+  With `-pl`, add `-am` so the components it needs are built from this
+  checkout too.
 - A full build and test run takes about half a minute once dependencies are
   downloaded.
 - On Java 9 and later, a profile compiles against the Java 8 API
@@ -67,9 +72,12 @@ mvn -B install -pl Components/LearningCore -Dtest=ProbabilityMassFunctionUtilTes
   extend them.
 - Tests use both JUnit 3 (`extends TestCase`) and JUnit 4 (`@Test`). Match the
   style of the test class you're editing.
-- Tests must be repeatable. Use a seeded `Random` (usually `new Random(1)`) and
-  pass it to the code under test. Never use `Math.random()` or an unseeded
-  `Random`.
+- Tests must be repeatable. Seed all randomness through the same API the
+  algorithms use: a `protected Random random = new Random(1);` field in the
+  test, passed to the code under test with `setRandom` (or its constructor),
+  and checked with `assertSame(random, instance.getRandom())`. Algorithms take
+  randomness through `Randomized`, never as a seed. Never use `Math.random()`
+  or an unseeded `Random`.
 - Tests use netlib-java's pure Java BLAS, so results don't depend on the
   machine. `-Dnetlib.blas=com.github.fommil.netlib.NativeSystemBLAS` tests
   native BLAS instead.
@@ -82,8 +90,13 @@ mvn -B install -pl Components/LearningCore -Dtest=ProbabilityMassFunctionUtilTes
 
 ## Making changes
 
-- One concept per branch and per pull request. Don't mix in reformatting or
-  unrelated cleanups.
+- One concept per branch. Don't mix in reformatting or unrelated cleanups; a
+  reformat goes in its own commit before the real change, and a new utility
+  that also replaces code elsewhere goes on its own branch.
+- Branches that were each reviewed can go to the main repository together, in
+  one pull request whose branch merges each of them separately. Merge that
+  pull request with a merge commit, never a squash or rebase, so each branch
+  stays visible in the history.
 - Branch names: `feature-<topic>` for additions, `fix-<topic>` for bug fixes.
 - Work happens on a fork and reaches the main repository only through pull
   requests. Never push to the main repository.
@@ -115,7 +128,8 @@ mvn -B install -pl Components/LearningCore -Dtest=ProbabilityMassFunctionUtilTes
   a blank line and a short explanation of what was wrong and why the change
   fixes it.
 - Mention an issue number only when the change clearly fixes or implements
-  that issue, as "Fixes #34." on its own line.
+  that issue, as "Fixes #34." on its own line after the explanation, not in
+  the first line. GitHub closes the issue when the commit reaches `master`.
 - AI-assisted commits and pull requests end with the trailer
   `Assisted-by: AI coding`. Don't add `Co-Authored-By` lines naming an AI tool
   or vendor.
@@ -133,14 +147,28 @@ mvn -B install -pl Components/LearningCore -Dtest=ProbabilityMassFunctionUtilTes
 - **Two matrix packages.** `math.matrix.mtj` (MTJ-based, the default) and
   `math.matrix.custom` are separate implementations of the same interfaces.
   A fix in one usually needs checking in the other.
-- **Sparse results.** Operations on sparse matrices and vectors should not
-  store zero entries. Check entry counts in tests, not just values.
+- **Sparse stays sparse.** In a sparse code path, don't make a dense
+  intermediate or a dense result, don't loop over every index, and don't make
+  an array with a slot for every row or column. Scratch memory is bounded by
+  what the input stores. Results of sparse operations store no zero entries;
+  check entry counts in tests, not just values.
+- **The stored-entries rule.** Products use a sparse side's stored entries,
+  stored zeros included, and never its unstored ones; a dense side stores
+  every element. So a stored zero times NaN gives NaN, but an unstored entry
+  adds no term. Dense times dense goes to BLAS and is the exception.
 - **XStream.** It is only used in `gov.sandia.cognition.io` and
-  `io.serialization`. Treat XML from outside as untrusted; XStream can run
-  code while reading it. It only reads allowed classes: the Foundry's, MTJ's
-  and standard Java types (`XStreamSerializationHandler.createDefaultXStream`).
-  Don't widen that default, and never allow all types. Tests that read other
-  classes should allow them on their own `XStream` object, before reading.
+  `io.serialization`. XML reading is still only for trusted or controlled
+  sources; XStream can run code while reading. By default it reads only the
+  Foundry's classes, MTJ's and standard Java types, and refuses
+  `java.lang.reflect.Constructor` and `Method`
+  (`XStreamSerializationHandler.createDefaultXStream`). Don't widen that
+  default, and never allow all types. To read other classes, make a dedicated
+  `io.serialization.XStreamSerializationHandler` from your own `XStream`
+  object (starting from `createDefaultXStream()`) and allow them on it before
+  reading; a class refused once stays refused on that object. The shared
+  default handler serves the static methods in `gov.sandia.cognition.io`;
+  configure it only once, when the program starts. Fields that should never
+  be written or read, like a reflective `Constructor`, are `transient`.
 - **netlib-java** picks native or pure Java BLAS once, when it loads; nothing
   in the Foundry switches it at run time. It has no native libraries for Apple
   Silicon or 64-bit ARM Linux.
@@ -149,5 +177,45 @@ mvn -B install -pl Components/LearningCore -Dtest=ProbabilityMassFunctionUtilTes
 
 `Contributing.md` lists the style rules: braces on their own line, `this.`
 on member access, `final` parameters, one parameter per line, generic types
-named with a `Type` suffix, full-sentence Javadoc and so on. A fuller style
-guide is being written; when it lands it will be linked here.
+named with a `Type` suffix, full-sentence Javadoc and so on. For a small edit,
+match the style of the file; for a large change, bring the whole file to the
+current style, in its own commit first.
+
+## Design rules from review
+
+These come up again and again in reviews. Following them saves a round.
+
+- **Small and readable.** Keep changes small. Reuse existing utilities
+  (`ArrayUtil`, `CollectionUtil`, `ObjectUtil`, `MathUtil`, `VectorUtil` and
+  so on) before writing a loop, check or copy by hand. Avoid allocations and
+  copies, including ones hidden inside a class's own methods. If a change
+  turns up a candidate for a new utility, propose it rather than adding it.
+- **Names say what happens and nothing more.** A method that returns a new
+  object starts with `create` (`ArrayUtil.createRange`). Don't use names that
+  suggest caching or hidden state. Use verbs for actions, and don't repeat
+  what the parameter types already say. `getInternal*` returns an object's
+  own internals, uncopied, and nothing else. Name variables for what they
+  mean (`learningRate`, not `eta`). A method's return variable is
+  named `result`.
+- **No boolean flag parameters** that switch what a method does; write two
+  methods.
+- **No hidden tuning constants.** When a fix seems to need a tolerance,
+  threshold or iteration cap, first look for a design that needs none. If one
+  is really needed, make it a bean property with a `DEFAULT_*` constant, a
+  getter and a validating setter. A factor from a cost model names its terms.
+- **Argument checks** use `ArgumentChecker`, with the real argument name. State
+  the constraint in the `@param` text ("Must be positive.") and don't add
+  `@throws IllegalArgumentException` for it. Write checks as `!(x > 0.0)` so
+  NaN fails.
+- **Control flow.** Prefer `if` / `else if` chains, ordered from special cases
+  to the general one, with a comment on each branch. Don't use `switch`, and
+  avoid `break`; `continue` only as a guard at the top of a loop body.
+  Compute a value once and name it with a `final` local, including casts.
+- **Measure before choosing between designs**, across sizes, densities and
+  adversarial shapes. Leave an unproven optimization as a `// COULD DO:`
+  comment rather than code.
+- **Tests cover every path** when code chooses between them, including state
+  reused between paths, empty input and values that cancel. Compare with the
+  library's own equality (`Vector.equals(other, epsilon)`, `MathUtil.equals`)
+  rather than new assertion helpers. Keep test comments in step with the
+  code.
