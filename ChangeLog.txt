@@ -1,6 +1,8 @@
 This file contains the change log for the Cognitive Foundry.
 
 Changes since last release:
+  * Learning:
+    * DiscreteSamplingUtil: Sampling from proportions that are empty or do not have a positive sum now throws an IllegalArgumentException. It used to return index 0 for all-zero proportions.
 
 Release 4.0.1 (2019-03-05):
   * Common:
