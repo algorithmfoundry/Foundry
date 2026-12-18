@@ -128,6 +128,132 @@ public class DiscreteSamplingUtilTest
     }
 
     /**
+     * Tests that the proportion-based sampling methods reject inputs where
+     * there is nothing to sample: all-zero proportions, empty arrays, and a
+     * NaN sum. Previously all-zero proportions silently returned index 0.
+     */
+    public void testSampleFromZeroProportions()
+    {
+        final double[] zeros = {0.0, 0.0, 0.0};
+        final double[] empty = {};
+
+        try
+        {
+            DiscreteSamplingUtil.sampleIndexFromProportions(random, zeros);
+            fail("Expected IllegalArgumentException for all-zero proportions");
+        }
+        catch (IllegalArgumentException e)
+        {
+            // Good.
+        }
+
+        try
+        {
+            DiscreteSamplingUtil.sampleIndexFromProportions(random, zeros, 0.0);
+            fail("Expected IllegalArgumentException for a zero sum");
+        }
+        catch (IllegalArgumentException e)
+        {
+            // Good.
+        }
+
+        try
+        {
+            DiscreteSamplingUtil.sampleIndexFromProportions(random, zeros,
+                Double.NaN);
+            fail("Expected IllegalArgumentException for a NaN sum");
+        }
+        catch (IllegalArgumentException e)
+        {
+            // Good.
+        }
+
+        try
+        {
+            DiscreteSamplingUtil.sampleIndexFromProportions(random, empty);
+            fail("Expected IllegalArgumentException for empty proportions");
+        }
+        catch (IllegalArgumentException e)
+        {
+            // Good.
+        }
+
+        for (int sampleSize : new int[] {1, 5})
+        {
+            try
+            {
+                DiscreteSamplingUtil.sampleIndicesFromProportions(random, zeros,
+                    sampleSize);
+                fail("Expected IllegalArgumentException for all-zero proportions");
+            }
+            catch (IllegalArgumentException e)
+            {
+                // Good.
+            }
+        }
+
+        // The cumulative version of all zeros is also all zeros.
+        try
+        {
+            DiscreteSamplingUtil.sampleIndexFromCumulativeProportions(random,
+                zeros);
+            fail("Expected IllegalArgumentException for all-zero cumulative proportions");
+        }
+        catch (IllegalArgumentException e)
+        {
+            // Good.
+        }
+
+        try
+        {
+            DiscreteSamplingUtil.sampleIndexFromCumulativeProportions(random,
+                empty);
+            fail("Expected IllegalArgumentException for empty cumulative proportions");
+        }
+        catch (IllegalArgumentException e)
+        {
+            // Good.
+        }
+
+        try
+        {
+            DiscreteSamplingUtil.sampleIndicesFromCumulativeProportions(random,
+                zeros, 5);
+            fail("Expected IllegalArgumentException for all-zero cumulative proportions");
+        }
+        catch (IllegalArgumentException e)
+        {
+            // Good.
+        }
+    }
+
+    /**
+     * Tests that when only one proportion is non-zero, sampling always picks
+     * it, so the zero-sum check does not reject valid inputs that are mostly
+     * zeros.
+     */
+    public void testSampleFromSingleNonZeroProportion()
+    {
+        final double[] proportions = {0.0, 0.0, 2.5};
+        final double[] cumulative = {0.0, 0.0, 2.5};
+        for (int i = 0; i < 100; i++)
+        {
+            assertEquals(2, DiscreteSamplingUtil.sampleIndexFromProportions(
+                random, proportions));
+            assertEquals(2, DiscreteSamplingUtil.sampleIndexFromProportions(
+                random, proportions, 2.5));
+            assertEquals(2, DiscreteSamplingUtil.sampleIndexFromCumulativeProportions(
+                random, cumulative));
+        }
+
+        for (int index : DiscreteSamplingUtil.sampleIndicesFromProportions(
+            random, proportions, 10))
+        {
+            assertEquals(2, index);
+        }
+    }
+
+    /**
      * Test of sampleIndicesFromProportions method, of class DiscreteSamplingUtil.
      */
     public void testSampleIndicesFromProportions()
