@@ -598,8 +598,11 @@ public class PartitionalClusterer<DataType, ClusterType extends Cluster<DataType
                     leftCluster)
                     + this.clusterDivergenceFunction.evaluate(rightCluster);
 
-                // If swapping member improves the criterion, keep the swap
-                if (testCriterion < criterion)
+                // If swapping member improves the criterion by more than the
+                // tolerance, keep the swap. Smaller changes can come from
+                // rounding in the incremental cluster updates, and counting
+                // them as improvements could keep swapping forever.
+                if (testCriterion < criterion - this.tolerance)
                 {
                     criterion = testCriterion;
                     improved = true;
