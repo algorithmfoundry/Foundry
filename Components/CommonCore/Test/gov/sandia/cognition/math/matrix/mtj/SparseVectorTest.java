@@ -16,6 +16,8 @@ package gov.sandia.cognition.math.matrix.mtj;
 
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorTestHarness;
+import gov.sandia.cognition.math.matrix.custom.CustomDenseVectorFactory;
+import gov.sandia.cognition.math.matrix.custom.CustomSparseVectorFactory;
 
 /**
  * JUnit tests for class SparseVector
@@ -178,6 +180,55 @@ public class SparseVectorTest extends VectorTestHarness
         assertDotProduct(Double.NaN, denseX, sparseYStoredZero);
         assertDotProduct(Double.NaN, sparseX, denseY);
         assertDotProduct(Double.NaN, denseX, denseY);
+    }
+
+    /**
+     * Tests that the hash code, which visits only the stored elements, is the
+     * same as that of the equal dense vectors and custom vectors, which look
+     * up every element. Stored zeros, including negative zero, do not change
+     * it.
+     */
+    public void testHashCodeMatchesOtherVectors()
+    {
+        final double[][] arrays = {
+            {},
+            {0.0},
+            {0.0, 0.0, 0.0, 0.0},
+            {1.0, 0.0, -2.5, 0.0, 3.0},
+            {0.0, 0.0, 0.0, 7.0},
+            {Double.NaN, 0.0, Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY},
+            {-0.0, 1.0e-300, 0.0, -1.0e300, 0.0, 0.0, 0.0, 4.0}};
+        for (final double[] array : arrays)
+        {
+            // Store every element, zeros and negative zero included, in a
+            // sparse vector with room for more.
+            final SparseVector storingZeros = new SparseVector(array.length,
+                2 * array.length);
+            for (int i = 0; i < array.length; i++)
+            {
+                storingZeros.getInternalVector().set(i, array[i]);
+            }
+
+            final int expected = new DenseVector(array).hashCode();
+            assertEquals(expected, storingZeros.hashCode());
+            assertEquals(expected, new SparseVector(storingZeros).hashCode());
+            assertEquals(expected,
+                CustomDenseVectorFactory.INSTANCE.copyArray(array).hashCode());
+            assertEquals(expected,
+                CustomSparseVectorFactory.INSTANCE.copyArray(array).hashCode());
+            storingZeros.compact();
+            assertEquals(expected, storingZeros.hashCode());
+        }
+
+        // Vectors that differ only in dimensionality or in where an element
+        // is have different hash codes.
+        assertFalse(new SparseVector(3).hashCode()
+            == new SparseVector(4).hashCode());
+        final SparseVector first = new SparseVector(4);
+        first.setElement(1, 2.0);
+        final SparseVector second = new SparseVector(4);
+        second.setElement(2, 2.0);
+        assertFalse(first.hashCode() == second.hashCode());
     }
 
     /**
