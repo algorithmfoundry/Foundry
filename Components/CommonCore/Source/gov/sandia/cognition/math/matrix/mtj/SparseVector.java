@@ -427,8 +427,7 @@ public class SparseVector
             if (value != 0.0)
             {
                 // The same formula as AbstractVector.hashCode.
-                final long bits = Double.doubleToLongBits(value);
-                result = 47 * result + indices[p] ^ (int) (bits ^ (bits >>> 32));
+                result = (47 * result + indices[p]) ^ Double.hashCode(value);
             }
             // else - A stored zero, which AbstractVector.hashCode skips.
         }

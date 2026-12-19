@@ -98,11 +98,9 @@ public abstract class AbstractVector
             // same hash-code without needing to handle the zeros.
             if (value != 0.0)
             {
-                final long bits = Double.doubleToLongBits(value);
-                
                 // This is based on how NetBeans auto-generates hash codes
                 // plus the documentation for Map.Entry.
-                result = 47 * result + i ^ (int) (bits ^ (bits >>> 32));
+                result = (47 * result + i) ^ Double.hashCode(value);
             }
         }
         
