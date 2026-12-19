@@ -14,8 +14,6 @@
 
 package gov.sandia.cognition.learning.algorithm.genetic.selector;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviews;
 import gov.sandia.cognition.learning.algorithm.genetic.EvaluatedGenome;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -29,26 +27,6 @@ import java.util.Collection;
  * @author Jonathan McClain
  * @since 1.0
  */
-@CodeReviews(
-    reviews={
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2008-07-23",
-            changesNeeded=false,
-            comments={
-                "Moved previous code review as CodeReview annotation",
-                "Looks fine."
-            }
-        )
-        ,
-        @CodeReview(
-            reviewer="Justin Basilico",
-            date="2006-10-05",
-            changesNeeded=false,
-            comments="Class looks fine."
-        )
-    }
-)
 public abstract class AbstractSelector<GenomeType>
     implements Selector<GenomeType>
 {

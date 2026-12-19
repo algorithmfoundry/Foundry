@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.algorithm;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
 
@@ -29,12 +28,6 @@ import gov.sandia.cognition.annotation.PublicationType;
  * @see     IterativeAlgorithm
  * @see     StoppableAlgorithm
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-02-08",
-    changesNeeded=false,
-    comments="Interface looks fine."
-)
 @PublicationReference(
     author="Shlomo Zilberstein",
     title="Using Anytime Algorithms in Intelligent Systems",

@@ -14,8 +14,6 @@
 
 package gov.sandia.cognition.io;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviewResponse;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.Reader;
@@ -29,22 +27,6 @@ import java.util.StringTokenizer;
  * @since  1.0
  *
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-02-08",
-    changesNeeded=true,
-    comments={
-        "Should this class be merged with CSVUtility?",
-        "To a large extend, this class seems like a generalization of CSV.",
-        "Please review."
-    },
-    response=@CodeReviewResponse(
-        respondent="Justin Basilico",
-        date="2008-02-18",
-        moreChangesNeeded=false,
-        comments="No, its different enough that it could exist on its own."
-    )
-)
 public class ReaderTokenizer
 {
 

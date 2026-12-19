@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.statistics.distribution;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import java.util.Arrays;
 
 /**
@@ -23,12 +22,6 @@ import java.util.Arrays;
  * @author  Zachary Benz
  * @since   2.0
  */
-@CodeReview(
-    reviewer = "Justin Basilico",
-    date = "2009-05-29",
-    changesNeeded = false,
-    comments = "Cleaned up the formatting and javadoc."
-)
 public class DataCountTreeSetBinnedMapHistogramTest
     extends MapBasedDataHistogramTest
 {

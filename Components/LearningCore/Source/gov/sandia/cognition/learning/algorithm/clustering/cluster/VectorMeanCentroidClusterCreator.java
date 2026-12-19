@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.learning.algorithm.clustering.cluster;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import java.util.ArrayList;
@@ -28,12 +27,6 @@ import java.util.Collection;
  * @author Justin Basilico
  * @since 1.0
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-07-22",
-    changesNeeded=false,
-    comments="Code generally looks fine."
-)
 public class VectorMeanCentroidClusterCreator
     extends AbstractCloneableSerializable
     implements IncrementalClusterCreator<CentroidCluster<Vector>, Vector>

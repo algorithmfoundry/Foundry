@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.math.matrix.mtj;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.math.ComplexNumber;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.mtj.decomposition.EigenDecompositionRightMTJ;
@@ -28,12 +27,6 @@ import junit.framework.TestSuite;
  *
  * @author Kevin R. Dixon
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2007-11-25",
-    changesNeeded=false,
-    comments="Added header information"
-)
 public class MatrixTimeTest
     extends TestCase
 {

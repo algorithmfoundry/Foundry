@@ -19,7 +19,6 @@
 
 package gov.sandia.cognition.learning.algorithm.clustering;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.learning.algorithm.clustering.hierarchy.BatchHierarchicalClusterer;
@@ -85,15 +84,6 @@ import java.util.Random;
  * @author Natasha Singh-Miller
  * @since 3.1.1
  */
-@CodeReview(
-    reviewer = "Justin Basilico",
-    date = "2011-03-09",
-    comments =
-    {
-        "Should make do a greedy splitting prioritization.",
-        "Should make an interface for incremental cluster creation for this to use."
-    },
-    changesNeeded = true)
 @PublicationReference(
     author =
     {
@@ -428,7 +418,8 @@ public class PartitionalClusterer<DataType, ClusterType extends Cluster<DataType
         BinaryClusterHierarchyNode<DataType, ClusterType> root
             = this.clustersHierarchy.get(0);
         NodeCriterionPair<DataType, ClusterType> rootNodePair
-            = new NodeCriterionPair<>(root, this.clusterDivergenceFunction);
+            = new NodeCriterionPair<DataType, ClusterType>(root,
+                this.clusterDivergenceFunction);
         queue.add(rootNodePair);
         terminals.add(rootNodePair);
         while ((queue.size() > 0) && (terminals.size()
@@ -444,7 +435,7 @@ public class PartitionalClusterer<DataType, ClusterType extends Cluster<DataType
                     : node.getChildren())
                 {
                     NodeCriterionPair<DataType, ClusterType> np
-                        = new NodeCriterionPair<>(child,
+                        = new NodeCriterionPair<DataType, ClusterType>(child,
                             this.clusterDivergenceFunction);
                     int index = Collections.binarySearch(queue, np, np);
                     if (index < 0)
@@ -597,8 +588,11 @@ public class PartitionalClusterer<DataType, ClusterType extends Cluster<DataType
                     leftCluster)
                     + this.clusterDivergenceFunction.evaluate(rightCluster);
 
-                // If swapping member improves the criterion, keep the swap
-                if (testCriterion < criterion)
+                // If swapping member improves the criterion by more than the
+                // tolerance, keep the swap. Smaller changes can come from
+                // rounding in the incremental cluster updates, and counting
+                // them as improvements could keep swapping forever.
+                if (testCriterion < criterion - this.tolerance)
                 {
                     criterion = testCriterion;
                     improved = true;

@@ -14,8 +14,6 @@
 
 package gov.sandia.cognition.math;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviews;
 
 /**
  * Abstract implementation of ScalarFunction where the evaluate(Double) method
@@ -24,27 +22,6 @@ import gov.sandia.cognition.annotation.CodeReviews;
  * @author Kevin R. Dixon
  * @since  2.0
  */
-@CodeReviews(
-    reviews={
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2008-12-02",
-            changesNeeded=false,
-            comments={
-                "Now extends AbstractCloneableSerializeable.",
-                "Removed extraneous javadoc.",
-                "Otherwise, class looks fine."
-            }
-        )
-        ,
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2008-02-08",
-            changesNeeded=false,
-            comments="Looks fine."
-        )
-    }
-)
 public abstract class AbstractUnivariateScalarFunction
     extends AbstractScalarFunction<Double>
     implements UnivariateScalarFunction

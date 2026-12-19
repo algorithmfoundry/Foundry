@@ -14,9 +14,6 @@
 
 package gov.sandia.cognition.io;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviewResponse;
-import gov.sandia.cognition.annotation.CodeReviews;
 import java.io.BufferedInputStream;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -36,32 +33,6 @@ import java.io.Serializable;
  * @since 1.0
  * @see   Serializable
  */
-@CodeReviews(
-    reviews={
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2008-02-08",
-            changesNeeded=false,
-            comments={
-                "Added some calls to close() after Streams were done.",
-                "Minor cosmetic changes.",
-                "Otherwise, looks fine."
-            }
-        ),
-        @CodeReview(
-            reviewer="Jonathan McClain",
-            date="2006-05-11",
-            changesNeeded=true,
-            comments="A few undocumented behaviors, and one bug.",
-            response=@CodeReviewResponse(
-                respondent="Justin Basilico",
-                date="2006-05-16",
-                comments="Bug fixed.",
-                moreChangesNeeded=false
-            )
-        )
-    }
-)
 public class ObjectSerializationHandler
 {
 

@@ -14,8 +14,6 @@
 
 package gov.sandia.cognition.math.matrix;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviews;
 import gov.sandia.cognition.math.ComplexNumber;
 import gov.sandia.cognition.math.Ring;
 import java.text.NumberFormat;
@@ -27,25 +25,6 @@ import java.util.List;
  * @author Kevin R. Dixon
  * @since 1.0
  */
-@CodeReviews(
-    reviews={
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2008-02-26",
-            changesNeeded=false,
-            comments={
-                "Minor changes to the formatting",
-                "Otherwise, looks good."
-            }
-        ),
-        @CodeReview(
-            reviewer="Jonathan McClain",
-            date="2006-05-16",
-            changesNeeded=false,
-            comments="Interface looks ok. Made a few minor changes."
-        )
-    }
-)
 public interface Matrix
     extends java.lang.Iterable<MatrixEntry>, Ring<Matrix>, Vectorizable
 {

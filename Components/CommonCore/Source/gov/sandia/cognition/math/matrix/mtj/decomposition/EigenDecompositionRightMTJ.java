@@ -14,9 +14,6 @@
 
 package gov.sandia.cognition.math.matrix.mtj.decomposition;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviewResponse;
-import gov.sandia.cognition.annotation.CodeReviews;
 import gov.sandia.cognition.math.ComplexNumber;
 import gov.sandia.cognition.math.matrix.decomposition.AbstractEigenDecomposition;
 import gov.sandia.cognition.math.OperationNotConvergedException;
@@ -32,32 +29,6 @@ import no.uib.cipr.matrix.EVD;
  * @author Kevin R. Dixon
  * @since  1.0
  */
-@CodeReviews(
-    reviews={
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2008-12-02",
-            changesNeeded=false,
-            comments={
-                "Moved previous code review to annotation.",
-                "Otherwise, class looks fine."
-            }
-        )
-        ,
-        @CodeReview(
-            reviewer="Justin Basilico",
-            date="2006-07-27",
-            changesNeeded=true,
-            comments="The constructor should be changed to a static method because it involves significant computation.",
-            response=@CodeReviewResponse(
-                respondent="Kevin R. Dixon",
-                date="2007-11-25",
-                moreChangesNeeded=false,
-                comments="Added static create() method, made constructor private"
-            )
-        )
-    }
-)
 public class EigenDecompositionRightMTJ
     extends AbstractEigenDecomposition
 {

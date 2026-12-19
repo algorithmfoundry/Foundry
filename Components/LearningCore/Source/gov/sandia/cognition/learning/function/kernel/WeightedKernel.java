@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.learning.function.kernel;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.util.ObjectUtil;
 import gov.sandia.cognition.util.Weighted;
 
@@ -26,16 +25,6 @@ import gov.sandia.cognition.util.Weighted;
  * @author Justin Basilico
  * @since  2.0
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2009-07-08",
-    changesNeeded=false,
-    comments={
-        "Made clone call super.clone.",
-        "Now implements Weighted interface.",
-        "Looks fine otherwise."
-    }
-)
 public class WeightedKernel<InputType>
     extends DefaultKernelContainer<InputType>
     implements Kernel<InputType>, Weighted

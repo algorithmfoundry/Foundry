@@ -15,8 +15,6 @@
 package gov.sandia.cognition.statistics.distribution;
 
 import gov.sandia.cognition.algorithm.MeasurablePerformanceAlgorithm;
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviewResponse;
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.collection.CollectionUtil;
@@ -55,27 +53,6 @@ import java.util.Random;
  *
  * @author jdmorr
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2009-10-20",
-    changesNeeded=true,
-    comments={
-        "Fixed some missing javadoc.",
-        "General style fixes.",
-        "Added task to figure out a way to avoid storing weights in matrix.",
-        "Generally looks good.",
-        "Some argument checks need to be more complete"
-    },
-    response=@CodeReviewResponse(
-        date="2009-10-20",
-        respondent="Dan Morrow",
-        comments = {
-            "added additional test coverage",
-            "added more argument checks"
-        },
-        moreChangesNeeded=false
-    )
-)
 @PublicationReference(
     author = "Wikipedia",
     title = "Mixture Model",

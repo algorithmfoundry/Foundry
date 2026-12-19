@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.learning.function.cost;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.learning.algorithm.gradient.GradientDescendable;
 import gov.sandia.cognition.learning.data.DatasetUtil;
 import gov.sandia.cognition.learning.data.InputOutputPair;
@@ -32,12 +31,6 @@ import java.util.Collection;
  * @author Kevin R. Dixon
  * @since  1.0
  */
-@CodeReview(
-    reviewer="Justin Basilico",
-    date="2006-10-04",
-    changesNeeded=false,
-    comments="Minor documentaMtion changes."
-)
 public class MeanSquaredErrorCostFunction
     extends AbstractSupervisedCostFunction<Vector, Vector>
     implements DifferentiableCostFunction

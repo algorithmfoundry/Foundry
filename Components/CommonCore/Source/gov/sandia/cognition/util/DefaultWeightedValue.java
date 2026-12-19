@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.util;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import java.util.Comparator;
 
 /**
@@ -25,12 +24,6 @@ import java.util.Comparator;
  * @author  Justin Basilico
  * @since   3.0
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2007-11-25",
-    changesNeeded=false,
-    comments="Looks fine."
-)
 public class DefaultWeightedValue<ValueType>
     extends AbstractWeighted
     implements WeightedValue<ValueType>

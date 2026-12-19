@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.learning.algorithm.clustering.cluster;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import gov.sandia.cognition.util.ObjectUtil;
 import java.util.ArrayList;
@@ -30,12 +29,6 @@ import java.util.Collection;
  * @author Kevin R. Dixon
  * @since  1.0
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-07-22",
-    changesNeeded=false,
-    comments="Interface looks fine."
-)
 public class DefaultCluster<ClusterType>
     extends AbstractCloneableSerializable
     implements Cluster<ClusterType>

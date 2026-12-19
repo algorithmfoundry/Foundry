@@ -15,7 +15,6 @@
 package gov.sandia.cognition.learning.algorithm;
 
 import gov.sandia.cognition.algorithm.AbstractAnytimeAlgorithm;
-import gov.sandia.cognition.annotation.CodeReview;
 
 /**
  * The {@code AbstractAnytimeBatchLearner} abstract class 
@@ -52,15 +51,6 @@ import gov.sandia.cognition.annotation.CodeReview;
  * @author  Kevin R. Dixon
  * @since   2.0
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-07-22",
-    changesNeeded=false,
-    comments={
-        "Added some HTML formatting to the javadoc, removed useless javadoc.",
-        "Code looks fine."
-    }
-)
 public abstract class AbstractAnytimeBatchLearner<DataType, ResultType>
     extends AbstractAnytimeAlgorithm<ResultType>
     implements AnytimeBatchLearner<DataType,ResultType>

@@ -15,7 +15,6 @@
 package gov.sandia.cognition.learning.algorithm.perceptron;
 
 import gov.sandia.cognition.algorithm.MeasurablePerformanceAlgorithm;
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.learning.algorithm.AbstractAnytimeSupervisedBatchLearner;
@@ -39,16 +38,6 @@ import gov.sandia.cognition.util.NamedValue;
  * @author Justin Basilico
  * @since  2.0
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-07-23",
-    changesNeeded=false,
-    comments={
-        "Added PublicationReference to Wikiepedia article.",
-        "Minor changes to javadoc.",
-        "Looks fine."
-    }
-)
 @PublicationReference(
     author="Wikipedia",
     title="Perceptron Learning algorithm",

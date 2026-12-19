@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.evaluator;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import gov.sandia.cognition.util.ObjectUtil;
 import java.util.HashMap;
@@ -31,15 +30,6 @@ import java.util.Map;
  * @author  Justin Basilico
  * @since   3.0
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-12-02",
-    changesNeeded=false,
-    comments={
-        "Removed redundant claim to implement Serializable",
-        "Looks good."
-    }
-)
 public class ValueMapper<InputType, OutputType>
     extends AbstractCloneableSerializable
     implements Evaluator<InputType, OutputType>

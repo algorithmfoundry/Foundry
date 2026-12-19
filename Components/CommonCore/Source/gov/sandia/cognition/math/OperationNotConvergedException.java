@@ -14,8 +14,6 @@
 
 package gov.sandia.cognition.math;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviews;
 
 /**
  * The <code>OperationNotConvergedException</code> class is an exception that
@@ -25,22 +23,6 @@ import gov.sandia.cognition.annotation.CodeReviews;
  * @author Kevin R. Dixon
  * @since  1.0
  */
-@CodeReviews(
-    reviews={
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2008-02-26",
-            changesNeeded=false,
-            comments="Looks good."
-        ),    
-        @CodeReview(
-            reviewer="Justin Basilico",
-            date="2006-04-25",
-            changesNeeded=false,
-            comments="Updated missing documentation."
-        )
-    }
-)
 public class OperationNotConvergedException
     extends RuntimeException
 {

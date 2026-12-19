@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.algorithm;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.util.NamedValue;
 
 /**
@@ -28,15 +27,6 @@ import gov.sandia.cognition.util.NamedValue;
  * @since   2.1
  * @see     IterativeAlgorithm
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-12-02",
-    changesNeeded=false,
-    comments={
-        "I do wonder if we should return a Collection of NamedValues here.",
-        "Otherwise, looks good."
-    }
-)
 public interface MeasurablePerformanceAlgorithm
 {
 

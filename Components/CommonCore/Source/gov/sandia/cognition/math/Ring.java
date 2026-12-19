@@ -13,8 +13,6 @@
  */
 package gov.sandia.cognition.math;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviews;
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.util.CloneableSerializable;
@@ -28,22 +26,6 @@ import gov.sandia.cognition.util.CloneableSerializable;
  * @author Kevin R. Dixon
  * @since  1.0
  */
-@CodeReviews(
-    reviews={
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2008-02-26",
-            changesNeeded=false,
-            comments="Looks good."
-        ),
-        @CodeReview(
-            reviewer="Justin Basilico",
-            date="2006-04-25",
-            changesNeeded=false,
-            comments="Interface definition looks good. Edited the spacing of some of the elements."
-        )
-    }
-)
 @PublicationReference(
     author="Wikipedia",
     title="Ring (mathematics)",

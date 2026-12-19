@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.learning.algorithm.clustering.cluster;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.statistics.distribution.MultivariateGaussian;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
@@ -28,15 +27,6 @@ import java.util.Collection;
  * @author Justin Basilico
  * @since 1.0
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-07-22",
-    changesNeeded=false,
-    comments={
-        "Created default constructor.",
-        "Otherwise code looks fine."
-    }
-)
 public class GaussianClusterCreator
     extends AbstractCloneableSerializable
     implements ClusterCreator<GaussianCluster,Vector>

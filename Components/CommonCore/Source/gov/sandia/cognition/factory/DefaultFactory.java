@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.factory;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import java.lang.reflect.Modifier;
 
@@ -28,15 +27,6 @@ import java.lang.reflect.Modifier;
  * @author  Justin Basilico
  * @since   2.1
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-12-02",
-    changesNeeded=false,
-    comments={
-        "I just don't think this class will be useful.",
-        "However, the implementation is great... if anybody ever finds it useful."
-    }
-)
 public class DefaultFactory<CreatedType>
     extends AbstractCloneableSerializable
     implements Factory<CreatedType>

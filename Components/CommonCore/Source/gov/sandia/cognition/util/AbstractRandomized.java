@@ -14,8 +14,6 @@
 
 package gov.sandia.cognition.util;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviews;
 import java.util.Random;
 
 /**
@@ -26,27 +24,6 @@ import java.util.Random;
  * @author Justin Basilico
  * @since  2.0
  */
-@CodeReviews(
-    reviews={
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2008-10-02",
-            changesNeeded=false,
-            comments={
-                "Cleaned up javadoc.",
-                "Moved previous code review to CodeReview annotation.",
-                "Otherwise, looks fine."
-            }
-        )
-        ,
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2007-11-25",
-            changesNeeded=false,
-            comments="Looks fine."
-        )
-    }
-)
 public abstract class AbstractRandomized
     extends AbstractCloneableSerializable
     implements Randomized

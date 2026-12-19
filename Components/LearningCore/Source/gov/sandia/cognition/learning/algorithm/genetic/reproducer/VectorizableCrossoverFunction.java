@@ -14,8 +14,6 @@
 
 package gov.sandia.cognition.learning.algorithm.genetic.reproducer;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviews;
 import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.util.AbstractRandomized;
@@ -30,30 +28,6 @@ import java.util.Random;
  * @author Jonathan McClain
  * @since 1.0
  */
-@CodeReviews(
-    reviews={
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2008-07-23",
-            changesNeeded=false,
-            comments={
-                "Now extends AbstractRandomized.",
-                "Moved previous code review as CodeReview annotation",
-                "Looks fine."
-            }
-        )
-        ,
-        @CodeReview(
-            reviewer="Justin Basilico",
-            date="2006-10-04",
-            changesNeeded=false,
-            comments={
-                "Restructured the code to get rid of some extra copying.",
-                "Added the Random object as part of the constructor instead of creating it each time inside the reproduction loop."
-            }
-        )
-    }
-)
 public class VectorizableCrossoverFunction
     extends AbstractRandomized
     implements CrossoverFunction<Vectorizable>

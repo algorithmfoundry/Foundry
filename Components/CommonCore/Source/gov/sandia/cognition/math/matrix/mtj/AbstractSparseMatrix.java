@@ -14,26 +14,28 @@
 
 package gov.sandia.cognition.math.matrix.mtj;
 
-import gov.sandia.cognition.annotation.CodeReview;
+import gov.sandia.cognition.collection.ArrayUtil;
 import gov.sandia.cognition.math.OperationNotConvergedException;
 import gov.sandia.cognition.math.matrix.MatrixEntry;
 import java.text.NumberFormat;
+import java.util.Arrays;
 import no.uib.cipr.matrix.sparse.QMR;
 
 /**
  * Implements some generic operations that any sparse-matrix representation
  * must do.
+ * <p>
+ * Products with a sparse matrix or vector use its stored entries, including
+ * any stored zeros, and never its entries that are not stored. A dense matrix
+ * or vector stores every element. So a stored zero times NaN gives NaN, while
+ * an entry that is not stored gives no term at all, whichever way the
+ * matrices are stored. Results store only their nonzero entries. Use
+ * compact() to remove stored zeros.
  *
  * @author Kevin R. Dixon
  * @since  1.0
  *
  */
-@CodeReview(
-    reviewer="Jonathan McClain",
-    date="2006-05-19",
-    changesNeeded=false,
-    comments="Looks fine."
-)
 public abstract class AbstractSparseMatrix
     extends AbstractMTJMatrix
 {
@@ -54,12 +56,273 @@ public abstract class AbstractSparseMatrix
      */
     public abstract void compact();
 
+    /**
+     * Multiplies sparse vectors the way a sparse matrix multiply needs:
+     * result i is the sum, over the stored entries (k, a) of outer vector i,
+     * of a times inner vector k. Only stored entries are visited, and only
+     * nonzero sums are stored. For C = A * B with row vectors, the outer
+     * vectors are the rows of A, the inner vectors are the rows of B, and the
+     * results are the rows of C. With column vectors, the outer vectors are
+     * the columns of B, the inner vectors are the columns of A, and the
+     * results are the columns of C.
+     *
+     * @param   outer
+     *      The vectors whose entries say which inner vectors to add up, and
+     *      with what weights.
+     * @param   inner
+     *      The vectors to add up. Their dimensionality must be resultSize.
+     * @param   resultSize
+     *      The dimensionality of the result vectors.
+     * @return
+     *      One result vector for each outer vector.
+     */
+    protected static no.uib.cipr.matrix.sparse.SparseVector[]
+        sparseVectorProducts(
+        final no.uib.cipr.matrix.sparse.SparseVector[] outer,
+        final no.uib.cipr.matrix.sparse.SparseVector[] inner,
+        final int resultSize)
+    {
+        long innerEntries = 0;
+        for (final no.uib.cipr.matrix.sparse.SparseVector vector : inner)
+        {
+            innerEntries += vector.getUsed();
+        }
+
+        // Each result is summed into an array as long as the result vector
+        // when scanning that array costs no more than sorting: sorting the
+        // indices the result uses and looking each value up again both take
+        // about log2(work) steps for each of the work's inner entries. The
+        // array is used only when it is no longer than the entries the inner
+        // vectors store, so its memory follows the input, whatever the order
+        // of the results. Otherwise the result sorts, so its time and memory
+        // follow its work instead of its size.
+        final no.uib.cipr.matrix.sparse.SparseVector[] result =
+            new no.uib.cipr.matrix.sparse.SparseVector[outer.length];
+        double[] sums = null;
+        int[] buffer = null;
+        for (int i = 0; i < outer.length; i++)
+        {
+            final long work = workOf(outer[i], inner);
+            final int levels = Long.SIZE - Long.numberOfLeadingZeros(work);
+            final long sortCost = work * levels;
+            final long lookupCost = work * levels;
+            if (sortCost + lookupCost >= resultSize
+                && resultSize <= innerEntries)
+            {
+                if (sums == null)
+                {
+                    sums = new double[resultSize];
+                }
+                result[i] = accumulateInArray(outer[i], inner, sums);
+            }
+            else
+            {
+                if (buffer == null || buffer.length < work)
+                {
+                    buffer = new int[(int) work];
+                }
+                result[i] = accumulateBySorting(
+                    outer[i], inner, resultSize, buffer);
+            }
+        }
+        return result;
+    }
+
+    /**
+     * Counts the inner entries one sparse product visits.
+     *
+     * @param   outer
+     *      The vector whose entries say which inner vectors to add up.
+     * @param   inner
+     *      The vectors to add up.
+     * @return
+     *      The number of entries the chosen inner vectors store.
+     */
+    private static long workOf(
+        final no.uib.cipr.matrix.sparse.SparseVector outer,
+        final no.uib.cipr.matrix.sparse.SparseVector[] inner)
+    {
+        final int[] indices = outer.getRawIndex();
+        long result = 0;
+        for (int p = 0; p < outer.getUsed(); p++)
+        {
+            result += inner[indices[p]].getUsed();
+        }
+        return result;
+    }
+
+    /**
+     * Adds up sparse vectors with weights: the result is the sum, over p, of
+     * weights[p] times vectors[p], storing only nonzero sums.
+     *
+     * @param   weights
+     *      The weights. They are not changed, and the result does not share
+     *      this array.
+     * @param   vectors
+     *      The vectors to add up, one for each weight. Their dimensionality
+     *      must be size.
+     * @param   size
+     *      The dimensionality of the result.
+     * @return
+     *      The weighted sum.
+     */
+    protected static no.uib.cipr.matrix.sparse.SparseVector weightedSum(
+        final double[] weights,
+        final no.uib.cipr.matrix.sparse.SparseVector[] vectors,
+        final int size)
+    {
+        final int[] positions = ArrayUtil.createRange(weights.length);
+        final no.uib.cipr.matrix.sparse.SparseVector outer =
+            new no.uib.cipr.matrix.sparse.SparseVector(
+                positions.length, positions, weights, false);
+        return sparseVectorProducts(
+            new no.uib.cipr.matrix.sparse.SparseVector[] { outer }, vectors,
+            size)[0];
+    }
+
+    /**
+     * Computes one sparse product, as sparseVectorProducts describes, by
+     * summing into an array as long as the result vector.
+     *
+     * @param   outer
+     *      The vector whose entries say which inner vectors to add up.
+     * @param   inner
+     *      The vectors to add up.
+     * @param   sums
+     *      The sums, all zero, as long as the result vector. They are zero
+     *      again when this returns.
+     * @return
+     *      The result vector.
+     */
+    private static no.uib.cipr.matrix.sparse.SparseVector accumulateInArray(
+        final no.uib.cipr.matrix.sparse.SparseVector outer,
+        final no.uib.cipr.matrix.sparse.SparseVector[] inner,
+        final double[] sums)
+    {
+        final int[] indices = outer.getRawIndex();
+        final double[] values = outer.getRawData();
+        for (int p = 0; p < outer.getUsed(); p++)
+        {
+            SparseVector.scaledPlusInto(values[p], inner[indices[p]], sums);
+        }
+        final no.uib.cipr.matrix.sparse.SparseVector result =
+            SparseVectorFactoryMTJ.INSTANCE.copyArray(sums)
+                .getInternalVector();
+        Arrays.fill(sums, 0.0);
+        return result;
+    }
+
+    /**
+     * Computes one sparse product, as sparseVectorProducts describes, by
+     * sorting the indices the result vector uses and adding the values in.
+     *
+     * @param   outer
+     *      The vector whose entries say which inner vectors to add up.
+     * @param   inner
+     *      The vectors to add up.
+     * @param   resultSize
+     *      The dimensionality of the result vector.
+     * @param   buffer
+     *      Space for the indices the result uses, at least as long as the
+     *      number of inner entries this result visits.
+     * @return
+     *      The result vector.
+     */
+    private static no.uib.cipr.matrix.sparse.SparseVector accumulateBySorting(
+        final no.uib.cipr.matrix.sparse.SparseVector outer,
+        final no.uib.cipr.matrix.sparse.SparseVector[] inner,
+        final int resultSize,
+        final int[] buffer)
+    {
+        final int[] outerIndices = outer.getRawIndex();
+        final double[] outerValues = outer.getRawData();
+        final int outerUsed = outer.getUsed();
+        int count = 0;
+        for (int p = 0; p < outerUsed; p++)
+        {
+            final no.uib.cipr.matrix.sparse.SparseVector vector =
+                inner[outerIndices[p]];
+            System.arraycopy(vector.getRawIndex(), 0, buffer, count,
+                vector.getUsed());
+            count += vector.getUsed();
+        }
+
+        // Sort the indices and remove the repeats.
+        Arrays.sort(buffer, 0, count);
+        int unique = 0;
+        for (int t = 0; t < count; t++)
+        {
+            if (unique == 0 || buffer[t] != buffer[unique - 1])
+            {
+                buffer[unique] = buffer[t];
+                unique++;
+            }
+        }
+        final int[] resultIndices = Arrays.copyOf(buffer, unique);
+        final double[] resultValues = new double[unique];
+        for (int p = 0; p < outerUsed; p++)
+        {
+            final double weight = outerValues[p];
+            final no.uib.cipr.matrix.sparse.SparseVector vector =
+                inner[outerIndices[p]];
+            final int[] indices = vector.getRawIndex();
+            final double[] values = vector.getRawData();
+            final int used = vector.getUsed();
+            int from = 0;
+            for (int q = 0; q < used; q++)
+            {
+                // A vector's indices increase, so each search can start after
+                // the last one found.
+                final int position = Arrays.binarySearch(
+                    resultIndices, from, unique, indices[q]);
+                resultValues[position] += weight * values[q];
+                from = position + 1;
+            }
+        }
+
+        return SparseVector.wrapAndCompact(
+            resultSize, resultIndices, resultValues);
+    }
+
+    /**
+     * Copies every stored entry of one MTJ matrix into another, including
+     * stored zeros, which MTJ's own copying leaves out.
+     *
+     * @param   source
+     *      The matrix to copy from.
+     * @param   target
+     *      The empty matrix to copy into, with the same dimensions.
+     */
+    protected static void copyStoredEntries(
+        final no.uib.cipr.matrix.Matrix source,
+        final no.uib.cipr.matrix.Matrix target)
+    {
+        for (final no.uib.cipr.matrix.MatrixEntry entry : source)
+        {
+            target.set(entry.row(), entry.column(), entry.get());
+        }
+    }
+
+    /**
+     * Multiplies this sparse matrix by a vector. The product stores only its
+     * nonzero elements. SparseRowMatrix and SparseColumnMatrix override this
+     * with faster versions. This one uses MTJ's general multiply and then
+     * removes the zeros it stores.
+     *
+     * @param   vector
+     *      The vector to multiply by. Its dimensionality must be the number of
+     *      columns of this matrix.
+     * @return
+     *      The product of this matrix and the vector.
+     */
+    @Override
     public SparseVector times(
         final AbstractMTJVector vector )
     {
-        SparseVector answer = new SparseVector( this.getNumRows() );
-        this.timesInto( vector, answer );
-        return answer;
+        final SparseVector result = new SparseVector( this.getNumRows() );
+        this.timesInto( vector, result );
+        result.compact();
+        return result;
     }
 
     @Override

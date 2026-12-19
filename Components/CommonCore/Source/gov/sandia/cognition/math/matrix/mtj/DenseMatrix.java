@@ -14,8 +14,6 @@
 
 package gov.sandia.cognition.math.matrix.mtj;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviewResponse;
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.math.MathUtil;
@@ -45,18 +43,6 @@ import java.text.NumberFormat;
  * @since  1.0
  *
  */
-@CodeReview(
-    reviewer="Jonathan McClain",
-    date="2006-05-19",
-    changesNeeded=true,
-    comments="Comments indicated with / / / ",
-    response=@CodeReviewResponse(
-        respondent="Kevin R. Dixon",
-        date="2006-05-22",
-        moreChangesNeeded=false,
-        comments="Fixed comments for writeObject and readObject"
-    )
-)
 @PublicationReference(
     author="Bjorn-Ove Heimsund",
     title="Matrix Toolkits for Java DenseMatrix",
@@ -150,6 +136,12 @@ public class DenseMatrix
     {
         return (DenseMatrix) super.clone();
     }
+
+    @Override
+    public no.uib.cipr.matrix.DenseMatrix getInternalMatrix()
+    {
+        return (no.uib.cipr.matrix.DenseMatrix) super.getInternalMatrix();
+    }
     
     public DenseMatrix times(
         final AbstractMTJMatrix matrix )
@@ -158,18 +150,69 @@ public class DenseMatrix
         int returnRows = this.getNumRows();
         int returnColumns = matrix.getNumColumns();
 
-        DenseMatrix retval = new DenseMatrix( returnRows, returnColumns );
-        this.timesInto( matrix, retval );
-        return retval;
+        DenseMatrix result = new DenseMatrix( returnRows, returnColumns );
+        if (matrix instanceof AbstractSparseMatrix)
+        {
+            // MTJ's general multiply visits every entry of a sparse matrix.
+            // Instead, for each stored entry (k, j, value) of the sparse
+            // matrix, add value times column k of this matrix to column j of
+            // the result. Dense matrices store their columns one after
+            // another.
+            this.assertMultiplicationDimensions( matrix );
+            final double[] data = this.getInternalMatrix().getData();
+            final double[] resultData = result.getInternalMatrix().getData();
+            for (final no.uib.cipr.matrix.MatrixEntry entry
+                : matrix.getInternalMatrix())
+            {
+                final double value = entry.get();
+                final int offset = entry.row() * returnRows;
+                final int resultOffset = entry.column() * returnRows;
+                for (int i = 0; i < returnRows; i++)
+                {
+                    resultData[resultOffset + i] += value * data[offset + i];
+                }
+            }
+        }
+        else
+        {
+            this.timesInto( matrix, result );
+        }
+        return result;
 
     }
 
     public DenseVector times(
         final AbstractMTJVector vector )
     {
-        DenseVector answer = new DenseVector( this.getNumRows() );
-        this.timesInto( vector, answer );
-        return answer;
+        DenseVector result = new DenseVector( this.getNumRows() );
+        if (vector instanceof SparseVector)
+        {
+            // MTJ's general multiply looks up every element of a sparse
+            // vector. Instead, add each stored element times its column.
+            vector.assertDimensionalityEquals( this.getNumColumns() );
+            final no.uib.cipr.matrix.sparse.SparseVector sparse =
+                ((SparseVector) vector).getInternalVector();
+            final int[] indices = sparse.getRawIndex();
+            final double[] values = sparse.getRawData();
+            final int used = sparse.getUsed();
+            final double[] data = this.getInternalMatrix().getData();
+            final double[] resultData = result.getArray();
+            final int rowCount = this.getNumRows();
+            for (int p = 0; p < used; p++)
+            {
+                final double value = values[p];
+                final int offset = indices[p] * rowCount;
+                for (int i = 0; i < rowCount; i++)
+                {
+                    resultData[i] += value * data[offset + i];
+                }
+            }
+        }
+        else
+        {
+            this.timesInto( vector, result );
+        }
+        return result;
     }
 
     /**

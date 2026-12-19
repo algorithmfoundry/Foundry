@@ -14,23 +14,12 @@
 
 package gov.sandia.cognition.math;
 
-import gov.sandia.cognition.annotation.CodeReview;
 
 /**
  * A differentiable univariate scalar function
  * @author Kevin R. Dixon
  * @since 2.0
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-02-12",
-    changesNeeded=false,
-    comments={
-        "Added differentiate(double) method.",
-        "Created AbstractDifferentiableUnivariateScalarFunction as a partial implementation.",
-        "Otherwise, interface is fine."
-    }
-)
 public interface DifferentiableUnivariateScalarFunction
     extends UnivariateScalarFunction,
     DifferentiableEvaluator<Double, Double, Double>

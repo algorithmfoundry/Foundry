@@ -14,8 +14,6 @@
 
 package gov.sandia.cognition.math.matrix.mtj.decomposition;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviewResponse;
 import gov.sandia.cognition.math.matrix.decomposition.AbstractSingularValueDecomposition;
 import gov.sandia.cognition.math.OperationNotConvergedException;
 import gov.sandia.cognition.math.matrix.Matrix;
@@ -28,18 +26,6 @@ import gov.sandia.cognition.math.matrix.mtj.DenseMatrixFactoryMTJ;
  * @author Kevin R. Dixon
  * @since  1.0
  */
-@CodeReview(
-    reviewer="Justin Basilico",
-    date="2006-07-27",
-    changesNeeded=true,
-    comments="The constructor should be changed to a static method because it involves significant computation.",
-    response=@CodeReviewResponse(
-        respondent="Kevin R. Dixon",
-        date="2007-11-25",
-        moreChangesNeeded=false,
-        comments="Added static create() method, made constructor private"
-    )
-)
 public class SingularValueDecompositionMTJ
     extends AbstractSingularValueDecomposition
 {

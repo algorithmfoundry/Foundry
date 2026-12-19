@@ -14,8 +14,6 @@
 
 package gov.sandia.cognition.collection;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviews;
 import java.io.Serializable;
 import java.util.AbstractCollection;
 import java.util.ArrayList;
@@ -32,31 +30,6 @@ import java.util.List;
  * @author Justin Basilico
  * @since 1.0
  */
-@CodeReviews(
-    reviews =
-    {
-        @CodeReview(
-            reviewer = "Kevin R. Dixon",
-            date = "2008-02-08",
-            changesNeeded = false,
-            comments = "Looks fine."
-        )
-        ,
-        @CodeReview(
-            reviewer = "Kevin R. Dixon",
-            date = "2007-12-10",
-            changesNeeded = false,
-            comments = "Minor updates to the javadoc."
-        )
-        ,
-        @CodeReview(
-            reviewer = "Kevin R. Dixon",
-            date = "2006-07-18",
-            changesNeeded = false,
-            comments = "Looks fine."
-        )
-    }
-)
 public class DefaultMultiCollection<EntryType>
     extends AbstractCollection<EntryType>
     implements Serializable, MultiCollection<EntryType>

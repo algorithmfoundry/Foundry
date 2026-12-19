@@ -14,8 +14,6 @@
 
 package gov.sandia.cognition.learning.algorithm.minimization.line;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviews;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import gov.sandia.cognition.util.ObjectUtil;
 
@@ -26,27 +24,6 @@ import gov.sandia.cognition.util.ObjectUtil;
  * @author Kevin R. Dixon
  * @since  1.0
  */
-@CodeReviews(
-    reviews={
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2009-07-06",
-            changesNeeded=false,
-            comments={
-                "Made clone() call super.clone().",
-                "Fixed the brittleness in the copy constructor.",
-                "Looks fine."
-            }
-        )
-        ,
-        @CodeReview(
-            reviewer="Justin Basilico",
-            date="2006-10-05",
-            changesNeeded=false,
-            comments="Class looks fine. Compared against the code it is based on from Numerical Recipies in C and it looks fine."
-        )
-    }
-)
 public class LineBracket
     extends AbstractCloneableSerializable
 {

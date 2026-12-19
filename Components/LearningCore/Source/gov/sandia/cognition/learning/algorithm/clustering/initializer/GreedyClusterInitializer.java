@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.learning.algorithm.clustering.initializer;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.learning.algorithm.clustering.cluster.Cluster;
 import gov.sandia.cognition.learning.algorithm.clustering.cluster.ClusterCreator;
 import gov.sandia.cognition.math.DivergenceFunction;
@@ -37,16 +36,6 @@ import java.util.Random;
  * @author  Kevin R. Dixon
  * @since   1.0
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-07-23",
-    changesNeeded=false,
-    comments={
-        "Now extends AbstractRandomized",
-        "Cleaned up javadoc a little bit with code annotations.",
-        "Otherwise, looks fine."
-    }
-)
 public class GreedyClusterInitializer<ClusterType extends Cluster<DataType>, DataType>
     extends AbstractMinDistanceFixedClusterInitializer<ClusterType, DataType>
 {

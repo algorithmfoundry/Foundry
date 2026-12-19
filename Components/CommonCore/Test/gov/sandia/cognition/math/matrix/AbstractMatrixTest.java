@@ -14,8 +14,6 @@
 
 package gov.sandia.cognition.math.matrix;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviewResponse;
 import gov.sandia.cognition.math.matrix.mtj.DenseMatrix;
 import gov.sandia.cognition.math.matrix.mtj.DenseMatrixFactoryMTJ;
 import gov.sandia.cognition.math.matrix.mtj.SparseMatrixFactoryMTJ;
@@ -29,22 +27,6 @@ import java.util.Random;
  * @author Kevin R. Dixon
  * @since 1.0
  */
-@CodeReview(
-    reviewer="Jonathan McClain",
-    changesNeeded=true,
-    date="2006-05-17",
-    comments={
-        "Added proper header file.",
-        "Added some documentation.",
-        "Notes marked with  \"///\"."
-    },
-    response=@CodeReviewResponse(
-        respondent="Kevin R Dixon",
-        date="2006-05-18",
-        comments="Added comment describing the questionable test.",
-        moreChangesNeeded=false
-    )
-)
 public class AbstractMatrixTest
     extends MatrixTestHarness
 {

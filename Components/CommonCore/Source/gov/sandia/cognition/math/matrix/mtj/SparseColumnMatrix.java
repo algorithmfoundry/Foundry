@@ -14,13 +14,13 @@
 
 package gov.sandia.cognition.math.matrix.mtj;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixEntry;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.util.Arrays;
 import no.uib.cipr.matrix.sparse.FlexCompColMatrix;
 
 /**
@@ -31,12 +31,6 @@ import no.uib.cipr.matrix.sparse.FlexCompColMatrix;
  * @author Kevin R. Dixon
  * @since  1.0
  */
-@CodeReview(
-    reviewer="Justin Basilico",
-    date="2006-07-27",
-    changesNeeded=false,
-    comments="Looks good."
-)
 public class SparseColumnMatrix
     extends AbstractSparseMatrix
 {
@@ -118,15 +112,137 @@ public class SparseColumnMatrix
     public SparseColumnMatrix times(
         final AbstractMTJMatrix matrix )
     {
-        int returnRows = this.getNumRows();
-        int returnColumns = matrix.getNumColumns();
+        this.assertMultiplicationDimensions( matrix );
+        final SparseColumnMatrix result = new SparseColumnMatrix(
+            this.getNumRows(), matrix.getNumColumns() );
+        if (matrix instanceof AbstractSparseMatrix)
+        {
+            // Multiply column by column, visiting only the stored entries. A
+            // matrix stored by row is copied by column first.
+            SparseColumnMatrix right;
+            if (matrix instanceof SparseColumnMatrix)
+            {
+                right = (SparseColumnMatrix) matrix;
+            }
+            else
+            {
+                right = new SparseColumnMatrix(
+                    matrix.getNumRows(), matrix.getNumColumns() );
+                copyStoredEntries( matrix.getInternalMatrix(),
+                    right.getInternalMatrix() );
+            }
+            final no.uib.cipr.matrix.sparse.SparseVector[] columns =
+                sparseVectorProducts( right.getInternalColumns(),
+                    this.getInternalColumns(), result.getNumRows() );
+            for (int j = 0; j < columns.length; j++)
+            {
+                result.getInternalMatrix().setColumn( j, columns[j] );
+            }
+        }
+        else if (matrix instanceof DenseMatrix)
+        {
+            // Column j of the product is the sum, over the elements d of
+            // column j of the dense matrix, of d times the matching column of
+            // this matrix. One array is reused for each column's product.
+            final double[] data =
+                ((DenseMatrix) matrix).getInternalMatrix().getData();
+            final no.uib.cipr.matrix.sparse.SparseVector[] columns =
+                this.getInternalColumns();
+            final double[] columnProduct = new double[result.getNumRows()];
+            for (int j = 0; j < result.getNumColumns(); j++)
+            {
+                Arrays.fill( columnProduct, 0.0 );
+                for (int k = 0; k < columns.length; k++)
+                {
+                    // The dense matrix stores its columns one after another.
+                    // Every element is stored, so zeros take part too.
+                    final double weight = data[j * columns.length + k];
+                    SparseVector.scaledPlusInto(
+                        weight, columns[k], columnProduct );
+                }
+                result.getInternalMatrix().setColumn( j,
+                    SparseVectorFactoryMTJ.INSTANCE.copyArray(
+                        columnProduct ).getInternalVector() );
+            }
+        }
+        else
+        {
+            // The general multiply stores every result entry, zeros included,
+            // so remove the zeros.
+            this.getInternalMatrix().mult( matrix.getInternalMatrix(),
+                result.getInternalMatrix() );
+            result.compact();
+        }
+        return result;
+    }
 
-        SparseColumnMatrix result =
-            new SparseColumnMatrix( returnRows, returnColumns );
+    @Override
+    public SparseVector times(
+        final AbstractMTJVector vector )
+    {
+        // The product is the sum, over the stored elements x of the vector,
+        // of x times the matching column. A sparse vector needs only its own
+        // columns; a dense vector stores every element.
+        vector.assertDimensionalityEquals( this.getNumColumns() );
+        if (vector instanceof SparseVector)
+        {
+            final no.uib.cipr.matrix.sparse.SparseVector sparse =
+                ((SparseVector) vector).getInternalVector();
+            return new SparseVector( weightedSum(
+                Arrays.copyOf( sparse.getRawData(), sparse.getUsed() ),
+                this.getInternalColumnsStoredBy( sparse ),
+                this.getNumRows() ) );
+        }
+        else
+        {
+            return new SparseVector( weightedSum(
+                vector instanceof DenseVector
+                    ? ((DenseVector) vector).getArray() : vector.toArray(),
+                this.getInternalColumns(), this.getNumRows() ) );
+        }
+    }
 
-        this.getInternalMatrix().mult( matrix.getInternalMatrix(),
-            result.getInternalMatrix() );
+    /**
+     * Gets the MTJ vectors that store the columns of this matrix. They are
+     * not copies, so changing one changes this matrix, but the array that
+     * holds them is new, so replacing an element of it does not.
+     *
+     * @return
+     *      The columns of this matrix.
+     */
+    protected no.uib.cipr.matrix.sparse.SparseVector[] getInternalColumns()
+    {
+        final no.uib.cipr.matrix.sparse.SparseVector[] columns =
+            new no.uib.cipr.matrix.sparse.SparseVector[this.getNumColumns()];
+        for (int i = 0; i < columns.length; i++)
+        {
+            columns[i] = this.getInternalMatrix().getColumn( i );
+        }
+        return columns;
+    }
 
+    /**
+     * Gets the MTJ vectors that store the columns of this matrix at the
+     * indices a sparse vector stores, in the same order. Like
+     * getInternalColumns, they are not copies, but the array that holds them
+     * is new.
+     *
+     * @param   selector
+     *      The sparse vector whose stored indices pick the columns.
+     * @return
+     *      The selected columns of this matrix.
+     */
+    protected no.uib.cipr.matrix.sparse.SparseVector[]
+        getInternalColumnsStoredBy(
+        final no.uib.cipr.matrix.sparse.SparseVector selector)
+    {
+        final int[] indices = selector.getRawIndex();
+        final no.uib.cipr.matrix.sparse.SparseVector[] result =
+            new no.uib.cipr.matrix.sparse.SparseVector[selector.getUsed()];
+        for (int p = 0; p < result.length; p++)
+        {
+            result[p] = this.getInternalMatrix().getColumn( indices[p] );
+        }
         return result;
     }
 

@@ -14,8 +14,6 @@
 
 package gov.sandia.cognition.util;
 
-import gov.sandia.cognition.annotation.CodeReviews;
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.collection.DefaultComparator;
 import java.io.Serializable;
 import java.util.Arrays;
@@ -25,26 +23,6 @@ import java.util.Arrays;
  * @author Kevin R. Dixon
  * @since 1.0
  */
-@CodeReviews(
-    reviews={
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2008-10-02",
-            changesNeeded=false,
-            comments="Looks fine."
-        )
-        ,
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2006-07-18",
-            changesNeeded=false,
-            comments={
-                "Added a couple comments.",
-                "Otherwise, looks fine."
-            }
-        )
-    }
-)
 public class ArrayIndexSorter
 {
     

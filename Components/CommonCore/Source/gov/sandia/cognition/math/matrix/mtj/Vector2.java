@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.math.matrix.mtj;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.Vector2D;
 
@@ -24,12 +23,6 @@ import gov.sandia.cognition.math.matrix.Vector2D;
  * @author Justin Basilico
  * @since 1.0
  */
-@CodeReview(
-    reviewer="Justin Basilico",
-    date="2006-07-26",
-    changesNeeded=false,
-    comments="Looks good."
-)
 public class Vector2
     extends DenseVector
     implements Vector2D

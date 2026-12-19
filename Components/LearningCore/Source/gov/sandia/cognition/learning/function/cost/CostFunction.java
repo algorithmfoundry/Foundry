@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.learning.function.cost;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.util.CloneableSerializable;
 import gov.sandia.cognition.evaluator.Evaluator;
 
@@ -34,12 +33,6 @@ import gov.sandia.cognition.evaluator.Evaluator;
  * @author Kevin R. Dixon
  * @since 1.0
  */
-@CodeReview(
-    reviewer="Justin Basilico",
-    date="2006-10-04",
-    changesNeeded=false,
-    comments="Interface looks fine."
-)
 public interface CostFunction<EvaluatedType, CostParametersType>
     extends Evaluator<EvaluatedType, Double>,
     CloneableSerializable

@@ -14,8 +14,6 @@
 
 package gov.sandia.cognition.util;
 
-import gov.sandia.cognition.annotation.CodeReviews;
-import gov.sandia.cognition.annotation.CodeReview;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Iterator;
@@ -31,33 +29,6 @@ import java.util.Iterator;
  * @author  Justin Basilico
  * @since   2.0
  */
-@CodeReviews(
-    reviews={
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2008-10-02",
-            changesNeeded=false,
-            comments={
-                "Moved previous code reviews to CodeReview annotations.",
-                "Otherwise, still looks fine."
-            }
-        )
-        ,
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2007-11-25",
-            changesNeeded=false,
-            comments="Still looks fine."
-        )
-        ,
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2006-07-18",
-            changesNeeded=false,
-            comments="Looks fine."
-        )
-    }
-)
 public class DefaultPair<FirstType, SecondType>
     extends AbstractCloneableSerializable
     implements Pair<FirstType, SecondType>

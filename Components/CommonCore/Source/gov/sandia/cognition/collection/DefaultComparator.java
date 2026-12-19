@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.collection;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import java.util.Comparator;
 
@@ -27,12 +26,6 @@ import java.util.Comparator;
  * @author  Justin Basilico
  * @since   2.1
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-12-02",
-    changesNeeded=false,
-    comments="Looks good."
-)
 public class DefaultComparator<T extends Comparable<? super T>>
     extends AbstractCloneableSerializable
     implements Comparator<T>

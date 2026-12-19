@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.statistics.distribution;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.math.MultivariateStatisticsUtil;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.mtj.DenseMatrixFactoryMTJ;
@@ -35,15 +34,6 @@ import java.util.ArrayList;
  * @author Justin Basilico
  * @since 1.0
  */
-@CodeReview(
-    reviewer="Jonathan McClain",
-    date="2006-05-16",
-    changesNeeded=false,
-    comments={
-        "Fixed missing documentation.",
-        "Replace calls to MathAssert.assertFuzzyEquals with assertEquals(double, double, delta)."
-    }
-)
 public class MultivariateGaussianTest
     extends MultivariateClosedFormComputableDistributionTestHarness<Vector>
 {

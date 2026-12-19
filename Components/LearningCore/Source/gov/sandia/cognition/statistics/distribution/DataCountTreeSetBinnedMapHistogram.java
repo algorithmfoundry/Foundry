@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.statistics.distribution;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.statistics.method.TreeSetBinner;
 import java.util.Arrays;
 import java.util.Collection;
@@ -31,12 +30,6 @@ import java.util.Collection;
  * @author  Zachary Benz
  * @since   2.0
  */
-@CodeReview(
-    reviewer = "Justin Basilico",
-    date = "2009-05-29",
-    changesNeeded = false,
-    comments = "Cleaned up the formatting and javadoc."
-)
 public class DataCountTreeSetBinnedMapHistogram<ValueType extends Comparable<? super ValueType>>
     extends DefaultDataDistribution<ValueType>
 {

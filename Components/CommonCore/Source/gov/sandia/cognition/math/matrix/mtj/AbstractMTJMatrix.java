@@ -14,8 +14,6 @@
 
 package gov.sandia.cognition.math.matrix.mtj;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviewResponse;
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.annotation.SoftwareLicenseType;
@@ -43,21 +41,6 @@ import no.uib.cipr.matrix.MatrixSingularException;
  * @since  1.0
  *
  */
-@CodeReview(
-    reviewer="Jonathan McClain",
-    date="2006-05-18",
-    changesNeeded=true,
-    comments="Comments marked throughout the file with / / / on first column.",
-    response=@CodeReviewResponse(
-        respondent="Kevin R. Dixon",
-        date="2006-05-18",
-        moreChangesNeeded=false,
-        comments={
-            "Added an assertion to dotTimesEquals",
-            "Commented the private classes so that they're up to snuff."
-        }
-    )
-)
 @PublicationReference(
     author="Bjorn-Ove Heimsund",
     title="Matrix Toolkits for Java (MTJ)",

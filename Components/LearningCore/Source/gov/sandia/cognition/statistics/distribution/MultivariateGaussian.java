@@ -14,8 +14,6 @@
 
 package gov.sandia.cognition.statistics.distribution;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviewResponse;
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.math.ComplexNumber;
@@ -54,22 +52,6 @@ import java.util.Random;
  * @author Kevin R. Dixon
  * @since 1.0
  */
-@CodeReview(
-    reviewer = "Jonathan McClain",
-    date = "2006-05-15",
-    changesNeeded = true,
-    comments =
-    {
-        "A few minor changes needed.",
-        "Comments indicated with a / / / comment in the first column."
-    },
-    response = @CodeReviewResponse(
-        respondent = "Kevin R. Dixon",
-        date = "2006-05-15",
-        moreChangesNeeded = false,
-        comments = "Fixed."
-    )
-)
 @PublicationReference(
     author = "Wikipedia",
     title = "Multivariate normal distribution",

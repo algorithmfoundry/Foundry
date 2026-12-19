@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.collection;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import java.util.AbstractList;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -38,16 +37,6 @@ import java.util.RandomAccess;
  * @author Justin Basilico
  * @since  2.0
  */
-@CodeReview(
-    reviewer = "Kevin R. Dixon",
-    date = "2008-02-08",
-    changesNeeded = false,
-    comments =
-    {
-        "I'm impressed: iteration (foreach) works on this class.  I was ready to flunk this code review, but my unit test passes.",
-        "Looks fine."
-    }
-)
 public class RangeExcludedArrayList<E>
     extends AbstractList<E>
     implements RandomAccess, MultiCollection<E>

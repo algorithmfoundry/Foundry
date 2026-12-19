@@ -1,6 +1,20 @@
 This file contains the change log for the Cognitive Foundry.
 
 Changes since last release:
+  * General:
+    * Removed historical code review annotations from types; kept the annotation definitions for compatibility.
+    * Added the Graph component to the combined cognitive-foundry jar.
+  * Common:
+    * Upgraded XStream to 1.4.21. XML reading now allows only Foundry, MTJ and standard Java types by default.
+    * On Java 17 and later, XStream needs --add-opens for java.base/java.util and java.base/java.lang.
+    * MTJ products with a sparse matrix or vector now visit only stored entries and store no zeros (#34).
+    * Sparse products now use stored entries, including stored zeros, and never unstored ones.
+    * An MTJ SparseVector times a sparse matrix now returns a SparseVector.
+    * SparseVectorFactoryMTJ.copyArray now stores only nonzero values.
+    * Added ArrayUtil.countNonZeros, gallopingSearch and createRange.
+  * Learning:
+    * DiscreteSamplingUtil now throws IllegalArgumentException for empty proportions or ones without a positive sum.
+    * Fixed ProbabilityMassFunctionUtil.sampleSingle ignoring all but the first weight (#87).
 
 Release 4.0.1 (2019-03-05):
   * Common:

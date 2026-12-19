@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.learning.function.vector;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.math.matrix.DifferentiableVectorFunction;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
@@ -29,12 +28,6 @@ import gov.sandia.cognition.util.AbstractCloneableSerializable;
  * @author Kevin R. Dixon
  * @since  1.0
  */
-@CodeReview(
-    reviewer="Justin Basilico",
-    date="2006-10-05",
-    changesNeeded=false,
-    comments="Class looks fine."
-)
 public class LinearVectorFunction
     extends AbstractCloneableSerializable
     implements DifferentiableVectorFunction

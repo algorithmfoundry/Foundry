@@ -14,8 +14,6 @@
 
 package gov.sandia.cognition.evaluator;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviews;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import gov.sandia.cognition.util.CloneableSerializable;
 import gov.sandia.cognition.util.ObjectUtil;
@@ -33,22 +31,6 @@ import gov.sandia.cognition.util.ObjectUtil;
  * @since  2.0
  * @see    StatefulEvaluator
  */
-@CodeReviews(
-    reviews={
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2008-02-08",
-            changesNeeded=false,
-            comments="Looks fine."
-        ),
-        @CodeReview(
-            reviewer="Justin Basilico",
-            date="2007-11-20",
-            changesNeeded=false,
-            comments="Cleaned up."
-        )
-    }
-)
 public abstract class AbstractStatefulEvaluator<InputType, OutputType, StateType extends CloneableSerializable>
     extends AbstractCloneableSerializable
     implements StatefulEvaluator<InputType, OutputType, StateType>

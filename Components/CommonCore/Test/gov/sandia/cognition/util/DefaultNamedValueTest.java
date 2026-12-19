@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.util;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import junit.framework.TestCase;
@@ -27,12 +26,6 @@ import junit.framework.TestCase;
  * @author Justin Basilico
  * @since  2.0
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2007-11-27",
-    changesNeeded=false,
-    comments="Looks fine."
-)
 public class DefaultNamedValueTest
     extends TestCase
 {

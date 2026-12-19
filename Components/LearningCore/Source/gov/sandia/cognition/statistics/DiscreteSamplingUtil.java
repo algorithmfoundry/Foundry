@@ -16,6 +16,7 @@ package gov.sandia.cognition.statistics;
 
 import gov.sandia.cognition.math.Permutation;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
@@ -104,7 +105,7 @@ public class DiscreteSamplingUtil
      *      The random number generator to use.
      * @param   proportions
      *      The array of proportions. All entries must be greater than or
-     *      equal to zero.
+     *      equal to zero and they must have a positive sum.
      * @return
      *      A random index sampled according to the given proportions.
      */
@@ -129,7 +130,7 @@ public class DiscreteSamplingUtil
      *      The random number generator to use.
      * @param   proportions
      *      The array of proportions. All entries must be greater than or
-     *      equal to zero.
+     *      equal to zero and they must have a positive sum.
      * @param sampleSize
      *      The number of samples to make.
      * @return
@@ -188,7 +189,7 @@ public class DiscreteSamplingUtil
      *      An array of proportions. None of the entries can be negative. It
      *      must sum to proportionSum.
      * @param   proportionSum
-     *      The sum of the given proportions array.
+     *      The sum of the given proportions array. Must be positive.
      * @return
      *      An index sampled at random from the given proportions array,
      *      according to those proportions.
@@ -198,6 +199,8 @@ public class DiscreteSamplingUtil
         final double[] proportions,
         final double proportionSum)
     {
+        ArgumentChecker.assertIsPositive("proportionSum", proportionSum);
+
         // Generate a random number between 0.0 and the proportion sum.
         double value = random.nextDouble() * proportionSum;
         final int lastIndex = proportions.length - 1;
@@ -220,7 +223,8 @@ public class DiscreteSamplingUtil
      *      The random number generator to use.
      * @param   cumulativeProportions
      *      The array of cumulative proportions. The entries must be
-     *      non-negative and monotonically increasing.
+     *      non-negative and monotonically increasing, and the last entry
+     *      must be positive.
      * @return
      *      An index of the given array samples at random according to the
      *      given cumulative proportions.
@@ -229,6 +233,9 @@ public class DiscreteSamplingUtil
         final Random random,
         final double[] cumulativeProportions)
     {
+        assertCumulativeTotalIsPositive(
+            "cumulativeProportions", cumulativeProportions);
+
         // The sum of the proportions is the last value in the array.
         final int lastIndex = cumulativeProportions.length - 1;
         final double sum = cumulativeProportions[lastIndex];
@@ -254,7 +261,8 @@ public class DiscreteSamplingUtil
      *      The random number generator to use.
      * @param   cumulativeProportions
      *      The array of cumulative proportions. The entries must be
-     *      non-negative and monotonically increasing.
+     *      non-negative and monotonically increasing, and the last entry
+     *      must be positive.
      * @param   sampleSize
      *      The number of samples to draw from the cumulative proportions.
      * @return
@@ -266,6 +274,9 @@ public class DiscreteSamplingUtil
         final double[] cumulativeProportions,
         final int sampleSize)
     {
+        assertCumulativeTotalIsPositive(
+            "cumulativeProportions", cumulativeProportions);
+
         final int[] result = new int[sampleSize];
         for (int i = 0; i < sampleSize; i++)
         {
@@ -273,6 +284,24 @@ public class DiscreteSamplingUtil
                 random, cumulativeProportions);
         }
         return result;
+    }
+
+    /**
+     * Asserts that the total of the given cumulative proportions, which is
+     * their last entry, is positive. An empty array has a total of zero.
+     *
+     * @param   argument
+     *      The name of the argument being checked.
+     * @param   cumulativeProportions
+     *      The cumulative proportions to check.
+     */
+    private static void assertCumulativeTotalIsPositive(
+        final String argument,
+        final double[] cumulativeProportions)
+    {
+        final int length = cumulativeProportions.length;
+        ArgumentChecker.assertIsPositive(argument,
+            length == 0 ? 0.0 : cumulativeProportions[length - 1]);
     }
 
     /**

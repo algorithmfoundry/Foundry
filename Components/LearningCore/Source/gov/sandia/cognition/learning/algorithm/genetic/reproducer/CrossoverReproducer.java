@@ -14,8 +14,6 @@
 
 package gov.sandia.cognition.learning.algorithm.genetic.reproducer;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviews;
 import gov.sandia.cognition.learning.algorithm.genetic.EvaluatedGenome;
 import gov.sandia.cognition.learning.algorithm.genetic.selector.Selector;
 import java.util.ArrayList;
@@ -32,30 +30,6 @@ import java.util.Iterator;
  * @author Jonathan McClain
  * @since 1.0
  */
-@CodeReviews(
-    reviews={
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2008-07-23",
-            changesNeeded=false,
-            comments={
-                "This class still has open task from last code review, but I suspect it's due to lack of interest.",
-                "Moved previous code review to CodeReview annotation",
-                "Otherwise, looks fine."
-            }
-        )
-        ,
-        @CodeReview(
-            reviewer="Justin Basilico",
-            date="2006-10-04",
-            changesNeeded=false,
-            comments={
-                "Class looks fine.",
-                "It may want to include some randomness in case the selector that it calls is deterministic and returns the same population twice."
-            }
-        )
-    }
-)
 public class CrossoverReproducer<GenomeType>
     extends Object
     implements Reproducer<GenomeType>

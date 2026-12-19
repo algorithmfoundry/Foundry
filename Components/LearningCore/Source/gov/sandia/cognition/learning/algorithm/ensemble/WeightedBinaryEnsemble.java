@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.learning.algorithm.ensemble;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.learning.function.categorization.AbstractDiscriminantBinaryCategorizer;
 import gov.sandia.cognition.util.ArgumentChecker;
@@ -34,10 +33,6 @@ import java.util.List;
  * @author Justin Basilico
  * @since  2.0
  */
-@CodeReview(reviewer = "Kevin R. Dixon",
-    date = "2008-07-23",
-    changesNeeded = false,
-    comments = "Looks fine.")
 public class WeightedBinaryEnsemble<InputType, MemberType extends Evaluator<? super InputType, ? extends Boolean>>
     extends AbstractDiscriminantBinaryCategorizer<InputType>
     implements Ensemble<WeightedValue<MemberType>>

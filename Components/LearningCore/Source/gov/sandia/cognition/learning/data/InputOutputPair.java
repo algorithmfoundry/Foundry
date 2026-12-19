@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.learning.data;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.util.Pair;
 
 /**
@@ -30,12 +29,6 @@ import gov.sandia.cognition.util.Pair;
  * @author Kevin R. Dixon
  * @since  1.0
  */
-@CodeReview(
-    reviewer="Justin Basilico",
-    date="2006-10-04",
-    changesNeeded=false,
-    comments="Simple container class looks fine."
-)
 public interface InputOutputPair<InputType, OutputType>
     extends Pair<InputType,OutputType>
 {

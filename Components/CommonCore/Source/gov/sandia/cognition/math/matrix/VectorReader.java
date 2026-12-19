@@ -14,8 +14,6 @@
 
 package gov.sandia.cognition.math.matrix;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviewResponse;
 import gov.sandia.cognition.io.ReaderTokenizer;
 import java.io.IOException;
 import java.io.Reader;
@@ -32,18 +30,6 @@ import java.util.List;
  * @since  1.0
  *
  */
-@CodeReview(
-    reviewer="Jonathan McClain",
-    date="2006-05-22",
-    changesNeeded=true,
-    comments="Changes marked by triple slash",
-    response=@CodeReviewResponse(
-        respondent="Justin Basilico",
-        date="2006-07-20",
-        moreChangesNeeded=false,
-        comments="Changes from J.T.'s code review"
-    )
-)
 public class VectorReader
 {
 // TODO: This class should have a field that is the vector factory to use.

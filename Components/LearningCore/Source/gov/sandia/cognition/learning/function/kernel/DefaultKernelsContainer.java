@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.learning.function.kernel;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import gov.sandia.cognition.util.ObjectUtil;
 import java.util.ArrayList;
@@ -27,15 +26,6 @@ import java.util.Collection;
  * @since  2.0
  * @param <InputType> Input class to the Kernel 
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2009-07-08",
-    changesNeeded=false,
-    comments={
-        "Made clone call super.clone.",
-        "Looks fine otherwise."
-    }
-)
 public class DefaultKernelsContainer<InputType>
     extends AbstractCloneableSerializable
 {

@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.learning.data;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.util.WeightedPair;
 
 /**
@@ -30,12 +29,6 @@ import gov.sandia.cognition.util.WeightedPair;
  * @author Justin Basilico
  * @since 1.0
  */
-@CodeReview(
-    reviewer="Justin Basilico",
-    date="2006-10-04",
-    changesNeeded=false,
-    comments="Simple container class looks fine."
-)
 public interface WeightedInputOutputPair<InputType, OutputType>
     extends InputOutputPair<InputType, OutputType>,
         WeightedPair<InputType, OutputType>

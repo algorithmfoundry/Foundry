@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.factory;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import gov.sandia.cognition.util.CloneableSerializable;
 import gov.sandia.cognition.util.ObjectUtil;
@@ -27,16 +26,6 @@ import gov.sandia.cognition.util.ObjectUtil;
  * @author  Justin Basilico
  * @since   2.1
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-12-02",
-    changesNeeded=false,
-    comments={
-        "I just don't think this class will be useful.",
-        "However, the implementation is great... if anybody ever finds it useful.",
-        "This is definitely the hazard of Justin with time on his hands ;"
-    }
-)
 public class PrototypeFactory<CreatedType extends CloneableSerializable>
     extends AbstractCloneableSerializable
     implements Factory<CreatedType>

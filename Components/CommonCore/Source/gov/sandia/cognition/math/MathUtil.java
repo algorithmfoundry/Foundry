@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.math;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationReferences;
 import gov.sandia.cognition.annotation.PublicationType;
@@ -26,15 +25,6 @@ import gov.sandia.cognition.math.matrix.Vector;
  * @author Justin Basilico, Kevin Dixon, Zachary Benz
  * @since  2.0
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-02-26",
-    changesNeeded=false,
-    comments={
-        "Minor changes, log2 uses callback to main log() method.",
-        "Otherwise, looks fine."
-    }
-)
 public class MathUtil
 {
     /**

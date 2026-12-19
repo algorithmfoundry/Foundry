@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.learning.algorithm.annealing;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.statistics.distribution.MultivariateGaussian;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Vectorizable;
@@ -34,12 +33,6 @@ import junit.framework.TestCase;
  * @author Kevin R. Dixon
  * @since 1.0
  */
-@CodeReview(
-    reviewer="Justin Basilico",
-    date="2006-10-04",
-    changesNeeded=false,
-    comments="Tests look fine."
-)
 public class VectorizablePerturberTest 
     extends TestCase 
 {

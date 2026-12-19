@@ -14,7 +14,7 @@
 
 package gov.sandia.cognition.math;
 
-import gov.sandia.cognition.annotation.CodeReview;
+import gov.sandia.cognition.collection.ArrayUtil;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Random;
@@ -26,12 +26,6 @@ import java.util.Random;
  * @author Justin Basilico
  * @since  1.0
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-02-26",
-    changesNeeded=false,
-    comments="Looks good."
-)
 public class Permutation
     extends Object
 {
@@ -109,11 +103,7 @@ public class Permutation
         Random random )
     {
         // Initialize the array with the numbers 0 through n.
-        int[] result = new int[n];
-        for (int i = 0; i < n; i++)
-        {
-            result[i] = i;
-        }
+        int[] result = ArrayUtil.createRange(n);
 
         // Walk the array and randomly pick the next element.
         for (int i = 0; i < n; i++)

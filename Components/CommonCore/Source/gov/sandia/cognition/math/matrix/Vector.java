@@ -14,8 +14,6 @@
 
 package gov.sandia.cognition.math.matrix;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviews;
 import gov.sandia.cognition.math.UnivariateScalarFunction;
 import java.text.NumberFormat;
 import java.util.List;
@@ -34,25 +32,6 @@ import java.util.List;
  * @author Justin Basilico
  * @since  1.0
  */
-@CodeReviews(
-    reviews={
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2008-02-26",
-            changesNeeded=false,
-            comments={
-                "Minor changes to formatting.",
-                "Otherwise, looks good."
-            }
-        ),    
-        @CodeReview(
-            reviewer="Jonathan McClain",
-            date="2006-05-17",
-            changesNeeded=false,
-            comments="Looks fine."
-        )
-    }
-)
 public interface Vector
     extends VectorSpace<Vector,VectorEntry>,
     Vectorizable

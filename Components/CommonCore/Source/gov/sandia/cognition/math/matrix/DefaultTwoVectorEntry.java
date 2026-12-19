@@ -15,7 +15,6 @@
 
 package gov.sandia.cognition.math.matrix;
 
-import gov.sandia.cognition.annotation.CodeReview;
 
 /**
  * Stores an entry for two vectors. Typically used by iterators that do
@@ -24,12 +23,6 @@ import gov.sandia.cognition.annotation.CodeReview;
  * @author Kevin R. Dixon
  * @since  1.0
  */
-@CodeReview(
-    reviewer="Justin Basilico",
-    date="2006-07-26",
-    changesNeeded=false,
-    comments="Looks good."
-)
 public class DefaultTwoVectorEntry
     implements TwoVectorEntry
 {

@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.math.matrix;
 
-import gov.sandia.cognition.annotation.CodeReview;
 
 /**
  * Interface the specifies the functionality that a VectorEntry should have
@@ -22,15 +21,6 @@ import gov.sandia.cognition.annotation.CodeReview;
  * @author Kevin R. Dixon
  * @since  1.0
  */
-@CodeReview(
-    reviewer="Jonathan McClain",
-    date="2006-05-17",
-    changesNeeded=false,
-    comments={
-        "Why doesn't the Vector interface have methods that allow you to use VectorEntry directly?",
-        "Interface looks fine."
-    }
-)
 public interface VectorEntry
     extends VectorSpace.Entry
 {

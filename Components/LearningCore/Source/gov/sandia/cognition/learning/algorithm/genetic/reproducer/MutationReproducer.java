@@ -14,8 +14,6 @@
 
 package gov.sandia.cognition.learning.algorithm.genetic.reproducer;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviews;
 import gov.sandia.cognition.learning.algorithm.annealing.Perturber;
 import gov.sandia.cognition.learning.algorithm.genetic.EvaluatedGenome;
 import gov.sandia.cognition.learning.algorithm.genetic.selector.Selector;
@@ -32,29 +30,6 @@ import java.util.Collection;
  * @author Justin Basilico
  * @since 1.0
  */
-@CodeReviews(
-    reviews={
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2008-07-23",
-            changesNeeded=false,
-            comments={
-                "Moved previous code review as CodeReview annotation",
-                "Looks fine."
-            }
-        )
-        ,
-        @CodeReview(
-            reviewer="Justin Basilico",
-            date="2006-10-04",
-            changesNeeded=false,
-            comments={
-                "Minor changes made.",
-                "Looks good."
-            }
-        )
-    }
-)
 public class MutationReproducer<GenomeType>
     extends Object
     implements Reproducer<GenomeType>

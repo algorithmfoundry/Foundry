@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.learning.function.kernel;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 
@@ -29,12 +28,6 @@ import gov.sandia.cognition.util.AbstractCloneableSerializable;
  * @author Justin Basilico
  * @since  2.0
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2009-07-08",
-    changesNeeded=false,
-    comments="Looks fine."
-)
 public class RadialBasisKernel
     extends AbstractCloneableSerializable
     implements Kernel<Vectorizable>

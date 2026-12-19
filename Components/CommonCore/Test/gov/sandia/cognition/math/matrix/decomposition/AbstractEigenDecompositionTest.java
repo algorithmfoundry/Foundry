@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.math.matrix.decomposition;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.math.ComplexNumber;
 import gov.sandia.cognition.math.matrix.mtj.DenseMatrix;
 import gov.sandia.cognition.math.matrix.mtj.DenseMatrixFactoryMTJ;
@@ -32,16 +31,6 @@ import junit.framework.TestSuite;
  * @author Kevin R. Dixon
  * @since 1.0
  */
-@CodeReview(
-    reviewer="Jonathan McClain",
-    date="2006-05-17",
-    changesNeeded=false,
-    comments={
-        "Added proper file header.",
-        "Added some documentation.",
-        "Otherwise looks fine."
-    }
-)
 public class AbstractEigenDecompositionTest
     extends TestCase
 {

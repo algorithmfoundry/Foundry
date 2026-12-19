@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.learning.algorithm.annealing;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.learning.function.cost.CostFunction;
 import gov.sandia.cognition.learning.function.cost.EuclideanDistanceCostFunction;
 import gov.sandia.cognition.math.matrix.Vectorizable;
@@ -37,12 +36,6 @@ import junit.framework.TestSuite;
  * @author Kevin R. Dixon
  * @since 1.0
  */
-@CodeReview(
-    reviewer="Justin Basilico",
-    date="2006-10-02",
-    changesNeeded=false,
-    comments="Looks fine."
-)
 public class SimulatedAnnealerTest 
         extends TestCase
 {

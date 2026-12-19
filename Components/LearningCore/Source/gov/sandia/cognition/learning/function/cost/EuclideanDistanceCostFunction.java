@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.learning.function.cost;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.learning.function.distance.EuclideanDistanceMetric;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.Vectorizable;
@@ -29,12 +28,6 @@ import gov.sandia.cognition.util.ObjectUtil;
  * @author Jonathan McClain
  * @since 1.0
  */
-@CodeReview(
-    reviewer="Justin Basilico",
-    date="2006-10-04",
-    changesNeeded=false,
-    comments="Switched usage for the goal from Vectorizable to just a Vector so it does not call convertToVector() over and over."
-)
 public class EuclideanDistanceCostFunction
     extends AbstractCloneableSerializable
     implements CostFunction<Vectorizable, Vectorizable>

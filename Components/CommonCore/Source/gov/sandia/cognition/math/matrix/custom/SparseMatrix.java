@@ -15,6 +15,7 @@ package gov.sandia.cognition.math.matrix.custom;
 
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
+import gov.sandia.cognition.collection.ArrayUtil;
 import gov.sandia.cognition.math.ComplexNumber;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixEntry;
@@ -758,8 +759,8 @@ public class SparseMatrix
             compress();
         }
         // Count the number of new values to add.
-        int nnz = getNumNonZeroWhenCombinedWith(getZeroToNMinusOneArray(
-            other.getNumRows()), getZeroToNMinusOneArray(other.getNumRows() + 1),
+        int nnz = getNumNonZeroWhenCombinedWith(ArrayUtil.createRange(
+            other.getNumRows()), ArrayUtil.createRange(other.getNumRows() + 1),
             Combiner.OR);
 
         // Now start up the values for the sum matrix
@@ -865,27 +866,6 @@ public class SparseMatrix
     }
 
     /**
-     * Private helper that generates an array of integers from 0 to n-1
-     * (inclusive).
-     *
-     * NOTE: Does not affect internal storage format.
-     *
-     * @param n The length of the array desired
-     * @return The above-described array
-     */
-    private static int[] getZeroToNMinusOneArray(
-        final int n)
-    {
-        int[] result = new int[n];
-        for (int i = 0; i < n; ++i)
-        {
-            result[i] = i;
-        }
-
-        return result;
-    }
-
-    /**
      * Private helper for adding and subtracting from a diagonal matrix.
      *
      * This method assumes this is in compressed Yale format and does not alter
@@ -988,8 +968,8 @@ public class SparseMatrix
             compress();
         }
         // Count the number of new values to add.
-        int nnz = getNumNonZeroWhenCombinedWith(getZeroToNMinusOneArray(
-            other.getNumRows()), getZeroToNMinusOneArray(other.getNumRows() + 1),
+        int nnz = getNumNonZeroWhenCombinedWith(ArrayUtil.createRange(
+            other.getNumRows()), ArrayUtil.createRange(other.getNumRows() + 1),
             Combiner.OR);
 
         // Now start up the values for the sum matrix
@@ -1112,8 +1092,8 @@ public class SparseMatrix
             compress();
         }
         // Count the number of new values to add.
-        int nnz = getNumNonZeroWhenCombinedWith(getZeroToNMinusOneArray(
-            other.getNumRows()), getZeroToNMinusOneArray(other.getNumRows() + 1),
+        int nnz = getNumNonZeroWhenCombinedWith(ArrayUtil.createRange(
+            other.getNumRows()), ArrayUtil.createRange(other.getNumRows() + 1),
             Combiner.OR);
 
         // Initialize the new matrix storage
@@ -1247,8 +1227,8 @@ public class SparseMatrix
             compress();
         }
         // Count the number of new values to add.
-        int nnz = getNumNonZeroWhenCombinedWith(getZeroToNMinusOneArray(
-            other.getNumRows()), getZeroToNMinusOneArray(other.getNumRows() + 1),
+        int nnz = getNumNonZeroWhenCombinedWith(ArrayUtil.createRange(
+            other.getNumRows()), ArrayUtil.createRange(other.getNumRows() + 1),
             Combiner.AND);
 
         // Initialize the new matrix storage
@@ -2073,8 +2053,8 @@ public class SparseMatrix
         int diagLen = (numRows <= numCols) ? numRows : numCols;
         values = new double[diagLen];
         Arrays.fill(values, 1);
-        firstIndicesForRows = getZeroToNMinusOneArray(numRows + 1);
-        columnIndices = getZeroToNMinusOneArray(diagLen);
+        firstIndicesForRows = ArrayUtil.createRange(numRows + 1);
+        columnIndices = ArrayUtil.createRange(diagLen);
 
         // We just need to update the first indices for the rows if this is a
         // tall rectangle matrix

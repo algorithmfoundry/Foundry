@@ -14,8 +14,6 @@
 
 package gov.sandia.cognition.learning.function.vector;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviewResponse;
 import gov.sandia.cognition.learning.algorithm.gradient.GradientDescendable;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
@@ -32,21 +30,6 @@ import gov.sandia.cognition.util.AbstractCloneableSerializable;
  * @author Kevin R. Dixon
  * @since 1.0
  */
-@CodeReview(
-    reviewer="Justin Basilico",
-    date="2006-10-06",
-    changesNeeded=true,
-    comments={
-        "Can you just add a comment for why the differentiation code is correct?",
-        "Otherwise, class looks fine."
-    },
-    response=@CodeReviewResponse(
-        respondent="Kevin R. Dixon",
-        date="2006-10-06",
-        moreChangesNeeded=false,
-        comments="Added in-code comment describing the derivation of the differentiation formulae."
-    )
-)
 public class MultivariateDiscriminant
     extends AbstractCloneableSerializable
     implements VectorizableDifferentiableVectorFunction,

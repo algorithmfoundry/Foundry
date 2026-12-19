@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.learning.algorithm.pca;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import gov.sandia.cognition.util.ObjectUtil;
 
@@ -25,15 +24,6 @@ import gov.sandia.cognition.util.ObjectUtil;
  * @since  2.0
  *
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-07-23",
-    changesNeeded=false,
-    comments={
-        "Minor change to javadoc.",
-        "Looks fine."
-    }
-)
 abstract public class AbstractPrincipalComponentsAnalysis
     extends AbstractCloneableSerializable
     implements PrincipalComponentsAnalysis

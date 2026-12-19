@@ -22,12 +22,6 @@ package gov.sandia.cognition.annotation;
  * @author  Justin Basilico
  * @since   2.1
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-02-08",
-    changesNeeded=false,
-    comments="Looks fine."
-)
 public enum PublicationType
 {
 
