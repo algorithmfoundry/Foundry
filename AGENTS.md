@@ -2,10 +2,11 @@
 
 This file is for AI coding agents working on the Cognitive Foundry.
 People are welcome to read it too.
-`Contributing.md` has the full contribution, design, style, testing and
-documentation guidelines; follow it. This file adds the practical details an
-agent needs, the design rules that reviews keep asking for, and the mistakes
-to avoid.
+`Contributing.md` has the rules for everyone: contributions, design, style,
+testing and documentation. `StyleGuide.md` has the details and examples.
+Follow both. This file adds what an agent needs on top: build details, the
+traps that have caught agents before, how to work with the maintainer, and
+how to learn from review.
 
 ## The project
 
@@ -92,36 +93,16 @@ mvn -B verify -pl Components/LearningCore -am -Dtest=ProbabilityMassFunctionUtil
 
 ## Making changes
 
-- One concept per branch. Don't mix in reformatting or unrelated cleanups; a
-  reformat goes in its own commit before the real change, and a new utility
-  that also replaces code elsewhere goes on its own branch.
-- Branches that were each reviewed can go to the main repository together, in
-  one pull request whose branch merges each of them separately. Merge that
-  pull request with a merge commit, never a squash or rebase, so each branch
-  stays visible in the history.
+- One concept per branch. A new utility that also replaces code elsewhere
+  goes on its own branch.
 - Branch names: `feature-<topic>` for additions, `fix-<topic>` for bug fixes.
 - Work happens on a fork and reaches the main repository only through pull
   requests. Never push to the main repository.
 - When fixing a bug, write a test that fails first, then fix it. Run the whole
   component's tests, plus the components that use the changed code, before
   calling it done.
-- Make the code look like the code around it. Most of the code base uses its
-  own Java idioms; don't reformat code you aren't otherwise changing.
-- Avoid adding dependencies.
 - New public classes and methods need full Javadoc, including `@since` with
   the next release number (currently 4.1.0).
-- File headers: existing files keep their headers, including the Sandia
-  copyright notices. New files use the short header:
-
-  ```java
-  /*
-   * File:            ExampleClass.java
-   * Authors:         <Author Name>
-   * Project:         Cognitive Foundry <Component Name>
-   *
-   * Copyright <Year> Cognitive Foundry. All rights reserved.
-   */
-  ```
 
 ## Commit messages
 
@@ -147,13 +128,13 @@ mvn -B verify -pl Components/LearningCore -am -Dtest=ProbabilityMassFunctionUtil
   existing code refers to. Use the fully qualified MTJ name instead.
 - **Two matrix packages.** `math.matrix.mtj` (MTJ-based, the default) and
   `math.matrix.custom` are separate implementations of the same interfaces.
-  A fix in one usually needs checking in the other.
-- **Sparse stays sparse.** In a sparse code path, don't make a dense
-  intermediate or a dense result, don't loop over every index, and don't make
-  an array with a slot for every row or column. Scratch memory is bounded by
-  what the input stores. Results of sparse operations store no zero entries;
-  check entry counts in tests, not just values. Products use a sparse side's
-  stored entries, stored zeros included, and skip its unstored ones.
+  A fix in one usually needs checking in the other, and the `custom` package
+  is often the better model for sparse code.
+- **MTJ's general methods are not sparse-aware.** Its `dot`, `add` and
+  element lookups often walk every element, or insert sparse elements one at
+  a time with an array shift. Read MTJ's source before relying on one in a
+  sparse path, and follow the sparse rules in `Contributing.md`. In tests,
+  check entry counts, NaN and stored zeros, not just values.
 - **XStream.** It is only used in `gov.sandia.cognition.io` and
   `io.serialization`. XML reading is still only for trusted or controlled
   sources; XStream can run code while reading. By default it reads only the
@@ -171,53 +152,53 @@ mvn -B verify -pl Components/LearningCore -am -Dtest=ProbabilityMassFunctionUtil
   in the Foundry switches it at run time. It has no native libraries for Apple
   Silicon or 64-bit ARM Linux.
 
-## Code style
+## Working with the maintainer
 
-`Contributing.md` lists the style rules: braces on their own line, `this.`
-on member access, `final` parameters, one parameter per line, generic types
-named with a `Type` suffix, full-sentence Javadoc and so on. For a small edit,
-match the style of the file; for a large change, bring the whole file to the
-current style, in its own commit first.
+- The maintainer reviews each change locally with the agent, one branch at a
+  time, before anything goes to GitHub. Don't push to any remote, and don't
+  open pull requests or issues or comment on GitHub, unless the maintainer
+  says so for that change.
+- Commit locally on your own branch. When the maintainer or another agent is
+  using the main checkout, work in a separate git worktree, and don't switch
+  branches or edit files in a checkout someone else is using.
+- Before showing a change, run the pre-review pass in
+  `.claude/commands/pre-review.md` (`/pre-review` in Claude Code), so review
+  time goes to design rather than to bugs.
+- Present each change as a review packet: what changed and why, how to see
+  the diff, the tests run with their counts and which new tests failed before
+  the fix, benchmarks before and after for performance work, judgement calls
+  and doubts, and anything found but left alone.
+- When a decision is the maintainer's (a public API or behavior change, a new
+  utility, anything hard to undo), give the options with a recommendation,
+  smallest first, and ask.
+- Fold fixes from review into the commits they fix before the branch leaves
+  the machine.
+- Approved branches merge into a local `integration` branch for a full build.
+  Reviewed branches go upstream together, as `Contributing.md` describes.
+- When the maintainer relays notes from another reviewer or agent, evaluate
+  them, measuring when it matters, and say which you would take and why,
+  rather than applying them all.
 
-## Design rules from review
+## Learning from review
 
-These come up again and again in reviews. Following them saves a round.
+Each round of review should make the next one shorter. Feedback should move
+from bugs and style toward design.
 
-- **Small and readable.** Keep changes small. Reuse existing utilities
-  (`ArrayUtil`, `CollectionUtil`, `ObjectUtil`, `MathUtil`, `VectorUtil` and
-  so on) before writing a loop, check or copy by hand. Avoid allocations and
-  copies, including ones hidden inside a class's own methods.
-- **New utilities are welcome, but the bar is high.** Add one when it is
-  general enough to be reused across the library, with tests, in the matching
-  `*Util` class. Don't add one for a single special case.
-- **Names say what happens and nothing more.** A method that returns a new
-  object starts with `create` (`ArrayUtil.createRange`). Don't use names that
-  suggest caching or hidden state unless they have it. Use verbs for
-  actions, and don't repeat what the parameter types already say.
-  `getInternal*` returns an object's own internals, uncopied, and nothing
-  else. Name variables for what they mean (`learningRate`, not `eta`). A
-  method's return variable is named `result`.
-- **Booleans configure; they don't switch what a method does.** A boolean
-  setting or option is fine. A boolean parameter that makes a method do
-  substantially different work is not: write two methods, which can share a
-  private helper.
-- **No hidden tuning constants.** When a fix seems to need a tolerance,
-  threshold or iteration cap, first look for a design that needs none. If one
-  is really needed, make it a bean property with a `DEFAULT_*` constant, a
-  getter and a validating setter. A factor from a cost model names its terms.
-- **Argument checks** use `ArgumentChecker`, with the real argument name. State
-  the constraint in the `@param` text ("Must be positive.") and don't add
-  `@throws IllegalArgumentException` for it. Write checks as `!(x > 0.0)` so
-  NaN fails.
-- **Control flow.** Prefer `if` / `else if` chains, ordered from special cases
-  to the general one, with a comment on each branch. Don't use `switch`, and
-  avoid `break`; `continue` only as a guard at the top of a loop body.
-  Compute a value once and name it with a `final` local, including casts.
-- **Measure before choosing between designs**, across sizes, densities and
-  adversarial shapes. Leave an unproven optimization as a `// COULD DO:`
-  comment rather than code.
-- **Tests cover every path** when code chooses between them, including state
-  reused between paths, empty input and values that cancel. Compare with the
-  library's own equality (`Vector.equals(other, epsilon)`, `MathUtil.equals`)
-  rather than new assertion helpers. Keep test comments in step with the
-  code.
+1. **Sort each piece of feedback**: a fix for this change only, a general
+   rule, or a correction to an existing rule.
+2. **Record a general rule with its scope.** Keep the maintainer's own words,
+   the case it came from, and how far it applies. If you are generalizing
+   beyond what was said, say so and confirm before recording it: a rule taken
+   too far costs as much as one missed. ("No boolean flag parameters" was
+   narrowed to booleans that switch what a method does.)
+3. **Put it in one place.** Rules for everyone go in `Contributing.md`,
+   details and examples in `StyleGuide.md`, agent practice in this file, and
+   checks that can be run in `/pre-review`. Propose the edit on its own small
+   branch, reviewed like code. Link rather than copy. An agent with its own
+   memory can record the rule there at once, until the edit lands.
+4. **Look back after each upstream batch**: which feedback came up more than
+   once, which rules were wrong or too broad, and which checks never catch
+   anything. Propose the edits.
+5. **Brief subagents with these files.** Point a subagent at this file,
+   `Contributing.md`, `StyleGuide.md` and `/pre-review` rather than restating
+   rules in its brief, so a fix to a rule reaches every agent.
