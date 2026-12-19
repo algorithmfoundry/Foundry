@@ -1,7 +1,7 @@
 # Notes for AI coding agents
 
-This file is for AI coding agents (Claude, Codex, Copilot, Cursor and others)
-working on the Cognitive Foundry. People are welcome to read it too.
+This file is for AI coding agents working on the Cognitive Foundry.
+People are welcome to read it too.
 `Contributing.md` has the full contribution, design, style, testing and
 documentation guidelines; follow it. This file adds the practical details an
 agent needs, the design rules that reviews keep asking for, and the mistakes
@@ -10,9 +10,11 @@ to avoid.
 ## The project
 
 The Cognitive Foundry is a Java library for machine learning, statistics and
-math, first developed at Sandia National Laboratories. It is in maintenance
-mode: the goal is correctness, a working build on current Java, and careful
-fixes, not large new features or rewrites.
+math, first developed at Sandia National Laboratories in 2006. It is a mature
+project that has gone through a long dormant phase, but now is being fixed
+up a bit to get it into good shape as an artifact: the goal is correctness,
+a working build on current Java, and careful fixes, not large new features
+or big rewrites.
 
 - Main repository: https://github.com/algorithmfoundry/Foundry
 - Website: https://cognitivefoundry.org
@@ -103,8 +105,8 @@ mvn -B verify -pl Components/LearningCore -am -Dtest=ProbabilityMassFunctionUtil
 - When fixing a bug, write a test that fails first, then fix it. Run the whole
   component's tests, plus the components that use the changed code, before
   calling it done.
-- Make the code look like the code around it. Most of the code base predates
-  modern Java idioms; don't modernize code you aren't otherwise changing.
+- Make the code look like the code around it. Most of the code base uses its
+  own Java idioms; don't reformat code you aren't otherwise changing.
 - Avoid adding dependencies.
 - New public classes and methods need full Javadoc, including `@since` with
   the next release number (currently 4.1.0).
@@ -131,8 +133,7 @@ mvn -B verify -pl Components/LearningCore -am -Dtest=ProbabilityMassFunctionUtil
   that issue, as "Fixes #34." on its own line after the explanation, not in
   the first line. GitHub closes the issue when the commit reaches `master`.
 - AI-assisted commits and pull requests end with the trailer
-  `Assisted-by: AI coding`. Don't add `Co-Authored-By` lines naming an AI tool
-  or vendor.
+  `Assisted-by: AI coding`.
 - Use the GitHub noreply address of the person you are working for as the
   author email, not a private address.
 - Add a line to the "Changes since last release" section of `ChangeLog.txt`
@@ -151,11 +152,8 @@ mvn -B verify -pl Components/LearningCore -am -Dtest=ProbabilityMassFunctionUtil
   intermediate or a dense result, don't loop over every index, and don't make
   an array with a slot for every row or column. Scratch memory is bounded by
   what the input stores. Results of sparse operations store no zero entries;
-  check entry counts in tests, not just values.
-- **The stored-entries rule.** Products use a sparse side's stored entries,
-  stored zeros included, and never its unstored ones; a dense side stores
-  every element. So a stored zero times NaN gives NaN, but an unstored entry
-  adds no term. Dense times dense goes to BLAS and is the exception.
+  check entry counts in tests, not just values. Products use a sparse side's
+  stored entries, stored zeros included, and skip its unstored ones.
 - **XStream.** It is only used in `gov.sandia.cognition.io` and
   `io.serialization`. XML reading is still only for trusted or controlled
   sources; XStream can run code while reading. By default it reads only the
@@ -188,17 +186,21 @@ These come up again and again in reviews. Following them saves a round.
 - **Small and readable.** Keep changes small. Reuse existing utilities
   (`ArrayUtil`, `CollectionUtil`, `ObjectUtil`, `MathUtil`, `VectorUtil` and
   so on) before writing a loop, check or copy by hand. Avoid allocations and
-  copies, including ones hidden inside a class's own methods. If a change
-  turns up a candidate for a new utility, propose it rather than adding it.
+  copies, including ones hidden inside a class's own methods.
+- **New utilities are welcome, but the bar is high.** Add one when it is
+  general enough to be reused across the library, with tests, in the matching
+  `*Util` class. Don't add one for a single special case.
 - **Names say what happens and nothing more.** A method that returns a new
   object starts with `create` (`ArrayUtil.createRange`). Don't use names that
-  suggest caching or hidden state. Use verbs for actions, and don't repeat
-  what the parameter types already say. `getInternal*` returns an object's
-  own internals, uncopied, and nothing else. Name variables for what they
-  mean (`learningRate`, not `eta`). A method's return variable is
-  named `result`.
-- **No boolean flag parameters** that switch what a method does; write two
-  methods.
+  suggest caching or hidden state unless they have it. Use verbs for
+  actions, and don't repeat what the parameter types already say.
+  `getInternal*` returns an object's own internals, uncopied, and nothing
+  else. Name variables for what they mean (`learningRate`, not `eta`). A
+  method's return variable is named `result`.
+- **Booleans configure; they don't switch what a method does.** A boolean
+  setting or option is fine. A boolean parameter that makes a method do
+  substantially different work is not: write two methods, which can share a
+  private helper.
 - **No hidden tuning constants.** When a fix seems to need a tolerance,
   threshold or iteration cap, first look for a design that needs none. If one
   is really needed, make it a bean property with a `DEFAULT_*` constant, a
