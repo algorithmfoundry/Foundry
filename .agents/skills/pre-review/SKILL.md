@@ -77,7 +77,8 @@ left for the maintainer to decide.
   code; they go stale as a change goes through rounds.
 - `@since` on new public classes and methods.
 - A `ChangeLog.txt` line under the right component for anything users would
-  notice, with numbers where they help.
+  notice: one short line, like the older releases' entries, with no
+  benchmarks or explanation. Those go in the commit message.
 
 ## 7. Commits
 - Messages: a past-tense first line ending with a period, an explanation,

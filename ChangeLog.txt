@@ -3,19 +3,18 @@ This file contains the change log for the Cognitive Foundry.
 Changes since last release:
   * General:
     * Removed historical code review annotations from types; kept the annotation definitions for compatibility.
-    * The combined cognitive-foundry jar now includes the Graph component, which was left out when it was added in 4.0.0.
+    * Added the Graph component to the combined cognitive-foundry jar.
   * Common:
-    * Upgraded XStream to 1.4.21 for its security fixes. XML serialization now only reads Foundry classes, MTJ matrix classes and standard Java types by default, and refuses constructors and methods (java.lang.reflect.Constructor and Method); reading other classes fails with a ForbiddenClassException. This makes reading XML safer, but it is still meant for trusted or controlled sources. To read your own classes, create a gov.sandia.cognition.io.serialization.XStreamSerializationHandler from your own XStream object, starting from its createDefaultXStream(), and allow them on it with allowTypesByWildcard(...). The static methods of gov.sandia.cognition.io.XStreamSerializationHandler use the shared default handler, whose XStream object is getDefault().getXStream(); allow types on it once, when the program starts. Reading errors from those static methods now keep the original exception as the cause. ConstructorBasedFactory no longer writes its constructor to XML or reads one from it.
-    * On Java 17 and later, XStream needs the JVM arguments --add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/java.lang=ALL-UNNAMED to read and write some JDK classes, such as TreeMap and Random. The Maven build passes them to tests on Java 9 and later.
-    * Multiplying MTJ-based matrices and vectors where one side is sparse now visits only the stored entries, in every combination of sparse row, sparse column and dense, which is much faster (a 1000 by 1000 product at 1% density went from 4 to 9 seconds down to milliseconds). Sparse results no longer store zero entries (#34).
-    * Products use the stored entries of a sparse matrix or vector, stored zeros included, and never its entries that are not stored, so a stored zero times NaN gives NaN whichever way the matrices are stored.
-    * An MTJ SparseVector times a sparse row or column matrix now returns a SparseVector that stores only the nonzero elements, as the matrix times the vector already did, instead of a DenseVector as long as the matrix is wide.
-    * SparseVectorFactoryMTJ.copyArray now stores only the nonzero values, in arrays made once at their exact size.
-    * Added ArrayUtil.countNonZeros and ArrayUtil.gallopingSearch.
-    * Added ArrayUtil.createRange, which makes the array {0, 1, ..., n - 1}, or {start, ..., end - 1}, and used it in place of the same loop in Permutation.createPermutation, CollectionUtil.findKthLargest, the custom SparseMatrix and a test harness.
+    * Upgraded XStream to 1.4.21. XML reading now allows only Foundry, MTJ and standard Java types by default.
+    * On Java 17 and later, XStream needs --add-opens for java.base/java.util and java.base/java.lang.
+    * MTJ products with a sparse matrix or vector now visit only stored entries and store no zeros (#34).
+    * Sparse products now use stored entries, including stored zeros, and never unstored ones.
+    * An MTJ SparseVector times a sparse matrix now returns a SparseVector.
+    * SparseVectorFactoryMTJ.copyArray now stores only nonzero values.
+    * Added ArrayUtil.countNonZeros, gallopingSearch and createRange.
   * Learning:
-    * DiscreteSamplingUtil: Sampling from proportions that are empty or do not have a positive sum now throws an IllegalArgumentException. It used to return index 0 for all-zero proportions.
-    * ProbabilityMassFunctionUtil.sampleSingle: Fixed it ignoring every weight but the first, which broke sampling in ScalarMixtureDensityModel and LinearMixtureModel (#87). It now throws an IllegalArgumentException if the weights do not have a positive sum.
+    * DiscreteSamplingUtil now throws IllegalArgumentException for empty proportions or ones without a positive sum.
+    * Fixed ProbabilityMassFunctionUtil.sampleSingle ignoring all but the first weight (#87).
 
 Release 4.0.1 (2019-03-05):
   * Common:
