@@ -116,7 +116,7 @@ public class AbstractUnivariateScalarFunctionTest
     {
         System.out.println("evaluate.double");
         ScaleFunction instance = this.createInstance();
-        double x = Math.random();
+        double x = this.random.nextDouble();
         double y = instance.scale * x;
         double yhat = instance.evaluate(x);
         assertEquals(y, yhat);
@@ -129,7 +129,7 @@ public class AbstractUnivariateScalarFunctionTest
     {
         System.out.println("evaluate.Double");
         ScaleFunction instance = this.createInstance();
-        Double x = Math.random();
+        Double x = this.random.nextDouble();
         Double y = instance.scale * x;
         Double yhat = instance.evaluate(x);
         assertEquals(y, yhat);

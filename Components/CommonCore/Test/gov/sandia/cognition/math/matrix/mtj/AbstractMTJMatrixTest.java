@@ -16,7 +16,6 @@ package gov.sandia.cognition.math.matrix.mtj;
 import gov.sandia.cognition.math.matrix.MatrixTestHarness;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixEntry;
-import java.util.Random;
 import junit.framework.Test;
 import junit.framework.TestSuite;
 
@@ -51,7 +50,7 @@ public class AbstractMTJMatrixTest
 
     protected AbstractMTJMatrix createCopy(Matrix matrix)
     {
-        if( (new Random()).nextBoolean() )
+        if( RANDOM.nextBoolean() )
         {
             return new DenseMatrix( matrix );
         }
@@ -65,7 +64,7 @@ public class AbstractMTJMatrixTest
         int numRows,
         int numColumns)
     {
-        if( (new Random()).nextBoolean() )
+        if( RANDOM.nextBoolean() )
         {
             return new DenseMatrix( numRows, numColumns );
         }

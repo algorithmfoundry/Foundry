@@ -14,12 +14,15 @@
  */
 package gov.sandia.cognition.util;
 
+import java.util.Random;
 /**
  *
  * @author Kevin R. Dixon
  */
 public class DefaultWeightedPairTest extends DefaultPairTest
 {
+    /** The random number generator for the tests. */
+    protected Random random = new Random(1);
 
     public DefaultWeightedPairTest(String testName)
     {
@@ -38,8 +41,8 @@ public class DefaultWeightedPairTest extends DefaultPairTest
         assertNull(instance.getSecond());
         assertEquals(0.0, instance.getWeight());
 
-        double weight = Math.random();
-        instance = new DefaultWeightedPair<Double, Double>(Math.random(), Math.random(), weight);
+        double weight = this.random.nextDouble();
+        instance = new DefaultWeightedPair<Double, Double>(this.random.nextDouble(), this.random.nextDouble(), weight);
         assertEquals(weight, instance.getWeight());
 
     }
@@ -51,8 +54,8 @@ public class DefaultWeightedPairTest extends DefaultPairTest
     {
         System.out.println("setWeight");
 
-        double weight = Math.random();
-        DefaultWeightedPair<Double, Double> instance = new DefaultWeightedPair<Double, Double>(Math.random(), Math.random(), weight);
+        double weight = this.random.nextDouble();
+        DefaultWeightedPair<Double, Double> instance = new DefaultWeightedPair<Double, Double>(this.random.nextDouble(), this.random.nextDouble(), weight);
         assertEquals(weight, instance.getWeight());
 
         double w2 = weight + 1.0;

@@ -29,7 +29,7 @@ import junit.framework.*;
 public class DefaultTwoVectorEntryTest
     extends TestCase
 {
-    protected Random random = new Random();
+    protected Random random = new Random(1);
     
     public DefaultTwoVectorEntryTest(
         String testName)
@@ -120,7 +120,7 @@ public class DefaultTwoVectorEntryTest
         DefaultTwoVectorEntry instance = 
             new DefaultTwoVectorEntry(first, second, 4);
         assertEquals(first.getElement(4), instance.getFirstValue());
-        double value = Math.random();
+        double value = this.random.nextDouble();
         instance.setFirstValue(value);
         assertEquals(value, instance.getFirstValue());
         assertEquals(value, first.getElement(4));
@@ -178,7 +178,7 @@ public class DefaultTwoVectorEntryTest
         DefaultTwoVectorEntry instance = 
             new DefaultTwoVectorEntry(first, second, 4);
         assertEquals(second.getElement(4), instance.getSecondValue());
-        double value = Math.random();
+        double value = this.random.nextDouble();
         instance.setSecondValue(value);
         assertEquals(value, instance.getSecondValue());
         assertEquals(value, second.getElement(4));

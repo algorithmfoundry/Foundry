@@ -34,7 +34,7 @@ public class QuadtreeTest extends TestCase
     {
         super(testName);
         
-        this.random = new Random();
+        this.random = new Random(1);
     }
     
     public void testConstructors()
@@ -51,7 +51,7 @@ public class QuadtreeTest extends TestCase
         
         for (int i = 0; i < 100; i++)
         {
-            items.add(new Vector2(Math.random(), Math.random()));
+            items.add(new Vector2(this.random.nextDouble(), this.random.nextDouble()));
         }
         
         instance = new Quadtree<Vector>(2, items);

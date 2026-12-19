@@ -16,7 +16,6 @@ package gov.sandia.cognition.math.matrix.mtj;
 
 import gov.sandia.cognition.math.matrix.VectorTestHarness;
 import gov.sandia.cognition.math.matrix.Vector;
-import java.util.Random;
 
 /**
  * JUnit tests for class AbstractMTJVector
@@ -35,7 +34,7 @@ public class AbstractMTJVectorTest
     protected AbstractMTJVector createVector(int numDim)
     {
         
-        if( (new Random()).nextBoolean() )
+        if( RANDOM.nextBoolean() )
         {
             return new DenseVector( numDim );
         }
@@ -49,7 +48,7 @@ public class AbstractMTJVectorTest
     protected AbstractMTJVector createCopy(Vector vector)
     {
         
-        if( (new Random()).nextBoolean() )
+        if( RANDOM.nextBoolean() )
         {
             return new DenseVector( vector );
         }

@@ -34,7 +34,7 @@ import java.util.Random;
 public class MatrixEntryIndexComparatorMTJTest
     extends TestCase
 {
-    protected Random random = new Random();
+    protected Random random = new Random(1);
     public MatrixEntryIndexComparatorMTJTest(
         String testName)
     {
