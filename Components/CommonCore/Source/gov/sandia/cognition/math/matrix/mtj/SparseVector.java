@@ -809,52 +809,73 @@ public class SparseVector
     @Override
     public double sum()
     {
-        final double[] values = this.getInternalVector().getRawData();
+        final no.uib.cipr.matrix.sparse.SparseVector internal =
+            this.getInternalVector();
+        final double[] values = internal.getRawData();
+        final int used = internal.getUsed();
         double result = 0.0;
-        for (final double value : values)
+        for (int i = 0; i < used; i++)
         {
-            result += value;
+            result += values[i];
         }
         return result;
     }
-    
+
     @Override
     public double getMinValue()
     {
-        double min = this.getEntryCount() < this.getDimensionality() ? 0.0 :
-            Double.POSITIVE_INFINITY;
-        for (final double value : this.getInternalVector().getRawData())
+        final no.uib.cipr.matrix.sparse.SparseVector internal =
+            this.getInternalVector();
+        final double[] values = internal.getRawData();
+        final int used = internal.getUsed();
+
+        // An unstored element contributes zero.
+        double min = used < this.getDimensionality()
+            ? 0.0 : Double.POSITIVE_INFINITY;
+        for (int i = 0; i < used; i++)
         {
-            if (value < min) 
+            final double value = values[i];
+            if (value < min)
             {
                 min = value;
             }
         }
         return min;
     }
-    
+
     @Override
     public double getMaxValue()
     {
-        double max = this.getEntryCount() < this.getDimensionality() ? 0.0 :
-            Double.NEGATIVE_INFINITY;
-        for (final double value : this.getInternalVector().getRawData())
+        final no.uib.cipr.matrix.sparse.SparseVector internal =
+            this.getInternalVector();
+        final double[] values = internal.getRawData();
+        final int used = internal.getUsed();
+
+        // An unstored element contributes zero.
+        double max = used < this.getDimensionality()
+            ? 0.0 : Double.NEGATIVE_INFINITY;
+        for (int i = 0; i < used; i++)
         {
-            if (value > max) 
+            final double value = values[i];
+            if (value > max)
             {
                 max = value;
             }
         }
         return max;
     }
-    
+
     @Override
     public int countNonZeros()
     {
+        final no.uib.cipr.matrix.sparse.SparseVector internal =
+            this.getInternalVector();
+        final double[] values = internal.getRawData();
+        final int used = internal.getUsed();
         int result = 0;
-        for (final double value : this.getInternalVector().getRawData())
+        for (int i = 0; i < used; i++)
         {
-            if (value != 0.0)
+            if (values[i] != 0.0)
             {
                 result++;
             }

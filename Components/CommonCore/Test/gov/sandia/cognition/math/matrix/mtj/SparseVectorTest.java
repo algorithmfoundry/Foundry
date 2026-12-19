@@ -131,6 +131,45 @@ public class SparseVectorTest extends VectorTestHarness
         assertTrue(this.createVector(v1.getDimensionality()).isSparse());
     }
     
+    /**
+     * Unused capacity must not introduce a zero into a fully stored vector.
+     */
+    public void testExtremaWithSpareCapacity()
+    {
+        final SparseVector vector = new SparseVector(2, 5);
+        vector.setElement(0, 1.0);
+        vector.setElement(1, 2.0);
+        assertEquals(1.0, vector.getMinValue(), 0.0);
+        vector.scaleEquals(-1.0);
+        assertEquals(-1.0, vector.getMaxValue(), 0.0);
+
+        final SparseVector empty = new SparseVector(0, 5);
+        assertEquals(Double.POSITIVE_INFINITY, empty.getMinValue(), 0.0);
+        assertEquals(Double.NEGATIVE_INFINITY, empty.getMaxValue(), 0.0);
+    }
+
+    /**
+     * Even nonzero data outside the used prefix must be ignored.
+     */
+    public void testReductionsIgnoreUnusedData()
+    {
+        final SparseVector vector = new SparseVector(4, 5);
+        vector.setElement(0, 3.0);
+        vector.setElement(2, 1.0);
+        vector.setElement(2, 0.0);
+        final double[] data = vector.getInternalVector().getRawData();
+        data[2] = Double.NaN;
+        data[3] = Double.NEGATIVE_INFINITY;
+        data[4] = Double.POSITIVE_INFINITY;
+
+        assertEquals(3.0, vector.sum(), 0.0);
+        assertEquals(1, vector.countNonZeros());
+        assertEquals(0.0, vector.getMinValue(), 0.0);
+        assertEquals(3.0, vector.getMaxValue(), 0.0);
+        assertEquals(2, vector.getEntryCount());
+        assertSame(data, vector.getInternalVector().getRawData());
+    }
+
     @Override
     public void testGetMinValue()
     {
