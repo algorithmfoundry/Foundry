@@ -14,8 +14,6 @@
 
 package gov.sandia.cognition.io;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviews;
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.annotation.SoftwareLicenseType;
@@ -60,31 +58,6 @@ import java.io.Writer;
  * @author Kevin R. Dixon
  * @since  1.0
  */
-@CodeReviews(
-    reviews={
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2008-12-02",
-            changesNeeded=false,
-            comments={
-                "Minor cosmetic changes.",
-                "Otherwise, this wrapper class is fine."
-            }
-        )
-        ,
-        @CodeReview(
-            reviewer = "Kevin R. Dixon",
-            date = "2008-02-08",
-            changesNeeded = false,
-            comments = {
-                "Changed the read() method to close the stream it creates after reading.",
-                "Minor formatting change, and fixed a few typos.",
-                "Added PublicationReference for the Object Streams Tutorial.",
-                "Otherwise, looks fine."
-            }
-        )
-    }
-)
 @PublicationReference(
     author = "XStream Documentation",
     title = "Object Streams Tutorial",

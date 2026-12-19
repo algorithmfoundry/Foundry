@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.factory;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.util.ObjectUtil;
 import java.lang.reflect.Constructor;
 
@@ -27,15 +26,6 @@ import java.lang.reflect.Constructor;
  * @author  Justin Basilico
  * @since   2.1
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-12-02",
-    changesNeeded=false,
-    comments={
-        "I just don't think this class will be useful.",
-        "However, the implementation is great... if anybody ever finds it useful."
-    }
-)
 public class ConstructorBasedFactory<CreatedType>
     extends Object
     implements Factory<CreatedType>, Cloneable

@@ -14,9 +14,6 @@
 
 package gov.sandia.cognition.collection;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviewResponse;
-import gov.sandia.cognition.annotation.CodeReviews;
 import java.io.Serializable;
 import java.util.Collection;
 import java.util.Iterator;
@@ -31,28 +28,6 @@ import java.util.NoSuchElementException;
  * @author Justin Basilico
  * @since  1.0
  */
-@CodeReviews(
-    reviews={
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2008-02-08",
-            changesNeeded=false,
-            comments="Interface looks fine."
-        ),
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2006-07-18",
-            changesNeeded=true,
-            comments="Non-standard use of direct-member access, instead of getters and setters. Please review.",
-            response=@CodeReviewResponse(
-                respondent="Justin Basilico",
-                date="2006-08-17",
-                moreChangesNeeded=false,
-                comments="Updated comments to indicate that it does not use getters"
-            )
-        )
-    }
-)
 public class MultiIterator<EntryType>
     extends Object
     implements Iterator<EntryType>,

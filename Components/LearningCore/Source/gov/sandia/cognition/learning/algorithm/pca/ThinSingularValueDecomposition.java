@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.learning.algorithm.pca;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.learning.data.DatasetUtil;
 import gov.sandia.cognition.learning.function.vector.MultivariateDiscriminant;
 import gov.sandia.cognition.math.MultivariateStatisticsUtil;
@@ -40,15 +39,6 @@ import java.util.Collection;
  * @since  2.0
  *
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-07-23",
-    changesNeeded=false,
-    comments={
-        "Minor changes to javadoc.",
-        "Looks fine."
-    }
-)
 public class ThinSingularValueDecomposition
     extends AbstractPrincipalComponentsAnalysis
 {

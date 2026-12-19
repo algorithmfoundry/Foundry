@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.math.matrix.mtj;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.Vector3D;
 import java.util.Random;
@@ -25,12 +24,6 @@ import java.util.Random;
  * @author Kevin R. Dixon
  * @since  1.0
  */
-@CodeReview(
-    reviewer="Justin Basilico",
-    date="2006-07-26",
-    changesNeeded=false,
-    comments="Looks good."
-)
 public class Vector3
     extends DenseVector
     implements Vector3D

@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.learning.data.feature;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.collection.NumberComparator;
 import gov.sandia.cognition.learning.algorithm.BatchLearner;
 import gov.sandia.cognition.statistics.distribution.UnivariateGaussian;
@@ -37,16 +36,6 @@ import java.util.Collections;
  * @author Justin Basilico
  * @since  2.0
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2009-07-06",
-    changesNeeded=false,
-    comments={
-        "Made the learning methods take <? extends Number>",
-        "Now extends AbstractUnivariateScalarFunction",
-        "Cleaned up javadoc"
-    }
-)
 public class StandardDistributionNormalizer
     extends AbstractUnivariateScalarFunction
 {

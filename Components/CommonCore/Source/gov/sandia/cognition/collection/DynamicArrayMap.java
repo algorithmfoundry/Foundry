@@ -14,9 +14,6 @@
 
 package gov.sandia.cognition.collection;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviewResponse;
-import gov.sandia.cognition.annotation.CodeReviews;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import gov.sandia.cognition.util.CloneableSerializable;
 import gov.sandia.cognition.util.ObjectUtil;
@@ -52,42 +49,6 @@ import java.util.Set;
  * @author Justin Basilico
  * @since  1.0
  */
-@CodeReviews(
-    reviews={     
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2008-02-08",
-            changesNeeded=true,
-            comments={
-                "I like the added class comment describing the running times.  This may be sufficient.",
-                "However, I would still like to see running times on each accessor method. Please review."
-            },
-            response=@CodeReviewResponse(
-                respondent="Justin Basilico",
-                date="2008-02-18",
-                moreChangesNeeded=false,
-                comments="Added running times to each accessor method."
-            )
-        )
-        ,
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2006-07-18",
-            changesNeeded=true,
-            comments={
-                "Non-standard use of direct-member access, instead of getters and setters. Please review.",
-                "Please add operation running times in class comments like Java does for its LinkedList, HashMap, etc.",
-                "In other news, I fixed some minor spacing and made some logical statements use parentheses to make their precedence clear."
-            },
-            response=@CodeReviewResponse(
-                respondent="Justin Basilico",
-                date="2006-09-22",
-                moreChangesNeeded=false,
-                comments="Added comment regarding lack of getters and setters"
-            )
-        )
-    }
-)
 public class DynamicArrayMap<ValueType>
     extends AbstractMap<Integer, ValueType>
     implements CloneableSerializable, RandomAccess

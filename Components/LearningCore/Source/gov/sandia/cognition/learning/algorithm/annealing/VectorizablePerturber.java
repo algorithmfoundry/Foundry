@@ -14,8 +14,6 @@
 
 package gov.sandia.cognition.learning.algorithm.annealing;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviews;
 import gov.sandia.cognition.statistics.distribution.MultivariateGaussian;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.Vector;
@@ -37,27 +35,6 @@ import java.util.Random;
  * @author Jonathan McClain
  * @since  1.0
  */
-@CodeReviews(
-    reviews={
-        @CodeReview(
-            reviewer = "Kevin R. Dixon",
-            date = "2008-07-22",
-            changesNeeded = false,
-            comments = {
-                "Moved previous code review to annotation.",
-                "Fixed a few typos in javadoc.",
-                "Code looks fine."
-            }
-        )
-        ,
-        @CodeReview(
-            reviewer = "Justin Basilico",
-            date = "2006-10-02",
-            changesNeeded = false,
-            comments = "Minor documentation updates."
-        )
-    }
-)
 public class VectorizablePerturber
     extends AbstractRandomized
     implements Perturber<Vectorizable>

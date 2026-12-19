@@ -29,12 +29,6 @@ import java.lang.annotation.RetentionPolicy;
  * @author  Zachary Benz
  * @since   2.0
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-02-08",
-    changesNeeded=false,
-    comments="Interface looks fine."
-)
 @Retention(RetentionPolicy.RUNTIME)
 @Documented
 public @interface ModelingApproximation

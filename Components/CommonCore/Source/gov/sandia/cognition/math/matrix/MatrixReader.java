@@ -15,7 +15,6 @@
 
 package gov.sandia.cognition.math.matrix;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import java.io.IOException;
 import java.io.Reader;
 import java.util.List;
@@ -28,12 +27,6 @@ import java.util.List;
  * @author Kevin R. Dixon
  * @since 1.0
  */
-@CodeReview(
-    reviewer="Jonathan McClain",
-    date="2006-05-19",
-    changesNeeded=false,
-    comments="Looks fine."
-)
 public class MatrixReader
 {
 

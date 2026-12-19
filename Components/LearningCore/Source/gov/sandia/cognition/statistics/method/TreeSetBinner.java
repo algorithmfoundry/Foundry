@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.statistics.method;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import java.util.Arrays;
 import java.util.Collection;
@@ -38,13 +37,6 @@ import java.util.TreeSet;
  * @author  zobenz
  * @since   2.0
  */
-@CodeReview(
-    reviewer = "Justin Basilico",
-    date = "2009-05-29",
-    changesNeeded = false,
-    comments = {"Changed the implementation slightly to mach the interface.",
-        "Cleaned up the javadoc."}
-)
 public class TreeSetBinner<ValueType extends Comparable<? super ValueType>>
     extends AbstractCloneableSerializable
     implements Binner<ValueType, ValueType>

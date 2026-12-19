@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.learning.algorithm.clustering.divergence;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.learning.algorithm.clustering.cluster.Cluster;
 import gov.sandia.cognition.math.DivergenceFunction;
 import java.util.Collection;
@@ -32,15 +31,6 @@ import java.util.Collection;
  * @author Justin Basilico
  * @since 1.0
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-07-23",
-    changesNeeded=false,
-    comments={
-        "Cleaned up javadoc a little bit with code annotations.",
-        "Otherwise, looks fine."
-    }
-)
 public class ClusterMeanLinkDivergenceFunction<ClusterType extends Cluster<DataType>, DataType>
     extends AbstractClusterToClusterDivergenceFunction<ClusterType, DataType>
 {

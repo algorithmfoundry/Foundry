@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.math.matrix;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.util.CloneableSerializable;
 
 /**
@@ -25,12 +24,6 @@ import gov.sandia.cognition.util.CloneableSerializable;
  * @author Kevin R. Dixon
  * @since  1.0
  */
-@CodeReview(
-    reviewer="Jonathan McClain",
-    date="2006-05-17",
-    changesNeeded=false,
-    comments="Looks fine."
-)
 public interface Vectorizable
     extends CloneableSerializable
 {

@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.learning.function.kernel;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.util.CloneableSerializable;
 
 /**
@@ -24,12 +23,6 @@ import gov.sandia.cognition.util.CloneableSerializable;
  * @author  Kevin R. Dixon
  * @since   3.0
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2009-07-08",
-    changesNeeded=false,
-    comments="Looks fine."
-)
 public interface KernelContainer<InputType>
     extends CloneableSerializable
 {

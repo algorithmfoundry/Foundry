@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.io;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import java.io.File;
 
 /**
@@ -24,12 +23,6 @@ import java.io.File;
  * @author Justin Basilico
  * @since 1.0
  */
-@CodeReview(
-    reviewer="Jonathan McClain",
-    date="2006-05-11",
-    changesNeeded=false,
-    comments="No changes necessary."
-)
 public final class FileUtil 
     extends Object
 {

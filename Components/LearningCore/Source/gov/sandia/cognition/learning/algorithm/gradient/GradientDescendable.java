@@ -14,8 +14,6 @@
 
 package gov.sandia.cognition.learning.algorithm.gradient;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviews;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorizableVectorFunction;
@@ -30,27 +28,6 @@ import gov.sandia.cognition.math.matrix.VectorizableVectorFunction;
  * @author Kevin R. Dixon
  * @since  1.0
  */
-@CodeReviews(
-    reviews={
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2008-07-23",
-            changesNeeded=false,
-            comments={
-                "Minor change to class javadoc.",
-                "Moved previous code review as CodeReview annotation",
-                "Looks fine."
-            }
-        )
-        ,
-        @CodeReview(
-            reviewer="Justin Basilico",
-            date="2006-10-04",
-            changesNeeded=false,
-            comments="Interface looks fine."
-        )
-    }
-)
 public interface GradientDescendable
     extends VectorizableVectorFunction,
         ParameterGradientEvaluator<Vector, Vector, Matrix>

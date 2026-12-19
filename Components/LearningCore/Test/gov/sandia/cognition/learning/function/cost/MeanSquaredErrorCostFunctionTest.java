@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.learning.function.cost;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.learning.data.DatasetUtil;
 import gov.sandia.cognition.learning.function.vector.MultivariateDiscriminant;
 import gov.sandia.cognition.math.RingAccumulator;
@@ -33,12 +32,6 @@ import java.util.Collection;
  * @author Kevin R. Dixon
  * @since 1.0
  */
-@CodeReview(
-    reviewer="Justin Basilico",
-    date="2006-10-06",
-    changesNeeded=false,
-    comments="Test class looks fine."
-)
 public class MeanSquaredErrorCostFunctionTest 
     extends SupervisedCostFunctionTestHarness<Vector,Vector>
 {

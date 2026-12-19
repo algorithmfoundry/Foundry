@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.learning.algorithm.clustering.initializer;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.learning.algorithm.clustering.cluster.GaussianCluster;
 import gov.sandia.cognition.statistics.distribution.MultivariateGaussian;
 import gov.sandia.cognition.math.matrix.VectorFactory;
@@ -34,17 +33,6 @@ import java.util.Random;
  * @since  1.0
  *
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-07-23",
-    changesNeeded=false,
-    comments={
-        "Now extends AbstractRandomized.",
-        "Got rid of C-style comments from inside methods.",
-        "Cleaned up javadoc a little bit with code annotations.",
-        "Otherwise, looks fine."
-    }
-)
 public class NeighborhoodGaussianClusterInitializer
     extends AbstractRandomized
     implements FixedClusterInitializer<GaussianCluster, Vector>

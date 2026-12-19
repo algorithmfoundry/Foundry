@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.math;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.util.CloneableSerializable;
 
@@ -29,12 +28,6 @@ import gov.sandia.cognition.util.CloneableSerializable;
  * @since  2.0
  *
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-02-26",
-    changesNeeded=false,
-    comments="Looks good."
-)
 public interface UnivariateScalarFunction
     extends Evaluator<Double, Double>,
         ScalarFunction<Double>

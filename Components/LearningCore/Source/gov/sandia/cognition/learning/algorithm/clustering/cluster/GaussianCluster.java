@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.learning.algorithm.clustering.cluster;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.statistics.distribution.MultivariateGaussian;
 import gov.sandia.cognition.math.matrix.Vector;
 import java.util.Collection;
@@ -27,12 +26,6 @@ import java.util.Collection;
  * @author Justin Basilico
  * @since 1.0
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-07-22",
-    changesNeeded=false,
-    comments="Code generally looks fine."
-)
 public class GaussianCluster
     extends DefaultCluster<Vector>
 {

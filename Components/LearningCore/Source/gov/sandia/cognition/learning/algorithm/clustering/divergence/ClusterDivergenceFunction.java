@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.learning.algorithm.clustering.divergence;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.learning.algorithm.clustering.cluster.Cluster;
 import gov.sandia.cognition.math.DivergenceFunction;
 
@@ -30,12 +29,6 @@ import gov.sandia.cognition.math.DivergenceFunction;
  * @author Kevin R. Dixon
  * @since  1.0
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-07-23",
-    changesNeeded=false,
-    comments="Interface looks fine."
-)
 public interface ClusterDivergenceFunction<ClusterType extends Cluster<DataType>, DataType>
     extends DivergenceFunction<ClusterType, DataType>
 {

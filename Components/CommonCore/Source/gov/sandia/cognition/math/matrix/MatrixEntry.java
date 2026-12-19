@@ -15,8 +15,6 @@
 
 package gov.sandia.cognition.math.matrix;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviewResponse;
 
 /**
  * Interface that specifies the functionality for a matrix entry
@@ -25,18 +23,6 @@ import gov.sandia.cognition.annotation.CodeReviewResponse;
  * @since  1.0
  *
  */
-@CodeReview(
-    reviewer="Jonathan McClain",
-    date="2006-05-16",
-    changesNeeded=false,
-    comments="Looks fine. Why doesn't Matrix have additional methods that allow you to access it using MatrixEntry? Seems like a logical addition.",
-    response=@CodeReviewResponse(
-        respondent="Justin Basilico",
-        date="2006-05-16",
-        moreChangesNeeded=false,
-        comments="Can now access a Matrix using MatrixEntry"
-    )
-)
 public interface MatrixEntry
 {
 

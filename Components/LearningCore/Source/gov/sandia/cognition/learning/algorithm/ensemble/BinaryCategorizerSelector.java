@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.learning.algorithm.ensemble;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.learning.algorithm.SupervisedBatchLearner;
 import gov.sandia.cognition.learning.data.DatasetUtil;
 import gov.sandia.cognition.learning.data.InputOutputPair;
@@ -33,15 +32,6 @@ import java.util.LinkedList;
  * @author Justin Basilico
  * @since  2.0
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-07-23",
-    changesNeeded=false,
-    comments={
-        "Removed implements Serializable, since BatchLearner already does.",
-        "Otherwise, looks fine."
-    }
-)
 public class BinaryCategorizerSelector<InputType>
     extends AbstractCloneableSerializable
     implements SupervisedBatchLearner<InputType,Boolean,BinaryCategorizer<? super InputType>>

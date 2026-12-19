@@ -14,8 +14,6 @@
 
 package gov.sandia.cognition.io;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviews;
 
 /**
  * The <code>CSVParseException</code> class implements an exception that is
@@ -24,22 +22,6 @@ import gov.sandia.cognition.annotation.CodeReviews;
  * @author Justin Basilico
  * @since  1.0
  */
-@CodeReviews(
-    reviews={
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2008-02-08",
-            changesNeeded=false,
-            comments="Minor cosmetic changes. Otherwise, looks fine."
-        ),    
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2006-07-18",
-            changesNeeded=false,
-            comments="Looks fine"
-        )
-    }
-)
 public class CSVParseException
     extends Exception
 {

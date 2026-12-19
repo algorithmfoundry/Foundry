@@ -14,8 +14,6 @@
 
 package gov.sandia.cognition.learning.function.scalar;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviews;
 import gov.sandia.cognition.math.AbstractDifferentiableUnivariateScalarFunction;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Vector;
@@ -28,27 +26,6 @@ import gov.sandia.cognition.math.matrix.Vectorizable;
  * @author Kevin R. Dixon
  * @since  1.0
  */
-@CodeReviews(
-    reviews={
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2009-07-06",
-            changesNeeded=false,
-            comments={
-                "Made clone() call super.clone().",
-                "Minor clean up of javadoc.",
-                "Otherwise, class looks fine."
-            }
-        )
-        ,
-        @CodeReview(
-            reviewer="Justin Basilico",
-            date="2006-10-05",
-            changesNeeded=false,
-            comments="Class looks fine."
-        )
-    }
-)
 public class AtanFunction
     extends AbstractDifferentiableUnivariateScalarFunction
     implements Vectorizable

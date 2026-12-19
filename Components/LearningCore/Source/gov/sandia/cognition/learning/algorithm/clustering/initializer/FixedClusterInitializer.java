@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.learning.algorithm.clustering.initializer;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.learning.algorithm.clustering.cluster.Cluster;
 import gov.sandia.cognition.util.CloneableSerializable;
 import java.io.Serializable;
@@ -35,15 +34,6 @@ import java.util.Collection;
  * @author Kevin R. Dixon
  * @since  1.0
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-07-23",
-    changesNeeded=false,
-    comments={
-        "Cleaned up javadoc a little bit with code annotations.",
-        "Otherwise, looks fine."
-    }
-)
 public interface FixedClusterInitializer<ClusterType extends Cluster<DataType>, DataType>
 {
 

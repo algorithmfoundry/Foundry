@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.math.matrix.mtj;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.collection.ArrayUtil;
 import gov.sandia.cognition.math.matrix.SparseVectorFactory;
 import gov.sandia.cognition.math.UnivariateScalarFunction;
@@ -34,12 +33,6 @@ import java.util.Arrays;
  * @author Kevin R. Dixon
  * @since  1.0
  */
-@CodeReview(
-    reviewer="Justin Basilico",
-    date="2006-07-27",
-    changesNeeded=false,
-    comments="Looks good."
-)
 public class SparseVector 
     extends AbstractMTJVector
 {

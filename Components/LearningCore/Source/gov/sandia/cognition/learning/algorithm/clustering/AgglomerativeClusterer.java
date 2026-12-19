@@ -14,8 +14,6 @@
 
 package gov.sandia.cognition.learning.algorithm.clustering;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviewResponse;
 import gov.sandia.cognition.learning.algorithm.clustering.hierarchy.BatchHierarchicalClusterer;
 import gov.sandia.cognition.collection.CollectionUtil;
 import gov.sandia.cognition.learning.algorithm.AbstractAnytimeBatchLearner;
@@ -57,21 +55,6 @@ import java.util.LinkedList;
  * @author  Justin Basilico
  * @since   1.0
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-07-22",
-    changesNeeded=true,
-    comments={
-        "I *really* don't like the use of 'continue', but I will defer.",
-        "Please implement the sections previously marked as 'to do'"
-    },
-    response=@CodeReviewResponse(
-        respondent="Justin Basilico",
-        date="2008-10-07",
-        moreChangesNeeded=false,
-        comments="The clusterer now supports hierarchical clustering."
-    )
-)
 public class AgglomerativeClusterer
     <DataType, ClusterType extends Cluster<DataType>>
     extends AbstractAnytimeBatchLearner

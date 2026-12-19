@@ -14,8 +14,6 @@
 
 package gov.sandia.cognition.math.matrix;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviews;
 import gov.sandia.cognition.math.MathUtil;
 import gov.sandia.cognition.math.UnivariateScalarFunction;
 import java.text.NumberFormat;
@@ -32,25 +30,6 @@ import java.util.List;
  * @since  1.0
  *
  */
-@CodeReviews(
-    reviews={
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2008-02-27",
-            changesNeeded=false,
-            comments={
-                "Minor changes to formatting and documentation for equals().",
-                "Otherwise, looks good."
-            }
-        ),        
-        @CodeReview(
-            reviewer="Jonathan McClain",
-            date="2006-05-16",
-            changesNeeded=false,
-            comments="Added some documentation and other minor changes. Looks ok."
-        )
-    }
-)
 public abstract class AbstractVector
     extends AbstractVectorSpace<Vector,VectorEntry>
     implements Vector

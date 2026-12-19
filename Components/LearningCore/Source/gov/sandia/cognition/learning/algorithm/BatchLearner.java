@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.learning.algorithm;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.util.CloneableSerializable;
 
 /**
@@ -52,12 +51,6 @@ import gov.sandia.cognition.util.CloneableSerializable;
  * @since   2.0
  * @see     IncrementalLearner
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-07-22",
-    changesNeeded=false,
-    comments="Interface looks fine."
-)
 public interface BatchLearner<DataType, ResultType>
     extends CloneableSerializable
 {

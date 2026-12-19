@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.math.geometry;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.collection.DefaultMultiCollection;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.Vectorizable;
@@ -44,15 +43,6 @@ import java.util.List;
  * @author  Justin Basilico
  * @since   2.1
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-12-02",
-    changesNeeded=false,
-    comments={
-        "Made Quadtree and Node extend AbstractCloneableSerializable",
-        "Otherwise, class looks great!"
-    }
-)
 public class Quadtree<DataType extends Vectorizable>
     extends AbstractCloneableSerializable
 {

@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.learning.algorithm.pca;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.learning.function.vector.MultivariateDiscriminant;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFunction;
@@ -31,15 +30,6 @@ import gov.sandia.cognition.util.ObjectUtil;
  * @since  2.0
  *
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-09-02",
-    changesNeeded=false,
-    comments={
-        "Added default constructor, minor changes to javadoc and clone() annotation",
-        "Looks fine."
-    }
-)
 public class PrincipalComponentsAnalysisFunction
     extends AbstractCloneableSerializable
     implements VectorFunction

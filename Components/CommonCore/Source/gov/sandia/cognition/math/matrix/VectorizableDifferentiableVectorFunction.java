@@ -15,7 +15,6 @@
 
 package gov.sandia.cognition.math.matrix;
 
-import gov.sandia.cognition.annotation.CodeReview;
 
 
 /**
@@ -26,12 +25,6 @@ import gov.sandia.cognition.annotation.CodeReview;
  * @author Kevin R. Dixon
  * @since  1.0
  */
-@CodeReview(
-    reviewer="Jonathan McClain",
-    date="2006-05-17",
-    changesNeeded=false,
-    comments="Looks good."
-)
 public interface VectorizableDifferentiableVectorFunction
     extends VectorizableVectorFunction, DifferentiableVectorFunction
 {  

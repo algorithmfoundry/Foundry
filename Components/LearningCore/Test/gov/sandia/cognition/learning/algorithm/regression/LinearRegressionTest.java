@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.learning.algorithm.regression;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.DefaultWeightedInputOutputPair;
@@ -38,15 +37,6 @@ import junit.framework.TestCase;
  *
  * @author Kevin R. Dixon
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-09-02",
-    changesNeeded=false,
-    comments={
-        "Added more rigorous check against Justin's pathological example.",
-        "Looks fine now."
-    }
-)
 public class LinearRegressionTest
     extends TestCase
 {

@@ -2,6 +2,7 @@ This file contains the change log for the Cognitive Foundry.
 
 Changes since last release:
   * General:
+    * Removed historical code review annotations from types; kept the annotation definitions for compatibility.
     * The combined cognitive-foundry jar now includes the Graph component, which was left out when it was added in 4.0.0.
   * Common:
     * Upgraded XStream to 1.4.21 for its security fixes. XML serialization now only reads Foundry classes, MTJ matrix classes and standard Java types by default, and refuses constructors and methods (java.lang.reflect.Constructor and Method); reading other classes fails with a ForbiddenClassException. This makes reading XML safer, but it is still meant for trusted or controlled sources. To read your own classes, create a gov.sandia.cognition.io.serialization.XStreamSerializationHandler from your own XStream object, starting from its createDefaultXStream(), and allow them on it with allowTypesByWildcard(...). The static methods of gov.sandia.cognition.io.XStreamSerializationHandler use the shared default handler, whose XStream object is getDefault().getXStream(); allow types on it once, when the program starts. Reading errors from those static methods now keep the original exception as the cause. ConstructorBasedFactory no longer writes its constructor to XML or reads one from it.

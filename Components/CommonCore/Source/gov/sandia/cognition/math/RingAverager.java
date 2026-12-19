@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.math;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import gov.sandia.cognition.util.Summarizer;
 import java.util.Collection;
@@ -28,12 +27,6 @@ import java.util.Collection;
  * @since  1.0
  *
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-02-26",
-    changesNeeded=false,
-    comments="Looks good."
-)
 public class RingAverager<RingType extends Ring<RingType>>
     extends AbstractCloneableSerializable
     implements Summarizer<RingType, RingType>

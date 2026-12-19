@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.factory;
 
-import gov.sandia.cognition.annotation.CodeReview;
 
 /**
  * The {@code Factory} interface defines a very general interface for a factory
@@ -24,15 +23,6 @@ import gov.sandia.cognition.annotation.CodeReview;
  * @author  Justin Basilico
  * @since   2.1
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-12-02",
-    changesNeeded=false,
-    comments={
-        "I personally don't believe this class will be useful.",
-        "However, I will defer... the interface itself is fine."
-    }
-)
 public interface Factory<CreatedType>
 {
 

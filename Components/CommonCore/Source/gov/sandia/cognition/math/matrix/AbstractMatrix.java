@@ -14,9 +14,6 @@
 
 package gov.sandia.cognition.math.matrix;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviewResponse;
-import gov.sandia.cognition.annotation.CodeReviews;
 import gov.sandia.cognition.math.AbstractRing;
 import gov.sandia.cognition.math.RingAccumulator;
 import java.util.AbstractList;
@@ -31,31 +28,6 @@ import java.util.List;
  * @author Kevin R. Dixon
  * @since  1.0
  */
-@CodeReviews(
-    reviews={
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2008-02-26",
-            changesNeeded=false,
-            comments={
-                "Minor changes to formatting and documentation for equals().",
-                "Otherwise, looks good."
-            }
-        ),    
-        @CodeReview(
-            reviewer="Jonathan McClain",
-            date="2006-05-16",
-            changesNeeded=true,
-            comments="A few minor changes.",
-            response=@CodeReviewResponse(
-                respondent="Justin Basilico",
-                date="2006-05-16",
-                moreChangesNeeded=false,
-                comments="Added a line to the class documentation that says that setElement is used extensively in the abstract implementation."
-            )
-        )
-    }
-)
 public abstract class AbstractMatrix
     extends AbstractRing<Matrix>
     implements Matrix

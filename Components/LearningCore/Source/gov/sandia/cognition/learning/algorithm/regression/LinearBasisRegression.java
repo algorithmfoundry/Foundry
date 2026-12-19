@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.learning.algorithm.regression;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.learning.data.InputOutputPair;
@@ -47,15 +46,6 @@ import java.util.Collection;
  * @author  Kevin R. Dixon
  * @since   2.0
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-09-02",
-    changesNeeded=false,
-    comments={
-        "Made minor changes to javadoc",
-        "Looks fine."
-    }
-)
 @PublicationReference(
     author="Wikipedia",
     title="Linear regression",

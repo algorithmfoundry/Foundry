@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.evaluator;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import gov.sandia.cognition.util.ObjectUtil;
 import java.io.Serializable;
@@ -28,12 +27,6 @@ import java.io.Serializable;
  * @author  Justin Basilico
  * @since   3.0
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-12-02",
-    changesNeeded=false,
-    comments="Looks good... very clever and clear implementation."
-)
 public class ValueClamper<DataType extends Comparable<DataType>>
     extends AbstractCloneableSerializable
     implements Evaluator<DataType, DataType>, Serializable

@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.math.matrix.decomposition;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.math.matrix.Matrix;
 
 /**
@@ -26,15 +25,6 @@ import gov.sandia.cognition.math.matrix.Matrix;
  * @since  1.0
  *
  */
-@CodeReview(
-    reviewer="Jonathan McClain",
-    date="2006-05-16",
-    changesNeeded=false,
-    comments={
-        "Made very minor changes.",
-        "Otherwise, looks fine."
-    }
-)
 public abstract class AbstractSingularValueDecomposition
     extends java.lang.Object
     implements SingularValueDecomposition

@@ -19,7 +19,6 @@
 
 package gov.sandia.cognition.learning.algorithm.clustering;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.learning.algorithm.clustering.hierarchy.BatchHierarchicalClusterer;
@@ -85,15 +84,6 @@ import java.util.Random;
  * @author Natasha Singh-Miller
  * @since 3.1.1
  */
-@CodeReview(
-    reviewer = "Justin Basilico",
-    date = "2011-03-09",
-    comments =
-    {
-        "Should make do a greedy splitting prioritization.",
-        "Should make an interface for incremental cluster creation for this to use."
-    },
-    changesNeeded = true)
 @PublicationReference(
     author =
     {

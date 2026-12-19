@@ -14,8 +14,6 @@
 
 package gov.sandia.cognition.learning.algorithm;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviews;
 import gov.sandia.cognition.learning.function.cost.CostFunction;
 
 /**
@@ -36,29 +34,6 @@ import gov.sandia.cognition.learning.function.cost.CostFunction;
  * @author  Kevin R. Dixon
  * @since   1.0
  */
-@CodeReviews(
-    reviews={
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2008-07-22",
-            changesNeeded=false,
-            comments={
-                "Moved previous code review to annotation.",
-                "Interface looks fine."
-            }
-        )
-        ,
-        @CodeReview(
-            reviewer="Justin Basilico",
-            date="2006-10-03",
-            changesNeeded=false,
-            comments={
-                "Added some missing documentation.",
-                "Interface looks fine."
-            }
-        )
-    }
-)
 public interface BatchCostMinimizationLearner<CostParametersType, ResultType>
     extends BatchLearner<CostParametersType, ResultType>
 {

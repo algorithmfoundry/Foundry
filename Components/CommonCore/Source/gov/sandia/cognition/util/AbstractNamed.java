@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.util;
 
-import gov.sandia.cognition.annotation.CodeReview;
 
 /**
  * The <code>AbstractNamed</code> class implements the Named interface
@@ -25,12 +24,6 @@ import gov.sandia.cognition.annotation.CodeReview;
  * @author Justin Basilico
  * @since  2.0
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2007-11-25",
-    changesNeeded=false,
-    comments="Looks fine"
-)
 public abstract class AbstractNamed
     extends AbstractCloneableSerializable
     implements Named

@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.learning.algorithm.gradient;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.math.matrix.Matrix;
@@ -35,15 +34,6 @@ import gov.sandia.cognition.math.matrix.Vector;
  * @author Kevin R. Dixon
  * @since  2.0
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-07-23",
-    changesNeeded=false,
-    comments={
-        "Minor change to javadoc.",
-        "Looks fine."
-    }
-)
 public interface ParameterGradientEvaluator<InputType, OutputType, GradientType>
     extends Evaluator<InputType, OutputType>,
         Vectorizable

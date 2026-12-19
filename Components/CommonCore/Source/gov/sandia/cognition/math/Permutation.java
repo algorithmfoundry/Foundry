@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.math;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.collection.ArrayUtil;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -27,12 +26,6 @@ import java.util.Random;
  * @author Justin Basilico
  * @since  1.0
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-02-26",
-    changesNeeded=false,
-    comments="Looks good."
-)
 public class Permutation
     extends Object
 {

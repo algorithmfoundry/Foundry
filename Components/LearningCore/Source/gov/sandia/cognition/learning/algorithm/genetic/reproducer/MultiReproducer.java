@@ -14,8 +14,6 @@
 
 package gov.sandia.cognition.learning.algorithm.genetic.reproducer;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviews;
 import gov.sandia.cognition.learning.algorithm.genetic.EvaluatedGenome;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -30,30 +28,6 @@ import java.util.Collection;
  * @author Jonathan McClain
  * @since 1.0
  */
-@CodeReviews(
-    reviews={
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2008-07-23",
-            changesNeeded=false,
-            comments={
-                "This class still has an open task... I suspect this is due to a lack of interest.",
-                "Moved previous code review as CodeReview annotation.",
-                "Looks fine."
-            }
-        )
-        ,
-        @CodeReview(
-            reviewer="Justin Basilico",
-            date="2006-10-04",
-            changesNeeded=false,
-            comments={
-                "Minor changes made.",
-                "Looks fine otherwise."
-            }
-        )
-    }
-)
 public class MultiReproducer<GenomeType>
     extends Object
     implements Reproducer<GenomeType>

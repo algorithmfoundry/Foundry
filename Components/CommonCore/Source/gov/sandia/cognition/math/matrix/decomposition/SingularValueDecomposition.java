@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.math.matrix.decomposition;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.math.matrix.Matrix;
@@ -25,12 +24,6 @@ import gov.sandia.cognition.math.matrix.Matrix;
  * @author Kevin R. Dixon
  * @since  1.0
  */
-@CodeReview(
-    reviewer="Jonathan McClain",
-    date="2006-05-17",
-    changesNeeded=false,
-    comments="Interface looks fine."
-)
 @PublicationReference(
     author="Wikipedia",
     title="Singular Value Decomposition",

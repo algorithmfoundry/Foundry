@@ -14,8 +14,6 @@
 
 package gov.sandia.cognition.math.matrix.mtj;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviewResponse;
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.collection.ArrayUtil;
@@ -38,18 +36,6 @@ import java.io.Serializable;
  * @since  1.0
  *
  */
-@CodeReview(
-    reviewer="Jonathan McClain",
-    date="2006-05-19",
-    changesNeeded=true,
-    comments="Comments marked with / / /",
-    response=@CodeReviewResponse(
-        respondent="Kevin R. Dixon",
-        date="2006-05-22",
-        moreChangesNeeded=false,
-        comments="Fixed comments for writeObject() and readObject()"
-    )
-)
 @PublicationReference(
     author="Bjorn-Ove Heimsund",
     title="MTJ DenseVector javadoc",

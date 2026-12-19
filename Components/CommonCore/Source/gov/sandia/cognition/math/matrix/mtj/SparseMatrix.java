@@ -14,8 +14,6 @@
 
 package gov.sandia.cognition.math.matrix.mtj;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviewResponse;
 import gov.sandia.cognition.math.matrix.Matrix;
 
 /**
@@ -27,18 +25,6 @@ import gov.sandia.cognition.math.matrix.Matrix;
  * @author Kevin R. Dixon
  * @since  1.0
  */
-@CodeReview(
-    reviewer="Justin Basilico",
-    date="2006-07-27",
-    changesNeeded=true,
-    comments="The readObject and writeObjects need to be implemented or removed if they are no longer needed.",
-    response=@CodeReviewResponse(
-        respondent="Kevin R. Dixon",
-        date="2007-04-02",
-        moreChangesNeeded=false,
-        comments="Moved readObject and writeObject up the inheritance tree."
-    )
-)
 public class SparseMatrix
     extends SparseRowMatrix
 {

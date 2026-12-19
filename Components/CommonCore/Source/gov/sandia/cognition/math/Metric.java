@@ -14,9 +14,6 @@
 
 package gov.sandia.cognition.math;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviewResponse;
-import gov.sandia.cognition.annotation.CodeReviews;
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
 
@@ -33,35 +30,6 @@ import gov.sandia.cognition.annotation.PublicationType;
  * @author Kevin R. Dixon
  * @since  1.0
  */
-@CodeReviews(
-    reviews={
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2008-02-26",
-            changesNeeded=false,
-            comments="Looks good."
-        ),    
-        @CodeReview(
-            reviewer="Jonathan McClain",
-            date="2006-05-15",
-            changesNeeded=true,
-            comments={
-                "Code is fine, but is it ok to write a new interface that inherits from DivergenceFunction and adds no new functionality?",
-                "I can see the value of specifying that a Metric is a special type of DivergenceFunction, but it seems a little overboard to go about making a whole new interface to do it."
-            },
-            response=@CodeReviewResponse(
-                respondent="Justin Basilico",
-                date="2006-05-16",
-                moreChangesNeeded=false,
-                comments={
-                    "The Metric interface exists for two reasons.",
-                    "The first is that a Metric is a special type of divergence function that obeys special properties that are documented in the class.",
-                    "The second is that a Metric is a divergence function between two elements of the same type, which is implied how it changes the DivergenceFunction interface to use the same generic parameter."
-                }
-            )
-        )
-    }
-)
 @PublicationReference(
     author="Wikipedia",
     title="Metric (mathematics)",

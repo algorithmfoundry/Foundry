@@ -14,8 +14,6 @@
 
 package gov.sandia.cognition.algorithm;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviews;
 
 /**
  * The {@code IterativeAlgorithm} interface defines the functionality of a
@@ -27,22 +25,6 @@ import gov.sandia.cognition.annotation.CodeReviews;
  * @author  Justin Basilico
  * @since   2.0
  */
-@CodeReviews(
-    reviews={
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2008-02-08",
-            changesNeeded=false,
-            comments="Class looks fine."
-        ),
-        @CodeReview(
-            reviewer="Justin Basilico",
-            date="2006-10-02",
-            changesNeeded=false,
-            comments="Interface is fine."
-        )
-    }
-)
 public interface IterativeAlgorithm
 {
 

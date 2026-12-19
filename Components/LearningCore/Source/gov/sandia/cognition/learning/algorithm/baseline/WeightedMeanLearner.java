@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.learning.algorithm.baseline;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.learning.algorithm.SupervisedBatchLearner;
 import gov.sandia.cognition.learning.data.DatasetUtil;
 import gov.sandia.cognition.learning.data.InputOutputPair;
@@ -29,17 +28,6 @@ import java.util.Collection;
  * @author  Justin Basilico
  * @since   2.1
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-07-22",
-    changesNeeded=false,
-    comments={
-        "Fixed a few typos in javadoc.",
-        "Removed implements Serializeable, as BatchLearner already does that.",
-        "I don't particularly like this class... I just don't think it's useful.",
-        "However, the code looks fine."
-    }
-)
 public class WeightedMeanLearner
     extends AbstractCloneableSerializable
     implements SupervisedBatchLearner<Object, Double, ConstantEvaluator<Double>>

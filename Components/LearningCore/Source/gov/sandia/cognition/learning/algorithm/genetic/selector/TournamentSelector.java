@@ -15,8 +15,6 @@
 
 package gov.sandia.cognition.learning.algorithm.genetic.selector;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviews;
 import gov.sandia.cognition.learning.algorithm.genetic.EvaluatedGenome;
 import gov.sandia.cognition.util.Randomized;
 import java.util.ArrayList;
@@ -38,30 +36,6 @@ import java.util.Random;
  * @author Jonathan McClain
  * @since 1.0
  */
-@CodeReviews(
-    reviews={
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2008-07-23",
-            changesNeeded=false,
-            comments={
-                "Now implements Randomized.",
-                "Moved previous code review as CodeReview annotation",
-                "Looks fine."
-            }
-        )
-        ,
-        @CodeReview(
-            reviewer="Justin Basilico",
-            date="2006-10-04",
-            changesNeeded=false,
-            comments={
-                "I optimized the code to make it faster and use less memory.",
-                "I also made the Random object a parameter of the class, not generated each time select is called."
-            }
-        )
-    }
-)
 public class TournamentSelector<GenomeType>
     extends AbstractSelector<GenomeType>
     implements Randomized

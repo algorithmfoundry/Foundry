@@ -445,8 +445,7 @@ that shape and plug into the matching `*TestHarness`.
 Algorithms cite their sources with `@PublicationReference` /
 `@PublicationReferences` (author, title, year, `PublicationType`,
 publication, url, and `notes` such as "Algorithm 1"). New algorithm
-implementations include one. The historical `@CodeReview` annotations record
-past peer reviews; don't remove them. Related: `@ModelingApproximation`,
+implementations include one. Related: `@ModelingApproximation`,
 `@SoftwareReference`, `@Documentation`.
 
 ### 5.13 Conservative API evolution

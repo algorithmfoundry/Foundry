@@ -14,8 +14,6 @@
 
 package gov.sandia.cognition.math;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviews;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 
 /**
@@ -27,25 +25,6 @@ import gov.sandia.cognition.util.AbstractCloneableSerializable;
  * @author Kevin R. Dixon
  * @since  1.0
  */
-@CodeReviews(
-    reviews={
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2008-02-08",
-            changesNeeded=false,
-            comments="Looks fine."
-        ),
-        @CodeReview(
-            reviewer="Justin Basilico",
-            date="2006-04-25",
-            changesNeeded=false,
-            comments={
-                "Only a few minor modifications were made to the documentation.",
-                "Everything checks out."
-            }
-        )
-    }
-)
 public abstract class AbstractRing<RingType extends Ring<RingType>>
     extends AbstractCloneableSerializable
     implements Ring<RingType>

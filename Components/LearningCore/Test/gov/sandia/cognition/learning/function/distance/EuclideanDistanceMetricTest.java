@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.learning.function.distance;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
@@ -27,12 +26,6 @@ import gov.sandia.cognition.math.matrix.mtj.Vector2;
  * @author Justin Basilico
  * @since 1.0
  */
-@CodeReview(
-    reviewer="Justin Basilico",
-    date="2006-10-06",
-    changesNeeded=false,
-    comments="Test class looks fine."
-)
 public class EuclideanDistanceMetricTest
     extends MetricTestHarness<Vectorizable>
 {

@@ -15,8 +15,6 @@
 package gov.sandia.cognition.learning.algorithm.clustering;
 
 import gov.sandia.cognition.algorithm.MeasurablePerformanceAlgorithm;
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviews;
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationReferences;
 import gov.sandia.cognition.annotation.PublicationType;
@@ -45,33 +43,6 @@ import java.util.Collection;
  * @author Kevin R. Dixon
  * @since 1.0
  */
-@CodeReviews(
-    reviews =
-    {
-        @CodeReview(
-            reviewer = "Kevin R. Dixon",
-            date = "2008-10-06",
-            changesNeeded = true,
-            comments =
-            {
-                "The constructors for this class are not user friendly.",
-                "I've been trying to write a test GUI for k-means for over an hour and STILL can't figure out the combination of classes to configure the constructor.",
-                "Please make a constructor that configures the class with meaningful, user-friendly default arguments."
-            }
-        ),
-        @CodeReview(
-            reviewer = "Kevin R. Dixon",
-            date = "2008-07-22",
-            changesNeeded = false,
-            comments =
-            {
-                "Changed the condition to be 'members.size() > 0' instead of 1 in createClustersFromAssignments()",
-                "Cleaned up javadoc.",
-                "Code generally looks fine."
-            }
-        )
-    }
-)
 @PublicationReferences(
     references =
     {

@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.learning.data.feature;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.evaluator.AbstractStatefulEvaluator;
@@ -38,16 +37,6 @@ import gov.sandia.cognition.math.RingAccumulator;
  * @author Justin Basilico
  * @since 1.0
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2006-07-17",
-    changesNeeded=false,
-    comments={
-        "Encapsulated members, added a comment to virtually every method and member.",
-        "Added comment about the regression equation.",
-        "No additional changes needed."
-    }
-)
 public class LinearRegressionCoefficientExtractor
     extends AbstractStatefulEvaluator<Vector, Vector, FiniteCapacityBuffer<Vector>>
 {

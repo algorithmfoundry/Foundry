@@ -14,9 +14,6 @@
 
 package gov.sandia.cognition.math;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviewResponse;
-import gov.sandia.cognition.annotation.CodeReviews;
 
 /**
  * The <code>RingAccumulator</code> class implements a simple object that
@@ -32,28 +29,6 @@ import gov.sandia.cognition.annotation.CodeReviews;
  * @author Justin Basilico
  * @since  1.0
  */
-@CodeReviews(
-    reviews={
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2008-02-26",
-            changesNeeded=false,
-            comments="Looks good."
-        ),
-        @CodeReview(
-            reviewer="Jonathan McClain",
-            date="2006-05-16",
-            changesNeeded=true,
-            comments="A few minor changes.",
-            response=@CodeReviewResponse(
-                respondent="Justin Basilico",
-                date="2006-05-16",
-                moreChangesNeeded=false,
-                comments="Minor updates based on comments."
-            )
-        )
-    }
-)
 public class RingAccumulator<RingType extends Ring<RingType>>
 {
 

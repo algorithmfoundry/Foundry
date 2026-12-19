@@ -14,8 +14,6 @@
 
 package gov.sandia.cognition.evaluator;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviews;
 
 /**
  * The {@code Evaluator} interface is a general interface to a function
@@ -29,22 +27,6 @@ import gov.sandia.cognition.annotation.CodeReviews;
  * @since  1.0
  * @see    StatefulEvaluator
  */
-@CodeReviews(
-    reviews={
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2008-02-08",
-            changesNeeded=false,
-            comments="Looks fine."
-        ),
-        @CodeReview(
-            reviewer="Jonathan McClain",
-            date="2006-05-16",
-            changesNeeded=false,
-            comments="Interface looks good."
-        )
-    }
-)
 public interface Evaluator<InputType, OutputType>
 {
 

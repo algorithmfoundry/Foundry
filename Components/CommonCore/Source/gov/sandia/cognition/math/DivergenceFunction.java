@@ -14,8 +14,6 @@
 
 package gov.sandia.cognition.math;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviews;
 import gov.sandia.cognition.util.CloneableSerializable;
 
 /**
@@ -35,22 +33,6 @@ import gov.sandia.cognition.util.CloneableSerializable;
  * @author Kevin R. Dixon
  * @since  1.0
  */
-@CodeReviews(
-    reviews={
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2008-02-26",
-            changesNeeded=false,
-            comments="Looks good."
-        ),
-        @CodeReview(
-            reviewer="Jonathan McClain",
-            date="2006-05-16",
-            changesNeeded=false,
-            comments="Looks good."
-        )
-    }
-)
 public interface DivergenceFunction<FirstType, SecondType>
 {
 

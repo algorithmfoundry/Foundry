@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.learning.function.kernel;
 
-import gov.sandia.cognition.annotation.CodeReview;
 
 /**
  * The {@code ExponentialKernel} class implements a kernel that applies the
@@ -24,15 +23,6 @@ import gov.sandia.cognition.annotation.CodeReview;
  * @since  2.0
  * @param <InputType> Input class to the Kernel 
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2009-07-08",
-    changesNeeded=false,
-    comments={
-        "Made clone call super.clone.",
-        "Looks fine otherwise."
-    }
-)
 public class ExponentialKernel<InputType>
     extends DefaultKernelContainer<InputType>
     implements Kernel<InputType>

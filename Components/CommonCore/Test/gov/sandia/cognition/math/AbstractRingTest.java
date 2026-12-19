@@ -14,8 +14,6 @@
 
 package gov.sandia.cognition.math;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviews;
 import junit.framework.Test;
 import junit.framework.TestSuite;
 
@@ -25,28 +23,6 @@ import junit.framework.TestSuite;
  *
  * @author Kevin R. Dixon
  */
-@CodeReviews(
-    reviews={
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2006-07-18",
-            changesNeeded=false,
-            comments="Looks fine."
-        )
-        ,
-        @CodeReview(
-            reviewer="Jonathan McClain",
-            date="2006-05-16",
-            changesNeeded=false,
-            comments={
-                "Added proper file header.",
-                "Added documentation for a few functions.",
-                "Just my own preference, but I prefer to have a message for each \"assert\" statement indicating what the problem is if it fails.",
-                "This way I don't have to go into the code to see what has gone wrong."
-            }
-        )
-    }
-)
 public class AbstractRingTest
     extends RingTestHarness<ComplexNumber>
 {

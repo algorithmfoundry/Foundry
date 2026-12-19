@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.math.matrix;
 
-import gov.sandia.cognition.annotation.CodeReview;
 
 /**
  * Gets thrown when the dimensions don't agree for a matrix/vector operation
@@ -22,12 +21,6 @@ import gov.sandia.cognition.annotation.CodeReview;
  * @author Kevin R. Dixon
  * @since  1.0
  */
-@CodeReview(
-    reviewer="Jonathan McClain",
-    date="2006-05-16",
-    changesNeeded=false,
-    comments="Looks fine."
-)
 public class DimensionalityMismatchException 
     extends java.lang.RuntimeException
 {

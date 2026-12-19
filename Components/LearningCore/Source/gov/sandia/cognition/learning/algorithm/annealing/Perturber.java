@@ -14,8 +14,6 @@
 
 package gov.sandia.cognition.learning.algorithm.annealing;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviews;
 import gov.sandia.cognition.util.CloneableSerializable;
 
 /**
@@ -31,27 +29,6 @@ import gov.sandia.cognition.util.CloneableSerializable;
  * @author Kevin R. Dixon
  * @since  1.0
  */
-@CodeReviews(
-    reviews={
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2008-07-22",
-            changesNeeded=false,
-            comments={
-                "Moved previous code review to annotation.",
-                "Fixed minor typo in javadoc.",
-                "Interface looks fine."
-            }
-        )
-        ,
-        @CodeReview(
-            reviewer="Justin Basilico",
-            date="2006-10-02",
-            changesNeeded=false,
-            comments="Interface looks fine."
-        )
-    }
-)
 public interface Perturber<PerturbedType>
 {
     /**

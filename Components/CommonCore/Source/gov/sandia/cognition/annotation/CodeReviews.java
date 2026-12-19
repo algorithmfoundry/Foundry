@@ -26,25 +26,6 @@ import java.lang.annotation.RetentionPolicy;
  * @author Kevin R. Dixon
  * @since 2.1
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-02-08",
-    changesNeeded=true,
-    comments={
-        "Not sure about the Documented or Runtime Retention annotations for the class. Please review.",
-        "Otherwise, class looks fine."
-    },
-    response=@CodeReviewResponse(
-        respondent="Justin Basilico",
-        date="2008-02-18",
-        moreChangesNeeded=false,
-        comments={
-            "Runtime retention means that we could look via reflection to " +
-                "see what has been code reviewed.",
-            "Documented makes the review show up in the documentation."
-        }
-    )
-)
 @Documented
 @Retention(RetentionPolicy.RUNTIME)
 public @interface CodeReviews

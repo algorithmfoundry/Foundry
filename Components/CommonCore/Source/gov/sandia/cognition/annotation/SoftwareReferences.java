@@ -26,12 +26,6 @@ import java.lang.annotation.RetentionPolicy;
  * @author  Justin Basilico
  * @since   3.0
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-12-02",
-    changesNeeded=false,
-    comments="Looks good."
-)
 @Documented
 @Retention(RetentionPolicy.RUNTIME)
 public @interface SoftwareReferences

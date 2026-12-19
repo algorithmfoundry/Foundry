@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.evaluator;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.util.CloneableSerializable;
 
 /**
@@ -28,12 +27,6 @@ import gov.sandia.cognition.util.CloneableSerializable;
  * @author Kevin R. Dixon
  * @since  2.0
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-02-08",
-    changesNeeded=false,
-    comments="Fixed a couple of comment typos, otherwise looks fine."
-)
 public interface StatefulEvaluator<InputType, OutputType, StateType extends CloneableSerializable>
     extends Evaluator<InputType, OutputType>
 {

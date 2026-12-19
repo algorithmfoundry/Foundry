@@ -14,8 +14,6 @@
 
 package gov.sandia.cognition.algorithm;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviews;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import java.util.LinkedList;
 
@@ -28,17 +26,6 @@ import java.util.LinkedList;
  * @since   2.0
  * @see     IterativeAlgorithm
  */
-@CodeReviews(reviews =
-{
-    @CodeReview(reviewer = "Kevin R. Dixon",
-        date = "2008-02-08",
-        changesNeeded = false,
-        comments = "Class looks fine."),
-    @CodeReview(reviewer = "Justin Basilico",
-        date = "2006-10-02",
-        changesNeeded = false,
-        comments = "Interface is fine.")
-})
 public abstract class AbstractIterativeAlgorithm
     extends AbstractCloneableSerializable
     implements IterativeAlgorithm
