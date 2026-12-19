@@ -15,7 +15,6 @@
 package gov.sandia.cognition.learning.function.scalar;
 
 import gov.sandia.cognition.learning.function.regression.AbstractRegressor;
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.learning.algorithm.BatchLearner;
 import gov.sandia.cognition.learning.algorithm.SupervisedBatchLearner;
@@ -40,16 +39,6 @@ import java.util.Collection;
  * @author  Justin Basilico
  * @since   2.0
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2009-07-06",
-    changesNeeded=false,
-    comments={
-        "Made clone() call super.clone().",
-        "Made Learner inherit SupervisedBatchLearner",
-        "Otherwise, class looks fine."
-    }
-)
 public class VectorFunctionToScalarFunction<InputType>
     extends AbstractRegressor<InputType>
 {

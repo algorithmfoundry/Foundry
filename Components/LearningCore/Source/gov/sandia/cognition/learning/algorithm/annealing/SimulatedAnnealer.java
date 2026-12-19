@@ -15,8 +15,6 @@
 package gov.sandia.cognition.learning.algorithm.annealing;
 
 import gov.sandia.cognition.algorithm.MeasurablePerformanceAlgorithm;
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviews;
 import gov.sandia.cognition.learning.algorithm.AbstractAnytimeBatchLearner;
 import gov.sandia.cognition.learning.algorithm.BatchCostMinimizationLearner;
 import gov.sandia.cognition.learning.function.cost.CostFunction;
@@ -66,32 +64,6 @@ import java.util.Random;
  * @author Kevin R. Dixon
  * @since  1.0
  */
-@CodeReviews(
-    reviews={
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2008-07-22",
-            changesNeeded=false,
-            comments={
-                "Moved previous code review to annotation.",
-                "Added HTML tags to javadoc.",
-                "Fixed a few typos in javadoc.",
-                "Code looks fine."
-            }
-        )
-        ,
-        @CodeReview(
-            reviewer="Justin Basilico",
-            date="2006-10-02",
-            changesNeeded=false,
-            comments={
-                "Did some reformatting of the code.",
-                "Added missing documentation.", 
-                "Cleaned up the use of default parameter values."
-            }
-        )
-    }
-)
 public class SimulatedAnnealer<CostParametersType, AnnealedType>
     extends AbstractAnytimeBatchLearner<CostParametersType, AnnealedType>
     implements BatchCostMinimizationLearner<CostParametersType, AnnealedType>,

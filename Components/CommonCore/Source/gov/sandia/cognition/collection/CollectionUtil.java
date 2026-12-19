@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.collection;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
 import java.util.ArrayList;
@@ -36,12 +35,6 @@ import java.util.List;
  * @author Justin Basilico
  * @since 2.1
  */
-@CodeReview(
-    reviewer = "Kevin R. Dixon",
-    date = "2008-12-02",
-    changesNeeded = false,
-    comments = "Looks good."
-)
 public class CollectionUtil
     extends Object
 {

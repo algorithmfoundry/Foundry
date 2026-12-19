@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.math.matrix.decomposition;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.math.ComplexNumber;
@@ -27,12 +26,6 @@ import gov.sandia.cognition.math.matrix.Matrix;
  * @since  1.0
  *
  */
-@CodeReview(
-    reviewer="Jonathan McClain",
-    date="2006-05-16",
-    changesNeeded=false,
-    comments="Interface looks fine."
-)
 @PublicationReference(
     author="Wikipedia",
     title="Eigendecomposition of a matrix",

@@ -15,7 +15,6 @@
 
 package gov.sandia.cognition.math.matrix;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.math.DifferentiableEvaluator;
 
 /**
@@ -24,12 +23,6 @@ import gov.sandia.cognition.math.DifferentiableEvaluator;
  * @author Justin Basilico
  * @since 1.0
  */
-@CodeReview(
-    reviewer="Jonathan McClain",
-    date="2006-05-16",
-    changesNeeded=false,
-    comments="Added proper file header. Interface looks good."
-)
 public interface DifferentiableVectorFunction
     extends VectorFunction,
     DifferentiableEvaluator<Vector,Vector,Matrix>

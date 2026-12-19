@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.collection;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import java.util.ArrayList;
 import java.util.Iterator;
 import junit.framework.TestCase;
@@ -27,12 +26,6 @@ import junit.framework.TestCase;
  * @author Justin Basilico
  * @since 1.0
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2006-07-18",
-    changesNeeded=false,
-    comments="Looks fine"
-)
 public class DefaultMultiCollectionTest
     extends TestCase
 {

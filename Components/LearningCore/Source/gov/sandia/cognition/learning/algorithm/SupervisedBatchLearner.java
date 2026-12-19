@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.learning.algorithm;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import java.util.Collection;
@@ -40,12 +39,6 @@ import java.util.Collection;
  * @author  Kevin R. Dixon
  * @since   2.1
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-07-22",
-    changesNeeded=false,
-    comments="Interface looks fine."
-)
 public interface SupervisedBatchLearner
         <InputType, OutputType, 
          ResultType extends Evaluator<? super InputType, ? extends OutputType>>

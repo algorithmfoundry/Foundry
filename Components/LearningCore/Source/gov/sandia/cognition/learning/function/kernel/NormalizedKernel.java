@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.learning.function.kernel;
 
-import gov.sandia.cognition.annotation.CodeReview;
 
 /**
  * The <code>NormalizedKernel</code> class implements an <code>Kernel</code>
@@ -27,15 +26,6 @@ import gov.sandia.cognition.annotation.CodeReview;
  * @author Justin Basilico
  * @since  2.0
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2009-07-08",
-    changesNeeded=false,
-    comments={
-        "Made clone call super.clone.",
-        "Looks fine otherwise."
-    }
-)
 public class NormalizedKernel<InputType>
     extends DefaultKernelContainer<InputType>
     implements Kernel<InputType>

@@ -14,19 +14,12 @@
 
 package gov.sandia.cognition.util;
 
-import gov.sandia.cognition.annotation.CodeReview;
 
 /**
  * Container class for a Weighted object
  * @author Kevin R. Dixon
  * @since 2.0
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-10-02",
-    changesNeeded=false,
-    comments="Looks fine."
-)
 public class AbstractWeighted
     extends AbstractCloneableSerializable
     implements Weighted

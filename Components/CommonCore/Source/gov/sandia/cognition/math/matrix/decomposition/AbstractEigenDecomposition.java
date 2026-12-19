@@ -16,8 +16,6 @@
 
 package gov.sandia.cognition.math.matrix.decomposition;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviewResponse;
 import gov.sandia.cognition.math.ComplexNumber;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.util.ArrayIndexSorter;
@@ -29,30 +27,6 @@ import gov.sandia.cognition.util.ArrayIndexSorter;
  * @since  1.0
  *
  */
-@CodeReview(
-    reviewer="Jonathan McClain",
-    date="2006-05-16",
-    changesNeeded=true,
-    comments={
-        "Comments indicated by triple slashes",
-        "Some refactoring needed here.",
-        "Another review needed after refactoring."
-    },
-    response={
-        @CodeReviewResponse(
-            respondent="Kevin R. Dixon",
-            date="2006-05-17",
-            moreChangesNeeded=true,
-            comments="Fixes from J.T.'s code review"
-        ),
-        @CodeReviewResponse(
-            respondent="Jonathan McClain",
-            date="2006-05-17",
-            moreChangesNeeded=false,
-            comments="Rechecking after changes were made. Looks good now."
-        )
-    }
-)
 public abstract class AbstractEigenDecomposition
     implements EigenDecomposition
 {

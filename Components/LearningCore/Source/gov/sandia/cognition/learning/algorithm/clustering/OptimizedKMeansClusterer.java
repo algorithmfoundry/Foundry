@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.learning.algorithm.clustering;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.learning.algorithm.clustering.cluster.CentroidCluster;
@@ -38,15 +37,6 @@ import java.util.Iterator;
  * @author Kevin R. Dixon
  * @since  1.0
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-07-22",
-    changesNeeded=false,
-    comments={
-        "Added PublicationReference",
-        "Code generally looks fine."
-    }
-)
 @PublicationReference(
     author="C. Elkan",
     title="Using the Triangle Inequality to Accelerate k-Means",

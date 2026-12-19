@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.algorithm;
 
-import gov.sandia.cognition.annotation.CodeReview;
 
 /**
  * A partial implementation of the common functionality of an 
@@ -25,12 +24,6 @@ import gov.sandia.cognition.annotation.CodeReview;
  * @author  Justin Basilico
  * @since   2.1
  */
-@CodeReview(
-    reviewer="Justin Basilico",
-    date="2008-07-17",
-    changesNeeded=false,
-    comments="Abstract class looks fine."
-)
 public abstract class AbstractAnytimeAlgorithm<ResultType>
     extends AbstractIterativeAlgorithm
     implements AnytimeAlgorithm<ResultType>

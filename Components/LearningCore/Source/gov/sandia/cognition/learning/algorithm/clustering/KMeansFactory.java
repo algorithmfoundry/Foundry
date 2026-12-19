@@ -15,7 +15,6 @@
 package gov.sandia.cognition.learning.algorithm.clustering;
 
 import gov.sandia.cognition.algorithm.ParallelUtil;
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.factory.Factory;
 import gov.sandia.cognition.learning.algorithm.clustering.cluster.CentroidCluster;
 import gov.sandia.cognition.learning.algorithm.clustering.cluster.VectorMeanCentroidClusterCreator;
@@ -35,12 +34,6 @@ import java.util.Random;
  * @author  Kevin R. Dixon
  * @since   3.0
  */
-@CodeReview(
-    reviewer="Justin Basilico",
-    date="2009-06-29",
-    changesNeeded=false,
-    comments="Changed it to not have a default random, otherwise its good."
-)
 public class KMeansFactory
     extends AbstractRandomized
     implements Factory<ParallelizedKMeansClusterer<Vector, CentroidCluster<Vector>>>

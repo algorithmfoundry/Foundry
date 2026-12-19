@@ -15,7 +15,6 @@
 package gov.sandia.cognition.learning.function.scalar;
 
 import gov.sandia.cognition.learning.function.regression.AbstractRegressor;
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.util.ObjectUtil;
@@ -31,15 +30,6 @@ import gov.sandia.cognition.util.ObjectUtil;
  * @author Justin Basilico
  * @since  2.0
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2009-07-06",
-    changesNeeded=false,
-    comments={
-        "Made clone() call super.clone().",
-        "Otherwise, class looks fine."
-    }
-)
 public class LinearVectorScalarFunction
     extends AbstractRegressor<Vectorizable>
 {

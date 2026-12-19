@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.collection;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.CloneableSerializable;
 import gov.sandia.cognition.util.ObjectUtil;
@@ -35,15 +34,6 @@ import java.util.ListIterator;
  * @since  2.0
  *
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-02-08",
-    changesNeeded=false,
-    comments={
-    "Cleaned up minor formatting issues.",
-    "Added class documentation about running times and usage of LinkedList."
-    }
-)
 public class FiniteCapacityBuffer<DataType>
     extends AbstractList<DataType>
     implements CloneableSerializable

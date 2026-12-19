@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.math;
 
-import gov.sandia.cognition.annotation.CodeReview;
 
 /**
  * Partial implementation of DifferentiableUnivariateScalarFunction that 
@@ -25,14 +24,6 @@ import gov.sandia.cognition.annotation.CodeReview;
  * @author Kevin R. Dixon
  * @since 2.1
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-12-02",
-    changesNeeded=false,
-    comments={
-        "Looks fine."
-    }
-)
 public abstract class AbstractDifferentiableUnivariateScalarFunction
     extends AbstractUnivariateScalarFunction
     implements DifferentiableUnivariateScalarFunction

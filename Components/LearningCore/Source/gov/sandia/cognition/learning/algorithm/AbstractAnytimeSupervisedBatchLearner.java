@@ -15,7 +15,6 @@
 package gov.sandia.cognition.learning.algorithm;
 
 import gov.sandia.cognition.algorithm.AnytimeAlgorithm;
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import java.util.Collection;
@@ -41,15 +40,6 @@ import java.util.Collection;
  * @see     AnytimeAlgorithm
  * @see     SupervisedBatchLearner
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-07-22",
-    changesNeeded=false,
-    comments={
-        "Reformatted the rather long class-generic parameterization.",
-        "Code looks fine."
-    }
-)
 public abstract class AbstractAnytimeSupervisedBatchLearner
         <InputType, OutputType, ResultType extends Evaluator<? super InputType, ? extends OutputType>>
     extends AbstractAnytimeBatchLearner

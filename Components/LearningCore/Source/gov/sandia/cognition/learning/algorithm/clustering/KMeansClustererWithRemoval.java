@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.learning.algorithm.clustering;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.learning.algorithm.clustering.cluster.Cluster;
 import gov.sandia.cognition.learning.algorithm.clustering.cluster.ClusterCreator;
 import gov.sandia.cognition.learning.algorithm.clustering.divergence.ClusterDivergenceFunction;
@@ -32,16 +31,6 @@ import gov.sandia.cognition.learning.algorithm.clustering.initializer.FixedClust
  * @author Kevin R. Dixon
  * @since 1.0
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-07-22",
-    changesNeeded=false,
-    comments={
-        "Made setRemovalThreshold check to ensure removalThreshold is < 1.0",
-        "Cleaned up javadoc.",
-        "Code generally looks fine."
-    }
-)
 public class KMeansClustererWithRemoval
     <DataType, ClusterType extends Cluster<DataType>>
     extends KMeansClusterer<DataType, ClusterType>

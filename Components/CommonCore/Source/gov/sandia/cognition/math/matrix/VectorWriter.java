@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.math.matrix;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import java.io.IOException;
 import java.io.Writer;
 
@@ -25,12 +24,6 @@ import java.io.Writer;
  * @since  1.0
  *
  */
-@CodeReview(
-    reviewer="Jonathan McClain",
-    date="2006-05-22",
-    changesNeeded=false,
-    comments="Looks fine."
-)
 public class VectorWriter
 {
     

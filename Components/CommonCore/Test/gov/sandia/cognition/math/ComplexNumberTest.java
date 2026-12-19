@@ -14,8 +14,6 @@
 
 package gov.sandia.cognition.math;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviews;
 import junit.framework.Test;
 import junit.framework.TestSuite;
 
@@ -24,29 +22,6 @@ import junit.framework.TestSuite;
  *
  * @author Kevin R. Dixon
  */
-@CodeReviews(
-    reviews={
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2006-07-19",
-            changesNeeded=false,
-            comments={
-                "Added test for clone().",
-                "Otherwise, looks fine."
-            }
-        )
-        ,
-        @CodeReview(
-            reviewer="Jonathan McClain",
-            date="2006-05-16",
-            changesNeeded=false,
-            comments={
-                "Added proper file header.",
-                "Added documentation for a few functions."
-            }
-        )
-    }
-)
 public class ComplexNumberTest
     extends FieldTestHarness<ComplexNumber>
 {

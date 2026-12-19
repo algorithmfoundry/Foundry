@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.learning.algorithm.ensemble;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import java.util.Collection;
 
 /**
@@ -26,12 +25,6 @@ import java.util.Collection;
  * @author  Justin Basilico
  * @since   2.0
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-07-23",
-    changesNeeded=false,
-    comments="Looks fine."
-)
 public interface Ensemble<MemberType>
 {
     /**

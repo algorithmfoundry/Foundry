@@ -37,12 +37,6 @@ import java.lang.annotation.RetentionPolicy;
  * @author  Justin Basilico
  * @since   2.0
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-02-08",
-    changesNeeded=false,
-    comments="Looks fine. (Nothing much to review on this one.)"
-)
 @Retention(RetentionPolicy.RUNTIME)
 public @interface Documentation
 {

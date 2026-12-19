@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.learning.algorithm.clustering.divergence;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.learning.algorithm.clustering.cluster.Cluster;
 import gov.sandia.cognition.learning.function.distance.DefaultDivergenceFunctionContainer;
 import gov.sandia.cognition.math.DivergenceFunction;
@@ -32,12 +31,6 @@ import gov.sandia.cognition.math.DivergenceFunction;
  * @author Justin Basilico
  * @since 1.0
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-07-23",
-    changesNeeded=false,
-    comments="Looks fine."
-)
 public abstract class AbstractClusterToClusterDivergenceFunction
         <ClusterType extends Cluster<DataType>, DataType>
     extends DefaultDivergenceFunctionContainer<DataType,DataType>

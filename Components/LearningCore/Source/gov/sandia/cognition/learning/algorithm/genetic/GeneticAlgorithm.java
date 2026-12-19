@@ -16,8 +16,6 @@ package gov.sandia.cognition.learning.algorithm.genetic;
 
 import gov.sandia.cognition.algorithm.MeasurablePerformanceAlgorithm;
 import gov.sandia.cognition.learning.algorithm.AbstractAnytimeBatchLearner;
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviews;
 import gov.sandia.cognition.learning.algorithm.genetic.reproducer.Reproducer;
 import gov.sandia.cognition.learning.algorithm.BatchCostMinimizationLearner;
 import gov.sandia.cognition.learning.function.cost.CostFunction;
@@ -65,31 +63,6 @@ import java.util.Collection;
  * @since   1.0
  * @see     gov.sandia.cognition.learning.algorithm.annealing.SimulatedAnnealer
  */
-@CodeReviews(
-    reviews={
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2008-07-23",
-            changesNeeded=false,
-            comments={
-                "I don't much like the constructors for this class, but it's probably not worth changing at this point.",
-                "Made some cosmetic changes to the code.",
-                "Added previous code review as CodeReview annotation",
-                "Otherwise, looks fine."
-            }
-        )
-        ,
-        @CodeReview(
-            reviewer="Justin Basilico",
-            date="2006-10-05",
-            changesNeeded=false,
-            comments={
-                "Cleaned up the code a little.",
-                "Made the constructor initialize the variables."
-            }
-        )
-    }
-)
 public class GeneticAlgorithm<CostParametersType, GenomeType>
     extends AbstractAnytimeBatchLearner<CostParametersType, GenomeType>
     implements BatchCostMinimizationLearner<CostParametersType, GenomeType>,

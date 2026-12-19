@@ -20,8 +20,6 @@
 
 package gov.sandia.cognition.math.matrix;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviewResponse;
 
 /**
  * Interface that specifies the functionality for a class that stores entries
@@ -30,18 +28,6 @@ import gov.sandia.cognition.annotation.CodeReviewResponse;
  * @author Kevin R. Dixon
  * @since  1.0
  */
-@CodeReview(
-    reviewer="Jonathan McClain",
-    date="2006-05-17",
-    changesNeeded=true,
-    comments="Why are there only getters and setters for second value, but not first value? Other than that looks fine.",
-    response=@CodeReviewResponse(
-        respondent="Kevin R. Dixon",
-        date="2006-05-18",
-        moreChangesNeeded=false,
-        comments="Okie dokie... I removed the inheritance and made the function names more coherent, as requested."
-    )
-)
 public interface TwoMatrixEntry
 {
     /**

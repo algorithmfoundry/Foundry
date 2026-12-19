@@ -14,8 +14,6 @@
 
 package gov.sandia.cognition.util;
 
-import gov.sandia.cognition.annotation.CodeReviews;
-import gov.sandia.cognition.annotation.CodeReview;
 import java.io.Serializable;
 
 /**
@@ -26,23 +24,6 @@ import java.io.Serializable;
  * @author Kevin R. Dixon
  * @since  1.0
  */
-@CodeReviews(
-    reviews={
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2008-10-02",
-            changesNeeded=false,
-            comments="Looks fine."
-        )
-        ,
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2007-11-25",
-            changesNeeded=false,
-            comments="Looks fine."
-        )
-    }
-)
 public interface CloneableSerializable
     extends Cloneable, Serializable
 {

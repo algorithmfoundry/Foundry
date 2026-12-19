@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.learning.function.kernel;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import gov.sandia.cognition.util.ObjectUtil;
@@ -28,15 +27,6 @@ import gov.sandia.cognition.util.ObjectUtil;
  * @author Justin Basilico
  * @since  2.0
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2009-07-08",
-    changesNeeded=false,
-    comments={
-        "Made clone call super.clone.",
-        "Looks fine otherwise."
-    }
-)
 public class ScalarFunctionKernel<InputType>
     extends AbstractCloneableSerializable
     implements Kernel<InputType>

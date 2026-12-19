@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.math;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import gov.sandia.cognition.util.Summarizer;
 import java.util.Collection;
@@ -24,15 +23,6 @@ import java.util.Collection;
  * @author Kevin R. Dixon
  * @since 2.0
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-02-26",
-    changesNeeded=false,
-    comments={
-        "Made some of the javadoc more descriptive",
-        "Otherwise, looks good."
-    }
-)
 public class NumberAverager
     extends AbstractCloneableSerializable
     implements Summarizer<Number, Double>

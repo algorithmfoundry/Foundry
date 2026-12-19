@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.statistics.method;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import java.util.Set;
 
 /**
@@ -28,12 +27,6 @@ import java.util.Set;
  * @author  Zachary Benz
  * @since   2.0
  */
-@CodeReview(
-    reviewer = "Justin Basilico",
-    date = "2009-05-29",
-    changesNeeded = false,
-    comments = "Changed the interface slightly. Cleaned up the javadoc."
-)
 public interface Binner<ValueType, BinnedType>
 {
 

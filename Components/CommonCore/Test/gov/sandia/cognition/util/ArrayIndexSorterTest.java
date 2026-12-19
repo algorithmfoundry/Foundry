@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.util;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import java.util.Random;
 import junit.framework.TestCase;
 
@@ -27,15 +26,6 @@ import junit.framework.TestCase;
  * @author Justin Basilico
  * @since 1.0
  */
-@CodeReview(
-    reviewer="Justin Basilico",
-    date="2006-07-18",
-    changesNeeded=false,
-    comments={
-        "Added file header.",
-        "Otherwise, looks fine."
-    }
-)
 public class ArrayIndexSorterTest
     extends TestCase
 {

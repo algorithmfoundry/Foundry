@@ -14,8 +14,6 @@
 
 package gov.sandia.cognition.math;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviews;
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
 import java.io.Serializable;
@@ -27,27 +25,6 @@ import java.io.Serializable;
  * @author Kevin R. Dixon
  * @since  1.0
  */
-@CodeReviews(
-    reviews={
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2008-02-08",
-            changesNeeded=false,
-            comments={
-                "Fixed one or two typos in comments.",
-                "Should ComplexNumber be an interface, with implementations being rectangular and polar?",
-                "Certainly doesn't need to be addressed now, but something to think about.",
-                "Otherwise, looks fine."
-            }
-        ),
-        @CodeReview(
-            reviewer="Jonathan McClain",
-            date="2006-05-15",
-            changesNeeded=false,
-            comments="Looks good, but advise a second person go over this because there is a lot of math here."
-        )
-    }
-)
 @PublicationReference(
     author="Wikipedia",
     title="Complex number",

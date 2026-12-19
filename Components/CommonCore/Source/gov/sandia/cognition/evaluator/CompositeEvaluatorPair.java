@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.evaluator;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.util.DefaultPair;
 import java.io.Serializable;
 
@@ -35,17 +34,6 @@ import java.io.Serializable;
  * @author  Justin Basilico
  * @since   2.1
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-12-02",
-    changesNeeded=false,
-    comments={
-        "I *really* don't like the names used by this class.",
-        "'first' and 'second' are ambiguous about which one gets fired first.",
-        "This is address by the comments, but I would still prefer to see the member names changed.",
-        "I'm not going to flunk this, but I'm just going on record here."
-    }
-)
 public class CompositeEvaluatorPair<InputType, IntermediateType, OutputType>
     extends DefaultPair<Evaluator<? super InputType, ? extends IntermediateType>, Evaluator<? super IntermediateType, ? extends OutputType>>
     implements Evaluator<InputType, OutputType>, Serializable

@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.math.matrix;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.math.matrix.mtj.DenseVector;
 import gov.sandia.cognition.math.matrix.mtj.DenseVectorFactoryMTJ;
 import gov.sandia.cognition.math.matrix.mtj.SparseVectorFactoryMTJ;
@@ -27,16 +26,6 @@ import gov.sandia.cognition.math.matrix.mtj.SparseVectorFactoryMTJ;
  * @author Kevin R. Dixon
  * @since 1.0
  */
-@CodeReview(
-    reviewer="Jonathan McClain",
-    date="2006-05-17",
-    changesNeeded=false,
-    comments={
-        "Added proper file header.",
-        "Added some documentation.",
-        "Otherwise looks good."
-    }
-)
 public class AbstractVectorTest
     extends VectorTestHarness
 {

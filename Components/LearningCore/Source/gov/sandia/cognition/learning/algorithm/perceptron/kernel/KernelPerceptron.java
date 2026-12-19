@@ -15,7 +15,6 @@
 package gov.sandia.cognition.learning.algorithm.perceptron.kernel;
 
 import gov.sandia.cognition.algorithm.MeasurablePerformanceAlgorithm;
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.learning.algorithm.AbstractAnytimeSupervisedBatchLearner;
@@ -43,16 +42,6 @@ import java.util.LinkedHashMap;
  * @since   2.0
  * @see     Perceptron
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-07-23",
-    changesNeeded=false,
-    comments={
-        "Added PublicationReference to the original article.",
-        "Minor changes to javadoc.",
-        "Looks fine."
-    }
-)
 @PublicationReference(
     author={
         "Yoav Freund",

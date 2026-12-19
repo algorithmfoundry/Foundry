@@ -14,8 +14,6 @@
 
 package gov.sandia.cognition.learning.function.cost;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviewResponse;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Vector;
 import java.util.Random;
@@ -29,21 +27,6 @@ import junit.framework.TestCase;
  * @author Jonathan McClain
  * @since 1.0
  */
-@CodeReview(
-    reviewer="Justin Basilico",
-    date="2006-10-04",
-    changesNeeded=true,
-    comments={
-        "Existing tests look fine however not all methods have tests.",
-        "Test subs need to be implemented."
-    },
-    response=@CodeReviewResponse(
-        respondent="Justin Basilico",
-        date="2007-08-24",
-        moreChangesNeeded=false,
-        comments="Improved unit test coverage."
-    )
-)
 public class EuclideanDistanceCostFunctionTest
     extends TestCase
 {

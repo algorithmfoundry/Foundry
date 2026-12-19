@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.math.matrix.mtj;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.annotation.SoftwareLicenseType;
@@ -34,12 +33,6 @@ import java.util.Iterator;
  * @author Kevin R. Dixon
  * @since  1.0
  */
-@CodeReview(
-    reviewer="Jonathan McClain",
-    date="2006-05-19",
-    changesNeeded=false,
-    comments="Comments marked throughout the file with / / / on first column."
-)
 @PublicationReference(
     author="Bjorn-Ove Heimsund",
     title="Matrix Toolkits for Java (MTJ)",

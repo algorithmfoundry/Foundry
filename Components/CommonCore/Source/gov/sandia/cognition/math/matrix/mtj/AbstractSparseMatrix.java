@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.math.matrix.mtj;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.collection.ArrayUtil;
 import gov.sandia.cognition.math.OperationNotConvergedException;
 import gov.sandia.cognition.math.matrix.MatrixEntry;
@@ -37,12 +36,6 @@ import no.uib.cipr.matrix.sparse.QMR;
  * @since  1.0
  *
  */
-@CodeReview(
-    reviewer="Jonathan McClain",
-    date="2006-05-19",
-    changesNeeded=false,
-    comments="Looks fine."
-)
 public abstract class AbstractSparseMatrix
     extends AbstractMTJMatrix
 {

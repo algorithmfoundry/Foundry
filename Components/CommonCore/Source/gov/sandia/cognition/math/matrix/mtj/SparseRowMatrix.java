@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.math.matrix.mtj;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixEntry;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
@@ -31,12 +30,6 @@ import no.uib.cipr.matrix.sparse.FlexCompRowMatrix;
  * @author Kevin R. Dixon
  * @since 1.0
  */
-@CodeReview(
-    reviewer="Justin Basilico",
-    date="2006-07-27",
-    changesNeeded=false,
-    comments="Looks good."
-)
 public class SparseRowMatrix
     extends AbstractSparseMatrix
 {

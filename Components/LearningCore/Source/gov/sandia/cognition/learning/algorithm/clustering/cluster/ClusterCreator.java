@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.learning.algorithm.clustering.cluster;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import java.util.Collection;
 
 /**
@@ -29,12 +28,6 @@ import java.util.Collection;
  * @author Kevin R. Dixon
  * @since  1.0
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-07-22",
-    changesNeeded=false,
-    comments="Interface looks fine."
-)
 public interface ClusterCreator<ClusterType extends Cluster<DataType>, DataType>
 {
     /**

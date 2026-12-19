@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.evaluator;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.util.DefaultTriple;
 import java.io.Serializable;
 
@@ -44,12 +43,6 @@ import java.io.Serializable;
  * @author  Justin Basilico
  * @since   2.1
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-12-02",
-    changesNeeded=false,
-    comments="Please see my diatribe in CompositeEvaluatorPair"
-)
 public class CompositeEvaluatorTriple<InputType, FirstIntermediateType, SecondIntermediateType, OutputType>
     extends DefaultTriple<
         Evaluator<? super InputType, ? extends FirstIntermediateType>,

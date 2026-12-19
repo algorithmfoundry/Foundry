@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.util;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import junit.framework.TestCase;
 
 /**
@@ -23,12 +22,6 @@ import junit.framework.TestCase;
  * @author Justin Basilico
  * @since  2.0
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2007-11-25",
-    changesNeeded=false,
-    comments="Looks fine"
-)
 public class StringUtilTest
     extends TestCase
 {

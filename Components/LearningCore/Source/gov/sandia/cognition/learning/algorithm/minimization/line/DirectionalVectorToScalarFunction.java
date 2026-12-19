@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.learning.algorithm.minimization.line;
 
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
@@ -31,16 +30,6 @@ import gov.sandia.cognition.util.ObjectUtil;
  * @since  2.0
  *
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2009-07-06",
-    changesNeeded=false,
-    comments={
-        "Fixed bug introduced into the numerical differentiation procedure.",
-        "Made clone() call super.clone().",
-        "Fixed the brittleness in the copy constructor."
-    }
-)
 public class DirectionalVectorToScalarFunction
     extends AbstractDifferentiableUnivariateScalarFunction
 {

@@ -15,7 +15,6 @@
 package gov.sandia.cognition.learning.algorithm.pca;
 
 import gov.sandia.cognition.algorithm.MeasurablePerformanceAlgorithm;
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.learning.algorithm.AbstractAnytimeBatchLearner;
@@ -49,16 +48,6 @@ import java.util.Collection;
  * @since  2.0
  *
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-07-23",
-    changesNeeded=false,
-    comments={
-        "Added PublicationReference to Sanger's master's thesis.",
-        "Minor changes to javadoc.",
-        "Looks fine."
-    }
-)
 @PublicationReference(
     author="Terrence D. Sanger",
     title="Optimal Unsupervised Learning in a Single-Layer Linear Feedforward Neural Network",

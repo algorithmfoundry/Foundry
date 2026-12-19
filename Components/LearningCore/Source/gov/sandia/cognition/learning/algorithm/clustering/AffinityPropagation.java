@@ -15,7 +15,6 @@
 package gov.sandia.cognition.learning.algorithm.clustering;
 
 import gov.sandia.cognition.algorithm.MeasurablePerformanceAlgorithm;
-import gov.sandia.cognition.annotation.CodeReview;
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.learning.algorithm.AbstractAnytimeBatchLearner;
@@ -53,18 +52,6 @@ import java.util.HashMap;
  * @author  Justin Basilico
  * @since   2.0
  */
-@CodeReview(
-    reviewer="Kevin R. Dixon",
-    date="2008-07-22",
-    changesNeeded=false,
-    comments={
-        "Removed transient declaration on members.",
-        "Fixed a few typos in javadoc.",
-        "Added PublicationReference annotation.",
-        "Added comment about use of direct-member access.",
-        "Code generally looked fine."
-    }
-)
 @PublicationReference(
     author={
         "Brendan J. Frey",

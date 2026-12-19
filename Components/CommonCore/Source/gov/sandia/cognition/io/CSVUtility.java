@@ -14,9 +14,6 @@
 
 package gov.sandia.cognition.io;
 
-import gov.sandia.cognition.annotation.CodeReview;
-import gov.sandia.cognition.annotation.CodeReviewResponse;
-import gov.sandia.cognition.annotation.CodeReviews;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
@@ -30,29 +27,6 @@ import java.util.LinkedList;
  * @author Kevin R. Dixon
  * @since  1.0
  */
-@CodeReviews(
-    reviews={
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2006-07-18",
-            changesNeeded=false,
-            comments="Minor spacing changes to while statement. Otherwise, looks fine."
-        ),
-        
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2008-02-08",
-            changesNeeded=true,
-            comments="This class should make the comma a parameter (in the splitCommas() method) so that it can be used on all character-delimited parsing schemes.",
-            response=@CodeReviewResponse(
-                respondent="Justin Basilico",
-                date="2008-02-18",
-                moreChangesNeeded=false,
-                comments="Added the split() method"
-            )
-        )
-    }
-)
 public class CSVUtility
     extends java.lang.Object
 {

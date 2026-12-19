@@ -14,8 +14,6 @@
 
 package gov.sandia.cognition.util;
 
-import gov.sandia.cognition.annotation.CodeReviews;
-import gov.sandia.cognition.annotation.CodeReview;
 
 /**
  * The <code>Named</code> interface defines an Object that has a useful name 
@@ -24,26 +22,6 @@ import gov.sandia.cognition.annotation.CodeReview;
  * @author Justin Basilico
  * @since  2.0
  */
-@CodeReviews(
-    reviews={
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2008-10-02",
-            changesNeeded=false,
-            comments={
-                "Moved previous code review to CodeReview annotation.",
-                "Otherwise, still looks fine."
-            }
-        )
-        ,
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2007-11-25",
-            changesNeeded=false,
-            comments="Looks fine."
-        )
-    }
-)
 public interface Named
 {
 

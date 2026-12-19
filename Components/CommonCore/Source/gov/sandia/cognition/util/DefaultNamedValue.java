@@ -14,8 +14,6 @@
 
 package gov.sandia.cognition.util;
 
-import gov.sandia.cognition.annotation.CodeReviews;
-import gov.sandia.cognition.annotation.CodeReview;
 import java.util.ArrayList;
 import java.util.Collection;
 
@@ -27,26 +25,6 @@ import java.util.Collection;
  * @author Justin Basilico
  * @since  2.0
  */
-@CodeReviews(
-    reviews={
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2008-10-02",
-            changesNeeded=false,
-            comments={
-                "Moved previous code review to CodeReview annotation.",
-                "Otherwise, looks fine."
-            }
-        )
-        ,
-        @CodeReview(
-            reviewer="Kevin R. Dixon",
-            date="2007-11-25",
-            changesNeeded=false,
-            comments="Looks fine."
-        )
-    }
-)
 public class DefaultNamedValue<ValueType>
     extends AbstractNamed
     implements NamedValue<ValueType>
