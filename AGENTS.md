@@ -118,7 +118,8 @@ mvn -B verify -pl Components/LearningCore -am -Dtest=ProbabilityMassFunctionUtil
 - Use the GitHub noreply address of the person you are working for as the
   author email, not a private address.
 - Add a line to the "Changes since last release" section of `ChangeLog.txt`
-  for changes users would notice.
+  for changes users would notice. Keep it to one short line, like the older
+  releases' entries; benchmarks and explanations go in the commit message.
 
 ## Things that have caught agents before
 
