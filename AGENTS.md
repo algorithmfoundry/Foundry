@@ -162,8 +162,9 @@ mvn -B verify -pl Components/LearningCore -am -Dtest=ProbabilityMassFunctionUtil
   using the main checkout, work in a separate git worktree, and don't switch
   branches or edit files in a checkout someone else is using.
 - Before showing a change, run the pre-review pass in
-  `.claude/commands/pre-review.md` (`/pre-review` in Claude Code), so review
-  time goes to design rather than to bugs.
+  `.agents/skills/pre-review/SKILL.md`, so review time goes to design rather
+  than to bugs. It is an Agent Skill, which many coding agents load from
+  `.agents/skills`; agents that don't can read and follow the file.
 - Present each change as a review packet: what changed and why, how to see
   the diff, the tests run with their counts and which new tests failed before
   the fix, benchmarks before and after for performance work, judgement calls
@@ -193,12 +194,12 @@ from bugs and style toward design.
    narrowed to booleans that switch what a method does.)
 3. **Put it in one place.** Rules for everyone go in `Contributing.md`,
    details and examples in `StyleGuide.md`, agent practice in this file, and
-   checks that can be run in `/pre-review`. Propose the edit on its own small
-   branch, reviewed like code. Link rather than copy. An agent with its own
-   memory can record the rule there at once, until the edit lands.
+   checks that can be run in the pre-review skill. Propose the edit on its
+   own small branch, reviewed like code. Link rather than copy. An agent with
+   its own memory can record the rule there at once, until the edit lands.
 4. **Look back after each upstream batch**: which feedback came up more than
    once, which rules were wrong or too broad, and which checks never catch
    anything. Propose the edits.
 5. **Brief subagents with these files.** Point a subagent at this file,
-   `Contributing.md`, `StyleGuide.md` and `/pre-review` rather than restating
-   rules in its brief, so a fix to a rule reaches every agent.
+   `Contributing.md`, `StyleGuide.md` and the pre-review skill rather than
+   restating rules in its brief, so a fix to a rule reaches every agent.
