@@ -409,6 +409,32 @@ public class SparseVector
         return result;
     }
 
+    @Override
+    public int hashCode()
+    {
+        // AbstractVector.hashCode looks up every element, which is a binary
+        // search for each. It skips the zeros, so walking only the stored
+        // elements, in index order, gives the same hash code.
+        final no.uib.cipr.matrix.sparse.SparseVector internal =
+            this.getInternalVector();
+        final int[] indices = internal.getRawIndex();
+        final double[] values = internal.getRawData();
+        final int used = internal.getUsed();
+        int result = 7 + internal.size();
+        for (int p = 0; p < used; p++)
+        {
+            final double value = values[p];
+            if (value != 0.0)
+            {
+                // The same formula as AbstractVector.hashCode.
+                final long bits = Double.doubleToLongBits(value);
+                result = 47 * result + indices[p] ^ (int) (bits ^ (bits >>> 32));
+            }
+            // else - A stored zero, which AbstractVector.hashCode skips.
+        }
+        return result;
+    }
+
     /**
      * Prints the SparseVector in "Index: Value" format.
      *
