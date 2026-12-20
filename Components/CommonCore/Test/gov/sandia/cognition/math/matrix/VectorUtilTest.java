@@ -14,8 +14,11 @@
 
 package gov.sandia.cognition.math.matrix;
 
+import gov.sandia.cognition.math.matrix.mtj.DenseVectorFactoryMTJ;
+import gov.sandia.cognition.math.matrix.mtj.SparseVectorFactoryMTJ;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import java.util.Iterator;
 import junit.framework.TestCase;
 
 /**
@@ -239,4 +242,79 @@ public class VectorUtilTest
         assertTrue(expected.equals(result, epsilon));
     }
 
+    /**
+     * Asserts that nextNonZeroOrNull returns an entry matching the expected
+     * index and value using exact equality (handling NaN safely).
+     *
+     * @param   iterator
+     *      The iterator to advance.
+     * @param   expectedIndex
+     *      The expected entry index.
+     * @param   expectedValue
+     *      The expected entry value.
+     */
+    private static void assertNextNonZero(
+        final Iterator<VectorEntry> iterator,
+        final int expectedIndex,
+        final double expectedValue)
+    {
+        final VectorEntry result = VectorUtil.nextNonZeroOrNull(iterator);
+        assertNotNull(result);
+        assertEquals(expectedIndex, result.getIndex());
+        assertEquals(expectedValue, result.getValue(), 0.0);
+    }
+
+    /**
+     * Test of nextNonZeroOrNull method, of class VectorUtil.
+     */
+    public void testNextNonZeroOrNull()
+    {
+        // Null iterator throws IllegalArgumentException.
+        try
+        {
+            VectorUtil.nextNonZeroOrNull(null);
+            fail("Expected IllegalArgumentException");
+        }
+        catch (IllegalArgumentException expected)
+        {
+            // Expected.
+        }
+
+        // All zeros returns null.
+        assertNull(VectorUtil.nextNonZeroOrNull(new Vector3().iterator()));
+
+        // Empty (0-dimensional) vector returns null.
+        final VectorFactory<?> dense = DenseVectorFactoryMTJ.INSTANCE;
+        assertNull(VectorUtil.nextNonZeroOrNull(
+            dense.createVector(0).iterator()));
+
+        // All non-zeros returns each entry in order, then null.
+        Iterator<VectorEntry> iter = new Vector3(5.0, 4.0, 3.0).iterator();
+        assertNextNonZero(iter, 0, 5.0);
+        assertNextNonZero(iter, 1, 4.0);
+        assertNextNonZero(iter, 2, 3.0);
+        assertNull(VectorUtil.nextNonZeroOrNull(iter));
+
+        // Leading zeros, interior zeros, -0.0, negative, Infinity, and NaN.
+        final Vector mixed = dense.copyValues(
+            0.0, -0.0, -2.5, 0.0, Double.NaN,
+            Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY, 0.0, 7.0, 0.0);
+        iter = mixed.iterator();
+        assertNextNonZero(iter, 2, -2.5);
+        assertNextNonZero(iter, 4, Double.NaN);
+        assertNextNonZero(iter, 5, Double.POSITIVE_INFINITY);
+        assertNextNonZero(iter, 6, Double.NEGATIVE_INFINITY);
+        assertNextNonZero(iter, 8, 7.0);
+        assertNull(VectorUtil.nextNonZeroOrNull(iter));
+
+        // Sparse MTJ vector with non-zeros and trailing emptiness.
+        final Vector sparse = SparseVectorFactoryMTJ.INSTANCE.createVector(10);
+        assertNull(VectorUtil.nextNonZeroOrNull(sparse.iterator()));
+        sparse.set(3, -1.5);
+        sparse.set(8, 4.0);
+        iter = sparse.iterator();
+        assertNextNonZero(iter, 3, -1.5);
+        assertNextNonZero(iter, 8, 4.0);
+        assertNull(VectorUtil.nextNonZeroOrNull(iter));
+    }
 }
