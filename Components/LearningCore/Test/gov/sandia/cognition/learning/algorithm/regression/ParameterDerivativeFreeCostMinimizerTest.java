@@ -43,6 +43,18 @@ public class ParameterDerivativeFreeCostMinimizerTest
         return mini;
     }
 
+    /**
+     * Trains 3 networks instead of the harness's 10. Without derivatives,
+     * each one takes about 100,000 network evaluations, and the harness only
+     * checks that learning returns a new network and leaves the starting one
+     * unchanged, which 3 starting points show as well as 10.
+     */
+    @Override
+    public void testLowDimension()
+    {
+        this.diffyAnnTest( 3, 2, 3, 3 );
+    }
+
     @Override
     public void testConstructors()
     {

@@ -15,8 +15,10 @@ package gov.sandia.cognition.statistics;
 
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.math.MathUtil;
+import gov.sandia.cognition.statistics.distribution.BetaBinomialDistribution;
 import gov.sandia.cognition.statistics.distribution.BinomialDistribution;
 import gov.sandia.cognition.statistics.distribution.ScalarDataDistribution;
+import gov.sandia.cognition.statistics.distribution.UniformIntegerDistribution;
 import java.util.ArrayList;
 import java.util.Random;
 import junit.framework.TestCase;
@@ -232,4 +234,52 @@ public class ProbabilityMassFunctionUtilTest
         }
         
     }
+
+    /**
+     * computeCumulativeValue outside the support: inputs above the maximum
+     * support, up to the largest int, give the value at the maximum support.
+     */
+    public void testComputeCumulativeValueOutsideSupport()
+    {
+        BetaBinomialDistribution distribution =
+            new BetaBinomialDistribution(10, 2.0, 3.0);
+        double atMax = ProbabilityMassFunctionUtil.computeCumulativeValue(
+            10, distribution);
+        assertEquals(1.0, atMax, 1e-10);
+
+        int[] belowSupport = { -1, Integer.MIN_VALUE };
+        for (int input : belowSupport)
+        {
+            assertEquals(0.0,
+                ProbabilityMassFunctionUtil.computeCumulativeValue(
+                    input, distribution));
+        }
+
+        int[] aboveSupport = { 11, Integer.MAX_VALUE - 1, Integer.MAX_VALUE };
+        for (int input : aboveSupport)
+        {
+            assertEquals(atMax,
+                ProbabilityMassFunctionUtil.computeCumulativeValue(
+                    input, distribution));
+        }
+    }
+
+    /**
+     * computeCumulativeValue for a support that ends at the largest int.
+     */
+    public void testComputeCumulativeValueAtLargestInt()
+    {
+        UniformIntegerDistribution distribution =
+            new UniformIntegerDistribution(
+                Integer.MAX_VALUE - 2, Integer.MAX_VALUE);
+
+        assertEquals(0.0, ProbabilityMassFunctionUtil.computeCumulativeValue(
+            Integer.MAX_VALUE - 3, distribution));
+        assertEquals(2.0 / 3.0,
+            ProbabilityMassFunctionUtil.computeCumulativeValue(
+                Integer.MAX_VALUE - 1, distribution), 1e-10);
+        assertEquals(1.0, ProbabilityMassFunctionUtil.computeCumulativeValue(
+            Integer.MAX_VALUE, distribution), 1e-10);
+    }
+
 }
