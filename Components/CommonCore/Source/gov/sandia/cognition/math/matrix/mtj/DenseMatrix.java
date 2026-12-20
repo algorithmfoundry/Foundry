@@ -117,7 +117,7 @@ public class DenseMatrix
         DenseMatrix matrix )
     {
         this( new no.uib.cipr.matrix.DenseMatrix(
-            (no.uib.cipr.matrix.DenseMatrix) matrix.getInternalMatrix().copy() ) );
+            matrix.getInternalMatrix().copy() ) );
     }
 
     /**
@@ -414,7 +414,7 @@ public class DenseMatrix
      */
     protected double[] getArray()
     {
-        return ((no.uib.cipr.matrix.DenseMatrix) this.getInternalMatrix()).getData();
+        return this.getInternalMatrix().getData();
     }
 
     @Override
