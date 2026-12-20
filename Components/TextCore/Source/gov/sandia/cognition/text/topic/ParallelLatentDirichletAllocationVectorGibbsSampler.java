@@ -101,8 +101,10 @@ public class ParallelLatentDirichletAllocationVectorGibbsSampler
         {
             Vector av = m.convertToVector();
             samplingTaskList.add( new DocumentSampleTask( av, document, occurrence));
+            // The occurrences of each document follow those of the one
+            // before, and documentTopicSum holds how many each one has.
+            occurrence += this.documentTopicSum[document];
             document++;
-            occurrence += av.norm1();
         }
         
         try

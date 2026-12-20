@@ -220,7 +220,7 @@ public class LatentDirichletAllocationVectorGibbsSampler
         int ret = 0;
         for (int i = 0; i < v.getDimensionality(); ++i)
         {
-            ret += Math.floor(v.getElement(i));
+            ret += (int) Math.floor(v.getElement(i));
         }
         
         return ret;

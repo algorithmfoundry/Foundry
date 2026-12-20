@@ -22,10 +22,6 @@ import gov.sandia.cognition.collection.IntArrayList;
 import java.util.HashSet;
 import java.util.Set;
 
-@PublicationReference(author = "Tanmoy Chakraborty, Sriram Srinivasan, "
-    + "Niloy Ganguly, Animesh Mukherjee, and Sanjukta Bhowmick",
-    title = "On the permanence of vertices in network communities", year
-    = 2014, type = PublicationType.Conference)
 /**
  * This class computes the permanence-maximizing (approximation) algorithm as
  * described in the cited paper. This algorithm forms communities in an
@@ -34,6 +30,10 @@ import java.util.Set;
  * @author jdwendt
  * @param <NodeNameType> The node name type in the graph
  */
+@PublicationReference(author = "Tanmoy Chakraborty, Sriram Srinivasan, "
+    + "Niloy Ganguly, Animesh Mukherjee, and Sanjukta Bhowmick",
+    title = "On the permanence of vertices in network communities", year
+    = 2014, type = PublicationType.Conference)
 public class Permanence<NodeNameType>
 {
 

@@ -101,9 +101,9 @@ public class PoissonDistributionTest
 
 
 
-    /**
-     * Test of getDomain method, of class PoissonDistribution.
-     */
+//    /**
+//     * Test of getDomain method, of class PoissonDistribution.
+//     */
 //    public void testGetDomain()
 //    {
 //        System.out.println("getDomain");

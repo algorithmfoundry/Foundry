@@ -98,9 +98,6 @@ public class CommunityMetrics
         return computeModularity(communities, new GraphMetrics<>(graph));
     }
 
-    @PublicationReference(author = "Wikipedia", title = "Modularity (networks)",
-        type = PublicationType.WebPage, year = 2016, url
-        = "https://en.wikipedia.org/wiki/Modularity_(networks)")
     /**
      * Computes the modularity of the graph (whose metrics are passed in) into
      * the input set of communities. NOTE: Modularity is intended for exclusive
@@ -113,6 +110,9 @@ public class CommunityMetrics
      * @return The modularity score
      * @param graphMetrics The complete set of metrics for the partitioned graph
      */
+    @PublicationReference(author = "Wikipedia", title = "Modularity (networks)",
+        type = PublicationType.WebPage, year = 2016, url
+        = "https://en.wikipedia.org/wiki/Modularity_(networks)")
     public static <NodeNameType> double computeModularity(
         NodePartitioning<NodeNameType> communities,
         GraphMetrics<NodeNameType> graphMetrics)
@@ -168,9 +168,6 @@ public class CommunityMetrics
         return modularityPart;
     }
 
-    @PublicationReference(author = "Wikipedia", title = "Conductance (graph)",
-        type = PublicationType.WebPage, year = 2016, url
-        = "https://en.wikipedia.org/wiki/Conductance_(graph)")
     /**
      * Helper that computes the conductance resulting from the cut between the
      * input community and the rest of the graph. Note this supports weighted or
@@ -184,6 +181,9 @@ public class CommunityMetrics
      * @return the conductance resulting by the cut of this community from the
      * graph
      */
+    @PublicationReference(author = "Wikipedia", title = "Conductance (graph)",
+        type = PublicationType.WebPage, year = 2016, url
+        = "https://en.wikipedia.org/wiki/Conductance_(graph)")
     public static <NodeNameType> double computeConductance(
         DirectedNodeEdgeGraph<NodeNameType> graph,
         Set<NodeNameType> community)
@@ -371,10 +371,6 @@ public class CommunityMetrics
         return ((double) connections[nodesPartition]) / ((double) maxExternal);
     }
 
-    @PublicationReference(author = "Tanmoy Chakraborty, Sriram Srinivasan, "
-        + "Niloy Ganguly, Animesh Mukherjee, and Sanjukta Bhowmick",
-        title = "On the permanence of vertices in network communities", year
-        = 2014, type = PublicationType.Conference)
     /**
      * Computes the permanence for one node in the graph.
      *
@@ -385,6 +381,10 @@ public class CommunityMetrics
      * @param graph The graph being partitioned
      * @return the permanence for the input node
      */
+    @PublicationReference(author = "Tanmoy Chakraborty, Sriram Srinivasan, "
+        + "Niloy Ganguly, Animesh Mukherjee, and Sanjukta Bhowmick",
+        title = "On the permanence of vertices in network communities", year
+        = 2014, type = PublicationType.Conference)
     public static <NodeNameType> double computeOneNodePermanence(
         GraphMetrics<NodeNameType> metrics,
         NodePartitioning<NodeNameType> partitions,

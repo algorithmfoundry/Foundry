@@ -293,7 +293,7 @@ public class MutableLong
     public void scaleEquals(
         final double scaleFactor)
     {
-        this.value *= scaleFactor;
+        this.value = (long) (this.value * scaleFactor);
     }
 
     @Override
@@ -309,7 +309,7 @@ public class MutableLong
         final double scaleFactor,
         final MutableLong other)
     {
-        this.value += scaleFactor * other.value;
+        this.value += (long) (scaleFactor * other.value);
     }
 
     @Override
@@ -325,7 +325,7 @@ public class MutableLong
         final double scaleFactor,
         final MutableLong other)
     {
-        this.value -= scaleFactor * other.value;
+        this.value -= (long) (scaleFactor * other.value);
     }
 
 
