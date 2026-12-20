@@ -16,6 +16,7 @@ package gov.sandia.cognition.statistics.distribution;
 import gov.sandia.cognition.collection.CollectionUtil;
 import gov.sandia.cognition.statistics.UnivariateDistributionTestHarness;
 import gov.sandia.cognition.math.UnivariateStatisticsUtil;
+import gov.sandia.cognition.statistics.method.KolmogorovSmirnovConfidence;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedList;
@@ -351,13 +352,45 @@ public class ScalarDataDistributionTest
     @Override
     public void testCDFSample_Random_int()
     {
-//        super.testCDFSample_Random_int();
+        System.out.println( "CDF.sample(random,int)" );
+
+        // The CDF keeps its values in sorted order and the distribution
+        // keeps them in insertion order, so the same seed gives different
+        // samples. Instead, check that both sets of samples fit the CDF.
+        ScalarDataDistribution instance = this.createInstance();
+        ScalarDataDistribution.CDF cdf = instance.getCDF();
+        ArrayList<? extends Double> s1 = instance.sample( RANDOM, NUM_SAMPLES );
+        ArrayList<? extends Double> s2 = cdf.sample( RANDOM, NUM_SAMPLES );
+        assertEquals( NUM_SAMPLES, s1.size() );
+        assertEquals( NUM_SAMPLES, s2.size() );
+
+        KolmogorovSmirnovConfidence.Statistic kstest1 =
+            KolmogorovSmirnovConfidence.evaluateNullHypothesis( s1, cdf );
+        assertEquals( 1.0, kstest1.getNullHypothesisProbability(), CONFIDENCE );
+        KolmogorovSmirnovConfidence.Statistic kstest2 =
+            KolmogorovSmirnovConfidence.evaluateNullHypothesis( s2, cdf );
+        assertEquals( 1.0, kstest2.getNullHypothesisProbability(), CONFIDENCE );
     }
 
     @Override
     public void testDistributionGetCDF()
     {
-//        super.testDistributionGetCDF();
+        System.out.println( "Distribution.getCDF" );
+
+        // The CDF keeps its values in a different order (see
+        // testCDFSample_Random_int), so compare the counts rather than
+        // samples drawn with the same seed.
+        ScalarDataDistribution instance = this.createInstance();
+        ScalarDataDistribution.CDF cdf = instance.getCDF();
+        assertNotNull( cdf );
+        assertNotSame( instance, cdf );
+        assertEquals( instance.getMean(), cdf.getMean(), 0.0 );
+        assertEquals( instance.getTotal(), cdf.getTotal(), 0.0 );
+        assertEquals( instance.getDomain(), cdf.getDomain() );
+        for( Double value : instance.getDomain() )
+        {
+            assertEquals( instance.get( value ), cdf.get( value ), 0.0 );
+        }
     }
 
 }

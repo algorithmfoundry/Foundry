@@ -15,6 +15,7 @@
 package gov.sandia.cognition.statistics.distribution;
 
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.statistics.ClosedFormUnivariateDistributionTestHarness;
 import static org.junit.Assert.*;
 
@@ -229,7 +230,25 @@ public class StudentizedRangeDistributionTest
     @Override
     public void testCDFConvertFromVector()
     {
-//        super.testCDFConvertFromVector();
+        System.out.println( "CDF.convertFromVector" );
+
+        // The harness test sets random parameters below 1.0, which are not
+        // valid here because the treatment count must be at least 2.
+        StudentizedRangeDistribution.CDF cdf = this.createInstance().getCDF();
+        Vector x1 = cdf.convertToVector();
+
+        Vector y1 = VectorFactory.getDefault().copyValues( 3.0, 7.5 );
+        cdf.convertFromVector( y1 );
+        assertEquals( 3, cdf.getTreatmentCount() );
+        assertEquals( 7.5, cdf.getDegreesOfFreedom(), 0.0 );
+        Vector y2 = cdf.convertToVector();
+        assertNotSame( y1, y2 );
+        assertEquals( y1, y2 );
+
+        cdf.convertFromVector( x1 );
+        Vector x2 = cdf.convertToVector();
+        assertNotSame( x1, x2 );
+        assertEquals( x1, x2 );
     }
 
     @Override
