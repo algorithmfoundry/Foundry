@@ -96,6 +96,9 @@ mvn -B verify -pl Components/LearningCore -am -Dtest=ProbabilityMassFunctionUtil
 - One concept per branch. A new utility that also replaces code elsewhere
   goes on its own branch.
 - Branch names: `feature-<topic>` for additions, `fix-<topic>` for bug fixes.
+- Start each branch from `master`, or from the approved branch it builds on
+  when that hasn't reached `master` yet. Never start one from `integration`:
+  the branch would carry every other branch merged there.
 - Work happens on a fork and reaches the main repository only through pull
   requests. Never push to the main repository.
 - When fixing a bug, write a test that fails first, then fix it. Run the whole
@@ -176,7 +179,18 @@ mvn -B verify -pl Components/LearningCore -am -Dtest=ProbabilityMassFunctionUtil
 - Fold fixes from review into the commits they fix before the branch leaves
   the machine.
 - Approved branches merge into a local `integration` branch for a full build.
-  Reviewed branches go upstream together, as `Contributing.md` describes.
+  It is only for testing them together: never push it, and recreate it from
+  `master` for each batch.
+- Once a branch is approved, squash its review rounds and fixups into one
+  commit per concept, keeping commits that are separate concepts. Squash
+  only after review, because separate commits let the maintainer drop
+  pieces. Never squash anything already upstream, and keep "Fixes #N." lines.
+- Small, related branches go upstream together as a batch, grouped by theme,
+  as `Contributing.md` describes; a large or risky branch goes on its own.
+  This is a judgement call each time. To build a batch, merge only the chosen
+  branches into a new branch from `master` and run the full build. Before
+  pushing, show the maintainer the list of branches in it and get their
+  confirmation.
 - When the maintainer relays notes from another reviewer or agent, evaluate
   them, measuring when it matters, and say which you would take and why,
   rather than applying them all.

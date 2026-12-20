@@ -17,7 +17,7 @@ To make a contribution, please use the following steps:
  8. Make sure your branch is in a conflict-free state to be merged to master.
  9. Submit your pull request. From there it will be reviewed. If you have followed the guidelines listed here, it will likely be merged promptly. If not and there is feedback on the pull request, please make the requested changes and update it.
 
-Maintainers sometimes merge several reviewed branches together through one pull request, whose branch merges each of them separately. Merge such a pull request with a merge commit, not a squash or rebase, so each branch stays visible in the history.
+Maintainers sometimes merge several reviewed branches together through one pull request, whose branch merges each of them separately. Such a batch groups small, related branches by theme, so the pull request stays easy to read; larger changes go on their own. Start each branch from master, or from the reviewed branch it builds on, so that a batch carries only the branches chosen for it. Merge such a pull request with a merge commit, not a squash or rebase, so each branch stays visible in the history.
 
 ## Style guidelines
 
