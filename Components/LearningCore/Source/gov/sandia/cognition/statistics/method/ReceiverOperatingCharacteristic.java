@@ -199,8 +199,9 @@ public class ReceiverOperatingCharacteristic
      * @param data 
      * Collection of estimate-score/target pairs.  The second element in the
      * Pair is an estimated score, the first is a flag to determine which
-     * group the score belongs to.  For example {<1.0,true>, <0.9,false> means
-     * that data1=1.0 and data2=0.9 and so forth.  This is useful for computing
+     * group the score belongs to.  For example
+     * {@code {<1.0,true>, <0.9,false>}} means that data1=1.0 and data2=0.9
+     * and so forth.  This is useful for computing
      * that classified data partitions data better than chance.
      * @return 
      * ROC Curve describing the scoring system versus the targets
@@ -781,7 +782,7 @@ public class ReceiverOperatingCharacteristic
              * @param o1 First datapoint
              * @param o2 Second datapoint
              * @return
-             * -1 if o1<o2, +1 if o1>o2, 0 if o1=o2
+             * -1 if {@code o1<o2}, +1 if {@code o1>o2}, 0 if {@code o1=o2}
              */
             @Override
             public int compare(

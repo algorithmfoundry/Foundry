@@ -99,9 +99,10 @@ public class DatasetUtil
      * @return
      * ArrayList of ArrayList of Double-Double InputOutputPairs.  The outer
      * ArrayList contains a dataset for each element in the vector (and thus
-     * there are as many ArrayList<InputOutputPair<Double,Double>> as there
-     * are elements in the Vectors).  Each ArrayList<InputOutputPair<Double,Double>>
-     * has as many elements as the original dataset
+     * there are as many {@code ArrayList<InputOutputPair<Double,Double>>} as
+     * there are elements in the Vectors).  Each
+     * {@code ArrayList<InputOutputPair<Double,Double>>} has as many elements
+     * as the original dataset
      */
     public static ArrayList<ArrayList<InputOutputPair<Double, Double>>> decoupleVectorPairDataset(
         Collection<? extends InputOutputPair<? extends Vector, ? extends Vector>> dataset)

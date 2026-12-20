@@ -29,7 +29,7 @@ import java.util.Collection;
  * For example, if my classifier gets
  * { Correct, Wrong, Correct, Correct, Correct, Wrong, Correct, Correct },
  * the true classification rate of my classifier at 50% confidence is
- * Pr{ 0.5335 <= p <= 0.9665 } >= 0.5
+ * {@code Pr{ 0.5335 <= p <= 0.9665 } >= 0.5}
  *
  *
  * @author Kevin R. Dixon
@@ -60,7 +60,7 @@ public class BernoulliConfidence
      * For example, if my classifier gets
      * { Correct, Wrong, Correct, Correct, Correct, Wrong, Correct, Correct },
      * the true classification rate of my classifier at 50% confidence is
-     * Pr{ 0.5335 <= p <= 0.9665 } >= 0.5
+     * {@code Pr{ 0.5335 <= p <= 0.9665 } >= 0.5}
      * @param data
      * Correct/Wrong data
      * @param confidence
@@ -97,7 +97,7 @@ public class BernoulliConfidence
      * For example, if my classifier gets
      * { Correct, Wrong, Correct, Correct, Correct, Wrong, Correct, Correct },
      * the true classification rate of my classifier at 50% confidence is
-     * Pr{ 0.5335 <= p <= 0.9665 } >= 0.5
+     * {@code Pr{ 0.5335 <= p <= 0.9665 } >= 0.5}
      *
      * @param bernoulliParameter
      * Estimated Bernoulli parameter, classifier success rate, must be [0,1]

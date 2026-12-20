@@ -19,7 +19,7 @@ import gov.sandia.cognition.util.CloneableSerializable;
  * remove members from a cluster.
  *
  * @param   <ClusterType>
- *      The type of Cluster<DataType> created by this object.
+ *      The type of {@code Cluster<DataType>} created by this object.
  * @param   <DataType>
  *      The data type from which to create a new cluster.
  * @author  Justin Basilico

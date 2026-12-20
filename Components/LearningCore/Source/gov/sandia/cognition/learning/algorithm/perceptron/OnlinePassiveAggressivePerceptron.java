@@ -261,11 +261,13 @@ public class OnlinePassiveAggressivePerceptron
      * with keeping around history in the case of non-linearly separable data.
      * <br/><br/>
      *
-     * Solves the optimization problem: <br/>
+     * Solves the optimization problem:
+     * <pre>{@code
      *      w_{t+1} = argmin_{w \in R^n} 0.5 ||w - w_t||^2 + C * \epsilon
      *      such that
-     *      l(w; (x_t, y_t)) <= \epslion
+     *      l(w; (x_t, y_t)) <= \epsilon
      *      \epsilon >= 0
+     * }</pre>
      *
      * where l(w; (x_t, y_t)) is the hinge loss (0 if y(w * x) >= 1) and
      * 1 - y(w * x) otherwise.
@@ -347,10 +349,12 @@ public class OnlinePassiveAggressivePerceptron
      * with keeping around history in the case of non-linearly separable data.
      * <br/><br/>
      *
-     * Solves the optimization problem: <br/>
+     * Solves the optimization problem:
+     * <pre>{@code
      *      w_{t+1} = argmin_{w \in R^n} 0.5 ||w - w_t||^2 + C * \epsilon^2
      *      such that
-     *      l(w; (x_t, y_t)) <= \epslion
+     *      l(w; (x_t, y_t)) <= \epsilon
+     * }</pre>
      *
      * where l(w; (x_t, y_t)) is the hinge loss (0 if y(w * x) >= 1) and
      * 1 - y(w * x) otherwise.

@@ -91,7 +91,7 @@ public interface Matrix
      * Gets the Matrix element at the specified zero-based indices
      * throws ArrayIndexOutOfBoundsException if either rowIndex or columnIndex
      * are less than 0, or greater than the number of rows (columns) minus one
-     * (0 <= index <= num-1) 
+     * ({@code 0 <= index <= num-1})
      * 
      * @param rowIndex Zero-based index into the Matrix
      * @param columnIndex Zero-based index into the Matrix
@@ -105,7 +105,7 @@ public interface Matrix
      * Sets the Matrix element at the specified zero-based indices
      * throws ArrayIndexOutOfBoundsException if either rowIndex or columnIndex
      * are less than 0, or greater than the number of rows (columns) minus one
-     * (0 <= index <= num-1)
+     * ({@code 0 <= index <= num-1})
      * 
      * @param rowIndex Zero-based index into the rows of the Matrix
      * @param columnIndex Zero-based index into the columns of the Matrix
