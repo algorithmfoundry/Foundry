@@ -6,6 +6,7 @@ Changes since last release:
     * Added the Graph component to the combined cognitive-foundry jar.
     * XML, CSV and stop list files are now read and written as UTF-8, matching Java 18's default, rather than the platform encoding.
   * Common:
+    * Fixed DefaultKeyValuePair.equals for null keys and values.
     * FiniteCapacityBuffer.addFirst/addLast now return void (Java 21).
     * Added Evaluator.evaluateAll for evaluating collections in order.
     * Upgraded XStream to 1.4.21. XML reading now allows only Foundry, MTJ and standard Java types by default.

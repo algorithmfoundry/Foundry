@@ -77,28 +77,18 @@ public class DefaultKeyValuePair<KeyType, ValueType>
     }
 
     @Override
-    public boolean equals(Object o)
+    public boolean equals(
+        final Object other)
     {
-        if (!(o instanceof DefaultKeyValuePair))
+        if (!(other instanceof DefaultKeyValuePair<?, ?>))
         {
-            return false;
-        }
-        DefaultKeyValuePair<?,?> p = (DefaultKeyValuePair<?,?>)o;
-
-        if (key == null && p.key != null)
-        {
-            return false;
-        }
-        if (!key.equals(p.key))
-        {
+            // Only compare pairs of the same kind.
             return false;
         }
 
-        if (value == null && p.value != null)
-        {
-            return false;
-        }
-        return value.equals(p.value);
+        final DefaultKeyValuePair<?, ?> pair = (DefaultKeyValuePair<?, ?>) other;
+        return ObjectUtil.equalsSafe(this.key, pair.key)
+            && ObjectUtil.equalsSafe(this.value, pair.value);
     }
 
     @Override
