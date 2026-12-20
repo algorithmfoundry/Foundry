@@ -15,8 +15,10 @@
 package gov.sandia.cognition.io;
 
 import java.io.BufferedReader;
-import java.io.FileReader;
+import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.util.LinkedList;
 
 /**
@@ -200,7 +202,8 @@ public class CSVUtility
     {
         final LinkedList<String[]> result = new LinkedList<String[]>();
         final BufferedReader reader = 
-            new BufferedReader(new FileReader(fileName));
+            new BufferedReader(new InputStreamReader(
+                new FileInputStream(fileName), StandardCharsets.UTF_8));
         
         try
         {

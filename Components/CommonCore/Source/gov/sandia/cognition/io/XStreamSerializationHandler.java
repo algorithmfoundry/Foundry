@@ -32,6 +32,7 @@ import java.io.Serializable;
 import java.io.StringReader;
 import java.io.StringWriter;
 import java.io.Writer;
+import java.nio.charset.StandardCharsets;
 
 /**
  * Reads and writes Objects in XML format. Generally speaking, this requires
@@ -91,7 +92,7 @@ public class XStreamSerializationHandler
         throws IOException
     {
         return XStreamSerializationHandler.write(
-            new OutputStreamWriter(stream), object);
+            new OutputStreamWriter(stream, StandardCharsets.UTF_8), object);
     }
 
     /**
@@ -252,7 +253,8 @@ public class XStreamSerializationHandler
         throws IOException
     {
         // Close the reader it creates, also when reading fails.
-        try (InputStreamReader in = new InputStreamReader(stream))
+        try (InputStreamReader in = new InputStreamReader(stream,
+            StandardCharsets.UTF_8))
         {
             return XStreamSerializationHandler.read(in);
         }

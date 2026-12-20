@@ -31,10 +31,14 @@ import gov.sandia.cognition.io.CSVUtility;
 
 import java.io.BufferedReader;
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileNotFoundException;
-import java.io.FileReader;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
+import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 
 /**
@@ -399,7 +403,9 @@ public class CSVDefaultCognitiveModelLiteHandler
     {
         // Create the stream and parse it.
         return parseCSVToModuleFactory(
-            new BufferedReader(new FileReader(fileName)), mutable);
+            new BufferedReader(new InputStreamReader(
+                new FileInputStream(fileName), StandardCharsets.UTF_8)),
+            mutable);
     }
 
     /**
@@ -460,8 +466,8 @@ public class CSVDefaultCognitiveModelLiteHandler
         throws CSVParseException, IOException
     {
         // Create the stream and parse it.
-        return parseCSVToModelFactory(new BufferedReader(new FileReader(
-                fileName)), mutable);
+        return parseCSVToModelFactory(new BufferedReader(new InputStreamReader(
+            new FileInputStream(fileName), StandardCharsets.UTF_8)), mutable);
     }
 
     /**
@@ -545,7 +551,8 @@ public class CSVDefaultCognitiveModelLiteHandler
         SemanticNetwork network)
         throws FileNotFoundException
     {
-        final PrintWriter pw = new PrintWriter(file);
+        final PrintWriter pw = new PrintWriter(new OutputStreamWriter(
+            new FileOutputStream(file), StandardCharsets.UTF_8));
         write(pw, network);
         pw.close();
     }

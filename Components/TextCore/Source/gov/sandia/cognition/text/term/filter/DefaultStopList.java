@@ -19,12 +19,14 @@ import gov.sandia.cognition.text.term.Termable;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import java.io.BufferedReader;
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintStream;
 import java.net.URI;
 import java.net.URL;
 import java.net.URLConnection;
+import java.nio.charset.StandardCharsets;
 import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.Set;
@@ -174,7 +176,8 @@ public class DefaultStopList
         final File file)
         throws IOException
     {
-        final PrintStream out = new PrintStream(file);
+        final PrintStream out = new PrintStream(
+            new FileOutputStream(file), false, StandardCharsets.UTF_8.name());
         try
         {
             this.saveAsText(out);
@@ -276,7 +279,7 @@ public class DefaultStopList
         // Open a reader on the input stream.
         final BufferedReader reader =
             new BufferedReader(new InputStreamReader(
-            connection.getInputStream()));
+            connection.getInputStream(), StandardCharsets.UTF_8));
 
         try
         {

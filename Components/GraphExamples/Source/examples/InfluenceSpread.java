@@ -25,9 +25,12 @@ import gov.sandia.cognition.graph.inference.SumProductDirectedPropagation;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
-import java.io.FileReader;
-import java.io.FileWriter;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
@@ -67,7 +70,8 @@ public class InfluenceSpread
     {
         ArrayList<ArrayList<String>> seeds = new ArrayList<>();
         try (BufferedReader reader
-            = new BufferedReader(new FileReader(filename)))
+            = new BufferedReader(new InputStreamReader(
+                new FileInputStream(filename), StandardCharsets.UTF_8)))
         {
             String line = reader.readLine();
             while (line != null)
@@ -104,7 +108,8 @@ public class InfluenceSpread
             = new WeightedDenseMemoryGraph<>();
 
         try (BufferedReader reader
-            = new BufferedReader(new FileReader(filename)))
+            = new BufferedReader(new InputStreamReader(
+                new FileInputStream(filename), StandardCharsets.UTF_8)))
         {
             String line;
             while ((line = reader.readLine()) != null)
@@ -147,7 +152,8 @@ public class InfluenceSpread
     {
         Map<String, Double> unaryPotentials = new HashMap<>();
         try (BufferedReader reader
-            = new BufferedReader(new FileReader(filename)))
+            = new BufferedReader(new InputStreamReader(
+                new FileInputStream(filename), StandardCharsets.UTF_8)))
         {
             String line = reader.readLine();
             while (line != null)
@@ -358,8 +364,9 @@ public class InfluenceSpread
         ArrayList<ArrayList<String>> allSeeds = readSeeds(seedFile.getPath());
         System.out.println("Number of seeds: " + allSeeds.size());
 
-        BufferedWriter writer = new BufferedWriter(new FileWriter(new File(
-            a.outputFilename)));
+        BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(
+            new FileOutputStream(new File(a.outputFilename)),
+            StandardCharsets.UTF_8));
         SumProductDirectedPropagation<Integer> solver
             = new SumProductDirectedPropagation<>(MAX_NUM_ITERATIONS, 0.001,
                 a.numCores);
