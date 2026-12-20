@@ -60,6 +60,33 @@ public class DefaultKeyValuePairTest
         assertSame(value, instance.getValue());
     }
 
+    /** Checks equality and hashing with either or both fields null. */
+    public void testEquals()
+    {
+        final DefaultKeyValuePair<String, String> empty =
+            new DefaultKeyValuePair<>();
+        final DefaultKeyValuePair<String, String> keyOnly =
+            DefaultKeyValuePair.create("key", null);
+        final DefaultKeyValuePair<String, String> valueOnly =
+            DefaultKeyValuePair.create(null, "value");
+
+        assertEquals(empty, new DefaultKeyValuePair<>());
+        assertEquals(keyOnly, DefaultKeyValuePair.create("key", null));
+        assertEquals(valueOnly, DefaultKeyValuePair.create(null, "value"));
+        assertEquals(keyOnly.hashCode(),
+            DefaultKeyValuePair.create("key", null).hashCode());
+        assertFalse(empty.equals(null));
+        assertFalse(empty.equals("other"));
+        assertFalse(empty.equals(keyOnly));
+        assertFalse(keyOnly.equals(empty));
+        assertFalse(empty.equals(valueOnly));
+        assertFalse(valueOnly.equals(empty));
+        assertFalse(keyOnly.equals(DefaultKeyValuePair.create("other", null)));
+        assertFalse(valueOnly.equals(DefaultKeyValuePair.create(null, "x")));
+        assertEquals(DefaultKeyValuePair.create("key", "value"),
+            DefaultKeyValuePair.create(new String("key"), new String("value")));
+    }
+
     /**
      * Test of toString method, of class DefaultKeyValuePair.
      */
