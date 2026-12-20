@@ -29,8 +29,11 @@ import gov.sandia.cognition.framework.lite.ArrayBasedPerceptionModule;
 import gov.sandia.cognition.framework.lite.ArrayBasedPerceptionModuleFactory;
 import gov.sandia.cognition.framework.lite.CognitiveModelLiteState;
 import java.util.List;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.util.concurrent.BrokenBarrierException;
+import java.util.concurrent.CyclicBarrier;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
+import java.util.concurrent.atomic.AtomicInteger;
 import junit.framework.Test;
 import junit.framework.TestCase;
 import junit.framework.TestSuite;
@@ -42,7 +45,25 @@ import junit.framework.TestSuite;
  * @since 2.0
  */
 public class MultithreadedCognitiveModelTest extends TestCase {
-    
+
+    /** The number of threads in the test model's pool. */
+    public static final int NUM_THREADS = 4;
+
+    /**
+     * How long a dummy module waits for the others before failing the test,
+     * in seconds. Only a broken model waits this long.
+     */
+    public static final long BARRIER_TIMEOUT_SECONDS = 10;
+
+    /**
+     * The dummy modules wait here until a full pool of them is running at
+     * once, so an update only finishes if the model runs them in parallel.
+     */
+    protected CyclicBarrier barrier = new CyclicBarrier(NUM_THREADS);
+
+    /** The number of times any dummy module has been evaluated. */
+    protected AtomicInteger evaluationCount = new AtomicInteger();
+
     public MultithreadedCognitiveModelTest(String testName) {
         super(testName);
     }            
@@ -74,25 +95,20 @@ public class MultithreadedCognitiveModelTest extends TestCase {
             // Nothing to do
         }
 
-        @SuppressWarnings("empty-statement")
         public void evaluate()
         {
-            // Burn processor time
-            long start = System.currentTimeMillis();
-            long end = start + 2 * 100;  // 0.2 seconds
-            
-            while (System.currentTimeMillis() < end)
+            // Wait until a full pool of modules is evaluating at once.
+            try
             {
-                try
-                {
-                    Thread.sleep(1);
-                }
-                catch (InterruptedException ex)
-                {
-                    Logger.getLogger(MultithreadedCognitiveModelTest.class.getName()).log(Level.SEVERE,
-                        null, ex);
-                }
+                barrier.await(BARRIER_TIMEOUT_SECONDS, TimeUnit.SECONDS);
             }
+            catch (InterruptedException | BrokenBarrierException
+                | TimeoutException ex)
+            {
+                throw new IllegalStateException(
+                    "The modules were not evaluated in parallel.", ex);
+            }
+            evaluationCount.incrementAndGet();
         }
 
         public CognitiveModuleState writeState(
@@ -131,7 +147,7 @@ public class MultithreadedCognitiveModelTest extends TestCase {
     public MultithreadedCognitiveModel createTestInstance()
     {                         
         MultithreadedCognitiveModelFactory factory = 
-            new MultithreadedCognitiveModelFactory(4);
+            new MultithreadedCognitiveModelFactory(NUM_THREADS);
         factory.addModuleFactory(new ArrayBasedPerceptionModuleFactory());
         factory.addModuleFactory(new DummyConcurrentModuleFactory());
         factory.addModuleFactory(new DummyConcurrentModuleFactory());
@@ -190,6 +206,9 @@ public class MultithreadedCognitiveModelTest extends TestCase {
         model.update(input);
         
         cogxels =  model.getCurrentState().getCogxels();
+
+        // Each of the 8 dummy modules was evaluated in each of 9 updates.
+        assertEquals(8 * 9, evaluationCount.get());
     }
 
     /**
