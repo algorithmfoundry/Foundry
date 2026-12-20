@@ -360,26 +360,31 @@ public class ProbabilityMassFunctionUtil
 
     /**
      * Computes the CDF value for the given PMF for the input.  That is,
-     * the value of {@code P=CDF(input)=sum(PMF(x<=input))}.
+     * the value of {@code P=CDF(input)=sum(PMF(x<=input))}. It sums the PMF
+     * only over the support, so an input above the maximum support gives the
+     * value at the maximum support.
      * @param input
      * Input to compute the CDF of.
      * @param distribution
      * Distribution to consider.
      * @return
-     * CDF value of the distirbution for the given input
+     * CDF value of the distribution for the given input
      */
     public static double computeCumulativeValue(
         final int input,
         final ClosedFormDiscreteUnivariateDistribution<? super Integer> distribution )
     {
-
-        int minx = distribution.getMinSupport().intValue();
-        ProbabilityMassFunction<? super Integer> pmf =
+        final int minx = distribution.getMinSupport().intValue();
+        final int maxx = Math.min(input,
+            distribution.getMaxSupport().intValue());
+        final ProbabilityMassFunction<? super Integer> pmf =
             distribution.getProbabilityFunction();
         double sum = 0.0;
-        for( int x = minx; x <= input; x++ )
+        // The counter is a long so that it can't overflow when maxx is the
+        // largest int.
+        for( long x = minx; x <= maxx; x++ )
         {
-            sum += pmf.evaluate(x);
+            sum += pmf.evaluate((int) x);
         }
 
         return sum;
