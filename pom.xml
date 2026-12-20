@@ -104,6 +104,9 @@
         <!-- Extra JVM arguments for running tests. Set by the Java 9+
              profile below. -->
         <test.jvm.args></test.jvm.args>
+        <!-- More lint checks to leave out, after a comma. Set by the
+             javac-lint profiles below. -->
+        <javac.lint.exclusions></javac.lint.exclusions>
     </properties>
     <build>
         <directory>Build</directory>
@@ -114,6 +117,16 @@
                 <version>3.13.0</version>
                 <configuration>
                     <encoding>${project.build.sourceEncoding}</encoding>
+                    <!-- Every compiler warning fails the build, as in the
+                         NetBeans projects. serial is off because the Foundry
+                         doesn't declare serialVersionUID: it uses XStream,
+                         and objects aren't meant for long-term
+                         serialization. path is off as in NetBeans. The
+                         javac-lint profiles add what newer JDKs need. -->
+                    <compilerArgs>
+                        <arg>-Xlint:all,-serial,-path${javac.lint.exclusions}</arg>
+                        <arg>-Werror</arg>
+                    </compilerArgs>
                 </configuration>
             </plugin>
             <plugin>
@@ -201,6 +214,29 @@
                      so programs that use XStream need these arguments too.
                      Java 8 doesn't accept them. -->
                 <test.jvm.args>--add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/java.lang=ALL-UNNAMED</test.jvm.args>
+            </properties>
+        </profile>
+        <!-- Lint checks to leave out on newer JDKs. javac refuses a check
+             it doesn't know, so each JDK range names only its own. On JDK 9
+             and later, options is off: compiling for release 8 warns that
+             it is obsolete. On JDK 21 and later, this-escape is off too:
+             constructors call the setters, on purpose (StyleGuide.md). -->
+        <profile>
+            <id>javac-lint-9</id>
+            <activation>
+                <jdk>[9,21)</jdk>
+            </activation>
+            <properties>
+                <javac.lint.exclusions>,-options</javac.lint.exclusions>
+            </properties>
+        </profile>
+        <profile>
+            <id>javac-lint-21</id>
+            <activation>
+                <jdk>[21,)</jdk>
+            </activation>
+            <properties>
+                <javac.lint.exclusions>,-options,-this-escape</javac.lint.exclusions>
             </properties>
         </profile>
         <!-- Activate with -Prelease when publishing: attaches source and
