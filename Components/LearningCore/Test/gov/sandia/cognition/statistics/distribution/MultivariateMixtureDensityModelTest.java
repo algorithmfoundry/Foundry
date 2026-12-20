@@ -84,6 +84,25 @@ public class MultivariateMixtureDensityModelTest
     @Override
     public void testDistributionGetProbabilityFunction()
     {
+        System.out.println( "Distribution.getProbabilityFunction" );
+
+        // The test instance is already a PDF, which returns itself, so the
+        // harness's assertNotSame does not apply to it.
+        MixtureOfGaussians.PDF pdf = this.createInstance();
+        assertSame( pdf, pdf.getProbabilityFunction() );
+
+        MultivariateMixtureDensityModel<MultivariateGaussian> instance =
+            new MultivariateMixtureDensityModel<MultivariateGaussian>(
+                pdf.getDistributions(), pdf.getPriorWeights() );
+        MultivariateMixtureDensityModel.PDF<MultivariateGaussian> result =
+            instance.getProbabilityFunction();
+        assertNotSame( instance, result );
+        assertEquals( instance.convertToVector(), result.convertToVector() );
+        assertEquals( instance.getDistributionCount(),
+            result.getDistributionCount() );
+        Vector input = instance.sample( RANDOM );
+        assertEquals( pdf.evaluate( input ), result.evaluate( input ),
+            TOLERANCE );
     }
 
     @Override

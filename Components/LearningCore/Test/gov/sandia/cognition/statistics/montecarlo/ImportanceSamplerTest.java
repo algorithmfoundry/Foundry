@@ -18,7 +18,10 @@ import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.statistics.ProbabilityFunction;
 import gov.sandia.cognition.statistics.distribution.GammaDistribution;
 import gov.sandia.cognition.statistics.distribution.UnivariateGaussian;
+import gov.sandia.cognition.util.DefaultWeightedValue;
 import gov.sandia.cognition.util.WeightedValue;
+import java.util.ArrayList;
+import java.util.Random;
 
 /**
  * Unit tests for ImportanceSamplerTest.
@@ -61,6 +64,32 @@ public class ImportanceSamplerTest
     @Override
     public void testKnownValues()
     {
+        System.out.println( "Known Values" );
+
+        // Each sample comes from the importance distribution and is weighted
+        // by the target density over the importance density.
+        ImportanceSampler<Double> instance = this.createInstance();
+        GammaDistribution.PDF target = this.createTargetFunctionInstance();
+        ProbabilityFunction<Double> importance =
+            instance.getImportanceDistribution();
+        ArrayList<DefaultWeightedValue<Double>> samples =
+            instance.sample( target, new Random( 1 ), NUM_SAMPLES );
+        ArrayList<? extends Double> expected =
+            importance.sample( new Random( 1 ), NUM_SAMPLES );
+        assertEquals( NUM_SAMPLES, samples.size() );
+        for( int n = 0; n < NUM_SAMPLES; n++ )
+        {
+            final double x = expected.get( n );
+            assertEquals( x, samples.get( n ).getValue(), 0.0 );
+            assertEquals( target.evaluate( x ) / importance.evaluate( x ),
+                samples.get( n ).getWeight(), TOLERANCE );
+        }
+
+        // At x = 5, Gamma(5, 1) has density 5^4 e^-5 / 4! and N(5, 5) has
+        // density 1 / sqrt(10 pi).
+        assertEquals( 0.175467369767851, target.evaluate( 5.0 ), TOLERANCE );
+        assertEquals( 0.178412411615277, importance.evaluate( 5.0 ),
+            TOLERANCE );
     }
 
 

@@ -14,8 +14,10 @@
 
 package gov.sandia.cognition.statistics.method;
 
+import gov.sandia.cognition.util.ArrayIndexSorter;
 import java.util.concurrent.Callable;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import org.junit.Test;
 import static org.junit.Assert.*;
@@ -57,8 +59,61 @@ public class ShafferStaticCorrectionTest
     @Test
     public void testKnownValues()
     {
-//        this.testFalseNegativeRate();
-//        this.testTrueNegativeRate();
+        System.out.println( "Known Values" );
+
+        // The possible numbers of true hypotheses among all pairwise
+        // comparisons of k treatments (Shaffer 1986), leaving out 0, which
+        // is never used as a number of comparisons.
+        assertEquals( Arrays.asList( 1, 3 ),
+            ShafferStaticCorrection.Statistic.possibleTruthsSorted( 3 ) );
+        assertEquals( Arrays.asList( 1, 2, 3, 6 ),
+            ShafferStaticCorrection.Statistic.possibleTruthsSorted( 4 ) );
+        assertEquals( Arrays.asList( 1, 2, 3, 4, 6, 10 ),
+            ShafferStaticCorrection.Statistic.possibleTruthsSorted( 5 ) );
+
+        // With three treatments, the smallest p-value is compared against
+        // the Sidak-adjusted alpha for all 3 comparisons. Once it is
+        // rejected, at most one of the other two hypotheses can be true, so
+        // the next one is compared against the alpha itself. On this data
+        // that one is accepted, which ends the procedure: the last one is
+        // accepted too, and keeps an adjusted alpha of 0.
+        Collection<? extends Collection<Double>> experiment = createData1();
+        ShafferStaticCorrection instance = this.createInstance();
+        ShafferStaticCorrection.Statistic result =
+            instance.evaluateNullHypotheses( experiment );
+        System.out.println( "Result: " + result );
+        assertEquals( 3, result.getTreatmentCount() );
+        final double alpha = result.getUncompensatedAlpha();
+
+        // The pairs (0,1), (0,2) and (1,2), sorted by p-value.
+        final int[][] pairs = { { 0, 1 }, { 0, 2 }, { 1, 2 } };
+        final double[] pvalues = new double[ pairs.length ];
+        for( int n = 0; n < pairs.length; n++ )
+        {
+            pvalues[n] = result.getNullHypothesisProbability(
+                pairs[n][0], pairs[n][1] );
+        }
+        final int[] order = ArrayIndexSorter.sortArrayAscending( pvalues );
+        final int[] smallest = pairs[order[0]];
+        final int[] middle = pairs[order[1]];
+        final int[] largest = pairs[order[2]];
+
+        final double first = SidakCorrection.adjust( alpha, 3 );
+        assertEquals( first, result.getAdjustedAlpha(
+            smallest[0], smallest[1] ), TOLERANCE );
+        assertEquals( first, result.getAdjustedAlpha(
+            smallest[1], smallest[0] ), TOLERANCE );
+        assertTrue( pvalues[order[0]] < first );
+        assertFalse( result.acceptNullHypothesis( smallest[0], smallest[1] ) );
+
+        assertEquals( alpha, result.getAdjustedAlpha( middle[0], middle[1] ),
+            TOLERANCE );
+        assertTrue( pvalues[order[1]] >= alpha );
+        assertTrue( result.acceptNullHypothesis( middle[0], middle[1] ) );
+
+        assertEquals( 0.0, result.getAdjustedAlpha( largest[0], largest[1] ),
+            0.0 );
+        assertTrue( result.acceptNullHypothesis( largest[0], largest[1] ) );
     }
 
 //    @Test

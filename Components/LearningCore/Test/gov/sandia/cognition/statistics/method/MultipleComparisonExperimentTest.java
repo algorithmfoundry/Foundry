@@ -136,9 +136,61 @@ public class MultipleComparisonExperimentTest
         return new MultipleComparisonExperiment();
     }
 
+    @Test
     @Override
     public void testKnownValues()
     {
+        System.out.println( "Known Values" );
+
+        // The block experiment rejects its null hypothesis on this data, so
+        // the post-hoc test runs and its results pass through.
+        Collection<? extends Collection<Double>> experiment = createData1();
+        MultipleComparisonExperiment instance = this.createInstance();
+        MultipleComparisonExperiment.Statistic result =
+            instance.evaluateNullHypotheses( experiment );
+        System.out.println( "Result: " + result );
+
+        ConfidenceStatistic block =
+            FriedmanConfidence.INSTANCE.evaluateNullHypothesis( experiment );
+        final double blockProbability = block.getNullHypothesisProbability();
+        assertEquals( blockProbability, result.getNullHypothesisProbability(),
+            TOLERANCE );
+        assertEquals( block.getTestStatistic(), result.getTestStatistic(),
+            TOLERANCE );
+        assertTrue( blockProbability < instance.getAlpha() );
+
+        MultipleHypothesisComparison.Statistic postHoc =
+            NemenyiConfidence.INSTANCE.evaluateNullHypotheses(
+                experiment, instance.getAlpha() );
+        assertNotNull( result.getMultipleComparisonResult() );
+        assertEquals( 3, result.getTreatmentCount() );
+        assertEquals( instance.getAlpha(), result.getUncompensatedAlpha(),
+            TOLERANCE );
+        for( int i = 0; i < 3; i++ )
+        {
+            for( int j = 0; j < 3; j++ )
+            {
+                assertEquals( postHoc.getTestStatistic( i, j ),
+                    result.getTestStatistic( i, j ), TOLERANCE );
+                assertEquals( postHoc.getNullHypothesisProbability( i, j ),
+                    result.getNullHypothesisProbability( i, j ), TOLERANCE );
+                assertEquals( postHoc.acceptNullHypothesis( i, j ),
+                    result.acceptNullHypothesis( i, j ) );
+            }
+        }
+
+        // With a smaller alpha the block experiment does not reject its null
+        // hypothesis, so there is no post-hoc result.
+        instance.setAlpha( blockProbability / 2.0 );
+        result = instance.evaluateNullHypotheses( experiment );
+        assertEquals( blockProbability, result.getNullHypothesisProbability(),
+            TOLERANCE );
+        assertNull( result.getMultipleComparisonResult() );
+        assertEquals( 0, result.getTreatmentCount() );
+        assertEquals( 0.0, result.getUncompensatedAlpha(), 0.0 );
+        assertTrue( Double.isNaN( result.getTestStatistic( 0, 1 ) ) );
+        assertEquals( 1.0, result.getNullHypothesisProbability( 0, 1 ), 0.0 );
+        assertTrue( result.acceptNullHypothesis( 0, 1 ) );
     }
 
 }

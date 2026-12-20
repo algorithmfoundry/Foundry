@@ -174,7 +174,7 @@ public class MatrixCorrectnessTest
             m1.assertSameDimensions(new DiagonalMatrix(2));
             assertTrue(false);
         }
-        catch (Throwable t)
+        catch (DimensionalityMismatchException e)
         {
             // This is the correct path, that assert should throw something
         }
@@ -183,7 +183,7 @@ public class MatrixCorrectnessTest
             m1.assertSameDimensions(new SparseMatrix(2, 4));
             assertTrue(false);
         }
-        catch (Throwable t)
+        catch (DimensionalityMismatchException e)
         {
             // This is the correct path, that assert should throw something
         }
@@ -192,7 +192,7 @@ public class MatrixCorrectnessTest
             m1.assertSameDimensions(new DenseMatrix(4, 3));
             assertTrue(false);
         }
-        catch (Throwable t)
+        catch (DimensionalityMismatchException e)
         {
             // This is the correct path, that assert should throw something
         }
@@ -993,7 +993,7 @@ public class MatrixCorrectnessTest
             m1.assertSameDimensions(m2);
             assertTrue(false);
         }
-        catch (Throwable t)
+        catch (DimensionalityMismatchException e)
         {
             // Correct path
         }
@@ -1002,7 +1002,7 @@ public class MatrixCorrectnessTest
             m1.assertSameDimensions(diag);
             assertTrue(false);
         }
-        catch (Throwable t)
+        catch (DimensionalityMismatchException e)
         {
             // Correct path
         }
@@ -1011,7 +1011,7 @@ public class MatrixCorrectnessTest
             m1.assertSameDimensions(ds1);
             assertTrue(false);
         }
-        catch (Throwable t)
+        catch (DimensionalityMismatchException e)
         {
             // Correct path
         }
@@ -1762,7 +1762,7 @@ public class MatrixCorrectnessTest
             m1.trace();
             assertTrue(false);
         }
-        catch (Throwable t)
+        catch (DimensionalityMismatchException e)
         {
             // This is the correct path
         }
@@ -1772,7 +1772,7 @@ public class MatrixCorrectnessTest
             m2.trace();
             assertTrue(false);
         }
-        catch (Throwable t)
+        catch (DimensionalityMismatchException e)
         {
             // This is the correct path
         }
@@ -1995,7 +1995,7 @@ public class MatrixCorrectnessTest
             m1.assertSameDimensions(m2);
             assertTrue(false);
         }
-        catch (Throwable t)
+        catch (DimensionalityMismatchException e)
         {
             // Correct path -- the above should throw some kind of exception
         }
@@ -2004,7 +2004,7 @@ public class MatrixCorrectnessTest
             m1.assertSameDimensions(m3);
             assertTrue(false);
         }
-        catch (Throwable t)
+        catch (DimensionalityMismatchException e)
         {
             // Correct path -- the above should throw some kind of exception
         }
@@ -2013,7 +2013,7 @@ public class MatrixCorrectnessTest
             m1.assertSameDimensions(diag);
             assertTrue(false);
         }
-        catch (Throwable t)
+        catch (DimensionalityMismatchException e)
         {
             // Correct path -- the above should throw some kind of exception
         }
@@ -2022,7 +2022,7 @@ public class MatrixCorrectnessTest
             m1.assertSameDimensions(s1);
             assertTrue(false);
         }
-        catch (Throwable t)
+        catch (DimensionalityMismatchException e)
         {
             // Correct path -- the above should throw some kind of exception
         }
@@ -2031,7 +2031,7 @@ public class MatrixCorrectnessTest
             m1.assertSameDimensions(s2);
             assertTrue(false);
         }
-        catch (Throwable t)
+        catch (DimensionalityMismatchException e)
         {
             // Correct path -- the above should throw some kind of exception
         }
@@ -2801,7 +2801,7 @@ public class MatrixCorrectnessTest
             m1.trace();
             assertFalse(true);
         }
-        catch (Throwable t)
+        catch (DimensionalityMismatchException e)
         {
             // Correct path
         }
@@ -2810,7 +2810,7 @@ public class MatrixCorrectnessTest
             m2.trace();
             assertFalse(true);
         }
-        catch (Throwable t)
+        catch (DimensionalityMismatchException e)
         {
             // Correct path
         }
@@ -2919,7 +2919,7 @@ public class MatrixCorrectnessTest
             m1.assertSameDimensions(m2);
             assertTrue(false);
         }
-        catch (Throwable t)
+        catch (DimensionalityMismatchException e)
         {
             // Correct path
         }
@@ -2928,7 +2928,7 @@ public class MatrixCorrectnessTest
             m1.assertSameDimensions(diag);
             assertTrue(false);
         }
-        catch (Throwable t)
+        catch (DimensionalityMismatchException e)
         {
             // Correct path
         }
@@ -2937,7 +2937,7 @@ public class MatrixCorrectnessTest
             m1.assertSameDimensions(ds1);
             assertTrue(false);
         }
-        catch (Throwable t)
+        catch (DimensionalityMismatchException e)
         {
             // Correct path
         }
@@ -3688,7 +3688,7 @@ public class MatrixCorrectnessTest
             m1.trace();
             assertTrue(false);
         }
-        catch (Throwable t)
+        catch (DimensionalityMismatchException e)
         {
             // This is the correct path
         }
@@ -3698,7 +3698,7 @@ public class MatrixCorrectnessTest
             m2.trace();
             assertTrue(false);
         }
-        catch (Throwable t)
+        catch (DimensionalityMismatchException e)
         {
             // This is the correct path
         }

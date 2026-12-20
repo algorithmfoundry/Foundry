@@ -52,6 +52,7 @@ public class LearnerRepeatExperimentTest
     /**
      * Test of constructors of class LearnerRepeatExperiment.
      */
+    @Test
     public void testConstructors()
     {
         int numTrials = LearnerRepeatExperiment.DEFAULT_NUM_TRIALS;

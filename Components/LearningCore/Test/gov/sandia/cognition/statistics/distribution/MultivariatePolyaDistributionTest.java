@@ -295,6 +295,15 @@ public class MultivariatePolyaDistributionTest
     @Override
     public void testKnownValues()
     {
+        System.out.println( "Known values" );
+
+        // The mean is the number of trials times the normalized parameters.
+        MultivariatePolyaDistribution instance =
+            new MultivariatePolyaDistribution(
+                VectorFactory.getDefault().copyValues( 1.0, 2.0, 3.0 ), 2 );
+        Vector expected = VectorFactory.getDefault().copyValues(
+            1.0 / 3.0, 2.0 / 3.0, 1.0 );
+        assertTrue( expected.equals( instance.getMean(), TOLERANCE ) );
     }
     
     /**
@@ -328,7 +337,29 @@ public class MultivariatePolyaDistributionTest
     @Override
     public void testProbabilityFunctionKnownValues()
     {
-//        throw new UnsupportedOperationException("Not supported yet.");
+        System.out.println( "PMF known values" );
+
+        // P(x) = n! Gamma(A) / Gamma(n + A)
+        //     * prod_k Gamma(x_k + a_k) / (x_k! Gamma(a_k)),
+        // with A = sum_k a_k.
+        MultivariatePolyaDistribution.PMF pmf =
+            new MultivariatePolyaDistribution.PMF(
+                VectorFactory.getDefault().copyValues( 1.0, 2.0, 3.0 ), 2 );
+        assertEquals( 4.0 / 42.0, pmf.evaluate(
+            VectorFactory.getDefault().copyValues( 1.0, 1.0, 0.0 ) ),
+            TOLERANCE );
+        assertEquals( 12.0 / 42.0, pmf.evaluate(
+            VectorFactory.getDefault().copyValues( 0.0, 0.0, 2.0 ) ),
+            TOLERANCE );
+        assertEquals( 2.0 / 42.0, pmf.evaluate(
+            VectorFactory.getDefault().copyValues( 2.0, 0.0, 0.0 ) ),
+            TOLERANCE );
+
+        // With all parameters 1, every outcome of one trial is equally likely.
+        pmf = new MultivariatePolyaDistribution.PMF(
+            VectorFactory.getDefault().copyValues( 1.0, 1.0 ), 1 );
+        assertEquals( 0.5, pmf.evaluate(
+            VectorFactory.getDefault().copyValues( 1.0, 0.0 ) ), TOLERANCE );
     }
 
 }

@@ -68,6 +68,7 @@ public abstract class ClosedFormIntegerDistributionTestHarness
             {
                 break;
             }
+            streak++;
         }
         assertTrue(streak < 100);
 

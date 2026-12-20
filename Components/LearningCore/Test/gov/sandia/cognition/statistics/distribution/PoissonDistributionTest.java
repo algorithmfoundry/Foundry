@@ -222,13 +222,6 @@ public class PoissonDistributionTest
         assertEquals( 0, CollectionUtil.getFirst(domain).intValue() );
     }
 
-    @Override
-    public void testCDFSample_Random_int()
-    {
-//       RANDOM = new Random(2);
-//        super.testCDFSample_Random_int();
-    }
-
     public void testLearner()
     {
         PoissonDistribution p1 = new PoissonDistribution(0.25);

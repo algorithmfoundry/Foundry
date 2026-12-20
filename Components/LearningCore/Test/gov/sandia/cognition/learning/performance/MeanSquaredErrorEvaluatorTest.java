@@ -95,6 +95,15 @@ public class MeanSquaredErrorEvaluatorTest
      */
     public void testCompute()
     {
-        // Tested by testSummarize.
+        Collection<TargetEstimatePair<Double, Double>> data =
+            new ArrayList<TargetEstimatePair<Double, Double>>();
+        assertEquals(0.0, MeanSquaredErrorEvaluator.compute(data), 0.0);
+
+        // The squared errors are 4, 9, 0 and 0.25.
+        data.add(new DefaultTargetEstimatePair<Double, Double>(1.0, 3.0));
+        data.add(new DefaultTargetEstimatePair<Double, Double>(5.0, 2.0));
+        data.add(new DefaultTargetEstimatePair<Double, Double>(7.0, 7.0));
+        data.add(new DefaultTargetEstimatePair<Double, Double>(10.0, 9.5));
+        assertEquals(13.25 / 4.0, MeanSquaredErrorEvaluator.compute(data), 0.0);
     }
 }

@@ -188,8 +188,18 @@ public class DeterministicDistributionTest
     @Override
     public void testPMFSample()
     {
-        // Need to nerf this because the Chi-Square test requires at least
-        // two domain values...
+        System.out.println( "PMF.sample" );
+
+        // The harness uses a Chi-Square test, which needs at least two
+        // domain values, so check directly that every sample is the point.
+        DeterministicDistribution.PMF pmf =
+            this.createInstance().getProbabilityFunction();
+        ArrayList<? extends Number> samples = pmf.sample( RANDOM, NUM_SAMPLES );
+        assertEquals( NUM_SAMPLES, samples.size() );
+        for( Number sample : samples )
+        {
+            assertEquals( pmf.getPoint(), sample.doubleValue(), 0.0 );
+        }
     }
 
 }

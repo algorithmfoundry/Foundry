@@ -49,6 +49,7 @@ public class OnlineBaggingCategorizerLearnerTest
     /**
      * Test of constructors of class BaggingCategorizerLearner.
      */
+    @Test
     public void testConstructors()
     {
         OnlinePerceptron learner = null;
