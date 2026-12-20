@@ -26,7 +26,7 @@ import gov.sandia.cognition.annotation.PublicationType;
  *  - The dependent values sum to 1.0
  *  - PMF(x) == "probability that a random variable takes value x"
  *  - PMF(x) >= 0.0 for all x
- *  - By consequence, PMF(x) <= 1.0 for all x
+ *  - By consequence, {@code PMF(x) <= 1.0} for all x
  *
  * @param <DataType> Value for the domain (x-axis, independent variable), may be
  * something like an Integer, etc.

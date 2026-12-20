@@ -376,7 +376,7 @@ public class KolmogorovSmirnovConfidence
          * This is the D-statistic used in the K-S CDF,
          * usually known as the D-statistic, which is the maximum
          * difference between the two distributions.  I use the two-tail
-         * version of D.  0.0 <= D <= 1.0
+         * version of D.  {@code 0.0 <= D <= 1.0}
          */
         protected void setD(
             double D)

@@ -61,8 +61,9 @@ public interface EnergyFunction<LabelType>
      * should throw an Exception.
      *
      * @param i The path ID (should be in [0 ... {@link #numEdges()}) ).
-     * @return The two endpoints' IDs (to be used for {@link #getUnaryCost(int)}
-     * and {@link #getPairwisePotential(int, int, Object, Object)})
+     * @return The two endpoints' IDs (to be used for
+     * {@link #getUnaryCost(int, Object)} and
+     * {@link #getPairwisePotential(int, Object, Object)})
      */
     public Pair<Integer, Integer> getEdge(int i);
 

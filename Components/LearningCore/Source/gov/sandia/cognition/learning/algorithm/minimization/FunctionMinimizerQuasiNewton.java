@@ -136,8 +136,9 @@ public abstract class FunctionMinimizerQuasiNewton
     }
     
     /**
-     * Function that maps a Evaluator<Vector,Double> onto a 
-     * Evaluator<Double,Double> using a set point, direction and scale factor
+     * Function that maps a {@code Evaluator<Vector,Double>} onto a
+     * {@code Evaluator<Double,Double>} using a set point, direction and scale
+     * factor
      */
     private DirectionalVectorToDifferentiableScalarFunction lineFunction;
 

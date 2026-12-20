@@ -119,7 +119,7 @@ public class LineMinimizerDerivativeFree
      * <BR><BR>
      * When the method returns true, then we have a bracket with a minimum
      * between ax and cx, furthermore:
-     * ax<bx<cx and f(bx)<f(ax) and f(bx)<f(cx)
+     * {@code ax<bx<cx and f(bx)<f(ax) and f(bx)<f(cx)}
      * 
      * @return
      * true means we have a valid bracket, false means we do not (yet) have

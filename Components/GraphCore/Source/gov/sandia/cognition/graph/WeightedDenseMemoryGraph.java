@@ -72,9 +72,11 @@ public class WeightedDenseMemoryGraph<NodeNameType>
     }
 
     /**
-     * @see IDirectedWeightedGraph#addEdge(Object, Object)
+     * {@inheritDoc}
      *
      * Execution: O(1)
+     *
+     * @see DirectedWeightedNodeEdgeGraph#addEdge(Object, Object)
      */
     @Override
     public void addEdge(NodeNameType left,
@@ -84,9 +86,11 @@ public class WeightedDenseMemoryGraph<NodeNameType>
     }
 
     /**
-     * @see IDirectedWeightedGraph#addEdge(Object, Object, double)
+     * {@inheritDoc}
      *
      * Execution: O(1)
+     *
+     * @see DirectedWeightedNodeEdgeGraph#addEdge(Object, Object, double)
      */
     @Override
     public void addEdge(NodeNameType left,
@@ -110,6 +114,8 @@ public class WeightedDenseMemoryGraph<NodeNameType>
     }
 
     /**
+     * {@inheritDoc}
+     *
      * Execution: O(log m + d) where d is the degree of the specified node
      * (which can be O(m) but is usually O(1)). NOTE: This has a one-time O(m
      * log m) cost after adding new edges.
@@ -150,9 +156,11 @@ public class WeightedDenseMemoryGraph<NodeNameType>
     }
 
     /**
-     * @see IDirectedWeightedGraph#getEdgeWeight(int)
+     * {@inheritDoc}
      *
      * Execution: O(1) with a one-time O(m log m) cost after calling addEdge.
+     *
+     * @see DirectedWeightedNodeEdgeGraph#getEdgeWeight(int)
      */
     @Override
     public double getEdgeWeight(int id)
@@ -162,7 +170,7 @@ public class WeightedDenseMemoryGraph<NodeNameType>
     }
 
     /**
-     * @see gov.sandia.graph.BasicDenseMemoryGraph#clear()
+     * @see DenseMemoryGraph#clear()
      */
     @Override
     public void clear()

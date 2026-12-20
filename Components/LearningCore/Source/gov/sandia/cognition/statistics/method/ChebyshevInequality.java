@@ -24,8 +24,9 @@ import java.util.Collection;
  * Answers the question: "What range of values can a random variable take
  * if I can estimate its mean and variance at least confidence percent of
  * the time?"
- * 1-confidence = Pr{ abs(X-mean(data)) >= a } <= variance(data) / a^2 ->
- * Pr{ mean-a <= X <= mean+a } >= confidence
+ * {@code 1-confidence = Pr{ abs(X-mean(data)) >= a }
+ * <= variance(data) / a^2 ->}
+ * {@code Pr{ mean-a <= X <= mean+a } >= confidence}
  *
  *
  * @author Kevin R. Dixon
@@ -54,8 +55,9 @@ public class ChebyshevInequality
      * Answers the question: "What range of values can a random variable take
      * if I can estimate its mean and variance at least confidence percent of
      * the time?"
-     * 1-confidence = Pr{ abs(X-mean(data)) >= a } <= variance(data) / a^2 ->
-     * Pr{ mean-a <= X <= mean+a } >= confidence
+     * {@code 1-confidence = Pr{ abs(X-mean(data)) >= a }
+     * <= variance(data) / a^2 ->}
+     * {@code Pr{ mean-a <= X <= mean+a } >= confidence}
      * @param data
      * Data from which to estimate the mean and variance
      * @param confidence

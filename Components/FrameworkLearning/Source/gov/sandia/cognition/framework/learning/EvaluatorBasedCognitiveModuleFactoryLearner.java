@@ -34,7 +34,7 @@ import java.util.LinkedList;
  * @param <InputType> Input type of the embedded Evaluator.
  * @param <OutputType> Output type of the embedded Evaluator.
  * @param <LearningDataType> Data type used to create the training set,
- *  for example "Vector" or "InputOutputPair<Vector,Vector>", etc.
+ *  for example "Vector" or {@code InputOutputPair<Vector,Vector>}, etc.
  * @author Justin Basilico
  * @author Kevin R. Dixon
  * @since  2.0
@@ -167,7 +167,8 @@ public class EvaluatorBasedCognitiveModuleFactoryLearner<InputType, OutputType,
     }
     
     /**
-     * Learns a new EvaluatorBasedCognitiveModuleFactory<InputType, OutputType>
+     * Learns a new
+     * {@code EvaluatorBasedCognitiveModuleFactory<InputType, OutputType>}
      * based on the given existing factory plus the given collection of 
      * CognitiveModelInput objects.
      *

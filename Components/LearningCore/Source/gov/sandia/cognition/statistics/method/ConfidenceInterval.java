@@ -18,7 +18,7 @@ import gov.sandia.cognition.util.AbstractCloneableSerializable;
 
 /**
  * Contains a specification for a confidence interval, that is, the solution of
- * Pr{ lowerBound <= x(centralValue) <= upperBound } >= confidence
+ * {@code Pr{ lowerBound <= x(centralValue) <= upperBound } >= confidence}
  *
  * @author Kevin R. Dixon
  * @since  2.0
