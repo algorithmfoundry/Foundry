@@ -462,6 +462,28 @@ public class MultivariateGaussianTest
     @Override
     public void testKnownValues()
     {
+        System.out.println( "Known values" );
+
+        Vector mean = VectorFactory.getDefault().copyValues( 1.0, -2.0 );
+        Matrix covariance = MatrixFactory.getDefault().createDiagonal(
+            VectorFactory.getDefault().copyValues( 2.0, 0.5 ) );
+        MultivariateGaussian.PDF instance =
+            new MultivariateGaussian.PDF( mean, covariance );
+        assertEquals( mean, instance.getMean() );
+        assertEquals( covariance, instance.getCovariance() );
+        assertTrue( MatrixFactory.getDefault().createDiagonal(
+            VectorFactory.getDefault().copyValues( 0.5, 2.0 ) ).equals(
+                instance.getCovarianceInverse(), TOLERANCE ) );
+
+        // The determinant of the covariance is 1, so the density at the
+        // mean is 1 / (2 pi).
+        assertEquals( 0.159154943091895, instance.evaluate( mean ),
+            TOLERANCE );
+
+        // The squared Mahalanobis distance from the mean is 2.
+        Vector input = VectorFactory.getDefault().copyValues( 3.0, -2.0 );
+        assertEquals( 0.058549831524319, instance.evaluate( input ),
+            TOLERANCE );
     }
 
     @Override

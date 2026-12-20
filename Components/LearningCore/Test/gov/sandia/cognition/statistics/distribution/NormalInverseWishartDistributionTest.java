@@ -15,7 +15,9 @@
 package gov.sandia.cognition.statistics.distribution;
 
 import gov.sandia.cognition.math.matrix.Matrix;
+import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.statistics.MultivariateClosedFormComputableDistributionTestHarness;
 
 /**
@@ -230,6 +232,27 @@ public class NormalInverseWishartDistributionTest
     @Override
     public void testKnownValues()
     {
+        System.out.println( "Known values" );
+
+        // The mean is the Gaussian's mean next to the inverse-Wishart's mean,
+        // which is its inverse scale divided by (dof - d - 1).
+        Vector mean = VectorFactory.getDefault().copyValues( 1.0, 2.0 );
+        MultivariateGaussian gaussian = new MultivariateGaussian(
+            mean, MatrixFactory.getDefault().createIdentity( 2, 2 ) );
+        InverseWishartDistribution inverseWishart =
+            new InverseWishartDistribution(
+                MatrixFactory.getDefault().createIdentity( 2, 2 ).scale( 4.0 ),
+                5 );
+        NormalInverseWishartDistribution instance =
+            new NormalInverseWishartDistribution(
+                gaussian, inverseWishart, 3.0 );
+
+        Matrix result = instance.getMean();
+        assertEquals( 2, result.getNumRows() );
+        assertEquals( 3, result.getNumColumns() );
+        assertEquals( mean, result.getColumn( 0 ) );
+        assertTrue( MatrixFactory.getDefault().createIdentity( 2, 2 ).scale(
+            2.0 ).equals( result.getSubMatrix( 0, 1, 1, 2 ), TOLERANCE ) );
     }
 
     @Override

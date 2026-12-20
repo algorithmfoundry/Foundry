@@ -33,9 +33,11 @@ public class ObjectToStringTextualConverterTest
     /**
      * Test of constructors of class ObjectToStringTextualConverter.
      */
+    @Test
     public void testConstructors()
     {
         ObjectToStringTextualConverter instance = new ObjectToStringTextualConverter();
+        assertNotNull(instance);
     }
     
     /**

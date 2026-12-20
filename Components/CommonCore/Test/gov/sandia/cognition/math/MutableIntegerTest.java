@@ -338,6 +338,52 @@ public class MutableIntegerTest
     }
 
     @Override
+    public void testScaledPlusEquals()
+    {
+        super.testScaledPlusEquals();
+
+        // The scaled value is truncated before it is added, as in scaledPlus
+        // and plusEquals(other.scale(scaleFactor)).
+        MutableInteger instance = new MutableInteger(5);
+        MutableInteger other = new MutableInteger(1);
+        instance.scaledPlusEquals(-0.5, other);
+        assertEquals(5, instance.getValue());
+        assertEquals(new MutableInteger(5).scaledPlus(-0.5, other), instance);
+
+        instance.setValue(-5);
+        instance.scaledPlusEquals(0.5, other);
+        assertEquals(-5, instance.getValue());
+
+        // The addition overflows the same way as plusEquals.
+        instance.setValue(Integer.MAX_VALUE);
+        instance.scaledPlusEquals(1.0, other);
+        assertEquals(Integer.MIN_VALUE, instance.getValue());
+    }
+
+    @Override
+    public void testScaledMinusEquals()
+    {
+        super.testScaledMinusEquals();
+
+        // The scaled value is truncated before it is subtracted, as in
+        // scaledMinus and minusEquals(other.scale(scaleFactor)).
+        MutableInteger instance = new MutableInteger(5);
+        MutableInteger other = new MutableInteger(1);
+        instance.scaledMinusEquals(0.5, other);
+        assertEquals(5, instance.getValue());
+        assertEquals(new MutableInteger(5).scaledMinus(0.5, other), instance);
+
+        instance.setValue(-5);
+        instance.scaledMinusEquals(-0.5, other);
+        assertEquals(-5, instance.getValue());
+
+        // The subtraction overflows the same way as minusEquals.
+        instance.setValue(Integer.MIN_VALUE);
+        instance.scaledMinusEquals(1.0, other);
+        assertEquals(Integer.MAX_VALUE, instance.getValue());
+    }
+
+    @Override
     public void testPlusEquals()
     {
         int value = 0;

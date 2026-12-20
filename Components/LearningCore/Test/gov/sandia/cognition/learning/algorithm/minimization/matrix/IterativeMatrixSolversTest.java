@@ -273,6 +273,38 @@ public class IterativeMatrixSolversTest
         steepDesc.hashCode();
     }
 
+    /**
+     * Tests that the conjugate gradient solvers equal their clones after
+     * learning, when their search direction is still set.
+     */
+    @Test
+    public void testEqualsAfterLearn()
+    {
+        final DiagonalMatrix mat = new DiagonalMatrix(3);
+        mat.setElement(0, 0, 1);
+        mat.setElement(1, 1, 2);
+        mat.setElement(2, 2, 3);
+        final DenseVector b = new DenseVector(new double[] { 1, 2, 3 });
+
+        final ConjugateGradientMatrixSolver conjugateGradient =
+            new ConjugateGradientMatrixSolver(new DenseVector(3), b);
+        conjugateGradient.learn(new MatrixVectorMultiplier(mat));
+        assertTrue(conjugateGradient.equals(conjugateGradient.clone()));
+
+        final ConjugateGradientWithPreconditionerMatrixSolver preconditioned =
+            new ConjugateGradientWithPreconditionerMatrixSolver(
+                new DenseVector(3), b);
+        preconditioned.learn(
+            new MatrixVectorMultiplierDiagonalPreconditioner(mat));
+        assertTrue(preconditioned.equals(preconditioned.clone()));
+
+        final OverconstrainedConjugateGradientMatrixMinimizer overconstrained =
+            new OverconstrainedConjugateGradientMatrixMinimizer(
+                new DenseVector(3), b);
+        overconstrained.learn(new OverconstrainedMatrixVectorMultiplier(mat));
+        assertTrue(overconstrained.equals(overconstrained.clone()));
+    }
+
     @Test
     public void exceptionsThrown()
     {

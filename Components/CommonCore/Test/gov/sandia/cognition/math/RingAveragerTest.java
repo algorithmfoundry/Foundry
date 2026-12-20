@@ -20,6 +20,7 @@ import gov.sandia.cognition.math.ComplexNumber;
 import gov.sandia.cognition.math.RingAccumulator;
 import java.util.Collection;
 import java.util.LinkedList;
+import java.util.Random;
 import junit.framework.Test;
 import junit.framework.TestCase;
 import junit.framework.TestSuite;
@@ -32,6 +33,8 @@ import junit.framework.TestSuite;
  */
 public class RingAveragerTest extends TestCase
 {
+    /** The random number generator for the tests. */
+    protected Random random = new Random(1);
 
     /**
      * 
@@ -61,10 +64,10 @@ public class RingAveragerTest extends TestCase
         System.out.println( "createObject" );
 
         Collection<ComplexNumber> data = new LinkedList<ComplexNumber>();
-        int N = (int) (Math.random() * 100) + 10;
+        int N = (int) (this.random.nextDouble() * 100) + 10;
         for (int i = 0; i < N; i++)
         {
-            data.add( new ComplexNumber( Math.random(), Math.random() ) );
+            data.add( new ComplexNumber( this.random.nextDouble(), this.random.nextDouble() ) );
         }
 
         RingAverager<ComplexNumber> instance =

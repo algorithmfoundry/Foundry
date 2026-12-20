@@ -192,6 +192,39 @@ public class ParallelLatentDirichletAllocationVectorGibbsSamplerTest
         }
     }
 
+    /**
+     * Test of learn method, of class
+     * ParallelLatentDirichletAllocationVectorGibbsSampler, with counts that
+     * are not integers. Like the sequential sampler, it uses the integer part
+     * of each count.
+     */
+    @Test
+    public void testLearnNonIntegerCounts()
+    {
+        final VectorFactory<?> factory = VectorFactory.getSparseDefault();
+        final ArrayList<Vector> data = new ArrayList<Vector>();
+
+        data.add(factory.copyValues(1.5, 0.5));
+        data.add(factory.copyValues(2.0, 1.0));
+        data.add(factory.copyValues(0.5, 1.5));
+
+        int topicCount = 2;
+        ParallelLatentDirichletAllocationVectorGibbsSampler instance =
+            new ParallelLatentDirichletAllocationVectorGibbsSampler(
+                topicCount, 2.0, 0.5, 20, 5, 5, random);
+        ParallelLatentDirichletAllocationVectorGibbsSampler.Result result =
+            instance.learn(data);
+
+        assertEquals(data.size(), result.getDocumentCount());
+        for (int i = 0; i < data.size(); i++)
+        {
+            for (int j = 0; j < topicCount; j++)
+            {
+                assertIsProbability(result.documentTopicProbabilities[i][j]);
+            }
+        }
+    }
+
     public static ArrayList<String> readVocab(
         final String fileName)
         throws IOException

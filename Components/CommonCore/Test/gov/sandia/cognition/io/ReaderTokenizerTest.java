@@ -22,6 +22,7 @@ import java.io.InputStreamReader;
 import java.io.Reader;
 import java.net.URL;
 import java.util.ArrayList;
+import java.util.Random;
 
 import junit.framework.TestCase;
 
@@ -33,6 +34,9 @@ import junit.framework.TestCase;
  */
 public class ReaderTokenizerTest extends TestCase
 {
+    /** The random number generator for the tests. */
+    protected Random random = new Random(1);
+
     private ReaderTokenizer tokenizer;
     private Reader fileReader;
 
@@ -167,7 +171,7 @@ public class ReaderTokenizerTest extends TestCase
 
         final int a = this.tokenizer.getLastTokenNum();
 
-        final int b = (int) ((Math.random() * 100.0) + a + 1);
+        final int b = (int) ((this.random.nextDouble() * 100.0) + a + 1);
 
         this.tokenizer.setLastTokenNum(b);
         assertEquals(b, this.tokenizer.getLastTokenNum());

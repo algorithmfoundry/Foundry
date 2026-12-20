@@ -101,9 +101,9 @@ public class PoissonDistributionTest
 
 
 
-    /**
-     * Test of getDomain method, of class PoissonDistribution.
-     */
+//    /**
+//     * Test of getDomain method, of class PoissonDistribution.
+//     */
 //    public void testGetDomain()
 //    {
 //        System.out.println("getDomain");
@@ -220,13 +220,6 @@ public class PoissonDistributionTest
         IntegerSpan domain = d.getDomain();
         assertTrue( domain.size() > rate*10 );
         assertEquals( 0, CollectionUtil.getFirst(domain).intValue() );
-    }
-
-    @Override
-    public void testCDFSample_Random_int()
-    {
-//       RANDOM = new Random(2);
-//        super.testCDFSample_Random_int();
     }
 
     public void testLearner()

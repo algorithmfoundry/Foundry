@@ -262,7 +262,7 @@ public abstract class AbstractMTJVector
      * @param other
      *          the Vector with which to compute the dot product with this,
      *          must be the same dimension as this
-     * @return dot product, (0,\infty)
+     * @return dot product, which can be any real number, or NaN
      */
     public double dotProduct(
         final AbstractMTJVector other)

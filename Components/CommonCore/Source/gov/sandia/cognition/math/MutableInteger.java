@@ -294,7 +294,7 @@ public class MutableInteger
     public void scaleEquals(
         final double scaleFactor)
     {
-        this.value *= scaleFactor;
+        this.value = (int) (this.value * scaleFactor);
     }
 
     @Override
@@ -310,7 +310,7 @@ public class MutableInteger
         final double scaleFactor,
         final MutableInteger other)
     {
-        this.value += scaleFactor * other.value;
+        this.value += (int) (scaleFactor * other.value);
     }
 
     @Override
@@ -326,7 +326,7 @@ public class MutableInteger
         final double scaleFactor,
         final MutableInteger other)
     {
-        this.value -= scaleFactor * other.value;
+        this.value -= (int) (scaleFactor * other.value);
     }
 
     @Override

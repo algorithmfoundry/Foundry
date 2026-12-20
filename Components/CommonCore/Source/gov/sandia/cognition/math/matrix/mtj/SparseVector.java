@@ -359,6 +359,27 @@ public class SparseVector
     }
 
     @Override
+    public double dotProduct(
+        final AbstractMTJVector other)
+    {
+        if (other instanceof SparseVector)
+        {
+            // MTJ's dot would count the elements the other vector does not
+            // store as zeros, so a NaN here would meet one and give NaN, but
+            // only in this order. Use the elements both store.
+            this.assertSameDimensionality(other);
+            return intersectionDotProduct(this.getInternalVector(),
+                ((SparseVector) other).getInternalVector());
+        }
+        else
+        {
+            // MTJ's dot with a dense vector visits only the stored elements
+            // of this one.
+            return super.dotProduct(other);
+        }
+    }
+
+    @Override
     public double euclideanDistanceSquared(
         final Vector other )
     {
@@ -385,6 +406,31 @@ public class SparseVector
             }
         }
         
+        return result;
+    }
+
+    @Override
+    public int hashCode()
+    {
+        // AbstractVector.hashCode looks up every element, which is a binary
+        // search for each. It skips the zeros, so walking only the stored
+        // elements, in index order, gives the same hash code.
+        final no.uib.cipr.matrix.sparse.SparseVector internal =
+            this.getInternalVector();
+        final int[] indices = internal.getRawIndex();
+        final double[] values = internal.getRawData();
+        final int used = internal.getUsed();
+        int result = 7 + internal.size();
+        for (int p = 0; p < used; p++)
+        {
+            final double value = values[p];
+            if (value != 0.0)
+            {
+                // The same formula as AbstractVector.hashCode.
+                result = (47 * result + indices[p]) ^ Double.hashCode(value);
+            }
+            // else - A stored zero, which AbstractVector.hashCode skips.
+        }
         return result;
     }
 

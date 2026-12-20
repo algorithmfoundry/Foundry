@@ -66,6 +66,24 @@ public class ForgetronTest
     }
     
     /**
+     * Test of constructors of class Forgetron.Result.
+     */
+    @Test
+    public void testResultConstructors()
+    {
+        Forgetron.Result<Vector> instance = new Forgetron.Result<Vector>();
+        assertNull(instance.getKernel());
+        assertEquals(0, instance.getErrorCount());
+        assertEquals(0.0, instance.getQ(), 0.0);
+
+        final Kernel<? super Vector> kernel = new LinearKernel();
+        instance = new Forgetron.Result<Vector>(kernel);
+        assertSame(kernel, instance.getKernel());
+        assertEquals(0, instance.getErrorCount());
+        assertEquals(0.0, instance.getQ(), 0.0);
+    }
+
+    /**
      * Test of update method, of class Forgetron.
      */
     @Test

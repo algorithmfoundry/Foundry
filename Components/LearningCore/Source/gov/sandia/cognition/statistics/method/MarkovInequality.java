@@ -24,12 +24,13 @@ import java.util.Collection;
  * distribution-free test that says "what is the probability that ANY
  * random variable can take a magnitude greater than 'a', given samples
  * drawn from the random variable"
- * Pr{abs(X)>=a} <= mean(abs(data))/a.  For example, assume we have data:
+ * {@code Pr{abs(X)>=a} <= mean(abs(data))/a}.  For example, assume we have
+ * data:
  * (3 -1 2) and would like to know what range of values are possible with 95%
  * confidence -> MarkovInequality.computeConfidenceInterval( (3 -1 2), 0.95 )
  * The sample mean of the absolute values is (3+1+2)/3 = 2.
- * 1-0.95 <= 2/a -> a=40.
- * Thus Pr{ -40 <= X <= 40 } >= 0.95
+ * {@code 1-0.95 <= 2/a -> a=40}.
+ * Thus {@code Pr{ -40 <= X <= 40 } >= 0.95}
  *
  * @author Kevin R. Dixon
  * @since  2.0
@@ -63,8 +64,8 @@ public class MarkovInequality
      * Computes the Markov Inequality Bound for the given data at the
      * given confidence level.  Answers the question: what range of values
      * can I expect at least "confidence" percent of the time?
-     * 1-confidence = Pr{abs(a)>=a} <= mean(abs(data))/a ->
-     * Pr{ -a <= X <= a } >= confidence
+     * {@code 1-confidence = Pr{abs(X)>=a} <= mean(abs(data))/a ->}
+     * {@code Pr{ -a <= X <= a } >= confidence}
      * @param data 
      * Values drawn from the underlying distribution
      * @param confidence 
@@ -96,8 +97,8 @@ public class MarkovInequality
      * Computes the Markov Inequality Bound for the given data at the
      * given confidence level.  Answers the question: what range of values
      * can I expect at least "confidence" percent of the time?
-     * 1-confidence = Pr{abs(a)>=a} <= mean(abs(data))/a ->
-     * Pr{ -a <= X <= a } >= confidence
+     * {@code 1-confidence = Pr{abs(X)>=a} <= mean(abs(data))/a ->}
+     * {@code Pr{ -a <= X <= a } >= confidence}
      * 
      * @param sampleMean 
      * Sample mean of the underlying data

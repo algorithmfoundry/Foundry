@@ -163,7 +163,7 @@ public class DefaultWeightedInputOutputPair<InputType, OutputType>
 
     /**
      * Takes two Collections of data and creates a single
-     * ArrayList<WeightedInputOutputPair> out of them.
+     * {@code ArrayList<WeightedInputOutputPair>} out of them.
      *
      * @param   <InputType> The type of the input.
      * @param   <OutputType> The type of the output.
@@ -176,7 +176,8 @@ public class DefaultWeightedInputOutputPair<InputType, OutputType>
      * @param weights
      * Collection of weights, must have the same size as inputs/targets
      * @return
-     * ArrayList<WeightedInputOutputPair> of the same type as the input/output
+     * {@code ArrayList<WeightedInputOutputPair>} of the same type as the
+     * input/output
      * Collections
      */
     public static <InputType, OutputType> ArrayList<DefaultWeightedInputOutputPair<InputType, OutputType>>

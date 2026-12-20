@@ -232,6 +232,23 @@ public class DenseVector
     }
 
     @Override
+    public double dotProduct(
+        final AbstractMTJVector other)
+    {
+        if (other instanceof SparseVector)
+        {
+            // MTJ's dot looks up every element of this vector in the sparse
+            // one. The sparse vector's dot visits only its stored elements,
+            // and skips its unstored ones, as the stored-entries rule says.
+            return other.dotProduct(this);
+        }
+        else
+        {
+            return super.dotProduct(other);
+        }
+    }
+
+    @Override
     public double euclideanDistanceSquared(
         Vector other )
     {

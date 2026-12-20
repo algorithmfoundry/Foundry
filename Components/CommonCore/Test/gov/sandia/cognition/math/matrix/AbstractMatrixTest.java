@@ -17,7 +17,6 @@ package gov.sandia.cognition.math.matrix;
 import gov.sandia.cognition.math.matrix.mtj.DenseMatrix;
 import gov.sandia.cognition.math.matrix.mtj.DenseMatrixFactoryMTJ;
 import gov.sandia.cognition.math.matrix.mtj.SparseMatrixFactoryMTJ;
-import java.util.Random;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -43,7 +42,7 @@ public class AbstractMatrixTest
     protected Matrix createCopy(
         Matrix matrix)
     {
-        if( (new Random()).nextBoolean() )
+        if( RANDOM.nextBoolean() )
         {
             return DenseMatrixFactoryMTJ.INSTANCE.copyMatrix( matrix );
         }

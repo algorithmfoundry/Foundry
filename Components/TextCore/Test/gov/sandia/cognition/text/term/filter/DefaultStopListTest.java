@@ -168,7 +168,22 @@ public class DefaultStopListTest
     @Test
     public void testContains_Term()
     {
-        // Tested by testTermable.
+        DefaultStopList instance = new DefaultStopList();
+
+        for (String word : TEST_WORDS)
+        {
+            assertFalse(instance.contains(new DefaultTerm(word)));
+            assertFalse(instance.contains(new DefaultTerm(word.toUpperCase())));
+        }
+
+        instance.addAll(TEST_WORDS);
+
+        for (String word : TEST_WORDS)
+        {
+            assertTrue(instance.contains(new DefaultTerm(word)));
+            assertTrue(instance.contains(new DefaultTerm(word.toUpperCase())));
+        }
+        assertFalse(instance.contains(new DefaultTerm("not a stop word")));
     }
 
     /**

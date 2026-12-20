@@ -28,7 +28,7 @@ public class MatrixWriterTest extends TestCase
 {
     
     static String FILENAME = "DenseMatrixWriterTest.txt";
-    protected Random random = new Random();
+    protected Random random = new Random(1);
     
     public MatrixWriterTest(String testName)
     {

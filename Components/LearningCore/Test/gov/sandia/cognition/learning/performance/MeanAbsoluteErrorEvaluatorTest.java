@@ -96,6 +96,15 @@ public class MeanAbsoluteErrorEvaluatorTest
      */
     public void testCompute()
     {
-        // Tested by testSummarize.
+        Collection<TargetEstimatePair<Double, Double>> data =
+            new ArrayList<TargetEstimatePair<Double, Double>>();
+        assertEquals(0.0, MeanAbsoluteErrorEvaluator.compute(data), 0.0);
+
+        // The absolute errors are 2, 3, 0 and 0.5.
+        data.add(new DefaultTargetEstimatePair<Double, Double>(1.0, 3.0));
+        data.add(new DefaultTargetEstimatePair<Double, Double>(5.0, 2.0));
+        data.add(new DefaultTargetEstimatePair<Double, Double>(7.0, 7.0));
+        data.add(new DefaultTargetEstimatePair<Double, Double>(10.0, 9.5));
+        assertEquals(5.5 / 4.0, MeanAbsoluteErrorEvaluator.compute(data), 0.0);
     }
 }

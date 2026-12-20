@@ -23,6 +23,8 @@ import java.util.Random;
  */
 public class PermutationTest extends TestCase
 {
+    /** The random number generator for the tests. */
+    protected Random random = new Random(1);
     
     public PermutationTest(String testName)
     {
@@ -56,7 +58,7 @@ public class PermutationTest extends TestCase
         inputs.add(3);
         inputs.add(4);
 
-        long seed = (long) (Math.random() * Long.MAX_VALUE);
+        long seed = this.random.nextLong();
         Random random = new Random(seed);
         Random randomCopy = new Random(seed);
 
@@ -92,7 +94,7 @@ public class PermutationTest extends TestCase
         inputs.add(3);
         inputs.add(4);
         
-        long seed = (long) (Math.random() * Long.MAX_VALUE);
+        long seed = this.random.nextLong();
         Random random = new Random(seed);
         Random randomCopy = new Random(seed);
         
@@ -123,7 +125,7 @@ public class PermutationTest extends TestCase
     public void testCreatePermutation()
     {
         int n = 100;
-        long seed = (long) (Math.random() * Long.MAX_VALUE);
+        long seed = this.random.nextLong();
         Random random = new Random(seed);
         Random randomCopy = new Random(seed);
         
@@ -160,7 +162,7 @@ public class PermutationTest extends TestCase
     {
         int n = 100;
         int k = 90;
-        long seed = (long) (Math.random() * Long.MAX_VALUE);
+        long seed = this.random.nextLong();
         Random random = new Random(seed);
         Random randomCopy = new Random(seed);
         

@@ -73,8 +73,7 @@ public class ImportanceSampling<ObservationType,ParameterType>
     public ImportanceSampling()
     {
         super( null );
-        this.setNumSamples(numSamples);
-        this.numSamples = DEFAULT_NUM_SAMPLES;
+        this.setNumSamples(DEFAULT_NUM_SAMPLES);
     }
 
     @Override

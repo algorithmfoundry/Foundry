@@ -332,14 +332,14 @@ public class ProbabilityMassFunctionUtil
     }
 
     /**
-     * Inverts the discrete CDF, that is p=Pr{x<=X}.
+     * Inverts the discrete CDF, that is {@code p=Pr{x<=X}}.
      * @param <DataType> Type of number from the distribution
      * @param cdf
      * CDF of a discrete distribution.
      * @param p
      * Probability to invert, must be [0,1].
      * @return
-     * Value of x such that p >= CDF(x) and p <= CDF(x_next).
+     * Value of x such that {@code p >= CDF(x)} and {@code p <= CDF(x_next)}.
      */
     public static <DataType extends Number> InputOutputPair<DataType,Double> inverse(
         final CumulativeDistributionFunction<DataType> cdf,
@@ -360,7 +360,7 @@ public class ProbabilityMassFunctionUtil
 
     /**
      * Computes the CDF value for the given PMF for the input.  That is,
-     * the value of P=CDF(input)=sum(PMF(x<=input)).
+     * the value of {@code P=CDF(input)=sum(PMF(x<=input))}.
      * @param input
      * Input to compute the CDF of.
      * @param distribution

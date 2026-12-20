@@ -44,6 +44,7 @@ public class DefaultKernelBinaryCategorizerTest
     /**
      * Test constructors of class DefaultKernelBinaryCategorizer.
      */
+    @Test
     public void testConstructors()
     {
         double bias = KernelBinaryCategorizer.DEFAULT_BIAS;

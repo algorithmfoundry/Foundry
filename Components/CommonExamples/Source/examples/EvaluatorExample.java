@@ -40,7 +40,8 @@ import gov.sandia.cognition.util.AbstractCloneableSerializable;
  * allows the function "foo" to invoke "bar".  Unless we probe the dark
  * bowels of Java's Reflection API, Java does not have a analogous ability.
  * Enter the Evaluator interface.  We know that a parameter to another
- * method of type "Evaluator<InputType,OutputType>" has a method "evaluate"
+ * method of type {@code Evaluator<InputType,OutputType>} has a method
+ * "evaluate"
  * that takes a class of type "InputType" and maps that onto a class of
  * type "OutputType".  Many mathematically oriented objects in the Foundry
  * implement the Evaluator interface.  A quick "Find All Subtypes" found

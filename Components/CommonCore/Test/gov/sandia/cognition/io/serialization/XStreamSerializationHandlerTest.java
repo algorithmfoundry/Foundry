@@ -46,7 +46,7 @@ public class XStreamSerializationHandlerTest
         + "</java.lang.ProcessBuilder>";
 
     /** Random number generator. */
-    protected Random random = new Random();
+    protected Random random = new Random(1);
 
     /**
      * Creates a new test.

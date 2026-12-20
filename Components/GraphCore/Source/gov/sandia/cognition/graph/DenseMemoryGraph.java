@@ -101,9 +101,11 @@ public class DenseMemoryGraph<NodeNameType>
     }
 
     /**
-     * @see IDirectedNodeEdgeGraph#getNodes()
+     * {@inheritDoc}
      *
      * Execution: O(1) time
+     *
+     * @see DirectedNodeEdgeGraph#getNodes()
      */
     @Override
     public Collection<NodeNameType> getNodes()
@@ -112,9 +114,11 @@ public class DenseMemoryGraph<NodeNameType>
     }
 
     /**
-     * @see IDirectedNodeEdgeGraph#numNodes()
+     * {@inheritDoc}
      *
      * Execution: O(1) time
+     *
+     * @see DirectedNodeEdgeGraph#getNumNodes()
      */
     @Override
     public int getNumNodes()
@@ -123,9 +127,11 @@ public class DenseMemoryGraph<NodeNameType>
     }
 
     /**
-     * @see IDirectedNodeEdgeGraph#numEdges()
+     * {@inheritDoc}
      *
      * Execution: O(1) time
+     *
+     * @see DirectedNodeEdgeGraph#getNumEdges()
      */
     @Override
     public int getNumEdges()
@@ -134,9 +140,11 @@ public class DenseMemoryGraph<NodeNameType>
     }
 
     /**
-     * @see IDirectedNodeEdgeGraph#addEdge(Object, Object)
+     * {@inheritDoc}
      *
      * Execution: O(1) time
+     *
+     * @see DirectedNodeEdgeGraph#addEdge(Object, Object)
      */
     @Override
     public void addEdge(NodeNameType left,
@@ -146,9 +154,11 @@ public class DenseMemoryGraph<NodeNameType>
     }
 
     /**
-     * @see IDirectedNodeEdgeGraph#addNode(Object)
+     * {@inheritDoc}
      *
      * Execution: O(1) time
+     *
+     * @see DirectedNodeEdgeGraph#addNode(Object)
      */
     @Override
     public void addNode(NodeNameType node)
@@ -157,9 +167,11 @@ public class DenseMemoryGraph<NodeNameType>
     }
 
     /**
-     * @see IDirectedNodeEdgeGraph#containsNode(Object)
+     * {@inheritDoc}
      *
      * Execution: O(1) time
+     *
+     * @see DirectedNodeEdgeGraph#containsNode(Object)
      */
     @Override
     public boolean containsNode(NodeNameType node)
@@ -168,11 +180,13 @@ public class DenseMemoryGraph<NodeNameType>
     }
 
     /**
-     * @see IDirectedNodeEdgeGraph#getSuccessors(Object)
+     * {@inheritDoc}
      *
      * Execution: O(log m + d) where d is the degree of the input node (d can be
      * O(m) but usually is closer to O(1)) (With a O(m log m) one-time cost
      * after edges are newly added)
+     *
+     * @see DirectedNodeEdgeGraph#getSuccessors(Object)
      */
     @Override
     public Collection<NodeNameType> getSuccessors(NodeNameType node)
@@ -529,7 +543,7 @@ public class DenseMemoryGraph<NodeNameType>
     }
 
     /**
-     * @see gov.sandia.graph.IDirectedNodeEdgeGraph#clear()
+     * @see DirectedNodeEdgeGraph#clear()
      */
     @Override
     public void clear()

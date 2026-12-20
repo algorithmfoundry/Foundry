@@ -419,7 +419,7 @@ public class ChiSquareDistribution
          * @param degreesOfFreedom
          * Number of degrees of freedom in the distribution
          * @return
-         * Pr{ y <= input | degreesOfFreedom }
+         * {@code Pr{ y <= input | degreesOfFreedom }}
          */
         public static double evaluate(
             final double input,
