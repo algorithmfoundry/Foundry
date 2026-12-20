@@ -122,8 +122,8 @@ public class DefaultSemanticNetworkTest
         // See how the network handles getting associations between null
         // labels.
         assertEquals(0.0, net.getAssociation(a, null));
-        assertEquals(0,0, net.getAssociation(null, a));
-        assertEquals(0,0, net.getAssociation(null, null));
+        assertEquals(0.0, net.getAssociation(null, a));
+        assertEquals(0.0, net.getAssociation(null, null));
     }
     
     /**
