@@ -1870,7 +1870,7 @@ public class MatrixCorrectnessTest
         SparseMatrix emptyRows = new SparseMatrix(4, 4);
         emptyRows.setElement(1, 0, 2);
         emptyRows.setElement(3, 1, 2);
-        testIter(emptyRows.getNonZeroValueIterator(), new double[]
+        testIter(emptyRows.iterator(), new double[]
         {
             2, 2
         }, new int[]
