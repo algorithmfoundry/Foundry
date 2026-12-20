@@ -140,7 +140,7 @@ public class PartitionalClusterer<DataType, ClusterType extends Cluster<DataType
 
     /**
      * Tolerance for determining when improvement has been made. The default
-     * value is {@value}.
+     * value is 1e-10.
      */
     protected double tolerance = 1e-10;
 

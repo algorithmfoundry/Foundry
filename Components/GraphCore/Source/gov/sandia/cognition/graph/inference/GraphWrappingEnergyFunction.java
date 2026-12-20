@@ -229,8 +229,7 @@ public class GraphWrappingEnergyFunction<LabelType, NodeNameType>
     }
 
     /**
-     * @see NodeTypeAwareEnergyFunction#setLabel(java.lang.Object,
-     * java.lang.Object)
+     * @see NodeNameAwareEnergyFunction#setLabel(Object, Object)
      */
     @Override
     public void setLabel(NodeNameType node,
@@ -255,8 +254,8 @@ public class GraphWrappingEnergyFunction<LabelType, NodeNameType>
     }
 
     /**
-     * @see NodeTypeAwareEnergyFunction#getBeliefs(java.lang.Object,
-     * gov.sandia.cognition.graph.inference.BeliefPropagation)
+     * @see NodeNameAwareEnergyFunction#getBeliefs(Object,
+     * EnergyFunctionSolver)
      */
     @Override
     public Map<LabelType, Double> getBeliefs(NodeNameType node,
