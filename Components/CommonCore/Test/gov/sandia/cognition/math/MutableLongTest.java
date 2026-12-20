@@ -340,6 +340,64 @@ public class MutableLongTest
     }
 
     @Override
+    public void testScaledPlusEquals()
+    {
+        super.testScaledPlusEquals();
+
+        // The scaled value is truncated before it is added, as in scaledPlus
+        // and plusEquals(other.scale(scaleFactor)).
+        MutableLong instance = new MutableLong(5);
+        MutableLong other = new MutableLong(1);
+        instance.scaledPlusEquals(-0.5, other);
+        assertEquals(5, instance.getValue());
+        assertEquals(new MutableLong(5).scaledPlus(-0.5, other), instance);
+
+        instance.setValue(-5);
+        instance.scaledPlusEquals(0.5, other);
+        assertEquals(-5, instance.getValue());
+
+        // The addition overflows the same way as plusEquals.
+        instance.setValue(Long.MAX_VALUE);
+        instance.scaledPlusEquals(1.0, other);
+        assertEquals(Long.MIN_VALUE, instance.getValue());
+
+        // Values beyond the precision of a double are kept.
+        final long large = (1L << 53) + 1;
+        instance.setValue(large);
+        instance.scaledPlusEquals(0.0, other);
+        assertEquals(large, instance.getValue());
+    }
+
+    @Override
+    public void testScaledMinusEquals()
+    {
+        super.testScaledMinusEquals();
+
+        // The scaled value is truncated before it is subtracted, as in
+        // scaledMinus and minusEquals(other.scale(scaleFactor)).
+        MutableLong instance = new MutableLong(5);
+        MutableLong other = new MutableLong(1);
+        instance.scaledMinusEquals(0.5, other);
+        assertEquals(5, instance.getValue());
+        assertEquals(new MutableLong(5).scaledMinus(0.5, other), instance);
+
+        instance.setValue(-5);
+        instance.scaledMinusEquals(-0.5, other);
+        assertEquals(-5, instance.getValue());
+
+        // The subtraction overflows the same way as minusEquals.
+        instance.setValue(Long.MIN_VALUE);
+        instance.scaledMinusEquals(1.0, other);
+        assertEquals(Long.MAX_VALUE, instance.getValue());
+
+        // Values beyond the precision of a double are kept.
+        final long large = (1L << 53) + 1;
+        instance.setValue(large);
+        instance.scaledMinusEquals(0.0, other);
+        assertEquals(large, instance.getValue());
+    }
+
+    @Override
     public void testPlusEquals()
     {
         long value = 0;
