@@ -233,7 +233,7 @@ public class ConjugateGradientMatrixSolver
         {
             return false;
         }
-        else if ((d != null) && !d.equals(other.x))
+        else if ((d != null) && !d.equals(other.d))
         {
             return false;
         }
