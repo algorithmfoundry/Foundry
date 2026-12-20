@@ -18,6 +18,8 @@ Changes since last release:
   * Learning:
     * DiscreteSamplingUtil now throws IllegalArgumentException for empty proportions or ones without a positive sum.
     * Fixed ProbabilityMassFunctionUtil.sampleSingle ignoring all but the first weight (#87).
+  * Text:
+    * Fixed ParallelLatentDirichletAllocationVectorGibbsSampler failing on counts that are not integers.
 
 Release 4.0.1 (2019-03-05):
   * Common:
