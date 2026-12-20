@@ -219,8 +219,8 @@ public class Forgetron<InputType>
             super(kernel, new LinkedList<DefaultWeightedValue<InputType>>(),
                 0.0);
 
-            this.setErrorCount(errorCount);
-            this.setQ(q);
+            this.setErrorCount(0);
+            this.setQ(0.0);
         }
 
         /**
