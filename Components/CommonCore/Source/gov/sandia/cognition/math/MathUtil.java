@@ -18,6 +18,7 @@ import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationReferences;
 import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.util.ArgumentChecker;
 
 /**
  * The {@code MathUtil} class implements mathematical utility functions.
@@ -341,12 +342,10 @@ public class MathUtil
     public static double logFactorial(
         final int n )
     {
-        if (n < 0)
-        {
-            throw new IllegalArgumentException( "Factorial must be >= 0" );
-        }
-        // Less than 1 is defined to be 1, taking its logarithm yields 0.0
-        else if (n <= 1)
+        ArgumentChecker.assertIsNonNegative("n", n);
+
+        // Both 0! and 1! equal one, so their logarithms are zero.
+        if (n <= 1)
         {
             return 0.0;
         }

@@ -17,6 +17,7 @@ package gov.sandia.cognition.statistics.bayesian;
 import gov.sandia.cognition.learning.algorithm.AbstractAnytimeBatchLearner;
 import gov.sandia.cognition.statistics.DataDistribution;
 import gov.sandia.cognition.statistics.distribution.DefaultDataDistribution;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 import java.util.Collection;
 import java.util.Random;
@@ -103,10 +104,8 @@ public abstract class AbstractMarkovChainMonteCarlo<ObservationType,ParameterTyp
     public void setBurnInIterations(
         final int burnInIterations)
     {
-        if( burnInIterations < 0 )
-        {
-            throw new IllegalArgumentException( "burnInIterations must be >= 0" );
-        }
+        ArgumentChecker.assertIsNonNegative(
+            "burnInIterations", burnInIterations);
         this.burnInIterations = burnInIterations;
     }
 

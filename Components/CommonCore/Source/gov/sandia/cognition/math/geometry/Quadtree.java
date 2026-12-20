@@ -19,6 +19,7 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.util.ArrayList;
@@ -573,12 +574,9 @@ public class Quadtree<DataType extends Vectorizable>
     public void setSplitThreshold(
         final int splitThreshold)
     {
-        if (splitThreshold <= 0)
-        {
-            throw new IllegalArgumentException(
-                "splitThreshold must be positive.");
-        }
-        else if (splitThreshold == this.splitThreshold)
+        ArgumentChecker.assertIsPositive("splitThreshold", splitThreshold);
+
+        if (splitThreshold == this.splitThreshold)
         {
             // Nothing actually changed.
             return;

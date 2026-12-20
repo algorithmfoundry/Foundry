@@ -18,6 +18,7 @@ import gov.sandia.cognition.learning.data.DefaultPartitionedDataset;
 import gov.sandia.cognition.learning.data.PartitionedDataset;
 import gov.sandia.cognition.math.Permutation;
 import gov.sandia.cognition.util.AbstractRandomized;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -152,11 +153,7 @@ public class RandomByTwoFoldCreator<DataType>
     public void setNumSplits(
         final int numSplits)
     {
-        if (numSplits <= 0)
-        {
-            throw new IllegalArgumentException(
-                "numSplits must be positive");
-        }
+        ArgumentChecker.assertIsPositive("numSplits", numSplits);
         this.numSplits = numSplits;
     }
 

@@ -17,6 +17,7 @@ package gov.sandia.cognition.learning.experiment;
 
 import gov.sandia.cognition.learning.data.PartitionedDataset;
 import gov.sandia.cognition.learning.data.RandomizedDataPartitioner;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.ArrayList;
 import java.util.Collection;
 
@@ -108,11 +109,7 @@ public class RandomFoldCreator<DataType>
     public void setNumFolds(
         final int numFolds)
     {
-        if ( numFolds <= 0 )
-        {
-            throw new IllegalArgumentException(
-                "numFolds must be greater than zero.");
-        }
+        ArgumentChecker.assertIsPositive("numFolds", numFolds);
         
         this.numFolds = numFolds;
     }

@@ -24,6 +24,7 @@ import gov.sandia.cognition.statistics.AbstractDistribution;
 import gov.sandia.cognition.statistics.ClosedFormComputableDiscreteDistribution;
 import gov.sandia.cognition.statistics.ProbabilityMassFunction;
 import gov.sandia.cognition.statistics.ProbabilityMassFunctionUtil;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -179,10 +180,7 @@ public class MultivariatePolyaDistribution
     public void setNumTrials(
         final int numTrials)
     {
-        if( numTrials <= 0 )
-        {
-            throw new IllegalArgumentException( "numTrials must be > 0" );
-        }
+        ArgumentChecker.assertIsPositive("numTrials", numTrials);
         this.numTrials = numTrials;
     }
 

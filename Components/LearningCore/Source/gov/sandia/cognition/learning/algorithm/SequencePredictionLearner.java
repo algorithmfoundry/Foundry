@@ -20,6 +20,7 @@ import gov.sandia.cognition.collection.MultiCollection;
 import gov.sandia.cognition.learning.data.DatasetUtil;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.ArrayList;
 import java.util.Collection;
 
@@ -224,11 +225,7 @@ public class SequencePredictionLearner<DataType, LearnedType>
     public void setPredictionHorizon(
         final int predictionHorizon)
     {
-        if (predictionHorizon <= 0)
-        {
-            throw new IllegalArgumentException(
-                "predictionHorizon must be positive");
-        }
+        ArgumentChecker.assertIsPositive("predictionHorizon", predictionHorizon);
         this.predictionHorizon = predictionHorizon;
     }
 

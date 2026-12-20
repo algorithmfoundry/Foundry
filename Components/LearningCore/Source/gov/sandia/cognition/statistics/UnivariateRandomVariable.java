@@ -20,6 +20,7 @@ import gov.sandia.cognition.statistics.distribution.ScalarDataDistribution;
 import gov.sandia.cognition.statistics.method.ConfidenceInterval;
 import gov.sandia.cognition.statistics.method.GaussianConfidence;
 import gov.sandia.cognition.statistics.method.KolmogorovSmirnovConfidence;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Random;
@@ -288,11 +289,7 @@ public class UnivariateRandomVariable
     public void setNumSamples(
         final int numSamples )
     {
-        if( numSamples <= 0 )
-        {
-            throw new IllegalArgumentException(
-                "numSamples must be >= 1" );
-        }
+        ArgumentChecker.assertIsPositive("numSamples", numSamples);
         this.numSamples = numSamples;
     }
 

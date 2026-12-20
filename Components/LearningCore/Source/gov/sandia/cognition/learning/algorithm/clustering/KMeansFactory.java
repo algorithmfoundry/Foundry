@@ -25,6 +25,7 @@ import gov.sandia.cognition.learning.function.distance.EuclideanDistanceMetric;
 import gov.sandia.cognition.math.Semimetric;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.util.AbstractRandomized;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.Random;
 
 /**
@@ -168,10 +169,7 @@ public class KMeansFactory
     public void setNumClusters(
         final int numClusters)
     {
-        if (numClusters <= 0)
-        {
-            throw new IllegalArgumentException("numClusters must be positive.");
-        }
+        ArgumentChecker.assertIsPositive("numClusters", numClusters);
         
         this.numClusters = numClusters;
     }

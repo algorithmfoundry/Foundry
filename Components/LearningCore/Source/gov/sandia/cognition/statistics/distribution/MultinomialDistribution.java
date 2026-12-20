@@ -25,6 +25,7 @@ import gov.sandia.cognition.statistics.ClosedFormComputableDiscreteDistribution;
 import gov.sandia.cognition.statistics.ProbabilityMassFunction;
 import gov.sandia.cognition.statistics.ProbabilityMassFunctionUtil;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 import java.util.AbstractSet;
 import java.util.ArrayList;
@@ -205,10 +206,7 @@ public class MultinomialDistribution
     public void setNumTrials(
         final int numTrials)
     {
-        if( numTrials <= 0 )
-        {
-            throw new IllegalArgumentException( "numTrials must be > 0" );
-        }
+        ArgumentChecker.assertIsPositive("numTrials", numTrials);
         this.numTrials = numTrials;
     }
 
@@ -505,16 +503,10 @@ public class MultinomialDistribution
                 final int numClasses,
                 final int numTrials )
             {
-                if( numClasses <= 0 )
-                {
-                    throw new IllegalArgumentException( "NumClasses <= 0" );
-                }
+                ArgumentChecker.assertIsPositive("numClasses", numClasses);
                 this.numClasses = numClasses;
 
-                if( numTrials < 0 )
-                {
-                    throw new IllegalArgumentException( "numTrials < 0" );
-                }
+                ArgumentChecker.assertIsNonNegative("numTrials", numTrials);
                 this.numTrials = numTrials;
 
                 if( this.numClasses <= 1 )
