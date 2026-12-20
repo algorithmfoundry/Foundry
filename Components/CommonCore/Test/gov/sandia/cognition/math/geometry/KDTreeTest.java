@@ -28,9 +28,11 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Iterator;
+import java.util.LinkedHashSet;
 import java.util.List;
 import junit.framework.TestCase;
 import java.util.Random;
+import java.util.Set;
 
 /**
  * Unit tests for KDTreeTest.
@@ -385,6 +387,98 @@ public class KDTreeTest
         assertSame(tree, tree.findNearest(points.get(0).getFirst(), tree.size(),
             EuclideanDistanceMetric.INSTANCE));
 
+    }
+
+    /**
+     * The search ball touches the split plane at a point in the far subtree,
+     * even though the root is outside the ball.
+     */
+    public void testFindNearestWithinRadiusAcrossSplit()
+    {
+        final KDTree<Vector, Integer, DefaultPair<Vector, Integer>> tree =
+            new KDTree<>();
+        final VectorFactory<?> factory = VectorFactory.getDefault();
+        tree.add(new DefaultPair<>(factory.copyValues(0, 10), 0));
+
+        // Equal x coordinates go left, while the query goes right.
+        final DefaultPair<Vector, Integer> neighbor =
+            new DefaultPair<>(factory.copyValues(0, 0), 1);
+        tree.add(neighbor);
+        final Vector query = factory.copyValues(1, 0);
+        final Collection<DefaultPair<Vector, Integer>> result =
+            tree.findNearestWithinRadius(query, 1.0,
+                EuclideanDistanceMetric.INSTANCE);
+        assertEquals(1, result.size());
+        assertSame(neighbor, CollectionUtil.getFirst(result));
+    }
+
+    /**
+     * Compares findNearestWithinRadius with checking every point. The points
+     * are on a small grid, so many of them are repeated, on a split or exactly
+     * on the boundary.
+     */
+    public void testFindNearestWithinRadiusMatchesExhaustiveSearch()
+    {
+        final EuclideanDistanceMetric metric = EuclideanDistanceMetric.INSTANCE;
+        for (int trial = 0; trial < 100; trial++)
+        {
+            final List<DefaultPair<Vector, Integer>> data = new ArrayList<>();
+            final KDTree<Vector, Integer, DefaultPair<Vector, Integer>> added =
+                new KDTree<>();
+            for (int i = 0; i < 50; i++)
+            {
+                final DefaultPair<Vector, Integer> point = new DefaultPair<>(
+                    this.createGridPoint(), i);
+                data.add(point);
+                added.add(point);
+            }
+            final KDTree<Vector, Integer, DefaultPair<Vector, Integer>> balanced =
+                KDTree.createBalanced(data);
+
+            final Vector query = this.createGridPoint();
+            final double radius = RANDOM.nextInt(5);
+            final Set<Integer> expected = new LinkedHashSet<>();
+            for (final DefaultPair<Vector, Integer> point : data)
+            {
+                if (metric.evaluate(point.getFirst(), query) <= radius)
+                {
+                    expected.add(point.getSecond());
+                }
+            }
+
+            assertEquals(expected, getIndexes(
+                added.findNearestWithinRadius(query, radius, metric)));
+            assertEquals(expected, getIndexes(
+                balanced.findNearestWithinRadius(query, radius, metric)));
+        }
+    }
+
+    /**
+     * Creates a random point on a small grid.
+     *
+     * @return A new random point.
+     */
+    private Vector createGridPoint()
+    {
+        return VectorFactory.getDefault().copyValues(
+            RANDOM.nextInt(10), RANDOM.nextInt(10));
+    }
+
+    /**
+     * Gets the indexes stored with the given points.
+     *
+     * @param points The points to get the indexes of.
+     * @return The set of indexes.
+     */
+    private static Set<Integer> getIndexes(
+        final Collection<DefaultPair<Vector, Integer>> points)
+    {
+        final Set<Integer> result = new LinkedHashSet<>();
+        for (final DefaultPair<Vector, Integer> point : points)
+        {
+            result.add(point.getSecond());
+        }
+        return result;
     }
 
     /**
