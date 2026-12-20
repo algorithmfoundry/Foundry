@@ -49,7 +49,44 @@ public class ProbabilisticLatentSemanticAnalysisTest
     @Test
     public void testConstructors()
     {
+        ProbabilisticLatentSemanticAnalysis instance =
+            new ProbabilisticLatentSemanticAnalysis();
+        assertEquals(ProbabilisticLatentSemanticAnalysis.DEFAULT_REQUESTED_RANK,
+            instance.getRequestedRank());
+        assertEquals(ProbabilisticLatentSemanticAnalysis.DEFAULT_MINIMUM_CHANGE,
+            instance.getMinimumChange(), 0.0);
+        assertEquals(ProbabilisticLatentSemanticAnalysis.DEFAULT_MAX_ITERATIONS,
+            instance.getMaxIterations());
+        assertNotNull(instance.getRandom());
+        assertSame(VectorFactory.getDefault(), instance.getVectorFactory());
+        assertSame(MatrixFactory.getDefault(), instance.getMatrixFactory());
+        assertNull(instance.getResult());
 
+        Random random = new Random(1);
+        instance = new ProbabilisticLatentSemanticAnalysis(random);
+        assertEquals(ProbabilisticLatentSemanticAnalysis.DEFAULT_REQUESTED_RANK,
+            instance.getRequestedRank());
+        assertEquals(ProbabilisticLatentSemanticAnalysis.DEFAULT_MINIMUM_CHANGE,
+            instance.getMinimumChange(), 0.0);
+        assertSame(random, instance.getRandom());
+
+        int requestedRank = 7;
+        instance = new ProbabilisticLatentSemanticAnalysis(requestedRank);
+        assertEquals(requestedRank, instance.getRequestedRank());
+        assertEquals(ProbabilisticLatentSemanticAnalysis.DEFAULT_MINIMUM_CHANGE,
+            instance.getMinimumChange(), 0.0);
+        assertNotNull(instance.getRandom());
+
+        double minimumChange = 0.25;
+        instance = new ProbabilisticLatentSemanticAnalysis(
+            requestedRank, minimumChange, random);
+        assertEquals(requestedRank, instance.getRequestedRank());
+        assertEquals(minimumChange, instance.getMinimumChange(), 0.0);
+        assertEquals(ProbabilisticLatentSemanticAnalysis.DEFAULT_MAX_ITERATIONS,
+            instance.getMaxIterations());
+        assertSame(random, instance.getRandom());
+        assertSame(VectorFactory.getDefault(), instance.getVectorFactory());
+        assertSame(MatrixFactory.getDefault(), instance.getMatrixFactory());
     }
     /**
      * Test of learn method, of class ProbabilisticLatentSemanticAnalysis.

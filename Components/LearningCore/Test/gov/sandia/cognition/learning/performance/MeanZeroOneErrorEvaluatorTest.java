@@ -93,6 +93,15 @@ public class MeanZeroOneErrorEvaluatorTest
      */
     public void testCompute()
     {
-        // Tested by testSummarize.
+        Collection<TargetEstimatePair<String, String>> data =
+            new ArrayList<TargetEstimatePair<String, String>>();
+        assertEquals(0.0, MeanZeroOneErrorEvaluator.compute(data), 0.0);
+
+        // Two of the four pairs differ, counting null as a value.
+        data.add(new DefaultTargetEstimatePair<String, String>("yes", "yes"));
+        data.add(new DefaultTargetEstimatePair<String, String>("yes", "no"));
+        data.add(new DefaultTargetEstimatePair<String, String>(null, "no"));
+        data.add(new DefaultTargetEstimatePair<String, String>(null, null));
+        assertEquals(2.0 / 4.0, MeanZeroOneErrorEvaluator.compute(data), 0.0);
     }
 }

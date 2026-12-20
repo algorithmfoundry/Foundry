@@ -57,16 +57,51 @@ public class ChineseRestaurantProcessTest
      */
     public void testConstructors()
     {
-//        System.out.println( "Constructors" );
-//        // TODO review the generated test code and remove the default call to fail.
-//        fail("The test case is a prototype.");
+        System.out.println( "Constructors" );
+
+        ChineseRestaurantProcess instance = new ChineseRestaurantProcess();
+        assertEquals( ChineseRestaurantProcess.DEFAULT_ALPHA,
+            instance.getAlpha(), 0.0 );
+        assertEquals( ChineseRestaurantProcess.DEFAULT_NUM_CUSTOMERS,
+            instance.getNumCustomers() );
+
+        double alpha = RANDOM.nextDouble() + 1.0;
+        int numCustomers = RANDOM.nextInt( 10 ) + 1;
+        instance = new ChineseRestaurantProcess( alpha, numCustomers );
+        assertEquals( alpha, instance.getAlpha(), 0.0 );
+        assertEquals( numCustomers, instance.getNumCustomers() );
+
+        ChineseRestaurantProcess copy =
+            new ChineseRestaurantProcess( instance );
+        assertNotSame( instance, copy );
+        assertEquals( alpha, copy.getAlpha(), 0.0 );
+        assertEquals( numCustomers, copy.getNumCustomers() );
     }
 
 
     @Override
     public void testProbabilityFunctionConstructors()
     {
-//        throw new UnsupportedOperationException("Not supported yet.");
+        System.out.println( "PMF Constructors" );
+
+        ChineseRestaurantProcess.PMF instance =
+            new ChineseRestaurantProcess.PMF();
+        assertEquals( ChineseRestaurantProcess.DEFAULT_ALPHA,
+            instance.getAlpha(), 0.0 );
+        assertEquals( ChineseRestaurantProcess.DEFAULT_NUM_CUSTOMERS,
+            instance.getNumCustomers() );
+
+        double alpha = RANDOM.nextDouble() + 1.0;
+        int numCustomers = RANDOM.nextInt( 10 ) + 1;
+        instance = new ChineseRestaurantProcess.PMF( alpha, numCustomers );
+        assertEquals( alpha, instance.getAlpha(), 0.0 );
+        assertEquals( numCustomers, instance.getNumCustomers() );
+
+        ChineseRestaurantProcess.PMF copy =
+            new ChineseRestaurantProcess.PMF( instance );
+        assertNotSame( instance, copy );
+        assertEquals( alpha, copy.getAlpha(), 0.0 );
+        assertEquals( numCustomers, copy.getNumCustomers() );
     }
 
     @Override
