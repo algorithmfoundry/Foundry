@@ -476,6 +476,13 @@ repeated, and the principle of least constraint for interfaces and generics.
 - **Return a useful, specific type** when the method creates it
   (`ArrayList`, `LinkedList`), and interface types (`Set`, `Iterable`,
   `List`) for views of internal state.
+- **Consider the caller's declaration.** When a utility creates a collection,
+  prefer the element interface that captures what the method guarantees.
+  For example, an `ArrayList<WeightedTargetEstimatePair<T, E>>` can be
+  assigned directly to a `List<WeightedTargetEstimatePair<T, E>>`. Using
+  `DefaultWeightedTargetEstimatePair` as the element type prevents that
+  assignment. A factory for a specific implementation can return that
+  concrete element type.
 - **General entry point, specific fast path inside.** Accept the general
   type, then check `instanceof` for a cheaper route:
   `CollectionUtil.size(Iterable)` uses `Collection.size()` when it can, and
