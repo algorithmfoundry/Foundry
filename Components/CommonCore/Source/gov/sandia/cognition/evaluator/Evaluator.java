@@ -14,6 +14,10 @@
 
 package gov.sandia.cognition.evaluator;
 
+import gov.sandia.cognition.util.ArgumentChecker;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
 
 /**
  * The {@code Evaluator} interface is a general interface to a function
@@ -27,6 +31,7 @@ package gov.sandia.cognition.evaluator;
  * @since  1.0
  * @see    StatefulEvaluator
  */
+@FunctionalInterface
 public interface Evaluator<InputType, OutputType>
 {
 
@@ -38,5 +43,30 @@ public interface Evaluator<InputType, OutputType>
      */
     OutputType evaluate(
         InputType input );
+
+    /**
+     * Evaluates each input in iteration order. Overrides may process inputs
+     * together but must preserve the results and state changes of successive
+     * calls to {@link #evaluate(Object)} without resetting the evaluator.
+     * The default implementation passes through null elements and stores
+     * the returned references without copying them.
+     *
+     * @param   inputs
+     *      Inputs to evaluate. Must not be null.
+     * @return
+     *      A new list with one output per input, in the same order.
+     * @since   4.1.0
+     */
+    default List<OutputType> evaluateAll(
+        final Collection<? extends InputType> inputs)
+    {
+        ArgumentChecker.assertIsNotNull("inputs", inputs);
+        final ArrayList<OutputType> result = new ArrayList<>(inputs.size());
+        for (final InputType input : inputs)
+        {
+            result.add(this.evaluate(input));
+        }
+        return result;
+    }
 
 }
