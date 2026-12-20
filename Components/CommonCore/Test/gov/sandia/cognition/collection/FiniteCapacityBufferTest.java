@@ -14,9 +14,9 @@
 
 package gov.sandia.cognition.collection;
 
+import java.util.Arrays;
 import java.util.Iterator;
 import java.util.LinkedList;
-import java.util.NoSuchElementException;
 import java.util.Random;
 import junit.framework.TestCase;
 
@@ -252,7 +252,7 @@ public class FiniteCapacityBufferTest
         for( int i = 0; i < (instance.getCapacity() * 2); i++ )
         {
             double v = random.nextDouble();
-            instance.add( v );
+            assertTrue( instance.add( v ) );
             assertTrue( instance.size() <= instance.getCapacity() );
             assertEquals( v, instance.get(instance.size()-1) );
         }
@@ -306,6 +306,24 @@ public class FiniteCapacityBufferTest
             assertTrue( instance.size() <= instance.getCapacity() );
             assertEquals( v, instance.getLast() );
         }
+    }
+
+    /**
+     * Tests eviction from the opposite end when the buffer is full.
+     */
+    public void testEviction()
+    {
+        final FiniteCapacityBuffer<Integer> instance =
+            new FiniteCapacityBuffer<>(3);
+        instance.addFirst(2);
+        instance.addFirst(1);
+        instance.addLast(3);
+        assertEquals(Arrays.asList(1, 2, 3), instance);
+
+        instance.addLast(4);
+        assertEquals(Arrays.asList(2, 3, 4), instance);
+        instance.addFirst(5);
+        assertEquals(Arrays.asList(5, 2, 3), instance);
     }
 
     /**

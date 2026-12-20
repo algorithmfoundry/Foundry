@@ -28,6 +28,11 @@ import java.util.ListIterator;
  * The running times are constant, except for removing in the middle
  * of the list, which may require a relatively expensive copy/shift.
  * This is essentially a circular array-back list.
+ *
+ * As of version 4.1.0, {@code addFirst} and {@code addLast} return {@code void}
+ * to match the List methods added in Java 21. Clients compiled against earlier
+ * versions must be recompiled, and callers that used their boolean results
+ * must be updated.
  * 
  * @param <DataType> Type of data contained in the buffer
  * @author Kevin R. Dixon
@@ -124,13 +129,14 @@ public class FiniteCapacityBuffer<DataType>
      * if necessary
      * @param e
      * DataType to addLast to the buffer
-     * @return true if successful, false if unable to add
+     * @return Always true.
      */
     @Override
     public boolean add(
         DataType e)
     {
-        return this.addLast(e);
+        this.addLast(e);
+        return true;
     }
 
     @Override
@@ -238,13 +244,12 @@ public class FiniteCapacityBuffer<DataType>
     }
 
     /**
-     * Prepend the element to the beginning of the buffer, removing excess
-     * elements if necessary
+     * Prepends the element to the beginning of the buffer, removing the last
+     * element if the buffer is full.
      * @param e
      * DataType to addFirst to the buffer
-     * @return true if successful, false if unable to add
      */
-    public boolean addFirst(
+    public void addFirst(
         DataType e)
     {
 
@@ -259,17 +264,15 @@ public class FiniteCapacityBuffer<DataType>
         this.head = this.convert(-1);
         this.data[this.head] = e;
         this.size++;
-        return true;
     }
 
     /**
-     * Appends the element to the end of the buffer, removing excess elements
-     * if necessary
+     * Appends the element to the end of the buffer, removing the first element
+     * if the buffer is full.
      * @param e
      * DataType to add to the buffer
-     * @return true if successful, false if unable to add
      */
-    public boolean addLast(
+    public void addLast(
         DataType e)
     {
         // Ensure we've got at least one free slot
@@ -282,7 +285,6 @@ public class FiniteCapacityBuffer<DataType>
         final int tail = this.convert(this.size);
         this.data[tail] = e;
         this.size++;
-        return true;
     }
 
     /**
