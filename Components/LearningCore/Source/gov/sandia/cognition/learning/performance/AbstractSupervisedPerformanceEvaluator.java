@@ -18,11 +18,9 @@ package gov.sandia.cognition.learning.performance;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.learning.data.DatasetUtil;
-import gov.sandia.cognition.learning.data.DefaultWeightedTargetEstimatePair;
 import gov.sandia.cognition.learning.data.TargetEstimatePair;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import gov.sandia.cognition.util.Summarizer;
-import java.util.ArrayList;
 import java.util.Collection;
 
 /**
@@ -65,22 +63,8 @@ public abstract class AbstractSupervisedPerformanceEvaluator<InputType, TargetTy
         final Evaluator<? super InputType, ? extends EstimateType> evaluator,
         final Collection<? extends InputOutputPair<? extends InputType, TargetType>> data )
     {
-        // Use the given evaluator to compute the Target-Estimate pairs for
-        // the given data.
-        final ArrayList<TargetEstimatePair<TargetType, EstimateType>> pairs =
-            new ArrayList<TargetEstimatePair<TargetType, EstimateType>>( data.size() );
-
-        for (InputOutputPair<? extends InputType, TargetType> example : data)
-        {
-            final InputType input = example.getInput();
-            final TargetType target = example.getOutput();
-            final EstimateType estimate = evaluator.evaluate( input );
-            final double weight = DatasetUtil.getWeight(example);
-            pairs.add(DefaultWeightedTargetEstimatePair.create(target, estimate, weight));
-        }
-
-        // Evaluate the performance of the pairs.
-        return this.evaluatePerformance( pairs );
+        return this.evaluatePerformance(
+            DatasetUtil.createTargetEstimatePairs(data, evaluator));
     }
 
     public ResultType summarize(

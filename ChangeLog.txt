@@ -19,6 +19,8 @@ Changes since last release:
     * Added ArrayUtil.countNonZeros, gallopingSearch and createRange.
     * Fixed MutableInteger and MutableLong scaledPlusEquals and scaledMinusEquals not matching scaledPlus and scaledMinus.
   * Learning:
+    * Added DatasetUtil.transformInputs, transformOutputs, transformInputsAndOutputs and weighted versions.
+    * Added DatasetUtil.createTargetEstimatePairs for model predictions.
     * DiscreteSamplingUtil now throws IllegalArgumentException for empty proportions or ones without a positive sum.
     * Fixed ProbabilityMassFunctionUtil.sampleSingle ignoring all but the first weight (#87).
     * Fixed equals in the conjugate gradient matrix solvers comparing the search direction with the solution.

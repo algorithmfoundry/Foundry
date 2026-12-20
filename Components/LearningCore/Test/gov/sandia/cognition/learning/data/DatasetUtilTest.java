@@ -14,10 +14,13 @@
 
 package gov.sandia.cognition.learning.data;
 
+import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.math.matrix.DimensionalityMismatchException;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Vector;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
 import gov.sandia.cognition.util.DefaultPair;
 import java.util.Collection;
 import java.util.LinkedList;
@@ -31,6 +34,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  *
@@ -561,4 +565,171 @@ public class DatasetUtilTest
 
         assertEquals(0.0, DatasetUtil.sumWeights(data), 2.7);
     }
+
+    /** Tests distinct target and estimate types and mixed weights. */
+    public void testCreateTargetEstimatePairs()
+    {
+        final Object target = new Object();
+        final List<InputOutputPair<String, Object>> data = Arrays.asList(
+            DefaultInputOutputPair.create("abc", target),
+            DefaultWeightedInputOutputPair.create("", null, 0.25));
+        final List<WeightedTargetEstimatePair<Object, Integer>> pairs =
+            DatasetUtil.createTargetEstimatePairs(data, String::length);
+        assertEquals(2, pairs.size());
+        assertSame(target, pairs.get(0).getTarget());
+        assertEquals(Integer.valueOf(3), pairs.get(0).getEstimate());
+        assertEquals(1.0, pairs.get(0).getWeight(), 0.0);
+        assertNull(pairs.get(1).getTarget());
+        assertEquals(Integer.valueOf(0), pairs.get(1).getEstimate());
+        assertEquals(0.25, pairs.get(1).getWeight(), 0.0);
+        assertTrue(DatasetUtil.createTargetEstimatePairs(
+            Collections.emptyList(), String::length).isEmpty());
+    }
+
+    /** Tests input conversion with an unchanged label. */
+    public void testTransformInputs()
+    {
+        final Object label = new Object();
+        final InputOutputPair<String, Object> original =
+            DefaultWeightedInputOutputPair.create("abc", label, 1.0);
+        final InputOutputPair<Integer, Object> pair =
+            DatasetUtil.transformInputs(Collections.singleton(original),
+                String::length).get(0);
+        assertNotSame(original, pair);
+        assertSame(label, pair.getOutput());
+        assertEquals(Integer.valueOf(3), pair.getInput());
+        assertTrue(pair instanceof WeightedInputOutputPair);
+        assertEquals("abc", original.getInput());
+    }
+
+    /** Tests output conversion with an unchanged input. */
+    public void testTransformOutputs()
+    {
+        final Object input = new Object();
+        final InputOutputPair<Object, Integer> pair =
+            DatasetUtil.transformOutputs(Collections.singleton(
+                DefaultInputOutputPair.create(input, "ab")),
+                String::length).get(0);
+        assertSame(input, pair.getInput());
+        assertEquals(Integer.valueOf(2), pair.getOutput());
+        assertFalse(pair instanceof WeightedInputOutputPair);
+    }
+
+    /** Checks evaluation order and mixed weights. */
+    public void testTransformInputsAndOutputs()
+    {
+        final List<InputOutputPair<String, String>> data = Arrays.asList(
+            DefaultInputOutputPair.create("a", "b"),
+            DefaultWeightedInputOutputPair.create("c", "d", 0.0));
+        final StringBuilder history = new StringBuilder();
+        final Evaluator<String, String> record = (
+            final String value) -> history.append(value).toString();
+        final List<InputOutputPair<String, String>> pairs =
+            DatasetUtil.transformInputsAndOutputs(data, record, record);
+        assertEquals(2, pairs.size());
+        assertEquals("a", pairs.get(0).getInput());
+        assertEquals("ab", pairs.get(0).getOutput());
+        assertEquals("abc", pairs.get(1).getInput());
+        assertEquals("abcd", pairs.get(1).getOutput());
+        assertFalse(pairs.get(0) instanceof WeightedInputOutputPair);
+        assertEquals(0.0, DatasetUtil.getWeight(pairs.get(1)), 0.0);
+        assertTrue(DatasetUtil.transformInputsAndOutputs(
+            Collections.emptyList(), record, record).isEmpty());
+    }
+
+    /** Checks required arguments even when there are no examples. */
+    public void testMissingEvaluatorsAndData()
+    {
+        final List<InputOutputPair<String, String>> data =
+            Collections.emptyList();
+        final Evaluator<String, Integer> length = String::length;
+        assertThrows(IllegalArgumentException.class, () ->
+            DatasetUtil.createTargetEstimatePairs(null, length));
+        assertThrows(IllegalArgumentException.class, () ->
+            DatasetUtil.createTargetEstimatePairs(data, null));
+        assertThrows(IllegalArgumentException.class, () ->
+            DatasetUtil.transformInputs(null, length));
+        assertThrows(IllegalArgumentException.class, () ->
+            DatasetUtil.transformInputs(data, null));
+        assertThrows(IllegalArgumentException.class, () ->
+            DatasetUtil.transformOutputs(null, length));
+        assertThrows(IllegalArgumentException.class, () ->
+            DatasetUtil.transformOutputs(data, null));
+        assertThrows(IllegalArgumentException.class, () ->
+            DatasetUtil.transformInputsAndOutputs(null, length, length));
+        assertThrows(IllegalArgumentException.class, () ->
+            DatasetUtil.transformInputsAndOutputs(data, null, length));
+        assertThrows(IllegalArgumentException.class, () ->
+            DatasetUtil.transformInputsAndOutputs(data, length, null));
+        assertThrows(IllegalArgumentException.class, () ->
+            DatasetUtil.transformWeightedInputs(null, length));
+        assertThrows(IllegalArgumentException.class, () ->
+            DatasetUtil.transformWeightedInputs(data, null));
+        assertThrows(IllegalArgumentException.class, () ->
+            DatasetUtil.transformWeightedOutputs(null, length));
+        assertThrows(IllegalArgumentException.class, () ->
+            DatasetUtil.transformWeightedOutputs(data, null));
+        assertThrows(IllegalArgumentException.class, () ->
+            DatasetUtil.transformWeightedInputsAndOutputs(
+                null, length, length));
+        assertThrows(IllegalArgumentException.class, () ->
+            DatasetUtil.transformWeightedInputsAndOutputs(
+                data, null, length));
+        assertThrows(IllegalArgumentException.class, () ->
+            DatasetUtil.transformWeightedInputsAndOutputs(
+                data, length, null));
+    }
+
+    /** Checks the typed result and implicit unit weight. */
+    public void testTransformWeightedInputs()
+    {
+        final Object label = new Object();
+        final List<WeightedInputOutputPair<Integer, Object>> pairs =
+            DatasetUtil.transformWeightedInputs(Collections.singleton(
+                DefaultInputOutputPair.create("abc", label)), String::length);
+        assertEquals(Integer.valueOf(3), pairs.get(0).getInput());
+        assertSame(label, pairs.get(0).getOutput());
+        assertEquals(1.0, pairs.get(0).getWeight(), 0.0);
+    }
+
+    /** Checks that an explicit weight survives output conversion. */
+    public void testTransformWeightedOutputs()
+    {
+        final Object input = new Object();
+        final WeightedInputOutputPair<Object, Integer> pair =
+            DatasetUtil.transformWeightedOutputs(Collections.singleton(
+                DefaultWeightedInputOutputPair.create(input, "ab", 0.25)),
+                String::length).get(0);
+        assertSame(input, pair.getInput());
+        assertEquals(Integer.valueOf(2), pair.getOutput());
+        assertEquals(0.25, pair.getWeight(), 0.0);
+    }
+
+    /** Checks mixed examples through both result types. */
+    public void testTransformWeightedInputsAndOutputs()
+    {
+        final List<InputOutputPair<String, String>> data = Arrays.asList(
+            DefaultInputOutputPair.create("a", "bc"),
+            DefaultWeightedInputOutputPair.create("def", "", 0.0));
+        final List<WeightedInputOutputPair<Integer, Integer>> pairs =
+            DatasetUtil.transformWeightedInputsAndOutputs(
+                data, String::length, String::length);
+        assertEquals(2, pairs.size());
+        assertEquals(1.0, pairs.get(0).getWeight(), 0.0);
+        assertEquals(0.0, pairs.get(1).getWeight(), 0.0);
+
+        final List<InputOutputPair<Integer, Integer>> general =
+            DatasetUtil.transformInputsAndOutputs(
+                data, String::length, String::length);
+        assertFalse(general.get(0) instanceof WeightedInputOutputPair);
+        assertTrue(general.get(1) instanceof WeightedInputOutputPair);
+        for (int i = 0; i < pairs.size(); i++)
+        {
+            assertEquals(general.get(i).getInput(), pairs.get(i).getInput());
+            assertEquals(general.get(i).getOutput(), pairs.get(i).getOutput());
+            assertEquals(DatasetUtil.getWeight(general.get(i)),
+                pairs.get(i).getWeight(), 0.0);
+        }
+    }
+
 }

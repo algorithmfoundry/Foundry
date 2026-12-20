@@ -16,6 +16,8 @@ package gov.sandia.cognition.learning.data;
 
 import gov.sandia.cognition.collection.DefaultMultiCollection;
 import gov.sandia.cognition.collection.MultiCollection;
+import gov.sandia.cognition.evaluator.Evaluator;
+import gov.sandia.cognition.evaluator.IdentityEvaluator;
 import gov.sandia.cognition.math.matrix.DimensionalityMismatchException;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Matrix;
@@ -25,6 +27,7 @@ import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.math.matrix.mtj.SparseMatrixFactoryMTJ;
 import gov.sandia.cognition.statistics.DataDistribution;
 import gov.sandia.cognition.statistics.distribution.DefaultDataDistribution;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.DefaultPair;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -812,6 +815,238 @@ public class DatasetUtil
         for (InputOutputPair<?, ?> example : data)
         {
             result += getWeight(example);
+        }
+        return result;
+    }
+
+    /**
+     * Evaluates each example in order and pairs its target with the estimate.
+     * Targets and estimates are retained by reference.
+     *
+     * @param   <InputType> The input type.
+     * @param   <TargetType> The target type.
+     * @param   <EstimateType> The prediction type.
+     * @param   data
+     *      Examples to evaluate. Must not be null.
+     * @param   evaluator
+     *      Predictor to apply to each input. Must not be null.
+     * @return
+     *      New pairs with the original weights or 1.0 for unweighted data.
+     * @since   4.1.0
+     */
+    public static <InputType, TargetType, EstimateType>
+        ArrayList<WeightedTargetEstimatePair<TargetType, EstimateType>> createTargetEstimatePairs(
+            final Collection<? extends InputOutputPair<? extends InputType, ? extends TargetType>> data,
+            final Evaluator<? super InputType, ? extends EstimateType> evaluator)
+    {
+        ArgumentChecker.assertIsNotNull("data", data);
+        ArgumentChecker.assertIsNotNull("evaluator", evaluator);
+        final ArrayList<WeightedTargetEstimatePair<TargetType, EstimateType>> result =
+            new ArrayList<>(data.size());
+        // COULD DO: Pass the inputs through evaluator.evaluateAll in chunks of
+        // bounded size, once an evaluator gains from a batch override.
+        // Evaluating the whole dataset at once would copy every input and
+        // estimate into intermediate lists.
+        for (final InputOutputPair<? extends InputType, ? extends TargetType> example
+            : data)
+        {
+            final TargetType target = example.getOutput();
+            final EstimateType estimate =
+                evaluator.evaluate(example.getInput());
+            result.add(DefaultWeightedTargetEstimatePair.create(
+                target, estimate, getWeight(example)));
+        }
+        return result;
+    }
+
+    /**
+     * Transforms the inputs in iteration order.
+     * The outputs are retained by reference.
+     *
+     * @param   <InputType> The input type.
+     * @param   <OutputType> The output type.
+     * @param   <NewInputType> The new input type.
+     * @param   data
+     *      Examples to transform. Must not be null.
+     * @param   inputEvaluator
+     *      Maps each input. Must not be null.
+     * @return
+     *      New pairs preserving weighted status and any example weights.
+     * @since   4.1.0
+     */
+    public static <InputType, OutputType, NewInputType>
+        ArrayList<InputOutputPair<NewInputType, OutputType>> transformInputs(
+            final Collection<? extends InputOutputPair<? extends InputType, ? extends OutputType>> data,
+            final Evaluator<? super InputType, ? extends NewInputType> inputEvaluator)
+    {
+        return transformInputsAndOutputs(data,
+            inputEvaluator, IdentityEvaluator.create());
+    }
+
+    /**
+     * Transforms the outputs in iteration order.
+     * The inputs are retained by reference.
+     *
+     * @param   <InputType> The input type.
+     * @param   <OutputType> The output type.
+     * @param   <NewOutputType> The new output type.
+     * @param   data
+     *      Examples to transform. Must not be null.
+     * @param   outputEvaluator
+     *      Maps each output. Must not be null.
+     * @return
+     *      New pairs preserving weighted status and any example weights.
+     * @since   4.1.0
+     */
+    public static <InputType, OutputType, NewOutputType>
+        ArrayList<InputOutputPair<InputType, NewOutputType>> transformOutputs(
+            final Collection<? extends InputOutputPair<? extends InputType, ? extends OutputType>> data,
+            final Evaluator<? super OutputType, ? extends NewOutputType> outputEvaluator)
+    {
+        return transformInputsAndOutputs(data,
+            IdentityEvaluator.create(), outputEvaluator);
+    }
+
+    /**
+     * Transforms each input and then its output in iteration order.
+     * Both evaluators run once per example.
+     *
+     * @param   <InputType> The input type.
+     * @param   <OutputType> The output type.
+     * @param   <NewInputType> The new input type.
+     * @param   <NewOutputType> The new output type.
+     * @param   data
+     *      Examples to transform. Must not be null.
+     * @param   inputEvaluator
+     *      Maps each input. Must not be null.
+     * @param   outputEvaluator
+     *      Maps each output. Must not be null.
+     * @return
+     *      New pairs preserving weighted status and any example weights.
+     * @since   4.1.0
+     */
+    public static <InputType, OutputType, NewInputType, NewOutputType>
+        ArrayList<InputOutputPair<NewInputType, NewOutputType>> transformInputsAndOutputs(
+            final Collection<? extends InputOutputPair<? extends InputType, ? extends OutputType>> data,
+            final Evaluator<? super InputType, ? extends NewInputType> inputEvaluator,
+            final Evaluator<? super OutputType, ? extends NewOutputType> outputEvaluator)
+    {
+        ArgumentChecker.assertIsNotNull("data", data);
+        ArgumentChecker.assertIsNotNull("inputEvaluator", inputEvaluator);
+        ArgumentChecker.assertIsNotNull("outputEvaluator", outputEvaluator);
+        final ArrayList<InputOutputPair<NewInputType, NewOutputType>> result =
+            new ArrayList<>(data.size());
+        for (final InputOutputPair<? extends InputType, ? extends OutputType> example
+            : data)
+        {
+            final NewInputType input =
+                inputEvaluator.evaluate(example.getInput());
+            final NewOutputType output =
+                outputEvaluator.evaluate(example.getOutput());
+            if (example instanceof WeightedInputOutputPair<?, ?>)
+            {
+                // Preserve explicit weights, even a weight of one.
+                result.add(DefaultWeightedInputOutputPair.create(
+                    input, output, getWeight(example)));
+            }
+            else
+            {
+                // Keep unweighted examples unweighted.
+                result.add(DefaultInputOutputPair.create(input, output));
+            }
+        }
+        return result;
+    }
+
+    /**
+     * Transforms the inputs in iteration order.
+     * The outputs are retained by reference.
+     *
+     * @param   <InputType> The input type.
+     * @param   <OutputType> The output type.
+     * @param   <NewInputType> The new input type.
+     * @param   data
+     *      Examples to transform. Must not be null.
+     * @param   inputEvaluator
+     *      Maps each input. Must not be null.
+     * @return
+     *      New weighted pairs with the original weights or 1.0 for
+     *      unweighted examples.
+     * @since   4.1.0
+     */
+    public static <InputType, OutputType, NewInputType>
+        ArrayList<WeightedInputOutputPair<NewInputType, OutputType>> transformWeightedInputs(
+            final Collection<? extends InputOutputPair<? extends InputType, ? extends OutputType>> data,
+            final Evaluator<? super InputType, ? extends NewInputType> inputEvaluator)
+    {
+        return transformWeightedInputsAndOutputs(data,
+            inputEvaluator, IdentityEvaluator.create());
+    }
+
+    /**
+     * Transforms the outputs in iteration order.
+     * The inputs are retained by reference.
+     *
+     * @param   <InputType> The input type.
+     * @param   <OutputType> The output type.
+     * @param   <NewOutputType> The new output type.
+     * @param   data
+     *      Examples to transform. Must not be null.
+     * @param   outputEvaluator
+     *      Maps each output. Must not be null.
+     * @return
+     *      New weighted pairs with the original weights or 1.0 for
+     *      unweighted examples.
+     * @since   4.1.0
+     */
+    public static <InputType, OutputType, NewOutputType>
+        ArrayList<WeightedInputOutputPair<InputType, NewOutputType>> transformWeightedOutputs(
+            final Collection<? extends InputOutputPair<? extends InputType, ? extends OutputType>> data,
+            final Evaluator<? super OutputType, ? extends NewOutputType> outputEvaluator)
+    {
+        return transformWeightedInputsAndOutputs(data,
+            IdentityEvaluator.create(), outputEvaluator);
+    }
+
+    /**
+     * Transforms each input and then its output in iteration order.
+     * Both evaluators run once per example.
+     *
+     * @param   <InputType> The input type.
+     * @param   <OutputType> The output type.
+     * @param   <NewInputType> The new input type.
+     * @param   <NewOutputType> The new output type.
+     * @param   data
+     *      Examples to transform. Must not be null.
+     * @param   inputEvaluator
+     *      Maps each input. Must not be null.
+     * @param   outputEvaluator
+     *      Maps each output. Must not be null.
+     * @return
+     *      New weighted pairs with the original weights or 1.0 for
+     *      unweighted examples.
+     * @since   4.1.0
+     */
+    public static <InputType, OutputType, NewInputType, NewOutputType>
+        ArrayList<WeightedInputOutputPair<NewInputType, NewOutputType>> transformWeightedInputsAndOutputs(
+            final Collection<? extends InputOutputPair<? extends InputType, ? extends OutputType>> data,
+            final Evaluator<? super InputType, ? extends NewInputType> inputEvaluator,
+            final Evaluator<? super OutputType, ? extends NewOutputType> outputEvaluator)
+    {
+        ArgumentChecker.assertIsNotNull("data", data);
+        ArgumentChecker.assertIsNotNull("inputEvaluator", inputEvaluator);
+        ArgumentChecker.assertIsNotNull("outputEvaluator", outputEvaluator);
+        final ArrayList<WeightedInputOutputPair<NewInputType, NewOutputType>> result =
+            new ArrayList<>(data.size());
+        for (final InputOutputPair<? extends InputType, ? extends OutputType> example
+            : data)
+        {
+            final NewInputType input =
+                inputEvaluator.evaluate(example.getInput());
+            final NewOutputType output =
+                outputEvaluator.evaluate(example.getOutput());
+            result.add(DefaultWeightedInputOutputPair.create(
+                input, output, getWeight(example)));
         }
         return result;
     }
