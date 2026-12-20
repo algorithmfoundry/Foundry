@@ -64,14 +64,6 @@ public class AbstractAnytimeBatchLearnerTest
     }
 
     /**
-     * Test of getLearned method, of class gov.sandia.cognition.learning.AbstractAnytimeBatchLearner.
-     */
-    public void testGetLearned()
-    {
-    // Tested by testLearn.
-    }
-
-    /**
      * Test of stop method, of class gov.sandia.cognition.learning.AbstractAnytimeBatchLearner.
      */
     public void testStop()
