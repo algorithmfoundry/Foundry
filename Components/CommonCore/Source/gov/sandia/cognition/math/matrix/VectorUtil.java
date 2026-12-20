@@ -14,6 +14,9 @@
 
 package gov.sandia.cognition.math.matrix;
 
+import gov.sandia.cognition.util.ArgumentChecker;
+import java.util.Iterator;
+
 /**
  * Utility methods for dealing with vectors.
  *
@@ -257,4 +260,37 @@ public class VectorUtil
         }
     }
     
+    /**
+     * Finds the next entry in the iterator that is non-zero or null if it
+     * runs out of elements in the iterator. Note that {@code -0.0} is treated
+     * as zero and {@code NaN} is treated as non-zero.
+     *
+     * @param   iterator
+     *      The iterator to find the next non-zero entry in. Must not be null.
+     * @return
+     *      The entry for the next non-zero value in the given iterator, or null
+     *      if there is no such entry.
+     * @since   4.1.0
+     */
+    public static VectorEntry nextNonZeroOrNull(
+        final Iterator<VectorEntry> iterator)
+    {
+        ArgumentChecker.assertIsNotNull("iterator", iterator);
+
+        // Go through the iterator to find the match.
+        while (iterator.hasNext())
+        {
+            // Get the next element and see if it is a non-zero.
+            final VectorEntry next = iterator.next();
+            if (next.getValue() != 0.0)
+            {
+                // Not a zero, so found what we were looking for.
+                return next;
+            }
+        }
+
+        // Didn't find any remaining non-zero entries.
+        return null;
+    }
+
 }
