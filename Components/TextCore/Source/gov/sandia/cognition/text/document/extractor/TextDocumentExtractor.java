@@ -22,6 +22,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.net.URI;
 import java.net.URLConnection;
+import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -85,7 +86,8 @@ public class TextDocumentExtractor
         // We are going to read the body from the connection.
         final StringBuffer body = new StringBuffer();
         final BufferedReader reader = new BufferedReader(
-            new InputStreamReader(connection.getInputStream()));
+            new InputStreamReader(connection.getInputStream(),
+                StandardCharsets.UTF_8));
         try
         {
             String s = null;

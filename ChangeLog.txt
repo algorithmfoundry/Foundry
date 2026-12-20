@@ -4,6 +4,7 @@ Changes since last release:
   * General:
     * Removed historical code review annotations from types; kept the annotation definitions for compatibility.
     * Added the Graph component to the combined cognitive-foundry jar.
+    * XML, CSV and stop list files are now read and written as UTF-8, matching Java 18's default, rather than the platform encoding.
   * Common:
     * Upgraded XStream to 1.4.21. XML reading now allows only Foundry, MTJ and standard Java types by default.
     * On Java 17 and later, XStream needs --add-opens for java.base/java.util and java.base/java.lang.

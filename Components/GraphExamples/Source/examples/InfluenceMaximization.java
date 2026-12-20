@@ -24,9 +24,12 @@ import gov.sandia.cognition.graph.inference.SumProductDirectedPropagation;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
-import java.io.FileReader;
-import java.io.FileWriter;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -145,7 +148,8 @@ public class InfluenceMaximization
     {
         Map<String, Double> nodeInfluenceMap = new HashMap<>();
         try (BufferedReader reader
-            = new BufferedReader(new FileReader(filename)))
+            = new BufferedReader(new InputStreamReader(
+                new FileInputStream(filename), StandardCharsets.UTF_8)))
         {
             String line = reader.readLine();
             while (line != null)
@@ -309,8 +313,9 @@ public class InfluenceMaximization
         // that the best influence is found by grouping the influencers into
         // one community.  This is likely due to the very odd nature of this
         // very simple and contrived input graph.
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(new File(
-            a.outputFilename))))
+        try (BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(
+            new FileOutputStream(new File(a.outputFilename)),
+            StandardCharsets.UTF_8)))
         {
             for (NodeMarginalInfluence ui : seeds)
             {

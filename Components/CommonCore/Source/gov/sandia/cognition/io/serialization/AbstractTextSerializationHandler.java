@@ -21,6 +21,7 @@ import java.io.OutputStream;
 import java.io.OutputStreamWriter;
 import java.io.StringReader;
 import java.io.StringWriter;
+import java.nio.charset.StandardCharsets;
 
 /**
  * An abstract implementation of the {@code TextSerializationHandler} interface.
@@ -50,7 +51,8 @@ public abstract class AbstractTextSerializationHandler<SerializedType>
         final SerializedType object)
         throws IOException
     {
-        final OutputStreamWriter writer = new OutputStreamWriter(stream);
+        final OutputStreamWriter writer = new OutputStreamWriter(stream,
+            StandardCharsets.UTF_8);
         this.writeObject(writer, object);
         writer.flush();
         // We don't close the writer since it would close the underlying stream.
@@ -60,7 +62,8 @@ public abstract class AbstractTextSerializationHandler<SerializedType>
         final InputStream stream)
         throws IOException, ClassNotFoundException
     {
-        final InputStreamReader reader = new InputStreamReader(stream);
+        final InputStreamReader reader = new InputStreamReader(stream,
+            StandardCharsets.UTF_8);
         final Object result = this.readObject(reader);
         // We don't close the reader since it would close the underlying stream.
         

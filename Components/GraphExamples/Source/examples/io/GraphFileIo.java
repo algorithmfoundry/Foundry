@@ -22,10 +22,12 @@ import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
-import java.io.FileWriter;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
 import java.io.Reader;
+import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
@@ -72,7 +74,7 @@ public class GraphFileIo
             = new WeightedDenseMemoryGraph<>();
 
         try (BufferedReader br = new BufferedReader(new InputStreamReader(
-            new FileInputStream(filename))))
+            new FileInputStream(filename), StandardCharsets.UTF_8)))
         {
             String line;
             while ((line = br.readLine()) != null)
@@ -240,7 +242,7 @@ public class GraphFileIo
         try
         {
             return readDotFile(new InputStreamReader(new FileInputStream(
-                filename)), nodeAttrs, edgeAttrs);
+                filename), StandardCharsets.UTF_8), nodeAttrs, edgeAttrs);
         }
         catch (FileNotFoundException fnfe)
         {
@@ -562,7 +564,8 @@ public class GraphFileIo
         Map<String, Map<String, String>> nodeAttrs,
         Map<String, Map<String, String>> edgeAttrs)
     {
-        try (BufferedWriter bw = new BufferedWriter(new FileWriter(filename)))
+        try (BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(
+            new FileOutputStream(filename), StandardCharsets.UTF_8)))
         {
             bw.write("digraph agraph {\n");
             for (int i = 0; i < graph.getNumNodes(); ++i)

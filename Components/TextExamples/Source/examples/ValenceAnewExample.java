@@ -4,8 +4,10 @@ package examples;
 import gov.sandia.cognition.text.algorithm.ValenceSpreader;
 import java.io.BufferedReader;
 import java.io.File;
-import java.io.FileReader;
+import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -83,7 +85,8 @@ public class ValenceAnewExample
         Map<String, AnewData> ret = new HashMap<String, AnewData>();
         try
         {
-            BufferedReader br = new BufferedReader(new FileReader(filename));
+            BufferedReader br = new BufferedReader(new InputStreamReader(
+                new FileInputStream(filename), StandardCharsets.UTF_8));
             String line = null;
             boolean firstline = true;
             while ((line = br.readLine()) != null)
@@ -134,7 +137,8 @@ public class ValenceAnewExample
         Map<String, Double> termFrequency = new HashMap<String, Double>();
         try
         {
-            BufferedReader br = new BufferedReader(new FileReader(filename));
+            BufferedReader br = new BufferedReader(new InputStreamReader(
+                new FileInputStream(filename), StandardCharsets.UTF_8));
             String line = null;
             while ((line = br.readLine()) != null)
             {
