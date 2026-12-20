@@ -13,7 +13,6 @@ import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.learning.algorithm.baseline.ConstantLearner;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import gov.sandia.cognition.util.Pair;
-import java.util.ArrayList;
 import java.util.Collection;
 
 /**
@@ -103,12 +102,8 @@ public class CompositeBatchLearnerPair<InputType, IntermediateType, OutputType>
             firstResult = this.getFirstLearner().learn(data);
 
         // Now transform the input data using the first evaluator.
-        final ArrayList<IntermediateType> transformedData =
-            new ArrayList<IntermediateType>(data.size());
-        for (InputType input : data)
-        {
-            transformedData.add(firstResult.evaluate(input));
-        }
+        final Collection<? extends IntermediateType> transformedData =
+            firstResult.evaluateAll(data);
 
         // Now take the transformed data and train the second learner on it.
         final Evaluator<? super IntermediateType, ? extends OutputType>

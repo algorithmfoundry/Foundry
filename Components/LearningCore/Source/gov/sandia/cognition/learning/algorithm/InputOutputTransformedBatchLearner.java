@@ -14,10 +14,7 @@ import gov.sandia.cognition.evaluator.IdentityEvaluator;
 import gov.sandia.cognition.evaluator.ReversibleEvaluator;
 import gov.sandia.cognition.learning.algorithm.baseline.ConstantLearner;
 import gov.sandia.cognition.learning.data.DatasetUtil;
-import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
-import gov.sandia.cognition.learning.data.DefaultWeightedInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
-import gov.sandia.cognition.learning.data.WeightedInputOutputPair;
 import gov.sandia.cognition.util.ObjectUtil;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -160,31 +157,8 @@ public class InputOutputTransformedBatchLearner<InputType, TransformedInputType,
 
         // Now transform all the data.
         final ArrayList<InputOutputPair<TransformedInputType, TransformedOutputType>> transformedData =
-            new ArrayList<InputOutputPair<TransformedInputType, TransformedOutputType>>(data.size());
-        for (InputOutputPair<? extends InputType, OutputType> originalExample : data)
-        {
-            final TransformedInputType transformedInput = inputTransformer.evaluate(
-                originalExample.getInput());
-            final TransformedOutputType transformedOutput = outputTransformer.evaluate(
-                originalExample.getOutput());
-
-            // Create the transformed input-output pair.
-// TODO: We could put in a factory for input-output pairs to special-case this
-// type of transform.
-            if (originalExample instanceof WeightedInputOutputPair<?, ?>)
-            {
-                // Handle weighted examples.
-                transformedData.add(DefaultWeightedInputOutputPair.create(
-                    transformedInput, transformedOutput,
-                    DatasetUtil.getWeight(originalExample)));
-            }
-            else
-            {
-                // Unweighted data.
-                transformedData.add(DefaultInputOutputPair.create(
-                    transformedInput, transformedOutput));
-            }
-        }
+            DatasetUtil.transformInputsAndOutputs(
+                data, inputTransformer, outputTransformer);
 
         // Finally, learn the real learner.
         final Evaluator<? super TransformedInputType, ? extends TransformedOutputType> learned =

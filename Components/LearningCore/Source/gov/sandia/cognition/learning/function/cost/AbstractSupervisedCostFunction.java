@@ -16,13 +16,10 @@ package gov.sandia.cognition.learning.function.cost;
 
 import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.learning.data.DatasetUtil;
-import gov.sandia.cognition.learning.data.DefaultWeightedTargetEstimatePair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.data.TargetEstimatePair;
-import gov.sandia.cognition.learning.data.WeightedTargetEstimatePair;
 import gov.sandia.cognition.learning.performance.AbstractSupervisedPerformanceEvaluator;
 import gov.sandia.cognition.util.ObjectUtil;
-import java.util.ArrayList;
 import java.util.Collection;
 
 /**
@@ -79,19 +76,9 @@ public abstract class AbstractSupervisedCostFunction<InputType, TargetType>
     public Double evaluate(
         Evaluator<? super InputType, ? extends TargetType> evaluator )
     {
-        ArrayList<WeightedTargetEstimatePair<TargetType, TargetType>> targetEstimatePairs =
-            new ArrayList<WeightedTargetEstimatePair<TargetType, TargetType>>( this.getCostParameters().size() );
-
-        for (InputOutputPair<? extends InputType, ? extends TargetType> io
-            : this.getCostParameters())
-        {
-        	TargetType target = io.getOutput();
-            TargetType estimate = evaluator.evaluate(io.getInput());
-            targetEstimatePairs.add(DefaultWeightedTargetEstimatePair.create(
-                target, estimate, DatasetUtil.getWeight(io)));
-        }
-
-        return this.evaluatePerformance( targetEstimatePairs );
+        return this.evaluatePerformance(
+            DatasetUtil.createTargetEstimatePairs(
+                this.getCostParameters(), evaluator));
     }
 
     public Collection<? extends InputOutputPair<? extends InputType, TargetType>> getCostParameters()

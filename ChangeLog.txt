@@ -7,6 +7,7 @@ Changes since last release:
     * XML, CSV and stop list files are now read and written as UTF-8, matching Java 18's default, rather than the platform encoding.
   * Common:
     * FiniteCapacityBuffer.addFirst/addLast now return void (Java 21).
+    * Added Evaluator.evaluateAll for evaluating collections in order.
     * Upgraded XStream to 1.4.21. XML reading now allows only Foundry, MTJ and standard Java types by default.
     * On Java 17 and later, XStream needs --add-opens for java.base/java.util and java.base/java.lang.
     * MTJ products with a sparse matrix or vector now visit only stored entries and store no zeros (#34).
@@ -19,6 +20,8 @@ Changes since last release:
     * Added VectorIntersectionIterator and VectorUtil.nextNonZeroOrNull.
     * Fixed MutableInteger and MutableLong scaledPlusEquals and scaledMinusEquals not matching scaledPlus and scaledMinus.
   * Learning:
+    * Added DatasetUtil.transformInputs, transformOutputs, transformInputsAndOutputs and weighted versions.
+    * Added DatasetUtil.createTargetEstimatePairs for model predictions.
     * DiscreteSamplingUtil now throws IllegalArgumentException for empty proportions or ones without a positive sum.
     * Fixed ProbabilityMassFunctionUtil.sampleSingle ignoring all but the first weight (#87).
     * Fixed equals in the conjugate gradient matrix solvers comparing the search direction with the solution.

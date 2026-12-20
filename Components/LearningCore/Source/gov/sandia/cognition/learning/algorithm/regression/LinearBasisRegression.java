@@ -21,7 +21,6 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.learning.algorithm.SupervisedBatchLearner;
 import gov.sandia.cognition.learning.data.DatasetUtil;
-import gov.sandia.cognition.learning.data.DefaultWeightedInputOutputPair;
 import gov.sandia.cognition.learning.data.WeightedInputOutputPair;
 import gov.sandia.cognition.learning.function.scalar.LinearDiscriminant;
 import gov.sandia.cognition.learning.function.scalar.VectorFunctionLinearDiscriminant;
@@ -136,16 +135,9 @@ public class LinearBasisRegression<InputType>
         Collection<? extends InputOutputPair<? extends InputType, Double>> data )
     {
         // Create the vector-based dataset first
-        ArrayList<WeightedInputOutputPair<Vector,Double>> vectorData =
-            new ArrayList<WeightedInputOutputPair<Vector, Double>>( data.size() );
-        for (InputOutputPair<? extends InputType, Double> pair : data)
-        {
-            double weight = DatasetUtil.getWeight(pair);
-            Vector xrow = this.inputToVectorMap.evaluate( pair.getInput() );
-            Double output = pair.getOutput();
-            vectorData.add( DefaultWeightedInputOutputPair.create( xrow, output, weight ) );
-        }
-        
+        final ArrayList<WeightedInputOutputPair<Vector, Double>> vectorData =
+            DatasetUtil.transformWeightedInputs(data, this.inputToVectorMap);
+
         LinearRegression linear = new LinearRegression();
         linear.setUsePseudoInverse(this.getUsePseudoInverse());
         LinearDiscriminant weights = linear.learn(vectorData);
