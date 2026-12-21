@@ -274,4 +274,27 @@ public class AdaptiveRejectionSamplingTest
         }
     }
 
+    /**
+     * Envelopes outside the support
+     */
+    public void testEnvelopeOutsideSupport()
+    {
+        System.out.println( "Envelope outside support" );
+
+        AdaptiveRejectionSampling instance = this.createInstance();
+        AdaptiveRejectionSampling.UpperEnvelope ue = instance.upperEnvelope;
+        AdaptiveRejectionSampling.LowerEnvelope le = instance.lowerEnvelope;
+        for( double x : new double[]{ -0.5, 1.5 } )
+        {
+            assertEquals( Double.NEGATIVE_INFINITY, ue.logEvaluate(x) );
+            assertEquals( 0.0, ue.evaluate(x) );
+            assertEquals( Double.NEGATIVE_INFINITY, le.logEvaluate(x) );
+            assertEquals( 0.0, le.evaluate(x) );
+        }
+
+        // The edges of the support are still inside it.
+        assertTrue( ue.logEvaluate(0.0) > Double.NEGATIVE_INFINITY );
+        assertTrue( ue.logEvaluate(1.0) > Double.NEGATIVE_INFINITY );
+    }
+
 }
