@@ -30,6 +30,7 @@ Changes since last release:
     * Fixed ProbabilityMassFunctionUtil.computeCumulativeValue summing past the support and hanging at Integer.MAX_VALUE.
     * Fixed AdaptiveRejectionSampling envelopes throwing outside the support; they now give zero density there.
   * Text:
+    * Preserved small counts in logarithmic term weights.
     * Fixed ParallelLatentDirichletAllocationVectorGibbsSampler failing on counts that are not integers.
 
 Release 4.0.1 (2019-03-05):

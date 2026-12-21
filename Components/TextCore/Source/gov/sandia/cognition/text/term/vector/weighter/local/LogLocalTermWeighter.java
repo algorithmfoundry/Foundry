@@ -16,6 +16,7 @@ package gov.sandia.cognition.text.term.vector.weighter.local;
 
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
+import gov.sandia.cognition.math.MathUtil;
 import gov.sandia.cognition.math.matrix.SparseVectorFactory;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorEntry;
@@ -75,7 +76,7 @@ public class LogLocalTermWeighter
 
             if (value > 0.0)
             {
-                entry.setValue(Math.log(1.0 + value));
+                entry.setValue(MathUtil.log1Plus(value));
             }
             else if (value != 0.0)
             {
