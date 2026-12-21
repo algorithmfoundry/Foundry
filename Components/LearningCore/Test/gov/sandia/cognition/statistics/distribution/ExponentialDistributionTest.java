@@ -184,4 +184,10 @@ public class ExponentialDistributionTest
         this.weightedDistributionEstimatorTest(learner);
     }
 
+    /** Checks accuracy at the edge of the distribution. */
+    public void testTailAccuracy()
+    {
+        assertEquals(1e-20,
+            new ExponentialDistribution.CDF(1.0).evaluate(1e-20), 1e-35);
+    }
 }

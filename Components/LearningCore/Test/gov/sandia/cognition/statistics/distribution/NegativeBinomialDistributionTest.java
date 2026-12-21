@@ -292,4 +292,10 @@ public class NegativeBinomialDistributionTest
         this.distributionEstimatorTest( new NegativeBinomialDistribution.MaximumLikelihoodEstimator() );
     }
 
+    /** Checks accuracy at the edge of the distribution. */
+    public void testTailAccuracy()
+    {
+        assertEquals(-1e-20,
+            new NegativeBinomialDistribution.PMF(1.0, 1e-20).logEvaluate(0), 1e-35);
+    }
 }

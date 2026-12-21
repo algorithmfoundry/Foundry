@@ -249,4 +249,10 @@ public class LaplaceDistributionTest
         assertEquals( d.getScale(), d2.getScale() );
     }
 
+    /** Checks accuracy at the edge of the distribution. */
+    public void testTailAccuracy()
+    {
+        assertEquals(0.5 * Math.exp(-50.0),
+            new LaplaceDistribution.CDF(0.0, 1.0).evaluate(-50.0), 1e-35);
+    }
 }

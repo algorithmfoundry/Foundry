@@ -272,7 +272,8 @@ public class GeometricDistribution
             {
                 return Math.log(0.0);
             }
-            return k * Math.log( 1.0-this.p ) + Math.log( this.p );
+            return k == 0 ? Math.log(this.p)
+                : k * MathUtil.log1Plus(-this.p) + Math.log(this.p);
         }
 
         @Override

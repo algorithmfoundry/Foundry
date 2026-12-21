@@ -431,7 +431,7 @@ public class StudentTDistribution
             logSum += MathUtil.logGammaFunction( v2 + 0.5 );
             logSum -= MathUtil.logGammaFunction( v2 );
             logSum += 0.5 * Math.log( this.precision / (Math.PI*this.degreesOfFreedom) );
-            logSum -= (v2 + 0.5) * Math.log( 1.0 + this.precision * delta*delta / this.degreesOfFreedom );
+            logSum -= (v2 + 0.5) * MathUtil.log1Plus(this.precision * delta*delta / this.degreesOfFreedom);
             return logSum;
         }
 

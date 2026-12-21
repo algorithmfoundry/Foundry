@@ -16,6 +16,7 @@ package gov.sandia.cognition.statistics.distribution;
 
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
+import gov.sandia.cognition.math.MathUtil;
 import gov.sandia.cognition.math.UnivariateStatisticsUtil;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
@@ -376,7 +377,7 @@ public class ExponentialDistribution
             }
             else
             {
-                return 1.0 - Math.exp( -input * this.rate );
+                return -MathUtil.expMinus1Plus(-input * this.rate);
             }
         }
 

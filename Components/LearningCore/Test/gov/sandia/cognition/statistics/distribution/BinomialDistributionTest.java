@@ -343,5 +343,11 @@ public class BinomialDistributionTest
         assertEquals( instance.getN(), d2.getN() );
         assertEquals( instance.getP(), d2.getP() );
     }
-    
+
+    /** Checks accuracy at the edge of the distribution. */
+    public void testTailAccuracy()
+    {
+        assertEquals(-1e-20,
+            new BinomialDistribution.PMF(1, 1e-20).logEvaluate(0), 1e-35);
+    }
 }

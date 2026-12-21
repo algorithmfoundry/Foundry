@@ -207,4 +207,10 @@ public class GeometricDistributionTest
             distribution.sample(random, 1).get(0).intValue());
     }
 
+    /** Checks accuracy at the edge of the distribution. */
+    public void testTailAccuracy()
+    {
+        assertEquals(0.0,
+            new GeometricDistribution.PMF(1.0).logEvaluate(0), 1e-35);
+    }
 }

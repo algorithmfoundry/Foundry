@@ -23,6 +23,7 @@ Changes since last release:
   * Learning:
     * Added DatasetUtil.transformInputs, transformOutputs, transformInputsAndOutputs and weighted versions.
     * Added DatasetUtil.createTargetEstimatePairs for model predictions.
+    * Improved accuracy of distribution tails and log probabilities.
     * Fixed negative samples for small geometric and Yule-Simon parameters.
     * DiscreteSamplingUtil now throws IllegalArgumentException for empty proportions or ones without a positive sum.
     * Fixed ProbabilityMassFunctionUtil.sampleSingle ignoring all but the first weight (#87).
