@@ -187,7 +187,8 @@ public class LinearRegression
             Matrix lhs = X.times( Xt );
             if( this.regularization > 0.0 )
             {
-                for( int i = 0; i < numSamples; i++ )
+                final int numRows = lhs.getNumRows();
+                for (int i = 0; i < numRows; i++)
                 {
                     double v = lhs.getElement(i, i);
                     lhs.setElement(i, i, v + this.regularization);
