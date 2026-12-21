@@ -18,6 +18,7 @@ Changes since last release:
     * Faster MTJ dot products between dense and sparse vectors (#18).
     * Faster MTJ SparseVector hashCode.
     * Added ArrayUtil.countNonZeros, gallopingSearch and createRange.
+    * Added Matrix.incrementDiagonal.
     * Added VectorIntersectionIterator and VectorUtil.nextNonZeroOrNull.
     * Fixed MutableInteger and MutableLong scaledPlusEquals and scaledMinusEquals not matching scaledPlus and scaledMinus.
   * Learning:
