@@ -230,7 +230,7 @@ public class GeneralizedHebbianAlgorithm
         double changeCurrent = 0;
         for( int i = 0; i < this.getNumComponents(); i++ )
         {
-            changeCurrent += this.components.get(i).minus( componentCopy.get(i) ).norm2();
+            changeCurrent += this.components.get(i).euclideanDistance(componentCopy.get(i));
         }
         changeCurrent /= alpha;
   
