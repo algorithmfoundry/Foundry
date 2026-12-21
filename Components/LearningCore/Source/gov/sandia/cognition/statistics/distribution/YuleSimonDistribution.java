@@ -156,9 +156,10 @@ public class YuleSimonDistribution
 
         // Next, generate geometric(Math.exp(-e))
         final double geo = Math.exp(-e);
-        final double denom = Math.log(1.0 - geo);
+        final double denom = MathUtil.log1Plus(-geo);
         final double lnu = Math.log(random.nextDouble());
-        return (int) Math.floor(lnu / denom) + 1;
+        // Add before narrowing so a large sample cannot wrap to a negative.
+        return (int) (Math.floor(lnu / denom) + 1.0);
     }
 
     @Override

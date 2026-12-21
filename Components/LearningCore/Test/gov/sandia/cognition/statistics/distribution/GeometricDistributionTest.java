@@ -196,7 +196,15 @@ public class GeometricDistributionTest
         super.testDistributionGetVariance();
     }
 
-
-
+    /** Tiny probabilities must not produce negative samples. */
+    public void testSmallProbability()
+    {
+        final GeometricDistribution distribution =
+            new GeometricDistribution(1e-20);
+        final Random random = new Random(1);
+        assertEquals(Integer.MAX_VALUE, distribution.sampleAsInt(random));
+        assertEquals(Integer.MAX_VALUE,
+            distribution.sample(random, 1).get(0).intValue());
+    }
 
 }
