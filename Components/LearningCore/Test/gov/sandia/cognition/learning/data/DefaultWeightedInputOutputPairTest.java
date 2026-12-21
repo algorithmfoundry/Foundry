@@ -18,6 +18,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 
 /**
@@ -133,5 +134,14 @@ public class DefaultWeightedInputOutputPairTest extends TestCase
 
     }
 
-    
+    /** Checks each length independently before merging. */
+    public void testMismatchedLengths()
+    {
+        assertThrows(IllegalArgumentException.class, () ->
+            DefaultWeightedInputOutputPair.mergeCollections(
+                Arrays.asList(1), Arrays.asList(2), Arrays.asList(3, 4)));
+        assertThrows(IllegalArgumentException.class, () ->
+            DefaultWeightedInputOutputPair.mergeCollections(
+                Arrays.asList(1), Arrays.asList(2, 3), Arrays.asList(4)));
+    }
 }
