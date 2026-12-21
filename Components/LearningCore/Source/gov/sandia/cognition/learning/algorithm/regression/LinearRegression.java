@@ -387,8 +387,8 @@ public class LinearRegression
             int numParameters )
         {
             
-            if ((targets.size() != estimates.size()) &&
-                (targets.size() != weights.size()))
+            if (targets.size() != estimates.size()
+                || targets.size() != weights.size())
             {
                 throw new IllegalArgumentException(
                     "Targets, Estimates, and Weights must be the same size!" );
