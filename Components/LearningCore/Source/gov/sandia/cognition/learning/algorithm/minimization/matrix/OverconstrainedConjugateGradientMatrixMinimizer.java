@@ -175,19 +175,19 @@ public class OverconstrainedConjugateGradientMatrixMinimizer
         // evaluate does the work of A^TAx, and A^Tb was calculated in init.
         Vector q = A.evaluate(d);
         double alpha = delta / (d.dotProduct(q));
-        x.plusEquals(d.scale(alpha));
+        x.scaledPlusEquals(alpha, d);
         if (((iterationCounter + 1) % 50) == 0)
         {
             residual = AtransB.minus(A.evaluate(x));
         }
         else
         {
-            residual = residual.minus(q.scale(alpha));
+            residual = residual.scaledMinus(alpha, q);
         }
         double delta_old = delta;
         delta = residual.dotProduct(residual);
         double beta = delta / delta_old;
-        d = residual.plus(d.scale(beta));
+        d = residual.scaledPlus(beta, d);
 
         return delta;
     }

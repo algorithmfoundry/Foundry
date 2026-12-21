@@ -163,20 +163,20 @@ public class ConjugateGradientWithPreconditionerMatrixSolver
     {
         Vector q = A.evaluate(d);
         double alpha = delta / (d.dotProduct(q));
-        x.plusEquals(d.scale(alpha));
+        x.scaledPlusEquals(alpha, d);
         if (((iterationCounter + 1) % 50) == 0)
         {
             residual = rhs.minus(A.evaluate(x));
         }
         else
         {
-            residual = residual.minus(q.scale(alpha));
+            residual = residual.scaledMinus(alpha, q);
         }
         Vector s = A.precondition(residual);
         double delta_old = delta;
         delta = residual.dotProduct(s);
         double beta = delta / delta_old;
-        d = s.plus(d.scale(beta));
+        d = s.scaledPlus(beta, d);
 
         return delta;
     }
