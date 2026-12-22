@@ -777,6 +777,56 @@ public class MathUtil
     }
 
     /**
+     * Computes the log of the sum of the exponents of the given values,
+     * log(\sum_i e^x_i), without overflow. This is the sum of values that are
+     * in the log domain. See {@link LogMath#add(double, double)} for adding
+     * just two values.
+     *
+     * @param   values
+     *      The values. They are not modified.
+     * @return
+     *      The log of the sum of the exponents of the values. It is negative
+     *      infinity (the log of zero) for an empty array and NaN if any of the
+     *      values are NaN.
+     * @since   4.1.0
+     */
+    public static double logSumExp(
+        final double[] values)
+    {
+        if (values.length <= 0)
+        {
+            return LogMath.LOG_0;
+        }
+
+        int maxIndex = 0;
+        double max = values[0];
+        for (int i = 1; i < values.length; i++)
+        {
+            final double value = values[i];
+            if (value > max)
+            {
+                maxIndex = i;
+                max = value;
+            }
+        }
+
+        // Factor out the largest value, whose own term is then 1. Leaving that
+        // term to log1p keeps precision when the other terms are small.
+        double sumOfOthers = 0.0;
+        for (int i = 0; i < values.length; i++)
+        {
+            if (i != maxIndex)
+            {
+                // Equal values are handled directly since the difference of
+                // two infinities is NaN.
+                final double value = values[i];
+                sumOfOthers += value == max ? 1.0 : Math.exp(value - max);
+            }
+        }
+        return max + Math.log1p(sumOfOthers);
+    }
+
+    /**
      * Evaluates the softmax function on the given values and returns the
      * output in a new array. See {@link #softmaxEquals(double[])}.
      *

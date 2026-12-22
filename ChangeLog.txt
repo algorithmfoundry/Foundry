@@ -24,6 +24,7 @@ Changes since last release:
     * Added VectorIntersectionIterator and VectorUtil.nextNonZeroOrNull.
     * Added VectorUtil.divideBySum and divideBySumEquals.
     * Added softmax and softmaxEquals to MathUtil for arrays and VectorUtil for vectors.
+    * Added MathUtil.logSumExp.
     * Fixed MutableInteger and MutableLong scaledPlusEquals and scaledMinusEquals not matching scaledPlus and scaledMinus.
   * Learning:
     * Fixed linear regression regularizing the wrong number of coefficients.

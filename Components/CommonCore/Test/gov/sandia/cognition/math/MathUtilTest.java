@@ -443,6 +443,56 @@ public class MathUtilTest
     }
         
     /**
+     * Test of logSumExp method, of class MathUtil.
+     */
+    public void testLogSumExp()
+    {
+        final double nan = Double.NaN;
+        final double negative = Double.NEGATIVE_INFINITY;
+        final double positive = Double.POSITIVE_INFINITY;
+
+        assertEquals(negative, MathUtil.logSumExp(new double[0]));
+        assertEquals(12.34, MathUtil.logSumExp(new double[] {12.34}));
+
+        // Matches the definition and does not modify the input.
+        double[] values = {1.0, -2.0, 0.0, 3.0};
+        double[] valuesCopy = values.clone();
+        assertEquals(Math.log(
+            Math.exp(1.0) + Math.exp(-2.0) + 1.0 + Math.exp(3.0)),
+            MathUtil.logSumExp(values), 1e-10);
+        assertTrue(Arrays.equals(valuesCopy, values));
+
+        // Large values do not overflow or underflow.
+        assertEquals(10000.0 + Math.log(3.0), MathUtil.logSumExp(
+            new double[] {10000.0, 10000.0, 10000.0}), 1e-10);
+        assertEquals(-10000.0 + Math.log(2.0), MathUtil.logSumExp(
+            new double[] {-10000.0, -10000.0}), 1e-10);
+
+        // Small terms are not lost when the largest value is zero.
+        assertEquals(Math.exp(-40.0),
+            MathUtil.logSumExp(new double[] {-40.0, 0.0}), 1e-30);
+
+        // Infinities and NaN.
+        assertEquals(2.0, MathUtil.logSumExp(new double[] {negative, 2.0}));
+        assertEquals(negative,
+            MathUtil.logSumExp(new double[] {negative, negative}));
+        assertEquals(positive,
+            MathUtil.logSumExp(new double[] {1.0, positive, positive}));
+        assertEquals(nan, MathUtil.logSumExp(new double[] {nan, 1.0}));
+        assertEquals(nan, MathUtil.logSumExp(new double[] {1.0, nan}));
+        assertEquals(nan, MathUtil.logSumExp(new double[] {positive, nan}));
+
+        // Matches adding two values in the log domain.
+        for (int i = 0; i < 10; i++)
+        {
+            final double x = RANDOM.nextGaussian() * 10.0;
+            final double y = RANDOM.nextGaussian() * 10.0;
+            assertEquals(LogMath.add(x, y),
+                MathUtil.logSumExp(new double[] {x, y}), 1e-10);
+        }
+    }
+
+    /**
      * Test of softmax method, of class MathUtil.
      */
     public void testSoftmax()
