@@ -18,6 +18,7 @@ import gov.sandia.cognition.graph.DenseMemoryGraph;
 import gov.sandia.cognition.graph.DirectedNodeEdgeGraph;
 import gov.sandia.cognition.graph.GraphMetrics;
 import java.util.HashSet;
+import java.util.Random;
 import java.util.Set;
 import org.junit.Test;
 import static org.junit.Assert.*;
@@ -49,6 +50,7 @@ public class CommunityMetricsTest
         twoComms.addEdge("g", "h");
 
         Louvain<String> l = new Louvain<>(twoComms);
+        l.setRandom(new Random(1));
         NodePartitioning<String> np = l.solveCommunities();
 
         double modularity = np.getModularity();

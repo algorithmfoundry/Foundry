@@ -67,7 +67,7 @@ public class OnlineKernelRandomizedBudgetPerceptronTest
 
         kernel = new PolynomialKernel(1 + random.nextInt(10));
         budget = 1 + random.nextInt(10000);
-        Random random = new Random();
+        Random random = new Random(1);
         instance = new OnlineKernelRandomizedBudgetPerceptron<Vector>(
             kernel, budget, random);
         assertSame(kernel, instance.getKernel());
@@ -137,7 +137,7 @@ public class OnlineKernelRandomizedBudgetPerceptronTest
             new OnlineKernelRandomizedBudgetPerceptron<Vector>();
         assertNotNull(instance.getRandom());
 
-        random = new Random();
+        random = new Random(1);
         instance.setRandom(random);
         assertSame(random, instance.getRandom());
 
@@ -145,7 +145,7 @@ public class OnlineKernelRandomizedBudgetPerceptronTest
         instance.setRandom(random);
         assertSame(random, instance.getRandom());
 
-        random = new Random();
+        random = new Random(1);
         instance.setRandom(random);
         assertSame(random, instance.getRandom());
     }

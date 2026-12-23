@@ -341,7 +341,7 @@ public class OnlineBaggingCategorizerLearnerTest
             new OnlineBaggingCategorizerLearner<Vector, Boolean, LinearBinaryCategorizer>();
         assertNotNull(instance.getRandom());
 
-        random = new Random();
+        random = new Random(1);
         instance.setRandom(random);
         assertSame(random, instance.getRandom());
 
@@ -349,7 +349,7 @@ public class OnlineBaggingCategorizerLearnerTest
         instance.setRandom(random);
         assertSame(random, instance.getRandom());
 
-        random = new Random();
+        random = new Random(1);
         instance.setRandom(random);
         assertSame(random, instance.getRandom());
     }

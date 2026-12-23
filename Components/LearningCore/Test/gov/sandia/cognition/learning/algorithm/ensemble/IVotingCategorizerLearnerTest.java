@@ -48,7 +48,7 @@ public class IVotingCategorizerLearnerTest
     {
         super(testName);
 
-        this.random = new Random();
+        this.random = new Random(1);
     }
 
     /**
@@ -374,11 +374,11 @@ public class IVotingCategorizerLearnerTest
         IVotingCategorizerLearner<?,?> instance = new IVotingCategorizerLearner<Vector, Boolean>();
         assertNotNull(instance.getRandom());
 
-        Random random = new Random();
+        Random random = new Random(1);
         instance.setRandom(random);
         assertSame(random, instance.getRandom());
 
-        random = new Random();
+        random = new Random(1);
         instance.setRandom(random);
         assertSame(random, instance.getRandom());
 
@@ -386,7 +386,7 @@ public class IVotingCategorizerLearnerTest
         instance.setRandom(random);
         assertSame(random, instance.getRandom());
 
-        random = new Random();
+        random = new Random(1);
         instance.setRandom(random);
         assertSame(random, instance.getRandom());
     }

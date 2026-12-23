@@ -58,7 +58,7 @@ public class AbstractLocalTermWeighterTest
     @Test
     public void testComputeLocalWeights()
     {
-        Random random = new Random();
+        Random random = new Random(1);
         AbstractLocalTermWeighter instance = new DummyLocalTermWeighter();
         int dimensionality = 10;
         Vector document = VectorFactory.getDefault().createUniformRandom(

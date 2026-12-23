@@ -19,6 +19,7 @@ import junit.framework.*;
 import java.util.ArrayList;
 import java.util.Collection;
 import gov.sandia.cognition.learning.algorithm.genetic.EvaluatedGenome;
+import java.util.Random;
 
 /**
  *
@@ -26,6 +27,9 @@ import gov.sandia.cognition.learning.algorithm.genetic.EvaluatedGenome;
  */
 public class AbstractSelectorTest extends TestCase
 {
+
+    /** The random number generator for the tests. */
+    protected Random random = new Random(1);
     
     public AbstractSelectorTest(String testName)
     {
@@ -60,10 +64,10 @@ public class AbstractSelectorTest extends TestCase
             new ArrayList<EvaluatedGenome<Double>>( N );
         for( int i = 0; i < N; i++ )
         {
-            genomes.add( new EvaluatedGenome<Double>( Math.random(), Math.random() ) );
+            genomes.add( new EvaluatedGenome<Double>( this.random.nextDouble(), this.random.nextDouble() ) );
         }
-        double pct = Math.random();
-        AbstractSelector<Double> instance = new TournamentSelector<Double>( pct, 5 );
+        double pct = this.random.nextDouble();
+        AbstractSelector<Double> instance = new TournamentSelector<Double>( pct, 5, this.random );
         Collection<? super Double> result = instance.reproduce( genomes );
         assertNotNull( result );
         assertEquals( (int) Math.round( genomes.size() * pct ), result.size() );

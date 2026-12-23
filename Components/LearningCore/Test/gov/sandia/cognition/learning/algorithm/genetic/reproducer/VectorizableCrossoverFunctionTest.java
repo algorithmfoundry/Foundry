@@ -59,7 +59,7 @@ public class VectorizableCrossoverFunctionTest
         Vector vectorizable2 = vector2.clone();
         double probabilityCrossover = 0.5;
         VectorizableCrossoverFunction vcf =
-            new VectorizableCrossoverFunction( probabilityCrossover );
+            new VectorizableCrossoverFunction( probabilityCrossover, random );
         Vectorizable result1 = vcf.crossover(vectorizable1, vectorizable2);
         this.verifyCrossover(vectorizable1, vectorizable2, result1);
         Vectorizable result2 = vcf.crossover(vectorizable1, vectorizable2);

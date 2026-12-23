@@ -50,7 +50,7 @@ public class SimplifiedSequentialMinimalOptimizationTest
      */
     public void testLearn()
     {
-        final Random random = new Random();
+        final Random random = new Random(1);
         int d = 300;
         int pointsToGenerate = 100;
         final ArrayList<InputOutputPair<Vector, Boolean>> data =
@@ -183,11 +183,11 @@ public class SimplifiedSequentialMinimalOptimizationTest
             new SimplifiedSequentialMinimalOptimization<String>();
         assertNotNull(instance.getRandom());
 
-        Random random = new Random();
+        Random random = new Random(1);
         instance.setRandom(random);
         assertSame(random, instance.getRandom());
 
-        random = new Random();
+        random = new Random(1);
         instance.setRandom(random);
         assertSame(random, instance.getRandom());
 
@@ -195,7 +195,7 @@ public class SimplifiedSequentialMinimalOptimizationTest
         instance.setRandom(random);
         assertSame(random, instance.getRandom());
 
-        random = new Random();
+        random = new Random(1);
         instance.setRandom(random);
         assertSame(random, instance.getRandom());
     }

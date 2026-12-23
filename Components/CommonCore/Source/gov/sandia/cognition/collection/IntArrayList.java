@@ -230,7 +230,7 @@ public final class IntArrayList
      */
     public void randomizeOrder(Random r)
     {
-        for (int i = size() - 1; i > 1; --i)
+        for (int i = size() - 1; i > 0; --i)
         {
             int j = r.nextInt(i + 1);
             swap(i, j);

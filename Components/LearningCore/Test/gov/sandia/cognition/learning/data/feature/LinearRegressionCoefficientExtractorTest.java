@@ -17,6 +17,7 @@ package gov.sandia.cognition.learning.data.feature;
 
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import java.util.Random;
 import junit.framework.TestCase;
 
 /**
@@ -25,6 +26,9 @@ import junit.framework.TestCase;
  */
 public class LinearRegressionCoefficientExtractorTest extends TestCase
 {
+
+    /** The random number generator for the tests. */
+    protected Random random = new Random(1);
 
     public LinearRegressionCoefficientExtractorTest( String testName )
     {
@@ -53,7 +57,7 @@ public class LinearRegressionCoefficientExtractorTest extends TestCase
     {
         System.out.println( "getMaxBufferSize" );
 
-        int size = (int) (Math.random() * 100) + 2;
+        int size = (int) (this.random.nextDouble() * 100) + 2;
         LinearRegressionCoefficientExtractor instance = new LinearRegressionCoefficientExtractor( size );
 
         assertEquals( size, instance.getMaxBufferSize() );
@@ -67,7 +71,7 @@ public class LinearRegressionCoefficientExtractorTest extends TestCase
     {
         System.out.println( "setMaxBufferSize" );
 
-        int size = (int) (Math.random() * 100) + 2;
+        int size = (int) (this.random.nextDouble() * 100) + 2;
         LinearRegressionCoefficientExtractor instance = new LinearRegressionCoefficientExtractor( size );
         assertEquals( size, instance.getMaxBufferSize() );
 

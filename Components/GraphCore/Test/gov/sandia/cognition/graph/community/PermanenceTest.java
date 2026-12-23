@@ -15,10 +15,15 @@
 package gov.sandia.cognition.graph.community;
 
 import gov.sandia.cognition.graph.DenseMemoryGraph;
+import java.util.Random;
 import java.util.Set;
 import org.junit.Test;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 
 /**
  *
@@ -26,6 +31,9 @@ import static org.junit.Assert.assertTrue;
  */
 public class PermanenceTest
 {
+
+    /** The random number generator for the tests. */
+    protected Random random = new Random(1);
 
     /**
      * Runs the community detection and tests that modularity strictly increases
@@ -35,6 +43,7 @@ public class PermanenceTest
         DenseMemoryGraph<NodeNameType> graph)
     {
         Permanence<NodeNameType> permanence = new Permanence<>(graph, 100, 0);
+        permanence.setRandom(this.random);
         NodePartitioning<NodeNameType> result = permanence.solveCommunities();
         return result;
     }
@@ -48,6 +57,51 @@ public class PermanenceTest
         NodePartitioning<NodeNameType> results)
     {
         assertEquals(results.getPartition(v1), results.getPartition(v2));
+    }
+
+    /**
+     * Test of getRandom and setRandom methods, of class Permanence.
+     */
+    @Test
+    public void testSetRandom()
+    {
+        DenseMemoryGraph<Integer> graph = new DenseMemoryGraph<>(4, 4);
+        graph.addEdge(0, 1);
+        graph.addEdge(1, 2);
+        graph.addEdge(2, 3);
+        graph.addEdge(3, 0);
+        Permanence<Integer> instance = new Permanence<>(graph, 100, 0);
+        assertNotNull(instance.getRandom());
+
+        instance.setRandom(this.random);
+        assertSame(this.random, instance.getRandom());
+
+        try
+        {
+            instance.setRandom(null);
+            fail("Should have thrown an exception for a null random.");
+        }
+        catch (IllegalArgumentException e)
+        {
+            // This is the correct path.
+        }
+        assertSame(this.random, instance.getRandom());
+
+        // Solving draws from the given random, in the same way for the same
+        // seed.
+        Random sameSeed = new Random(1);
+        Permanence<Integer> other = new Permanence<>(graph, 100, 0);
+        other.setRandom(sameSeed);
+        NodePartitioning<Integer> result = instance.solveCommunities();
+        NodePartitioning<Integer> otherResult = other.solveCommunities();
+        assertEquals(result.getNumPartitions(), otherResult.getNumPartitions());
+        for (int i = 0; i < 4; ++i)
+        {
+            assertEquals(result.getPartition(i), otherResult.getPartition(i));
+        }
+        long next = this.random.nextLong();
+        assertEquals(next, sameSeed.nextLong());
+        assertNotEquals(next, new Random(1).nextLong());
     }
 
     @Test

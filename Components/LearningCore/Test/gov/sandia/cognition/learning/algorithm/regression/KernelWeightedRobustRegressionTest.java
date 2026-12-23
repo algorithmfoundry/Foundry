@@ -30,6 +30,7 @@ import gov.sandia.cognition.math.matrix.VectorFunction;
 import gov.sandia.cognition.util.ObjectUtil;
 
 import java.util.LinkedList;
+import java.util.Random;
 
 import junit.framework.TestCase;
 
@@ -40,6 +41,9 @@ import junit.framework.TestCase;
 public class KernelWeightedRobustRegressionTest
     extends TestCase
 {
+
+    /** The random number generator for the tests. */
+    protected Random random = new Random(1);
 
     /**
      * Entry point for JUnit tests for class KernelWeightedRobustRegressionTest
@@ -142,7 +146,7 @@ public class KernelWeightedRobustRegressionTest
     public void testSetTolerance()
     {
         System.out.println( "setTolerance" );
-        double tolerance = Math.random();
+        double tolerance = this.random.nextDouble();
         KernelWeightedRobustRegression<Vector, Vector> instance = this.createInstance();
         assertTrue( instance.getTolerance() > 0.0 );
 

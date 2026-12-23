@@ -81,6 +81,7 @@ public class SimulatedAnnealerTest
                 perturber,
                 this.cost,
                 10000);
+        this.simulatedAnnealer.setRandom(this.random);
     }
 
     /**

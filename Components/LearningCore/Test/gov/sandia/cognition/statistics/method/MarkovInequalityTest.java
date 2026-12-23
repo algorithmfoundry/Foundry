@@ -20,6 +20,7 @@ import gov.sandia.cognition.statistics.method.ConfidenceInterval;
 import java.util.Arrays;
 import junit.framework.*;
 import java.util.Collection;
+import java.util.Random;
 
 /**
  *
@@ -27,6 +28,9 @@ import java.util.Collection;
  */
 public class MarkovInequalityTest extends TestCase
 {
+
+    /** The random number generator for the tests. */
+    protected Random random = new Random(1);
     
     public MarkovInequalityTest(String testName)
     {
@@ -93,7 +97,7 @@ public class MarkovInequalityTest extends TestCase
         
         try
         {
-            instance.computeConfidenceInterval( d2, 1.0 + Math.random() );
+            instance.computeConfidenceInterval( d2, 1.0 + this.random.nextDouble() );
             fail( "Confidence must be (0,1]" );
         }
         catch (Exception e)

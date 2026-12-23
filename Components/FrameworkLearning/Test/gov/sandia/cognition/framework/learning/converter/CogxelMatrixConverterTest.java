@@ -35,7 +35,7 @@ public class CogxelMatrixConverterTest extends TestCase
 {
     
     /** The random number generator for the tests. */
-    protected Random random = new Random();
+    protected Random random = new Random(1);
     
     public CogxelMatrixConverterTest(String testName)
     {
@@ -52,8 +52,8 @@ public class CogxelMatrixConverterTest extends TestCase
 
     public CogxelMatrixConverter createInstance()
     {
-        int M = (int) (Math.random() * 3) + 1;
-        int N = (int) (Math.random() * 3) + 2;
+        int M = (int) (this.random.nextDouble() * 3) + 1;
+        int N = (int) (this.random.nextDouble() * 3) + 2;
         ArrayList<CogxelVectorConverter> columns = 
             new ArrayList<CogxelVectorConverter>( N );
         for( int j = 0; j < N; j++ )
@@ -147,7 +147,7 @@ public class CogxelMatrixConverterTest extends TestCase
             {
                 SemanticIdentifier identifier = instance.getSemanticIdentifierMap().findIdentifier(
                     column.getLabels().get(i) );
-                double value = Math.random();
+                double value = this.random.nextDouble();
                 cogxels.getOrCreateCogxel( identifier, DefaultCogxelFactory.INSTANCE ).setActivation( value );
                 expected.setElement(i,j, value );
             }

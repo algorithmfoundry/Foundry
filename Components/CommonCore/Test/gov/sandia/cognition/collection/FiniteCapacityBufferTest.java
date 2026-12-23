@@ -479,5 +479,31 @@ public class FiniteCapacityBufferTest
             System.out.println( "Good: " + e );
         }
     }
-    
+
+    /**
+     * Test of remove method with null elements, of class FiniteCapacityBuffer.
+     */
+    public void testRemoveWithNulls()
+    {
+        FiniteCapacityBuffer<String> instance =
+            new FiniteCapacityBuffer<String>( 3 );
+        instance.add( null );
+        instance.add( "a" );
+        assertFalse( instance.remove( "b" ) );
+        assertTrue( instance.remove( "a" ) );
+        assertEquals( Arrays.asList( (String) null ), instance );
+        assertTrue( instance.remove( null ) );
+        assertTrue( instance.isEmpty() );
+        assertFalse( instance.remove( null ) );
+
+        // Only the first match is removed, including when the buffer wraps.
+        instance.addAll( Arrays.asList( "x", "a", null, "b", null ) );
+        assertEquals( Arrays.asList( null, "b", null ), instance );
+        assertTrue( instance.remove( null ) );
+        assertEquals( Arrays.asList( "b", null ), instance );
+        assertTrue( instance.remove( null ) );
+        assertEquals( Arrays.asList( "b" ), instance );
+        assertFalse( instance.remove( null ) );
+    }
+
 }

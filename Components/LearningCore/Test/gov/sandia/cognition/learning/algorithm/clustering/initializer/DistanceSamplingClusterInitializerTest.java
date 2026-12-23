@@ -50,7 +50,7 @@ public class DistanceSamplingClusterInitializerTest
         EuclideanDistanceMetric metric = EuclideanDistanceMetric.INSTANCE;
         VectorMeanCentroidClusterCreator creator =
             VectorMeanCentroidClusterCreator.INSTANCE;
-        Random random = new Random();
+        Random random = new Random(1);
         DistanceSamplingClusterInitializer<CentroidCluster<Vector>, Vector> instance =
             new DistanceSamplingClusterInitializer<CentroidCluster<Vector>, Vector>(
                 metric, creator, random);
@@ -71,7 +71,7 @@ public class DistanceSamplingClusterInitializerTest
         EuclideanDistanceMetric metric = EuclideanDistanceMetric.INSTANCE;
         VectorMeanCentroidClusterCreator creator =
             VectorMeanCentroidClusterCreator.INSTANCE;
-        Random random = new Random();
+        Random random = new Random(1);
         DistanceSamplingClusterInitializer<CentroidCluster<Vector>, Vector> instance =
             new DistanceSamplingClusterInitializer<CentroidCluster<Vector>, Vector>(
                 metric, creator, random);

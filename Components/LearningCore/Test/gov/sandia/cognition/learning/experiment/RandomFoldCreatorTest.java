@@ -70,6 +70,7 @@ public class RandomFoldCreatorTest
         int numFolds = 7;
         RandomDataPartitioner<Double> partitioner = 
             new RandomDataPartitioner<Double>();
+        partitioner.setRandom(RANDOM);
         RandomFoldCreator<Double> instance = 
             new RandomFoldCreator<Double>(numFolds, partitioner);
         List<PartitionedDataset<Double>> folds = null;

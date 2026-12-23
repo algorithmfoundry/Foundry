@@ -240,9 +240,11 @@ public class PartitionalClustererTest
     {
         PartitionalClusterer<Vector, CentroidCluster<Vector>> instance
             = PartitionalClusterer.create(Integer.MAX_VALUE);
+        instance.setRandom(this.random);
 
         PartitionalClusterer<Vectorizable, NormalizedCentroidCluster<Vectorizable>> norm_instance
             = PartitionalClusterer.createSpherical(Integer.MAX_VALUE);
+        norm_instance.setRandom(this.random);
 
         instance.setNumRequestedClusters(2);
         Collection<CentroidCluster<Vector>> clusters = instance.learn(this.data);
@@ -286,6 +288,7 @@ public class PartitionalClustererTest
     {
         PartitionalClusterer<Vectorizable, NormalizedCentroidCluster<Vectorizable>> norm_instance
             = PartitionalClusterer.createSpherical(Integer.MAX_VALUE);
+        norm_instance.setRandom(this.random);
 
         norm_instance.setNumRequestedClusters(2);
         Collection<NormalizedCentroidCluster<Vectorizable>> norm_clusters

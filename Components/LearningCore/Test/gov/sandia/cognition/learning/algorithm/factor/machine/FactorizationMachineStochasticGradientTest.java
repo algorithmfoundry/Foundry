@@ -76,7 +76,7 @@ public class FactorizationMachineStochasticGradientTest
         factorRegularization = 555.55;
         seedScale = 0.6;
         maxIterations = 777;
-        Random random = new Random();
+        Random random = new Random(1);
         instance = new FactorizationMachineStochasticGradient(factorCount,
             learningRate, biasRegularization, weightRegularization, factorRegularization,
             seedScale, maxIterations, random);

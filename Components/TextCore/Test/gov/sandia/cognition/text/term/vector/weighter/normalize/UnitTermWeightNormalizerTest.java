@@ -51,7 +51,7 @@ public class UnitTermWeightNormalizerTest
     @Test
     public void testNormalizeWeights()
     {
-        Random random = new Random();
+        Random random = new Random(1);
         UnitTermWeightNormalizer instance =
             new UnitTermWeightNormalizer();
         

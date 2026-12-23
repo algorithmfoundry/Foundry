@@ -32,7 +32,7 @@ public class EvaluatedGenomeTest extends TestCase
     EvaluatedGenome<Vector> evaluatedGenome;
     
     /** The random number generator for the tests. */
-    private Random random = new Random();
+    private Random random = new Random(1);
     
     public EvaluatedGenomeTest(String testName)
     {
@@ -41,8 +41,8 @@ public class EvaluatedGenomeTest extends TestCase
 
     protected void setUp() throws Exception
     {
-        this.score = Math.random() * RANGE;
-        int dim = (int) ((Math.random() * RANGE) + 1.0);
+        this.score = this.random.nextDouble() * RANGE;
+        int dim = (int) ((this.random.nextDouble() * RANGE) + 1.0);
         this.vector = VectorFactory.getDefault().createUniformRandom( dim, -RANGE, RANGE, random );
         this.evaluatedGenome = new EvaluatedGenome<Vector>( score, vector );
     }
@@ -71,7 +71,7 @@ public class EvaluatedGenomeTest extends TestCase
      */
     public void testGetCost()
     {
-        double cost = Math.random();
+        double cost = this.random.nextDouble();
         EvaluatedGenome<Object> instance = new EvaluatedGenome<Object>(
             cost, new Object());
         assertEquals(cost, instance.getCost());
@@ -98,7 +98,7 @@ public class EvaluatedGenomeTest extends TestCase
      */
     public void testSetCost()
     {
-        double cost = Math.random();
+        double cost = this.random.nextDouble();
         EvaluatedGenome<Object> instance = new EvaluatedGenome<Object>(
             cost, new Object());
         assertEquals(cost, instance.getCost());
@@ -123,7 +123,7 @@ public class EvaluatedGenomeTest extends TestCase
      */
     public void testGetSecond()
     {
-        double cost = Math.random();
+        double cost = this.random.nextDouble();
         EvaluatedGenome<Object> instance = new EvaluatedGenome<Object>(
             cost, new Object());
         assertEquals(cost, instance.getSecond());

@@ -38,7 +38,7 @@ public class CogxelVectorCollectionConverterTest extends TestCase
 {
     
     /** The random number generator for the tests. */
-    protected Random random = new Random();
+    protected Random random = new Random(1);
     
     public CogxelVectorCollectionConverterTest(String testName)
     {
@@ -56,11 +56,11 @@ public class CogxelVectorCollectionConverterTest extends TestCase
     public CogxelVectorCollectionConverter createInstance()
     {
         
-        int N = (int) (Math.random() * 10) + 2;
+        int N = (int) (this.random.nextDouble() * 10) + 2;
         ArrayList<CogxelVectorConverter> v = new ArrayList<CogxelVectorConverter>( N );
         for( int n = 0; n < N; n++ )
         {
-            v.add( CogxelVectorConverterTest.createInstance() );
+            v.add( CogxelVectorConverterTest.createInstance(random) );
         }
         
         return new CogxelVectorCollectionConverter( v );
@@ -89,7 +89,7 @@ public class CogxelVectorCollectionConverterTest extends TestCase
     {
         System.out.println("fromCogxels");
         
-        int N = (int) (Math.random() * 10) + 10;
+        int N = (int) (this.random.nextDouble() * 10) + 10;
         double r = 1.0;
         Vector values = VectorFactory.getDefault().createUniformRandom( N, -r, r, random );
         ArrayList<SemanticLabel> labels = new ArrayList<SemanticLabel>( N );
@@ -128,7 +128,7 @@ public class CogxelVectorCollectionConverterTest extends TestCase
     {
         System.out.println("toCogxels");
         
-        int N = (int) (Math.random() * 10) + 10;
+        int N = (int) (this.random.nextDouble() * 10) + 10;
         double r = 1.0;
         ArrayList<Vector> values = new ArrayList<Vector>( N );
         ArrayList<SemanticLabel> labels = new ArrayList<SemanticLabel>( N );
@@ -197,15 +197,15 @@ public class CogxelVectorCollectionConverterTest extends TestCase
         
         CogxelVectorCollectionConverter instance =
             new CogxelVectorCollectionConverter(
-                CogxelVectorConverterTest.createInstance(),
-                CogxelVectorConverterTest.createInstance() );
+                CogxelVectorConverterTest.createInstance(random),
+                CogxelVectorConverterTest.createInstance(random) );
         assertEquals( 2, instance.getNumVectors() );
         
-        int N = (int) (Math.random() * 10) + 2;
+        int N = (int) (this.random.nextDouble() * 10) + 2;
         LinkedList<CogxelVectorConverter> v = new LinkedList<CogxelVectorConverter>();
         for( int i = 0; i < N; i++ )
         {
-            v.add( CogxelVectorConverterTest.createInstance() );
+            v.add( CogxelVectorConverterTest.createInstance(random) );
         }
         
         instance = new CogxelVectorCollectionConverter( v );
@@ -220,11 +220,11 @@ public class CogxelVectorCollectionConverterTest extends TestCase
     {
         System.out.println("getCogxelVectorConverters");
         
-        int N = (int) (Math.random() * 10) + 2;
+        int N = (int) (this.random.nextDouble() * 10) + 2;
         LinkedList<CogxelVectorConverter> v = new LinkedList<CogxelVectorConverter>();
         for( int i = 0; i < N; i++ )
         {
-            v.add( CogxelVectorConverterTest.createInstance() );
+            v.add( CogxelVectorConverterTest.createInstance(random) );
         }
         
         CogxelVectorCollectionConverter instance = new CogxelVectorCollectionConverter( v );
@@ -240,11 +240,11 @@ public class CogxelVectorCollectionConverterTest extends TestCase
     {
         System.out.println("setCogxelVectorConverters");
         
-        int N = (int) (Math.random() * 10) + 2;
+        int N = (int) (this.random.nextDouble() * 10) + 2;
         LinkedList<CogxelVectorConverter> v = new LinkedList<CogxelVectorConverter>();
         for( int i = 0; i < N; i++ )
         {
-            v.add( CogxelVectorConverterTest.createInstance() );
+            v.add( CogxelVectorConverterTest.createInstance(random) );
         }
         
         CogxelVectorCollectionConverter instance = new CogxelVectorCollectionConverter( v );
@@ -254,7 +254,7 @@ public class CogxelVectorCollectionConverterTest extends TestCase
         LinkedList<CogxelVectorConverter> v2 = new LinkedList<CogxelVectorConverter>();
         for( int i = 0; i < N; i++ )
         {
-            v2.add( CogxelVectorConverterTest.createInstance() );
+            v2.add( CogxelVectorConverterTest.createInstance(random) );
         }     
         instance.setCogxelVectorConverters( v2 );
         assertSame( v2, instance.getCogxelVectorConverters() );

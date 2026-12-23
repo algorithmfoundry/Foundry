@@ -17,6 +17,7 @@ package gov.sandia.cognition.graph.community;
 import gov.sandia.cognition.graph.DenseMemoryGraph;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Random;
 import java.util.Set;
 
 import static org.junit.Assert.*;
@@ -43,7 +44,7 @@ public class LouvainTest
         final long seed)
     {
         Louvain<NodeNameType> louvain = new Louvain<>(graph, 10000, 0);
-        louvain.setRandomSet(seed);
+        louvain.setRandom(new Random(seed));
         Louvain.LouvainHierarchy<NodeNameType> results
             = louvain.solveCommunities();
         // Make sure the modularity always increases
@@ -240,7 +241,7 @@ public class LouvainTest
         // Now try seeding it with a correct answer
         Louvain<Integer> comm = new Louvain<>(graph,
             (int) 1e6, 0);
-        comm.setRandomSet(1);
+        comm.setRandom(new Random(1));
         Map<Integer, Integer> truth = new HashMap<>();
         truth.put(0, 0);
         truth.put(1, 0);
@@ -285,7 +286,7 @@ public class LouvainTest
 
         // Now a wrong seed ... should still give the correct end result
         comm = new Louvain<>(graph, (int) 1e6, 0);
-        comm.setRandomSet(1);
+        comm.setRandom(new Random(1));
         truth.put(2, 1);
         truth.put(4, 0);
         truth.put(5, 0);
@@ -677,6 +678,68 @@ public class LouvainTest
             assertTrue(results.getModularity(
                 results.numLevels() - 1) < 0.57);
         }
+    }
+
+    /**
+     * Test of getRandom and setRandom methods, of class Louvain.
+     */
+    @Test
+    public void testSetRandom()
+    {
+        DenseMemoryGraph<Integer> graph = createCycle();
+        Louvain<Integer> instance = new Louvain<>(graph);
+        assertNotNull(instance.getRandom());
+
+        Random random = new Random(1);
+        instance.setRandom(random);
+        assertSame(random, instance.getRandom());
+
+        try
+        {
+            instance.setRandom(null);
+            fail("Should have thrown an exception for a null random.");
+        }
+        catch (IllegalArgumentException e)
+        {
+            // This is the correct path.
+        }
+        assertSame(random, instance.getRandom());
+
+        // The algorithm draws from the given random.
+        instance.solveCommunities();
+        assertNotEquals(new Random(1).nextLong(), random.nextLong());
+    }
+
+    /**
+     * Test that the deprecated setRandomSet method matches setRandom.
+     */
+    @Test
+    @SuppressWarnings("deprecation")
+    public void testSetRandomSet()
+    {
+        Louvain<Integer> instance = new Louvain<>(createCycle());
+        instance.setRandomSet(2);
+        Louvain<Integer> expected = new Louvain<>(createCycle());
+        expected.setRandom(new Random(2));
+        assertEquals(expected.solveCommunities().getNumPartitions(),
+            instance.solveCommunities().getNumPartitions());
+        assertEquals(expected.getRandom().nextLong(),
+            instance.getRandom().nextLong());
+    }
+
+    /**
+     * Creates a graph whose nodes form a cycle.
+     *
+     * @return A new graph.
+     */
+    private static DenseMemoryGraph<Integer> createCycle()
+    {
+        DenseMemoryGraph<Integer> graph = new DenseMemoryGraph<>(6, 6);
+        for (int i = 0; i < 6; ++i)
+        {
+            graph.addEdge(i, (i + 1) % 6);
+        }
+        return graph;
     }
 
 }

@@ -15,6 +15,7 @@
 package gov.sandia.cognition.learning.data.feature;
 
 import gov.sandia.cognition.collection.FiniteCapacityBuffer;
+import java.util.Random;
 import junit.framework.TestCase;
 
 /**
@@ -24,6 +25,9 @@ import junit.framework.TestCase;
 public class DelayFunctionTest
     extends TestCase
 {
+
+    /** The random number generator for the tests. */
+    protected Random random = new Random(1);
     
     /**
      * Constructor
@@ -42,7 +46,7 @@ public class DelayFunctionTest
     {
         System.out.println("getDelaySamples");
         
-        int N = (int) (Math.random() * 10) + 1;
+        int N = (int) (this.random.nextDouble() * 10) + 1;
         DelayFunction<Double> instance = new DelayFunction<Double>( N );
         
         assertEquals( N, instance.getDelaySamples() );
@@ -55,13 +59,13 @@ public class DelayFunctionTest
     {
         System.out.println("setDelaySamples");
         
-        int N = (int) (Math.random() * 10) + 1;
+        int N = (int) (this.random.nextDouble() * 10) + 1;
         DelayFunction<Double> instance = new DelayFunction<Double>( N );
         assertEquals( N, instance.getDelaySamples() );
-        instance.evaluate( Math.random() );
+        instance.evaluate( this.random.nextDouble() );
         
         instance = new DelayFunction<Double>( 0 );
-        instance.evaluate( Math.random() );
+        instance.evaluate( this.random.nextDouble() );
         
         try
         {
@@ -81,7 +85,7 @@ public class DelayFunctionTest
     {
         System.out.println("createDefaultState");
         
-        int N = (int) (Math.random() * 10) + 1;
+        int N = (int) (this.random.nextDouble() * 10) + 1;
         DelayFunction<Double> instance = new DelayFunction<Double>( N );
 
         FiniteCapacityBuffer<Double> b = instance.createDefaultState();
@@ -96,13 +100,13 @@ public class DelayFunctionTest
     {
         System.out.println("evaluate");
         
-        int N = (int) (Math.random() * 10) + 1;
+        int N = (int) (this.random.nextDouble() * 10) + 1;
         DelayFunction<Double> instance = new DelayFunction<Double>( N );
 
         FiniteCapacityBuffer<Double> b = new FiniteCapacityBuffer<Double>( N + 1 );
         for( int i = 0; i < (10*N); i++ )
         {
-            double v = Math.random();
+            double v = this.random.nextDouble();
             b.addLast( v );
             double e = b.iterator().next();
             
@@ -112,7 +116,7 @@ public class DelayFunctionTest
         instance = new DelayFunction<Double>( 0 );
         for( int i = 0; i < 10; i++ )
         {
-            double v = Math.random();
+            double v = this.random.nextDouble();
             assertEquals( v, instance.evaluate( v ) );
         }
 
@@ -125,7 +129,7 @@ public class DelayFunctionTest
     {
         System.out.println("clone");
         
-        int N = (int) (Math.random() * 10) + 1;
+        int N = (int) (this.random.nextDouble() * 10) + 1;
         DelayFunction<?> instance = new DelayFunction<Double>( N );
         DelayFunction<?> clone = instance.clone();
         assertNotSame( instance, clone );

@@ -19,6 +19,7 @@ Changes since last release:
     * SparseVectorFactoryMTJ.copyArray now stores only nonzero values.
     * Faster MTJ dot products between dense and sparse vectors (#18).
     * Faster MTJ SparseVector hashCode.
+    * Fixed IntArrayList.randomizeOrder never giving some orders.
     * Added CollectionUtil.countNonNull.
     * Added ArrayUtil.countNonZeros, gallopingSearch and createRange.
     * Added Matrix.incrementDiagonal.
@@ -32,6 +33,10 @@ Changes since last release:
     * Fixed custom SparseMatrix operations with a DiagonalMatrix giving wrong results.
     * Fixed Vector and Matrix equals treating NaN as equal to other values (#79).
     * DefaultWeightedPair equals and hashCode now include the weight (#74).
+    * Fixed IntArrayList and DoubleArrayList failing to grow from zero capacity, and shrinkToFit doing nothing.
+    * DoubleArrayList equals now treats NaN as equal to itself and 0.0 as different from -0.0, matching hashCode.
+    * Fixed DynamicArrayMap entries not being equal to other Map.Entry objects.
+    * Fixed FiniteCapacityBuffer.remove failing on null elements.
   * Learning:
     * Fixed normalized centroid creation modifying a zero first member.
     * Fixed linear regression regularizing the wrong number of coefficients.
@@ -58,6 +63,8 @@ Changes since last release:
   * Text:
     * Preserved small counts in logarithmic term weights.
     * Fixed ParallelLatentDirichletAllocationVectorGibbsSampler failing on counts that are not integers.
+  * Graph:
+    * Louvain, Permanence and PersonalizedPageRank now implement Randomized. Deprecated setRandomSet in favor of setRandom.
 
 Release 4.0.1 (2019-03-05):
   * Common:

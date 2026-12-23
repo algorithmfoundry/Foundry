@@ -177,6 +177,14 @@ public final class DoubleArrayList
         return hash;
     }
 
+    /**
+     * Determines if the given object is a DoubleArrayList with the same
+     * elements in the same order. As in Double.equals, NaN is equal to itself
+     * and 0.0 is not equal to -0.0, which is consistent with hashCode.
+     *
+     * @param o The object to compare to
+     * @return True if the given object is a list with equal elements
+     */
     @Override
     public boolean equals(Object o)
     {
@@ -191,7 +199,7 @@ public final class DoubleArrayList
         }
         for (int i = 0; i < size(); ++i)
         {
-            if (v.get(i) != get(i))
+            if (Double.compare(v.get(i), get(i)) != 0)
             {
                 return false;
             }

@@ -57,7 +57,7 @@ public class GreedyClusterInitializerTest
         EuclideanDistanceMetric metric = EuclideanDistanceMetric.INSTANCE;
         VectorMeanCentroidClusterCreator creator = 
             VectorMeanCentroidClusterCreator.INSTANCE;
-        Random random = new Random();
+        Random random = new Random(1);
         GreedyClusterInitializer<CentroidCluster<Vector>, Vector> init = 
             new GreedyClusterInitializer<CentroidCluster<Vector>, Vector>(
                 metric, creator, random);
