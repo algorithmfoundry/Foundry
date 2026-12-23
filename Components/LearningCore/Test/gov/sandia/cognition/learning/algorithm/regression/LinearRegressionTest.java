@@ -32,6 +32,7 @@ import java.util.Collection;
 import java.util.LinkedList;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  *
@@ -437,6 +438,19 @@ public class LinearRegressionTest
         assertEquals( 0.0, stat.getMeanL1Error() );
         assertEquals( 1.0, stat.getDegreesOfFreedom() );
 
+    }
+
+    /** Rejects mismatches even when two of the three sizes agree. */
+    public void testMismatchedStatisticSizes()
+    {
+        final Collection<Double> full = Arrays.asList(1.0, 2.0, 3.0);
+        final Collection<Double> shorter = Arrays.asList(1.0, 2.0);
+        assertThrows(IllegalArgumentException.class, () ->
+            new LinearRegression.Statistic(full, full, shorter, 1));
+        assertThrows(IllegalArgumentException.class, () ->
+            new LinearRegression.Statistic(full, shorter, full, 1));
+        assertThrows(IllegalArgumentException.class, () ->
+            new LinearRegression.Statistic(shorter, full, shorter, 1));
     }
 
 }
