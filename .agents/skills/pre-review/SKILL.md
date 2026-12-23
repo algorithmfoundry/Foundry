@@ -24,7 +24,8 @@ left for the maintainer to decide.
 
 ## 2. Mechanical checks
 - `git diff --check <base>`: no trailing whitespace or tabs.
-- Changed lines fit in 80 columns, except long code that can't wrap.
+- Apply the [80-column target](../../../StyleGuide.md#layout),
+  including its exceptions.
 - Imports: single-type, no wildcards, no unused ones.
 - Code still compiles on Java 8 (the build uses `--release 8`): no `var`,
   streams, `Optional` or newer APIs.
