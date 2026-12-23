@@ -22,6 +22,7 @@ import gov.sandia.cognition.collection.DoubleArrayList;
 import gov.sandia.cognition.collection.IntArrayList;
 import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.Pair;
+import gov.sandia.cognition.util.Randomized;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -45,6 +46,7 @@ import java.util.Set;
     year = 2008, publication
     = "Journal of Statistical Mechanics: Theory and Experiment")
 public class Louvain<NodeNameType>
+    implements Randomized
 {
 
     /**
@@ -146,7 +148,7 @@ public class Louvain<NodeNameType>
     /**
      * The random number generator to be used
      */
-    private Random generator;
+    private Random random;
 
     /**
      * Stores the results of the Louvain algorithm
@@ -277,18 +279,47 @@ public class Louvain<NodeNameType>
         this.wNeighbors = new DoubleArrayList(yale.getNeighborsWeights());
         this.neighborsFirstIdx = new IntArrayList(yale.getNeighborsFirstIndex());
 
-        generator = new Random();
+        this.random = new Random();
         results = new LouvainHierarchy<>(nodeMap);
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * @return {@inheritDoc}
+     * @since 4.1.0
+     */
+    @Override
+    public Random getRandom()
+    {
+        return this.random;
+    }
+
+    /**
+     * Sets the random number generator used to order the nodes. Set one with a
+     * fixed seed to get repeatable results.
+     *
+     * @param random The random number generator to use. Cannot be null.
+     * @since 4.1.0
+     */
+    @Override
+    public void setRandom(
+        final Random random)
+    {
+        ArgumentChecker.assertIsNotNull("random", random);
+        this.random = random;
     }
 
     /**
      * Initialize the random number generator with the input seed.
      *
      * @param seed The seed for the random number generator
+     * @deprecated Since 4.1.0. Use setRandom.
      */
+    @Deprecated
     public void setRandomSet(long seed)
     {
-        generator = new Random(seed);
+        this.setRandom(new Random(seed));
     }
 
     /**
@@ -508,7 +539,7 @@ public class Louvain<NodeNameType>
         }
         for (int i = 0; i < n; ++i)
         {
-            int randomPositionInRemainingList = generator.nextInt(n - i) + i;
+            int randomPositionInRemainingList = this.random.nextInt(n - i) + i;
             randomOrder.swap(i, randomPositionInRemainingList);
         }
 

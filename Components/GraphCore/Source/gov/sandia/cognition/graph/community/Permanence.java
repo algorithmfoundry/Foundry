@@ -19,7 +19,10 @@ import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.graph.DirectedNodeEdgeGraph;
 import gov.sandia.cognition.graph.GraphMetrics;
 import gov.sandia.cognition.collection.IntArrayList;
+import gov.sandia.cognition.util.ArgumentChecker;
+import gov.sandia.cognition.util.Randomized;
 import java.util.HashSet;
+import java.util.Random;
 import java.util.Set;
 
 /**
@@ -35,6 +38,7 @@ import java.util.Set;
     title = "On the permanence of vertices in network communities", year
     = 2014, type = PublicationType.Conference)
 public class Permanence<NodeNameType>
+    implements Randomized
 {
 
     /**
@@ -64,6 +68,11 @@ public class Permanence<NodeNameType>
     private double graphPermanence;
 
     /**
+     * The random number generator used to order the nodes in each pass
+     */
+    private Random random;
+
+    /**
      * Initialize the class with the input graph and parameters
      *
      * @param graph The graph to be partitioned
@@ -80,6 +89,35 @@ public class Permanence<NodeNameType>
         this.maxNumPasses = maxNumPasses;
         this.minPermanenceGain = minPermanenceGain;
         this.graphPermanence = -2;
+        this.random = new Random();
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * @return {@inheritDoc}
+     * @since 4.1.0
+     */
+    @Override
+    public Random getRandom()
+    {
+        return this.random;
+    }
+
+    /**
+     * Sets the random number generator used to order the nodes in each pass.
+     * Set one with a fixed seed before calling solveCommunities to get
+     * repeatable results.
+     *
+     * @param random The random number generator to use. Cannot be null.
+     * @since 4.1.0
+     */
+    @Override
+    public void setRandom(
+        final Random random)
+    {
+        ArgumentChecker.assertIsNotNull("random", random);
+        this.random = random;
     }
 
     /**
@@ -103,7 +141,7 @@ public class Permanence<NodeNameType>
             oldSum = sum;
             sum = 0;
             IntArrayList order = IntArrayList.range(n);
-            order.randomizeOrder();
+            order.randomizeOrder(this.random);
             for (int ii = 0; ii < n; ++ii)
             {
                 int i = order.get(ii);

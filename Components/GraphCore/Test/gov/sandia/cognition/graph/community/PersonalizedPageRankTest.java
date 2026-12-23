@@ -18,6 +18,7 @@ import gov.sandia.cognition.graph.DenseMemoryGraph;
 import gov.sandia.cognition.graph.DirectedNodeEdgeGraph;
 import gov.sandia.cognition.graph.WeightedDenseMemoryGraph;
 import gov.sandia.cognition.collection.DoubleArrayList;
+import java.util.Random;
 import java.util.Set;
 import org.junit.Test;
 
@@ -54,6 +55,7 @@ public class PersonalizedPageRankTest
         graph.addEdge(6, 7);
 
         PersonalizedPageRank<Integer> ppr = new PersonalizedPageRank<>(graph);
+        ppr.setRandom(new Random(1));
         DoubleArrayList rank = ppr.getScoresForAllNodesById(0);
         // These scores pulled by running the above test against the original Python code
         assertEquals(rank.get(0), 0.12537838024216372, 1e-10);
@@ -127,6 +129,7 @@ public class PersonalizedPageRankTest
         graph.addEdge(4, 4);
         graph.addEdge(6, 6);
         ppr = new PersonalizedPageRank<>(graph);
+        ppr.setRandom(new Random(1));
         rank = ppr.getScoresForAllNodesById(0);
         // These scores pulled by running the above test against the original Python code
         assertEquals(rank.get(0), 0.12537838024216372, 1e-10);
@@ -186,6 +189,7 @@ public class PersonalizedPageRankTest
         graph.addEdge(5, 4, .1);
 
         PersonalizedPageRank<Integer> ppr = new PersonalizedPageRank<>(graph);
+        ppr.setRandom(new Random(1));
         DoubleArrayList from3 = ppr.getScoresForAllNodesByIdMultirun(
             graph.getNodeId(3), 20000);
         DoubleArrayList from4 = ppr.getScoresForAllNodesByIdMultirun(
@@ -329,6 +333,7 @@ public class PersonalizedPageRankTest
         graph.addEdge(25, 27);
 
         PersonalizedPageRank<Integer> ppr = new PersonalizedPageRank<>(graph);
+        ppr.setRandom(new Random(1));
         DoubleArrayList scores = ppr.getScoresForAllNodes(1);
         assertEquals(scores.get(0), 0.05443035867625151, 1e-10);
         assertEquals(scores.get(1), 0.02019683469901085, 1e-10);
@@ -357,6 +362,75 @@ public class PersonalizedPageRankTest
         assertEquals(scores.get(24), 0, 1e-10);
         assertEquals(scores.get(25), 0, 1e-10);
         assertEquals(scores.get(26), 0, 1e-10);
+    }
+
+    /**
+     * Test of getRandom and setRandom methods, of class PersonalizedPageRank.
+     */
+    @Test
+    public void testSetRandom()
+    {
+        DenseMemoryGraph<Integer> graph = createCompleteGraph();
+        PersonalizedPageRank<Integer> instance
+            = new PersonalizedPageRank<>(graph);
+        assertNotNull(instance.getRandom());
+
+        Random random = new Random(1);
+        instance.setRandom(random);
+        assertSame(random, instance.getRandom());
+
+        try
+        {
+            instance.setRandom(null);
+            fail("Should have thrown an exception for a null random.");
+        }
+        catch (IllegalArgumentException e)
+        {
+            // This is the correct path.
+        }
+        assertSame(random, instance.getRandom());
+
+        // The algorithm draws from the given random.
+        instance.getScoresForAllNodesById(0, true);
+        assertNotEquals(new Random(1).nextLong(), random.nextLong());
+    }
+
+    /**
+     * Test that the deprecated setRandomSet method matches setRandom.
+     */
+    @Test
+    @SuppressWarnings("deprecation")
+    public void testSetRandomSet()
+    {
+        PersonalizedPageRank<Integer> instance
+            = new PersonalizedPageRank<>(createCompleteGraph());
+        instance.setRandomSet(2);
+        PersonalizedPageRank<Integer> expected
+            = new PersonalizedPageRank<>(createCompleteGraph());
+        expected.setRandom(new Random(2));
+        assertEquals(expected.getScoresForAllNodesById(0, true),
+            instance.getScoresForAllNodesById(0, true));
+        assertEquals(expected.getRandom().nextLong(),
+            instance.getRandom().nextLong());
+    }
+
+    /**
+     * Creates a graph with an edge between every pair of nodes, so that each
+     * node has several neighbors to order.
+     *
+     * @return A new graph.
+     */
+    private static DenseMemoryGraph<Integer> createCompleteGraph()
+    {
+        DenseMemoryGraph<Integer> graph = new DenseMemoryGraph<>(6, 15);
+        for (int i = 0; i < 6; ++i)
+        {
+            for (int j = i + 1; j < 6; ++j)
+            {
+                graph.addEdge(i, j);
+            }
+        }
+        return graph;
     }
 
 }

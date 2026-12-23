@@ -17,6 +17,7 @@ package examples;
 import examples.io.GraphFileIo;
 import gov.sandia.cognition.graph.DirectedNodeEdgeGraph;
 import gov.sandia.cognition.graph.community.Louvain;
+import java.util.Random;
 
 /**
  * A very simple application that runs Louvain on the graph stored in an input
@@ -134,7 +135,7 @@ public class RunLouvain
         Louvain<String> louvain = new Louvain<>(graph, 1000, 1e-5);
         if (a.randomSeed != null)
         {
-            louvain.setRandomSet(a.randomSeed);
+            louvain.setRandom(new Random(a.randomSeed));
         }
         Louvain.LouvainHierarchy<String> output = louvain.solveCommunities();
 

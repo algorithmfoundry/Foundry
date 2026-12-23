@@ -17,10 +17,12 @@ package gov.sandia.cognition.graph.community;
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.graph.DirectedNodeEdgeGraph;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.DefaultKeyValuePair;
 import gov.sandia.cognition.collection.DoubleArrayList;
 import gov.sandia.cognition.collection.IntArrayList;
 import gov.sandia.cognition.util.Pair;
+import gov.sandia.cognition.util.Randomized;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -44,6 +46,7 @@ import java.util.Set;
     = "Personalized PageRank code", author = "dgleich", year = 2016, url
     = "https://gist.github.com/dgleich/6201856")
 public class PersonalizedPageRank<NodeNameType>
+    implements Randomized
 {
 
     /**
@@ -89,7 +92,7 @@ public class PersonalizedPageRank<NodeNameType>
     /**
      * The random number generator for this instance
      */
-    private Random generator;
+    private Random random;
 
     /**
      * The tolerance for spreading PPR further
@@ -143,7 +146,7 @@ public class PersonalizedPageRank<NodeNameType>
             }
         }
         this.gVol = tmpgVol;
-        this.generator = new Random();
+        this.random = new Random();
     }
 
     /**
@@ -159,13 +162,42 @@ public class PersonalizedPageRank<NodeNameType>
     }
 
     /**
+     * {@inheritDoc}
+     *
+     * @return {@inheritDoc}
+     * @since 4.1.0
+     */
+    @Override
+    public Random getRandom()
+    {
+        return this.random;
+    }
+
+    /**
+     * Sets the random number generator used to order the neighbors of each
+     * node. Set one with a fixed seed to get repeatable results.
+     *
+     * @param random The random number generator to use. Cannot be null.
+     * @since 4.1.0
+     */
+    @Override
+    public void setRandom(
+        final Random random)
+    {
+        ArgumentChecker.assertIsNotNull("random", random);
+        this.random = random;
+    }
+
+    /**
      * Initialize the random number generator with the input seed.
      *
      * @param seed The seed for the random number generator
+     * @deprecated Since 4.1.0. Use setRandom.
      */
+    @Deprecated
     public void setRandomSet(long seed)
     {
-        generator = new Random(seed);
+        this.setRandom(new Random(seed));
     }
 
     /**
@@ -315,7 +347,7 @@ public class PersonalizedPageRank<NodeNameType>
                 neighborsFirstIdx.get(v + 1));
             if (randomized)
             {
-                range.randomizeOrder(generator);
+                range.randomizeOrder(this.random);
             }
             for (int m = 0; m < range.size(); ++m)
             {
@@ -573,7 +605,7 @@ public class PersonalizedPageRank<NodeNameType>
                 volS += nodeWeightedDegree.get(idx);
                 IntArrayList loop = IntArrayList.range(neighborsFirstIdx.get(idx),
                     neighborsFirstIdx.get(idx + 1));
-                loop.randomizeOrder(generator);
+                loop.randomizeOrder(this.random);
                 for (int s = 0; s < loop.size(); ++s)
                 {
                     int j = loop.get(s);
