@@ -286,14 +286,8 @@ public class FletcherXuHybridEstimation
             Matrix JtJpI = cache.JtJ.scale(-1.0);
             Vector Jte = cache.Jte;
             
-            int M = JtJpI.getNumRows();
-            for( int i = 0; i < M; i++ )
-            {
-                // Again, the damping factor is subtracted to compensate for the
-                // negative between gradient and direction
-                double v = JtJpI.getElement(i, i);
-                JtJpI.setElement(i, i, v - this.dampingFactor );
-            }
+            // Subtract damping because the gradient direction is negated.
+            JtJpI.incrementDiagonal(-this.dampingFactor);
             
             // This is the ridge-regression (Tikhonov regularization) step to solve
             // for the parameter change

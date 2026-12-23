@@ -404,7 +404,7 @@ public class BinomialDistribution
             {
                 double n1 = MathUtil.logBinomialCoefficient(N, k);
                 double n2 = (k==0) ? 0.0 : (k * Math.log(p));
-                double n3 = ((N-k)==0) ? 0.0 : ((N-k) * Math.log(1.0-p));
+                double n3 = ((N-k)==0) ? 0.0 : ((N-k) * MathUtil.log1Plus(-p));
                 return n1+n2+n3;
             }
         }

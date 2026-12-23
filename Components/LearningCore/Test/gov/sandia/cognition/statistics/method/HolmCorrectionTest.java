@@ -14,7 +14,10 @@
 
 package gov.sandia.cognition.statistics.method;
 
+import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import java.util.Arrays;
 import java.util.Collection;
+import java.util.Collections;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
@@ -65,7 +68,10 @@ public class HolmCorrectionTest
         System.out.println( "Result: " + result );
 
         // The comparison with the r-th smallest of the m p-values (counting
-        // from 0) gets the Sidak-adjusted alpha for m - r comparisons.
+        // from 0) gets the Sidak-adjusted alpha for m - r comparisons, up to
+        // the first accepted one. Here that is the second smallest, so the
+        // largest has the same adjusted alpha as it does.
+        final int firstAcceptedRank = 1;
         final int treatmentCount = result.getTreatmentCount();
         assertEquals( 3, treatmentCount );
         final int comparisonCount = treatmentCount * (treatmentCount - 1) / 2;
@@ -88,7 +94,8 @@ public class HolmCorrectionTest
                 }
 
                 final double expected =
-                    SidakCorrection.adjust( alpha, comparisonCount - rank );
+                    SidakCorrection.adjust( alpha, comparisonCount
+                        - Math.min( rank, firstAcceptedRank ) );
                 assertEquals( expected, result.getAdjustedAlpha( i, j ),
                     TOLERANCE );
                 assertEquals( expected, result.getAdjustedAlpha( j, i ),
@@ -97,6 +104,126 @@ public class HolmCorrectionTest
                     result.acceptNullHypothesis( i, j ) );
             }
         }
+    }
+
+    /**
+     * Every pair from the first accepted one on, in order of p-value, must be
+     * accepted, even if its p-value is below its own threshold.
+     */
+    @Test
+    public void testStopsAtFirstAccepted()
+    {
+        System.out.println( "Stops at first accepted" );
+
+        final double alpha = 0.05;
+        final double first = SidakCorrection.adjust( alpha, 3 );
+        final double second = SidakCorrection.adjust( alpha, 2 );
+
+        // The second smallest is accepted, so the largest is too, even though
+        // it is below alpha.
+        this.checkPairs( alpha,
+            new double[]{ 0.04, 0.001, 0.03 },
+            new double[]{ second, first, second },
+            new boolean[]{ true, false, true } );
+
+        // The smallest is accepted, so all of them are.
+        this.checkPairs( alpha,
+            new double[]{ 0.02, 0.03, 0.04 },
+            new double[]{ first, first, first },
+            new boolean[]{ true, true, true } );
+
+        // None is accepted, so each has its own threshold.
+        this.checkPairs( alpha,
+            new double[]{ 0.04, 0.02, 0.001 },
+            new double[]{ alpha, second, first },
+            new boolean[]{ false, false, false } );
+    }
+
+    /**
+     * Checks the thresholds and decisions for three treatments.
+     * @param alpha
+     * Uncompensated alpha
+     * @param pvalues
+     * P-values of the pairs (0,1), (0,2) and (1,2)
+     * @param expectedAlphas
+     * Expected adjusted alphas of those pairs
+     * @param expectedAccepts
+     * Whether each of those pairs should be accepted
+     */
+    private void checkPairs(
+        final double alpha,
+        final double[] pvalues,
+        final double[] expectedAlphas,
+        final boolean[] expectedAccepts )
+    {
+        final HolmCorrection instance =
+            new HolmCorrection( new FixedPairwiseTest( pvalues ) );
+        final Collection<? extends Collection<Integer>> treatments =
+            Arrays.asList( Collections.singleton( 0 ),
+                Collections.singleton( 1 ), Collections.singleton( 2 ) );
+        final HolmCorrection.Statistic result =
+            instance.evaluateNullHypotheses( treatments, alpha );
+        for( int i = 0; i < 3; i++ )
+        {
+            for( int j = i + 1; j < 3; j++ )
+            {
+                final int pair = i + j - 1;
+                assertEquals( pvalues[pair],
+                    result.getNullHypothesisProbability( i, j ), 0.0 );
+                assertEquals( expectedAlphas[pair],
+                    result.getAdjustedAlpha( i, j ), TOLERANCE );
+                assertEquals( expectedAlphas[pair],
+                    result.getAdjustedAlpha( j, i ), TOLERANCE );
+                assertEquals( expectedAccepts[pair],
+                    result.acceptNullHypothesis( i, j ) );
+                assertEquals( expectedAccepts[pair],
+                    result.acceptNullHypothesis( j, i ) );
+            }
+        }
+    }
+
+    /**
+     * Pairwise test that returns given p-values for three treatments, each
+     * holding only its own index.
+     */
+    private static class FixedPairwiseTest
+        extends AbstractCloneableSerializable
+        implements NullHypothesisEvaluator<Collection<? extends Number>>
+    {
+
+        /**
+         * P-values of the pairs (0,1), (0,2) and (1,2)
+         */
+        private final double[] pvalues;
+
+        /**
+         * Creates a new instance of FixedPairwiseTest
+         * @param pvalues
+         * P-values of the pairs (0,1), (0,2) and (1,2)
+         */
+        private FixedPairwiseTest(
+            final double[] pvalues )
+        {
+            this.pvalues = pvalues;
+        }
+
+        @Override
+        public ConfidenceStatistic evaluateNullHypothesis(
+            final Collection<? extends Number> data1,
+            final Collection<? extends Number> data2 )
+        {
+            final int i = data1.iterator().next().intValue();
+            final int j = data2.iterator().next().intValue();
+            return new AbstractConfidenceStatistic( this.pvalues[i + j - 1] )
+            {
+                @Override
+                public double getTestStatistic()
+                {
+                    return 0.0;
+                }
+            };
+        }
+
     }
 
 }

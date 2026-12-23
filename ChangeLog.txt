@@ -8,6 +8,7 @@ Changes since last release:
   * Common:
     * Fixed DefaultKeyValuePair.equals for null keys and values.
     * FiniteCapacityBuffer.addFirst/addLast now return void (Java 21).
+    * Added ArgumentChecker.assertSameSize for paired collections.
     * Added Evaluator.evaluateAll for evaluating collections in order.
     * Upgraded XStream to 1.4.21. XML reading now allows only Foundry, MTJ and standard Java types by default.
     * On Java 17 and later, XStream needs --add-opens for java.base/java.util and java.base/java.lang.
@@ -17,18 +18,26 @@ Changes since last release:
     * SparseVectorFactoryMTJ.copyArray now stores only nonzero values.
     * Faster MTJ dot products between dense and sparse vectors (#18).
     * Faster MTJ SparseVector hashCode.
+    * Added CollectionUtil.countNonNull.
     * Added ArrayUtil.countNonZeros, gallopingSearch and createRange.
+    * Added Matrix.incrementDiagonal.
     * Added VectorIntersectionIterator and VectorUtil.nextNonZeroOrNull.
     * Fixed MutableInteger and MutableLong scaledPlusEquals and scaledMinusEquals not matching scaledPlus and scaledMinus.
   * Learning:
+    * Fixed linear regression regularizing the wrong number of coefficients.
     * Added DatasetUtil.transformInputs, transformOutputs, transformInputsAndOutputs and weighted versions.
     * Added DatasetUtil.createTargetEstimatePairs for model predictions.
+    * Improved accuracy of distribution tails and log probabilities.
+    * Fixed negative samples for small geometric and Yule-Simon parameters.
     * DiscreteSamplingUtil now throws IllegalArgumentException for empty proportions or ones without a positive sum.
     * Fixed ProbabilityMassFunctionUtil.sampleSingle ignoring all but the first weight (#87).
+    * Fixed linear regression statistics accepting mismatched sample counts.
     * Fixed equals in the conjugate gradient matrix solvers comparing the search direction with the solution.
     * Fixed ProbabilityMassFunctionUtil.computeCumulativeValue summing past the support and hanging at Integer.MAX_VALUE.
     * Fixed AdaptiveRejectionSampling envelopes throwing outside the support; they now give zero density there.
+    * Fixed HolmCorrection not accepting all remaining hypotheses after the first accepted one.
   * Text:
+    * Preserved small counts in logarithmic term weights.
     * Fixed ParallelLatentDirichletAllocationVectorGibbsSampler failing on counts that are not integers.
 
 Release 4.0.1 (2019-03-05):

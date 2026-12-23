@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.learning.data;
 
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.Pair;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -186,16 +187,9 @@ public class DefaultWeightedInputOutputPair<InputType, OutputType>
         final Collection<OutputType> outputs,
         final Collection<? extends Number> weights)
     {
+        ArgumentChecker.assertSameSize("inputs", inputs, "outputs", outputs);
+        ArgumentChecker.assertSameSize("inputs", inputs, "weights", weights);
         final int count = inputs.size();
-        if ((count != outputs.size()) &&
-            (count != weights.size()))
-        {
-            throw new IllegalArgumentException(
-                "The inputs, outputs, and weights collections "
-                + "must be the same size ("
-                + inputs.size() + ", " + outputs.size() + ", " + weights.size()
-                + ")");
-        }
 
         final Iterator<InputType> ii = inputs.iterator();
         final Iterator<OutputType> io = outputs.iterator();

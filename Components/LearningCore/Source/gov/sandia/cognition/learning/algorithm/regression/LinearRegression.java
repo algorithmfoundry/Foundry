@@ -185,13 +185,9 @@ public class LinearRegression
         else
         {
             Matrix lhs = X.times( Xt );
-            if( this.regularization > 0.0 )
+            if (this.regularization > 0.0)
             {
-                for( int i = 0; i < numSamples; i++ )
-                {
-                    double v = lhs.getElement(i, i);
-                    lhs.setElement(i, i, v + this.regularization);
-                }
+                lhs.incrementDiagonal(this.regularization);
             }
             Vector rhs = y.times( Xt );
             coefficients = lhs.solve( rhs );
@@ -387,12 +383,8 @@ public class LinearRegression
             int numParameters )
         {
             
-            if ((targets.size() != estimates.size()) &&
-                (targets.size() != weights.size()))
-            {
-                throw new IllegalArgumentException(
-                    "Targets, Estimates, and Weights must be the same size!" );
-            }
+            ArgumentChecker.assertSameSize("targets", targets, "estimates", estimates);
+            ArgumentChecker.assertSameSize("targets", targets, "weights", weights);
 
             // Compute the errors between the targets and the estimates
             int num = targets.size();

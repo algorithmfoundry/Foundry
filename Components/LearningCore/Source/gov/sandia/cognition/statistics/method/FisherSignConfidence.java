@@ -18,6 +18,7 @@ import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.statistics.distribution.BinomialDistribution;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.Collection;
 import java.util.Iterator;
 
@@ -70,11 +71,7 @@ public class FisherSignConfidence
         Collection<? extends Number> data2)
     {
 
-        if (data1.size() != data2.size())
-        {
-            throw new IllegalArgumentException(
-                "data1 and data2 must have same number of elements.");
-        }
+        ArgumentChecker.assertSameSize("data1", data1, "data2", data2);
 
         int N = 0;
         int b = 0;

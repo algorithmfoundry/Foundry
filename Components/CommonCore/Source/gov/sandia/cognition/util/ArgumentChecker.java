@@ -13,6 +13,8 @@
 
 package gov.sandia.cognition.util;
 
+import java.util.Collection;
+
 /**
  * A utility class for checking arguments to a function. If the constraint is
  * violated, then an IllegalArgumentException is thrown.
@@ -220,4 +222,30 @@ public class ArgumentChecker
         }
     }
 
+    /**
+     * Checks that two collections have the same size.
+     *
+     * @param firstName Name of the first argument.
+     * @param first First collection. Cannot be null.
+     * @param secondName Name of the second argument.
+     * @param second Second collection. Cannot be null and must have the
+     *     same size as the first.
+     * @since 4.1.0
+     */
+    public static void assertSameSize(
+        final String firstName,
+        final Collection<?> first,
+        final String secondName,
+        final Collection<?> second)
+    {
+        assertIsNotNull(firstName, first);
+        assertIsNotNull(secondName, second);
+        final int firstSize = first.size();
+        final int secondSize = second.size();
+        if (firstSize != secondSize)
+        {
+            throw new IllegalArgumentException(firstName + " and " + secondName
+                + " must have the same size (" + firstSize + " != " + secondSize + ").");
+        }
+    }
 }

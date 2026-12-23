@@ -500,7 +500,7 @@ public class BetaDistribution
             else
             {
                 final double n1 = (alpha-1) * Math.log(x);
-                final double n2 = (beta-1) * Math.log( 1.0-x );
+                final double n2 = (beta-1) * MathUtil.log1Plus(-x);
                 final double d1 = MathUtil.logBetaFunction( alpha, beta );
                 plog = n1 + n2 - d1;
             }

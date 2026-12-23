@@ -32,6 +32,7 @@ import java.util.Collection;
 import java.util.LinkedList;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  *
@@ -197,6 +198,26 @@ public class LinearRegressionTest
 
     }
     
+    /** Regularize both coefficients regardless of the number of samples. */
+    public void testRegularizedSolve()
+    {
+        final LinearRegression learner = new LinearRegression();
+        learner.setUsePseudoInverse(false);
+        learner.setRegularization(1.0);
+        final VectorFactory<?> factory = VectorFactory.getDefault();
+        final LinearDiscriminantWithBias model = learner.learn(Arrays.asList(
+            DefaultInputOutputPair.create(factory.copyValues(-1.0), 0.0),
+            DefaultInputOutputPair.create(factory.copyValues(0.0), 1.0),
+            DefaultInputOutputPair.create(factory.copyValues(1.0), 2.0)));
+        assertEquals(2.0 / 3.0, model.getWeightVector().get(0), 1e-12);
+        assertEquals(0.75, model.getBias(), 1e-12);
+
+        // One sample still requires regularization on the bias.
+        final LinearDiscriminantWithBias single = learner.learn(Arrays.asList(
+            DefaultInputOutputPair.create(factory.copyValues(0.0), 2.0)));
+        assertEquals(1.0, single.getBias(), 1e-12);
+    }
+
     /**
      * This tests Justin's pathological example that kills the LU solver.
      */
@@ -258,9 +279,10 @@ public class LinearRegressionTest
         {
             System.out.println( i + ": " + resultLUr.evaluate( data.get(i).getInput() ) );
         }
-        assertEquals( -0.0711990287795472, resultLUr.evaluate( data.get(0).getInput() ), EPS );
-        assertEquals(  1.2142398057559096, resultLUr.evaluate( data.get(1).getInput() ), EPS );
-        assertEquals(  1.856959223023638, resultLUr.evaluate( data.get(2).getInput() ), EPS );
+        // Solve (X^T X + 0.001 I) w = X^T y, including the bias.
+        assertEquals( -0.07115485229739, resultLUr.evaluate( data.get(0).getInput() ), EPS );
+        assertEquals(  1.21410718791228, resultLUr.evaluate( data.get(1).getInput() ), EPS );
+        assertEquals(  1.85673820801711, resultLUr.evaluate( data.get(2).getInput() ), EPS );
 
 
     }
@@ -437,6 +459,19 @@ public class LinearRegressionTest
         assertEquals( 0.0, stat.getMeanL1Error() );
         assertEquals( 1.0, stat.getDegreesOfFreedom() );
 
+    }
+
+    /** Rejects mismatches even when two of the three sizes agree. */
+    public void testMismatchedStatisticSizes()
+    {
+        final Collection<Double> full = Arrays.asList(1.0, 2.0, 3.0);
+        final Collection<Double> shorter = Arrays.asList(1.0, 2.0);
+        assertThrows(IllegalArgumentException.class, () ->
+            new LinearRegression.Statistic(full, full, shorter, 1));
+        assertThrows(IllegalArgumentException.class, () ->
+            new LinearRegression.Statistic(full, shorter, full, 1));
+        assertThrows(IllegalArgumentException.class, () ->
+            new LinearRegression.Statistic(shorter, full, shorter, 1));
     }
 
 }
