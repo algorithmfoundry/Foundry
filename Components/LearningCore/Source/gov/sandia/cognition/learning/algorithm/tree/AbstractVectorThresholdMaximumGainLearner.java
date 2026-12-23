@@ -227,7 +227,8 @@ public abstract class AbstractVectorThresholdMaximumGainLearner<OutputType>
      * @return
      *      A pair containing the best gain computed and its associated
      *      threshold. If there is no good split point, null is returned. This
-     *      can happen if there is no data or every value is the same.
+     *      can happen if there is no data, every value is the same, or ties
+     *      leave no split with the minimum number of examples on each side.
      */
     protected DefaultPair<Double, Double> computeBestGainAndThreshold(
         final Collection<? extends InputOutputPair<? extends Vectorizable, OutputType>> data,
@@ -315,15 +316,10 @@ public abstract class AbstractVectorThresholdMaximumGainLearner<OutputType>
             final double value = valueLabel.getWeight();
 
             // Check if it is worth evaluating a threshold between
-            // previous and next value.
-            if (i < this.minSplitSize)
-            {
-                // We are going to loop over a threshold value that is >=
-                // to handle equivalent values properly. However, we also need
-                // to ignore the first minSplitSize values.
-                bestThreshold = value;
-            }
-            else if (value != previousValue)
+            // previous and next value. We are going to loop over a threshold
+            // value that is >= to handle equivalent values properly. However,
+            // we also need to ignore the first minSplitSize values.
+            if (i >= this.minSplitSize && value != previousValue)
             {
                 // Compute the gain.
                 final double gain = computeSplitGain(
@@ -375,6 +371,12 @@ public abstract class AbstractVectorThresholdMaximumGainLearner<OutputType>
             negativeCounts.increment(label);
         }
 
+        if (!validSplit)
+        {
+            // Ties in the values left no place to split.
+            return null;
+        }
+
         // Sanity check to make sure we found a threshold that
         // partitions the values.
         if (   bestThreshold <= smallestValue
@@ -385,11 +387,6 @@ public abstract class AbstractVectorThresholdMaximumGainLearner<OutputType>
                 + "values (" + smallestValue + ", " + largestValue + "]");
         }
 
-        if (!validSplit)
-        {
-            return null;
-        }
-        
         // Return the pair containing the best gain and best threshold
         // found.
         return new DefaultPair<Double, Double>(bestGain, bestThreshold);
