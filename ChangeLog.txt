@@ -19,6 +19,7 @@ Changes since last release:
     * SparseVectorFactoryMTJ.copyArray now stores only nonzero values.
     * Faster MTJ dot products between dense and sparse vectors (#18).
     * Faster MTJ SparseVector hashCode.
+    * Fixed IntArrayList.randomizeOrder never giving some orders.
     * Added CollectionUtil.countNonNull.
     * Added ArrayUtil.countNonZeros, gallopingSearch and createRange.
     * Added Matrix.incrementDiagonal.
