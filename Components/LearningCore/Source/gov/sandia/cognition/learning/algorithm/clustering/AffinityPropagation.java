@@ -17,6 +17,7 @@ package gov.sandia.cognition.learning.algorithm.clustering;
 import gov.sandia.cognition.algorithm.MeasurablePerformanceAlgorithm;
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
+import gov.sandia.cognition.collection.CollectionUtil;
 import gov.sandia.cognition.learning.algorithm.AbstractAnytimeBatchLearner;
 import gov.sandia.cognition.learning.algorithm.clustering.cluster.CentroidCluster;
 import gov.sandia.cognition.learning.function.distance.DivergenceFunctionContainer;
@@ -210,7 +211,7 @@ public class AffinityPropagation<DataType>
     
     protected boolean initializeAlgorithm()
     {
-        if (this.getData() == null || this.getData().size() <= 0)
+        if (CollectionUtil.isEmpty(this.getData()))
         {
             // Make sure that the data is valid.
             return false;
@@ -569,7 +570,7 @@ public class AffinityPropagation<DataType>
         final ArrayList<DataType> examples)
     {
         this.examples = examples;
-        this.exampleCount = examples == null ? 0 : examples.size();
+        this.exampleCount = CollectionUtil.size(examples);
     }
 
     /**

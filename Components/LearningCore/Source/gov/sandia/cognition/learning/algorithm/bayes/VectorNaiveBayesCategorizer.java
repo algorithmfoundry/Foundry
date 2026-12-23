@@ -253,7 +253,7 @@ public class VectorNaiveBayesCategorizer<CategoryType, DistributionType extends 
         final List<DistributionType> first =
             CollectionUtil.getFirst(this.conditionals.values());
 
-        return first == null ? 0 : first.size();
+        return CollectionUtil.size(first);
     }
 
     /**

@@ -16,6 +16,7 @@ package gov.sandia.cognition.learning.algorithm.ensemble;
 
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
+import gov.sandia.cognition.collection.CollectionUtil;
 import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.learning.algorithm.AbstractAnytimeSupervisedBatchLearner;
 import gov.sandia.cognition.learning.algorithm.BatchLearner;
@@ -118,7 +119,7 @@ public class AdaBoost<InputType>
     @Override
     protected boolean initializeAlgorithm()
     {
-        if (this.getData() == null || this.getData().size() <= 0)
+        if (CollectionUtil.isEmpty(this.getData()))
         {
             // This is an invalid dataset.
             return false;

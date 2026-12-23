@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.learning.algorithm.tree;
 
+import gov.sandia.cognition.collection.CollectionUtil;
 import gov.sandia.cognition.learning.algorithm.SupervisedBatchLearner;
 import gov.sandia.cognition.learning.function.categorization.Categorizer;
 import gov.sandia.cognition.learning.data.InputOutputPair;
@@ -197,7 +198,7 @@ public class CategorizationTreeLearner<InputType, OutputType>
         final Collection<? extends InputOutputPair<? extends InputType, OutputType>> data,
         final AbstractDecisionTreeNode<InputType, OutputType, ?> parent)
     {
-        if (data == null || data.size() <= 0)
+        if (CollectionUtil.isEmpty(data))
         {
             // Invalid data, nothing to learn. This case should never happen.
             return null;

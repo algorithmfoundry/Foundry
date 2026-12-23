@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.learning.algorithm.tree;
 
+import gov.sandia.cognition.collection.CollectionUtil;
 import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.learning.algorithm.BatchLearner;
 import gov.sandia.cognition.learning.algorithm.SupervisedBatchLearner;
@@ -162,7 +163,7 @@ public class RegressionTreeLearner<InputType>
         final AbstractDecisionTreeNode<InputType, Double, ?> parent)
     {
 
-        if (data == null || data.size() <= 0)
+        if (CollectionUtil.isEmpty(data))
         {
             // Invalid data, nothing to learn.
             return null;
