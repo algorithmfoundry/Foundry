@@ -34,7 +34,7 @@ public class DefaultBooleanToNumberConverterTest
      */
     public DefaultBooleanToNumberConverterTest()
     {
-        this.random = new Random();
+        this.random = new Random(1);
     }
 
     /**
