@@ -134,6 +134,40 @@ public class SparseVector
     }
     
     @Override
+    public Vector plus(
+        final Vector other)
+    {
+        if (other.isSparse())
+        {
+            return super.plus(other);
+        }
+        else
+        {
+            // The sum with a dense vector is dense.
+            final Vector result = this.cloneDense();
+            result.plusEquals(other);
+            return result;
+        }
+    }
+
+    @Override
+    public Vector minus(
+        final Vector other)
+    {
+        if (other.isSparse())
+        {
+            return super.minus(other);
+        }
+        else
+        {
+            // The difference from a dense vector is dense.
+            final Vector result = this.cloneDense();
+            result.minusEquals(other);
+            return result;
+        }
+    }
+
+    @Override
     public Vector times(
         final AbstractMTJMatrix matrix)
     {
