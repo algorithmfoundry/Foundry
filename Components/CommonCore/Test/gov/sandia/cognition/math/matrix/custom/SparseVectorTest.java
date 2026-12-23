@@ -152,6 +152,45 @@ public class SparseVectorTest
     }
 
     /**
+     * Test of stack method, of class SparseVector, when the vectors store
+     * zeros. It copies them, like clone does.
+     */
+    public void testStackStoredZeros()
+    {
+        // Subtracting leaves a stored zero at the first index.
+        final SparseVector v1 = new SparseVector(
+            new DenseVector(new double[] {1.0, 2.0}));
+        v1.minusEquals(new SparseVector(
+            new DenseVector(new double[] {1.0, 3.0})));
+        assertEquals(2, v1.getEntryCount());
+        final SparseVector v2 = new SparseVector(
+            new DenseVector(new double[] {0.0, 4.0, Double.NaN}));
+
+        Vector result = v1.stack(v2);
+        assertEquals(new DenseVector(
+            new double[] {0.0, -1.0, 0.0, 4.0, Double.NaN}), result);
+        assertEquals(4, result.getEntryCount());
+
+        result = v2.stack(v1);
+        assertEquals(new DenseVector(
+            new double[] {0.0, 4.0, Double.NaN, 0.0, -1.0}), result);
+        assertEquals(4, result.getEntryCount());
+
+        result = v1.stack(v1);
+        assertEquals(new DenseVector(
+            new double[] {0.0, -1.0, 0.0, -1.0}), result);
+        assertEquals(4, result.getEntryCount());
+
+        // Every stored value is a zero.
+        final SparseVector zeros = v1.clone();
+        zeros.minusEquals(v1);
+        assertEquals(2, zeros.getEntryCount());
+        result = zeros.stack(zeros);
+        assertEquals(new DenseVector(4), result);
+        assertEquals(4, result.getEntryCount());
+    }
+
+    /**
      * Test of iterator method, of class SparseVector, when there are no
      * entries left.
      */

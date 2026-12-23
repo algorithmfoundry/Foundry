@@ -30,6 +30,7 @@ Changes since last release:
     * Added MathUtil.log and logEquals for arrays.
     * Fixed MutableInteger and MutableLong scaledPlusEquals and scaledMinusEquals not matching scaledPlus and scaledMinus.
     * Fixed custom SparseVector dotTimes and dotTimesEquals failing for some sparse vectors.
+    * Fixed custom SparseVector stack failing when a vector stores zeros.
     * Fixed custom SparseMatrix operations with a DiagonalMatrix giving wrong results.
     * Fixed custom SparseMatrix iterator failing for a matrix with no rows.
     * Custom SparseMatrix and SparseVector iterators now throw NoSuchElementException when no entries are left.

@@ -679,10 +679,11 @@ public class SparseVector
         compress();
         other.compress();
         int len = dimensionality + other.dimensionality;
-        int nnz = countNonZeros() + other.countNonZeros();
+        // This includes any stored zeros, since they are copied too.
+        int numEntries = indices.length + other.indices.length;
         SparseVector result = new SparseVector(len);
-        result.values = new double[nnz];
-        result.indices = new int[nnz];
+        result.values = new double[numEntries];
+        result.indices = new int[numEntries];
         int idx = 0;
         for (int i = 0; i < indices.length; ++i)
         {
