@@ -67,6 +67,7 @@ Changes since last release:
     * Fixed ParallelLatentDirichletAllocationVectorGibbsSampler failing on counts that are not integers.
   * Graph:
     * Louvain, Permanence and PersonalizedPageRank now implement Randomized. Deprecated setRandomSet in favor of setRandom.
+    * DenseMemoryGraph and WeightedDenseMemoryGraph now sort edges in a repeatable order.
 
 Release 4.0.1 (2019-03-05):
   * Common:
