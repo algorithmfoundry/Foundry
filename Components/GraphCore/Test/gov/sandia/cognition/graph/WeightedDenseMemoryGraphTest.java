@@ -144,4 +144,60 @@ public class WeightedDenseMemoryGraphTest
         assertEquals(0, graph.getNumEdges());
     }
 
+    /**
+     * Test that sorting the edges gives the same order each time, including
+     * for edges between the same two nodes, and keeps weights with their edges.
+     */
+    @Test
+    public void testSortIsRepeatable()
+    {
+        int numNodes = 10;
+        int numEdges = 500;
+        WeightedDenseMemoryGraph<Integer> graph
+            = createGraphWithParallelEdges(numNodes, numEdges);
+        WeightedDenseMemoryGraph<Integer> other
+            = createGraphWithParallelEdges(numNodes, numEdges);
+        int previous = -1;
+        for (int i = 0; i < numEdges; ++i)
+        {
+            Pair<Integer, Integer> edge = graph.getEdgeEndpointIds(i);
+            int current = edge.getFirst() * numNodes + edge.getSecond();
+            assertTrue(previous <= current);
+            previous = current;
+
+            // The weight tells which edge this was before sorting.
+            int added = (int) graph.getEdgeWeight(i);
+            assertEquals(added % numNodes, (int) edge.getFirst());
+            assertEquals(added % 7, (int) edge.getSecond());
+
+            assertEquals(edge, other.getEdgeEndpointIds(i));
+            assertEquals(graph.getEdgeWeight(i), other.getEdgeWeight(i), 0.0);
+        }
+    }
+
+    /**
+     * Creates a graph with many edges between the same nodes, where the weight
+     * of each edge is the order it was added in.
+     *
+     * @param numNodes The number of nodes.
+     * @param numEdges The number of edges.
+     * @return A new graph.
+     */
+    private static WeightedDenseMemoryGraph<Integer> createGraphWithParallelEdges(
+        final int numNodes,
+        final int numEdges)
+    {
+        WeightedDenseMemoryGraph<Integer> graph
+            = new WeightedDenseMemoryGraph<>(numNodes, numEdges);
+        for (int i = 0; i < numNodes; ++i)
+        {
+            graph.addNode(i);
+        }
+        for (int i = 0; i < numEdges; ++i)
+        {
+            graph.addEdge(i % numNodes, i % 7, i);
+        }
+        return graph;
+    }
+
 }

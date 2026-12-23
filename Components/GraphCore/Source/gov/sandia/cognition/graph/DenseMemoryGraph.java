@@ -25,6 +25,7 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.util.Collection;
 import java.util.HashSet;
+import java.util.Random;
 import java.util.Set;
 import java.util.Stack;
 
@@ -409,6 +410,10 @@ public class DenseMemoryGraph<NodeNameType>
     private void quicksortEdges(int firstIdx,
         int lastIdx)
     {
+        // The random numbers only choose the pivots. Seeding them from the
+        // indices makes the same edges always sort the same way, including
+        // edges between the same two nodes.
+        final Random random = new Random(lastIdx - firstIdx);
         Stack<Pair<Integer, Integer>> stack = new Stack<>();
         stack.push(new DefaultKeyValuePair<>(firstIdx, lastIdx));
         while (!stack.isEmpty())
@@ -427,7 +432,7 @@ public class DenseMemoryGraph<NodeNameType>
 
             // Choose a random pivot point (so that nearly-sorted lists are
             // still O(m log m)
-            int randomIdx = ((int) (Math.random() * (right - left)) + left);
+            int randomIdx = random.nextInt(right - left) + left;
             swap(randomIdx, right);
 
             // Split so that the two sides are less than or greater than pivot
