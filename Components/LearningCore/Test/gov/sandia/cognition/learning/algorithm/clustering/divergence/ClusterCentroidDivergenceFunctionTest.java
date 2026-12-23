@@ -20,6 +20,7 @@ import junit.framework.*;
 import gov.sandia.cognition.learning.algorithm.clustering.cluster.CentroidCluster;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import java.util.Random;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -32,6 +33,10 @@ import gov.sandia.cognition.math.matrix.mtj.Vector3;
 public class ClusterCentroidDivergenceFunctionTest
     extends TestCase
 {
+
+    /** The random number generator for the tests. */
+    protected Random random = new Random(1);
+
     public ClusterCentroidDivergenceFunctionTest(
         String testName)
     {
@@ -55,15 +60,15 @@ public class ClusterCentroidDivergenceFunctionTest
     public void testEvaluate()
     {
         EuclideanDistanceMetric metric = EuclideanDistanceMetric.INSTANCE;
-        Vector v1 = new Vector3(Math.random(), Math.random(), Math.random());
-        Vector v2 = new Vector3(Math.random(), Math.random(), Math.random());
+        Vector v1 = new Vector3(this.random.nextDouble(), this.random.nextDouble(), this.random.nextDouble());
+        Vector v2 = new Vector3(this.random.nextDouble(), this.random.nextDouble(), this.random.nextDouble());
         CentroidCluster<Vector> c1 = new CentroidCluster<Vector>(v1);
         c1.getMembers().add(v1);
-        c1.getMembers().add(new Vector3(Math.random(), Math.random(), Math.random()));
+        c1.getMembers().add(new Vector3(this.random.nextDouble(), this.random.nextDouble(), this.random.nextDouble()));
         CentroidCluster<Vector> c2 = new CentroidCluster<Vector>(v2);
         c2.getMembers().add(v2);
-        c2.getMembers().add(new Vector3(Math.random(), Math.random(), Math.random()));
-        c2.getMembers().add(new Vector3(Math.random(), Math.random(), Math.random()));
+        c2.getMembers().add(new Vector3(this.random.nextDouble(), this.random.nextDouble(), this.random.nextDouble()));
+        c2.getMembers().add(new Vector3(this.random.nextDouble(), this.random.nextDouble(), this.random.nextDouble()));
         
         ClusterCentroidDivergenceFunction<Vector> instance = 
             new ClusterCentroidDivergenceFunction<Vector>(metric);

@@ -18,6 +18,7 @@ import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.learning.function.scalar.PolynomialFunction;
 import gov.sandia.cognition.math.matrix.Vector;
 import java.util.Collection;
+import java.util.Random;
 import junit.framework.TestCase;
 
 /**
@@ -27,6 +28,9 @@ import junit.framework.TestCase;
 public class ScalarBasisSetTest
     extends TestCase
 {
+
+    /** The random number generator for the tests. */
+    protected Random random = new Random(1);
 
     /**
      * Entry point for JUnit tests for class ScalarBasisSetTest
@@ -73,7 +77,7 @@ public class ScalarBasisSetTest
     {
         System.out.println( "evaluate" );
         ScalarBasisSet<Double> instance = this.createInstance();
-        double x = Math.random();
+        double x = this.random.nextDouble();
         Vector yhat = instance.evaluate( x );
         int i = 0;
         for (Evaluator<? super Double, Double> f : instance.getBasisFunctions())

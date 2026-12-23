@@ -24,6 +24,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import gov.sandia.cognition.math.DivergenceFunction;
 import java.util.Collection;
+import java.util.Random;
 import junit.framework.TestCase;
 
 /**
@@ -37,6 +38,9 @@ import junit.framework.TestCase;
 public class AffinityPropagationTest
     extends TestCase
 {
+
+    /** The random number generator for the tests. */
+    protected Random random = new Random(1);
 
     public AffinityPropagationTest(
         String testName )
@@ -199,7 +203,7 @@ public class AffinityPropagationTest
         assertEquals( AffinityPropagation.DEFAULT_DAMPING_FACTOR,
             instance.getDampingFactor() );
 
-        double dampingFactor = Math.random();
+        double dampingFactor = this.random.nextDouble();
         instance.setDampingFactor( dampingFactor );
         assertEquals( dampingFactor, instance.getDampingFactor() );
 
@@ -258,7 +262,7 @@ public class AffinityPropagationTest
         assertEquals( AffinityPropagation.DEFAULT_SELF_DIVERGENCE,
             instance.getSelfDivergence() );
 
-        double selfDivergence = Math.random();
+        double selfDivergence = this.random.nextDouble();
         instance.setSelfDivergence( selfDivergence );
         assertEquals( selfDivergence, instance.getSelfDivergence() );
 

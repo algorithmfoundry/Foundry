@@ -15,6 +15,7 @@
 
 package gov.sandia.cognition.statistics.method;
 
+import java.util.Random;
 import junit.framework.TestCase;
 
 /**
@@ -24,6 +25,9 @@ import junit.framework.TestCase;
 public class AbstractConfidenceStatisticTest
     extends TestCase
 {
+
+    /** The random number generator for the tests. */
+    protected Random random = new Random(1);
 
     public static class ACS
         extends AbstractConfidenceStatistic
@@ -50,7 +54,7 @@ public class AbstractConfidenceStatisticTest
 
     public ACS createInstance()
     {
-        return new ACS( Math.random() );
+        return new ACS( this.random.nextDouble() );
     }
 
     /**
@@ -81,7 +85,7 @@ public class AbstractConfidenceStatisticTest
     public void testGetNullHypothesisProbability()
     {
         System.out.println( "getNullHypothesisProbability" );
-        double prob = Math.random();
+        double prob = this.random.nextDouble();
         ACS instance = new ACS( prob );
         assertEquals( prob, instance.getNullHypothesisProbability() );
 
@@ -93,7 +97,7 @@ public class AbstractConfidenceStatisticTest
     public void testSetNullHypothesisProbability()
     {
         System.out.println( "setNullHypothesisProbability" );
-        double prob = Math.random();
+        double prob = this.random.nextDouble();
         ACS instance = new ACS( prob );
         assertEquals( prob, instance.getNullHypothesisProbability() );
 

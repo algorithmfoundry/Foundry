@@ -18,6 +18,7 @@ package gov.sandia.cognition.learning.algorithm.tree;
 import gov.sandia.cognition.learning.function.categorization.VectorElementThresholdCategorizer;
 import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import java.util.Random;
 import junit.framework.*;
 
 /**
@@ -31,6 +32,10 @@ import junit.framework.*;
 public class DecisionTreeTest
     extends TestCase
 {
+
+    /** The random number generator for the tests. */
+    protected Random random = new Random(1);
+
     public DecisionTreeTest(
         String testName)
     {
@@ -57,7 +62,7 @@ public class DecisionTreeTest
     {
         DecisionTree<Vectorizable, String> instance = 
             new DecisionTree<Vectorizable, String>();
-        Vector3 input = new Vector3(Math.random(), Math.random(), Math.random());
+        Vector3 input = new Vector3(this.random.nextDouble(), this.random.nextDouble(), this.random.nextDouble());
         assertNull(instance.evaluate(input));
         
         CategorizationTreeNode<Vectorizable, String, Boolean> rootNode =
@@ -92,7 +97,7 @@ public class DecisionTreeTest
         DecisionTree<Vectorizable, String> instance = 
             new DecisionTree<Vectorizable, String>();
         
-        Vector3 random = new Vector3(Math.random(), Math.random(), Math.random());
+        Vector3 random = new Vector3(this.random.nextDouble(), this.random.nextDouble(), this.random.nextDouble());
         assertNull(instance.evaluateNode(random, null));
         
         CategorizationTreeNode<Vectorizable, String, Boolean> rootNode =
@@ -128,7 +133,7 @@ public class DecisionTreeTest
         DecisionTree<Vectorizable, String> instance =
             new DecisionTree<Vectorizable, String>();
 
-        Vector3 random = new Vector3(Math.random(), Math.random(), Math.random());
+        Vector3 random = new Vector3(this.random.nextDouble(), this.random.nextDouble(), this.random.nextDouble());
         assertNull(instance.findTerminalNode(random, null));
 
         CategorizationTreeNode<Vectorizable, String, Boolean> rootNode =

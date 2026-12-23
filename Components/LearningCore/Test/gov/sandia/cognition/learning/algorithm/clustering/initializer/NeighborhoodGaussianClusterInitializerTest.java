@@ -122,7 +122,7 @@ public class NeighborhoodGaussianClusterInitializerTest
         
         assertSame( random, instance.getRandom() );
         
-        Random change = new Random();
+        Random change = new Random(1);
         instance.setRandom( change );
         
         assertNotSame( random, instance.getRandom() );

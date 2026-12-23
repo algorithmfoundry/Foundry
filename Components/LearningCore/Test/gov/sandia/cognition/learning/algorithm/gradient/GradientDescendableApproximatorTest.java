@@ -45,7 +45,7 @@ public class GradientDescendableApproximatorTest extends TestCase
     double DELTA_SIZE = 1e-5;
     
     /** The random number generator for the tests. */
-    private Random random = new Random();
+    private Random random = new Random(1);
 
     public static class F1
         extends MultivariateDiscriminant
@@ -201,7 +201,7 @@ public class GradientDescendableApproximatorTest extends TestCase
         GradientDescendableApproximator clone = instance.clone();
 
         Vector p = instance.convertToVector();
-        p.scaleEquals(Math.random());
+        p.scaleEquals(this.random.nextDouble());
         instance.convertFromVector(p);
         assertEquals(p, instance.convertToVector());
 
@@ -286,7 +286,7 @@ public class GradientDescendableApproximatorTest extends TestCase
         double result = instance.getDeltaSize();
         assertEquals(DELTA_SIZE, result);
 
-        result *= Math.random();
+        result *= this.random.nextDouble();
         instance.setDeltaSize(result);
         assertEquals(result, instance.getDeltaSize());
     }

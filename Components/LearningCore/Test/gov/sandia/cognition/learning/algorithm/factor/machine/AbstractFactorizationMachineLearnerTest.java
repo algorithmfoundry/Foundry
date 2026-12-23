@@ -75,7 +75,7 @@ public class AbstractFactorizationMachineLearnerTest
         factorRegularization = 555.55;
         seedScale = 0.6;
         maxIterations = 777;
-        Random random = new Random();
+        Random random = new Random(1);
         instance = new DummyFactorizationMachineLearner(factorCount,
             biasRegularization, weightRegularization, factorRegularization,
             seedScale, maxIterations, random);
@@ -206,6 +206,7 @@ public class AbstractFactorizationMachineLearnerTest
         int k = 7;
         int d = 40;
         instance.setFactorCount(k);
+        instance.setRandom(new Random(1));
         instance.learn(Collections.singletonList(
             DefaultInputOutputPair.create(
                 VectorFactory.getDefault().createVector(d), 1.0)));
@@ -538,7 +539,7 @@ public class AbstractFactorizationMachineLearnerTest
         assertNotNull(instance.getRandom());
         assertSame(instance.getRandom(), instance.getRandom());
         
-        Random random = new Random();
+        Random random = new Random(1);
         instance.setRandom(random);
         assertSame(random, instance.getRandom());
 
@@ -546,7 +547,7 @@ public class AbstractFactorizationMachineLearnerTest
         instance.setRandom(random);
         assertSame(random, instance.getRandom());
         
-        random = new Random();
+        random = new Random(1);
         instance.setRandom(random);
         assertSame(random, instance.getRandom());
     }

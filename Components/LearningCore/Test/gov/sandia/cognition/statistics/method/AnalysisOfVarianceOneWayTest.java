@@ -17,6 +17,7 @@ package gov.sandia.cognition.statistics.method;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.LinkedList;
+import java.util.Random;
 import junit.framework.TestCase;
 
 /**
@@ -26,6 +27,9 @@ import junit.framework.TestCase;
 public class AnalysisOfVarianceOneWayTest
     extends TestCase
 {
+
+    /** The random number generator for the tests. */
+    protected Random random = new Random(1);
 
     public AnalysisOfVarianceOneWayTest( String testName )
     {
@@ -112,9 +116,9 @@ public class AnalysisOfVarianceOneWayTest
     public AnalysisOfVarianceOneWay.Statistic createStatisticInstance()
     {
 
-        double F = Math.random() + 1.0;
-        double dof1 = Math.random() * 10 + 1;
-        double dof2 = Math.random() * 10 + 1;
+        double F = this.random.nextDouble() + 1.0;
+        double dof1 = this.random.nextDouble() * 10 + 1;
+        double dof2 = this.random.nextDouble() * 10 + 1;
         return new AnalysisOfVarianceOneWay.Statistic( F, dof1, dof2 );
 
     }
@@ -143,7 +147,7 @@ public class AnalysisOfVarianceOneWayTest
     {
         System.out.println( "Statistic.getF" );
 
-        double F = Math.random();
+        double F = this.random.nextDouble();
         double dof1 = 10;
         double dof2 = 20;
         AnalysisOfVarianceOneWay.Statistic instance = new AnalysisOfVarianceOneWay.Statistic( F, dof1, dof2 );
@@ -157,7 +161,7 @@ public class AnalysisOfVarianceOneWayTest
     {
         System.out.println( "Statistic.setF" );
 
-        double F = Math.random();
+        double F = this.random.nextDouble();
         double dof1 = 10;
         double dof2 = 20;
         AnalysisOfVarianceOneWay.Statistic instance = new AnalysisOfVarianceOneWay.Statistic( F, dof1, dof2 );
@@ -176,7 +180,7 @@ public class AnalysisOfVarianceOneWayTest
     {
         System.out.println( "Statistic.getDFbetween" );
 
-        double F = Math.random();
+        double F = this.random.nextDouble();
         double dof1 = 10;
         double dof2 = 20;
         AnalysisOfVarianceOneWay.Statistic instance = new AnalysisOfVarianceOneWay.Statistic( F, dof1, dof2 );
@@ -191,7 +195,7 @@ public class AnalysisOfVarianceOneWayTest
     {
         System.out.println( "Statistic.setDFbetween" );
 
-        double F = Math.random();
+        double F = this.random.nextDouble();
         double dof1 = 10;
         double dof2 = 20;
         AnalysisOfVarianceOneWay.Statistic instance = new AnalysisOfVarianceOneWay.Statistic( F, dof1, dof2 );
@@ -209,7 +213,7 @@ public class AnalysisOfVarianceOneWayTest
     {
         System.out.println( "Statistic.getDFwithin" );
 
-        double F = Math.random();
+        double F = this.random.nextDouble();
         double dof1 = 10;
         double dof2 = 20;
         AnalysisOfVarianceOneWay.Statistic instance = new AnalysisOfVarianceOneWay.Statistic( F, dof1, dof2 );
@@ -224,7 +228,7 @@ public class AnalysisOfVarianceOneWayTest
     {
         System.out.println( "Statistic.setDFwithin" );
 
-        double F = Math.random();
+        double F = this.random.nextDouble();
         double dof1 = 10;
         double dof2 = 20;
         AnalysisOfVarianceOneWay.Statistic instance = new AnalysisOfVarianceOneWay.Statistic( F, dof1, dof2 );

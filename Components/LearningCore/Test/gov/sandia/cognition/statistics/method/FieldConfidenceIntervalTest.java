@@ -39,21 +39,33 @@ public class FieldConfidenceIntervalTest
     public static class TestClass
     {
         
-        private int i1 = (int) (Math.random() * 1000);
+        private int i1;
 
-        protected short s1 = (short) (Math.random() * 1000);
+        protected short s1;
         
-        public byte b1 = (byte) (Math.random() * 100);
+        public byte b1;
         
-        float f1 = (float) Math.random();
+        float f1;
         
-        private double d1 = Math.random();
+        private double d1;
         
-        protected Integer I1 = new Integer( (int) (Math.random() * 1000) );
+        protected Integer I1;
 
-        public Double D1 = new Double( Math.random() );
+        public Double D1;
         
         String string1 = "This shouldn't be included";
+
+        public TestClass(
+            Random random )
+        {
+            this.i1 = random.nextInt( 1000 );
+            this.s1 = (short) random.nextInt( 1000 );
+            this.b1 = (byte) random.nextInt( 100 );
+            this.f1 = random.nextFloat();
+            this.d1 = random.nextDouble();
+            this.I1 = random.nextInt( 1000 );
+            this.D1 = random.nextDouble();
+        }
         
     }
     
@@ -68,7 +80,7 @@ public class FieldConfidenceIntervalTest
         int N = 3;
         for( int i = 0; i < N; i++ )
         {
-            data.add( new TestClass() );
+            data.add( new TestClass( random ) );
         }
         double confidence = random.nextDouble();
 

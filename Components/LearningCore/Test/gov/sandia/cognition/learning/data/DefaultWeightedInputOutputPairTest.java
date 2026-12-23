@@ -17,6 +17,7 @@ package gov.sandia.cognition.learning.data;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Random;
 import junit.framework.TestCase;
 import static org.junit.Assert.assertThrows;
 
@@ -27,6 +28,9 @@ import static org.junit.Assert.assertThrows;
  */
 public class DefaultWeightedInputOutputPairTest extends TestCase
 {
+
+    /** The random number generator for the tests. */
+    protected Random random = new Random(1);
     
     public DefaultWeightedInputOutputPairTest(String testName)
     {
@@ -48,13 +52,13 @@ public class DefaultWeightedInputOutputPairTest extends TestCase
         
         Object input = new Object();
         Object output = new Object();
-        double weight = Math.random();
+        double weight = this.random.nextDouble();
         instance = new DefaultWeightedInputOutputPair<Object, Object>(input, output, weight);
         assertSame(input, instance.getInput());
         assertSame(output, instance.getOutput());
         assertEquals(weight, instance.getWeight());
         
-        weight = Math.random();
+        weight = this.random.nextDouble();
         instance = new DefaultWeightedInputOutputPair<Object, Object>(instance, weight);
         assertSame(input, instance.getInput());
         assertSame(output, instance.getOutput());
@@ -79,7 +83,7 @@ public class DefaultWeightedInputOutputPairTest extends TestCase
      */
     public void testGetWeight()
     {
-        double weight = Math.random();
+        double weight = this.random.nextDouble();
         WeightedInputOutputPair<Object, Object> instance = 
             new DefaultWeightedInputOutputPair<Object, Object>(null, null, weight);
         
@@ -91,13 +95,13 @@ public class DefaultWeightedInputOutputPairTest extends TestCase
      */
     public void testSetWeight()
     {
-        double weight = Math.random();
+        double weight = this.random.nextDouble();
         DefaultWeightedInputOutputPair<Object, Object> instance =
             new DefaultWeightedInputOutputPair<Object, Object>(null, null, weight);
         
         assertEquals(weight, instance.getWeight());
         
-        double newWeight = Math.random();
+        double newWeight = this.random.nextDouble();
         
         instance.setWeight(newWeight);
         assertEquals(newWeight, instance.getWeight());

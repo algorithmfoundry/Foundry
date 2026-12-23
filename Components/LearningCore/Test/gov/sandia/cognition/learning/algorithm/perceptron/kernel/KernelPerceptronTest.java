@@ -26,6 +26,7 @@ import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import java.util.ArrayList;
+import java.util.Random;
 import junit.framework.TestCase;
 
 /**
@@ -39,6 +40,9 @@ import junit.framework.TestCase;
 public class KernelPerceptronTest
     extends TestCase
 {
+
+    /** The random number generator for the tests. */
+    protected Random random = new Random(1);
 
     public KernelPerceptronTest(
         String testName)
@@ -75,8 +79,8 @@ public class KernelPerceptronTest
         assertEquals(Perceptron.DEFAULT_MARGIN_POSITIVE, instance.getMarginPositive());
         assertEquals(Perceptron.DEFAULT_MARGIN_NEGATIVE, instance.getMarginNegative());
 
-        double marginPositive = Math.random();
-        double marginNegative = Math.random();
+        double marginPositive = this.random.nextDouble();
+        double marginNegative = this.random.nextDouble();
         instance = new KernelPerceptron<Vector>(kernel, maxIterations, marginPositive, marginNegative);
         assertSame(kernel, instance.getKernel());
         assertEquals(maxIterations, instance.getMaxIterations());
@@ -195,7 +199,7 @@ public class KernelPerceptronTest
     public void testSetMargin()
     {
         KernelPerceptron<Vector> instance = new KernelPerceptron<Vector>();
-        double margin = Math.random();
+        double margin = this.random.nextDouble();
         instance.setMargin(margin);
         assertEquals(margin, instance.getMarginPositive());
         assertEquals(margin, instance.getMarginNegative());
@@ -217,7 +221,7 @@ public class KernelPerceptronTest
         KernelPerceptron<Vector> instance = new KernelPerceptron<Vector>();
         assertEquals(KernelPerceptron.DEFAULT_MARGIN_POSITIVE, instance.getMarginPositive());
 
-        double margin = Math.random();
+        double margin = this.random.nextDouble();
         instance.setMarginPositive(margin);
         assertEquals(margin, instance.getMarginPositive());
 
@@ -246,7 +250,7 @@ public class KernelPerceptronTest
         KernelPerceptron<Vector> instance = new KernelPerceptron<Vector>();
         assertEquals(KernelPerceptron.DEFAULT_MARGIN_NEGATIVE, instance.getMarginNegative());
 
-        double margin = Math.random();
+        double margin = this.random.nextDouble();
         instance.setMarginNegative(margin);
         assertEquals(margin, instance.getMarginNegative());
 

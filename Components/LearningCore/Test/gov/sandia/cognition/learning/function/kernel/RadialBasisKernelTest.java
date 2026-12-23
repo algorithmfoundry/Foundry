@@ -47,7 +47,7 @@ public class RadialBasisKernelTest
         RadialBasisKernel instance = new RadialBasisKernel();
         assertEquals(RadialBasisKernel.DEFAULT_SIGMA, instance.getSigma());
         
-        double sigma = Math.random();
+        double sigma = this.RANDOM.nextDouble();
         instance = new RadialBasisKernel(sigma);
         assertEquals(sigma, instance.getSigma());
         

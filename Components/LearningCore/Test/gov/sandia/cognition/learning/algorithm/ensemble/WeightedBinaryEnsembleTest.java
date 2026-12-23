@@ -25,6 +25,7 @@ import gov.sandia.cognition.math.matrix.mtj.Vector3;
 import gov.sandia.cognition.util.DefaultWeightedValue;
 import gov.sandia.cognition.util.WeightedValue;
 import java.util.ArrayList;
+import java.util.Random;
 import junit.framework.TestCase;
 
 /**
@@ -36,6 +37,9 @@ import junit.framework.TestCase;
 public class WeightedBinaryEnsembleTest
     extends TestCase
 {
+
+    /** The random number generator for the tests. */
+    protected Random random = new Random(1);
 
     public WeightedBinaryEnsembleTest(
         String testName)
@@ -59,7 +63,7 @@ public class WeightedBinaryEnsembleTest
             new  ArrayList<WeightedValue<BinaryCategorizer<Vector>>>  ();
         members.add(new DefaultWeightedValue<BinaryCategorizer<Vector>>(
             new KernelBinaryCategorizer<Vector, WeightedValue<Vector>>(new PolynomialKernel(2)),
-            Math.random()));
+            this.random.nextDouble()));
 
         instance = new WeightedBinaryEnsemble<Vector, BinaryCategorizer<Vector>>(
             members);
@@ -83,7 +87,7 @@ public class WeightedBinaryEnsembleTest
 
         member =
             new KernelBinaryCategorizer<Vector, WeightedValue<Vector>>(new PolynomialKernel(4));
-        double weight = Math.random();
+        double weight = this.random.nextDouble();
         instance.add(member, weight);
         assertEquals(2, instance.getMembers().size());
         assertSame(member, instance.getMembers().get(1).getValue());
@@ -98,20 +102,18 @@ public class WeightedBinaryEnsembleTest
         WeightedBinaryEnsemble<Vector, BinaryCategorizer<Vectorizable>> instance =
             new WeightedBinaryEnsemble<Vector, BinaryCategorizer<Vectorizable>>();
 
-        assertTrue(instance.evaluate(new Vector3(Math.random(), Math.random(),
-            Math.random())));
+        assertTrue(instance.evaluate(new Vector3(this.random.nextDouble(), this.random.nextDouble(), this.random.nextDouble())));
 
         LinearBinaryCategorizer categorizer = new LinearBinaryCategorizer(
-            new Vector3(Math.random(), Math.random(), Math.random()),
-            Math.random());
+            new Vector3(this.random.nextDouble(), this.random.nextDouble(), this.random.nextDouble()),
+            this.random.nextDouble());
         instance.add(categorizer);
 
         int count = 10;
 
         for (int i = 0; i < count; i++)
         {
-            Vector input = new Vector3(Math.random(), Math.random(),
-                Math.random());
+            Vector input = new Vector3(this.random.nextDouble(), this.random.nextDouble(), this.random.nextDouble());
             Boolean expected = categorizer.evaluate(input);
 
             assertEquals(expected, instance.evaluate(input));
@@ -120,8 +122,7 @@ public class WeightedBinaryEnsembleTest
         instance.add(categorizer, -3.0);
         for (int i = 0; i < count; i++)
         {
-            Vector input = new Vector3(Math.random(), Math.random(),
-                Math.random());
+            Vector input = new Vector3(this.random.nextDouble(), this.random.nextDouble(), this.random.nextDouble());
             Boolean expected = !categorizer.evaluate(input);
 
             assertEquals(expected, instance.evaluate(input));
@@ -137,20 +138,18 @@ public class WeightedBinaryEnsembleTest
             new WeightedBinaryEnsemble<Vector, BinaryCategorizer<Vectorizable>>();
 
 
-        assertEquals(0.0, instance.evaluateAsDouble(new Vector3(Math.random(),
-            Math.random(), Math.random())));
+        assertEquals(0.0, instance.evaluateAsDouble(new Vector3(this.random.nextDouble(), this.random.nextDouble(), this.random.nextDouble())));
 
         LinearBinaryCategorizer categorizer = new LinearBinaryCategorizer(
-            new Vector3(Math.random(), Math.random(), Math.random()),
-            Math.random());
+            new Vector3(this.random.nextDouble(), this.random.nextDouble(), this.random.nextDouble()),
+            this.random.nextDouble());
         instance.add(categorizer);
 
         int count = 10;
 
         for (int i = 0; i < count; i++)
         {
-            Vector input = new Vector3(Math.random(), Math.random(),
-                Math.random());
+            Vector input = new Vector3(this.random.nextDouble(), this.random.nextDouble(), this.random.nextDouble());
             double expected = categorizer.evaluate(input) ? +1.0 : -1.0;
 
             assertEquals(expected, instance.evaluateAsDouble(input));
@@ -159,8 +158,7 @@ public class WeightedBinaryEnsembleTest
         instance.add(categorizer, -3.0);
         for (int i = 0; i < count; i++)
         {
-            Vector input = new Vector3(Math.random(), Math.random(),
-                Math.random());
+            Vector input = new Vector3(this.random.nextDouble(), this.random.nextDouble(), this.random.nextDouble());
             double expected = !categorizer.evaluate(input) ? +0.5 : -0.5;
 
             assertEquals(expected, instance.evaluateAsDouble(input));
@@ -187,7 +185,7 @@ public class WeightedBinaryEnsembleTest
             new ArrayList<WeightedValue<BinaryCategorizer<Vector>>>();
         members.add(new DefaultWeightedValue<BinaryCategorizer<Vector>>(
             new KernelBinaryCategorizer<Vector, WeightedValue<Vector>>(new PolynomialKernel(2)),
-            Math.random()));
+            this.random.nextDouble()));
         instance.setMembers(members);
         assertSame(members, instance.getMembers());
 

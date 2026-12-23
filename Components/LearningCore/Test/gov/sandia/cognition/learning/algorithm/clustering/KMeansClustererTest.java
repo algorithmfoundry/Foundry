@@ -68,7 +68,7 @@ public class KMeansClustererTest
 
         this.metric = EuclideanDistanceMetric.INSTANCE;
         this.creator = VectorMeanCentroidClusterCreator.INSTANCE;
-        this.random = new Random();
+        this.random = new Random(1);
         this.initializer =
             new GreedyClusterInitializer<CentroidCluster<Vector>, Vector>(
             metric, creator, random);

@@ -45,7 +45,7 @@ public class SequencePredictionLearnerTest
     {
         super(testName);
 
-        this.random = new Random();
+        this.random = new Random(1);
     }
 
     public void testConstants()

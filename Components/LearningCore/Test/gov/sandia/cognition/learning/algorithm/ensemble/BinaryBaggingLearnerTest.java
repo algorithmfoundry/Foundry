@@ -69,7 +69,7 @@ public class BinaryBaggingLearnerTest
         assertEquals( maxIterations, instance.getMaxIterations() );
         assertNotNull( instance.getRandom() );
 
-        Random random = new Random();
+        Random random = new Random(1);
         instance = new BinaryBaggingLearner<Vectorizable>( learner, maxIterations, random );
         assertSame( learner, instance.getLearner() );
         assertEquals( maxIterations, instance.getMaxIterations() );
@@ -82,6 +82,7 @@ public class BinaryBaggingLearnerTest
         Perceptron learner = new Perceptron();
         BinaryBaggingLearner<Vectorizable> instance = new BinaryBaggingLearner<Vectorizable>(
             learner, numMembers );
+        instance.setRandom( new Random(1) );
 
         Vector2[] positives = new Vector2[]{
             new Vector2( 1.00, 1.00 ),
@@ -205,11 +206,11 @@ public class BinaryBaggingLearnerTest
         BinaryBaggingLearner<Vectorizable> instance = new BinaryBaggingLearner<Vectorizable>();
         assertNotNull( instance.getRandom() );
 
-        Random random = new Random();
+        Random random = new Random(1);
         instance.setRandom( random );
         assertSame( random, instance.getRandom() );
 
-        random = new Random();
+        random = new Random(1);
         instance.setRandom( random );
         assertSame( random, instance.getRandom() );
 

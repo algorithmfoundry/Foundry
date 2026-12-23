@@ -20,6 +20,7 @@ import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.mtj.DenseVectorFactoryMTJ;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import java.util.Random;
 import junit.framework.TestCase;
 
 /**
@@ -32,6 +33,9 @@ import junit.framework.TestCase;
 public class VectorizableVectorConverterWithBiasTest
     extends TestCase
 {
+
+    /** The random number generator for the tests. */
+    protected Random random = new Random(1);
 
     /**
      * Creates a new unit test instance.
@@ -80,8 +84,8 @@ public class VectorizableVectorConverterWithBiasTest
         VectorizableVectorConverterWithBias instance =
             new VectorizableVectorConverterWithBias();
 
-        double x = Math.random();
-        double y = Math.random();
+        double x = this.random.nextDouble();
+        double y = this.random.nextDouble();
         Vector2 input = new Vector2(x, y);
         Vector3 output = new Vector3(x, y, 1.0);
         assertEquals(output, instance.evaluate(input));

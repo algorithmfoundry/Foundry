@@ -78,7 +78,7 @@ public class FactorizationMachineAlternatingLeastSquaresTest
         seedScale = 0.6;
         maxIterations = 777;
         minChange = 0.88;
-        Random random = new Random();
+        Random random = new Random(1);
         instance = new FactorizationMachineAlternatingLeastSquares(factorCount,
             biasRegularization, weightRegularization, factorRegularization,
             seedScale, maxIterations, minChange, random);

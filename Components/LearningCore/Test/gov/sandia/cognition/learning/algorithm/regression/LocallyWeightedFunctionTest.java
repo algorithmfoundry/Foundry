@@ -87,7 +87,7 @@ public class LocallyWeightedFunctionTest
         {
             Vector x = VectorFactory.getDefault().createUniformRandom( NUM_DIM, -r, r, random );
             Vector y = VectorFactory.getDefault().createUniformRandom( NUM_DIM, -r, r, random );
-            rawData.add( new DefaultWeightedInputOutputPair<Vector, Vector>( x, y, Math.random() ) );
+            rawData.add( new DefaultWeightedInputOutputPair<Vector, Vector>( x, y, this.random.nextDouble() ) );
         }
         return learner.learn( rawData );
     }
@@ -193,7 +193,7 @@ public class LocallyWeightedFunctionTest
 
         assertNotNull( f );
 
-        Vector input2 = input.scale( Math.random() );
+        Vector input2 = input.scale( this.random.nextDouble() );
         Vector output2 = instance.evaluate( input2 );
 
         Evaluator<? super Vector, ? extends Vector> f2 = instance.getLocalApproximator();

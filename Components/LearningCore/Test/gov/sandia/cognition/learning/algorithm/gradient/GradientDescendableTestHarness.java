@@ -29,7 +29,7 @@ import java.util.Random;
  */
 public class GradientDescendableTestHarness extends TestCase
 {
-    protected Random random = new Random();
+    protected Random random = new Random(1);
     
     public GradientDescendableTestHarness(String testName)
     {

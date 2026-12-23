@@ -23,6 +23,7 @@ import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
 import gov.sandia.cognition.util.DefaultWeightedValue;
 import java.util.Collections;
+import java.util.Random;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -35,6 +36,9 @@ import java.util.Collections;
 public class RegressionTreeNodeTest
     extends TestCase
 {
+
+    /** The random number generator for the tests. */
+    protected Random random = new Random(1);
 
     /**
      * Creates a new RegressionTreeNodeTest.
@@ -62,7 +66,7 @@ public class RegressionTreeNodeTest
         assertNull(instance.getIncomingValue());
 
         parent = new RegressionTreeNode<Vectorizable, Object>();
-        double value = Math.random();
+        double value = this.random.nextDouble();
         instance = new RegressionTreeNode<Vectorizable, Object>(parent, value);
         assertSame(parent, instance.getParent());
         assertNull(instance.getScalarFunction());
@@ -72,7 +76,7 @@ public class RegressionTreeNodeTest
 
         VectorElementThresholdCategorizer decider =
             new VectorElementThresholdCategorizer(4,
-            Math.random());
+            this.random.nextDouble());
         instance = new RegressionTreeNode<Vectorizable, Object>(parent, decider,
             value);
         assertSame(parent, instance.getParent());
@@ -117,12 +121,12 @@ public class RegressionTreeNodeTest
     {
 
         VectorElementThresholdCategorizer decider =
-            new VectorElementThresholdCategorizer(4, Math.random());
+            new VectorElementThresholdCategorizer(4, this.random.nextDouble());
         KernelScalarFunction<Vectorizable> scalarFunction =
             new KernelScalarFunction<Vectorizable>();
         Object incomingValue = "something";
 
-        double value = Math.random();
+        double value = this.random.nextDouble();
         RegressionTreeNode<Vectorizable, Object> instance =
             new RegressionTreeNode<Vectorizable, Object>(null,
             decider, scalarFunction, value, incomingValue);
@@ -138,7 +142,7 @@ public class RegressionTreeNodeTest
      */
     public void testGetOutput()
     {
-        double value = Math.random();
+        double value = this.random.nextDouble();
         RegressionTreeNode<Vectorizable, Object> instance =
             new RegressionTreeNode<Vectorizable, Object>(null, value);
         assertEquals(value, instance.getOutput(new Vector3()));
@@ -147,17 +151,16 @@ public class RegressionTreeNodeTest
         KernelScalarFunction<Vectorizable> scalarFunction =
             new KernelScalarFunction<Vectorizable>();
         scalarFunction.setKernel(LinearKernel.getInstance());
-        scalarFunction.setBias(Math.random());
+        scalarFunction.setBias(this.random.nextDouble());
         scalarFunction.setExamples(Collections.singleton(
             new DefaultWeightedValue<Vector3>(
-            new Vector3(Math.random(), Math.random(), Math.random()),
-            Math.random())));
+            new Vector3(this.random.nextDouble(), this.random.nextDouble(), this.random.nextDouble()),
+            this.random.nextDouble())));
         instance.setScalarFunction(scalarFunction);
 
         for (int i = 0; i < 5; i++)
         {
-            Vector3 input = new Vector3(
-                Math.random(), Math.random(), Math.random());
+            Vector3 input = new Vector3(this.random.nextDouble(), this.random.nextDouble(), this.random.nextDouble());
             double expected = scalarFunction.evaluate(input);
             assertEquals(expected, (double) instance.getOutput(input));
         }
@@ -207,11 +210,11 @@ public class RegressionTreeNodeTest
             new RegressionTreeNode<Vectorizable, Object>();
         assertEquals(RegressionTreeNode.DEFAULT_VALUE, instance.getValue());
 
-        double value = Math.random();
+        double value = this.random.nextDouble();
         instance.setValue(value);
         assertEquals(value, instance.getValue());
 
-        value = -Math.random();
+        value = -this.random.nextDouble();
         instance.setValue(value);
         assertEquals(value, instance.getValue());
     }
