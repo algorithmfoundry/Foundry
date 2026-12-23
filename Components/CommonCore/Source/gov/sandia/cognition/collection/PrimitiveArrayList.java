@@ -14,6 +14,8 @@
 
 package gov.sandia.cognition.collection;
 
+import gov.sandia.cognition.util.ArgumentChecker;
+
 /**
  * An abstract base class for memory-dense vectors of primitive types that
  * permit adding new values, altering elements, etc. Subclass for "int",
@@ -165,11 +167,7 @@ abstract class PrimitiveArrayList
      */
     protected static void checkNewSizePositive(int size)
     {
-        if (size < 0)
-        {
-            throw new IllegalArgumentException(
-                "Unable to change size to negative");
-        }
+        ArgumentChecker.assertIsNonNegative("size", size);
     }
 
     /**

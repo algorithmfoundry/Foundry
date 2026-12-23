@@ -15,6 +15,7 @@
 package gov.sandia.cognition.collection;
 
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.CloneableSerializable;
 import gov.sandia.cognition.util.ObjectUtil;
 import java.util.AbstractCollection;
@@ -93,11 +94,7 @@ public class DynamicArrayMap<ValueType>
     {
         super();
 
-        if (initialCapacity <= 0)
-        {
-            throw new IllegalArgumentException(
-                "The initialCapacity must be positive.");
-        }
+        ArgumentChecker.assertIsPositive("initialCapacity", initialCapacity);
 
         this.array = (ValueType[]) new Object[initialCapacity];
         this.numValues = 0;

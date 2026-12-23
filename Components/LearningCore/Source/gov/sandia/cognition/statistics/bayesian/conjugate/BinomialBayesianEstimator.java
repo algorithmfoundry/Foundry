@@ -19,6 +19,7 @@ import gov.sandia.cognition.statistics.bayesian.BayesianParameter;
 import gov.sandia.cognition.statistics.distribution.BetaBinomialDistribution;
 import gov.sandia.cognition.statistics.distribution.BetaDistribution;
 import gov.sandia.cognition.statistics.distribution.BinomialDistribution;
+import gov.sandia.cognition.util.ArgumentChecker;
 
 /**
  * A Bayesian estimator for the parameter of a Bernoulli parameter, p,
@@ -158,10 +159,7 @@ public class BinomialBayesianEstimator
     public void setN(
         int n )
     {
-        if( n <= 0 )
-        {
-            throw new IllegalArgumentException( "n must be > 0" );
-        }
+        ArgumentChecker.assertIsPositive("n", n);
         this.parameter.getConditionalDistribution().setN(n);
     }
 

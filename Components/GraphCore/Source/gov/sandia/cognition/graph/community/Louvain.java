@@ -20,6 +20,7 @@ import gov.sandia.cognition.graph.DirectedNodeEdgeGraph;
 import gov.sandia.cognition.graph.DirectedWeightedNodeEdgeGraph;
 import gov.sandia.cognition.collection.DoubleArrayList;
 import gov.sandia.cognition.collection.IntArrayList;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.Pair;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -183,11 +184,7 @@ public class Louvain<NodeNameType>
             throw new IllegalArgumentException(
                 "Minimum modularity gain must be postive.");
         }
-        if (maxNumPasses <= 0)
-        {
-            throw new IllegalArgumentException(
-                "Maximum number of passes per iteration must be postive");
-        }
+        ArgumentChecker.assertIsPositive("maxNumPasses", maxNumPasses);
         // Copy the input parameters
         this.maxNumPasses = maxNumPasses;
         this.minModularityGain = minModularityGain;

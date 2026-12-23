@@ -75,6 +75,102 @@ public class VectorUtil
 
     /**
      * Returns a new vector whose elements are the elements of the original
+     * vector, divided by the sum of the values of the elements. If the sum is
+     * zero, then the result is just a duplicate of the input vector.
+     *
+     * @param   input
+     *      The vector to divide by its sum.
+     * @return
+     *      A new vector whose elements are the elements from the given vector,
+     *      divided by its sum.
+     * @since   4.1.0
+     */
+    public static Vector divideBySum(
+        final Vector input)
+    {
+        final Vector result = input.clone();
+        divideBySumEquals(result);
+        return result;
+    }
+
+    /**
+     * Divides all of the given elements of the vector by the sum of the
+     * elements. If the sum is zero, then the vector is not modified.
+     *
+     * @param   vector
+     *      The vector to divide the elements by the sum. It is modified by
+     *      this method.
+     * @since   4.1.0
+     */
+    public static void divideBySumEquals(
+        final Vector vector)
+    {
+        final double sum = vector.sum();
+        if (sum != 0.0)
+        {
+            vector.scaleEquals(1.0 / sum);
+        }
+    }
+
+    /**
+     * Evaluates the softmax function on the given vector and returns the
+     * output in a new vector. Since the output has no zeros unless an element
+     * underflows, a sparse input gives a dense result. See
+     * {@link #softmaxEquals(Vector)}.
+     *
+     * @param   input
+     *      The input vector. It is not modified.
+     * @return
+     *      A new vector of the same dimensionality with the output of the
+     *      softmax.
+     * @since   4.1.0
+     */
+    public static Vector softmax(
+        final Vector input)
+    {
+        final Vector result;
+        if (input.isSparse())
+        {
+            // The output is dense, so copy a sparse input into a dense vector.
+            result = VectorFactory.getDenseDefault().copyVector(input);
+        }
+        else
+        {
+            // A dense input can be copied directly.
+            result = input.clone();
+        }
+        softmaxEquals(result);
+        return result;
+    }
+
+    /**
+     * Evaluates the softmax function on the given vector in-place. Each
+     * element x_i becomes e^x_i / \sum_j e^x_j, so the outputs are between 0
+     * and 1 and sum to 1. The largest element is subtracted before taking
+     * exponents so that large elements do not overflow, while elements far
+     * below the largest one underflow to zero. If there is a NaN or a positive
+     * infinity, or every element is negative infinity, then every output is
+     * NaN.
+     *
+     * @param   vector
+     *      The input vector. The output is written over its elements. For a
+     *      sparse vector, this stores every element.
+     * @since   4.1.0
+     */
+    public static void softmaxEquals(
+        final Vector vector)
+    {
+        final double max = vector.getMaxValue();
+        vector.transformEquals((
+            final double value) ->
+        {
+            return Math.exp(value - max);
+        });
+        divideBySumEquals(vector);
+    }
+
+    /**
+     * Returns a new vector whose elements are the elements of the original
      * vector, divided by the 1-norm of the vector (the sum of the absolute
      * values of the elements). If the 1-norm is zero (which means all the
      * elements are zero), then the result is just a duplicate of the input

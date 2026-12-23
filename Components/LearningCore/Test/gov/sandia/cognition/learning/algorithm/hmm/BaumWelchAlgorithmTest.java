@@ -16,10 +16,12 @@ package gov.sandia.cognition.learning.algorithm.hmm;
 
 import gov.sandia.cognition.collection.DefaultMultiCollection;
 import gov.sandia.cognition.learning.algorithm.BatchLearner;
+import gov.sandia.cognition.math.MathUtil;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
+import gov.sandia.cognition.math.matrix.VectorUtil;
 import gov.sandia.cognition.statistics.ComputableDistribution;
 import gov.sandia.cognition.statistics.distribution.MultivariateGaussian;
 import gov.sandia.cognition.util.NamedValue;
@@ -319,5 +321,138 @@ public class BaumWelchAlgorithmTest
 
     }
 
+    /**
+     * Tests one iteration on sequences of different lengths against the
+     * expected counts from adding up every possible path of states.
+     */
+    public void testMultiSequenceMatchesAllPaths()
+    {
+        BaumWelchAlgorithm<Vector> learner = this.createInstance();
+        HiddenMarkovModel<Vector> initial = learner.getInitialGuess().clone();
+        final int numStates = initial.getNumStates();
+
+        HiddenMarkovModel<Vector> target = this.createHMMInstance();
+        ArrayList<ArrayList<Vector>> sequences =
+            new ArrayList<ArrayList<Vector>>();
+        sequences.add( target.sample(RANDOM, 1) );
+        sequences.add( target.sample(RANDOM, 2) );
+        sequences.add( target.sample(RANDOM, 6) );
+        sequences.add( target.sample(RANDOM, 4) );
+
+        Vector starts = VectorFactory.getDefault().createVector( numStates );
+        Matrix transitions =
+            MatrixFactory.getDefault().createMatrix( numStates, numStates );
+        double[] stateSums = new double[ numStates ];
+        Vector[] observationSums = new Vector[ numStates ];
+        for( int i = 0; i < numStates; i++ )
+        {
+            observationSums[i] = VectorFactory.getDefault().createVector(
+                HiddenMarkovModelTest.DEFAULT_OBSERVATION_DIM );
+        }
+        for( ArrayList<Vector> sequence : sequences )
+        {
+            // The digits of the path number in base numStates are its states.
+            final int length = sequence.size();
+            final int numPaths = (int) Math.pow( numStates, length );
+            ArrayList<ArrayList<Integer>> paths =
+                new ArrayList<ArrayList<Integer>>( numPaths );
+            double[] probabilities = new double[ numPaths ];
+            for( int j = 0; j < numPaths; j++ )
+            {
+                ArrayList<Integer> path = new ArrayList<Integer>( length );
+                int remainder = j;
+                for( int n = 0; n < length; n++ )
+                {
+                    path.add( remainder % numStates );
+                    remainder /= numStates;
+                }
+                paths.add( path );
+                probabilities[j] =
+                    initial.computeObservationLogLikelihood( sequence, path );
+            }
+            MathUtil.softmaxEquals( probabilities );
+
+            for( int j = 0; j < numPaths; j++ )
+            {
+                final double probability = probabilities[j];
+                ArrayList<Integer> path = paths.get(j);
+                starts.increment( path.get(0), probability );
+                for( int n = 0; n < length; n++ )
+                {
+                    final int state = path.get(n);
+                    stateSums[state] += probability;
+                    observationSums[state].plusEquals(
+                        sequence.get(n).scale( probability ) );
+                    if( n > 0 )
+                    {
+                        transitions.increment(
+                            state, path.get(n - 1), probability );
+                    }
+                }
+            }
+        }
+
+        learner.setMaxIterations( 1 );
+        HiddenMarkovModel<Vector> result =
+            learner.learn( new DefaultMultiCollection<Vector>( sequences ) );
+        VectorUtil.divideBySumEquals( starts );
+        assertTrue( starts.equals( result.getInitialProbability(), 1e-10 ) );
+        for( int i = 0; i < numStates; i++ )
+        {
+            Vector expected =
+                VectorUtil.divideBySum( transitions.getColumn(i) );
+            assertTrue( expected.equals(
+                result.getTransitionProbability().getColumn(i), 1e-10 ) );
+        }
+        int i = 0;
+        for( ComputableDistribution<Vector> f : result.getEmissionFunctions() )
+        {
+            Vector mean = ((MultivariateGaussian) f).getMean();
+            assertTrue( observationSums[i].scale( 1.0 / stateSums[i] ).equals(
+                mean, 1e-10 ) );
+            i++;
+        }
+    }
+
+    /**
+     * Tests learning from sequences whose likelihoods are very different.
+     */
+    public void testMultiSequenceLearnUnevenLengths()
+    {
+        HiddenMarkovModel<Vector> target = this.createHMMInstance();
+        ArrayList<ArrayList<Vector>> sequences =
+            new ArrayList<ArrayList<Vector>>();
+        sequences.add( target.sample(RANDOM, 10) );
+        sequences.add( target.sample(RANDOM, 1000) );
+        BaumWelchAlgorithm<Vector> learner = this.createInstance();
+        final double initial = learner.getInitialGuess()
+            .computeMultipleObservationLogLikelihood( sequences );
+        HiddenMarkovModel<Vector> result =
+            learner.learn( new DefaultMultiCollection<Vector>( sequences ) );
+        assertTrue( result.computeMultipleObservationLogLikelihood( sequences )
+            > initial );
+    }
+
+    /**
+     * Tests that sequences without any transitions leave the transition
+     * probabilities as they are.
+     */
+    public void testLearnOnlySingleObservations()
+    {
+        BaumWelchAlgorithm<Vector> learner = this.createInstance();
+        Matrix expected =
+            learner.getInitialGuess().getTransitionProbability().clone();
+        HiddenMarkovModel<Vector> target = this.createHMMInstance();
+        ArrayList<ArrayList<Vector>> sequences =
+            new ArrayList<ArrayList<Vector>>();
+        for( int i = 0; i < 10; i++ )
+        {
+            sequences.add( target.sample(RANDOM, 1) );
+        }
+        HiddenMarkovModel<Vector> result =
+            learner.learn( new DefaultMultiCollection<Vector>( sequences ) );
+        assertTrue( expected.equals(
+            result.getTransitionProbability(), TOLERANCE ) );
+    }
 
 }

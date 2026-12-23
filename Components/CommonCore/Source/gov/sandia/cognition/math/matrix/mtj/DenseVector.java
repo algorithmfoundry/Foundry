@@ -23,6 +23,7 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorEntry;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.VectorReader;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
@@ -63,11 +64,7 @@ public class DenseVector
         int numDimensions)
     {
         this( new no.uib.cipr.matrix.DenseVector( numDimensions ) );
-        if( numDimensions < 0 )
-        {
-            throw new IllegalArgumentException(
-                "Vector must have non-negative dimensionality" );
-        }
+        ArgumentChecker.assertIsNonNegative("numDimensions", numDimensions);
     }
 
     /**

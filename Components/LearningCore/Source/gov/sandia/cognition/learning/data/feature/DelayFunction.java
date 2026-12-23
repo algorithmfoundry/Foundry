@@ -16,6 +16,7 @@ package gov.sandia.cognition.learning.data.feature;
 
 import gov.sandia.cognition.evaluator.AbstractStatefulEvaluator;
 import gov.sandia.cognition.collection.FiniteCapacityBuffer;
+import gov.sandia.cognition.util.ArgumentChecker;
 
 /**
  * Delays the input and returns the input from the parameterized number of
@@ -89,10 +90,7 @@ public class DelayFunction<DataType>
     public void setDelaySamples(
         int delaySamples)
     {
-        if( delaySamples < 0 )
-        {
-            throw new IllegalArgumentException( "Delay must be >= 0" );
-        }
+        ArgumentChecker.assertIsNonNegative("delaySamples", delaySamples);
         this.delaySamples = delaySamples;
         this.setState(null);
     }

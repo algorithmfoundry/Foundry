@@ -19,8 +19,15 @@ file, bring the whole file to the current style, in its own commit first.
 
 ### Layout
 - 4-space indent, no tabs, no trailing whitespace, newline at end of file.
-- **80-column target.** Long generic types, `@PublicationReference` strings
-  and TODO lines can run over; don't rewrap existing ones just for length.
+- **80-column target.** When editing an existing method, match its line
+  wrapping. If the method or file regularly uses longer lines, keep similar
+  expressions on one line where that reads naturally. Look at the method
+  first, then the rest of the file.
+- Prefer keeping a generic type on one line,
+  even if the line runs a little over 80 columns. If a declaration needs
+  wrapping, try wrapping around the type before splitting its type arguments.
+  `@PublicationReference` strings and TODO lines can also run over.
+  Don't rewrap existing lines just for length.
 - **Braces on their own line everywhere**: class, method and every control
   block put `{` on its own line. `else`, `catch`, `finally` and the `while`
   of a do/while go on a new line after `}`.
@@ -469,6 +476,13 @@ repeated, and the principle of least constraint for interfaces and generics.
 - **Return a useful, specific type** when the method creates it
   (`ArrayList`, `LinkedList`), and interface types (`Set`, `Iterable`,
   `List`) for views of internal state.
+- **Consider the caller's declaration.** When a utility creates a collection,
+  prefer the element interface that captures what the method guarantees.
+  For example, an `ArrayList<WeightedTargetEstimatePair<T, E>>` can be
+  assigned directly to a `List<WeightedTargetEstimatePair<T, E>>`. Using
+  `DefaultWeightedTargetEstimatePair` as the element type prevents that
+  assignment. A factory for a specific implementation can return that
+  concrete element type.
 - **General entry point, specific fast path inside.** Accept the general
   type, then check `instanceof` for a cheaper route:
   `CollectionUtil.size(Iterable)` uses `Collection.size()` when it can, and
@@ -633,7 +647,7 @@ review and keeps `git blame` useful.
       guarded by invariants, or internal state); `extends Object` on root
       classes
 - [ ] Braces on their own lines, wrapped `final` parameters, `this.`
-      everywhere, 80 columns
+      everywhere, [80-column target](#layout)
 - [ ] Diamond and lambdas are fine; no streams or `Optional`
 - [ ] JUnit 4 test with constants, constructors, clone, behavior and setter
       tests, and seeded randomness

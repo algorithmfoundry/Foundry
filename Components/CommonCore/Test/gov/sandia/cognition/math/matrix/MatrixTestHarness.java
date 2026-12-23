@@ -697,6 +697,36 @@ abstract public class MatrixTestHarness
     }
     
     /**
+     * Test of equals method with NaNs, of class Matrix.
+     */
+    public void testEqualsWithNaN()
+    {
+        System.out.println("equals with NaN");
+
+        final Matrix m1 = this.createRandom();
+        m1.setElement(0, 0, 1.0);
+
+        final Matrix m2 = m1.clone();
+        m2.setElement(0, 0, Double.NaN);
+        assertFalse(m1.equals(m2));
+        assertFalse(m2.equals(m1));
+        assertFalse(m1.equals(m2, 10.0));
+        assertFalse(m2.equals(m1, 10.0));
+        assertEquals(m2, m2);
+        assertEquals(m2, m2.clone());
+        assertTrue(m2.equals(m2.clone(), 10.0));
+
+        // Compare a NaN with an entry that a sparse matrix does not store.
+        final Matrix m3 =
+            this.createMatrix(m1.getNumRows(), m1.getNumColumns());
+        final Matrix m4 = m3.clone();
+        m4.setElement(0, 0, Double.NaN);
+        assertFalse(m3.equals(m4));
+        assertFalse(m4.equals(m3));
+        assertEquals(m4, m4.clone());
+    }
+
+    /**
      * Test of hashCode method, of class gov.sandia.isrc.math.matrix.Matrix.
      */
     public void testHashCode()

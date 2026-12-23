@@ -17,6 +17,7 @@ package gov.sandia.cognition.learning.algorithm.genetic.selector;
 
 import gov.sandia.cognition.collection.CollectionUtil;
 import gov.sandia.cognition.learning.algorithm.genetic.EvaluatedGenome;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.Randomized;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -188,11 +189,7 @@ public class TournamentSelector<GenomeType>
     public void setTournamentSize(
         int tournamentSize)
     {
-        if ( tournamentSize <= 0 )
-        {
-            throw new IllegalArgumentException(
-                "The tournament size must be positive.");
-        }
+        ArgumentChecker.assertIsPositive("tournamentSize", tournamentSize);
         
         this.tournamentSize = tournamentSize;
     }

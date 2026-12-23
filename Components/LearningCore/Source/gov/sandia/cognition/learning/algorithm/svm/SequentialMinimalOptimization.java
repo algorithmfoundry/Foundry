@@ -23,6 +23,7 @@ import gov.sandia.cognition.learning.function.categorization.KernelBinaryCategor
 import gov.sandia.cognition.learning.function.kernel.Kernel;
 import gov.sandia.cognition.learning.function.kernel.KernelContainer;
 import gov.sandia.cognition.math.MutableDouble;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.DefaultNamedValue;
 import gov.sandia.cognition.util.DefaultWeightedValue;
 import gov.sandia.cognition.util.Randomized;
@@ -1152,11 +1153,7 @@ public class SequentialMinimalOptimization<InputType>
     public void setKernelCacheSize(
         final int kernelCacheSize)
     {
-        if (kernelCacheSize < 0)
-        {
-            throw new IllegalArgumentException(
-                "kernelCacheSize cannot be negative");
-        }
+        ArgumentChecker.assertIsNonNegative("kernelCacheSize", kernelCacheSize);
 
         this.kernelCacheSize = kernelCacheSize;
     }

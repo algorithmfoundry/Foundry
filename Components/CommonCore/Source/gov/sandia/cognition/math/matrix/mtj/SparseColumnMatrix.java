@@ -17,6 +17,7 @@ package gov.sandia.cognition.math.matrix.mtj;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixEntry;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
@@ -49,14 +50,8 @@ public class SparseColumnMatrix
             numRows, numColumns ) );
 
 
-        if (numRows < 0)
-        {
-            throw new IllegalArgumentException( "Num rows must be >= 0" );
-        }
-        if (numColumns < 0)
-        {
-            throw new IllegalArgumentException( "Num columns must be >= 0" );
-        }
+        ArgumentChecker.assertIsNonNegative("numRows", numRows);
+        ArgumentChecker.assertIsNonNegative("numColumns", numColumns);
 
     }
 

@@ -26,6 +26,7 @@ import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.DefaultNamedValue;
 import gov.sandia.cognition.util.NamedValue;
 import gov.sandia.cognition.util.ObjectUtil;
@@ -318,11 +319,7 @@ public class GeneralizedHebbianAlgorithm
     public void setNumComponents(
         int numComponents)
     {
-        if( numComponents <= 0 )
-        {
-            throw new IllegalArgumentException(
-                "Number of components must be > 0" );
-        }
+        ArgumentChecker.assertIsPositive("numComponents", numComponents);
         this.numComponents = numComponents;
     }
         

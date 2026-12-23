@@ -55,6 +55,34 @@ public class ScalarMixtureDensityModelTest
 
 
     /**
+     * Tests that initializing the EM learner assigns every point, even ones
+     * that are far from every initial cluster.
+     */
+    public void testLearnerInitializeFarPoints()
+    {
+        // Stop after initialization.
+        ScalarMixtureDensityModel.EMLearner learner =
+            new ScalarMixtureDensityModel.EMLearner(RANDOM)
+        {
+            @Override
+            protected boolean step()
+            {
+                return false;
+            }
+        };
+
+        // With two clusters, at least one of the points is far from both.
+        ScalarMixtureDensityModel result = learner.learn(
+            Arrays.asList(-10000.0, 0.0, 10000.0));
+        double sum = 0.0;
+        for (double weight : result.getPriorWeights())
+        {
+            sum += weight;
+        }
+        assertEquals(3.0, sum, 1e-10);
+    }
+
+    /**
      * Tests the case of 2 Gaussians
      */
     public void testLearner2Gaussians()

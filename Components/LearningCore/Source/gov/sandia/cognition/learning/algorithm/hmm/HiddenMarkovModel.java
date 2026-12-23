@@ -716,8 +716,8 @@ public class HiddenMarkovModel<ObservationType>
     }
 
     /**
-     * Computes the stochastic transition-probability matrix from the
-     * given probabilities.
+     * Computes the expected number of transitions between each pair of states
+     * from the given probabilities.
      * @param alphas
      * Result of the forward pass through the HMM.
      * @param betas
@@ -725,7 +725,8 @@ public class HiddenMarkovModel<ObservationType>
      * @param b
      * Conditionally independent likelihoods of each observation.
      * @return
-     * ML estimate of the transition probability Matrix over all time steps.
+     * Expected number of transitions from each state (column) to each state
+     * (row), added up over all time steps. The columns are not normalized.
      */
     protected Matrix computeTransitions(
         ArrayList<WeightedValue<Vector>> alphas,
@@ -733,18 +734,16 @@ public class HiddenMarkovModel<ObservationType>
         ArrayList<Vector> b )
     {
         final int N = b.size();
-        RingAccumulator<Matrix> counts = new RingAccumulator<Matrix>();
+        final int k = this.getNumStates();
+        Matrix A = MatrixFactory.getDefault().createMatrix(k, k);
         for( int n = 0; n < N-1; n++ )
         {
             Vector alpha = alphas.get(n).getValue();
             Vector beta = betas.get(n+1).getValue();
-            counts.accumulate(
-                computeTransitions( alpha, beta, b.get(n+1) ) );
+            A.plusEquals( computeTransitions( alpha, beta, b.get(n+1) ) );
         }
 
-        Matrix A = counts.getSum();
         A.dotTimesEquals(this.getTransitionProbability());
-        this.normalizeTransitionMatrix(A);
 
         return A;
 

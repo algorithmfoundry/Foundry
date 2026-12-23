@@ -91,11 +91,6 @@ public class BaumWelchAlgorithm<ObservationType>
     private transient ArrayList<DefaultWeightedValue<ObservationType>> weightedData;
 
     /**
-     * Log likelihoods of the various sequences, with the corresponding weights.
-     */
-    private transient ArrayList<DefaultWeightedValue<Double>> sequenceLogLikelihoods;
-
-    /**
      * Total number of observations in the sequences of data.
      */
     private transient int totalNum;
@@ -135,13 +130,9 @@ public class BaumWelchAlgorithm<ObservationType>
         this.data = null;
 
 
-        final int numSequences = this.multicollection.getSubCollectionsCount();
-        this.sequenceLogLikelihoods =
-            new ArrayList<DefaultWeightedValue<Double>>( numSequences );
         this.totalNum = 0;
         for( Collection<? extends ObservationType> sequence : this.multicollection.subCollections() )
         {
-            this.sequenceLogLikelihoods.add( new DefaultWeightedValue<Double>() );
             this.totalNum += sequence.size();
         }
         this.weightedData = new ArrayList<DefaultWeightedValue<ObservationType>>(
@@ -242,14 +233,13 @@ public class BaumWelchAlgorithm<ObservationType>
     {
         this.multicollection = null;
         this.weightedData = null;
-        this.sequenceLogLikelihoods = null;
         this.totalNum = 0;
     }
 
     /**
-     * Computes the gammas and A matrices for each sequence.
+     * Computes the gammas and expected transition counts for each sequence.
      * @return
-     * Gammas and A matrices for each sequence
+     * Gammas and expected transition counts for each sequence
      */
     protected Pair<ArrayList<ArrayList<Vector>>,ArrayList<Matrix>> computeSequenceParameters()
     {
@@ -261,26 +251,23 @@ public class BaumWelchAlgorithm<ObservationType>
             new ArrayList<Matrix>( numSequences );
         
         final boolean normalize = true;
-        int k = 0;
         for( Collection<? extends ObservationType> sequence : this.multicollection.subCollections() )
         {
-            double sequenceWeight = this.sequenceLogLikelihoods.get(k).getWeight();
             ArrayList<Vector> b =
                 this.result.computeObservationLikelihoods( sequence );
             ArrayList<WeightedValue<Vector>> alphas =
                 this.result.computeForwardProbabilities( b, normalize );
             ArrayList<WeightedValue<Vector>> betas =
                 this.result.computeBackwardProbabilities( b, alphas );
+
+            // The gammas are already normalized for each observation, so every
+            // sequence has the same weight.
             ArrayList<Vector> gammas =
-                this.result.computeStateObservationLikelihood(alphas, betas, sequenceWeight);
+                this.result.computeStateObservationLikelihood(
+                    alphas, betas, 1.0);
             allGammas.add( gammas );
             Matrix A = this.result.computeTransitions( alphas, betas, b );
-            if( sequenceWeight != 1.0 )
-            {
-                A.scaleEquals(sequenceWeight);
-            }
             sequenceTransitionMatrices.add( A );
-            k++;
         }
 
         return DefaultPair.create( allGammas, sequenceTransitionMatrices );
@@ -317,18 +304,28 @@ public class BaumWelchAlgorithm<ObservationType>
     }
 
     /**
-     * Computes an updated transition matrix from the scaled estimates
+     * Computes an updated transition matrix from the expected transition
+     * counts. States without any transitions keep their current probabilities.
      * @param sequenceTransitionMatrices
-     * Scaled estimates from each sequence
+     * Expected transition counts from each sequence
      * @return
      * Overall Maximum Likelihood estimate of the transition matrix
      */
     protected Matrix updateTransitionMatrix(
         ArrayList<Matrix> sequenceTransitionMatrices )
     {
-        final Matrix result = MultivariateStatisticsUtil.computeSum(sequenceTransitionMatrices);
-        this.result.normalizeTransitionMatrix(result);
-        return result;
+        final Matrix A = MultivariateStatisticsUtil.computeSum(sequenceTransitionMatrices);
+        final int k = A.getNumColumns();
+        for( int j = 0; j < k; j++ )
+        {
+            if( A.getColumn(j).isZero() )
+            {
+                A.setColumn( j,
+                    this.result.getTransitionProbability().getColumn(j) );
+            }
+        }
+        this.result.normalizeTransitionMatrix(A);
+        return A;
     }
 
     /**
@@ -347,7 +344,7 @@ public class BaumWelchAlgorithm<ObservationType>
     }
 
     /**
-     * Updates the internal sequence likelihoods for the given HMM
+     * Computes the log likelihood of all of the sequences for the given HMM
      * @param hmm
      * Hidden Markov model to consider
      * @return
@@ -356,33 +353,8 @@ public class BaumWelchAlgorithm<ObservationType>
     protected double updateSequenceLogLikelihoods(
         HiddenMarkovModel<ObservationType> hmm )
     {
-        int k = 0;
-        double maxLogLikelihood = Double.NEGATIVE_INFINITY;
-        double totalLogLikelihood = 0.0;
-        for( Collection<? extends ObservationType> sequence : this.multicollection.subCollections() )
-        {
-            double logLikelihood = hmm.computeObservationLogLikelihood(sequence);
-            if( maxLogLikelihood < logLikelihood )
-            {
-                maxLogLikelihood = logLikelihood;
-            }
-            this.sequenceLogLikelihoods.get(k).setValue(logLikelihood);
-            totalLogLikelihood += logLikelihood;
-            k++;
-        }
-
-        // Subtract off the maximum log-likleihood to at least make sure the
-        // weights go from 1.0 to almost zero.
-        final int numSequences = this.multicollection.getSubCollectionsCount();
-        for( k = 0; k < numSequences; k++ )
-        {
-            // The weight is the INVERSE of the sequence Probability!!
-            DefaultWeightedValue<Double> wv = this.sequenceLogLikelihoods.get(k);
-            final double logLikelihood = wv.getValue();
-            final double weight = 1.0/Math.exp(logLikelihood - maxLogLikelihood);
-            wv.setWeight(weight);
-        }
-        return totalLogLikelihood;
+        return hmm.computeMultipleObservationLogLikelihood(
+            this.multicollection.subCollections() );
     }
 
 }

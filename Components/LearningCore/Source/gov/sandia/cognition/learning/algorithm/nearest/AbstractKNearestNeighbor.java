@@ -16,6 +16,7 @@ package gov.sandia.cognition.learning.algorithm.nearest;
 
 import gov.sandia.cognition.collection.CollectionUtil;
 import gov.sandia.cognition.math.DivergenceFunction;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 import gov.sandia.cognition.util.Summarizer;
 import java.util.Collection;
@@ -92,11 +93,7 @@ public abstract class AbstractKNearestNeighbor<InputType,OutputType>
     public void setK(
         int k )
     {
-        if (k <= 0)
-        {
-            throw new IllegalArgumentException(
-                "Number of neighbors must be greater than zero" );
-        }
+        ArgumentChecker.assertIsPositive("k", k);
         this.k = k;
     }
 

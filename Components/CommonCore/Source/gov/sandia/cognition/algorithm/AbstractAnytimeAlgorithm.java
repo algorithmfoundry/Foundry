@@ -14,6 +14,8 @@
 
 package gov.sandia.cognition.algorithm;
 
+import gov.sandia.cognition.util.ArgumentChecker;
+
 
 /**
  * A partial implementation of the common functionality of an 
@@ -61,11 +63,7 @@ public abstract class AbstractAnytimeAlgorithm<ResultType>
     public void setMaxIterations(
         final int maxIterations)
     {
-        if (maxIterations <= 0)
-        {
-            throw new IllegalArgumentException(
-                "maxIterations must be greater than zero.");
-        }
+        ArgumentChecker.assertIsPositive("maxIterations", maxIterations);
         
         this.maxIterations = maxIterations;
     }

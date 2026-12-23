@@ -13,6 +13,7 @@ import gov.sandia.cognition.algorithm.event.AbstractIterativeAlgorithmListener;
 import gov.sandia.cognition.collection.FiniteCapacityBuffer;
 import gov.sandia.cognition.math.UnivariateStatisticsUtil;
 import gov.sandia.cognition.statistics.DataDistribution;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 import java.util.ArrayList;
 
@@ -248,11 +249,8 @@ public abstract class AbstractCategorizerOutOfBagStoppingCriteria<InputType, Cat
     public void setSmoothingWindowSize(
         final int smoothingWindowSize)
     {
-        if (smoothingWindowSize < 0)
-        {
-            throw new IllegalArgumentException(
-                "smoothingWindowSize must be positive.");
-        }
+        ArgumentChecker.assertIsNonNegative(
+            "smoothingWindowSize", smoothingWindowSize);
 
         this.smoothingWindowSize = smoothingWindowSize;
     }

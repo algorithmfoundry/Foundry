@@ -61,6 +61,24 @@ public class DefaultWeightedPair<FirstType, SecondType>
         this.setWeight(weight);
     }
 
+    @Override
+    public boolean equals(
+        final Pair<FirstType, SecondType> other)
+    {
+        // Only pairs that also have a weight can be equal to this one.
+        return other instanceof WeightedPair
+            && ObjectUtil.equalsSafe(this.getFirst(), other.getFirst())
+            && ObjectUtil.equalsSafe(this.getSecond(), other.getSecond())
+            && Double.compare(this.getWeight(),
+                ((WeightedPair<FirstType, SecondType>) other).getWeight()) == 0;
+    }
+
+    @Override
+    public int hashCode()
+    {
+        return 23 * super.hashCode() + Double.hashCode(this.getWeight());
+    }
+
     /**
      * Sets the weight of the pair.
      * 
