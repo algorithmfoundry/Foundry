@@ -266,6 +266,47 @@ public class MixtureOfGaussiansTest
     }
 
     /**
+     * Tests that the EM learner recovers clusters of very different sizes.
+     */
+    public void testEMLearnerUnevenClusters()
+    {
+        VectorFactory<?> factory = VectorFactory.getDefault();
+        Matrix identity = MatrixFactory.getDefault().createIdentity(2, 2);
+        MixtureOfGaussians.PDF target = new MixtureOfGaussians.PDF(
+            Arrays.asList(
+                new MultivariateGaussian.PDF(
+                    factory.createVector(2, 0.0), identity),
+                new MultivariateGaussian.PDF(
+                    factory.createVector(2, 4.0), identity)),
+            new double[] {0.9, 0.1});
+        MixtureOfGaussians.EMLearner learner =
+            new MixtureOfGaussians.EMLearner(2, RANDOM);
+        MixtureOfGaussians.PDF result =
+            learner.learn(target.sample(RANDOM, 2000));
+        double[] weights = result.getPriorWeights();
+        assertEquals(0.1, Math.min(weights[0], weights[1])
+            / (weights[0] + weights[1]), 0.03);
+    }
+
+    /**
+     * Tests the EM learner on data whose densities all underflow to zero.
+     */
+    public void testEMLearnerDensityUnderflow()
+    {
+        final int numPoints = 200;
+        ArrayList<Vector> data = new ArrayList<Vector>(numPoints);
+        for (int i = 0; i < numPoints; i++)
+        {
+            data.add(VectorFactory.getDefault().createUniformRandom(
+                50, -1e8, 1e8, RANDOM));
+        }
+        MixtureOfGaussians.EMLearner learner =
+            new MixtureOfGaussians.EMLearner(1, RANDOM);
+        MixtureOfGaussians.PDF result = learner.learn(data);
+        assertEquals(numPoints, result.getPriorWeights()[0], 1e-10);
+    }
+
+    /**
      * EMLearner 2 Gaussians
      */
     public void testEMLearner2Gaussians()

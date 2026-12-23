@@ -43,6 +43,7 @@ Changes since last release:
     * Fixed ProbabilityMassFunctionUtil.sampleSingle ignoring all but the first weight (#87).
     * Fixed linear regression statistics accepting mismatched sample counts.
     * Fixed the mixture model EM learners ignoring points far from every initial cluster.
+    * Fixed the mixture model EM learners ignoring the prior weights and failing when every density underflows.
     * Fixed SamplingImportanceResamplingParticleFilter losing every particle after a very unlikely observation.
     * Fixed SamplingImportanceResamplingParticleFilter using weights twice. The resampling threshold now defaults to 0.5.
     * Fixed BaumWelchAlgorithm weighting multiple sequences incorrectly.
