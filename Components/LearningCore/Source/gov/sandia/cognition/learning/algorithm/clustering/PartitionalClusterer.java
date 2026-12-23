@@ -480,7 +480,7 @@ public class PartitionalClusterer<DataType, ClusterType extends Cluster<DataType
     public Collection<ClusterType> learnUsingCachedClusters(
         Collection<? extends DataType> data)
     {
-        if (this.clusters == null || this.clusters.size() <= 0)
+        if (CollectionUtil.isEmpty(this.clusters))
         {
             // Start from scratch
             learn(data);
@@ -648,7 +648,7 @@ public class PartitionalClusterer<DataType, ClusterType extends Cluster<DataType
      */
     public int getClusterCount()
     {
-        return this.clusters == null ? 0 : this.clusters.size();
+        return CollectionUtil.size(this.clusters);
     }
 
     /**

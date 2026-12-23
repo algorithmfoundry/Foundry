@@ -363,7 +363,7 @@ public class MarkovChain
         {
             predicted = this.transitionProbability.times( predicted );
         }
-        return predicted.scale( 1.0/predicted.norm1() );
+        return VectorUtil.divideByNorm1(predicted);
 
     }
 

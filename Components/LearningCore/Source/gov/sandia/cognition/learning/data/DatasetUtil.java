@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.learning.data;
 
+import gov.sandia.cognition.collection.CollectionUtil;
 import gov.sandia.cognition.collection.DefaultMultiCollection;
 import gov.sandia.cognition.collection.MultiCollection;
 import gov.sandia.cognition.evaluator.Evaluator;
@@ -357,7 +358,7 @@ public class DatasetUtil
     public static double computeWeightedOutputMean(
         final Collection<? extends InputOutputPair<?, ? extends Number>> data)
     {
-        if (data == null || data.size() <= 0.0)
+        if (CollectionUtil.isEmpty(data))
         {
             // No data, so zero mean.
             return 0.0;

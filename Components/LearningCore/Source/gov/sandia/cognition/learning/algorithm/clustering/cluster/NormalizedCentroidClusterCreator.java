@@ -14,6 +14,7 @@
 package gov.sandia.cognition.learning.algorithm.clustering.cluster;
 
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.math.matrix.VectorUtil;
 import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import java.util.Collection;
@@ -70,9 +71,7 @@ public class NormalizedCentroidClusterCreator
                 centroid = member.clone();
                 data = memberVector.clone();
                 normalizedCentroid = member.clone();
-                normalizedData = memberVector.norm2() != 0.0
-                    ? memberVector.scale(1.0 / memberVector.norm2())
-                    : memberVector;
+                normalizedData = VectorUtil.divideByNorm2(memberVector);
             }
             else
             {
@@ -111,10 +110,7 @@ public class NormalizedCentroidClusterCreator
             Vectorizable normalizedCentroid = member.clone();
             Vector normalizedData = normalizedCentroid.convertToVector();
 
-            if (normalizedData.norm2() != 0.0)
-            {
-                normalizedData.scaleEquals(1.0 / normalizedData.norm2());
-            }
+            VectorUtil.divideByNorm2Equals(normalizedData);
             normalizedCentroid.convertFromVector(normalizedData);
             cluster.setNormalizedCentroid(normalizedCentroid);
         }

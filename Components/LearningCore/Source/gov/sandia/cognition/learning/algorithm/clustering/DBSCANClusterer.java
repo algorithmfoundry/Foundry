@@ -16,6 +16,7 @@ package gov.sandia.cognition.learning.algorithm.clustering;
 
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
+import gov.sandia.cognition.collection.CollectionUtil;
 import gov.sandia.cognition.learning.algorithm.AbstractAnytimeBatchLearner;
 import gov.sandia.cognition.learning.algorithm.clustering.cluster.Cluster;
 import gov.sandia.cognition.learning.algorithm.clustering.cluster.ClusterCreator;
@@ -214,7 +215,7 @@ public class DBSCANClusterer<DataType extends Vectorizable, ClusterType extends 
     @Override
     protected boolean initializeAlgorithm()
     {
-        if (this.getData() == null || this.getData().size() <= 0)
+        if (CollectionUtil.isEmpty(this.getData()))
         {
             // Make sure that the data is valid.
             return false;

@@ -55,15 +55,8 @@ public class ProbabilityMassFunctionUtil
     public static <DataType> double getEntropy(
         final ProbabilityMassFunction<DataType> pmf )
     {
-        // Compute the entropy by looping over the values in the maps
-        Collection<? extends DataType> domain = pmf.getDomain();
-        ArrayList<Double> data = new ArrayList<Double>( domain.size() );
-        for( DataType input : domain )
-        {
-            data.add( pmf.evaluate( input ) );
-        }
-
-        return UnivariateStatisticsUtil.computeEntropy(data);
+        return UnivariateStatisticsUtil.computeEntropy(
+            pmf.evaluateAll(pmf.getDomain()));
 
     }
     

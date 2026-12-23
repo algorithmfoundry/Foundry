@@ -809,7 +809,7 @@ public class DynamicArrayMap<ValueType>
         {
             // The documentation for Map.Entry says to compute the hash code
             // like this.
-            return this.index ^ (this.value == null ? 0 : this.value.hashCode());
+            return this.index ^ ObjectUtil.hashCodeSafe(this.value);
         }
 
     }

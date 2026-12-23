@@ -18,6 +18,7 @@ import gov.sandia.cognition.algorithm.MeasurablePerformanceAlgorithm;
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.learning.algorithm.AbstractAnytimeBatchLearner;
+import gov.sandia.cognition.learning.data.DatasetUtil;
 import gov.sandia.cognition.learning.function.vector.MultivariateDiscriminant;
 import gov.sandia.cognition.math.MultivariateStatisticsUtil;
 import gov.sandia.cognition.math.RingAccumulator;
@@ -148,7 +149,12 @@ public class GeneralizedHebbianAlgorithm
         this.setData(ObjectUtil.cloneSmartElementsAsArrayList(this.data));
         
         int M = this.getNumComponents();
-        int N = this.getData().iterator().next().getDimensionality();
+        final int N = DatasetUtil.getDimensionality(this.getData());
+        if (N < 0)
+        {
+            // There is no vector from which to size the components.
+            return false;
+        }
         if( M > N )
         {
             retval = false;
@@ -179,7 +185,7 @@ public class GeneralizedHebbianAlgorithm
     
     protected void cleanupAlgorithm()
     {
-        int N = this.getData().iterator().next().getDimensionality();
+        final int N = DatasetUtil.getDimensionality(this.getData());
 
         Matrix Umatrix = MatrixFactory.getDefault().createMatrix( 
             this.getNumComponents(), N );
@@ -201,13 +207,8 @@ public class GeneralizedHebbianAlgorithm
         boolean retval = true;
         
         // Hold onto the previous components so that we can see the total change
-        ArrayList<Vector> componentCopy =
-            new ArrayList<Vector>( this.getNumComponents() );
-        for( int i = 0; i < this.getNumComponents(); i++ )
-        {
-            componentCopy.add( this.components.get(i).clone() );
-        }
-        
+        final ArrayList<Vector> componentCopy = ObjectUtil.cloneSmartElementsAsArrayList(this.components);
+
         double alpha = this.getLearningRate();
         for( Vector x : this.getData() )
         {

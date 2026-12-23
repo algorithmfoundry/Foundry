@@ -124,16 +124,10 @@ public class RandomSubspace
             return null;
         }
 
-// TODO: If we had a method for creating a partial permutation, we could avoid
-// this code. -- jbasilico (2011-10-18)
-
-        // Sample the indices we want to use without replacement.
-        // We do this by creating a permutation and then only taking the first
-        // part of it, containing the indices we will use.
-        final int[] permutation = Permutation.createPermutation(
-            dimensionality, this.getRandom());
-        final int[] indices = new int[Math.min(size, dimensionality)];
-        System.arraycopy(permutation, 0, indices, 0, indices.length);
+        // Sample indices without replacement.
+        final int[] indices = Permutation.createPartialPermutation(
+            dimensionality, Math.min(this.size, dimensionality),
+            this.getRandom());
 
         // We sort the indices just to make their interpretation easier.
         Arrays.sort(indices);

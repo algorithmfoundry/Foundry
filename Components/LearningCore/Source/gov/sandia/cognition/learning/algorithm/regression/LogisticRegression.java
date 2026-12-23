@@ -201,7 +201,13 @@ public class LogisticRegression
     protected boolean initializeAlgorithm()
     {
         
-        int M = this.data.iterator().next().getInput().convertToVector().getDimensionality();
+        final int M = DatasetUtil.getInputDimensionality(this.data);
+        if (M < 0)
+        {
+            // There is no input from which to size the model.
+            return false;
+        }
+
         int N = this.data.size();
         
         if( this.getObjectToOptimize() == null )

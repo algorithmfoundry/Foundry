@@ -100,7 +100,7 @@ public class DefaultTermOccurrence
     public int hashCode()
     {
         int hash = 7;
-        hash = 43 * hash + (this.term != null ? this.term.hashCode() : 0);
+        hash = 43 * hash + ObjectUtil.hashCodeSafe(this.term);
         hash = 43 * hash + this.start;
         hash = 43 * hash + this.length;
         return hash;

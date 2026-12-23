@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.learning.experiment;
 
+import gov.sandia.cognition.collection.CollectionUtil;
 import gov.sandia.cognition.collection.RangeExcludedArrayList;
 import gov.sandia.cognition.learning.data.DefaultPartitionedDataset;
 import gov.sandia.cognition.learning.data.PartitionedDataset;
@@ -66,15 +67,8 @@ public class LeaveOneOutFoldCreator<DataType>
         }
 
         // Create the data array that will be underlying each fold.
-        final ArrayList<DataType> dataArray;
-        if( data instanceof ArrayList )
-        {
-            dataArray = (ArrayList<DataType>) data;
-        }
-        else
-        {
-            dataArray = new ArrayList<DataType>( data );
-        }
+        final ArrayList<DataType> dataArray =
+            (ArrayList<DataType>) CollectionUtil.asArrayList(data);
         final ArrayList<PartitionedDataset<DataType>> datasets = 
             new ArrayList<PartitionedDataset<DataType>>(count);
         
