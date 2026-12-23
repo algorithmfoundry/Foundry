@@ -20,9 +20,11 @@ Changes since last release:
     * Faster MTJ SparseVector hashCode.
     * Added CollectionUtil.countNonNull.
     * Added ArrayUtil.countNonZeros, gallopingSearch and createRange.
+    * Added Matrix.incrementDiagonal.
     * Added VectorIntersectionIterator and VectorUtil.nextNonZeroOrNull.
     * Fixed MutableInteger and MutableLong scaledPlusEquals and scaledMinusEquals not matching scaledPlus and scaledMinus.
   * Learning:
+    * Fixed linear regression regularizing the wrong number of coefficients.
     * Added DatasetUtil.transformInputs, transformOutputs, transformInputsAndOutputs and weighted versions.
     * Added DatasetUtil.createTargetEstimatePairs for model predictions.
     * Improved accuracy of distribution tails and log probabilities.

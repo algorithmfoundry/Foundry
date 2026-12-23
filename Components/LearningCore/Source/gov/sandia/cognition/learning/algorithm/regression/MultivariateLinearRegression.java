@@ -147,13 +147,9 @@ public class MultivariateLinearRegression
         else
         {
             Matrix lhs = X.times( Xt );
-            if( this.regularization > 0.0 )
+            if (this.regularization > 0.0)
             {
-                for( i = 0; i < M+1; i++ )
-                {
-                    double v = lhs.getElement(i, i);
-                    lhs.setElement(i, i, v + this.regularization);
-                }
+                lhs.incrementDiagonal(this.regularization);
             }
             Matrix rhs = Y.times( Xt );
             coefficients = lhs.solve( rhs.transpose() ).transpose();

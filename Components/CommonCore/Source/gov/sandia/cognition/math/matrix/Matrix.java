@@ -604,4 +604,24 @@ public interface Matrix
      */
     public MatrixFactory<?> getMatrixFactory();
 
+    /**
+     * Adds a scalar to each entry on the main diagonal, up to the smaller
+     * of the row and column counts. Adding zero leaves storage unchanged.
+     *
+     * @param value Amount to add to each diagonal entry.
+     * @since 4.1.0
+     */
+    public default void incrementDiagonal(
+        final double value)
+    {
+        if (value == 0.0)
+        {
+            return;
+        }
+        final int count = Math.min(this.getNumRows(), this.getNumColumns());
+        for (int i = 0; i < count; i++)
+        {
+            this.increment(i, i, value);
+        }
+    }
 }
