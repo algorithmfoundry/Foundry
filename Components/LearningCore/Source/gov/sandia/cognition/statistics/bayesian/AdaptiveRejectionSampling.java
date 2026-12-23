@@ -439,12 +439,22 @@ public class AdaptiveRejectionSampling
          * @param input
          * Input to consider
          * @return
-         * Logarithm of the Envelope
+         * Logarithm of the Envelope, which is negative infinity outside the
+         * support.
          */
         public double logEvaluate(
             Double input)
         {
-            return this.findLineSegment(input).evaluate(input);
+            final LineSegment segment = this.findLineSegment(input);
+            if( segment == null )
+            {
+                // Outside the support, where the density is zero.
+                return Double.NEGATIVE_INFINITY;
+            }
+            else
+            {
+                return segment.evaluate(input);
+            }
         }
 
         public double evaluate(
@@ -458,14 +468,23 @@ public class AdaptiveRejectionSampling
          * @param input
          * Input to consider
          * @return
-         * Line segment that contains the input
+         * Line segment that contains the input, or null if the input is
+         * outside the support.
          */
         protected LineSegment findLineSegment(
             Double input )
         {
             ArrayList<LineSegment> ls = this.getLines();
             final int index = Collections.binarySearch(ls, input);
-            return ls.get(index);
+            if( index < 0 )
+            {
+                // No segment contains the input.
+                return null;
+            }
+            else
+            {
+                return ls.get(index);
+            }
         }
 
     }
