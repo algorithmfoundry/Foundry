@@ -52,7 +52,7 @@ public class EvaluatorBasedCognitiveModuleFactoryTest
         DefaultSemanticLabel out1 = new DefaultSemanticLabel("out1");
 
         LinearVectorFunction evaluator =
-            new LinearVectorFunction(Math.random());
+            new LinearVectorFunction(this.random.nextDouble());
         CogxelVectorConverter inputConverter = new CogxelVectorConverter(
             new SemanticLabel[]{in1, in2});
         CogxelVectorConverter outputConverter = new CogxelVectorConverter(
@@ -125,7 +125,7 @@ public class EvaluatorBasedCognitiveModuleFactoryTest
 
 
         LinearVectorFunction linearEvaluator =
-            new LinearVectorFunction(Math.random());
+            new LinearVectorFunction(this.random.nextDouble());
 
         CognitiveModel linearModel = modelFactory.createModel();
 
