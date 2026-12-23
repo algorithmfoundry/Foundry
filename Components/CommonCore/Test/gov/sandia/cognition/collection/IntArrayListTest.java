@@ -16,6 +16,9 @@ package gov.sandia.cognition.collection;
 
 import static org.junit.Assert.*;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Random;
 import org.junit.Test;
 
 /**
@@ -24,6 +27,53 @@ import org.junit.Test;
  */
 public class IntArrayListTest
 {
+
+    /** Random number generator. */
+    protected Random random = new Random(1);
+
+    /**
+     * Test that randomizeOrder gives every order about equally often.
+     */
+    @Test
+    public void testRandomizeOrder()
+    {
+        for (int size = 0; size <= 1; ++size)
+        {
+            IntArrayList instance = IntArrayList.range(size);
+            instance.randomizeOrder(random);
+            assertEquals(IntArrayList.range(size), instance);
+        }
+
+        // There are 2 orders of 2 elements and 6 orders of 3 elements.
+        checkRandomizeOrder(2, 2);
+        checkRandomizeOrder(3, 6);
+    }
+
+    /**
+     * Checks that randomizeOrder gives every order about equally often.
+     *
+     * @param size The number of elements to shuffle.
+     * @param numOrders The number of possible orders of the elements.
+     */
+    private void checkRandomizeOrder(
+        final int size,
+        final int numOrders)
+    {
+        final int expectedCount = 1000;
+        final Map<IntArrayList, Integer> counts = new LinkedHashMap<>();
+        for (int i = 0; i < numOrders * expectedCount; ++i)
+        {
+            final IntArrayList instance = IntArrayList.range(size);
+            instance.randomizeOrder(random);
+            counts.merge(instance, 1, Integer::sum);
+        }
+
+        assertEquals(numOrders, counts.size());
+        for (int count : counts.values())
+        {
+            assertEquals(expectedCount, count, 150);
+        }
+    }
 
     @Test
     public void basicTest()
