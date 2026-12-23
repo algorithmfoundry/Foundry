@@ -154,6 +154,7 @@ public class LatentDirichletAllocationVectorGibbsSamplerTest
         data.add(VectorFactory.getDenseDefault().copyArray(d2));
         data.add(VectorFactory.getDenseDefault().copyArray(d3));
         LatentDirichletAllocationVectorGibbsSampler lda = new LatentDirichletAllocationVectorGibbsSampler();
+        lda.setRandom(this.random);
         // This used to throw an exception, but doesn't anymore
         // Refer to issue MachineLearning/FoundryLearning#9 for details
         lda.learn(data);
@@ -407,11 +408,11 @@ public class LatentDirichletAllocationVectorGibbsSamplerTest
             new LatentDirichletAllocationVectorGibbsSampler();
         assertNotNull(instance.getRandom());
 
-        Random random = new Random();
+        Random random = new Random(1);
         instance.setRandom(random);
         assertSame(random, instance.getRandom());
 
-        random = new Random();
+        random = new Random(1);
         instance.setRandom(random);
         assertSame(random, instance.getRandom());
 
@@ -419,7 +420,7 @@ public class LatentDirichletAllocationVectorGibbsSamplerTest
         instance.setRandom(random);
         assertSame(random, instance.getRandom());
         
-        random = new Random();
+        random = new Random(1);
         instance.setRandom(random);
         assertSame(random, instance.getRandom());
     }

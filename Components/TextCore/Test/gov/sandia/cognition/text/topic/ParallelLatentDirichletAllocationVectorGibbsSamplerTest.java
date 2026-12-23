@@ -361,11 +361,11 @@ public class ParallelLatentDirichletAllocationVectorGibbsSamplerTest
             new ParallelLatentDirichletAllocationVectorGibbsSampler();
         assertNotNull(instance.getRandom());
 
-        Random random = new Random();
+        Random random = new Random(1);
         instance.setRandom(random);
         assertSame(random, instance.getRandom());
 
-        random = new Random();
+        random = new Random(1);
         instance.setRandom(random);
         assertSame(random, instance.getRandom());
 
@@ -373,7 +373,7 @@ public class ParallelLatentDirichletAllocationVectorGibbsSamplerTest
         instance.setRandom(random);
         assertSame(random, instance.getRandom());
         
-        random = new Random();
+        random = new Random(1);
         instance.setRandom(random);
         assertSame(random, instance.getRandom());
     }
