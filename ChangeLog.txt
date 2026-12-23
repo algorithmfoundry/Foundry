@@ -28,6 +28,7 @@ Changes since last release:
     * Added MathUtil.logSumExp.
     * Added MathUtil.log and logEquals for arrays.
     * Fixed MutableInteger and MutableLong scaledPlusEquals and scaledMinusEquals not matching scaledPlus and scaledMinus.
+    * Fixed custom SparseMatrix operations with a DiagonalMatrix giving wrong results.
     * Fixed Vector and Matrix equals treating NaN as equal to other values (#79).
     * DefaultWeightedPair equals and hashCode now include the weight (#74).
   * Learning:

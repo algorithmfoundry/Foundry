@@ -769,7 +769,8 @@ public class SparseMatrix
         int[] newColIdxs = new int[nnz];
 
         // Now do the logic for adding
-        plusEqualsScaled(newColIdxs, newFirstIdxsForRows, newVals, other, 1);
+        plusEqualsScaled(newColIdxs, newFirstIdxsForRows, newVals, other,
+            scaleFactor);
 
         // Now store the new values in me
         values = newVals;
@@ -948,6 +949,7 @@ public class SparseMatrix
                 ++idx;
             }
             ++rowNum;
+            addedOnRow = false;
             firstInRowsOut[rowNum] = idx;
         }
         firstInRowsOut[rowNum] = idx;
@@ -1255,7 +1257,12 @@ public class SparseMatrix
                 ++idx;
             }
         }
-        newFirstIdxsForRows[rowNum] = idx;
+        // Now end the last non-zero row and any all-zero rows after it
+        while (rowNum < numRows)
+        {
+            ++rowNum;
+            newFirstIdxsForRows[rowNum] = idx;
+        }
 
         // Store the results
         values = newVals;

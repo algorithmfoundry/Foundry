@@ -5769,4 +5769,131 @@ public class MatrixCorrectnessTest
         }
     }
 
+    /**
+     * Creates square matrices with empty rows in different places, used to test
+     * sparse operations with a diagonal matrix. Their values are small enough
+     * not to cancel with the values from createDiagonal.
+     *
+     * @return The matrices.
+     */
+    private static DenseMatrix[] createMatricesWithEmptyRows()
+    {
+        return new DenseMatrix[]
+        {
+            // No empty rows
+            new DenseMatrix(new double[][] {{4, 3, 1}, {4, 5, 2}, {2, 1, 2}}),
+            // Only entries off the diagonal
+            new DenseMatrix(new double[][] {{0, 3, 1}, {4, 0, 2}, {2, 1, 0}}),
+            // Empty first rows
+            new DenseMatrix(new double[][] {{0, 0, 0}, {4, 5, 0}, {2, 0, 2}}),
+            new DenseMatrix(new double[][] {{0, 0, 0}, {0, 0, 0}, {2, 1, 2}}),
+            // Empty middle row
+            new DenseMatrix(new double[][] {{4, 0, 1}, {0, 0, 0}, {0, 1, 2}}),
+            // Empty last rows, after an entry before, on or past the diagonal
+            new DenseMatrix(new double[][] {{4, 3, 1}, {4, 0, 0}, {0, 0, 0}}),
+            new DenseMatrix(new double[][] {{4, 0, 0}, {0, 0, 0}, {0, 0, 0}}),
+            new DenseMatrix(new double[][] {{0, 3, 0}, {0, 0, 0}, {0, 0, 0}}),
+            // Empty first and last rows
+            new DenseMatrix(new double[][] {{0, 0, 0}, {0, 0, 2}, {0, 0, 0}}),
+            // Nothing stored
+            new DenseMatrix(3, 3),
+            // No rows
+            new DenseMatrix(0, 0)
+        };
+    }
+
+    /**
+     * Creates a diagonal matrix with a different nonzero value in each row.
+     *
+     * @param size The number of rows and columns.
+     * @return The diagonal matrix.
+     */
+    private static DiagonalMatrix createDiagonal(
+        final int size)
+    {
+        final DiagonalMatrix result = new DiagonalMatrix(size);
+        for (int i = 0; i < size; ++i)
+        {
+            result.setElement(i, i, 20.0 + i);
+        }
+        return result;
+    }
+
+    /**
+     * Tests the dotTimesEquals method of a sparse matrix with a diagonal one.
+     */
+    @Test
+    public void testSparseDotTimesEqualsDiagonal()
+    {
+        for (final DenseMatrix dense : createMatricesWithEmptyRows())
+        {
+            final DiagonalMatrix diagonal = createDiagonal(dense.getNumRows());
+            final SparseMatrix sparse = new SparseMatrix(dense);
+            final DenseMatrix expected = new DenseMatrix(dense);
+            sparse.dotTimesEquals(diagonal);
+            expected.dotTimesEquals(diagonal);
+            assertEquals(expected, sparse);
+            assertEquals(expected.getNonZeroCount(), sparse.getEntryCount());
+        }
+    }
+
+    /**
+     * Tests the plusEquals method of a sparse matrix with a diagonal one.
+     */
+    @Test
+    public void testSparsePlusEqualsDiagonal()
+    {
+        for (final DenseMatrix dense : createMatricesWithEmptyRows())
+        {
+            final DiagonalMatrix diagonal = createDiagonal(dense.getNumRows());
+            final SparseMatrix sparse = new SparseMatrix(dense);
+            final DenseMatrix expected = new DenseMatrix(dense);
+            sparse.plusEquals(diagonal);
+            expected.plusEquals(diagonal);
+            assertEquals(expected, sparse);
+            assertEquals(expected.getNonZeroCount(), sparse.getEntryCount());
+        }
+    }
+
+    /**
+     * Tests the minusEquals method of a sparse matrix with a diagonal one.
+     */
+    @Test
+    public void testSparseMinusEqualsDiagonal()
+    {
+        for (final DenseMatrix dense : createMatricesWithEmptyRows())
+        {
+            final DiagonalMatrix diagonal = createDiagonal(dense.getNumRows());
+            final SparseMatrix sparse = new SparseMatrix(dense);
+            final DenseMatrix expected = new DenseMatrix(dense);
+            sparse.minusEquals(diagonal);
+            expected.minusEquals(diagonal);
+            assertEquals(expected, sparse);
+            assertEquals(expected.getNonZeroCount(), sparse.getEntryCount());
+        }
+    }
+
+    /**
+     * Tests the scaledPlusEquals method of a sparse matrix with a diagonal one.
+     */
+    @Test
+    public void testSparseScaledPlusEqualsDiagonal()
+    {
+        final double[] scaleFactors = {1.0, 2.0, -0.5};
+        for (final DenseMatrix dense : createMatricesWithEmptyRows())
+        {
+            final DiagonalMatrix diagonal = createDiagonal(dense.getNumRows());
+            for (final double scaleFactor : scaleFactors)
+            {
+                final SparseMatrix sparse = new SparseMatrix(dense);
+                final DenseMatrix expected = new DenseMatrix(dense);
+                sparse.scaledPlusEquals(diagonal, scaleFactor);
+                expected.scaledPlusEquals(diagonal, scaleFactor);
+                assertEquals(expected, sparse);
+                assertEquals(expected.getNonZeroCount(),
+                    sparse.getEntryCount());
+            }
+        }
+    }
+
 }
