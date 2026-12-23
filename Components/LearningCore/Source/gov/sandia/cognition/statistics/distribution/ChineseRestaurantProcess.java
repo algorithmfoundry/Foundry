@@ -316,7 +316,19 @@ public class ChineseRestaurantProcess
     }
 
     /**
-     * PMF of the Chinese Restaurant Process
+     * PMF of the Chinese Restaurant Process. It gives the probability of one
+     * particular seating, meaning which customers sit together at each table,
+     * that has the given number of customers at each table. This is the prior
+     * probability of a clustering, and doesn't depend on the order of the
+     * tables.
+     * <p>
+     * It is not the probability of the counts themselves, which would add up
+     * all the seatings that have them. For example, with three customers,
+     * the counts (2, 1) come from two seatings, because either the second or
+     * the third customer can open the second table. So the values do not sum
+     * to one over {@code getDomain()}, they are not how often {@code sample}
+     * returns each vector of counts, and {@code getEntropy()} is not the
+     * entropy of the counts.
      */
     public static class PMF
         extends ChineseRestaurantProcess
@@ -369,6 +381,15 @@ public class ChineseRestaurantProcess
             return ProbabilityMassFunctionUtil.getEntropy(this);
         }
 
+        /**
+         * Computes the log of the probability of one particular seating with
+         * the given number of customers at each table.
+         * @param input
+         * Number of customers at each table. The number of customers seated is
+         * the sum of these, not {@code getNumCustomers()}.
+         * @return
+         * Log probability of one seating with these counts, not of the counts.
+         */
         @Override
         public double logEvaluate(
             final Vector input)
@@ -406,6 +427,15 @@ public class ChineseRestaurantProcess
             return logSum;
         }
 
+        /**
+         * Computes the probability of one particular seating with the given
+         * number of customers at each table.
+         * @param input
+         * Number of customers at each table. The number of customers seated is
+         * the sum of these, not {@code getNumCustomers()}.
+         * @return
+         * Probability of one seating with these counts, not of the counts.
+         */
         @Override
         public Double evaluate(
             final Vector input)
