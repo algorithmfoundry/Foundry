@@ -17,6 +17,7 @@ package gov.sandia.cognition.learning.algorithm.regression;
 import gov.sandia.cognition.algorithm.MeasurablePerformanceAlgorithm;
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
+import gov.sandia.cognition.collection.CollectionUtil;
 import gov.sandia.cognition.learning.algorithm.AbstractAnytimeSupervisedBatchLearner;
 import gov.sandia.cognition.learning.function.kernel.Kernel;
 import gov.sandia.cognition.learning.data.InputOutputPair;
@@ -160,22 +161,7 @@ public class KernelBasedIterativeRegression<InputType>
 
     protected boolean initializeAlgorithm()
     {
-        if (this.getData() == null)
-        {
-            // Error: No data to learn on.
-            return false;
-        }
-
-        // Count the number of valid examples.
-        int validCount = 0;
-        for (InputOutputPair<? extends InputType, Double> example : this.getData())
-        {
-            if (example != null)
-            {
-                validCount++;
-            }
-        }
-
+        final int validCount = CollectionUtil.countNonNull(this.getData());
         if (validCount <= 0)
         {
             // Nothing to perform learning on.

@@ -763,4 +763,32 @@ public class CollectionUtil
         return new LinkedHashSet<ValueType>(initialCapacity, DEFAULT_LOAD_FACTOR);
     }
 
+    /**
+     * Counts non-null elements in one pass.
+     *
+     * @param   data
+     *      The elements to count. May be null.
+     * @return
+     *      The number of non-null elements, or zero for null data.
+     * @since   4.1.0
+     */
+    public static int countNonNull(
+        final Iterable<?> data)
+    {
+        if (data == null)
+        {
+            return 0;
+        }
+
+        int result = 0;
+        for (final Object element : data)
+        {
+            if (element != null)
+            {
+                result++;
+            }
+        }
+        return result;
+    }
+
 }
