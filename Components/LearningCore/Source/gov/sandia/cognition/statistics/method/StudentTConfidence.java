@@ -18,6 +18,7 @@ import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.math.ProbabilityUtil;
 import gov.sandia.cognition.math.UnivariateStatisticsUtil;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.Summarizer;
 import gov.sandia.cognition.statistics.distribution.StudentTDistribution;
 import gov.sandia.cognition.statistics.distribution.UnivariateGaussian;
@@ -105,11 +106,7 @@ public class StudentTConfidence
         Collection<? extends Number> data2 )
     {
 
-        if (data1.size() != data2.size())
-        {
-            throw new IllegalArgumentException(
-                "Data collections must have same number of elements" );
-        }
+        ArgumentChecker.assertSameSize("data1", data1, "data2", data2);
 
         int N = data1.size();
 

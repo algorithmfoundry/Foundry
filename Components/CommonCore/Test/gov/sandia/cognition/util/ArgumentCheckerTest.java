@@ -13,7 +13,9 @@
 
 package gov.sandia.cognition.util;
 
+import java.util.Collections;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for class ArgumentChecker.
@@ -315,4 +317,19 @@ public class ArgumentCheckerTest
         }
     }
 
+    /** Checks sizes independently of element types. */
+    public void testAssertSameSize()
+    {
+        ArgumentChecker.assertSameSize("x", Collections.singleton(1),
+            "y", Collections.singleton("a"));
+        final IllegalArgumentException error = assertThrows(
+            IllegalArgumentException.class, () -> ArgumentChecker.assertSameSize(
+                "left", Collections.emptyList(), "right", Collections.singleton(1)));
+        assertTrue(error.getMessage().contains("left"));
+        assertTrue(error.getMessage().contains("right"));
+        assertThrows(IllegalArgumentException.class, () ->
+            ArgumentChecker.assertSameSize("x", null, "y", Collections.emptyList()));
+        assertThrows(IllegalArgumentException.class, () ->
+            ArgumentChecker.assertSameSize("x", Collections.emptyList(), "y", null));
+    }
 }

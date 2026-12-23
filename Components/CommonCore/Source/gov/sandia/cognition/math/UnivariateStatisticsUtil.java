@@ -314,11 +314,7 @@ public class UnivariateStatisticsUtil
         Collection<? extends Number> data2 )
     {
 
-        if (data1.size() != data2.size())
-        {
-            throw new IllegalArgumentException(
-                "Datasets must be the same size!" );
-        }
+        ArgumentChecker.assertSameSize("data1", data1, "data2", data2);
 
         int num = data1.size();
         if( num <= 0 )
