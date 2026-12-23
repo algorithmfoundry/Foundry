@@ -63,6 +63,8 @@ Changes since last release:
   * Text:
     * Preserved small counts in logarithmic term weights.
     * Fixed ParallelLatentDirichletAllocationVectorGibbsSampler failing on counts that are not integers.
+  * Graph:
+    * Louvain, Permanence and PersonalizedPageRank now implement Randomized. Deprecated setRandomSet in favor of setRandom.
 
 Release 4.0.1 (2019-03-05):
   * Common:

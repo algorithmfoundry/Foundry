@@ -24,6 +24,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Random;
 import java.util.Set;
 
 /**
@@ -123,7 +124,7 @@ public class RunPpr
             a.tolerance);
         if (a.randomSeed != null)
         {
-            ppr.setRandomSet(a.randomSeed);
+            ppr.setRandom(new Random(a.randomSeed));
         }
         if (a.scoresOnly)
         {
