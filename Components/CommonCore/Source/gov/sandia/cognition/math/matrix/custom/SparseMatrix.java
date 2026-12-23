@@ -27,6 +27,7 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.util.Arrays;
 import java.util.Iterator;
+import java.util.NoSuchElementException;
 
 /**
  * A sparse matrix implementation. This stores the data in two formats: The
@@ -2367,13 +2368,12 @@ public class SparseMatrix
         public NonZeroEntryIterator()
         {
             rowIdx = columnValueIndex = 0;
-            // If there are no-entry rows, we need to skip past them
-            while (columnValueIndex >= firstIndicesForRows[rowIdx + 1])
+            // If there are no-entry rows, we need to skip past them. There may
+            // also be no rows at all.
+            while (rowIdx < numRows
+                && columnValueIndex >= firstIndicesForRows[rowIdx + 1])
             {
                 ++rowIdx;
-                if (rowIdx >= numRows) {
-                    break;
-                }
             }
         }
 
@@ -2426,6 +2426,11 @@ public class SparseMatrix
         @Override
         public MatrixEntry next()
         {
+            if (!this.hasNext())
+            {
+                throw new NoSuchElementException("No elements remaining.");
+            }
+
             SparseMatrixEntry result
                 = new SparseMatrixEntry(rowIdx, columnValueIndex);
             columnValueIndex++;
