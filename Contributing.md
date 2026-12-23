@@ -19,6 +19,29 @@ To make a contribution, please use the following steps:
 
 Maintainers sometimes merge several reviewed branches together through one pull request, whose branch merges each of them separately. Such a batch groups small, related branches by theme, so the pull request stays easy to read; larger changes go on their own. Start each branch from master, or from the reviewed branch it builds on, so that a batch carries only the branches chosen for it. Merge such a pull request with a merge commit, not a squash or rebase, so each branch stays visible in the history.
 
+## Principles
+
+Most of the guidelines below come from a few questions. Ask them of every change, especially where no specific rule applies. Where a specific rule does apply, follow it: it records a decision already made.
+
+For the people who use it:
+
+1. **Would it surprise someone who only sees the call?** Names, defaults, return types and side effects should be what a caller expects without reading the code, and bad input should fail right away with a clear message. `createRange` replaced `range`, which could have been returning a shared array. When unsure, see what the JDK and well-known libraries do.
+2. **Can someone build on it in a way we didn't think of?** Follow the principle of least constraint: accept the most general type that works, return something useful, and leave the choices to the caller. Settings are properties, strategies and randomness are passed in, and classes can be extended. Being flexible shouldn't mean being slow: offer a general way in and a fast one beside it.
+3. **What happens to code that already uses it?** Prefer adding to changing, and give existing code an easy way across. When behavior has to change, check what callers rely on, inside the library too, and say so in the ChangeLog.
+
+For the people who read it:
+
+4. **Can it be followed in one pass, and does it look like the code around it?** Clear names, small pieces, steps in a natural order, and comments that say why. Follow how similar classes already do it, so that knowing one helps with the next.
+5. **Is it the smallest change that fully solves the problem?** Reuse what exists, remove what is no longer needed, and leave out what nobody asked for. Tools that only help with working on the code stay out of the repository.
+6. **Is this the right layer?** If simple code is wrong or slow, or needs special cases to work around what it calls, fix what it calls. When one distribution's test took eleven seconds, the fix belonged in the shared method it called, not in the test.
+
+For the results:
+
+7. **Where else does this happen?** A bug, a slow loop or a repeated piece of code is rarely the only one. Look in sibling classes, parallel implementations, opposite operations and callers, and search for what the code does as well as its name. The same softmax loop, written by hand, was in several learners and in the graph code. Report what you find, and fix it on the same branch only if it is the same concept.
+8. **Does it do only the work the result needs?** Time and memory should follow the size of the real input: no hidden copies, and nothing in a loop that could be done once. Know what a change adds to the common case.
+9. **Is the answer the same whichever way it is computed?** It shouldn't depend on the order of the input, on which implementation is used, or on the run, unless that is the point. Randomness is passed in, so that a run can be repeated.
+10. **What shows that it works?** Prefer evidence to argument: a test that failed before, a measurement, a comparison with an independent calculation. Check the result a user would get, not only the line that changed. A feature that exists but is hard to find or awkward to use is not finished.
+
 ## Style guidelines
 
 Code in the Foundry is meant to be clean and readable, not just functional and efficient. Keep this in mind when writing your code. This means using good names and abstractions with judicious comments explaining how the code works.
@@ -63,18 +86,17 @@ else
 - A method that works like a binary operator names its argument `other` (`plus`, `dotProduct`).
 - Write multi-way choices as `if` / `else if` chains, ordered from special cases to the general one, with a comment on each branch. Don't use `switch`, and avoid `break`; use `continue` only as a guard at the top of a loop body.
 
-Generally: Make the code readable and make it look like the other code around it.
-
 ## Design guidelines
 
 Generally, the Foundry is designed to be an a-la-carte library of functionality for Machine Learning. The pieces are meant to integrate well together and look a lot like the JDK. As such, the Foundry follows a lot of typical Java practices for design, but it also has a few non-standard design approaches that should be kept in mind when adding new components.
 
 Here are some key design guidelines to be aware of:
 - Design for generality, reuse, and extension. Follow a principle of least constraint.
+- Give functionality both a flexible interface and a fast one where speed matters: a general method that works for any input, and a specific one, such as a primitive or array version, that avoids boxing and copying (`ScalarFunction.evaluate` and `evaluateAsDouble`). Both give the same answer.
 - Most classes should be Java beans. That means they should have a default constructor and a getter and setter for each configurable field.
 - Constructors should use setters for configuring when possible.
 - Most fields should be protected to allow users to extend and override aspects when used.
-- Avoid using mutation, but don’t go overboard to prevent it.
+- Don't change objects the caller passed in, unless the method's name and documentation make it very clear, like `plusEquals`. Changing an object's own internal state is fine, and often needed for performance, even when other methods expose some of it.
 - Occasionally you may need to expose details or special methods for performance. That is fine in some cases, just make sure they are very well documented.
 - Before making a multithreaded implementation of an algorithm, make a single-threaded version. In some use-cases you may already have parallelized at a higher level and the extra overhead is not needed.
 - Provide convenience methods where it makes sense.
@@ -95,11 +117,10 @@ The Foundry tries to follow a few patterns with respect to implementations:
 - Especially avoid calling methods in loops if the value is known to not change.
 - Don’t go overboard on synchronization unless writing multithreaded code.
 - Avoid adding dependencies on other libraries.
-- Keep changes small and readable. Before writing a loop, check, clone or statistic by hand, look for an existing utility (`ArrayUtil`, `CollectionUtil`, `ObjectUtil`, `MathUtil`, `VectorUtil` and so on).
-- Avoid allocations and copies in numeric code, including ones hidden inside a class's own methods.
-- Sparse code stays sparse. In a sparse code path, don't make a dense intermediate or a dense result, don't loop over every index, and keep scratch memory bounded by what the input stores. Results of sparse operations store no zero entries. Products use a sparse side's stored entries, stored zeros included, and skip its unstored ones.
+- Before writing a loop, check, clone or statistic by hand, look for an existing utility (`ArrayUtil`, `CollectionUtil`, `ObjectUtil`, `MathUtil`, `VectorUtil` and so on).
+- Sparse code stays sparse: no dense intermediates and no loops over every index. Code that works with vectors and matrices follows [Vectors and matrices](StyleGuide.md#514-vectors-and-matrices) in the style guide.
 - Use `long` for counts that add up sizes and can pass `Integer.MAX_VALUE`.
-- Measure before choosing between designs for performance, across sizes, densities and unusual shapes. Leave an unproven optimization as a `// COULD DO:` comment rather than code.
+- Measure before choosing between designs for performance, across small, large and unusual inputs. Leave an unproven optimization as a `// COULD DO:` comment rather than code.
 
 ## Testing guidelines
 
@@ -110,7 +131,7 @@ The Foundry is a production-grade Java library for machine learning and associat
 - When fixing an issue, make a test case for it to prevent regressions.
 - Test not just the main code path but also corner-cases.
 - Test that various validation of method arguments is performed.
-- When code chooses between paths, test every path, including state reused between them, empty input, and values that cancel.
+- When code chooses between paths, test every path, including state reused between them, empty input and boundary values.
 - Make tests repeatable. Seed randomness with a `Random` field such as `protected Random random = new Random(1);`, and pass it to the code under test through `setRandom` or its constructor.
 - Compare results with the library's own equality (`Vector.equals(other, epsilon)`, `Matrix.equals(other, epsilon)`, `MathUtil.equals`) rather than writing new assertion helpers.
 - Keep test comments in step with the code they describe.

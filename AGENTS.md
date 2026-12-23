@@ -4,9 +4,10 @@ This file is for AI coding agents working on the Cognitive Foundry.
 People are welcome to read it too.
 `Contributing.md` has the rules for everyone: contributions, design, style,
 testing and documentation. `StyleGuide.md` has the details and examples.
-Follow both. This file adds what an agent needs on top: build details, the
-traps that have caught agents before, how to work with the maintainer, and
-how to learn from review.
+Follow both, and start with the principles in `Contributing.md`: they are
+how to decide when no rule fits. This file adds what an agent needs on top:
+build details, the traps that have caught agents before, how to work with the
+maintainer, and how to learn from review.
 
 ## The project
 
@@ -70,6 +71,8 @@ mvn -B verify -pl Components/LearningCore -am -Dtest=ProbabilityMassFunctionUtil
   (`--release 8`). Don't remove it: newer Java APIs clash with some Foundry
   classes (for example `FiniteCapacityBuffer.addFirst` against Java 21's
   `List`).
+- The build fails on compiler warnings (`-Werror`). Fix the cause rather than
+  turning the check off.
 - Only classes named `*Test` are tests. Classes named `*TestHarness` are shared
   test bases for interfaces (for example `MatrixTestHarness`); test classes
   extend them.
@@ -79,8 +82,8 @@ mvn -B verify -pl Components/LearningCore -am -Dtest=ProbabilityMassFunctionUtil
   algorithms use: a `protected Random random = new Random(1);` field in the
   test, passed to the code under test with `setRandom` (or its constructor),
   and checked with `assertSame(random, instance.getRandom())`. Algorithms take
-  randomness through `Randomized`, never as a seed. Never use `Math.random()`
-  or an unseeded `Random`.
+  randomness through `Randomized` or a `Random` argument, never as a seed.
+  Never use `Math.random()` or an unseeded `Random`.
 - Tests use netlib-java's pure Java BLAS, so results don't depend on the
   machine. `-Dnetlib.blas=com.github.fommil.netlib.NativeSystemBLAS` tests
   native BLAS instead.
@@ -93,6 +96,9 @@ mvn -B verify -pl Components/LearningCore -am -Dtest=ProbabilityMassFunctionUtil
 
 ## Making changes
 
+- Before starting, fetch and check that the problem still exists on the
+  latest `upstream/master` and isn't already fixed on another branch. Bug
+  reports and local checkouts go stale quickly.
 - One concept per branch. A new utility that also replaces code elsewhere
   goes on its own branch.
 - Branch names: `feature-<topic>` for additions, `fix-<topic>` for bug fixes.
@@ -103,19 +109,17 @@ mvn -B verify -pl Components/LearningCore -am -Dtest=ProbabilityMassFunctionUtil
   requests. Never push to the main repository.
 - When fixing a bug, write a test that fails first, then fix it. Run the whole
   component's tests, plus the components that use the changed code, before
-  calling it done.
+  calling it done. A change that only follows a Java platform update, such as
+  naming UTF-8 explicitly, doesn't need a test that fails first.
 - New public classes and methods need full Javadoc, including `@since` with
   the next release number (currently 4.1.0).
 
 ## Commit messages
 
-- The first line is a complete sentence in the past tense, ending with a
-  period, for example "Fixed sparse matrix multiplication storing zeros." Then
-  a blank line and a short explanation of what was wrong and why the change
-  fixes it.
+- Follow step 7 of `Contributing.md` for the first line, the explanation and
+  issue numbers. Keep the explanation short.
 - Mention an issue number only when the change clearly fixes or implements
-  that issue, as "Fixes #34." on its own line after the explanation, not in
-  the first line. GitHub closes the issue when the commit reaches `master`.
+  that issue: GitHub closes the issue when the commit reaches `master`.
 - AI-assisted commits and pull requests end with the trailer
   `Assisted-by: AI coding`.
 - Use the GitHub noreply address of the person you are working for as the
@@ -126,19 +130,13 @@ mvn -B verify -pl Components/LearningCore -am -Dtest=ProbabilityMassFunctionUtil
 
 ## Things that have caught agents before
 
-- **Two `SparseVector` classes.** `gov.sandia.cognition.math.matrix.mtj` has its
-  own `SparseVector`, and MTJ has `no.uib.cipr.matrix.sparse.SparseVector`.
-  Inside the `mtj` package, importing MTJ's class silently changes what
-  existing code refers to. Use the fully qualified MTJ name instead.
-- **Two matrix packages.** `math.matrix.mtj` (MTJ-based, the default) and
-  `math.matrix.custom` are separate implementations of the same interfaces.
-  A fix in one usually needs checking in the other, and the `custom` package
-  is often the better model for sparse code.
-- **MTJ's general methods are not sparse-aware.** Its `dot`, `add` and
-  element lookups often walk every element, or insert sparse elements one at
-  a time with an array shift. Read MTJ's source before relying on one in a
-  sparse path, and follow the sparse rules in `Contributing.md`. In tests,
-  check entry counts, NaN and stored zeros, not just values.
+- **`git stash` is shared by every worktree**, and the maintainer keeps work
+  in it. Don't use it. To set a change aside, save it as a patch file outside
+  the repository or make a temporary commit on your own branch.
+- **`ChangeLog.txt` conflicts on nearly every merge**, because branches add
+  lines in the same place. Keep both sides, then compare the file with the
+  new base: only your own lines should differ. A rebase has silently dropped
+  other branches' lines.
 - **XStream.** It is only used in `gov.sandia.cognition.io` and
   `io.serialization`. XML reading is still only for trusted or controlled
   sources; XStream can run code while reading. By default it reads only the
@@ -155,6 +153,22 @@ mvn -B verify -pl Components/LearningCore -am -Dtest=ProbabilityMassFunctionUtil
 - **netlib-java** picks native or pure Java BLAS once, when it loads; nothing
   in the Foundry switches it at run time. It has no native libraries for Apple
   Silicon or 64-bit ARM Linux.
+
+In the matrix code (`gov.sandia.cognition.math.matrix`):
+
+- **Two `SparseVector` classes.** `gov.sandia.cognition.math.matrix.mtj` has its
+  own `SparseVector`, and MTJ has `no.uib.cipr.matrix.sparse.SparseVector`.
+  Inside the `mtj` package, importing MTJ's class silently changes what
+  existing code refers to. Use the fully qualified MTJ name instead.
+- **Two matrix packages.** `math.matrix.mtj` (MTJ-based, the default) and
+  `math.matrix.custom` are separate implementations of the same interfaces.
+  A fix in one usually needs checking in the other, and the `custom` package
+  is often the better model for sparse code.
+- **MTJ's general methods are not sparse-aware.** Its `dot`, `add` and
+  element lookups often walk every element, or insert sparse elements one at
+  a time with an array shift. Read MTJ's source before relying on one in a
+  sparse path, and follow section 5.14 of `StyleGuide.md`. In tests,
+  check entry counts, NaN and stored zeros, not just values.
 
 ## Working with the maintainer
 
@@ -173,24 +187,39 @@ mvn -B verify -pl Components/LearningCore -am -Dtest=ProbabilityMassFunctionUtil
   the diff, the tests run with their counts and which new tests failed before
   the fix, benchmarks before and after for performance work, judgement calls
   and doubts, and anything found but left alone.
+- Write for someone who last saw the code ten years ago. Say what a class or
+  algorithm is for before what is wrong with it, and show the problem with a
+  small example: the input, what it gave, and what it should give.
 - When a decision is the maintainer's (a public API or behavior change, a new
   utility, anything hard to undo), give the options with a recommendation,
-  smallest first, and ask.
-- Fold fixes from review into the commits they fix before the branch leaves
-  the machine.
+  smallest first, and ask. For each option show the few lines of code that
+  would differ, what it costs, and what other well-known libraries do when
+  that is relevant.
+- End with where things stand: which branches wait for review, which are
+  approved but not pushed, and what you would do next.
 - Approved branches merge into a local `integration` branch for a full build.
   It is only for testing them together: never push it, and recreate it from
   `master` for each batch.
-- Once a branch is approved, squash its review rounds and fixups into one
-  commit per concept, keeping commits that are separate concepts. Squash
-  only after review, because separate commits let the maintainer drop
-  pieces. Never squash anything already upstream, and keep "Fixes #N." lines.
+- Once the maintainer approves a branch, squash it, rebase it on the latest
+  `upstream/master` and run the full build without being asked. Then ask one
+  question that covers pushing it, opening the pull request and turning on
+  any automatic fixing of the pull request.
+- Squash to a single commit unless there is a clear reason to keep some
+  history, such as separate concepts or a reformatting commit; say what you
+  kept and why. Squash only after review, because separate commits let the
+  maintainer drop pieces. Never squash anything already upstream, and keep
+  "Fixes #N." lines.
 - Small, related branches go upstream together as a batch, grouped by theme,
   as `Contributing.md` describes; a large or risky branch goes on its own.
   This is a judgement call each time. To build a batch, merge only the chosen
   branches into a new branch from `master` and run the full build. Before
   pushing, show the maintainer the list of branches in it and get their
   confirmation.
+- Once the maintainer says a branch is merged, fetch, check that its commits
+  are in `upstream/master`, and remove your own worktree and local branch for
+  it. Ask before deleting anything else, including branches on the fork. Keep
+  the maintainer's own older feature branches, even when newer ones replace
+  them.
 - When the maintainer relays notes from another reviewer or agent, evaluate
   them, measuring when it matters, and say which you would take and why,
   rather than applying them all.
@@ -200,21 +229,33 @@ mvn -B verify -pl Components/LearningCore -am -Dtest=ProbabilityMassFunctionUtil
 Each round of review should make the next one shorter. Feedback should move
 from bugs and style toward design.
 
-1. **Sort each piece of feedback**: a fix for this change only, a general
-   rule, or a correction to an existing rule.
-2. **Record a general rule with its scope.** Keep the maintainer's own words,
+When turning a case into guidance, check that it isn't tied to the part of
+the library it came from. Recent work shapes what comes to mind, so look for
+an example from another part, and put advice that only fits one part in its
+own section.
+
+1. **Sort each piece of feedback**: a fix for this change only, a case of an
+   existing principle, a new rule, or a correction to an existing rule.
+2. **Prefer a principle to a rule.** Ask which principle in `Contributing.md`
+   would have led to the right answer. If one would, sharpen its wording or
+   use a better example rather than adding a rule. Add a rule only for what
+   can't be worked out: a convention, a decision between reasonable options,
+   or a fact about the project.
+3. **Record a new rule with its scope.** Keep the maintainer's own words,
    the case it came from, and how far it applies. If you are generalizing
    beyond what was said, say so and confirm before recording it: a rule taken
    too far costs as much as one missed. ("No boolean flag parameters" was
    narrowed to booleans that switch what a method does.)
-3. **Put it in one place.** Rules for everyone go in `Contributing.md`,
-   details and examples in `StyleGuide.md`, agent practice in this file, and
-   checks that can be run in the pre-review skill. Propose the edit on its
-   own small branch, reviewed like code. Link rather than copy. An agent with
-   its own memory can record the rule there at once, until the edit lands.
-4. **Look back after each upstream batch**: which feedback came up more than
-   once, which rules were wrong or too broad, and which checks never catch
-   anything. Propose the edits.
-5. **Brief subagents with these files.** Point a subagent at this file,
+4. **Put it in one place.** Principles and rules for everyone go in
+   `Contributing.md`, details and examples in `StyleGuide.md`, agent practice
+   in this file, and checks that can be run in the pre-review skill. Propose
+   the edit on its own small branch, reviewed like code. Link rather than copy.
+   An agent with its own memory can record the rule there at once, until the
+   edit lands.
+5. **Look back after each upstream batch**: which feedback came up more than
+   once, which rules were wrong or too broad, which rules a principle now
+   covers, and which checks never catch anything. Propose the edits,
+   removals included.
+6. **Brief subagents with these files.** Point a subagent at this file,
    `Contributing.md`, `StyleGuide.md` and the pre-review skill rather than
    restating rules in its brief, so a fix to a rule reaches every agent.
