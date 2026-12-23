@@ -27,7 +27,9 @@ import java.util.Collection;
  * p-values by the number of remaining hypotheses.  To reject the first p-value,
  * the smallest pair-wise p-value must be smaller than the Bonferroni corrected
  * value (alpha/N), then the next smallest p-value must be smaller than
- * (alpha/(N-1)) and so forth.  This is a uniformly looser bound than the
+ * (alpha/(N-1)) and so forth.  At the first p-value that isn't smaller than
+ * its corrected value, that null hypothesis and all the remaining ones are
+ * accepted.  This is a uniformly looser bound than the
  * Shaffer static correction.  However, the computational complexity of the Holm
  * algorithm is quadratic in the number of treatments, meaning its linear
  * in the number of actual comparisons.
@@ -91,7 +93,9 @@ public class HolmCorrection
     {
 
         /**
-         * Matrix of adjusted alphas (p-value thresholds) for each comparison
+         * Matrix of adjusted alphas (p-value thresholds) for each comparison.
+         * Those after the first accepted one, in order of p-value, have the
+         * same threshold as it does.
          */
         protected Matrix adjustedAlphas;
 
@@ -130,14 +134,22 @@ public class HolmCorrection
                 ArrayIndexSorter.sortArrayAscending(pvalues);
 
             double[] adjustedAlpha = new double[ numComparisons ];
-            int hypothesesRemaining = numComparisons;
+            double threshold = 0.0;
+            boolean accepted = false;
             for( int i = 0; i < numComparisons; i++ )
             {
-//                adjustedAlpha[sortedIndices[i]] = BonferroniCorrection.adjust(
-//                    this.uncompensatedAlpha, maxPossibleTrueHypotheses );
-                adjustedAlpha[sortedIndices[i]] = SidakCorrection.adjust(
-                    this.uncompensatedAlpha, hypothesesRemaining );
-                hypothesesRemaining--;
+                final int comparison = sortedIndices[i];
+                if( !accepted )
+                {
+                    threshold = SidakCorrection.adjust(
+                        this.uncompensatedAlpha, numComparisons - i );
+                    accepted = pvalues[comparison] >= threshold;
+                }
+
+                // After the first accepted hypothesis the threshold stays the
+                // same, so the rest, with p-values at least as large, are
+                // accepted too.
+                adjustedAlpha[comparison] = threshold;
             }
 
             // Stuff the adjusted alphas back into the adjustedAlphas matrix
