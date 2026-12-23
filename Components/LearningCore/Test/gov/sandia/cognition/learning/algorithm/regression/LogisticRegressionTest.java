@@ -20,6 +20,7 @@ import gov.sandia.cognition.learning.data.DefaultWeightedInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Vector;
+import java.util.Collections;
 import java.util.LinkedList;
 import java.util.Random;
 import junit.framework.TestCase;
@@ -206,6 +207,12 @@ public class LogisticRegressionTest
         double tolerance = instance.getTolerance() + 1.0;
         instance.setTolerance( tolerance );
         assertEquals( tolerance, instance.getTolerance() );
+    }
+
+    /** Without a dimensionality the learner cannot initialize. */
+    public void testLearnEmpty()
+    {
+        assertNull(new LogisticRegression().learn(Collections.emptyList()));
     }
 
 }

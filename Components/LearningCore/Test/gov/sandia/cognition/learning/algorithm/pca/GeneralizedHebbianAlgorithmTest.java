@@ -14,6 +14,8 @@
 
 package gov.sandia.cognition.learning.algorithm.pca;
 
+import java.util.Collections;
+
 /**
  *
  * @author Kevin R. Dixon
@@ -199,6 +201,12 @@ public class GeneralizedHebbianAlgorithmTest
         {
             System.out.println( "Good: " + e );
         }
+    }
+
+    /** Without a dimensionality the learner cannot initialize. */
+    public void testLearnEmpty()
+    {
+        assertNull(this.createPCAInstance().learn(Collections.emptyList()));
     }
 
 }
