@@ -593,7 +593,11 @@ public class SparseVector
             {
                 for (int j = 0; j < numCols; ++j)
                 {
-                    row.elements.put(j, new MutableDouble(values[idx] * other.values[j]));
+                    final double value = values[idx] * other.values[j];
+                    if (value != 0.0)
+                    {
+                        row.elements.put(j, new MutableDouble(value));
+                    }
                 }
                 ++idx;
             }
@@ -621,7 +625,12 @@ public class SparseVector
             {
                 for (int j = 0; j < other.indices.length; ++j)
                 {
-                    row.elements.put(other.indices[j], new MutableDouble(values[idx] * other.values[j]));
+                    final double value = values[idx] * other.values[j];
+                    if (value != 0.0)
+                    {
+                        row.elements.put(other.indices[j],
+                            new MutableDouble(value));
+                    }
                 }
                 ++idx;
             }
@@ -890,7 +899,8 @@ public class SparseVector
         SparseVector result = new SparseVector(maxIndex - minIndex + 1);
         for (int i = 0; i < indices.length; ++i)
         {
-            if ((indices[i] >= minIndex) && (indices[i] <= maxIndex))
+            if ((indices[i] >= minIndex) && (indices[i] <= maxIndex)
+                && (values[i] != 0.0))
             {
                 result.elements.put(indices[i] - minIndex, new MutableDouble(values[i]));
             }

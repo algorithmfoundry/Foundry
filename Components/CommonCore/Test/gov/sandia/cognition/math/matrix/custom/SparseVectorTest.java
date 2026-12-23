@@ -9,6 +9,7 @@
 package gov.sandia.cognition.math.matrix.custom;
 
 import gov.sandia.cognition.math.matrix.custom.SparseVector;
+import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorEntry;
 import gov.sandia.cognition.math.matrix.VectorTestHarness;
@@ -188,6 +189,71 @@ public class SparseVectorTest
         result = zeros.stack(zeros);
         assertEquals(new DenseVector(4), result);
         assertEquals(4, result.getEntryCount());
+    }
+
+    /**
+     * Test of outerProduct method, of class SparseVector, when products are
+     * zero.
+     */
+    public void testOuterProductStoresNoZeros()
+    {
+        // The first index is a stored zero.
+        final SparseVector v = createWithStoredZero();
+        final DenseVector dense = new DenseVector(
+            new double[] {0.0, 5.0, Double.NaN});
+        // A stored zero times NaN is NaN.
+        final Matrix expected = new DenseMatrix(new double[][] {
+            {0.0, 0.0, Double.NaN},
+            {0.0, 10.0, Double.NaN},
+            {0.0, 0.0, 0.0}});
+
+        Matrix result = v.outerProduct(dense);
+        assertEquals(expected, result);
+        assertEquals(3, result.getEntryCount());
+
+        result = v.outerProduct(new SparseVector(dense));
+        assertEquals(expected, result);
+        assertEquals(3, result.getEntryCount());
+
+        // The other vector stores the zero.
+        result = new SparseVector(dense).outerProduct(v);
+        assertEquals(expected.transpose(), result);
+        assertEquals(3, result.getEntryCount());
+
+        // The products underflow.
+        final SparseVector tiny = new SparseVector(1);
+        tiny.set(0, Double.MIN_VALUE);
+        assertEquals(0, tiny.outerProduct(tiny).getEntryCount());
+        assertEquals(0, tiny.outerProduct(
+            new DenseVector(new double[] {0.5})).getEntryCount());
+    }
+
+    /**
+     * Test of subVector method, of class SparseVector, when the vector stores
+     * a zero.
+     */
+    public void testSubVectorStoredZero()
+    {
+        final SparseVector v = createWithStoredZero();
+        final Vector result = v.subVector(0, 1);
+        assertEquals(new DenseVector(new double[] {0.0, 2.0}), result);
+        assertEquals(1, ((SparseVector) result).countNonZeros());
+        assertEquals(1, result.getEntryCount());
+    }
+
+    /**
+     * Creates the vector (0, 2, 0), which stores its first zero but not its
+     * last.
+     *
+     * @return A new sparse vector that stores a zero.
+     */
+    private static SparseVector createWithStoredZero()
+    {
+        final SparseVector result = new SparseVector(
+            new DenseVector(new double[] {1.0, 2.0, 0.0}));
+        result.set(0, 0.0);
+        assertEquals(2, result.getEntryCount());
+        return result;
     }
 
     /**
