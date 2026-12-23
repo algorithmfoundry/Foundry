@@ -261,6 +261,27 @@ public class ArgumentChecker
     }
 
     /**
+     * Asserts that the given collection is not null or empty. If the assertion
+     * is violated, an IllegalArgumentException is thrown.
+     *
+     * @param   argument
+     *      The name of the argument.
+     * @param   collection
+     *      The collection to check. Cannot be null or empty.
+     * @since   4.1.0
+     */
+    public static void assertIsNotEmpty(
+        final String argument,
+        final Collection<?> collection)
+    {
+        assertIsNotNull(argument, collection);
+        if (collection.isEmpty())
+        {
+            throw new IllegalArgumentException(argument + " cannot be empty.");
+        }
+    }
+
+    /**
      * Checks that two collections have the same size.
      *
      * @param firstName Name of the first argument.

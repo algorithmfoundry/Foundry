@@ -359,6 +359,22 @@ public class ArgumentCheckerTest
                 (Vector) null, 0.0, 1.0));
     }
 
+    /**
+     * Test of assertIsNotEmpty method, of class ArgumentChecker.
+     */
+    public void testAssertIsNotEmpty()
+    {
+        ArgumentChecker.assertIsNotEmpty("x", Collections.singleton(1));
+        ArgumentChecker.assertIsNotEmpty("x", Collections.singleton(null));
+        IllegalArgumentException error = assertThrows(
+            IllegalArgumentException.class, () ->
+            ArgumentChecker.assertIsNotEmpty("x", Collections.emptyList()));
+        assertEquals("x cannot be empty.", error.getMessage());
+        error = assertThrows(IllegalArgumentException.class, () ->
+            ArgumentChecker.assertIsNotEmpty("x", null));
+        assertEquals("x cannot be null.", error.getMessage());
+    }
+
     /** Checks sizes independently of element types. */
     public void testAssertSameSize()
     {
