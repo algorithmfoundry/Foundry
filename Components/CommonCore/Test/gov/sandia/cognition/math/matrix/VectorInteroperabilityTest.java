@@ -445,6 +445,65 @@ public class VectorInteroperabilityTest
         }
     }
 
+    /**
+     * Tests dividing by zeros, NaN and infinities. The zeros of a sparse
+     * vector stay zero when it is divided by a dense one.
+     */
+    @Test
+    public void testDotDivideSpecialValues()
+    {
+        final double[] values = {0.0, 0.0, 6.0, -6.0, Double.NaN,
+            Double.POSITIVE_INFINITY, 0.0, 0.0};
+        final double[][] divisors =
+        {
+            {1.0, -2.0, 3.0, 4.0, 5.0, 6.0, Double.POSITIVE_INFINITY, 7.0},
+            {1.0, 0.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0},
+            {1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, Double.NaN},
+            {1.0, 2.0, 0.0, Double.NaN, 0.0, 0.0, 3.0, 4.0},
+            {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0}
+        };
+        for (final double[] divisor : divisors)
+        {
+            for (final VectorFactory<?> factory : getFactories())
+            {
+                for (final VectorFactory<?> otherFactory : getFactories())
+                {
+                    final Vector vector = factory.copyArray(values);
+                    final Vector other = otherFactory.copyArray(divisor);
+                    final boolean zerosStayZero =
+                        vector.isSparse() && !other.isSparse();
+                    final Vector actual = vector.dotDivide(other);
+                    int nonZeros = 0;
+                    for (int i = 0; i < values.length; i++)
+                    {
+                        final double expected =
+                            values[i] == 0.0 && zerosStayZero
+                            ? 0.0 : values[i] / divisor[i];
+                        org.junit.Assert.assertEquals(
+                            expected, actual.get(i), 0.0);
+                        if (expected != 0.0)
+                        {
+                            nonZeros++;
+                        }
+                    }
+
+                    // The result stores no zeros if it is sparse.
+                    if (actual.isSparse())
+                    {
+                        org.junit.Assert.assertEquals(
+                            nonZeros, actual.getEntryCount());
+                    }
+
+                    // The arguments are not changed.
+                    assertTrue(vector.equals(
+                        factory.copyArray(values), 0.0));
+                    assertTrue(other.equals(
+                        otherFactory.copyArray(divisor), 0.0));
+                }
+            }
+        }
+    }
+
     @Test
     public void testScaledPlus()
     {
