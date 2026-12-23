@@ -140,25 +140,6 @@ public class FiniteCapacityBuffer<DataType>
     }
 
     @Override
-    public boolean remove(
-        Object o)
-    {
-
-        DataType retval = null;
-        for( int i = 0; i < this.size; i++ )
-        {
-            Object vi = this.get(i);
-            if( vi.equals(o) )
-            {
-                retval = this.remove(i);
-                break;
-            }
-        }
-
-        return retval != null;
-    }
-
-    @Override
     public DataType remove(
         final int index)
     {

@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.collection;
 
+import java.util.AbstractMap;
 import java.util.Collection;
 import java.util.Iterator;
 import java.util.Map;
@@ -441,6 +442,44 @@ public class DynamicArrayMapTest
         assertFalse( values.equals(instance) );
 
 
+    }
+
+    /**
+     * Test that entries follow the Map.Entry contract for equals and hashCode.
+     */
+    public void testEntryEquals()
+    {
+        DynamicArrayMap<String> instance = new DynamicArrayMap<String>();
+        instance.put(3, "a");
+        Map.Entry<Integer, String> entry =
+            instance.entrySet().iterator().next();
+
+        Map.Entry<Integer, String> same =
+            new AbstractMap.SimpleEntry<Integer, String>(3, "a");
+        assertTrue(entry.equals(same));
+        assertTrue(same.equals(entry));
+        assertEquals(same.hashCode(), entry.hashCode());
+        assertTrue(entry.equals(instance.entrySet().iterator().next()));
+
+        assertFalse(entry.equals(
+            new AbstractMap.SimpleEntry<Integer, String>(4, "a")));
+        assertFalse(entry.equals(
+            new AbstractMap.SimpleEntry<Integer, String>(3, "b")));
+        assertFalse(entry.equals(
+            new AbstractMap.SimpleEntry<Integer, String>(3, null)));
+        assertFalse(entry.equals(
+            new AbstractMap.SimpleEntry<Integer, String>(null, "a")));
+        assertFalse(entry.equals(
+            new AbstractMap.SimpleEntry<String, String>("3", "a")));
+        assertFalse(entry.equals("a"));
+        assertFalse(entry.equals(null));
+
+        // Setting the value to null leaves the entry with a null value.
+        entry.setValue(null);
+        same.setValue(null);
+        assertTrue(entry.equals(same));
+        assertTrue(same.equals(entry));
+        assertEquals(same.hashCode(), entry.hashCode());
     }
 
 }
