@@ -17,6 +17,7 @@ package gov.sandia.cognition.statistics.method;
 import gov.sandia.cognition.statistics.method.FisherSignConfidence.Statistic;
 import java.util.Arrays;
 import java.util.LinkedList;
+import java.util.Random;
 import junit.framework.TestCase;
 
 /**
@@ -26,6 +27,9 @@ import junit.framework.TestCase;
 public class FisherSignConfidenceTest
     extends TestCase
 {
+
+    /** The random number generator for the tests. */
+    protected Random random = new Random(1);
 
     public FisherSignConfidenceTest(String testName)
     {
@@ -84,7 +88,7 @@ public class FisherSignConfidenceTest
         int N = 3;
         for (int i = 0; i < N; i++)
         {
-            data1.add(Math.random());
+            data1.add(this.random.nextDouble());
             data2.add(0.0);
         }
         stat = st.evaluateNullHypothesis(data1, data2);
@@ -95,8 +99,8 @@ public class FisherSignConfidenceTest
 
     public FisherSignConfidence.Statistic createStatInstance()
     {
-        int N = (int) (Math.random() * 100) + 10;
-        int x = (int) (Math.random() * N);
+        int N = (int) (this.random.nextDouble() * 100) + 10;
+        int x = (int) (this.random.nextDouble() * N);
         return new FisherSignConfidence.Statistic(x, N);
     }
 

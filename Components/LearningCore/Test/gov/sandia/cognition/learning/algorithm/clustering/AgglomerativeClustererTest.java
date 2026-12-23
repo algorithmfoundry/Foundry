@@ -26,6 +26,7 @@ import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.Random;
 import junit.framework.TestCase;
 
 /**
@@ -38,6 +39,10 @@ import junit.framework.TestCase;
 public class AgglomerativeClustererTest
     extends TestCase
 {
+
+    /** The random number generator for the tests. */
+    protected Random random = new Random(1);
+
     /** The distance metric used in tests. */
     protected EuclideanDistanceMetric metric;
     
@@ -317,11 +322,11 @@ public class AgglomerativeClustererTest
             = new AgglomerativeClusterer<Vector, CentroidCluster<Vector>>();
         assertEquals(AgglomerativeClusterer.DEFAULT_MAX_DISTANCE, instance.getMaxDistance());
         
-        double maxDistance = Math.random();
+        double maxDistance = this.random.nextDouble();
         instance.setMaxDistance(maxDistance);
         assertEquals(maxDistance, instance.getMaxDistance());
         
-        maxDistance = -Math.random();
+        maxDistance = -this.random.nextDouble();
         instance.setMaxDistance(maxDistance);
         assertEquals(maxDistance, instance.getMaxDistance());
     }

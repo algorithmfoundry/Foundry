@@ -70,7 +70,7 @@ public class GeneticAlgorithmTest extends TestCase
     private double mutatePercent;
     
     /** The random number generator for the tests. */
-    private Random random = new Random();
+    private Random random = new Random(1);
     
     /** Initial population to use in creating a new ga instance */
     protected ArrayList<Vectorizable> initialPopulation;
@@ -111,20 +111,24 @@ public class GeneticAlgorithmTest extends TestCase
 
         // Prepare the reproducers
         TournamentSelector<Vectorizable> bestSelector = 
-                new TournamentSelector<Vectorizable>(this.getCarryOverPercent(), 10);
+                new TournamentSelector<Vectorizable>(
+                    this.getCarryOverPercent(), 10, this.random);
         TournamentSelector<Vectorizable> mutationSelector = 
-                new TournamentSelector<Vectorizable>(this.getMutatePercent(), 10);
+                new TournamentSelector<Vectorizable>(
+                    this.getMutatePercent(), 10, this.random);
         TournamentSelector<Vectorizable> crossoverSelector = 
-                new TournamentSelector<Vectorizable>(this.getCrossoverPercent(), 10);
+                new TournamentSelector<Vectorizable>(
+                    this.getCrossoverPercent(), 10, this.random);
         VectorizablePerturber perturber = 
-                new VectorizablePerturber(new Random(), covariance);
+                new VectorizablePerturber(this.random, covariance);
         MutationReproducer<Vectorizable> mutationReproducer = 
                 new MutationReproducer<Vectorizable>(
                     perturber, 
                     mutationSelector);
         double probabilityCrossover = 0.5;
         VectorizableCrossoverFunction crossoverFunction = 
-                new VectorizableCrossoverFunction( probabilityCrossover );
+                new VectorizableCrossoverFunction(
+                    probabilityCrossover, this.random);
         CrossoverReproducer<Vectorizable> crossoverReproducer = 
                 new CrossoverReproducer<Vectorizable>(
                     crossoverSelector, crossoverFunction);

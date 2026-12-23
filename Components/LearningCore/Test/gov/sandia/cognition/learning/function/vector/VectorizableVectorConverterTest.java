@@ -16,6 +16,7 @@
 package gov.sandia.cognition.learning.function.vector;
 
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import java.util.Random;
 import junit.framework.TestCase;
 
 /**
@@ -28,6 +29,9 @@ import junit.framework.TestCase;
 public class VectorizableVectorConverterTest
     extends TestCase
 {
+
+    /** The random number generator for the tests. */
+    protected Random random = new Random(1);
 
     /**
      * Creates a new unit test instance.
@@ -70,8 +74,7 @@ public class VectorizableVectorConverterTest
     {
         VectorizableVectorConverter instance =
             new VectorizableVectorConverter();
-        Vector3 input = new Vector3(Math.random(), Math.random(),
-            Math.random());
+        Vector3 input = new Vector3(this.random.nextDouble(), this.random.nextDouble(), this.random.nextDouble());
         assertSame(input, instance.evaluate(input));
     }
 

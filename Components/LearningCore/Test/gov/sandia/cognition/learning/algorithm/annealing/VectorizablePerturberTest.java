@@ -165,7 +165,7 @@ public class VectorizablePerturberTest
     {
         System.out.println("getRandom");
         
-        Random expected = new Random();
+        Random expected = new Random(1);
         this.perturber.setRandom(expected);
         Random actual = this.perturber.getRandom();
         assertEquals(
@@ -182,7 +182,7 @@ public class VectorizablePerturberTest
     {
         System.out.println("setRandom");
         
-        Random expected = new Random();
+        Random expected = new Random(1);
         this.perturber.setRandom(expected);
         Random actual = this.perturber.getRandom();
         assertEquals(

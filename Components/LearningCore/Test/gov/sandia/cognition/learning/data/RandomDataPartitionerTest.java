@@ -28,6 +28,10 @@ import junit.framework.TestCase;
 public class RandomDataPartitionerTest
     extends TestCase
 {
+
+    /** The random number generator for the tests. */
+    protected Random random = new Random(1);
+
     public RandomDataPartitionerTest(
         String testName)
     {
@@ -47,8 +51,8 @@ public class RandomDataPartitionerTest
             instance.getTrainingPercent());
         assertNotNull(instance.getRandom());
         
-        double trainingPercent = Math.random();
-        Random random = new Random();
+        double trainingPercent = this.random.nextDouble();
+        Random random = new Random(1);
         instance = new RandomDataPartitioner<Double>(trainingPercent, random);
         assertEquals(trainingPercent, instance.getTrainingPercent());
         assertSame(random, instance.getRandom());
@@ -63,12 +67,12 @@ public class RandomDataPartitionerTest
         
         double trainingPercent = 0.66;
         RandomDataPartitioner<Double> instance = 
-            new RandomDataPartitioner<Double>(trainingPercent, new Random());
+            new RandomDataPartitioner<Double>(trainingPercent, new Random(1));
             
         int count = 25;
         for (int i = 0; i < count; i++)
         {
-            data.add(Math.random());
+            data.add(this.random.nextDouble());
             
             if ( i > 1 )
             {
@@ -92,7 +96,7 @@ public class RandomDataPartitionerTest
             assertTrue(exceptionThrown);
         }
         
-        data.add(Math.random());
+        data.add(this.random.nextDouble());
         exceptionThrown = false;
         try
         {
@@ -147,11 +151,11 @@ public class RandomDataPartitionerTest
         assertEquals(RandomDataPartitioner.DEFAULT_TRAINING_PERCENT, 
             instance.getTrainingPercent());
         
-        double trainingPercent = Math.random();
+        double trainingPercent = this.random.nextDouble();
         instance.setTrainingPercent(trainingPercent);
         assertEquals(trainingPercent, instance.getTrainingPercent());
         
-        trainingPercent = Math.random();
+        trainingPercent = this.random.nextDouble();
         instance.setTrainingPercent(trainingPercent);
         assertEquals(trainingPercent, instance.getTrainingPercent());
         

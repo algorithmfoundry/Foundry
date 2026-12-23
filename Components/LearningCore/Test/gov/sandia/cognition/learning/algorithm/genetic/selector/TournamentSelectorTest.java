@@ -31,6 +31,10 @@ import java.util.Random;
  */
 public class TournamentSelectorTest extends TestCase 
 {
+
+    /** The random number generator for the tests. */
+    protected Random random = new Random(1);
+
     /** The selector to use in the tests. */
     private TournamentSelector<Boolean> selector;
     
@@ -53,7 +57,7 @@ public class TournamentSelectorTest extends TestCase
      */
     protected void setUp() throws Exception 
     {
-        this.setSelector(new TournamentSelector<Boolean>(1.0, 2));
+        this.setSelector(new TournamentSelector<Boolean>(1.0, 2, this.random));
         ArrayList<EvaluatedGenome<Boolean>> testPopulation = 
                 new ArrayList<EvaluatedGenome<Boolean>>(2);
         testPopulation.add(new EvaluatedGenome<Boolean>(1.0, false));
@@ -120,8 +124,8 @@ public class TournamentSelectorTest extends TestCase
     public void testGetPercent() {
         System.out.println("getPercent");
         
-        double pct = Math.random();
-        int tournieSize = (int) (Math.random() * 1000) + 1;
+        double pct = this.random.nextDouble();
+        int tournieSize = (int) (this.random.nextDouble() * 1000) + 1;
         TournamentSelector<Double> selector = new TournamentSelector<Double>( pct, tournieSize );
         assertEquals( pct, selector.getPercent() );
         
@@ -134,8 +138,8 @@ public class TournamentSelectorTest extends TestCase
     public void testGetTournamentSize() {
         System.out.println("getTournamentSize");
         
-        double pct = Math.random();
-        int tournieSize = (int) (Math.random() * 1000) + 1;
+        double pct = this.random.nextDouble();
+        int tournieSize = (int) (this.random.nextDouble() * 1000) + 1;
         TournamentSelector<Double> selector = new TournamentSelector<Double>( pct, tournieSize );
         assertEquals( tournieSize, selector.getTournamentSize() );
 
@@ -148,8 +152,8 @@ public class TournamentSelectorTest extends TestCase
     public void testSetPercent() {
         System.out.println("setPercent");
         
-        double pct = Math.random();
-        int tournieSize = (int) (Math.random() * 1000) + 1;
+        double pct = this.random.nextDouble();
+        int tournieSize = (int) (this.random.nextDouble() * 1000) + 1;
         TournamentSelector<Double> selector = new TournamentSelector<Double>( pct, tournieSize );
         assertEquals( pct, selector.getPercent() );
 
@@ -168,7 +172,7 @@ public class TournamentSelectorTest extends TestCase
             System.out.println( "Good! Properly threw exception" );
         }
         
-        double pctn = -1.0 * Math.random();
+        double pctn = -1.0 * this.random.nextDouble();
         try
         {
             selector.setPercent( pctn );
@@ -188,8 +192,8 @@ public class TournamentSelectorTest extends TestCase
     public void testSetTournamentSize() {
         System.out.println("setTournamentSize");
         
-        double pct = Math.random();
-        int tournieSize = (int) (Math.random() * 1000) + 1;
+        double pct = this.random.nextDouble();
+        int tournieSize = (int) (this.random.nextDouble() * 1000) + 1;
         TournamentSelector<Double> selector = new TournamentSelector<Double>( pct, tournieSize );
         assertEquals( tournieSize, selector.getTournamentSize() );
         int t2 = tournieSize + 1;
@@ -269,8 +273,8 @@ public class TournamentSelectorTest extends TestCase
     {
         System.out.println("getRandom");
         
-        double pct = Math.random();
-        int tournieSize = (int) (Math.random() * 1000) + 1;
+        double pct = this.random.nextDouble();
+        int tournieSize = (int) (this.random.nextDouble() * 1000) + 1;
         TournamentSelector<Double> selector = new TournamentSelector<Double>( pct, tournieSize );
         assertNotNull( selector.getRandom() );
 
@@ -283,8 +287,8 @@ public class TournamentSelectorTest extends TestCase
     {
         System.out.println("setRandom");
 
-        double pct = Math.random();
-        int tournieSize = (int) (Math.random() * 1000) + 1;
+        double pct = this.random.nextDouble();
+        int tournieSize = (int) (this.random.nextDouble() * 1000) + 1;
         TournamentSelector<Double> selector = new TournamentSelector<Double>( pct, tournieSize );
         Random random = selector.getRandom();
         assertNotNull( random );

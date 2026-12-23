@@ -289,11 +289,11 @@ public class PrimalEstimatedSubGradientTest
         PrimalEstimatedSubGradient instance = new PrimalEstimatedSubGradient();
         assertNotNull(instance.getRandom());
 
-        random = new Random();
+        random = new Random(1);
         instance.setRandom(random);
         assertSame(random, instance.getRandom());
 
-        random = new Random();
+        random = new Random(1);
         instance.setRandom(random);
         assertSame(random, instance.getRandom());
 
@@ -301,7 +301,7 @@ public class PrimalEstimatedSubGradientTest
         instance.setRandom(random);
         assertSame(random, instance.getRandom());
 
-        random = new Random();
+        random = new Random(1);
         instance.setRandom(random);
         assertSame(random, instance.getRandom());
     }

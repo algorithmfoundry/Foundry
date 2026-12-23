@@ -183,7 +183,7 @@ public class StandardDistributionNormalizerTest
         exceptionThrown = false;
         try
         {
-            instance.setVariance(-Math.random());
+            instance.setVariance(-this.RANDOM.nextDouble());
         }
         catch ( IllegalArgumentException e )
         {

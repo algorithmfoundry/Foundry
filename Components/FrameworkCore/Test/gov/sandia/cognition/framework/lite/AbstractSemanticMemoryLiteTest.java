@@ -24,6 +24,7 @@ import gov.sandia.cognition.framework.SemanticIdentifier;
 import gov.sandia.cognition.framework.SemanticIdentifierMap;
 import gov.sandia.cognition.framework.SemanticLabel;
 import java.util.ArrayList;
+import java.util.Random;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -36,6 +37,10 @@ import java.util.ArrayList;
 public class AbstractSemanticMemoryLiteTest
     extends TestCase
 {
+
+    /** The random number generator for the tests. */
+    protected Random random = new Random(1);
+
     public AbstractSemanticMemoryLiteTest(
         String testName)
     {
@@ -123,7 +128,7 @@ public class AbstractSemanticMemoryLiteTest
         SemanticIdentifier a = map.addLabel(new DefaultSemanticLabel("a"));
         SemanticIdentifier b = map.addLabel(new DefaultSemanticLabel("b"));
         
-        double value = Math.random();
+        double value = this.random.nextDouble();
         
         
         DefaultCogxel cogxel = new DefaultCogxel(a, value);

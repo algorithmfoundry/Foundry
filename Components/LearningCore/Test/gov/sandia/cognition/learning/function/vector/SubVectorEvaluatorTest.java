@@ -40,7 +40,7 @@ public class SubVectorEvaluatorTest
     {
         super(testName);
 
-        this.random = new Random();
+        this.random = new Random(1);
     }
 
     /**

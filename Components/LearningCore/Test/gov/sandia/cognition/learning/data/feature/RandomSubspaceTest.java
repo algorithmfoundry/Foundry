@@ -59,7 +59,7 @@ public class RandomSubspaceTest
         assertSame(vectorFactory, instance.getVectorFactory());
         assertNotNull(instance.getRandom());
 
-        Random random = new Random();
+        Random random = new Random(1);
         instance = new RandomSubspace(size, random);
         assertNotNull(instance.getRandom());
         assertSame(vectorFactory, instance.getVectorFactory());

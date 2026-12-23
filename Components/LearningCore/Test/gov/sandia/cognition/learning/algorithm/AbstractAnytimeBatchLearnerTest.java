@@ -16,6 +16,7 @@ package gov.sandia.cognition.learning.algorithm;
 
 import gov.sandia.cognition.algorithm.IterativeAlgorithmListener;
 import gov.sandia.cognition.algorithm.IterativeAlgorithm;
+import java.util.Random;
 import junit.framework.TestCase;
 
 /**
@@ -30,6 +31,9 @@ public class AbstractAnytimeBatchLearnerTest
     extends TestCase
 {
 
+    /** The random number generator for the tests. */
+    protected Random random = new Random(1);
+
     public AbstractAnytimeBatchLearnerTest(
         String testName )
     {
@@ -41,7 +45,7 @@ public class AbstractAnytimeBatchLearnerTest
      */
     public void testLearn()
     {
-        int maxIterations = 1 + (int) (100.0 * Math.random());
+        int maxIterations = 1 + (int) (100.0 * this.random.nextDouble());
         DummyStandardBatchIterativeLearner instance =
             new DummyStandardBatchIterativeLearner( maxIterations );
         DummyIterativeLearnerListener listener =
@@ -241,12 +245,12 @@ public class AbstractAnytimeBatchLearnerTest
      */
     public void testSetMaxIterations()
     {
-        int maxIterations = 1 + (int) (100.0 * Math.random());
+        int maxIterations = 1 + (int) (100.0 * this.random.nextDouble());
         DummyStandardBatchIterativeLearner instance =
             new DummyStandardBatchIterativeLearner( maxIterations );
         assertEquals( maxIterations, instance.getMaxIterations() );
 
-        maxIterations = 1 + (int) (100.0 * Math.random());
+        maxIterations = 1 + (int) (100.0 * this.random.nextDouble());
         instance.setMaxIterations( maxIterations );
         assertEquals( maxIterations, instance.getMaxIterations() );
         maxIterations = 1;
@@ -274,7 +278,7 @@ public class AbstractAnytimeBatchLearnerTest
      */
     public void testGetData()
     {
-        int maxIterations = 1 + (int) (100.0 * Math.random());
+        int maxIterations = 1 + (int) (100.0 * this.random.nextDouble());
         final DummyStandardBatchIterativeLearner instance =
             new DummyStandardBatchIterativeLearner( maxIterations );
 
@@ -333,7 +337,7 @@ public class AbstractAnytimeBatchLearnerTest
      */
     public void testGetIteration()
     {
-        final int maxIterations = 1 + (int) (100.0 * Math.random());
+        final int maxIterations = 1 + (int) (100.0 * this.random.nextDouble());
         final DummyStandardBatchIterativeLearner instance =
             new DummyStandardBatchIterativeLearner( maxIterations );
 

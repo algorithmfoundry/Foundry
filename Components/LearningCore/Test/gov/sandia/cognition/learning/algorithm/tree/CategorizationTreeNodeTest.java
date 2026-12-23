@@ -18,6 +18,7 @@ package gov.sandia.cognition.learning.algorithm.tree;
 import gov.sandia.cognition.learning.function.categorization.VectorElementThresholdCategorizer;
 import junit.framework.*;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import java.util.Random;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -30,6 +31,10 @@ import gov.sandia.cognition.math.matrix.mtj.Vector3;
 public class CategorizationTreeNodeTest
     extends TestCase
 {
+
+    /** The random number generator for the tests. */
+    protected Random random = new Random(1);
+
     public CategorizationTreeNodeTest(
         String testName)
     {
@@ -54,7 +59,7 @@ public class CategorizationTreeNodeTest
         assertNull(instance.getDecider());
         assertNull(instance.getIncomingValue());
         
-        Object incomingValue = Math.random();
+        Object incomingValue = this.random.nextDouble();
         instance = new CategorizationTreeNode<Vector3, String, Boolean>(parent,
             outputCategory, incomingValue);
         assertSame(parent, instance.getParent());
@@ -63,7 +68,7 @@ public class CategorizationTreeNodeTest
         assertSame(incomingValue, instance.getIncomingValue());
         
         VectorElementThresholdCategorizer decider = 
-            new VectorElementThresholdCategorizer(4, Math.random());
+            new VectorElementThresholdCategorizer(4, this.random.nextDouble());
         instance = new CategorizationTreeNode<Vector3, String, Boolean>(parent,
             decider, outputCategory, incomingValue);
         assertSame(parent, instance.getParent());
@@ -78,9 +83,9 @@ public class CategorizationTreeNodeTest
     public void testClone()
     {
         String outputCategory = "a";
-        Object incomingValue = Math.random();
+        Object incomingValue = this.random.nextDouble();
         VectorElementThresholdCategorizer decider = 
-            new VectorElementThresholdCategorizer(4, Math.random());
+            new VectorElementThresholdCategorizer(4, this.random.nextDouble());
         
         CategorizationTreeNode<Vector3, String, Boolean> instance = 
             new CategorizationTreeNode<Vector3, String, Boolean>(null,
@@ -174,10 +179,10 @@ public class CategorizationTreeNodeTest
         CategorizationTreeNode<Vector3, String, Boolean> instance = 
             new CategorizationTreeNode<Vector3, String, Boolean>(null, "a");
         assertEquals("a", 
-            instance.getOutput(new Vector3(Math.random(), Math.random(), Math.random())));
+            instance.getOutput(new Vector3(this.random.nextDouble(), this.random.nextDouble(), this.random.nextDouble())));
         
         instance.setOutputCategory("b");
-        assertEquals("b", instance.getOutput(new Vector3(Math.random(), Math.random(), Math.random())));
+        assertEquals("b", instance.getOutput(new Vector3(this.random.nextDouble(), this.random.nextDouble(), this.random.nextDouble())));
         
         instance.setDecider(new VectorElementThresholdCategorizer(1, 0.5));
         CategorizationTreeNode<Vector3, String, Boolean> child1 = 
@@ -190,7 +195,7 @@ public class CategorizationTreeNodeTest
         instance.addChild(true, child2);
         
         instance.setOutputCategory("b");
-        assertEquals("b", instance.getOutput(new Vector3(Math.random(), Math.random(), Math.random())));
+        assertEquals("b", instance.getOutput(new Vector3(this.random.nextDouble(), this.random.nextDouble(), this.random.nextDouble())));
     }
 
     /**
@@ -239,7 +244,7 @@ public class CategorizationTreeNodeTest
         assertNull(instance.getDecider());
         
         VectorElementThresholdCategorizer decider = 
-            new VectorElementThresholdCategorizer(4, Math.random());
+            new VectorElementThresholdCategorizer(4, this.random.nextDouble());
         instance.setDecider(decider);
         assertSame(decider, instance.getDecider());
         
@@ -299,7 +304,7 @@ public class CategorizationTreeNodeTest
             new CategorizationTreeNode<Vector3, String, Boolean>();
         assertNull(instance.getIncomingValue());
         
-        Object incomingValue = Math.random();
+        Object incomingValue = this.random.nextDouble();
         instance.setIncomingValue(incomingValue);
         assertSame(incomingValue, instance.getIncomingValue());
         

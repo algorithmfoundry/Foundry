@@ -38,7 +38,7 @@ public class RandomForestFactoryTest
         double dimensionsFraction = random.nextDouble();
         int maxTreeDepth = 3 + random.nextInt(10);
         int minLeafSize = 4 + random.nextInt(10);
-        Random random = new Random();
+        Random random = new Random(1);
         BaggingCategorizerLearner<Vector, String> result
             = RandomForestFactory.createCategorizationLearner(ensembleSize,
             baggingFraction, dimensionsFraction, maxTreeDepth, minLeafSize,
@@ -71,7 +71,7 @@ public class RandomForestFactoryTest
         double dimensionsFraction = random.nextDouble();
         int maxTreeDepth = 3 + random.nextInt(10);
         int minLeafSize = 4 + random.nextInt(10);
-        Random random = new Random();
+        Random random = new Random(1);
         BaggingRegressionLearner<Vector> result
             = RandomForestFactory.createRegressionLearner(ensembleSize,
             baggingFraction, dimensionsFraction, maxTreeDepth, minLeafSize,

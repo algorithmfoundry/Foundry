@@ -19,6 +19,7 @@ import gov.sandia.cognition.framework.DefaultSemanticLabel;
 import gov.sandia.cognition.framework.SemanticLabel;
 import gov.sandia.cognition.learning.function.vector.LinearVectorFunction;
 import gov.sandia.cognition.math.matrix.Vector;
+import java.util.Random;
 import junit.framework.TestCase;
 
 /**
@@ -29,6 +30,9 @@ import junit.framework.TestCase;
 public class EvaluatorBasedCognitiveModuleSettingsTest
     extends TestCase
 {
+
+    /** The random number generator for the tests. */
+    protected Random random = new Random(1);
 
     public EvaluatorBasedCognitiveModuleSettingsTest(
         String testName)
@@ -42,7 +46,7 @@ public class EvaluatorBasedCognitiveModuleSettingsTest
         DefaultSemanticLabel in2 = new DefaultSemanticLabel("in2");
         DefaultSemanticLabel out1 = new DefaultSemanticLabel("out1");
 
-        LinearVectorFunction evaluator = new LinearVectorFunction(Math.random());
+        LinearVectorFunction evaluator = new LinearVectorFunction(this.random.nextDouble());
         CogxelVectorConverter inputConverter = new CogxelVectorConverter(
             new SemanticLabel[]{in1, in2});
         CogxelVectorConverter outputConverter = new CogxelVectorConverter(
@@ -82,7 +86,7 @@ public class EvaluatorBasedCognitiveModuleSettingsTest
         DefaultSemanticLabel in2 = new DefaultSemanticLabel("in2");
         DefaultSemanticLabel out1 = new DefaultSemanticLabel("out1");
 
-        LinearVectorFunction evaluator = new LinearVectorFunction(Math.random());
+        LinearVectorFunction evaluator = new LinearVectorFunction(this.random.nextDouble());
         CogxelVectorConverter inputConverter = new CogxelVectorConverter(
             new SemanticLabel[]{in1, in2});
         CogxelVectorConverter outputConverter = new CogxelVectorConverter(
@@ -112,7 +116,7 @@ public class EvaluatorBasedCognitiveModuleSettingsTest
             new EvaluatorBasedCognitiveModuleSettings<Vector, Vector>();
         assertNull(instance.getEvaluator());
 
-        LinearVectorFunction evaluator = new LinearVectorFunction(Math.random());
+        LinearVectorFunction evaluator = new LinearVectorFunction(this.random.nextDouble());
         instance.setEvaluator(evaluator);
 
         assertSame(evaluator, instance.getEvaluator());
@@ -127,7 +131,7 @@ public class EvaluatorBasedCognitiveModuleSettingsTest
             new EvaluatorBasedCognitiveModuleSettings<Vector, Vector>();
         assertNull(instance.getEvaluator());
 
-        LinearVectorFunction evaluator = new LinearVectorFunction(Math.random());
+        LinearVectorFunction evaluator = new LinearVectorFunction(this.random.nextDouble());
         instance.setEvaluator(evaluator);
 
         assertSame(evaluator, instance.getEvaluator());

@@ -665,7 +665,7 @@ public class DefaultBinaryConfusionMatrixTest
         int N = random.nextInt(1000) + 100;
         Collection<TargetEstimatePair<Boolean, Boolean>> input =
             new ArrayList<TargetEstimatePair<Boolean, Boolean>>(N);
-        Random r = new Random();
+        Random r = new Random(1);
         double tn = 0;
         double tp = 0;
         double fn = 0;

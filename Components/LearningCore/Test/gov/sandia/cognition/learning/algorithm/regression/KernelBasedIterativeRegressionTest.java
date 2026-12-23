@@ -25,6 +25,7 @@ import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import gov.sandia.cognition.util.NamedValue;
 import java.util.ArrayList;
+import java.util.Random;
 import junit.framework.TestCase;
 
 /**
@@ -36,6 +37,9 @@ import junit.framework.TestCase;
 public class KernelBasedIterativeRegressionTest
     extends TestCase
 {
+
+    /** The random number generator for the tests. */
+    protected Random random = new Random(1);
 
     public KernelBasedIterativeRegressionTest(
         String testName )
@@ -77,7 +81,7 @@ public class KernelBasedIterativeRegressionTest
         assertEquals( KernelBasedIterativeRegression.DEFAULT_MIN_SENSITIVITY, instance.getMinSensitivity() );
 
 
-        double minSensitivity = Math.random();
+        double minSensitivity = this.random.nextDouble();
         instance = new KernelBasedIterativeRegression<Vector>( kernel, minSensitivity );
         assertSame( kernel, instance.getKernel() );
         assertEquals( KernelBasedIterativeRegression.DEFAULT_MAX_ITERATIONS, instance.getMaxIterations() );

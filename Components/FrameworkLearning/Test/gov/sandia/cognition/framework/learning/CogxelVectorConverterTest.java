@@ -30,6 +30,7 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
 import java.util.ArrayList;
+import java.util.Random;
 import junit.framework.TestCase;
 
 /**
@@ -49,10 +50,11 @@ public class CogxelVectorConverterTest
     
     protected static int LABEL_COUNT = 0;
     
-    public static CogxelVectorConverter createInstance()
+    public static CogxelVectorConverter createInstance(
+        Random random)
     {
         
-        int N = (int) (Math.random() * 10) + 2;
+        int N = (int) (random.nextDouble() * 10) + 2;
         
         ArrayList<SemanticLabel> labels = new ArrayList<SemanticLabel>( N );
         for( int n = 0; n < N; n++ )

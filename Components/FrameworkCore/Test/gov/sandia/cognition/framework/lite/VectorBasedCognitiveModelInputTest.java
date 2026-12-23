@@ -33,7 +33,7 @@ public class VectorBasedCognitiveModelInputTest extends TestCase
 {
     
     /** The random number generator for the tests. */
-    protected Random random = new Random();
+    protected Random random = new Random(1);
     
     public VectorBasedCognitiveModelInputTest(String testName)
     {
@@ -51,7 +51,7 @@ public class VectorBasedCognitiveModelInputTest extends TestCase
     public static VectorBasedCognitiveModelInput createInstance(
         Random random)
     {
-        int num = (int) (Math.random() * 10) + 1;
+        int num = (int) (random.nextDouble() * 10) + 1;
         return createInstance( num, random );
     }
     

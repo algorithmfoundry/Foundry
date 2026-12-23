@@ -20,6 +20,7 @@ import gov.sandia.cognition.framework.lite.SharedSemanticMemoryLiteFactory;
 import gov.sandia.cognition.framework.lite.SimplePatternRecognizer;
 import junit.framework.*;
 import java.util.LinkedList;
+import java.util.Random;
 
 /**
  * Unit tests for AbstractCognitiveModelTest
@@ -28,6 +29,9 @@ import java.util.LinkedList;
  */
 public class AbstractCognitiveModelTest extends TestCase
 {
+
+    /** The random number generator for the tests. */
+    protected Random random = new Random(1);
     
     public AbstractCognitiveModelTest(String testName)
     {
@@ -61,12 +65,12 @@ public class AbstractCognitiveModelTest extends TestCase
         recognizer.addNode( new DefaultSemanticLabel("o1") );
         recognizer.addNode( new DefaultSemanticLabel("o2") );
 
-        recognizer.setAssociation( new DefaultSemanticLabel("i1"), new DefaultSemanticLabel("o1"), Math.random() );
-        recognizer.setAssociation( new DefaultSemanticLabel("i3"), new DefaultSemanticLabel("o1"), Math.random() );
-        recognizer.setAssociation( new DefaultSemanticLabel("i3"), new DefaultSemanticLabel("o2"), Math.random() );
+        recognizer.setAssociation( new DefaultSemanticLabel("i1"), new DefaultSemanticLabel("o1"), this.random.nextDouble() );
+        recognizer.setAssociation( new DefaultSemanticLabel("i3"), new DefaultSemanticLabel("o1"), this.random.nextDouble() );
+        recognizer.setAssociation( new DefaultSemanticLabel("i3"), new DefaultSemanticLabel("o2"), this.random.nextDouble() );
 
-        recognizer.setAssociation( new DefaultSemanticLabel("o1"), new DefaultSemanticLabel("o1"), Math.random() );
-        recognizer.setAssociation( new DefaultSemanticLabel("o1"), new DefaultSemanticLabel("o2"), Math.random() );
+        recognizer.setAssociation( new DefaultSemanticLabel("o1"), new DefaultSemanticLabel("o1"), this.random.nextDouble() );
+        recognizer.setAssociation( new DefaultSemanticLabel("o1"), new DefaultSemanticLabel("o2"), this.random.nextDouble() );
         
         CognitiveModelLiteFactory factory = new CognitiveModelLiteFactory();
         factory.addModuleFactory(new ArrayBasedPerceptionModuleFactory());

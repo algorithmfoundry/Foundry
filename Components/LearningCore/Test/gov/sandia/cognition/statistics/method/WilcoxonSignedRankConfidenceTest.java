@@ -17,6 +17,7 @@ package gov.sandia.cognition.statistics.method;
 import gov.sandia.cognition.statistics.method.WilcoxonSignedRankConfidence.Statistic;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.Random;
 import junit.framework.TestCase;
 
 /**
@@ -26,6 +27,9 @@ import junit.framework.TestCase;
 public class WilcoxonSignedRankConfidenceTest
     extends TestCase
 {
+
+    /** The random number generator for the tests. */
+    protected Random random = new Random(1);
 
     public WilcoxonSignedRankConfidenceTest(String testName)
     {
@@ -132,8 +136,8 @@ public class WilcoxonSignedRankConfidenceTest
     public WilcoxonSignedRankConfidence.Statistic createStatisticInstance()
     {
 
-        double T = Math.random() * 100.0 + 1;
-        int numNonzero = (int) (Math.sqrt(T) + Math.random() / Math.random()) + 1;
+        double T = this.random.nextDouble() * 100.0 + 1;
+        int numNonzero = (int) (Math.sqrt(T) + this.random.nextDouble() / this.random.nextDouble()) + 1;
         return new WilcoxonSignedRankConfidence.Statistic(T, numNonzero);
     }
 
