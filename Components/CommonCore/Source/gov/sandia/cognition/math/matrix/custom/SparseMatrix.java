@@ -441,6 +441,51 @@ public class SparseMatrix
         return clone;
     }
 
+    @Override
+    public SparseMatrix cloneSparse()
+    {
+        final SparseMatrix result = (SparseMatrix) this.clone();
+        result.removeZeros();
+        return result;
+    }
+
+    /**
+     * Removes any stored zeros. Upon completion this is in the compressed Yale
+     * format.
+     */
+    private void removeZeros()
+    {
+        this.compress();
+        final int count = ArrayUtil.countNonZeros(this.values);
+        if (count < this.values.length)
+        {
+            final double[] newValues = new double[count];
+            final int[] newColumnIndices = new int[count];
+            int next = 0;
+            int start = 0;
+            for (int i = 0; i < this.numRows; i++)
+            {
+                // Keep the old end of this row, since it is where the next
+                // one starts, before replacing it with the new end.
+                final int end = this.firstIndicesForRows[i + 1];
+                for (int j = start; j < end; j++)
+                {
+                    if (this.values[j] != 0.0)
+                    {
+                        newValues[next] = this.values[j];
+                        newColumnIndices[next] = this.columnIndices[j];
+                        next++;
+                    }
+                }
+                this.firstIndicesForRows[i + 1] = next;
+                start = end;
+            }
+            this.values = newValues;
+            this.columnIndices = newColumnIndices;
+        }
+        // else - There are no zeros to remove.
+    }
+
     /**
      * {@inheritDoc}
      *

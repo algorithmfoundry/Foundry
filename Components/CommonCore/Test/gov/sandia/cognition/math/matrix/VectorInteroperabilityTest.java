@@ -14,6 +14,7 @@ import gov.sandia.cognition.math.matrix.mtj.SparseVectorFactoryMTJ;
 import gov.sandia.cognition.math.matrix.custom.CustomDenseVectorFactory;
 import gov.sandia.cognition.math.matrix.custom.CustomSparseVectorFactory;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Random;
@@ -341,6 +342,77 @@ public class VectorInteroperabilityTest
         }
     }
     
+    /**
+     * Tests the cloneDense and cloneSparse methods.
+     */
+    @Test
+    public void testCloneDenseAndCloneSparse()
+    {
+        final double[][] examples =
+        {
+            {},
+            {0.0, 0.0, 0.0},
+            {1.0, 2.0, 3.0},
+            {0.0, -1.0, 0.0, Double.NaN, Double.POSITIVE_INFINITY, 4.0}
+        };
+        for (final VectorFactory<?> factory : getFactories())
+        {
+            for (final double[] values : examples)
+            {
+                this.checkCloneDenseAndCloneSparse(factory.copyArray(values));
+            }
+
+            // Multiply some of the elements by zero, which custom sparse
+            // vectors then store as zeros.
+            final Vector vector = factory.copyValues(1.0, 2.0, 3.0, 4.0);
+            vector.dotTimesEquals(
+                CustomDenseVectorFactory.INSTANCE.copyValues(
+                    0.0, 1.0, 0.0, 1.0));
+            this.checkCloneDenseAndCloneSparse(vector);
+
+            final Vector allZeros = factory.copyValues(1.0, 2.0);
+            allZeros.dotTimesEquals(
+                CustomDenseVectorFactory.INSTANCE.createVector(2));
+            this.checkCloneDenseAndCloneSparse(allZeros);
+        }
+    }
+
+    /**
+     * Checks the results of cloneDense and cloneSparse on a vector.
+     *
+     * @param   vector
+     *      The vector to clone.
+     */
+    protected void checkCloneDenseAndCloneSparse(
+        final Vector vector)
+    {
+        final Vector original = vector.clone();
+        final int entryCount = vector.getEntryCount();
+        final Vector dense = vector.cloneDense();
+        final Vector sparse = vector.cloneSparse();
+        TestCase.assertFalse(dense.isSparse());
+        assertTrue(sparse.isSparse());
+        TestCase.assertEquals(vector.countNonZeros(), sparse.getEntryCount());
+        for (final Vector clone : Arrays.asList(dense, sparse))
+        {
+            assertTrue(vector.equals(clone, 0.0));
+
+            // The result comes from the same package.
+            TestCase.assertEquals(vector.getClass().getPackage(),
+                clone.getClass().getPackage());
+
+            // It is a copy, so changing it doesn't change the original.
+            TestCase.assertNotSame(vector, clone);
+            for (int i = 0; i < clone.getDimensionality(); i++)
+            {
+                clone.set(i, 10.0 + i);
+                TestCase.assertEquals(10.0 + i, clone.get(i));
+            }
+            assertTrue(original.equals(vector, 0.0));
+            TestCase.assertEquals(entryCount, vector.getEntryCount());
+        }
+    }
+
     @Test
     public void testScaledPlus()
     {
