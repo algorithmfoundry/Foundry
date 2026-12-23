@@ -19,9 +19,10 @@ import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.collection.MultiCollection;
 import gov.sandia.cognition.learning.algorithm.BatchLearner;
 import gov.sandia.cognition.learning.data.DatasetUtil;
-import gov.sandia.cognition.math.RingAccumulator;
+import gov.sandia.cognition.math.MultivariateStatisticsUtil;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.math.matrix.VectorUtil;
 import gov.sandia.cognition.statistics.ComputableDistribution;
 import gov.sandia.cognition.statistics.ProbabilityFunction;
 import gov.sandia.cognition.util.DefaultPair;
@@ -325,11 +326,9 @@ public class BaumWelchAlgorithm<ObservationType>
     protected Matrix updateTransitionMatrix(
         ArrayList<Matrix> sequenceTransitionMatrices )
     {
-        RingAccumulator<Matrix> As =
-            new RingAccumulator<Matrix>( sequenceTransitionMatrices );
-        Matrix A = As.getSum();
-        this.result.normalizeTransitionMatrix(A);
-        return A;
+        final Matrix result = MultivariateStatisticsUtil.computeSum(sequenceTransitionMatrices);
+        this.result.normalizeTransitionMatrix(result);
+        return result;
     }
 
     /**
@@ -342,14 +341,9 @@ public class BaumWelchAlgorithm<ObservationType>
     protected Vector updateInitialProbabilities(
         ArrayList<Vector> firstGammas )
     {
-        RingAccumulator<Vector> pi = new RingAccumulator<Vector>();
-        for( int k = 0; k < firstGammas.size(); k++ )
-        {
-            pi.accumulate( firstGammas.get(k) );
-        }
-        Vector pisum = pi.getSum();
-        pisum.scaleEquals( 1.0 / pisum.norm1() );
-        return pisum;
+        final Vector result = MultivariateStatisticsUtil.computeSum(firstGammas);
+        VectorUtil.divideByNorm1Equals(result);
+        return result;
     }
 
     /**

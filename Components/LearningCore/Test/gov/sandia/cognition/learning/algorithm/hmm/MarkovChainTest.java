@@ -330,4 +330,16 @@ public class MarkovChainTest
 
     }
 
+    /** Zero mass stays zero and the current state is never modified. */
+    public void testZeroStepPrediction()
+    {
+        final MarkovChain chain = new MarkovChain(2);
+        final VectorFactory<?> factory = VectorFactory.getDefault();
+        final Vector current = factory.copyValues(2.0, 2.0);
+        assertEquals(factory.copyValues(0.5, 0.5), chain.getFutureStateDistribution(current, 0));
+        assertEquals(factory.copyValues(2.0, 2.0), current);
+        final Vector zero = factory.createVector(2);
+        assertEquals(zero, chain.getFutureStateDistribution(zero, 0));
+    }
+
 }

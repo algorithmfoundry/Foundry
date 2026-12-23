@@ -22,6 +22,7 @@ import gov.sandia.cognition.math.RingAccumulator;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
+import gov.sandia.cognition.math.matrix.VectorUtil;
 import gov.sandia.cognition.statistics.ComputableDistribution;
 import gov.sandia.cognition.statistics.ProbabilityFunction;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
@@ -389,7 +390,7 @@ public class ParallelHiddenMarkovModel<ObservationType>
         }
 
         nextDelta.dotTimesEquals(bn);
-        nextDelta.scaleEquals( 1.0/nextDelta.norm1() );
+        VectorUtil.divideByNorm1Equals(nextDelta);
 
         return DefaultPair.create( nextDelta, psis );
 

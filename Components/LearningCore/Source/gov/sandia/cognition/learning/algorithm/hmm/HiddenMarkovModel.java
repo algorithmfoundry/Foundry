@@ -23,6 +23,7 @@ import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
+import gov.sandia.cognition.math.matrix.VectorUtil;
 import gov.sandia.cognition.statistics.ComputableDistribution;
 import gov.sandia.cognition.statistics.Distribution;
 import gov.sandia.cognition.statistics.ProbabilityFunction;
@@ -199,13 +200,8 @@ public class HiddenMarkovModel<ObservationType>
             new DirichletDistribution( numStates );
 
         Vector initialProbability = dirichlet.sample(random);
-        Matrix transitionMatrix =
-            MatrixFactory.getDefault().createMatrix(numStates, numStates);
-        ArrayList<Vector> outbounds = dirichlet.sample(random, numStates);
-        for( int i = 0; i < numStates; i++ )
-        {
-            transitionMatrix.setColumn( i, outbounds.get(i) );
-        }
+        final ArrayList<Vector> outbounds = dirichlet.sample(random, numStates);
+        final Matrix transitionMatrix = MatrixFactory.getDefault().copyColumnVectors(outbounds);
 
         return new HiddenMarkovModel<ObservationType>(
             initialProbability,transitionMatrix, distributions);
@@ -825,7 +821,7 @@ public class HiddenMarkovModel<ObservationType>
         }
         dn.dotTimesEquals( bn );
         delta = dn;
-        delta.scaleEquals( 1.0/delta.norm1() );
+        VectorUtil.divideByNorm1Equals(delta);
 
         return DefaultPair.create( delta, psi );
     }
