@@ -23,6 +23,7 @@ import gov.sandia.cognition.statistics.bayesian.BayesianParameter;
 import gov.sandia.cognition.statistics.distribution.DirichletDistribution;
 import gov.sandia.cognition.statistics.distribution.MultinomialDistribution;
 import gov.sandia.cognition.statistics.distribution.MultivariatePolyaDistribution;
+import gov.sandia.cognition.util.ArgumentChecker;
 
 /**
  * A Bayesian estimator for the parameters of a MultinomialDistribution using
@@ -166,10 +167,7 @@ public class MultinomialBayesianEstimator
     public void setNumTrials(
         int numTrials)
     {
-        if( numTrials <= 0 )
-        {
-            throw new IllegalArgumentException( "numTrials must be > 0" );
-        }
+        ArgumentChecker.assertIsPositive("numTrials", numTrials);
         this.parameter.getConditionalDistribution().setNumTrials(numTrials);
     }
 

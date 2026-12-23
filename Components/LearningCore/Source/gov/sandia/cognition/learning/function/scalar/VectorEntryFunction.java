@@ -18,6 +18,7 @@ import gov.sandia.cognition.math.AbstractScalarFunction;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Vectorizable;
+import gov.sandia.cognition.util.ArgumentChecker;
 
 /**
  * An evaluator that returns the value of an input vector at a specified index.
@@ -143,10 +144,7 @@ public class VectorEntryFunction
     public void setIndex(
         final int index)
     {
-        if (index < 0)
-        {
-            throw new IllegalArgumentException("index must be non-negative");
-        }
+        ArgumentChecker.assertIsNonNegative("index", index);
         
         this.index = index;
     }

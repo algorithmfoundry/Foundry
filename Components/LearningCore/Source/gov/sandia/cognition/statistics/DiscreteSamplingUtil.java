@@ -381,11 +381,9 @@ public class DiscreteSamplingUtil
         final int sampleSize)
     {
         final int dataSize = data.size();
-        if (sampleSize <= 0)
-        {
-            throw new IllegalArgumentException("sampleSized must be positive");
-        }
-        else if (sampleSize == 1)
+        ArgumentChecker.assertIsPositive("sampleSize", sampleSize);
+
+        if (sampleSize == 1)
         {
             // Only a single sample was requested.
             final int randomIndex = random.nextInt(dataSize);

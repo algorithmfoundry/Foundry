@@ -31,6 +31,7 @@ import gov.sandia.cognition.math.matrix.mtj.DenseMatrixFactoryMTJ;
 import gov.sandia.cognition.math.matrix.mtj.decomposition.SingularValueDecompositionMTJ;
 import gov.sandia.cognition.text.topic.LatentSemanticAnalysis.Transform;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.Collection;
 
 /**
@@ -187,10 +188,7 @@ public class LatentSemanticAnalysis
     public void setRequestedRank(
         final int requestedRank)
     {
-        if (requestedRank <= 0)
-        {
-            throw new IllegalArgumentException("requestedRank must be positive.");
-        }
+        ArgumentChecker.assertIsPositive("requestedRank", requestedRank);
 
         this.requestedRank = requestedRank;
     }

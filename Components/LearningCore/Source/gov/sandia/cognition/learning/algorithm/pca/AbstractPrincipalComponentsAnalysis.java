@@ -15,6 +15,7 @@
 package gov.sandia.cognition.learning.algorithm.pca;
 
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 
 /**
@@ -82,11 +83,7 @@ abstract public class AbstractPrincipalComponentsAnalysis
     public void setNumComponents(
         int numComponents )
     {
-        if (numComponents <= 0)
-        {
-            throw new IllegalArgumentException(
-                "Number of components must be > 0" );
-        }
+        ArgumentChecker.assertIsPositive("numComponents", numComponents);
         this.numComponents = numComponents;
     }
 

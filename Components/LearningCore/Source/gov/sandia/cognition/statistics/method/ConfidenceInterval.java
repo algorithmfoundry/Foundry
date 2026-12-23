@@ -15,6 +15,7 @@
 package gov.sandia.cognition.statistics.method;
 
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 
 /**
  * Contains a specification for a confidence interval, that is, the solution of
@@ -220,10 +221,7 @@ public class ConfidenceInterval
     public void setNumSamples(
         int numSamples)
     {
-        if( numSamples <= 0 )
-        {
-            throw new IllegalArgumentException( "numSamples > 0" );
-        }
+        ArgumentChecker.assertIsPositive("numSamples", numSamples);
         this.numSamples = numSamples;
     }
     

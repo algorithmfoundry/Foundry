@@ -15,6 +15,7 @@
 package gov.sandia.cognition.text.term;
 
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.HashMap;
 import java.util.Set;
 
@@ -73,11 +74,9 @@ public class DefaultTermCounts
         final Term term,
         final int count)
     {
-        if (count < 0)
-        {
-            throw new IllegalArgumentException("count must be non-negative");
-        }
-        else if (count == 0)
+        ArgumentChecker.assertIsNonNegative("count", count);
+
+        if (count == 0)
         {
             // Nothing to do in this case.
             return;

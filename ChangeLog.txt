@@ -2,6 +2,7 @@ This file contains the change log for the Cognitive Foundry.
 
 Changes since last release:
   * General:
+    * Standardized integer argument validation messages.
     * Removed historical code review annotations from types; kept the annotation definitions for compatibility.
     * Added the Graph component to the combined cognitive-foundry jar.
     * XML, CSV and stop list files are now read and written as UTF-8, matching Java 18's default, rather than the platform encoding.

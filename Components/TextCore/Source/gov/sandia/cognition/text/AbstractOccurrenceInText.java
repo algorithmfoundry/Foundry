@@ -15,6 +15,7 @@
 package gov.sandia.cognition.text;
 
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 
 /**
  * An abstract implementation of the {@code OccurrenceInText} interface. It
@@ -81,10 +82,7 @@ public abstract class AbstractOccurrenceInText<DataType>
     public void setStart(
         final int start)
     {
-        if (start < 0)
-        {
-            throw new IllegalArgumentException("start must be non-negative");
-        }
+        ArgumentChecker.assertIsNonNegative("start", start);
 
         this.start = start;
     }
@@ -103,10 +101,7 @@ public abstract class AbstractOccurrenceInText<DataType>
     public void setLength(
         final int length)
     {
-        if (length < 0)
-        {
-            throw new IllegalArgumentException("length must be non-negative");
-        }
+        ArgumentChecker.assertIsNonNegative("length", length);
 
         this.length = length;
     }

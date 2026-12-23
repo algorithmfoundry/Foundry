@@ -25,6 +25,7 @@ import gov.sandia.cognition.statistics.ClosedFormComputableDiscreteDistribution;
 import gov.sandia.cognition.statistics.ProbabilityMassFunction;
 import gov.sandia.cognition.statistics.ProbabilityMassFunctionUtil;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedHashSet;
@@ -267,11 +268,7 @@ public class ChineseRestaurantProcess
     public void setNumCustomers(
         final int numCustomers)
     {
-        if( numCustomers <= 0 )
-        {
-            throw new IllegalArgumentException(
-                "numCustomers must be > 0" );
-        }
+        ArgumentChecker.assertIsPositive("numCustomers", numCustomers);
         this.numCustomers = numCustomers;
     }
 
