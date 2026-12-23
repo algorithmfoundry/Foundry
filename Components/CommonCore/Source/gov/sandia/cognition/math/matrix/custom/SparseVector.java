@@ -23,6 +23,7 @@ import java.util.Arrays;
 import java.util.ConcurrentModificationException;
 import java.util.Iterator;
 import java.util.Map;
+import java.util.NoSuchElementException;
 import java.util.TreeMap;
 
 /**
@@ -1063,7 +1064,12 @@ public class SparseVector
         @Override
         public VectorEntry next()
         {
-            this.assertNoModification();
+            // This also checks for modifications.
+            if (!this.hasNext())
+            {
+                throw new NoSuchElementException("No elements remaining.");
+            }
+
             final VectorEntry result = new Entry(this.offset);
             this.offset++;
             return result;

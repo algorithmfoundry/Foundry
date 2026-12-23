@@ -29,6 +29,7 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.text.DecimalFormat;
 import java.util.Iterator;
+import java.util.NoSuchElementException;
 
 import org.junit.Test;
 
@@ -5914,6 +5915,53 @@ public class MatrixCorrectnessTest
             assertFalse(matrix.iterator().hasNext());
             assertEquals(0, matrix.getEntryCount());
         }
+    }
+
+    /**
+     * Tests that the next method of sparse matrix iterators throws an
+     * exception when there are no entries left.
+     */
+    @Test
+    public void testSparseIteratorNextPastEnd()
+    {
+        // The last row is empty.
+        final SparseMatrix matrix = new SparseMatrix(3, 2);
+        matrix.setElement(0, 1, 4.0);
+        matrix.setElement(1, 0, 5.0);
+        final Iterator<MatrixEntry> iterator = matrix.iterator();
+        assertEquals(4.0, iterator.next().getValue(), 0.0);
+        assertEquals(5.0, iterator.next().getValue(), 0.0);
+        assertNextThrows(iterator);
+        // It keeps throwing the exception.
+        assertNextThrows(iterator);
+
+        // Start at the empty row.
+        assertNextThrows(matrix.getNonZeroValueIterator(2));
+
+        // There are no entries or no rows.
+        assertNextThrows(new SparseMatrix(3, 2).iterator());
+        assertNextThrows(new SparseMatrix(0, 3).iterator());
+    }
+
+    /**
+     * Asserts that an iterator has no entries left and that its next method
+     * throws a NoSuchElementException.
+     *
+     * @param iterator The iterator to check.
+     */
+    private static void assertNextThrows(
+        final Iterator<MatrixEntry> iterator)
+    {
+        assertFalse(iterator.hasNext());
+        try
+        {
+            iterator.next();
+        }
+        catch (NoSuchElementException e)
+        {
+            return;
+        }
+        fail("Expected NoSuchElementException");
     }
 
 }

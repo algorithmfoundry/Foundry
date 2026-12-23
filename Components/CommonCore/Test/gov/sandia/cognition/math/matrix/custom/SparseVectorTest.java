@@ -10,7 +10,10 @@ package gov.sandia.cognition.math.matrix.custom;
 
 import gov.sandia.cognition.math.matrix.custom.SparseVector;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.math.matrix.VectorEntry;
 import gov.sandia.cognition.math.matrix.VectorTestHarness;
+import java.util.Iterator;
+import java.util.NoSuchElementException;
 
 /**
  * Unit tests for class {@link SparseVector}.
@@ -146,6 +149,46 @@ public class SparseVectorTest
         result = v2.dotTimes(v1);
         assertEquals(expected, result);
         assertEquals(2, result.getEntryCount());
+    }
+
+    /**
+     * Test of iterator method, of class SparseVector, when there are no
+     * entries left.
+     */
+    public void testIteratorNextPastEnd()
+    {
+        final SparseVector v = new SparseVector(3);
+        v.set(1, 5.0);
+        final Iterator<VectorEntry> iterator = v.iterator();
+        assertEquals(5.0, iterator.next().getValue());
+        assertNextThrows(iterator);
+        // It keeps throwing the exception.
+        assertNextThrows(iterator);
+
+        // There are no entries or no dimensions.
+        assertNextThrows(new SparseVector(3).iterator());
+        assertNextThrows(new SparseVector(0).iterator());
+    }
+
+    /**
+     * Asserts that an iterator has no entries left and that its next method
+     * throws a NoSuchElementException.
+     *
+     * @param iterator The iterator to check.
+     */
+    private static void assertNextThrows(
+        final Iterator<VectorEntry> iterator)
+    {
+        assertFalse(iterator.hasNext());
+        try
+        {
+            iterator.next();
+        }
+        catch (NoSuchElementException e)
+        {
+            return;
+        }
+        fail("Expected NoSuchElementException");
     }
 
 }
