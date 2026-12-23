@@ -28,6 +28,7 @@ Changes since last release:
     * Fixed equals in the conjugate gradient matrix solvers comparing the search direction with the solution.
     * Fixed ProbabilityMassFunctionUtil.computeCumulativeValue summing past the support and hanging at Integer.MAX_VALUE.
     * Fixed AdaptiveRejectionSampling envelopes throwing outside the support; they now give zero density there.
+    * Fixed HolmCorrection not accepting all remaining hypotheses after the first accepted one.
   * Text:
     * Fixed ParallelLatentDirichletAllocationVectorGibbsSampler failing on counts that are not integers.
 
