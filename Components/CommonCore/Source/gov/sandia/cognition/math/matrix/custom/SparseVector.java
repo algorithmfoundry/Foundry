@@ -482,7 +482,9 @@ public class SparseVector
 
         int outidx = 0;
         int otheridx = 0;
-        for (int i = 0; i < values.length; ++i)
+        // Stop after the last shared index. Before that, both vectors still have
+        // a shared index to reach, so neither position can run off the end.
+        for (int i = 0; outidx < nnz; ++i)
         {
             while (other.indices[otheridx] < indices[i])
             {
