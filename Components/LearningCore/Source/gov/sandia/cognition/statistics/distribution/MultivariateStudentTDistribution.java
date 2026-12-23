@@ -382,7 +382,7 @@ public class MultivariateStudentTDistribution
             logSum -= MathUtil.logGammaFunction( this.degreesOfFreedom/2.0 );
             logSum += 0.5 * logDet;
             logSum -= (dim/2.0)*Math.log(Math.PI*this.degreesOfFreedom);
-            logSum -= d2pv2*Math.log( 1.0 + z2/this.degreesOfFreedom );
+            logSum -= d2pv2*MathUtil.log1Plus(z2/this.degreesOfFreedom);
             return logSum;
         }
 

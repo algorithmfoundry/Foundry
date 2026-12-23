@@ -17,6 +17,7 @@ package gov.sandia.cognition.statistics.distribution;
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.collection.IntegerSpan;
+import gov.sandia.cognition.math.MathUtil;
 import gov.sandia.cognition.math.ProbabilityUtil;
 import gov.sandia.cognition.math.UnivariateStatisticsUtil;
 import gov.sandia.cognition.math.matrix.Vector;
@@ -141,7 +142,7 @@ public class GeometricDistribution
     public int sampleAsInt(
         final Random random)
     {
-        final double denom = Math.log(1.0 - this.p);
+        final double denom = MathUtil.log1Plus(-this.p);
         final double lnu = Math.log(random.nextDouble());
         return (int) Math.floor(lnu / denom);
     }
@@ -152,7 +153,7 @@ public class GeometricDistribution
         final int sampleCount,
         final Collection<? super Number> output)
     {
-        final double denom = Math.log(1.0 - this.p);
+        final double denom = MathUtil.log1Plus(-this.p);
         for (int n = 0; n < sampleCount; n++)
         {
             final double lnu = Math.log(random.nextDouble());
@@ -271,7 +272,8 @@ public class GeometricDistribution
             {
                 return Math.log(0.0);
             }
-            return k * Math.log( 1.0-this.p ) + Math.log( this.p );
+            return k == 0 ? Math.log(this.p)
+                : k * MathUtil.log1Plus(-this.p) + Math.log(this.p);
         }
 
         @Override

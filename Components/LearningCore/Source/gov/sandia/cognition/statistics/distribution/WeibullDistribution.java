@@ -397,7 +397,7 @@ public class WeibullDistribution
             }
             else
             {
-                return 1.0 - Math.exp( -Math.pow( input/this.scale, this.shape ) );
+                return -MathUtil.expMinus1Plus(-Math.pow(input / this.scale, this.shape));
             }
         }
 

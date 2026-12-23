@@ -17,6 +17,7 @@ package gov.sandia.cognition.statistics.distribution;
 import gov.sandia.cognition.collection.IntegerSpan;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.statistics.ClosedFormIntegerDistributionTestHarness;
+import java.util.Random;
 
 /**
  * Unit tests for YuleSimonDistributionTest.
@@ -185,6 +186,15 @@ public class YuleSimonDistributionTest
         NUM_SAMPLES = 10000;
         super.testDistributionGetVariance();
         NUM_SAMPLES = temp;
+    }
+
+    /** Adding one to a large geometric sample must not wrap the result. */
+    public void testLargeSample()
+    {
+        final YuleSimonDistribution distribution =
+            new YuleSimonDistribution(0.014);
+        assertEquals(Integer.MAX_VALUE,
+            distribution.sampleAsInt(new Random(1)));
     }
 
 }
