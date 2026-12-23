@@ -197,8 +197,8 @@ public class ReceiverOperatingCharacteristic
     /**
      * Creates an ROC curve based on the scored data with target information
      * @param data 
-     * Collection of estimate-score/target pairs.  The second element in the
-     * Pair is an estimated score, the first is a flag to determine which
+     * Collection of estimate-score/target pairs.  The first element in the
+     * pair is an estimated score, the second is a flag to determine which
      * group the score belongs to.  For example
      * {@code {<1.0,true>, <0.9,false>}} means that data1=1.0 and data2=0.9
      * and so forth.  This is useful for computing
