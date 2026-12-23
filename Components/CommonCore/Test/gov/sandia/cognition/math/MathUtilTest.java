@@ -77,6 +77,43 @@ public class MathUtilTest
     }
 
     /**
+     * Test of log method for arrays, of class MathUtil.
+     */
+    public void testLogArray()
+    {
+        assertEquals(0, MathUtil.log(new double[0]).length);
+
+        double[] values = {1.0, Math.E, 0.25, 0.0, -1.0,
+            Double.POSITIVE_INFINITY, Double.NaN};
+        double[] valuesCopy = values.clone();
+        double[] expected = {0.0, 1.0, -2.0 * Math.log(2.0),
+            Double.NEGATIVE_INFINITY, Double.NaN, Double.POSITIVE_INFINITY,
+            Double.NaN};
+        double[] result = MathUtil.log(values);
+        assertEquals(expected.length, result.length);
+        for (int i = 0; i < expected.length; i++)
+        {
+            assertEquals(expected[i], result[i], 1e-15);
+        }
+        assertTrue(Arrays.equals(valuesCopy, values));
+    }
+
+    /**
+     * Test of logEquals method, of class MathUtil.
+     */
+    public void testLogEquals()
+    {
+        MathUtil.logEquals(new double[0]);
+
+        double[] values = {1.0, 0.25, 0.0, -1.0};
+        double[] expected = MathUtil.log(values);
+        MathUtil.logEquals(values);
+        assertTrue(Arrays.equals(expected, values));
+        assertEquals(0.0, values[0]);
+        assertEquals(Double.NEGATIVE_INFINITY, values[2]);
+    }
+
+    /**
      * Test of binomialCoefficient method, of class BinomialDistribution.
      */
     public void testBinomialCoefficient()

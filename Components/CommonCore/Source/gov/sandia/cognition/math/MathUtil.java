@@ -43,6 +43,42 @@ public class MathUtil
     }
     
     /**
+     * Computes the natural logarithm of each of the given values and returns
+     * them in a new array. See {@link #logEquals(double[])}.
+     *
+     * @param   values
+     *      The values. They are not modified.
+     * @return
+     *      A new array of the same length with the log of each value.
+     * @since   4.1.0
+     */
+    public static double[] log(
+        final double[] values)
+    {
+        final double[] result = values.clone();
+        logEquals(result);
+        return result;
+    }
+
+    /**
+     * Computes the natural logarithm of each of the given values in-place. As
+     * in {@link Math#log(double)}, the log of zero is negative infinity and the
+     * log of a negative value is NaN.
+     *
+     * @param   values
+     *      The values. The log of each value is written over it.
+     * @since   4.1.0
+     */
+    public static void logEquals(
+        final double[] values)
+    {
+        for (int i = 0; i < values.length; i++)
+        {
+            values[i] = Math.log(values[i]);
+        }
+    }
+
+    /**
      * Returns the base-2 logarithm of the given value. It is computed as
      * log(x) / log(2).
      *
