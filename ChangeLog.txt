@@ -9,6 +9,7 @@ Changes since last release:
     * Fixed DefaultKeyValuePair.equals for null keys and values.
     * FiniteCapacityBuffer.addFirst/addLast now return void (Java 21).
     * Added ArgumentChecker.assertSameSize for paired collections.
+    * Added ArgumentChecker.assertIsInRangeExclusive for vectors.
     * Added Evaluator.evaluateAll for evaluating collections in order.
     * Upgraded XStream to 1.4.21. XML reading now allows only Foundry, MTJ and standard Java types by default.
     * On Java 17 and later, XStream needs --add-opens for java.base/java.util and java.base/java.lang.
