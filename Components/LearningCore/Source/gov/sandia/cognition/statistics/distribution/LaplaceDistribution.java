@@ -16,6 +16,7 @@ package gov.sandia.cognition.statistics.distribution;
 
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
+import gov.sandia.cognition.math.MathUtil;
 import gov.sandia.cognition.math.NumberAverager;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
@@ -309,7 +310,9 @@ public class LaplaceDistribution
                 return 1.0;
             }
             double delta = input - this.mean;
-            return 0.5 * (1.0 + Math.signum(delta)*(1.0-Math.exp(-Math.abs(delta)/this.scale)));
+            return delta < 0.0
+                ? 0.5 * Math.exp(delta / this.scale)
+                : 1.0 - 0.5 * Math.exp(-delta / this.scale);
         }
 
         /**
@@ -353,7 +356,7 @@ public class LaplaceDistribution
             {
                 double delta = p - 0.5;
                 return laplace.mean -
-                    laplace.scale*Math.signum(delta)*Math.log(1.0-2.0*Math.abs(delta));
+                    laplace.scale*Math.signum(delta)*MathUtil.log1Plus(-2.0 * Math.abs(delta));
             }
         }
 

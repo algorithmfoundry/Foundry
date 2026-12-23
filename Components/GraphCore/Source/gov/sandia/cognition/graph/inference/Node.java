@@ -14,9 +14,9 @@
 
 package gov.sandia.cognition.graph.inference;
 
+import gov.sandia.cognition.math.MathUtil;
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.Iterator;
 import java.util.List;
 
 /**
@@ -206,27 +206,13 @@ class Node<LabelType>
      */
     public void computeBeliefsForSumProductAlgorithm(EnergyFunction<LabelType> f)
     {
-        double max = -Double.MAX_VALUE;
-        Iterator<LabelType> iter = labels.iterator();
-        for (int i = 0; i < labels.size(); ++i)
+        int i = 0;
+        for (LabelType label : labels)
         {
-            LabelType label = iter.next();
-            double belief = -f.getUnaryCost(id, label) + getLogMessageSum(i);
-            beliefs[i] = belief;
-            max = Math.max(belief, max);
+            beliefs[i] = -f.getUnaryCost(id, label) + getLogMessageSum(i);
+            ++i;
         }
-
-        double total = 0;
-        for (int i = 0; i < labels.size(); ++i)
-        {
-            beliefs[i] = Math.exp(beliefs[i] - max);
-            total += beliefs[i];
-        }
-        // Normalize.
-        for (int label = 0; label < labels.size(); label++)
-        {
-            beliefs[label] /= total;
-        }
+        MathUtil.softmaxEquals(beliefs);
     }
 
     /**

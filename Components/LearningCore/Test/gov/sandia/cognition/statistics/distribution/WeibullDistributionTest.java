@@ -222,4 +222,10 @@ public class WeibullDistributionTest
         assertEquals( 0.0, cdf.evaluate(-1.0) );   
     }
 
+    /** Checks accuracy at the edge of the distribution. */
+    public void testTailAccuracy()
+    {
+        assertEquals(1e-20,
+            new WeibullDistribution.CDF(1.0, 1.0).evaluate(1e-20), 1e-35);
+    }
 }

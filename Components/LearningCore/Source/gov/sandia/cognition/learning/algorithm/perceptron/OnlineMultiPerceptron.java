@@ -432,7 +432,7 @@ public class OnlineMultiPerceptron<CategoryType>
                     final LinearBinaryCategorizer prototype =
                         target.getPrototypes().get(category.getValue());
                     final double errorWeight = category.getWeight() / differenceSum;
-                    prototype.getWeights().minusEquals(input.scale(errorWeight));
+                    prototype.getWeights().scaledMinusEquals(errorWeight, input);
                     prototype.setBias(prototype.getBias() - errorWeight);
                 }
             }

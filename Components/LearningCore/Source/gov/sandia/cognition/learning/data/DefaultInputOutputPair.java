@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.learning.data;
 
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.Pair;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -178,13 +179,8 @@ public class DefaultInputOutputPair<InputType, OutputType>
         final Collection<InputType> inputs,
         final Collection<OutputType> outputs)
     {
+        ArgumentChecker.assertSameSize("inputs", inputs, "outputs", outputs);
         final int count = inputs.size();
-        if (count != outputs.size())
-        {
-            throw new IllegalArgumentException(
-                "The inputs and outputs collections must be the same size ("
-                    + inputs.size() + " != " + outputs.size() + ")");
-        }
 
         final ArrayList<DefaultInputOutputPair<InputType, OutputType>> result =
             new ArrayList<DefaultInputOutputPair<InputType, OutputType>>(count);

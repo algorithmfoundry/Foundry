@@ -2391,4 +2391,23 @@ abstract public class MatrixTestHarness
         }
     }
 
+    /** Checks both rectangular orientations and empty diagonals. */
+    public void testIncrementDiagonal()
+    {
+        this.createMatrix(0, 3).incrementDiagonal(1.0);
+        this.createMatrix(3, 0).incrementDiagonal(1.0);
+        for (int rows = 2; rows <= 3; rows++)
+        {
+            final Matrix matrix = this.createMatrix(rows, 5 - rows);
+            matrix.setElement(0, 0, 3.0);
+            matrix.setElement(0, 1, 4.0);
+            final int entries = matrix.getEntryCount();
+            matrix.incrementDiagonal(0.0);
+            assertEquals(entries, matrix.getEntryCount());
+            matrix.incrementDiagonal(-3.0);
+            assertEquals(0.0, matrix.getElement(0, 0), 0.0);
+            assertEquals(-3.0, matrix.getElement(1, 1), 0.0);
+            assertEquals(4.0, matrix.getElement(0, 1), 0.0);
+        }
+    }
 }

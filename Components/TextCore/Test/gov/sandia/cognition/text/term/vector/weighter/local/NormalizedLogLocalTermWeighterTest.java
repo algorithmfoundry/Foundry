@@ -85,4 +85,14 @@ public class NormalizedLogLocalTermWeighterTest
         assertEquals(inputClone, input);
     }
 
+    /** A positive count smaller than the spacing at one must survive. */
+    @Test
+    public void testSmallCount()
+    {
+        final Vector counts = VectorFactory.getDefault().copyValues(1e-20);
+        final Vector weights =
+            new NormalizedLogLocalTermWeighter().computeLocalWeights(counts);
+        assertEquals(1.0, weights.getElement(0), 1e-15);
+    }
+
 }

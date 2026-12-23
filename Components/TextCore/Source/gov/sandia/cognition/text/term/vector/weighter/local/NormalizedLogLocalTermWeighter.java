@@ -16,6 +16,7 @@ package gov.sandia.cognition.text.term.vector.weighter.local;
 
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
+import gov.sandia.cognition.math.MathUtil;
 import gov.sandia.cognition.math.matrix.SparseVectorFactory;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
@@ -74,7 +75,7 @@ public class NormalizedLogLocalTermWeighter
         if (dimensionality != 0)
         {
             final double average = counts.norm1() / dimensionality;
-            final double divisor = Math.log(1.0 + average);
+            final double divisor = MathUtil.log1Plus(average);
             result.scaleEquals(1.0 / divisor);
         }
 

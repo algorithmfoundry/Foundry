@@ -354,7 +354,7 @@ public class NegativeBinomialDistribution
                 logSum += MathUtil.logGammaFunction(k+this.r);
                 logSum -= MathUtil.logFactorial(k);
                 logSum -= MathUtil.logGammaFunction(this.r);
-                logSum += this.r * Math.log(1.0-this.p);
+                logSum += this.r * MathUtil.log1Plus(-this.p);
                 logSum += k * Math.log(this.p);
                 return logSum;
             }

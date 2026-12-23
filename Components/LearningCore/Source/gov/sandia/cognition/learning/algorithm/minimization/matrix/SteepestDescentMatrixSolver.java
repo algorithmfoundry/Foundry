@@ -152,14 +152,14 @@ final public class SteepestDescentMatrixSolver
     {
         Vector q = A.evaluate(residual);
         double alpha = delta / (residual.dotProduct(q));
-        x.plusEquals(residual.scale(alpha));
+        x.scaledPlusEquals(alpha, residual);
         if (((iterationCounter + 1) % 50) == 0)
         {
             residual = rhs.minus(A.evaluate(x));
         }
         else
         {
-            residual = residual.minus(q.scale(alpha));
+            residual = residual.scaledMinus(alpha, q);
         }
         delta = residual.dotProduct(residual);
 

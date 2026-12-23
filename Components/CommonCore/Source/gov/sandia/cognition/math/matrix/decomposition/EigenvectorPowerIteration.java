@@ -265,7 +265,7 @@ public class EigenvectorPowerIteration
             final Vector vPrevious = v;
             v = A.times( v );
             v.unitVectorEquals();
-            normChange = v.minus( vPrevious ).norm2();
+            normChange = v.euclideanDistance(vPrevious);
             iteration++;
 
             if ((normChange <= stoppingThreshold) || (iteration >= maxIterations))
@@ -305,7 +305,7 @@ public class EigenvectorPowerIteration
         if (lambda != 0.0)
         {
             Vector vunithat = vlambda.scale( 1.0 / lambda );
-            double dp = vunithat.minus( vunit ).norm2();
+            double dp = vunithat.euclideanDistance(vunit);
             double dn = vunithat.plus( vunit ).norm2();
             if (dn < dp)
             {

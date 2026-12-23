@@ -19,6 +19,7 @@ import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.collection.CollectionUtil;
 import gov.sandia.cognition.learning.algorithm.AbstractAnytimeBatchLearner;
+import gov.sandia.cognition.math.MathUtil;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.statistics.DistributionEstimator;
@@ -743,21 +744,13 @@ public class ScalarMixtureDensityModel
                     value, 0.0 ) );
 
                 double[] assignment = new double[ K ];
-                double sum = 0.0;
                 for( int k = 0; k < K; k++ )
                 {
-                    double delta = value - x[k];
-                    final double ak = Math.exp( -Math.abs(delta) );
-                    assignment[k] = ak;
-                    sum += ak;
+                    assignment[k] = -Math.abs( value - x[k] );
                 }
-                if( sum <= 0.0 )
-                {
-                    sum = 1.0;
-                }
+                MathUtil.softmaxEquals( assignment );
                 for( int k = 0; k < K; k++ )
                 {
-                    assignment[k] /= sum;
                     this.distributionPrior[k] += assignment[k];
                 }
 
