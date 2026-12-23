@@ -15,6 +15,7 @@
 package gov.sandia.cognition.math.matrix;
 
 import gov.sandia.cognition.math.AbstractRing;
+import gov.sandia.cognition.math.MathUtil;
 import gov.sandia.cognition.math.RingAccumulator;
 import java.util.AbstractList;
 import java.util.List;
@@ -80,8 +81,9 @@ public abstract class AbstractMatrix
         {
             for( int j = 0; j < N; j++ )
             {
-                double difference = this.getElement(i,j) - other.getElement(i,j);
-                if( Math.abs(difference) > effectiveZero )
+                // Use a NaN-safe comparison.
+                if (!MathUtil.equals(this.getElement(i, j),
+                    other.getElement(i, j), effectiveZero))
                 {
                     return false;
                 }

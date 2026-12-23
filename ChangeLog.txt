@@ -20,6 +20,7 @@ Changes since last release:
     * Added ArrayUtil.countNonZeros, gallopingSearch and createRange.
     * Added VectorIntersectionIterator and VectorUtil.nextNonZeroOrNull.
     * Fixed MutableInteger and MutableLong scaledPlusEquals and scaledMinusEquals not matching scaledPlus and scaledMinus.
+    * Fixed Vector and Matrix equals treating NaN as equal to other values (#79).
   * Learning:
     * Added DatasetUtil.transformInputs, transformOutputs, transformInputsAndOutputs and weighted versions.
     * Added DatasetUtil.createTargetEstimatePairs for model predictions.

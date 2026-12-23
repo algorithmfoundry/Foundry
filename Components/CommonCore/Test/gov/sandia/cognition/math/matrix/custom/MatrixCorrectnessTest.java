@@ -18,6 +18,7 @@ import gov.sandia.cognition.math.matrix.DimensionalityMismatchException;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixEntry;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.math.matrix.mtj.DenseMatrixFactoryMTJ;
 import gov.sandia.cognition.testutil.AssertUtil;
 import gov.sandia.cognition.testutil.MatrixUtil;
 import java.io.File;
@@ -5735,6 +5736,37 @@ public class MatrixCorrectnessTest
         {
         }
 
+    }
+
+    /**
+     * Tests that a matrix with a NaN equals only one with the same NaN, for
+     * each pair of matrix types.
+     */
+    @Test
+    public void testEqualsWithNaN()
+    {
+        final Matrix[] matrices =
+        {
+            CustomDenseMatrixFactory.INSTANCE.createMatrix(2, 2),
+            CustomSparseMatrixFactory.INSTANCE.createMatrix(2, 2),
+            CustomDiagonalMatrixFactory.INSTANCE.createMatrix(2, 2),
+            DenseMatrixFactoryMTJ.INSTANCE.createMatrix(2, 2)
+        };
+        for (final Matrix first : matrices)
+        {
+            final Matrix firstNaN = first.clone();
+            firstNaN.setElement(1, 1, Double.NaN);
+            for (final Matrix second : matrices)
+            {
+                final Matrix secondNaN = second.clone();
+                secondNaN.setElement(1, 1, Double.NaN);
+                assertTrue(first.equals(second));
+                assertFalse(firstNaN.equals(second));
+                assertFalse(first.equals(secondNaN));
+                assertFalse(first.equals(secondNaN, 10.0));
+                assertTrue(firstNaN.equals(secondNaN));
+            }
+        }
     }
 
 }
