@@ -76,6 +76,7 @@ public class SamplingImportanceResamplingParticleFilterTest
         SamplingImportanceResamplingParticleFilter<Double,GammaDistribution.PDF> particleFilter =
             new SamplingImportanceResamplingParticleFilter<Double, GammaDistribution.PDF>();
         assertNotNull( particleFilter );
+        assertEquals( 0.5, particleFilter.getParticlePctThreadhold() );
     }
 
     /**
@@ -100,6 +101,100 @@ public class SamplingImportanceResamplingParticleFilterTest
         assertEquals( particleFilter.getParticlePctThreadhold(), clone.getParticlePctThreadhold() );
         assertEquals( particleFilter.getNumParticles(), clone.getNumParticles() );
 
+    }
+
+    /**
+     * Tests that an observation that is very unlikely for every particle does
+     * not lose all of the particles.
+     */
+    public void testUpdateUnlikelyObservation()
+    {
+        for( double threshold : new double[] { 0.0, 0.5 } )
+        {
+            SamplingImportanceResamplingParticleFilter<Double,Double> instance =
+                this.createInstance();
+            instance.setParticlePctThreadhold( threshold );
+            DataDistribution<Double> particles =
+                instance.createInitialLearnedObject();
+            instance.update( particles, 1000.0 );
+            assertFalse( particles.isEmpty() );
+            assertEquals( 1.0, particles.getTotal(), TOLERANCE );
+        }
+    }
+
+    /**
+     * Tests that updating without any particles fails.
+     */
+    public void testUpdateEmptyParticles()
+    {
+        boolean exceptionThrown = false;
+        try
+        {
+            this.createInstance().update(
+                new DefaultDataDistribution<Double>(), 1.0 );
+        }
+        catch( IllegalArgumentException e )
+        {
+            exceptionThrown = true;
+        }
+        finally
+        {
+            assertTrue( exceptionThrown );
+        }
+    }
+
+    /**
+     * Tests the filter against the exact posterior of a Gaussian random walk
+     * from a Kalman filter.
+     */
+    public void testMatchesKalmanFilter()
+    {
+        // Resampling before some updates and before nearly every one.
+        for( double threshold : new double[] { 0.5, 1.0 } )
+        {
+            SamplingImportanceResamplingParticleFilter<Double,Double> instance =
+                this.createInstance();
+            instance.setNumParticles( 2000 );
+            instance.setParticlePctThreadhold( threshold );
+            DataDistribution<Double> particles =
+                instance.createInitialLearnedObject();
+
+            // GaussianUpdater starts at N(0, 1) and moves by N(0, 1).
+            final double observationVariance = 2.0;
+            double state = RANDOM.nextGaussian();
+            double exactMean = 0.0;
+            double exactVariance = 1.0;
+            double squaredError = 0.0;
+            double varianceRatio = 0.0;
+            final int numSteps = 100;
+            for( int n = 0; n < numSteps; n++ )
+            {
+                state += RANDOM.nextGaussian();
+                final double observation = state +
+                    Math.sqrt( observationVariance ) * RANDOM.nextGaussian();
+                exactVariance += 1.0;
+                final double gain =
+                    exactVariance / (exactVariance + observationVariance);
+                exactMean += gain * (observation - exactMean);
+                exactVariance *= 1.0 - gain;
+
+                instance.update( particles, observation );
+                assertEquals( 1.0, particles.getTotal(), TOLERANCE );
+                double mean = 0.0;
+                double secondMoment = 0.0;
+                for( Double particle : particles.getDomain() )
+                {
+                    final double weight = particles.get( particle );
+                    mean += weight * particle;
+                    secondMoment += weight * particle * particle;
+                }
+                final double error = mean - exactMean;
+                squaredError += error * error;
+                varianceRatio += (secondMoment - mean * mean) / exactVariance;
+            }
+            assertEquals( 0.0, Math.sqrt( squaredError / numSteps ), 0.06 );
+            assertEquals( 1.0, varianceRatio / numSteps, 0.03 );
+        }
     }
 
     /**

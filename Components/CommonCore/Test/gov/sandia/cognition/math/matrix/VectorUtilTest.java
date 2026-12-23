@@ -14,11 +14,14 @@
 
 package gov.sandia.cognition.math.matrix;
 
+import gov.sandia.cognition.math.matrix.custom.CustomDenseVectorFactory;
+import gov.sandia.cognition.math.matrix.custom.CustomSparseVectorFactory;
 import gov.sandia.cognition.math.matrix.mtj.DenseVectorFactoryMTJ;
 import gov.sandia.cognition.math.matrix.mtj.SparseVectorFactoryMTJ;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
 import java.util.Iterator;
+import java.util.Random;
 import junit.framework.TestCase;
 
 /**
@@ -30,6 +33,10 @@ import junit.framework.TestCase;
 public class VectorUtilTest
     extends TestCase
 {
+
+    /** The random number generator for the tests. */
+    protected Random random = new Random(3334);
+
     /**
      * Creates a new test.
      *
@@ -85,6 +92,253 @@ public class VectorUtilTest
     }
 
     /**
+     * Test of divideBySum method, of class VectorUtil.
+     */
+    public void testDivideBySum()
+    {
+        Vector input = new Vector2();
+        Vector inputCopy = input.clone();
+        Vector result = VectorUtil.divideBySum(input);
+        assertEquals(input, result);
+        assertNotSame(input, result);
+        assertEquals(inputCopy, input);
+
+        input = new Vector2(1.0, 0.0);
+        inputCopy = input.clone();
+        result = VectorUtil.divideBySum(input);
+        assertEquals(input, result);
+        assertNotSame(input, result);
+        assertEquals(inputCopy, input);
+
+        input = new Vector3(1.0, 3.0, 0.0);
+        inputCopy = input.clone();
+        result = VectorUtil.divideBySum(input);
+        assertEquals(new Vector3(0.25, 0.75, 0.0), result);
+        assertNotSame(input, result);
+        assertEquals(inputCopy, input);
+
+        // Negative values divide by the sum, not the 1-norm.
+        input = new Vector3(-1.0, 3.0, 0.0);
+        inputCopy = input.clone();
+        result = VectorUtil.divideBySum(input);
+        assertEquals(new Vector3(-0.5, 1.5, 0.0), result);
+        assertNotSame(input, result);
+        assertEquals(inputCopy, input);
+
+        // Values that cancel to a zero sum are not modified.
+        input = new Vector2(1.0, -1.0);
+        inputCopy = input.clone();
+        result = VectorUtil.divideBySum(input);
+        assertEquals(input, result);
+        assertNotSame(input, result);
+        assertEquals(inputCopy, input);
+
+        // Sparse vectors stay sparse.
+        input = SparseVectorFactoryMTJ.INSTANCE.createVector(10);
+        input.setElement(2, 1.0);
+        input.setElement(7, 3.0);
+        inputCopy = input.clone();
+        result = VectorUtil.divideBySum(input);
+        assertEquals(2, result.getEntryCount());
+        assertEquals(0.25, result.get(2), 0.0);
+        assertEquals(0.75, result.get(7), 0.0);
+        assertEquals(inputCopy, input);
+    }
+
+    /**
+     * Test of divideBySumEquals method, of class VectorUtil.
+     */
+    public void testDivideBySumEquals()
+    {
+        Vector input = new Vector2();
+        Vector expected = input.clone();
+        VectorUtil.divideBySumEquals(input);
+        assertEquals(expected, input);
+
+        input = new Vector2(1.0, 0.0);
+        expected = input.clone();
+        VectorUtil.divideBySumEquals(input);
+        assertEquals(expected, input);
+
+        input = new Vector3(1.0, 3.0, 0.0);
+        expected = new Vector3(0.25, 0.75, 0.0);
+        VectorUtil.divideBySumEquals(input);
+        assertEquals(expected, input);
+
+        // Negative values divide by the sum, not the 1-norm.
+        input = new Vector3(-1.0, 3.0, 0.0);
+        expected = new Vector3(-0.5, 1.5, 0.0);
+        VectorUtil.divideBySumEquals(input);
+        assertEquals(expected, input);
+
+        // Values that cancel to a zero sum are not modified.
+        input = new Vector2(1.0, -1.0);
+        expected = input.clone();
+        VectorUtil.divideBySumEquals(input);
+        assertEquals(expected, input);
+
+        // Sparse vectors stay sparse.
+        input = SparseVectorFactoryMTJ.INSTANCE.createVector(10);
+        input.setElement(2, 1.0);
+        input.setElement(7, 3.0);
+        VectorUtil.divideBySumEquals(input);
+        assertEquals(2, input.getEntryCount());
+        assertEquals(0.25, input.get(2), 0.0);
+        assertEquals(0.75, input.get(7), 0.0);
+    }
+
+    /**
+     * Test of softmax method, of class VectorUtil.
+     */
+    public void testSoftmax()
+    {
+        VectorFactory<?> vf = VectorFactory.getDenseDefault();
+        assertEquals(vf.copyValues(0.5, 0.5),
+            VectorUtil.softmax(vf.copyValues(0.0, 0.0)));
+        assertEquals(vf.copyValues(1.0, 0.0, 0.0),
+            VectorUtil.softmax(vf.copyValues(10000.0, 0.0, 1.0)));
+        assertEquals(vf.copyValues(0.0, 1.0, 0.0),
+            VectorUtil.softmax(vf.copyValues(-10000.0, 1.0, -1000000.0)));
+
+        double x = random.nextGaussian();
+        double y0 = 1.0 / (1.0 + Math.exp(-x));
+        double y1 = 1.0 - y0;
+        assertTrue(vf.copyValues(y0, y1).equals(
+            VectorUtil.softmax(vf.copyValues(x, 0)), 1e-10));
+
+        Vector input = vf.createUniformRandom(10, random);
+        Vector inputCopy = input.clone();
+        Vector result = VectorUtil.softmax(input);
+        assertNotSame(input, result);
+        assertEquals(inputCopy, input);
+        assertEquals(1.0, result.norm1(), 1e-10);
+        assertEquals(1.0, result.sum(), 1e-10);
+
+        // Matches the definition, e^x_i / sum_j e^x_j.
+        Vector expected = input.clone();
+        double sum = 0.0;
+        for (int i = 0; i < expected.getDimensionality(); i++)
+        {
+            final double value = Math.exp(expected.get(i));
+            expected.set(i, value);
+            sum += value;
+        }
+        expected.scaleEquals(1.0 / sum);
+        assertTrue(expected.equals(result, 1e-10));
+
+        // Adding a constant to every element does not change the output.
+        Vector shifted = input.clone();
+        shifted.transformEquals((
+            final double value) ->
+        {
+            return value + 1000.0;
+        });
+        assertTrue(result.equals(VectorUtil.softmax(shifted), 1e-10));
+
+        // Single input is always 1.
+        assertEquals(vf.copyValues(1.0),
+            VectorUtil.softmax(vf.copyValues(12.34)));
+
+        // Empty does nothing.
+        assertEquals(vf.copyValues(),
+            VectorUtil.softmax(vf.copyValues()));
+
+        // Negative infinity gives zero.
+        assertEquals(vf.copyValues(0.0, 1.0, 0.0), VectorUtil.softmax(
+            vf.copyValues(Double.NEGATIVE_INFINITY, 2.0,
+                Double.NEGATIVE_INFINITY)));
+
+        // NaN, positive infinity or all negative infinity gives NaN.
+        Vector nan = vf.copyValues(Double.NaN, Double.NaN);
+        assertEquals(nan,
+            VectorUtil.softmax(vf.copyValues(Double.NaN, 1.0)));
+        assertEquals(nan,
+            VectorUtil.softmax(vf.copyValues(1.0, Double.NaN)));
+        assertEquals(nan, VectorUtil.softmax(
+            vf.copyValues(Double.POSITIVE_INFINITY, 1.0)));
+        assertEquals(nan, VectorUtil.softmax(
+            vf.copyValues(Double.NEGATIVE_INFINITY,
+                Double.NEGATIVE_INFINITY)));
+
+        // A dense input keeps its type.
+        Vector customDense = CustomDenseVectorFactory.INSTANCE.copyValues(
+            1.0, 2.0, 3.0);
+        result = VectorUtil.softmax(customDense);
+        assertSame(customDense.getClass(), result.getClass());
+        assertTrue(VectorUtil.softmax(vf.copyValues(1.0, 2.0, 3.0))
+            .equals(result, 1e-10));
+    }
+
+    /**
+     * Test of softmax method on sparse vectors, of class VectorUtil.
+     */
+    public void testSoftmaxSparse()
+    {
+        VectorFactory<?> dense = VectorFactory.getDenseDefault();
+        Vector expected = VectorUtil.softmax(
+            dense.copyValues(0.0, -1.0, 0.0, 2.0, 0.0));
+        for (VectorFactory<?> vf : new VectorFactory<?>[] {
+            VectorFactory.getSparseDefault(),
+            CustomSparseVectorFactory.INSTANCE})
+        {
+            // The unstored zeros count as elements.
+            Vector input = vf.createVector(5);
+            input.set(1, -1.0);
+            input.set(3, 2.0);
+            Vector inputCopy = input.clone();
+            Vector result = VectorUtil.softmax(input);
+            assertFalse(result.isSparse());
+            assertTrue(expected.equals(result, 1e-10));
+            assertEquals(inputCopy, input);
+            assertEquals(2, input.getEntryCount());
+
+            // An all-zero sparse vector is uniform.
+            result = VectorUtil.softmax(vf.createVector(4));
+            assertFalse(result.isSparse());
+            assertEquals(dense.copyValues(0.25, 0.25, 0.25, 0.25), result);
+
+            // Negative values with unstored zeros.
+            input = vf.createVector(3);
+            input.set(0, -3.0);
+            assertTrue(VectorUtil.softmax(dense.copyValues(-3.0, 0.0, 0.0))
+                .equals(VectorUtil.softmax(input), 1e-10));
+        }
+    }
+
+    /**
+     * Test of softmaxEquals method, of class VectorUtil.
+     */
+    public void testSoftmaxEquals()
+    {
+        VectorFactory<?> vf = VectorFactory.getDenseDefault();
+
+        Vector input = vf.createUniformRandom(10, random);
+        Vector v = input.clone();
+        VectorUtil.softmaxEquals(v);
+        assertEquals(VectorUtil.softmax(input), v);
+
+        // Empty does nothing.
+        v = vf.copyValues();
+        VectorUtil.softmaxEquals(v);
+        assertEquals(0, v.getDimensionality());
+
+        // A sparse vector stores every element.
+        for (VectorFactory<?> sparse : new VectorFactory<?>[] {
+            VectorFactory.getSparseDefault(),
+            CustomSparseVectorFactory.INSTANCE})
+        {
+            v = sparse.createVector(5);
+            v.set(1, -1.0);
+            v.set(3, 2.0);
+            VectorUtil.softmaxEquals(v);
+            assertTrue(v.isSparse());
+            assertEquals(5, v.getEntryCount());
+            assertTrue(VectorUtil.softmax(
+                vf.copyValues(0.0, -1.0, 0.0, 2.0, 0.0)).equals(v, 1e-10));
+        }
+    }
+
+    /**
      * Test of divideByNorm1 method, of class VectorUtil.
      */
     public void testDivideByNorm1()
@@ -103,10 +357,10 @@ public class VectorUtilTest
         assertNotSame(input, result);
         assertEquals(inputCopy, input);
 
-        input = new Vector3(1.0, 3.0, 0.0);
+        input = new Vector3(1.0, -3.0, 0.0);
         inputCopy = input.clone();
         result = VectorUtil.divideByNorm1(input);
-        assertEquals(new Vector3(0.25, 0.75, 0.0), result);
+        assertEquals(new Vector3(0.25, -0.75, 0.0), result);
         assertNotSame(input, result);
         assertEquals(inputCopy, input);
     }
@@ -126,8 +380,8 @@ public class VectorUtilTest
         VectorUtil.divideByNorm1Equals(input);
         assertEquals(expected, input);
 
-        input = new Vector3(1.0, 3.0, 0.0);
-        expected = new Vector3(0.25, 0.75, 0.0);
+        input = new Vector3(-1.0, 3.0, 0.0);
+        expected = new Vector3(-0.25, 0.75, 0.0);
         VectorUtil.divideByNorm1Equals(input);
         assertEquals(expected, input);
     }

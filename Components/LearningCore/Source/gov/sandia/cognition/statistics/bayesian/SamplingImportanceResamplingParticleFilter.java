@@ -16,14 +16,18 @@ package gov.sandia.cognition.statistics.bayesian;
 
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
+import gov.sandia.cognition.math.MathUtil;
 import gov.sandia.cognition.math.ProbabilityUtil;
 import gov.sandia.cognition.statistics.DataDistribution;
-import gov.sandia.cognition.util.DefaultWeightedValue;
 import java.util.ArrayList;
+import java.util.Collection;
 
 /**
  * An implementation of the standard Sampling Importance Resampling
- * particle filter.
+ * particle filter. Each update moves every particle and multiplies its weight
+ * by the likelihood of the observation. When the weights have become
+ * concentrated on too few particles, the particles are first resampled
+ * according to their weights.
  * @author Kevin R. Dixon
  * @since 3.0
  * @param <ObservationType>
@@ -48,6 +52,13 @@ import java.util.ArrayList;
 public class SamplingImportanceResamplingParticleFilter<ObservationType,ParameterType>
     extends AbstractParticleFilter<ObservationType,ParameterType>
 {
+
+    /**
+     * The default percentage of effective particles, below which we resample,
+     * is {@value}.
+     */
+    public static final double DEFAULT_PARTICLE_PCT_THRESHOLD = 0.5;
+
     /**
      * Percentage of effective particles, below which we resample.
      */
@@ -59,12 +70,14 @@ public class SamplingImportanceResamplingParticleFilter<ObservationType,Paramete
     public SamplingImportanceResamplingParticleFilter()
     {
         super();
+
+        this.setParticlePctThreadhold( DEFAULT_PARTICLE_PCT_THRESHOLD );
     }
 
     /**
      * Getter for particlePctThreadhold
      * @return
-     * Number of effective particles, below which we resample.
+     * Percentage of effective particles, below which we resample.
      */
     public double getParticlePctThreadhold()
     {
@@ -74,7 +87,9 @@ public class SamplingImportanceResamplingParticleFilter<ObservationType,Paramete
     /**
      * Setter for particlePctThreadhold
      * @param particlePctThreadhold
-     * Number of effective particles, below which we resample.
+     * Percentage of effective particles, below which we resample. Must be
+     * between 0.0, which never resamples, and 1.0, which resamples unless
+     * all of the weights are equal.
      */
     public void setParticlePctThreadhold(
         double particlePctThreadhold)
@@ -88,54 +103,48 @@ public class SamplingImportanceResamplingParticleFilter<ObservationType,Paramete
         DataDistribution<ParameterType> particles,
         ObservationType value)
     {
-
-        // Sample from the existing weighted particles.
-        ArrayList<? extends ParameterType> sampledParticles =
-            particles.sample( this.random, this.numParticles );
-
-        // Weight the samples by the observation likelihood.
-        ArrayList<DefaultWeightedValue<ParameterType>> updatedParticles =
-            new ArrayList<DefaultWeightedValue<ParameterType>>( this.numParticles );
-        double weightSum = 0.0;
-        for( ParameterType sampledParticle : sampledParticles )
+        if( particles.isEmpty() )
         {
-            ParameterType updatedParticle =
-                this.getUpdater().update( sampledParticle );
-            double previousWeight = particles.get(sampledParticle);
-            double weight = previousWeight * Math.exp(
-                this.getUpdater().computeLogLikelihood( updatedParticle, value) );
-
-            weightSum += weight;
-            updatedParticles.add( new DefaultWeightedValue<ParameterType>(
-                updatedParticle, weight ) );
+            throw new IllegalArgumentException( "particles cannot be empty." );
         }
 
-        // Normalize the weights and add them back into the PMF.
-        particles.clear();
-        for( DefaultWeightedValue<ParameterType> updatedParticle : updatedParticles )
-        {
-            final double weight = updatedParticle.getWeight();
-            particles.set( updatedParticle.getValue(), weight/weightSum );
-        }
-
-        // Now make sure we've got enough effective particles.
-        double particlePct =
+        // Resample the particles if there are too few effective ones.
+        final double particlePct =
             this.computeEffectiveParticles(particles) / this.getNumParticles();
-        if( particlePct < this.getParticlePctThreadhold() )
-        {
-            // Sample from the current belief (this will be close to degenerate)
-            sampledParticles = particles.sample(this.random, this.numParticles);
-            final double uniformWeight = 1.0/this.numParticles;
-            particles.clear();
+        final boolean resample = particlePct < this.getParticlePctThreadhold();
+        final Collection<? extends ParameterType> previousParticles = resample
+            ? particles.sample( this.random, this.numParticles )
+            : particles.getDomain();
 
-            // Resample new particles from the existing ones but assign
-            // uniform weight.
-            for( ParameterType sampledParticle : sampledParticles )
+        // Weight the updated particles by the observation likelihood. The
+        // weights are normalized in the log domain so that they do not all
+        // underflow.
+        final ArrayList<ParameterType> updatedParticles =
+            new ArrayList<ParameterType>( previousParticles.size() );
+        final double[] weights = new double[ previousParticles.size() ];
+        int i = 0;
+        for( ParameterType previousParticle : previousParticles )
+        {
+            final ParameterType updatedParticle =
+                this.getUpdater().update( previousParticle );
+            weights[i] = this.getUpdater().computeLogLikelihood(
+                updatedParticle, value );
+            if( !resample )
             {
-                ParameterType resampledParticle =
-                    this.getUpdater().update( sampledParticle );
-                particles.set( resampledParticle, uniformWeight );
+                // Resampling already accounts for the previous weights.
+                weights[i] += Math.log( particles.get(previousParticle) );
             }
+            updatedParticles.add( updatedParticle );
+            i++;
+        }
+        MathUtil.softmaxEquals( weights );
+
+        // Add the normalized weights back into the PMF. Equal particles are
+        // combined.
+        particles.clear();
+        for( i = 0; i < weights.length; i++ )
+        {
+            particles.increment( updatedParticles.get(i), weights[i] );
         }
     }
 

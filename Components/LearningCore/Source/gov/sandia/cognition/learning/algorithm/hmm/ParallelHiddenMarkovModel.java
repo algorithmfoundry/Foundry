@@ -18,8 +18,8 @@ import gov.sandia.cognition.algorithm.ParallelAlgorithm;
 import gov.sandia.cognition.algorithm.ParallelUtil;
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
-import gov.sandia.cognition.math.RingAccumulator;
 import gov.sandia.cognition.math.matrix.Matrix;
+import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.statistics.ComputableDistribution;
@@ -210,20 +210,18 @@ public class ParallelHiddenMarkovModel<ObservationType>
             tn.bnp1 = b.get(n+1);
         }
 
-        RingAccumulator<Matrix> counts = new RingAccumulator<Matrix>();
-        Matrix A = null;
+        final int k = this.getNumStates();
+        Matrix A = MatrixFactory.getDefault().createMatrix(k, k);
         try
         {
             Collection<Future<Matrix>> futures =
                 this.getThreadPool().invokeAll(this.computeTransitionTasks);
             for( Future<Matrix> f : futures )
             {
-                counts.accumulate( f.get() );
+                A.plusEquals( f.get() );
             }
 
-            A = counts.getSum();
             A.dotTimesEquals(this.getTransitionProbability());
-            normalizeTransitionMatrix(A);
         }
         catch (Exception ex)
         {
