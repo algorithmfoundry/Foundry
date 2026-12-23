@@ -171,4 +171,60 @@ public class DoubleArrayListTest
         v.shrinkToFit();
     }
 
+    /**
+     * Test of adding to a list that has no storage allocated.
+     */
+    @Test
+    public void testAddWithZeroCapacity()
+    {
+        DoubleArrayList instance = new DoubleArrayList(0);
+        for (int i = 0; i < 5; ++i)
+        {
+            instance.add(i);
+            assertEquals(i + 1, instance.size());
+        }
+        for (int i = 0; i < 5; ++i)
+        {
+            assertEquals(i, instance.get(i), 0.0);
+        }
+
+        instance = DoubleArrayList.zeros(0);
+        instance.add(1);
+        assertEquals(1, instance.size());
+
+        instance.reserve(0);
+        assertEquals(0, instance.size());
+        instance.add(2);
+        assertEquals(1, instance.size());
+        assertEquals(2, instance.get(0), 0.0);
+    }
+
+    /**
+     * Test of shrinkToFit method, of class DoubleArrayList.
+     */
+    @Test
+    public void testShrinkToFit()
+    {
+        DoubleArrayList instance = new DoubleArrayList(10);
+        instance.add(1);
+        instance.add(2);
+        instance.shrinkToFit();
+        assertEquals(2, instance.length());
+        assertEquals(2, instance.size());
+        assertEquals(1, instance.get(0), 0.0);
+        assertEquals(2, instance.get(1), 0.0);
+
+        instance.add(3);
+        assertEquals(3, instance.size());
+        assertEquals(3, instance.get(2), 0.0);
+
+        // An empty list shrinks to no storage but can still grow.
+        instance.clear();
+        instance.shrinkToFit();
+        assertEquals(0, instance.length());
+        instance.add(4);
+        assertEquals(1, instance.size());
+        assertEquals(4, instance.get(0), 0.0);
+    }
+
 }

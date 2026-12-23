@@ -73,7 +73,7 @@ abstract class PrimitiveArrayList
      */
     public void shrinkToFit()
     {
-        resize(length());
+        resize(numElements);
     }
 
     /**
@@ -136,7 +136,8 @@ abstract class PrimitiveArrayList
     {
         if (numElements == length())
         {
-            resize(length() * 2);
+            // Doubling a length of zero would not add any space.
+            resize(Math.max(1, length() * 2));
         }
     }
 
