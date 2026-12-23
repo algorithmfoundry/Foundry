@@ -81,8 +81,8 @@ public class IndexedTermSimilarityRelation
     {
         // This is an auto-generated hash-code:
         int hash = 7;
-        hash = 71 * hash + (this.source != null ? this.source.hashCode() : 0);
-        hash = 71 * hash + (this.target != null ? this.target.hashCode() : 0);
+        hash = 71 * hash + ObjectUtil.hashCodeSafe(this.source);
+        hash = 71 * hash + ObjectUtil.hashCodeSafe(this.target);
         hash = 71 * hash + (int) (Double.doubleToLongBits(this.similarity) ^
             (Double.doubleToLongBits(this.similarity) >>> 32));
         return hash;

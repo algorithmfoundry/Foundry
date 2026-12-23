@@ -79,7 +79,7 @@ public class DefaultIndexedTerm
         // An auto-generated hashcode:
         int hash = 5;
         hash = 89 * hash + this.index;
-        hash = 89 * hash + (this.term != null ? this.term.hashCode() : 0);
+        hash = 89 * hash + ObjectUtil.hashCodeSafe(this.term);
         return hash;
     }
 
