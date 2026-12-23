@@ -40,6 +40,8 @@ Changes since last release:
     * Fixed the mixture model EM learners ignoring points far from every initial cluster.
     * Fixed SamplingImportanceResamplingParticleFilter losing every particle after a very unlikely observation.
     * Fixed SamplingImportanceResamplingParticleFilter using weights twice. The resampling threshold now defaults to 0.5.
+    * Fixed BaumWelchAlgorithm weighting multiple sequences incorrectly.
+    * Fixed BaumWelchAlgorithm failing on sequences with one observation.
     * Fixed equals in the conjugate gradient matrix solvers comparing the search direction with the solution.
     * Fixed ProbabilityMassFunctionUtil.computeCumulativeValue summing past the support and hanging at Integer.MAX_VALUE.
     * Fixed AdaptiveRejectionSampling envelopes throwing outside the support; they now give zero density there.
