@@ -227,4 +227,28 @@ public class DoubleArrayListTest
         assertEquals(4, instance.get(0), 0.0);
     }
 
+    /**
+     * Test that equals and hashCode agree for signed zeros and NaN.
+     */
+    @Test
+    public void testEqualsSpecialValues()
+    {
+        DoubleArrayList positiveZero = DoubleArrayList.zeros(1);
+        DoubleArrayList negativeZero = new DoubleArrayList();
+        negativeZero.add(-0.0);
+        assertFalse(positiveZero.equals(negativeZero));
+        assertFalse(negativeZero.equals(positiveZero));
+        assertTrue(negativeZero.equals(new DoubleArrayList(negativeZero)));
+
+        DoubleArrayList nan = new DoubleArrayList();
+        nan.add(Double.NaN);
+        DoubleArrayList otherNaN = new DoubleArrayList();
+        otherNaN.add(Double.longBitsToDouble(0x7ff8000000000001L));
+        assertTrue(nan.equals(nan));
+        assertTrue(nan.equals(otherNaN));
+        assertEquals(nan.hashCode(), otherNaN.hashCode());
+        assertFalse(nan.equals(positiveZero));
+        assertFalse(positiveZero.equals(nan));
+    }
+
 }
