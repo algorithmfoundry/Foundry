@@ -37,6 +37,7 @@ Changes since last release:
     * DiscreteSamplingUtil now throws IllegalArgumentException for empty proportions or ones without a positive sum.
     * Fixed ProbabilityMassFunctionUtil.sampleSingle ignoring all but the first weight (#87).
     * Fixed linear regression statistics accepting mismatched sample counts.
+    * Fixed the mixture model EM learners ignoring points far from every initial cluster.
     * Fixed equals in the conjugate gradient matrix solvers comparing the search direction with the solution.
     * Fixed ProbabilityMassFunctionUtil.computeCumulativeValue summing past the support and hanging at Integer.MAX_VALUE.
     * Fixed AdaptiveRejectionSampling envelopes throwing outside the support; they now give zero density there.

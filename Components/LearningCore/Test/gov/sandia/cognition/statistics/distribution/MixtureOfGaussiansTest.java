@@ -235,6 +235,37 @@ public class MixtureOfGaussiansTest
 
 
     /**
+     * Tests that initializing the EM learner assigns every point, even ones
+     * that are far from every initial cluster.
+     */
+    public void testEMLearnerInitializeFarPoints()
+    {
+        // Stop after initialization.
+        MixtureOfGaussians.EMLearner learner =
+            new MixtureOfGaussians.EMLearner(2, RANDOM)
+        {
+            @Override
+            protected boolean step()
+            {
+                return false;
+            }
+        };
+
+        // With two clusters, at least one of the points is far from both.
+        VectorFactory<?> factory = VectorFactory.getDefault();
+        MixtureOfGaussians.PDF result = learner.learn(Arrays.asList(
+            factory.copyValues(-10000.0, 0.0),
+            factory.copyValues(0.0, 0.0),
+            factory.copyValues(10000.0, 0.0)));
+        double sum = 0.0;
+        for (double weight : result.getPriorWeights())
+        {
+            sum += weight;
+        }
+        assertEquals(3.0, sum, 1e-10);
+    }
+
+    /**
      * EMLearner 2 Gaussians
      */
     public void testEMLearner2Gaussians()

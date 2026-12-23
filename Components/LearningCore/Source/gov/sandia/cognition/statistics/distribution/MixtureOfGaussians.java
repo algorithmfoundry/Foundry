@@ -22,6 +22,7 @@ import gov.sandia.cognition.collection.CollectionUtil;
 import gov.sandia.cognition.learning.algorithm.AbstractAnytimeBatchLearner;
 import gov.sandia.cognition.learning.algorithm.clustering.KMeansClusterer;
 import gov.sandia.cognition.learning.algorithm.clustering.cluster.GaussianCluster;
+import gov.sandia.cognition.math.MathUtil;
 import gov.sandia.cognition.math.RingAccumulator;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.VectorFactory;
@@ -410,21 +411,13 @@ public class MixtureOfGaussians
                     value, 0.0 ) );
 
                 double[] assignment = new double[ K ];
-                double sum = 0.0;
                 for( int k = 0; k < K; k++ )
                 {
-                    Vector delta = value.minus( x[k] );
-                    final double ak = Math.exp( -delta.norm1() );
-                    assignment[k] = ak;
-                    sum += ak;
+                    assignment[k] = -value.minus( x[k] ).norm1();
                 }
-                if( sum <= 0.0 )
-                {
-                    sum = 1.0;
-                }
+                MathUtil.softmaxEquals( assignment );
                 for( int k = 0; k < K; k++ )
                 {
-                    assignment[k] /= sum;
                     this.distributionPrior[k] += assignment[k];
                 }
 
