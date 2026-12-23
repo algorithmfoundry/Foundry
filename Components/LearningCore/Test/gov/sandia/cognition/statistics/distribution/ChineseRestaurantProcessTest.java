@@ -107,12 +107,16 @@ public class ChineseRestaurantProcessTest
     @Override
     public void testPMFEvaluate()
     {
+        // The PMF is the probability of one seating, not of the counts, so it
+        // doesn't sum to one over the domain.
 //        super.testPMFEvaluate();
     }
 
     @Override
     public void testPMFChiSquare()
     {
+        // The PMF is the probability of one seating, not of the counts, so it
+        // doesn't match how often each vector of counts is sampled.
 //        super.testPMFChiSquare();
     }
 
@@ -150,6 +154,14 @@ public class ChineseRestaurantProcessTest
         {
             System.out.println( n + ": Tables = " + samples.get(n).getDimensionality()
                 + " Assignments = " + samples.get(n) );
+
+            // Every table has a customer, and every customer has a table.
+            Vector sample = samples.get(n);
+            for( int table = 0; table < sample.getDimensionality(); table++ )
+            {
+                assertTrue( sample.getElement(table) >= 1.0 );
+            }
+            assertEquals( (double) instance.getNumCustomers(), sample.sum() );
         }
     }
 
