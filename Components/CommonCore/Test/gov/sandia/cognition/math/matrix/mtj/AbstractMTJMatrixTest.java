@@ -169,6 +169,37 @@ public class AbstractMTJMatrixTest
     }
 
     /**
+     * Test of the equals method that takes an AbstractMTJMatrix, with NaNs and
+     * infinities.
+     */
+    public void testEqualsAbstractMTJMatrixWithNaN()
+    {
+        System.out.println("equals AbstractMTJMatrix with NaN");
+
+        final AbstractMTJMatrix dense =
+            DenseMatrixFactoryMTJ.INSTANCE.createMatrix(2, 3);
+        final AbstractMTJMatrix sparse =
+            SparseMatrixFactoryMTJ.INSTANCE.createMatrix(2, 3);
+        assertTrue(dense.equals(sparse, 0.0));
+
+        sparse.setElement(1, 2, Double.NaN);
+        assertFalse(dense.equals(sparse, 0.0));
+        assertFalse(sparse.equals(dense, 0.0));
+        assertFalse(dense.equals(sparse, 10.0));
+
+        dense.setElement(1, 2, Double.NaN);
+        assertTrue(dense.equals(sparse, 0.0));
+        assertTrue(sparse.equals(dense, 0.0));
+
+        dense.setElement(1, 2, Double.POSITIVE_INFINITY);
+        assertFalse(dense.equals(sparse, 0.0));
+        sparse.setElement(1, 2, Double.POSITIVE_INFINITY);
+        assertTrue(dense.equals(sparse, 0.0));
+        sparse.setElement(1, 2, Double.NEGATIVE_INFINITY);
+        assertFalse(dense.equals(sparse, 0.0));
+    }
+
+    /**
      * Test of getSubMatrixInto method, of class gov.sandia.cognition.math.matrix.mtj.AbstractMTJMatrix.
      */
     public void testGetSubMatrixInto()

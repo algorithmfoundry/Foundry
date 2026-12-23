@@ -26,6 +26,8 @@ Changes since last release:
     * Added softmax and softmaxEquals to MathUtil for arrays and VectorUtil for vectors.
     * Added MathUtil.logSumExp.
     * Fixed MutableInteger and MutableLong scaledPlusEquals and scaledMinusEquals not matching scaledPlus and scaledMinus.
+    * Fixed Vector and Matrix equals treating NaN as equal to other values (#79).
+    * DefaultWeightedPair equals and hashCode now include the weight (#74).
   * Learning:
     * Fixed linear regression regularizing the wrong number of coefficients.
     * Added DatasetUtil.transformInputs, transformOutputs, transformInputsAndOutputs and weighted versions.
@@ -45,6 +47,7 @@ Changes since last release:
     * Fixed equals in the conjugate gradient matrix solvers comparing the search direction with the solution.
     * Fixed ProbabilityMassFunctionUtil.computeCumulativeValue summing past the support and hanging at Integer.MAX_VALUE.
     * Fixed AdaptiveRejectionSampling envelopes throwing outside the support; they now give zero density there.
+    * Fixed decision tree learners throwing an exception when tied values leave no valid split (#45).
     * Fixed HolmCorrection not accepting all remaining hypotheses after the first accepted one.
   * Text:
     * Preserved small counts in logarithmic term weights.

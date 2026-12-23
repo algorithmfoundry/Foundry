@@ -345,4 +345,42 @@ public class VectorThresholdInformationGainLearnerTest
 
     }
 
+    /**
+     * Test of learn method when so many of the smallest values are tied that
+     * no split leaves the minimum number of examples on each side.
+     */
+    public void testLearnWithTiedSmallestValues()
+    {
+        final VectorThresholdInformationGainLearner<Boolean> instance =
+            new VectorThresholdInformationGainLearner<>(2);
+
+        // The first dimension only separates one example from the rest.
+        final LinkedList<InputOutputPair<Vector2, Boolean>> data =
+            new LinkedList<>();
+        data.add(new DefaultInputOutputPair<>(new Vector2(1.0, 0.0), true));
+        data.add(new DefaultInputOutputPair<>(new Vector2(1.0, 0.0), false));
+        data.add(new DefaultInputOutputPair<>(new Vector2(1.0, 0.0), true));
+        data.add(new DefaultInputOutputPair<>(new Vector2(2.0, 0.0), false));
+        assertNull(instance.computeBestGainAndThreshold(data, 0,
+            CategorizationTreeLearner.getOutputCounts(data)));
+        assertNull(instance.learn(data));
+
+        // A smaller minimum split size allows that split.
+        instance.setMinSplitSize(1);
+        VectorElementThresholdCategorizer result = instance.learn(data);
+        assertEquals(0, result.getIndex());
+        assertEquals(1.5, result.getThreshold());
+
+        // The second dimension can still be split when the first can't.
+        instance.setMinSplitSize(2);
+        data.clear();
+        data.add(new DefaultInputOutputPair<>(new Vector2(1.0, 3.0), true));
+        data.add(new DefaultInputOutputPair<>(new Vector2(1.0, 4.0), false));
+        data.add(new DefaultInputOutputPair<>(new Vector2(1.0, 3.0), true));
+        data.add(new DefaultInputOutputPair<>(new Vector2(2.0, 4.0), false));
+        result = instance.learn(data);
+        assertEquals(1, result.getIndex());
+        assertEquals(3.5, result.getThreshold());
+    }
+
 }
