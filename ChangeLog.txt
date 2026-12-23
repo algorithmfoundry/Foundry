@@ -27,6 +27,7 @@ Changes since last release:
     * Fixed ProbabilityMassFunctionUtil.sampleSingle ignoring all but the first weight (#87).
     * Fixed equals in the conjugate gradient matrix solvers comparing the search direction with the solution.
     * Fixed ProbabilityMassFunctionUtil.computeCumulativeValue summing past the support and hanging at Integer.MAX_VALUE.
+    * Fixed decision tree learners throwing an exception when tied values leave no valid split (#45).
   * Text:
     * Fixed ParallelLatentDirichletAllocationVectorGibbsSampler failing on counts that are not integers.
 
