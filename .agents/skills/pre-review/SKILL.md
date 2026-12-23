@@ -30,48 +30,60 @@ left for the maintainer to decide.
 - Code still compiles on Java 8 (the build uses `--release 8`): no `var`,
   streams, `Optional` or newer APIs.
 
-## 3. The rules, against the diff
-- Names say what happens: `create*` for new objects, nothing that sounds
-  cached, verbs for actions, no repeating the parameter types, `getInternal*`
-  only for real internals, `result` for the return variable.
-- No boolean parameters that switch what a method does; no hidden tuning
-  constants.
-- Arguments checked with `ArgumentChecker` and the real argument name;
-  constraints in the `@param` text, no `@throws` for argument checks; checks
-  written so NaN fails.
-- Control flow: `if` / `else if` from special to general, a comment on each
-  branch, no `switch`, no `break`, `continue` only as a guard; values
-  computed once and named, casts hoisted out of loops.
-- Existing utilities used rather than hand-written loops or copies; a new
-  utility only if general enough to reuse, and offered as an option.
-- No avoidable allocations or copies, including ones hidden in a class's own
-  methods.
-- Sparse code stays sparse: no dense intermediates or full-length loops, no
-  array with a slot for every row or column, scratch bounded by what the
-  input stores, results storing no zeros, the stored-entries rule for
-  products. `long` for counts that add up sizes.
-- Style matches the file (current style for new code; the file's own style
-  for a small edit to an older file).
+## 3. The principles, against the diff
+Answer each question in `Contributing.md`'s Principles for this change, by
+looking rather than from memory. For each, this is what to do:
+1. **Surprise:** read each new or changed signature without its body and say
+   what you would expect it to do. Check its name, defaults, `@param`
+   constraints and argument checks against that.
+2. **Build on it:** for each parameter type, constant and `private` member,
+   ask whether it could be more general, a property or open to subclasses.
+   Where speed matters, check that there is both a flexible way in and a fast
+   one, and that callers in loops use the fast one.
+3. **Existing users:** find the callers of everything whose behavior changed,
+   and check what each relies on.
+4. **One pass:** read the diff next to a similar class, and note where you had
+   to stop or go back.
+5. **Smallest:** look for an existing utility for each new helper or loop, and
+   for anything the diff would work without.
+6. **Layer:** for each special case or workaround, name what it works around,
+   and say why the fix isn't there.
+7. **Where else:** search all components for the same pattern. List what you
+   found and what you did about each.
+8. **Work:** follow what each loop calls, into the class's own methods and the
+   libraries', looking for copies and repeated work. Say what the change adds
+   to the common case.
+9. **Same answer:** change the order of the input and the implementation it
+   runs on, and run it twice.
+10. **Evidence:** run the feature or algorithm from the outside, against an
+    independent calculation where there is one.
+
+Then check the diff against the specific rules for what it touches: the
+style, design and implementation lists in `Contributing.md`, and the matching
+sections of `StyleGuide.md`. Match the file's own style for a small edit to
+an older file.
 
 ## 4. Tests
 - Full build from the top folder: `mvn -B -ntp verify` (never `install`).
   Report the totals, and compare with the base branch's.
-- Each new test for a fix fails without the fix: stash the source change,
-  run the test, restore it.
+- Each new test for a fix fails without the fix: save the source change as a
+  patch file outside the repository, reverse it with `git apply -R`, run the
+  test, then apply it again. Don't use `git stash`, which all worktrees share.
 - Every path the code chooses between is tested, and so is state reused
-  between paths, empty input, values that cancel, and for numeric code NaN,
-  Infinity and stored zeros. Sparse tests check entry counts as well as
-  values.
+  between paths, empty input, and for numeric code values that cancel, NaN,
+  Infinity and very large and very small values.
 - Randomness seeded through a `Random` field and `setRandom`; results
   compared with the library's own equality.
 
 ## 5. Numeric and central code
-- Run unusual shapes in a small heap (`-Xmx48m`): very long or wide, very
-  tall, empty, fully stored, cancelling.
 - For performance changes, measure before and after on the base branch and
   this one, at large and small sizes, and check that results for finite
   values are unchanged (bit for bit where the order of operations is the
   same).
+- For vector and matrix code, check both matrix packages against section 5.14
+  of `StyleGuide.md`. Run unusual shapes in a small heap (`-Xmx48m`): very
+  long or wide, very tall, empty, fully stored, cancelling. Sparse tests cover
+  stored zeros and check entry counts as well as values.
 
 ## 6. Words
 - Reread the Javadoc, code comments and test comments against the final

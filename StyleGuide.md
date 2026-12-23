@@ -240,6 +240,8 @@ Older code puts the description on the same line as the tag
     `storedDotProduct`, which reads as if it were cached.
   - A method that returns a new object starts with `create`
     (`ArrayUtil.createRange`, not `range`, which could be reusing an array).
+  - A method that returns a copy of `this` in another form starts with
+    `clone` (`cloneDense`, not `toDense`, which might not copy).
   - Use a verb for the action (`accumulateBySorting`, `copyStoredEntries`,
     `wrapAndCompact`).
   - Don't repeat what the parameter types already say:
@@ -317,6 +319,11 @@ are mixed in as extra interfaces rather than through deep concrete
 hierarchies. When adding a feature, first ask which existing interface it is
 an instance of, and implement that.
 
+A `default` method on an interface is fine for an easy helper, or to add a
+method without breaking classes that already implement the interface. Be
+careful when implementations are meant to differ: one that forgets to override
+the default silently gets the general behavior (see 5.14).
+
 Interfaces have refinements with primitive fast paths, such as
 `ScalarFunction.evaluateAsDouble` next to the boxed `evaluate`. Hot paths
 call the primitive version.
@@ -350,6 +357,9 @@ be independent and reset per-run state (`clone.result = null;`). Override
 `clone()` with a covariant return type. Any new class with mutable reference
 fields or run state should override it. This is what lets learners be used as
 prototypes in ensembles, cross-validation and factories.
+
+Don't add `serialVersionUID`. Objects are saved as XML through XStream, and
+were never meant for long-term storage.
 
 ### 5.6 Validate with `ArgumentChecker` and fail fast
 Check preconditions with `ArgumentChecker.assertIsPositive`,
@@ -398,46 +408,35 @@ constructor. Classes that hold one implement the matching `*Container`
 interface.
 - **Randomness is always injectable**, through a constructor parameter and
   `Randomized` (`getRandom` / `setRandom`), so results can be reproduced.
-  Never use `Math.random()`, and never take a seed in place of a `Random`.
+  A method can also take the `Random` as an argument. Never use
+  `Math.random()`, and never take a seed in place of a `Random`. Avoid
+  creating a `Random` with a fixed seed inside the code: first look for a
+  design that needs no randomness or can be given a `Random`. It is a last
+  resort for randomness that only affects speed and never the result, with a
+  comment saying why.
 - **Vectors are created through a `VectorFactory`**, never with
   `new DenseVector`, so dense, sparse, MTJ and custom implementations can be
   swapped.
 
-### 5.10 Performance-conscious, sparse-aware numerics
+### 5.10 Performance-conscious numerics
 - In-place operations are the norm in loops: `plusEquals`,
   `scaledPlusEquals`, `increment` and `decrement` rather than `plus`, which
   allocates.
-- Sparse vectors are first-class: visit nonzeros with `forEachEntry`
-  callbacks or `VectorEntry` iteration rather than index loops over every
-  element.
 - Per-run caches are `transient` and set to null in `cleanupAlgorithm`.
 - Small mutable holders (`MutableDouble`) accumulate inside lambdas without
   boxing.
 - Numerically stable helpers are in `LogMath` and `MathUtil` (including
-  NaN-safe equality); use them rather than naive formulas.
-- **Sparse stays sparse:**
-  - No dense intermediate in a sparse code path, and no dense result when
-    both inputs are sparse.
-  - No array with a slot for every row or column of a matrix in a vector
-    path; get each row or column as the loop needs it.
-  - Scratch memory is bounded by what the input already stores, never by
-    output produced so far or anything else that depends on processing
-    order. Choosing an algorithm per item is fine when the choice passes both
-    a time test and that memory test.
-- **The stored-entries rule:** products use a sparse side's stored entries,
-  stored zeros included, and never its unstored entries; a dense side stores
-  every element; results store only nonzeros. So a stored zero times NaN
-  gives NaN, but an unstored entry gives no term, whichever way the vectors
-  and matrices are stored. Dense times dense goes to BLAS and is the
-  exception.
-- **Measure before choosing between designs**, across densities and shapes,
-  including unusual ones (very wide, very tall, empty, cancelling) in a small
-  heap. Leave an unproven optimization as a `// COULD DO:` comment rather
-  than code.
-- Use `long` for counts that add up sizes (work, entries) and can pass
-  `Integer.MAX_VALUE`.
-- Vector times matrix is more common in the Foundry than matrix times
-  matrix; make its paths fast first.
+  `softmax`, `logSumExp` and NaN-safe equality); use them rather than naive
+  formulas. Multiplying or exponentiating many small probabilities underflows
+  to zero, so work with their logs.
+- Scratch memory is bounded by the size of the input, never by output
+  produced so far or anything else that depends on processing order. Choosing
+  an algorithm per item is fine when the choice passes both a time test and
+  that memory test.
+- **Measure before choosing between designs**, across small, large and
+  unusual inputs. Leave an unproven optimization as a `// COULD DO:` comment
+  rather than code.
+- Use `long` for counts that add up sizes and can pass `Integer.MAX_VALUE`.
 
 ### 5.11 Distributions as families of nested classes
 Statistical distributions follow an interface lattice (`Distribution` ->
@@ -459,8 +458,40 @@ implementations include one. Related: `@ModelingApproximation`,
 The library is a long-lived public API. Changes are additive: new overloads,
 new interfaces, new default constants. Existing public signatures and
 behavior are kept, and fixes go in with tests. Deprecate rather than remove.
+
+In a minor release such as 4.1, a bug fix can change results, and a small
+change that users can easily pick up is fine, such as a new interface method
+for outside implementations to add. The ChangeLog says what they need to do.
+Big refactoring waits for a major release.
+
 The ChangeLog records each change by component (General, Common, Learning,
-Text).
+Text, Graph).
+
+### 5.14 Vectors and matrices
+- Sparse vectors are first-class: visit nonzeros with `forEachEntry`
+  callbacks or `VectorEntry` iteration rather than index loops over every
+  element.
+- **Sparse stays sparse:**
+  - No dense intermediate in a sparse code path, and no dense result when
+    both inputs are sparse.
+  - No array with a slot for every row or column of a matrix in a vector
+    path; get each row or column as the loop needs it.
+  - Scratch memory is bounded by what the input stores, not by its
+    dimensions.
+- **The stored-entries rule:** products use a sparse side's stored entries,
+  stored zeros included, and never its unstored entries; a dense side stores
+  every element; results store only nonzeros. So a stored zero times NaN
+  gives NaN, but an unstored entry gives no term, whichever way the vectors
+  and matrices are stored. Dense times dense goes to BLAS and is the
+  exception.
+- **Keep the two matrix packages parallel.** Put an operation in each
+  package's abstract base classes rather than in a `default` method on
+  `Vector` or `Matrix`: a package that didn't override the default could
+  switch to the other package's types without anyone noticing.
+- Measure across densities and shapes, including very wide, very tall, empty
+  and cancelling ones, in a small heap.
+- Vector times matrix is more common in the Foundry than matrix times
+  matrix; make its paths fast first.
 
 ## 6. How the code is written
 
@@ -602,6 +633,9 @@ repeated, and the principle of least constraint for interfaces and generics.
   inputs. For sparse code, check entry counts as well as values, and include
   NaN and stored zeros. When fixing a bug, first write the test that fails.
 - Keep test comments in step with the code they describe.
+- Keep the empty test methods NetBeans generated, one per public method, even
+  when another test covers the method. Fill them in when you can; remove one
+  only when its method no longer exists.
 - Test class Javadoc: "Unit tests for {@link Foo}."
 
 ## 8. Older styles you'll see
@@ -640,9 +674,10 @@ review and keeps `git blame` useful.
 - [ ] No boolean parameters that switch behavior and no hidden tuning
       constants; method names say what happens (`create*` for new objects,
       nothing that sounds cached)
-- [ ] Sparse paths stay sparse; scratch memory bounded by the input
 - [ ] `clone()` resets run state and deep-copies owned mutable objects
-- [ ] Injected `Random` and `VectorFactory`; loops that visit only nonzeros
+- [ ] Injected `Random` and `VectorFactory`; scratch memory bounded by the
+      input
+- [ ] For vector and matrix code, section 5.14
 - [ ] `protected` fields and extension points (`private` only for state
       guarded by invariants, or internal state); `extends Object` on root
       classes
