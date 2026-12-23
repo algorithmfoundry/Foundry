@@ -18,6 +18,7 @@ import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.evaluator.AbstractStatefulEvaluator;
 import gov.sandia.cognition.collection.FiniteCapacityBuffer;
+import gov.sandia.cognition.math.MultivariateStatisticsUtil;
 import gov.sandia.cognition.math.RingAccumulator;
 
 /**
@@ -107,8 +108,8 @@ public class LinearRegressionCoefficientExtractor
         
         Vector ms;
         Vector bs;
-        RingAccumulator<Vector> sumy = new RingAccumulator<Vector>( this.getState() );
-        Vector meany = sumy.getMean();
+        final Vector meany =
+            MultivariateStatisticsUtil.computeMean(this.getState());
         if( num > 1 )
         {
             double meanx = -(num - 1) / 2.0;

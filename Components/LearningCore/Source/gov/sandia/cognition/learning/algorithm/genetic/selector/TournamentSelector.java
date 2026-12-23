@@ -15,6 +15,7 @@
 
 package gov.sandia.cognition.learning.algorithm.genetic.selector;
 
+import gov.sandia.cognition.collection.CollectionUtil;
 import gov.sandia.cognition.learning.algorithm.genetic.EvaluatedGenome;
 import gov.sandia.cognition.util.Randomized;
 import java.util.ArrayList;
@@ -91,17 +92,9 @@ public class TournamentSelector<GenomeType>
         Collection<EvaluatedGenome<GenomeType>> genomes) 
     {
         // Convert the population to an array list to make it fast.
-        ArrayList<EvaluatedGenome<GenomeType>> population;
-        
-        if( genomes instanceof ArrayList )
-        {
-            population = (ArrayList<EvaluatedGenome<GenomeType>>) genomes;
-        }
-        else
-        {
-            population = new ArrayList<EvaluatedGenome<GenomeType>>(genomes);
-        }
-        
+        final ArrayList<EvaluatedGenome<GenomeType>> population =
+            CollectionUtil.asArrayList(genomes);
+
         int numToCreate = (int) Math.round(
             (double) population.size() * this.getPercent());
         ArrayList<EvaluatedGenome<GenomeType>> selectedPopulation =
