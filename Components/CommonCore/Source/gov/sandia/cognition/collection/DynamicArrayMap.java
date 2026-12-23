@@ -796,15 +796,14 @@ public class DynamicArrayMap<ValueType>
         public boolean equals(
             final Object other)
         {
-            if (!(other instanceof DynamicArrayMap.Entry))
+            if (!(other instanceof Map.Entry))
             {
                 return false;
             }
             
-            @SuppressWarnings("unchecked")
-            final Entry otherEntry = (Entry) other;
-            return this.index == otherEntry.index 
-                && ObjectUtil.equalsSafe(this.value, otherEntry.value);
+            final Map.Entry<?, ?> otherEntry = (Map.Entry<?, ?>) other;
+            return this.getKey().equals(otherEntry.getKey())
+                && ObjectUtil.equalsSafe(this.value, otherEntry.getValue());
         }
 
         @Override

@@ -30,6 +30,7 @@ Changes since last release:
     * DefaultWeightedPair equals and hashCode now include the weight (#74).
     * Fixed IntArrayList and DoubleArrayList failing to grow from zero capacity, and shrinkToFit doing nothing.
     * DoubleArrayList equals now treats NaN as equal to itself and 0.0 as different from -0.0, matching hashCode.
+    * Fixed DynamicArrayMap entries not being equal to other Map.Entry objects.
   * Learning:
     * Fixed linear regression regularizing the wrong number of coefficients.
     * Added DatasetUtil.transformInputs, transformOutputs, transformInputsAndOutputs and weighted versions.
