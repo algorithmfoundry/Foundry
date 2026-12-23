@@ -266,7 +266,7 @@ public class LogisticRegression
         Vector wnew = lhs.solve( rhs );        
         f.convertFromVector( wnew );
         
-        double delta = wnew.minus( w ).norm2();
+        double delta = wnew.euclideanDistance(w);
         return delta > this.getTolerance();
         
     }

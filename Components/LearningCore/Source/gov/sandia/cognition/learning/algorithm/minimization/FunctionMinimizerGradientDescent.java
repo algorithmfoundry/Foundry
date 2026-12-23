@@ -164,7 +164,7 @@ public class FunctionMinimizerGradientDescent
         {
             if (this.momentum != 0.0)
             {
-                delta.plusEquals( this.previousDelta.scale( this.momentum ) );
+                delta.scaledPlusEquals(this.momentum, this.previousDelta);
             }
         }
         this.previousDelta = delta;

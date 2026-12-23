@@ -109,7 +109,7 @@ public class AggressiveRelaxedOnlineMaximumMarginAlgorithm
                     / denominator;
 
                 weights.scaleEquals(c);
-                weights.plusEquals(input.scale(d));
+                weights.scaledPlusEquals(d, input);
             }
             // else - Passive when there is no loss.
         }

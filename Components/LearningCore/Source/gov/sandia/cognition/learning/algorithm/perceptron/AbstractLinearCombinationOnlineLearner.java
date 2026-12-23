@@ -127,7 +127,7 @@ public abstract class AbstractLinearCombinationOnlineLearner
             }
             else
             {
-                weights.plusEquals(input.scale(update * actual));
+                weights.scaledPlusEquals(update * actual, input);
             }
 
         }
