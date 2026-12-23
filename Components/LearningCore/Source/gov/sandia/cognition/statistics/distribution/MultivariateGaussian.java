@@ -761,7 +761,10 @@ public class MultivariateGaussian
             Matrix covariance = mle.getSecond();
 
             // Add "defaultCovariance" to the diagonal entries
-            covariance.incrementDiagonal(defaultCovariance);
+            if (defaultCovariance != 0.0)
+            {
+                covariance.incrementDiagonal(defaultCovariance);
+            }
 
             return new MultivariateGaussian.PDF(mean, covariance);
 
@@ -876,7 +879,10 @@ public class MultivariateGaussian
             Vector mean = mle.getFirst();
             Matrix covariance = mle.getSecond();
 
-            covariance.incrementDiagonal(defaultCovariance);
+            if (defaultCovariance != 0.0)
+            {
+                covariance.incrementDiagonal(defaultCovariance);
+            }
 
             return new MultivariateGaussian.PDF(mean, covariance);
 
