@@ -2367,13 +2367,12 @@ public class SparseMatrix
         public NonZeroEntryIterator()
         {
             rowIdx = columnValueIndex = 0;
-            // If there are no-entry rows, we need to skip past them
-            while (columnValueIndex >= firstIndicesForRows[rowIdx + 1])
+            // If there are no-entry rows, we need to skip past them. There may
+            // also be no rows at all.
+            while (rowIdx < numRows
+                && columnValueIndex >= firstIndicesForRows[rowIdx + 1])
             {
                 ++rowIdx;
-                if (rowIdx >= numRows) {
-                    break;
-                }
             }
         }
 

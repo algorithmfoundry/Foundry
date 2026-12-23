@@ -5896,4 +5896,24 @@ public class MatrixCorrectnessTest
         }
     }
 
+    /**
+     * Tests the iterator method of sparse matrices that have no entries,
+     * including ones that have no rows.
+     */
+    @Test
+    public void testSparseIteratorNoEntries()
+    {
+        final SparseMatrix[] matrices = {
+            new SparseMatrix(0, 0),
+            new SparseMatrix(0, 3),
+            new SparseMatrix(3, 0),
+            new SparseMatrix(3, 2)
+        };
+        for (final SparseMatrix matrix : matrices)
+        {
+            assertFalse(matrix.iterator().hasNext());
+            assertEquals(0, matrix.getEntryCount());
+        }
+    }
+
 }

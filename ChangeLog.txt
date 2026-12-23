@@ -30,6 +30,7 @@ Changes since last release:
     * Fixed MutableInteger and MutableLong scaledPlusEquals and scaledMinusEquals not matching scaledPlus and scaledMinus.
     * Fixed custom SparseVector dotTimes and dotTimesEquals failing for some sparse vectors.
     * Fixed custom SparseMatrix operations with a DiagonalMatrix giving wrong results.
+    * Fixed custom SparseMatrix iterator failing for a matrix with no rows.
     * Fixed Vector and Matrix equals treating NaN as equal to other values (#79).
     * DefaultWeightedPair equals and hashCode now include the weight (#74).
   * Learning:
