@@ -18,6 +18,7 @@ import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.statistics.distribution.UnivariateGaussian;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.ArrayIndexSorter;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -78,11 +79,7 @@ public class WilcoxonSignedRankConfidence
         Collection<? extends Number> data2)
     {
         
-        if( data1.size() != data2.size() )
-        {
-            throw new IllegalArgumentException(
-                "Data1 and data2 must be same size!" );
-        }
+        ArgumentChecker.assertSameSize("data1", data1, "data2", data2);
         
         // Find the differences and then rank them
         int N = data1.size();

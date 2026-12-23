@@ -651,4 +651,14 @@ public class CollectionUtilTest
         assertEquals(result, CollectionUtil.createLinkedHashSetWithSize(10));
     }
 
+    /** Counts occurrences, including duplicates, without requiring a list. */
+    public void testCountNonNull()
+    {
+        assertEquals(0, CollectionUtil.countNonNull(null));
+        assertEquals(0, CollectionUtil.countNonNull(Collections.emptyList()));
+        assertEquals(0, CollectionUtil.countNonNull(Arrays.asList(null, null)));
+        final List<String> values = Arrays.asList("a", null, "a", "b");
+        assertEquals(3, CollectionUtil.countNonNull((Iterable<String>) values::iterator));
+    }
+
 }

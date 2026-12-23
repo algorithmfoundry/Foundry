@@ -12,6 +12,7 @@
 
 package gov.sandia.cognition.learning.data;
 
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 import gov.sandia.cognition.util.Pair;
 import java.util.ArrayList;
@@ -99,11 +100,7 @@ public class DefaultTargetEstimatePair<TargetType, EstimateType>
         final Collection<? extends TargetType> targets,
         final Collection<? extends EstimateType> estimates)
     {
-        if (targets.size() != estimates.size())
-        {
-            throw new IllegalArgumentException(
-                "Targets and estimates must be the same size.");
-        }
+        ArgumentChecker.assertSameSize("targets", targets, "estimates", estimates);
 
         int count = targets.size();
 

@@ -17,6 +17,7 @@ package gov.sandia.cognition.learning.algorithm.perceptron.kernel;
 import gov.sandia.cognition.algorithm.MeasurablePerformanceAlgorithm;
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
+import gov.sandia.cognition.collection.CollectionUtil;
 import gov.sandia.cognition.learning.algorithm.AbstractAnytimeSupervisedBatchLearner;
 import gov.sandia.cognition.learning.function.categorization.KernelBinaryCategorizer;
 import gov.sandia.cognition.learning.function.kernel.Kernel;
@@ -112,22 +113,7 @@ public class KernelAdatron<InputType>
     @Override
     protected boolean initializeAlgorithm()
     {
-        if (this.getData() == null)
-        {
-            // Error: No data to learn on.
-            return false;
-        }
-
-        // Count the number of valid examples.
-        int validCount = 0;
-        for (InputOutputPair<? extends InputType, Boolean> example : this.getData())
-        {
-            if (example != null)
-            {
-                validCount++;
-            }
-        }
-
+        final int validCount = CollectionUtil.countNonNull(this.getData());
         if (validCount <= 0)
         {
             // Nothing to perform learning on.

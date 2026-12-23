@@ -19,6 +19,7 @@ import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.statistics.ProbabilityMassFunction;
 import gov.sandia.cognition.statistics.distribution.ChiSquareDistribution;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
@@ -149,11 +150,7 @@ public class ChiSquareConfidence
         Collection<? extends Number> data1,
         Collection<? extends Number> data2)
     {
-        if (data1.size() != data2.size())
-        {
-            throw new IllegalArgumentException(
-                "data1 must have the same size as data2!");
-        }
+        ArgumentChecker.assertSameSize("data1", data1, "data2", data2);
 
         double degreesOfFreedom = data1.size() - 1.0;
         double chiSquare = 0.0;
