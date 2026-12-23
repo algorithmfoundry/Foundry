@@ -256,15 +256,7 @@ public class LogisticRegression
 
         this.R.timesEquals(this.W);
         Matrix lhs = this.X.times( this.R.times( this.Xt ) );
-        if( this.regularization != 0.0 )
-        {
-            final int N = this.X.getNumRows();
-            for( int i = 0; i < N; i++ )
-            {
-                final double v = lhs.getElement(i, i);
-                lhs.setElement(i, i, v + this.regularization);
-            }
-        }
+        lhs.incrementDiagonal(this.regularization);
 
         Vector rhs = this.X.times( this.R.times( z ) );
         

@@ -188,14 +188,8 @@ public class LevenbergMarquardtEstimation
         Matrix JtJpI = this.bestParametersCost.JtJ.scale( -1.0 );
         Vector Jte = this.bestParametersCost.Jte;
         
-        int M = JtJpI.getNumRows();
-        for( int i = 0; i < M; i++ )
-        {
-            // Again, the damping factor is subtracted to compensate for the
-            // negative between gradient and direction
-            double v = JtJpI.getElement(i, i);
-            JtJpI.setElement(i, i, v - this.getDampingFactor() );
-        }
+        // Subtract damping because the gradient direction is negated.
+        JtJpI.incrementDiagonal(-this.getDampingFactor());
         
         // This is the ridge-regression (Tikhonov regularization) step to solve
         // for the parameter change
