@@ -1912,7 +1912,7 @@ public class SparseMatrix
         }
         // NOTE: Inverting a sparse matrix generally creates a dense matrix
         // anyway.  Sparse matrices make the most sense for iterative solvers
-        return (new DenseMatrix(this)).inverse();
+        return this.cloneDense().inverse();
     }
 
     /**
@@ -1938,7 +1938,7 @@ public class SparseMatrix
         }
         // NOTE: Pseudo-inverting a sparse matrix generally creates a dense matrix
         // anyway.  Sparse matrices make the most sense for iterative solvers
-        return (new DenseMatrix(this)).pseudoInverse(effectiveZero);
+        return this.cloneDense().pseudoInverse(effectiveZero);
     }
 
     /**
@@ -1960,7 +1960,7 @@ public class SparseMatrix
             compress();
         }
         // NOTE: I'm using LU decomposition to do this, so ... to Dense!
-        return (new DenseMatrix(this)).logDeterminant();
+        return this.cloneDense().logDeterminant();
     }
 
     /**
@@ -1985,7 +1985,7 @@ public class SparseMatrix
         }
         // NOTE: This generally requires factoring the matrix which quickly
         // creates dense matrices anyway
-        return (new DenseMatrix(this)).rank(effectiveZero);
+        return this.cloneDense().rank(effectiveZero);
     }
 
     /**
@@ -2059,7 +2059,7 @@ public class SparseMatrix
         // NOTE: Iterative solvers are the way to go with sparse matrices.
         // Direct solution of a sparse matrix generally creates a dense matrix
         // anyway.  Sparse matrices make the most sense for iterative solvers
-        return (new DenseMatrix(this)).solve(B);
+        return this.cloneDense().solve(B);
     }
 
     /**
@@ -2085,7 +2085,7 @@ public class SparseMatrix
         // NOTE: Iterative solvers are the way to go with sparse matrices.
         // Direct solution of a sparse matrix generally creates a dense matrix
         // anyway.  Sparse matrices make the most sense for iterative solvers
-        return (new DenseMatrix(this)).solve(b);
+        return this.cloneDense().solve(b);
     }
 
     /**
