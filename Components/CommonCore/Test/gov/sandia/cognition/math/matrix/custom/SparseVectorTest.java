@@ -52,5 +52,100 @@ public class SparseVectorTest
     {
         assertTrue(this.createVector(10).isSparse());
     }
-    
+
+    /**
+     * Test of dotTimes and dotTimesEquals methods, of class SparseVector, when
+     * one vector stores an index after the last stored index of the other.
+     */
+    public void testDotTimesSparseIndexAfterLast()
+    {
+        final SparseVector v1 = new SparseVector(
+            new DenseVector(new double[] {1.0, 2.0, 3.0}));
+        final SparseVector v2 = new SparseVector(3);
+        v2.set(1, 5.0);
+        final Vector expected = new DenseVector(new double[] {0.0, 10.0, 0.0});
+
+        Vector result = v1.dotTimes(v2);
+        assertEquals(expected, result);
+        assertEquals(1, result.getEntryCount());
+
+        result = v2.dotTimes(v1);
+        assertEquals(expected, result);
+        assertEquals(1, result.getEntryCount());
+
+        // The inputs are not changed by dotTimes.
+        assertEquals(3, v1.getEntryCount());
+        assertEquals(1, v2.getEntryCount());
+
+        v1.dotTimesEquals(v2);
+        assertEquals(expected, v1);
+        assertEquals(1, v1.getEntryCount());
+    }
+
+    /**
+     * Test of dotTimes method, of class SparseVector, for vectors that store
+     * no index in common.
+     */
+    public void testDotTimesSparseDisjoint()
+    {
+        final SparseVector v1 = new SparseVector(
+            new DenseVector(new double[] {1.0, 0.0, 3.0, 0.0}));
+        final SparseVector v2 = new SparseVector(
+            new DenseVector(new double[] {0.0, 2.0, 0.0, 4.0}));
+        final Vector expected = new SparseVector(4);
+
+        Vector result = v1.dotTimes(v2);
+        assertEquals(expected, result);
+        assertEquals(0, result.getEntryCount());
+
+        result = v2.dotTimes(v1);
+        assertEquals(expected, result);
+        assertEquals(0, result.getEntryCount());
+    }
+
+    /**
+     * Test of dotTimes method, of class SparseVector, for vectors that store
+     * nothing.
+     */
+    public void testDotTimesSparseEmpty()
+    {
+        final SparseVector empty = new SparseVector(3);
+        final SparseVector v = new SparseVector(
+            new DenseVector(new double[] {1.0, 0.0, 3.0}));
+
+        Vector result = empty.dotTimes(v);
+        assertEquals(empty, result);
+        assertEquals(0, result.getEntryCount());
+
+        result = empty.dotTimes(empty);
+        assertEquals(empty, result);
+        assertEquals(0, result.getEntryCount());
+
+        result = v.dotTimes(empty);
+        assertEquals(empty, result);
+        assertEquals(0, result.getEntryCount());
+    }
+
+    /**
+     * Test of dotTimes method, of class SparseVector, for vectors that store
+     * the same indices.
+     */
+    public void testDotTimesSparseSameIndices()
+    {
+        final SparseVector v1 = new SparseVector(
+            new DenseVector(new double[] {1.0, 0.0, 3.0, 0.0}));
+        final SparseVector v2 = new SparseVector(
+            new DenseVector(new double[] {-2.0, 0.0, 4.0, 0.0}));
+        final Vector expected =
+            new DenseVector(new double[] {-2.0, 0.0, 12.0, 0.0});
+
+        Vector result = v1.dotTimes(v2);
+        assertEquals(expected, result);
+        assertEquals(2, result.getEntryCount());
+
+        result = v2.dotTimes(v1);
+        assertEquals(expected, result);
+        assertEquals(2, result.getEntryCount());
+    }
+
 }
