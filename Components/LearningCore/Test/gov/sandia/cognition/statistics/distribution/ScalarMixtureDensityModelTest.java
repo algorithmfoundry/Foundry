@@ -83,6 +83,43 @@ public class ScalarMixtureDensityModelTest
     }
 
     /**
+     * Tests that the EM learner recovers clusters of very different sizes.
+     */
+    public void testLearnerUnevenClusters()
+    {
+        ScalarMixtureDensityModel target = new ScalarMixtureDensityModel(
+            Arrays.asList(
+                new UnivariateGaussian(0.0, 1.0),
+                new UnivariateGaussian(5.0, 1.0)),
+            new double[] {0.9, 0.1});
+        ScalarMixtureDensityModel.EMLearner learner =
+            new ScalarMixtureDensityModel.EMLearner(2,
+                new UnivariateGaussian.WeightedMaximumLikelihoodEstimator(),
+                RANDOM);
+        ScalarMixtureDensityModel result =
+            learner.learn(target.sample(RANDOM, 2000));
+        double[] weights = result.getPriorWeights();
+        assertEquals(0.1, Math.min(weights[0], weights[1])
+            / (weights[0] + weights[1]), 0.03);
+    }
+
+    /**
+     * Tests that the EM learner does not assign a point that none of the
+     * distributions can produce.
+     */
+    public void testLearnerImpossiblePoint()
+    {
+        ExponentialDistribution.WeightedMaximumLikelihoodEstimator estimator =
+            new ExponentialDistribution.WeightedMaximumLikelihoodEstimator();
+        ScalarMixtureDensityModel.EMLearner learner =
+            new ScalarMixtureDensityModel.EMLearner(2, estimator, RANDOM);
+        ScalarMixtureDensityModel result = learner.learn(
+            Arrays.asList(-1.0, 1.0, 2.0, 3.0, 8.0, 20.0));
+        double[] weights = result.getPriorWeights();
+        assertEquals(5.0, weights[0] + weights[1], 1e-10);
+    }
+
+    /**
      * Tests the case of 2 Gaussians
      */
     public void testLearner2Gaussians()

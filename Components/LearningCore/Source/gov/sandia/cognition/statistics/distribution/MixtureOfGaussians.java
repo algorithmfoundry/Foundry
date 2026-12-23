@@ -445,6 +445,10 @@ public class MixtureOfGaussians
             final int N = this.data.size();
             final int K = this.distributionPrior.length;
 
+            // The priors do not need to be normalized because the assignments
+            // are.
+            final double[] logPriors = MathUtil.log( this.distributionPrior );
+
             // Reset the counters
             this.assignmentChanged = 0.0;
             Arrays.fill( this.distributionPrior, 0.0 );
@@ -457,22 +461,20 @@ public class MixtureOfGaussians
                 double[] an = this.assignments.get(n);
                 System.arraycopy(an, 0, anold, 0, K);
                 int k = 0;
-                double sum = 0.0;
                 for( MultivariateGaussian.PDF pdf : this.distributions )
                 {
-                    final double ank = pdf.evaluate(xn);
-                    an[k] = ank;
-                    sum += ank;
+                    an[k] = logPriors[k] + pdf.logEvaluate(xn);
                     k++;
                 }
-                if( sum <= 0.0 )
-                {
-                    sum = 1.0;
-                }
 
+                // A point that none of the distributions can produce is not
+                // assigned to any of them.
+                final double logSum = MathUtil.logSumExp( an );
+                final boolean isPossible = logSum != Double.NEGATIVE_INFINITY;
                 for( k = 0; k < K; k++ )
                 {
-                    final double ank = an[k] / sum;
+                    final double ank =
+                        isPossible ? Math.exp( an[k] - logSum ) : 0.0;
                     an[k] = ank;
                     double delta = Math.abs(ank - anold[k]);
                     this.distributionPrior[k] += ank;

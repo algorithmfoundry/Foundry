@@ -26,6 +26,7 @@ Changes since last release:
     * Added VectorUtil.divideBySum and divideBySumEquals.
     * Added softmax and softmaxEquals to MathUtil for arrays and VectorUtil for vectors.
     * Added MathUtil.logSumExp.
+    * Added MathUtil.log and logEquals for arrays.
     * Fixed MutableInteger and MutableLong scaledPlusEquals and scaledMinusEquals not matching scaledPlus and scaledMinus.
     * Fixed Vector and Matrix equals treating NaN as equal to other values (#79).
     * DefaultWeightedPair equals and hashCode now include the weight (#74).
@@ -42,6 +43,7 @@ Changes since last release:
     * Fixed ProbabilityMassFunctionUtil.sampleSingle ignoring all but the first weight (#87).
     * Fixed linear regression statistics accepting mismatched sample counts.
     * Fixed the mixture model EM learners ignoring points far from every initial cluster.
+    * Fixed the mixture model EM learners ignoring the prior weights and failing when every density underflows.
     * Fixed SamplingImportanceResamplingParticleFilter losing every particle after a very unlikely observation.
     * Fixed SamplingImportanceResamplingParticleFilter using weights twice. The resampling threshold now defaults to 0.5.
     * Fixed BaumWelchAlgorithm weighting multiple sequences incorrectly.
