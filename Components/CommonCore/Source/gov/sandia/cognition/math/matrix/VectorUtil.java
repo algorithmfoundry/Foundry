@@ -266,7 +266,7 @@ public class VectorUtil
      * as zero and {@code NaN} is treated as non-zero.
      *
      * @param   iterator
-     *      The iterator to find the next non-zero entry in. Must not be null.
+     *      The iterator to find the next non-zero entry in. Cannot be null.
      * @return
      *      The entry for the next non-zero value in the given iterator, or null
      *      if there is no such entry.

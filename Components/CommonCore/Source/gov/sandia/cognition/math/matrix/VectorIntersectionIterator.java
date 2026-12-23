@@ -55,12 +55,10 @@ public class VectorIntersectionIterator
      * Creates a new {@link VectorIntersectionIterator}.
      *
      * @param   first
-     *      The first vector. Must not be null.
+     *      The first vector. Cannot be null.
      * @param   second
-     *      The second vector. Must not be null and must have the same
+     *      The second vector. Cannot be null. Must have the same
      *      dimensionality as {@code first}.
-     * @throws  DimensionalityMismatchException
-     *      If the two vectors do not have the same dimensionality.
      */
     public VectorIntersectionIterator(
         final Vector first,
