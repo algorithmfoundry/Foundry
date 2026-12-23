@@ -34,9 +34,11 @@ import java.util.Collection;
 
 /**
  * Decorrelates a data using a mean and full or diagonal covariance matrix.
+ * To only normalize each element separately, use {@link VectorStandardizer}.
  * 
  * @author  Justin Basilico
  * @since   3.0
+ * @see     VectorStandardizer
  */
 public class MultivariateDecorrelator
     extends AbstractCloneableSerializable

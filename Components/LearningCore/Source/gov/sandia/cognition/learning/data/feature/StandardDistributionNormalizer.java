@@ -35,6 +35,7 @@ import java.util.Collections;
  *
  * @author Justin Basilico
  * @since  2.0
+ * @see    VectorStandardizer
  */
 public class StandardDistributionNormalizer
     extends AbstractUnivariateScalarFunction
