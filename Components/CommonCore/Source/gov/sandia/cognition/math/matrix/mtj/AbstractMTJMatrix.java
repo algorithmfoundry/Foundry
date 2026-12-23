@@ -21,6 +21,7 @@ import gov.sandia.cognition.annotation.SoftwareReference;
 import gov.sandia.cognition.math.matrix.mtj.decomposition.SingularValueDecompositionMTJ;
 import gov.sandia.cognition.math.matrix.mtj.decomposition.EigenDecompositionRightMTJ;
 import gov.sandia.cognition.math.ComplexNumber;
+import gov.sandia.cognition.math.MathUtil;
 import gov.sandia.cognition.math.matrix.AbstractMatrix;
 import gov.sandia.cognition.math.matrix.DimensionalityMismatchException;
 import gov.sandia.cognition.math.matrix.Matrix;
@@ -270,8 +271,9 @@ public abstract class AbstractMTJMatrix
         while (iterator.hasNext())
         {
             TwoMatrixEntry entry = iterator.next();
-            double diff = entry.getFirstValue() - entry.getSecondValue();
-            if (Math.abs(diff) > effectiveZero)
+            // Use a NaN-safe comparison.
+            if (!MathUtil.equals(entry.getFirstValue(),
+                entry.getSecondValue(), effectiveZero))
             {
                 return false;
             }

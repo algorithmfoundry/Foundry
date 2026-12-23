@@ -815,8 +815,9 @@ public class MathUtil
         final double y,
         final double effectiveZero)
     {
-        // This comparison method is used to detect if NaNs are equal.
-        // But fail when there is a NaN in one but not the other.
-        return (Double.compare(x, y) == 0) || (Math.abs(x - y) <= effectiveZero);
+        // The difference is checked first because it is faster and is enough
+        // for most values. The comparison method then detects values that are
+        // equal but have a NaN difference: two NaNs or two equal infinities.
+        return (Math.abs(x - y) <= effectiveZero) || (Double.compare(x, y) == 0);
     }
 }
