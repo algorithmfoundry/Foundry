@@ -31,6 +31,7 @@ Changes since last release:
     * Fixed IntArrayList and DoubleArrayList failing to grow from zero capacity, and shrinkToFit doing nothing.
     * DoubleArrayList equals now treats NaN as equal to itself and 0.0 as different from -0.0, matching hashCode.
     * Fixed DynamicArrayMap entries not being equal to other Map.Entry objects.
+    * Fixed FiniteCapacityBuffer.remove failing on null elements.
   * Learning:
     * Fixed linear regression regularizing the wrong number of coefficients.
     * Added DatasetUtil.transformInputs, transformOutputs, transformInputsAndOutputs and weighted versions.
