@@ -130,7 +130,9 @@ public class ShafferStaticCorrection
     {
 
         /**
-         * Matrix of adjusted alphas (p-value thresholds) for each comparison
+         * Matrix of adjusted alphas (p-value thresholds) for each comparison.
+         * Those after the first accepted one, in order of p-value, have the
+         * same threshold as it does.
          */
         protected Matrix adjustedAlphas;
 
@@ -173,24 +175,18 @@ public class ShafferStaticCorrection
             double[] adjustedAlpha = new double[ numComparisons ];
             int maxPossibleTruthIndex = possibleTruths.size()-1;
             int hypothesesRemaining = numComparisons;
+            double threshold = 0.0;
+            boolean accepted = false;
             for( int i = 0; i < numComparisons; i++ )
             {
-                int maxPossibleTrueHypotheses =
-                    possibleTruths.get(maxPossibleTruthIndex);
-
-
-//                adjustedAlpha[sortedIndices[i]] = BonferroniCorrection.adjust(
-//                    this.uncompensatedAlpha, maxPossibleTrueHypotheses );
-                adjustedAlpha[sortedIndices[i]] = SidakCorrection.adjust(
-                    this.uncompensatedAlpha, maxPossibleTrueHypotheses );
-                if( pvalues[sortedIndices[i]] >= adjustedAlpha[sortedIndices[i]] )
+                final int comparison = sortedIndices[i];
+                if( !accepted )
                 {
-                    // This is the critical value, there are no more remaining
-                    // false hypotheses, so the remaining ones must be true
-                    break;
-                }
-                else
-                {
+                    final int maxPossibleTrueHypotheses =
+                        possibleTruths.get(maxPossibleTruthIndex);
+                    threshold = SidakCorrection.adjust(
+                        this.uncompensatedAlpha, maxPossibleTrueHypotheses );
+                    accepted = pvalues[comparison] >= threshold;
                     hypothesesRemaining--;
                     if( hypothesesRemaining < maxPossibleTrueHypotheses )
                     {
@@ -198,6 +194,10 @@ public class ShafferStaticCorrection
                     }
                 }
 
+                // After the first accepted hypothesis the threshold stays the
+                // same, so the rest, with p-values at least as large, are
+                // accepted too.
+                adjustedAlpha[comparison] = threshold;
             }
 
             // Stuff the adjusted alphas back into the

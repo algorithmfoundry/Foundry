@@ -19,6 +19,7 @@ import java.util.concurrent.Callable;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.Collections;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
@@ -76,7 +77,7 @@ public class ShafferStaticCorrectionTest
         // rejected, at most one of the other two hypotheses can be true, so
         // the next one is compared against the alpha itself. On this data
         // that one is accepted, which ends the procedure: the last one is
-        // accepted too, and keeps an adjusted alpha of 0.
+        // accepted too, with the same adjusted alpha.
         Collection<? extends Collection<Double>> experiment = createData1();
         ShafferStaticCorrection instance = this.createInstance();
         ShafferStaticCorrection.Statistic result =
@@ -111,9 +112,125 @@ public class ShafferStaticCorrectionTest
         assertTrue( pvalues[order[1]] >= alpha );
         assertTrue( result.acceptNullHypothesis( middle[0], middle[1] ) );
 
-        assertEquals( 0.0, result.getAdjustedAlpha( largest[0], largest[1] ),
-            0.0 );
+        assertEquals( alpha, result.getAdjustedAlpha( largest[0], largest[1] ),
+            TOLERANCE );
+        assertEquals( alpha, result.getAdjustedAlpha( largest[1], largest[0] ),
+            TOLERANCE );
         assertTrue( result.acceptNullHypothesis( largest[0], largest[1] ) );
+    }
+
+    /**
+     * Tests the case study in Garcia and Herrera (2008), section 2.2, which
+     * compares five classifiers by their average ranks over 30 data sets.
+     */
+    @Test
+    public void testPublishedExample()
+    {
+        // The average ranks of C4.5, 1-NN, NaiveBayes, Kernel and CN2 from
+        // Table 2, before rounding.
+        final Collection<? extends Collection<Double>> averageRanks =
+            Arrays.asList(
+                Collections.singleton( 63.0 / 30.0 ),
+                Collections.singleton( 97.5 / 30.0 ),
+                Collections.singleton( 66.0 / 30.0 ),
+                Collections.singleton( 130.0 / 30.0 ),
+                Collections.singleton( 93.5 / 30.0 ) );
+        final ShafferStaticCorrection instance = new ShafferStaticCorrection(
+            new AverageRankConfidence( 5, 30 ) );
+
+        // The pairs and p-values in Table 3.
+        final int[][] pairs = { { 0, 3 }, { 2, 3 }, { 3, 4 }, { 0, 1 },
+            { 1, 3 }, { 1, 2 }, { 0, 4 }, { 2, 4 }, { 1, 4 }, { 0, 2 } };
+        final double[] pvalues = { 4.487e-8, 1.736e-7, 0.0029, 0.0048, 0.008,
+            0.0101, 0.0128, 0.0247, 0.744, 0.8065 };
+
+        // The paper divides alpha by 10, 6, 6, 6, 6, 4, 4, 3, 2 and 1 in
+        // turn, and rejects the first 6 at 0.05. We use the Sidak correction
+        // for those numbers of comparisons, and keep the last one after the
+        // first accepted hypothesis.
+        this.checkPublishedExample( instance.evaluateNullHypotheses(
+            averageRanks, 0.05 ), pairs, pvalues, 6,
+            new int[] { 10, 6, 6, 6, 6, 4, 4, 4, 4, 4 } );
+
+        // The adjusted p-values in Table 5 are below 0.1 for the first 8.
+        this.checkPublishedExample( instance.evaluateNullHypotheses(
+            averageRanks, 0.1 ), pairs, pvalues, 8,
+            new int[] { 10, 6, 6, 6, 6, 4, 4, 3, 2, 2 } );
+    }
+
+    /**
+     * Checks a result on the published example.
+     *
+     * @param   result
+     *      The result to check.
+     * @param   pairs
+     *      The pairs of treatments, in order of p-value.
+     * @param   pvalues
+     *      The published p-value of each pair, to four decimal places.
+     * @param   rejectedCount
+     *      The number of pairs that are rejected, which come first.
+     * @param   comparisonCounts
+     *      The number of comparisons to correct for, for each pair.
+     */
+    private void checkPublishedExample(
+        final ShafferStaticCorrection.Statistic result,
+        final int[][] pairs,
+        final double[] pvalues,
+        final int rejectedCount,
+        final int[] comparisonCounts)
+    {
+        for( int n = 0; n < pairs.length; n++ )
+        {
+            final int i = pairs[n][0];
+            final int j = pairs[n][1];
+            assertEquals( pvalues[n],
+                result.getNullHypothesisProbability( i, j ), 0.0001 );
+            assertEquals( SidakCorrection.adjust(
+                result.getUncompensatedAlpha(), comparisonCounts[n] ),
+                result.getAdjustedAlpha( i, j ), TOLERANCE );
+            assertEquals( n >= rejectedCount,
+                result.acceptNullHypothesis( i, j ) );
+        }
+    }
+
+    /**
+     * Compares two treatments by their average ranks, each given as a single
+     * value, with the z-test for ranks from the Friedman test.
+     */
+    private static class AverageRankConfidence
+        extends GaussianConfidence
+    {
+
+        /** The standard error of the difference of two average ranks. */
+        private final double standardError;
+
+        /**
+         * Creates a new test of average ranks.
+         *
+         * @param   treatmentCount
+         *      The number of treatments that are ranked.
+         * @param   blockCount
+         *      The number of rankings averaged.
+         */
+        private AverageRankConfidence(
+            final int treatmentCount,
+            final int blockCount)
+        {
+            this.standardError = Math.sqrt(
+                treatmentCount * (treatmentCount + 1) / (6.0 * blockCount) );
+        }
+
+        @Override
+        public GaussianConfidence.Statistic evaluateNullHypothesis(
+            final Collection<? extends Number> data1,
+            final Collection<? extends Number> data2)
+        {
+            final double difference = data1.iterator().next().doubleValue()
+                - data2.iterator().next().doubleValue();
+            return new GaussianConfidence.Statistic(
+                Math.abs( difference ) / this.standardError );
+        }
+
     }
 
 //    @Test
