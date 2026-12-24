@@ -134,7 +134,8 @@ public class LinearRegression
      * Computes the linear regression for the given Collection of
      * InputOutputPairs.  The inputs of the pairs is the independent variable,
      * and the pair output is the dependent variable (variable to predict).
-     * The pairs can have an associated weight to bias the regression equation.
+     * The pairs can have an associated weight, which counts the same as
+     * repeating the pair that many times.
      * @param data 
      * Collection of InputOutputPairs for the variables.  Can be 
      * WeightedInputOutputPairs.
@@ -162,13 +163,16 @@ public class LinearRegression
             double output = pair.getOutput();
             Vector input = pair.getInput().convertToVector().stack(one);
 
-            // We don't want Xt to have the weight factor too
             final double weight = DatasetUtil.getWeight(pair);
             if( weight != 1.0 )
             {
+                // The errors get squared, so scale by the square root of the
+                // weight to count the example by its weight.
+                final double scale = Math.sqrt(Math.abs(weight));
+
                 // We can use scaleEquals() here because of the stack() method
-                input.scaleEquals(weight);
-                output *= weight;
+                input.scaleEquals(scale);
+                output *= scale;
             }
             Xt.setRow( n, input );
             X.setColumn( n, input );

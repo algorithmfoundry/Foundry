@@ -127,9 +127,13 @@ public class MultivariateLinearRegression
             final double weight = DatasetUtil.getWeight(pair);
             if( weight != 1.0 )
             {
+                // The errors get squared, so scale by the square root of the
+                // weight to count the example by its weight.
+                final double scale = Math.sqrt(Math.abs(weight));
+
                 // We can use scaleEquals() here because of the stack() method
-                input.scaleEquals(weight);
-                output = output.scale(weight);
+                input.scaleEquals(scale);
+                output = output.scale(scale);
             }
             Xt.setRow( i, input );
             X.setColumn( i, input );

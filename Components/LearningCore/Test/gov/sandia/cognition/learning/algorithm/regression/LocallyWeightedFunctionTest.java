@@ -231,11 +231,12 @@ public class LocallyWeightedFunctionTest
         double y3 = f.evaluate(data.get(2).getInput());
         System.out.println( "Y3: " + y3 + ", approximator: " + f.getLocalApproximator() );
         
-        // I computed these values BY HAND in octave (ugh)
+        // Computed separately from the weighted means, with the kernel as the
+        // weight of each example.
         final double EPS = 1e-5;
-        assertEquals( -0.0300881836, y1, EPS );
-        assertEquals(  1.4238831152, y2, EPS );
-        assertEquals(  3.9699118164, y3, EPS );
+        assertEquals( -0.1334762314, y1, EPS );
+        assertEquals(  1.5481372381, y2, EPS );
+        assertEquals(  3.8665237686, y3, EPS );
     }
  
 }

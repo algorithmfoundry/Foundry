@@ -19,12 +19,14 @@ import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.VectorFactory;
+import java.util.ArrayList;
 import java.util.LinkedList;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.function.vector.MultivariateDiscriminant;
 import gov.sandia.cognition.learning.function.vector.MultivariateDiscriminantWithBias;
 import gov.sandia.cognition.math.matrix.Vector;
 import java.util.Collection;
+import java.util.List;
 import java.util.Random;
 import org.junit.Test;
 import static org.junit.Assert.*;
@@ -169,5 +171,42 @@ public class MultivariateLinearRegressionTest
         assertTrue( A.equals( fhat.getDiscriminant(), 1e-5 ) );
     }
 
+    /**
+     * Tests that an example with a weight counts the same as repeating it that
+     * many times.
+     */
+    @Test
+    public void testWeightSameAsRepeating()
+    {
+        final List<InputOutputPair<Vector, Vector>> weighted = new ArrayList<>();
+        final List<InputOutputPair<Vector, Vector>> repeated = new ArrayList<>();
+        for (int i = 0; i < 20; i++)
+        {
+            final Vector input = VectorFactory.getDefault()
+                .createUniformRandom(3, -1.0, 1.0, RANDOM);
+            final Vector output = VectorFactory.getDefault()
+                .createUniformRandom(2, -1.0, 1.0, RANDOM);
+            final int weight = i % 5;
+            weighted.add(DefaultWeightedInputOutputPair.create(
+                input, output, (double) weight));
+            for (int j = 0; j < weight; j++)
+            {
+                repeated.add(DefaultInputOutputPair.create(input, output));
+            }
+        }
+
+        final MultivariateLinearRegression instance =
+            new MultivariateLinearRegression();
+        assertTrue(instance.learn(repeated).convertToVector().equals(
+            instance.learn(weighted).convertToVector(), 1e-10));
+
+        instance.setUsePseudoInverse(false);
+        for (final double regularization : new double[] {0.0, 2.0})
+        {
+            instance.setRegularization(regularization);
+            assertTrue(instance.learn(repeated).convertToVector().equals(
+                instance.learn(weighted).convertToVector(), 1e-10));
+        }
+    }
 
 }
