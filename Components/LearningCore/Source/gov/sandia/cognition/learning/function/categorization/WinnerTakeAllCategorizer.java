@@ -18,7 +18,7 @@ import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.learning.algorithm.AbstractBatchLearnerContainer;
 import gov.sandia.cognition.learning.algorithm.BatchLearner;
 import gov.sandia.cognition.learning.algorithm.SupervisedBatchLearner;
-import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
+import gov.sandia.cognition.learning.data.DatasetUtil;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.data.DefaultWeightedValueDiscriminant;
 import gov.sandia.cognition.math.matrix.Vector;
@@ -211,24 +211,19 @@ public class WinnerTakeAllCategorizer<InputType, CategoryType>
                 }
             }
 
-            // Now convert the dataset to have the output be vectors.
+            // Now convert the dataset to have the output be vectors. This keeps
+            // any example weights.
             final int categoryCount = categoryIndices.size();
             final ArrayList<InputOutputPair<InputType, Vector>> vectorData =
-                new ArrayList<InputOutputPair<InputType, Vector>>(data.size());
-            for (InputOutputPair<? extends InputType, CategoryType> example
-                : data)
-            {
-                final CategoryType category = example.getOutput();
-                final int index = categoryIndices.get(category);
-
-
+                DatasetUtil.transformOutputs(data, (
+                    final CategoryType category) ->
+                {
 // TODO: Make use of the boolean encoding code from the data package at some point.
-                final Vector output = this.getVectorFactory().createVector(
-                    categoryCount, -1.0);
-                output.setElement(index, +1.0);
-                vectorData.add(new DefaultInputOutputPair<InputType, Vector>(
-                    example.getInput(), output));
-            }
+                    final Vector output = this.getVectorFactory().createVector(
+                        categoryCount, -1.0);
+                    output.setElement(categoryIndices.get(category), +1.0);
+                    return output;
+                });
 
             // Do the learning.
             final Evaluator<? super InputType, ? extends Vectorizable> learned =

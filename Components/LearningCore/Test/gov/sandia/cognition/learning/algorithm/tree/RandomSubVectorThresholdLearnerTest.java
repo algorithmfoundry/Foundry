@@ -14,12 +14,17 @@
 
 package gov.sandia.cognition.learning.algorithm.tree;
 
+import gov.sandia.cognition.learning.data.DatasetUtil;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
+import gov.sandia.cognition.learning.data.DefaultWeightedInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.function.categorization.VectorElementThresholdCategorizer;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
+import gov.sandia.cognition.math.matrix.Vectorizable;
+import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Random;
 import junit.framework.TestCase;
 
@@ -342,6 +347,68 @@ public class RandomSubVectorThresholdLearnerTest
         vectorFactory = VectorFactory.getDefault();
         instance.setVectorFactory(vectorFactory);
         assertSame(vectorFactory, instance.getVectorFactory());
+    }
+
+    /**
+     * Test that the learn method passes on example weights and the values of
+     * the chosen dimensions to a learner that needs a copy of the data.
+     */
+    public void testLearnWeights()
+    {
+        final RecordingDeciderLearner subLearner =
+            new RecordingDeciderLearner();
+        final RandomSubVectorThresholdLearner<String> instance =
+            new RandomSubVectorThresholdLearner<String>(
+                subLearner, 1.0, random);
+        instance.setDimensionsToConsider(new int[] {2, 0});
+
+        final VectorFactory<?> vectorFactory = VectorFactory.getDefault();
+        final ArrayList<InputOutputPair<Vector, String>> data =
+            new ArrayList<InputOutputPair<Vector, String>>();
+        data.add(DefaultWeightedInputOutputPair.create(
+            (Vector) vectorFactory.copyValues(1.0, 2.0, 3.0), "a", 4.0));
+        data.add(DefaultInputOutputPair.create(
+            (Vector) vectorFactory.copyValues(5.0, 6.0, 7.0), "b"));
+
+        // The index is changed back to the one in the original vectors.
+        assertEquals(0, instance.learn(data).getIndex());
+
+        assertEquals(2, subLearner.data.size());
+        int i = 0;
+        for (final InputOutputPair<? extends Vectorizable, String> example
+            : subLearner.data)
+        {
+            final InputOutputPair<Vector, String> source = data.get(i);
+            assertEquals(vectorFactory.copyValues(
+                source.getInput().getElement(2),
+                source.getInput().getElement(0)), example.getInput());
+            assertEquals(source.getOutput(), example.getOutput());
+            assertEquals(DatasetUtil.getWeight(source),
+                DatasetUtil.getWeight(example));
+            i++;
+        }
+    }
+
+    /**
+     * A learner that keeps the data it is given and always uses the second
+     * dimension.
+     */
+    private static class RecordingDeciderLearner
+        extends AbstractCloneableSerializable
+        implements DeciderLearner<Vectorizable, String, Boolean, VectorElementThresholdCategorizer>
+    {
+
+        /** The data from the last call to learn. */
+        private Collection<? extends InputOutputPair<? extends Vectorizable, String>> data;
+
+        @Override
+        public VectorElementThresholdCategorizer learn(
+            final Collection<? extends InputOutputPair<? extends Vectorizable, String>> data)
+        {
+            this.data = data;
+            return new VectorElementThresholdCategorizer(1, 0.0);
+        }
+
     }
 
 }

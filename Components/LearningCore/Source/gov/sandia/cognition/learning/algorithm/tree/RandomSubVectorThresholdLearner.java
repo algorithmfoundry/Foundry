@@ -16,7 +16,6 @@ package gov.sandia.cognition.learning.algorithm.tree;
 
 import gov.sandia.cognition.collection.ArrayUtil;
 import gov.sandia.cognition.learning.data.DatasetUtil;
-import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.function.categorization.VectorElementThresholdCategorizer;
 import gov.sandia.cognition.math.Permutation;
@@ -223,27 +222,25 @@ public class RandomSubVectorThresholdLearner<OutputType>
             return this.subLearner.learn(data);
         }
 
-        // Build up the dataset for the subspace.
+        // Build up the dataset for the subspace. This keeps any example
+        // weights.
         final ArrayList<InputOutputPair<Vector, OutputType>> subData =
-            new ArrayList<>(data.size());
-        for (InputOutputPair<? extends Vectorizable, OutputType> example
-            : data)
-        {
-            // Create the new subspace vector.
-            final Vector subVector = this.vectorFactory.createVector(
-                subDimensionality);
-
-            // Copy over the values from the original vector.
-            final Vector vector = example.getInput().convertToVector();
-            for (int i = 0; i < subDimensionality; i++)
+            DatasetUtil.transformInputs(data, (
+                final Vectorizable input) ->
             {
-                subVector.setElement(i, vector.getElement(subDimensions[i]));
-            }
+                // Create the new subspace vector.
+                final Vector subVector = this.vectorFactory.createVector(
+                    subDimensionality);
 
-            // Add the new example.
-            subData.add(new DefaultInputOutputPair<>(
-                subVector, example.getOutput()));
-        }
+                // Copy over the values from the original vector.
+                final Vector vector = input.convertToVector();
+                for (int i = 0; i < subDimensionality; i++)
+                {
+                    subVector.setElement(i, vector.getElement(subDimensions[i]));
+                }
+
+                return subVector;
+            });
 
         // Learn on the subspace data.
         final VectorElementThresholdCategorizer subDecider =

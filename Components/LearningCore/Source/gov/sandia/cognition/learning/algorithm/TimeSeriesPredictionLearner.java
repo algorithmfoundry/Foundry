@@ -15,7 +15,7 @@
 package gov.sandia.cognition.learning.algorithm;
 
 import gov.sandia.cognition.evaluator.Evaluator;
-import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
+import gov.sandia.cognition.learning.data.DatasetUtil;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.data.feature.DelayFunction;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
@@ -158,27 +158,13 @@ public class TimeSeriesPredictionLearner<InputType,OutputType,EvaluatorType exte
         final Collection<? extends InputOutputPair<? extends InputType, OutputType>> data )
     {
 
-        int capacity = data.size() - predictionHorizon;
-        if( capacity < 0 )
-        {
-            capacity = 0;
-        }
+        // Lag the inputs. Each example keeps its own output and any weight.
         ArrayList<InputOutputPair<InputType,OutputType>> result =
-            new ArrayList<InputOutputPair<InputType, OutputType>>( capacity );
-        
-        DelayFunction<InputType> delay =
-            new DelayFunction<InputType>( predictionHorizon );
-        int index = -predictionHorizon;
-        for( InputOutputPair<? extends InputType,OutputType> value : data )
-        {
-            InputType laggedInput = delay.evaluate( value.getInput() );
-            if( index >= 0 )
-            {
-                result.add( new DefaultInputOutputPair<InputType, OutputType>(
-                    laggedInput, value.getOutput() ) );
-            }
-            index++;
-        }
+            DatasetUtil.transformInputs( data,
+                new DelayFunction<InputType>( predictionHorizon ) );
+
+        // The first outputs have no input from far enough in the past.
+        result.subList( 0, Math.min( predictionHorizon, result.size() ) ).clear();
 
         return result;
         

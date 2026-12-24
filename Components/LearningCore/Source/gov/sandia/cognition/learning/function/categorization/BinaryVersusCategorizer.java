@@ -20,7 +20,6 @@ import gov.sandia.cognition.learning.algorithm.AbstractBatchLearnerContainer;
 import gov.sandia.cognition.learning.algorithm.BatchLearner;
 import gov.sandia.cognition.learning.algorithm.SupervisedBatchLearner;
 import gov.sandia.cognition.learning.data.DatasetUtil;
-import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.DefaultWeightedValueDiscriminant;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.statistics.distribution.DefaultDataDistribution;
@@ -253,31 +252,24 @@ public class BinaryVersusCategorizer<InputType, CategoryType>
                     // This is the true category.
                     final CategoryType trueCategory = categoriesList.get(j);
 
-                    final ArrayList<InputOutputPair<InputType, Boolean>> versusData =
-                        new ArrayList<InputOutputPair<InputType, Boolean>>();
-
+                    // Find the examples that belong to either category.
+                    final ArrayList<InputOutputPair<? extends InputType, CategoryType>> pairData =
+                        new ArrayList<InputOutputPair<? extends InputType, CategoryType>>();
                     for (InputOutputPair<? extends InputType, CategoryType> example
                         : data)
                     {
-                        // The category of the label.
                         final CategoryType category = example.getOutput();
-
-                        if (falseCategory.equals(category))
+                        if (   falseCategory.equals(category)
+                            || trueCategory.equals(category))
                         {
-                            // This is an example belonging to the false
-                            // category.
-                            versusData.add(new DefaultInputOutputPair<InputType, Boolean>(
-                                example.getInput(), false));
-                        }
-                        else if (trueCategory.equals(category))
-                        {
-                            // This is an example belonging to the true
-                            // category.
-                            versusData.add(new DefaultInputOutputPair<InputType, Boolean>(
-                                example.getInput(), true));
+                            pairData.add(example);
                         }
                         // else - The example did not belong to either category.
                     }
+
+                    // Convert the outputs. This keeps any example weights.
+                    final ArrayList<InputOutputPair<InputType, Boolean>> versusData =
+                        DatasetUtil.transformOutputs(pairData, trueCategory::equals);
 
                     // Learn on the binary data.
                     final Evaluator<? super InputType, Boolean> learned =

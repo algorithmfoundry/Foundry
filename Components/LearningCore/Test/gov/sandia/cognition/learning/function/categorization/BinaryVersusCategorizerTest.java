@@ -15,9 +15,11 @@
 package gov.sandia.cognition.learning.function.categorization;
 
 import gov.sandia.cognition.evaluator.Evaluator;
+import gov.sandia.cognition.learning.algorithm.baseline.WeightedMostFrequentLearner;
 import gov.sandia.cognition.learning.algorithm.tree.CategorizationTreeLearner;
 import gov.sandia.cognition.learning.algorithm.tree.VectorThresholdInformationGainLearner;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
+import gov.sandia.cognition.learning.data.DefaultWeightedInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
@@ -233,6 +235,58 @@ public class BinaryVersusCategorizerTest
         assertEquals(2, result.getCategories().size());
         assertTrue(result.getCategories().contains("a"));
         assertTrue(result.getCategories().contains("b"));
+    }
+
+    /**
+     * Test that the Learner class passes on example weights.
+     */
+    public void testLearnerWeights()
+    {
+        final List<InputOutputPair<Vector3, String>> data =
+            new LinkedList<InputOutputPair<Vector3, String>>();
+        final Vector3 input = new Vector3(1.0, 2.0, 3.0);
+        data.add(DefaultWeightedInputOutputPair.create(input, "a", 5.0));
+        data.add(DefaultInputOutputPair.create(input, "b"));
+        data.add(DefaultInputOutputPair.create(input, "b"));
+        data.add(DefaultWeightedInputOutputPair.create(input, "c", 0.5));
+        data.add(DefaultWeightedInputOutputPair.create(input, "c", 0.5));
+        data.add(DefaultWeightedInputOutputPair.create(input, "c", 0.5));
+
+        // The category with the most weight has the fewest examples. Examples
+        // without a weight count as one.
+        final BinaryVersusCategorizer<Vector3, String> result =
+            new BinaryVersusCategorizer.Learner<Vector3, String>(
+                new WeightedMostFrequentLearner<Boolean>()).learn(data);
+        assertEquals("a", result.evaluate(input));
+
+        // The false category comes first in each pair.
+        assertEquals(false, evaluatePair(result, "a", "b", input));
+        assertEquals(false, evaluatePair(result, "a", "c", input));
+        assertEquals(false, evaluatePair(result, "b", "c", input));
+    }
+
+    /**
+     * Evaluates the binary categorizer for one pair of categories.
+     *
+     * @param   categorizer
+     *      The categorizer.
+     * @param   falseCategory
+     *      The false category of the pair.
+     * @param   trueCategory
+     *      The true category of the pair.
+     * @param   input
+     *      The input to evaluate.
+     * @return
+     *      The answer of the binary categorizer.
+     */
+    private static boolean evaluatePair(
+        final BinaryVersusCategorizer<Vector3, String> categorizer,
+        final String falseCategory,
+        final String trueCategory,
+        final Vector3 input)
+    {
+        return categorizer.getCategoryPairsToEvaluatorMap().get(
+            DefaultPair.create(falseCategory, trueCategory)).evaluate(input);
     }
 
 }
