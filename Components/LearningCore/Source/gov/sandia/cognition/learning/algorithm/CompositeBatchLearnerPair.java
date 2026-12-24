@@ -12,6 +12,7 @@ import gov.sandia.cognition.evaluator.CompositeEvaluatorPair;
 import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.learning.algorithm.baseline.ConstantLearner;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ObjectUtil;
 import gov.sandia.cognition.util.Pair;
 import java.util.Collection;
 
@@ -23,6 +24,9 @@ import java.util.Collection;
  * takes the evaluator learned from the second learner and then composes the
  * two evaluators together to create a composite evaluator. Thus, this class
  * can be used to layer learning algorithms.
+ *
+ * To layer unsupervised learners before a supervised one, pass this as the
+ * input learner of {@link InputOutputTransformedBatchLearner}.
  *
  * @param   <InputType>
  *      The type of the input data. It is passed to the first learning
@@ -78,6 +82,20 @@ public class CompositeBatchLearnerPair<InputType, IntermediateType, OutputType>
         
         this.firstLearner = firstLearner;
         this.secondLearner = secondLearner;
+    }
+
+    @Override
+    public CompositeBatchLearnerPair<InputType, IntermediateType, OutputType> clone()
+    {
+        @SuppressWarnings("unchecked")
+        final CompositeBatchLearnerPair<InputType, IntermediateType, OutputType> clone =
+            (CompositeBatchLearnerPair<InputType, IntermediateType, OutputType>)
+            super.clone();
+
+        clone.firstLearner = ObjectUtil.cloneSafe(this.firstLearner);
+        clone.secondLearner = ObjectUtil.cloneSafe(this.secondLearner);
+
+        return clone;
     }
 
     /**

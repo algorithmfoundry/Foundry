@@ -58,7 +58,7 @@ import java.util.Collection;
     url="http://ece-classweb.ucsd.edu/winter06/ece173/documents/Sanger%201989%20--%20Optimal%20Unsupervised%20Learning%20in%20a%20Single-layer%20Linear%20FeedforwardNN.pdf"
 )
 public class GeneralizedHebbianAlgorithm
-    extends AbstractAnytimeBatchLearner<Collection<Vector>, PrincipalComponentsAnalysisFunction>
+    extends AbstractAnytimeBatchLearner<Collection<? extends Vector>, PrincipalComponentsAnalysisFunction>
     implements PrincipalComponentsAnalysis, MeasurablePerformanceAlgorithm
 {
     

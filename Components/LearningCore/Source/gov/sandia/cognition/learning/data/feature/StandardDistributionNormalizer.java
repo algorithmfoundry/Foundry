@@ -15,6 +15,7 @@
 package gov.sandia.cognition.learning.data.feature;
 
 import gov.sandia.cognition.collection.NumberComparator;
+import gov.sandia.cognition.evaluator.ReversibleEvaluator;
 import gov.sandia.cognition.learning.algorithm.BatchLearner;
 import gov.sandia.cognition.statistics.distribution.UnivariateGaussian;
 import gov.sandia.cognition.math.AbstractUnivariateScalarFunction;
@@ -39,6 +40,7 @@ import java.util.Collections;
  */
 public class StandardDistributionNormalizer
     extends AbstractUnivariateScalarFunction
+    implements ReversibleEvaluator<Double, Double, StandardDistributionNormalizer>
 {
 
     /** The default mean is {@value}. */
@@ -128,6 +130,24 @@ public class StandardDistributionNormalizer
         final double value)
     {
         return (value - this.mean) / this.standardDeviation;
+    }
+
+    /**
+     * Creates the reverse of this normalizer, which maps normalized values
+     * back to their original scale. It is also a normalizer because the
+     * reverse can be written in the same form:
+     * <BR><BR>
+     *    x = (y - (-mean / standardDeviation)) / (1 / standardDeviation)
+     *
+     * @return
+     *      A new normalizer that reverses this one.
+     * @since   4.1.0
+     */
+    @Override
+    public StandardDistributionNormalizer reverse()
+    {
+        return new StandardDistributionNormalizer(
+            -this.mean / this.standardDeviation, 1.0 / this.variance);
     }
 
     /**
@@ -261,7 +281,7 @@ public class StandardDistributionNormalizer
      */
     public static class Learner
         extends AbstractCloneableSerializable
-        implements BatchLearner<Collection<Double>, StandardDistributionNormalizer>
+        implements BatchLearner<Collection<? extends Double>, StandardDistributionNormalizer>
     {
 
         /** The default percentage of outliers is {@value}. */
@@ -300,7 +320,7 @@ public class StandardDistributionNormalizer
          *         values.
          */
         public StandardDistributionNormalizer learn(
-            final Collection<Double> values)
+            final Collection<? extends Double> values)
         {
             return StandardDistributionNormalizer.learn(
                 values, this.outlierPercent);

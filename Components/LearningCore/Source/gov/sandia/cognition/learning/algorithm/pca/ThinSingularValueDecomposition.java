@@ -84,7 +84,7 @@ public class ThinSingularValueDecomposition
      * "U" matrix of the Singular Value Decomposition.
      */
     public PrincipalComponentsAnalysisFunction learn(
-        final Collection<Vector> data)
+        final Collection<? extends Vector> data)
     {
         PrincipalComponentsAnalysisFunction pca =
             ThinSingularValueDecomposition.learn(data, this.getNumComponents());
@@ -107,7 +107,7 @@ public class ThinSingularValueDecomposition
      * "U" matrix of the Singular Value Decomposition.
      */
     public static PrincipalComponentsAnalysisFunction learn(
-        final Collection<Vector> data,
+        final Collection<? extends Vector> data,
         final int numComponents)
     {
 

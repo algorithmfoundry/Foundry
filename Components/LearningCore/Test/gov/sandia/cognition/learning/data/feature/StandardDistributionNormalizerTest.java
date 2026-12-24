@@ -14,9 +14,15 @@
 
 package gov.sandia.cognition.learning.data.feature;
 
+import gov.sandia.cognition.evaluator.CompositeEvaluatorTriple;
+import gov.sandia.cognition.learning.algorithm.InputOutputTransformedBatchLearner;
+import gov.sandia.cognition.learning.algorithm.baseline.MeanLearner;
+import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
+import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.statistics.distribution.UnivariateGaussian;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.List;
 import java.util.Random;
 import junit.framework.TestCase;
 
@@ -404,4 +410,48 @@ public class StandardDistributionNormalizerTest
         }
     }
 
+    /**
+     * Test of reverse method, of class StandardDistributionNormalizer.
+     */
+    public void testReverse()
+    {
+        final StandardDistributionNormalizer instance =
+            new StandardDistributionNormalizer(3.0, 4.0);
+        final StandardDistributionNormalizer reverse = instance.reverse();
+        assertEquals(3.0, reverse.evaluate(0.0), 1e-10);
+        assertEquals(5.0, reverse.evaluate(1.0), 1e-10);
+        for (double value : new double[] {-1e6, -1.0, 0.0, 3.0, 7.5, 1e6})
+        {
+            assertEquals(value,
+                reverse.evaluate(instance.evaluate(value)), 1e-8);
+        }
+
+        // The original is not changed.
+        assertEquals(3.0, instance.getMean());
+        assertEquals(4.0, instance.getVariance());
+    }
+
+    /**
+     * Tests using the learner to normalize the outputs that another learner is
+     * trained on.
+     */
+    public void testInputOutputTransformedBatchLearner()
+    {
+        final List<InputOutputPair<String, Double>> data = new ArrayList<>();
+        data.add(DefaultInputOutputPair.create("a", 1.0));
+        data.add(DefaultInputOutputPair.create("b", 2.0));
+        data.add(DefaultInputOutputPair.create("c", 6.0));
+
+        final InputOutputTransformedBatchLearner<String, String, Double, Double> learner =
+            InputOutputTransformedBatchLearner.createOutputTransformed(
+                new MeanLearner(),
+                new StandardDistributionNormalizer.Learner());
+        final CompositeEvaluatorTriple<String, String, Double, Double> result =
+            learner.learn(data);
+
+        // The mean of the normalized outputs is zero, which is then reversed
+        // to give the original mean.
+        assertEquals(0.0, result.getSecond().evaluate("a"), 1e-10);
+        assertEquals(3.0, result.evaluate("a"), 1e-10);
+    }
 }

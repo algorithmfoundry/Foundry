@@ -40,7 +40,7 @@ import java.util.Collection;
     notes="The Wikipedia page on PCA is a too opinionated, but the gist is there."
 )
 public interface PrincipalComponentsAnalysis
-    extends BatchLearner<Collection<Vector>, PrincipalComponentsAnalysisFunction>,
+    extends BatchLearner<Collection<? extends Vector>, PrincipalComponentsAnalysisFunction>,
     CloneableSerializable
 {
 
