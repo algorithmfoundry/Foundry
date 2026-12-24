@@ -75,6 +75,7 @@ Changes since last release:
     * Fixed AdaptiveRejectionSampling envelopes throwing outside the support; they now give zero density there.
     * Fixed decision tree learners throwing an exception when tied values leave no valid split (#45).
     * Fixed HolmCorrection not accepting all remaining hypotheses after the first accepted one.
+    * Fixed ShafferStaticCorrection reporting an adjusted alpha of 0 after the first accepted hypothesis.
   * Text:
     * Preserved small counts in logarithmic term weights.
     * Fixed ParallelLatentDirichletAllocationVectorGibbsSampler failing on counts that are not integers.
