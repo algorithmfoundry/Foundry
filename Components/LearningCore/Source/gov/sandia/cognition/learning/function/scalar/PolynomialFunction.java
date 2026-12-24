@@ -20,7 +20,7 @@ import gov.sandia.cognition.learning.algorithm.SupervisedBatchLearner;
 import gov.sandia.cognition.learning.algorithm.gradient.ParameterGradientEvaluator;
 import gov.sandia.cognition.learning.algorithm.minimization.line.InputOutputSlopeTriplet;
 import gov.sandia.cognition.learning.algorithm.regression.LinearRegression;
-import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
+import gov.sandia.cognition.learning.data.DatasetUtil;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.function.vector.ScalarBasisSet;
 import gov.sandia.cognition.math.AbstractDifferentiableUnivariateScalarFunction;
@@ -1080,14 +1080,10 @@ public class PolynomialFunction
             final Collection<? extends InputOutputPair<? extends Double, Double>> data)
         {
 
-            // The first task is to create the Vector-space representation
+            // The first task is to create the Vector-space representation.
+            // This keeps any example weights.
             ArrayList<InputOutputPair<Vector,Double>> vectorData =
-                new ArrayList<InputOutputPair<Vector, Double>>( data.size() );
-            for( InputOutputPair<? extends Double,Double> pair : data )
-            {
-                Vector phi = this.polynomials.evaluate( pair.getInput() );
-                vectorData.add( DefaultInputOutputPair.create( phi, pair.getOutput() ) );
-            }
+                DatasetUtil.transformInputs( data, this.polynomials );
 
             LinearRegression regression = new LinearRegression();
             LinearDiscriminantWithBias linearResult = regression.learn(vectorData);

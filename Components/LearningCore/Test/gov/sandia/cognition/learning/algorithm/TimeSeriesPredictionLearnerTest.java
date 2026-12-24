@@ -15,8 +15,11 @@
 package gov.sandia.cognition.learning.algorithm;
 
 import gov.sandia.cognition.learning.data.InputOutputPair;
+import gov.sandia.cognition.learning.data.DatasetUtil;
+import gov.sandia.cognition.learning.data.WeightedInputOutputPair;
 import gov.sandia.cognition.learning.algorithm.nearest.KNearestNeighborExhaustive;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
+import gov.sandia.cognition.learning.data.DefaultWeightedInputOutputPair;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -169,6 +172,34 @@ public class TimeSeriesPredictionLearnerTest
         result = TimeSeriesPredictionLearner.createPredictionDataset( data.size()+1, data );
         assertEquals( 0, result.size() );
 
+    }
+
+    /**
+     * Test that the createPredictionDataset method keeps the weight of the
+     * example that each output comes from.
+     */
+    public void testCreatePredictionDatasetWeights()
+    {
+        final List<InputOutputPair<String, String>> data =
+            new ArrayList<InputOutputPair<String, String>>();
+        data.add(DefaultWeightedInputOutputPair.create("a", "A", 2.0));
+        data.add(DefaultWeightedInputOutputPair.create("b", "B", 3.0));
+        data.add(DefaultInputOutputPair.create("c", "C"));
+        data.add(DefaultWeightedInputOutputPair.create("d", "D", 5.0));
+
+        final ArrayList<InputOutputPair<String, String>> result =
+            TimeSeriesPredictionLearner.createPredictionDataset(1, data);
+        assertEquals(3, result.size());
+        for (int i = 0; i < result.size(); i++)
+        {
+            final InputOutputPair<String, String> source = data.get(i + 1);
+            assertEquals(data.get(i).getInput(), result.get(i).getInput());
+            assertEquals(source.getOutput(), result.get(i).getOutput());
+            assertEquals(DatasetUtil.getWeight(source),
+                DatasetUtil.getWeight(result.get(i)));
+            assertEquals(source instanceof WeightedInputOutputPair,
+                result.get(i) instanceof WeightedInputOutputPair);
+        }
     }
 
 }

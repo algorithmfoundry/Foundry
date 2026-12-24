@@ -17,6 +17,7 @@ package gov.sandia.cognition.learning.function.categorization;
 import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.learning.algorithm.regression.MultivariateLinearRegression;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
+import gov.sandia.cognition.learning.data.DefaultWeightedInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.function.vector.MultivariateDiscriminant;
 import gov.sandia.cognition.learning.function.vector.VectorizableVectorConverter;
@@ -25,6 +26,7 @@ import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
 import gov.sandia.cognition.util.WeightedValue;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.Set;
@@ -234,6 +236,52 @@ public class WinnerTakeAllCategorizerTest
         assertEquals("a", instance.evaluate(new Vector3(0.0, 0.0, 0.0)));
         assertEquals("a", instance.evaluate(new Vector3(0.0, -1.0, -1.0)));
         assertEquals("a", instance.evaluate(new Vector3(1.0, 1.0, 1.0)));
+    }
+
+    /**
+     * Test that the Learner class passes on example weights.
+     */
+    public void testLearnerWeights()
+    {
+        final Vector3 first = new Vector3(1.0, 0.5, 0.0);
+        final Vector3 second = new Vector3(1.0, 0.0, 0.5);
+        final Vector3 third = new Vector3(0.5, 1.0, 1.0);
+
+        // A weight of three should be the same as three examples.
+        final ArrayList<InputOutputPair<Vector, String>> weighted =
+            new ArrayList<InputOutputPair<Vector, String>>();
+        final ArrayList<InputOutputPair<Vector, String>> repeated =
+            new ArrayList<InputOutputPair<Vector, String>>();
+        weighted.add(new DefaultWeightedInputOutputPair<Vector, String>(first, "a", 3.0));
+        for (int i = 0; i < 3; i++)
+        {
+            repeated.add(new DefaultInputOutputPair<Vector, String>(first, "a"));
+        }
+        for (final ArrayList<InputOutputPair<Vector, String>> data
+            : Arrays.asList(weighted, repeated))
+        {
+            data.add(new DefaultInputOutputPair<Vector, String>(first, "b"));
+            data.add(new DefaultInputOutputPair<Vector, String>(first, "b"));
+            data.add(new DefaultInputOutputPair<Vector, String>(second, "b"));
+            data.add(new DefaultInputOutputPair<Vector, String>(third, "b"));
+        }
+
+        final WinnerTakeAllCategorizer.Learner<Vector, String> learner =
+            new WinnerTakeAllCategorizer.Learner<Vector, String>();
+        learner.setLearner(new MultivariateLinearRegression());
+        final WinnerTakeAllCategorizer<Vector, String> expected =
+            learner.learn(repeated);
+        final WinnerTakeAllCategorizer<Vector, String> actual =
+            learner.learn(weighted);
+        assertEquals("a", expected.evaluate(first));
+        for (final Vector input : Arrays.<Vector>asList(first, second, third))
+        {
+            assertEquals(expected.evaluate(input), actual.evaluate(input));
+            assertEquals(
+                expected.evaluateWithDiscriminant(input).getDiscriminant(),
+                actual.evaluateWithDiscriminant(input).getDiscriminant(),
+                1e-8);
+        }
     }
 
 }

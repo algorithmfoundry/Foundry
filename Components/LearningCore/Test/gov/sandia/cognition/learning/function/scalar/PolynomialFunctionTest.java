@@ -16,12 +16,14 @@ package gov.sandia.cognition.learning.function.scalar;
 
 import gov.sandia.cognition.learning.algorithm.minimization.line.InputOutputSlopeTriplet;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
+import gov.sandia.cognition.learning.data.DefaultWeightedInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.function.vector.ScalarBasisSet;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Vector;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.LinkedList;
 import java.util.Random;
 import junit.framework.TestCase;
@@ -208,6 +210,35 @@ public class PolynomialFunctionTest extends TestCase
         double EPS = 1e-5;
         assertTrue( t1.convertToVector().equals( e1.convertToVector(), EPS ) );
 
+    }
+
+    /**
+     * Test that the learn method of PolynomialFunction.Regression uses example
+     * weights.
+     */
+    public void testRegressionLearnWeights()
+    {
+        // A weight of ten should be the same as ten examples.
+        final Collection<InputOutputPair<Double, Double>> weighted =
+            new LinkedList<InputOutputPair<Double, Double>>();
+        final Collection<InputOutputPair<Double, Double>> repeated =
+            new LinkedList<InputOutputPair<Double, Double>>();
+        for (int x = 0; x < 4; x++)
+        {
+            final InputOutputPair<Double, Double> example =
+                DefaultInputOutputPair.create((double) x, random.nextDouble());
+            weighted.add(example);
+            repeated.add(example);
+        }
+        weighted.add(DefaultWeightedInputOutputPair.create(4.0, 5.0, 10.0));
+        repeated.addAll(Collections.nCopies(10,
+            DefaultInputOutputPair.create(4.0, 5.0)));
+
+        final Vector expected =
+            PolynomialFunction.Regression.learn(2, repeated).convertToVector();
+        final Vector actual =
+            PolynomialFunction.Regression.learn(2, weighted).convertToVector();
+        assertTrue(expected.equals(actual, 1e-8));
     }
 
     /**
