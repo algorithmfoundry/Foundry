@@ -21,6 +21,7 @@ import gov.sandia.cognition.evaluator.CompositeEvaluatorPair;
 import gov.sandia.cognition.learning.algorithm.AbstractAnytimeSupervisedBatchLearner;
 import gov.sandia.cognition.learning.data.DatasetUtil;
 import gov.sandia.cognition.learning.data.InputOutputPair;
+import gov.sandia.cognition.learning.data.feature.VectorStandardizer;
 import gov.sandia.cognition.learning.function.scalar.LinearDiscriminantWithBias;
 import gov.sandia.cognition.math.ProbabilityUtil;
 import gov.sandia.cognition.math.matrix.DiagonalMatrix;
@@ -42,6 +43,7 @@ import gov.sandia.cognition.util.ObjectUtil;
  * 
  * @author Kevin R. Dixon
  * @since 2.0
+ * @see LogisticRegression.Function#unstandardize
  */
 @PublicationReferences(
     references={
@@ -406,6 +408,29 @@ public class LogisticRegression
         public Function clone()
         {
             return (Function) super.clone();
+        }
+
+        /**
+         * Converts this function of standardized vectors into the same
+         * function of the original vectors, so that standardizing becomes part
+         * of the weights and bias.
+         *
+         * @param   standardizer
+         *      The standardizer for the inputs of this function. Cannot be
+         *      null.
+         * @return
+         *      A new function that gives the same value for a vector as this
+         *      one does for the standardized vector.
+         * @since   4.1.0
+         * @see     LinearDiscriminantWithBias#unstandardize
+         */
+        public Function unstandardize(
+            final VectorStandardizer standardizer)
+        {
+            final Function result = this.clone();
+            result.convertFromVector(this.getFirst().unstandardize(
+                standardizer).convertToVector());
+            return result;
         }
 
         @Override

@@ -15,13 +15,17 @@
 package gov.sandia.cognition.learning.algorithm.regression;
 
 import gov.sandia.cognition.learning.algorithm.regression.LogisticRegression.Function;
+import gov.sandia.cognition.learning.data.DatasetUtil;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.DefaultWeightedInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
+import gov.sandia.cognition.learning.data.feature.VectorStandardizer;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Vector;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedList;
+import java.util.List;
 import java.util.Random;
 import junit.framework.TestCase;
 
@@ -213,6 +217,44 @@ public class LogisticRegressionTest
     public void testLearnEmpty()
     {
         assertNull(new LogisticRegression().learn(Collections.emptyList()));
+    }
+
+    /**
+     * Test of unstandardize method, of class LogisticRegression.Function.
+     */
+    public void testFunctionUnstandardize()
+    {
+        final List<InputOutputPair<Vector, Double>> data = new ArrayList<>();
+        for (int i = 0; i < 100; i++)
+        {
+            final double x1 = random.nextGaussian();
+            final double x2 = random.nextGaussian();
+            data.add(DefaultInputOutputPair.create(
+                VectorFactory.getDefault().copyValues(
+                    0.01 * x1, 100.0 * x2 + 1000.0),
+                x1 - x2 + random.nextGaussian() > 0.0 ? 1.0 : 0.0));
+        }
+        final VectorStandardizer standardizer =
+            new VectorStandardizer.Learner().learn(
+                DatasetUtil.inputsList(data));
+
+        final Function instance = new LogisticRegression(0.5).learn(
+            DatasetUtil.transformInputs(data, standardizer));
+        final Vector parameters = instance.convertToVector();
+        final Function result = instance.unstandardize(standardizer);
+        for (final InputOutputPair<Vector, Double> example : data)
+        {
+            final Vector input = example.getInput();
+            assertEquals(instance.evaluate(standardizer.evaluate(input)),
+                result.evaluate(input), 1e-10);
+        }
+
+        // The original function is not changed.
+        assertEquals(parameters, instance.convertToVector());
+
+        // The reverse gives back the function of standardized vectors.
+        assertTrue(parameters.equals(result.unstandardize(
+            standardizer.reverse()).convertToVector(), 1e-10));
     }
 
 }

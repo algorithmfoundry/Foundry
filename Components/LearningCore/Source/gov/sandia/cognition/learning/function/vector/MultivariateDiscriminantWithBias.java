@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.learning.function.vector;
 
+import gov.sandia.cognition.learning.data.feature.VectorStandardizer;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
@@ -123,6 +124,33 @@ public class MultivariateDiscriminantWithBias
     {
         bias.assertDimensionalityEquals( this.getOutputDimensionality() );
         this.bias = bias;
+    }
+
+    /**
+     * Converts this function of standardized vectors into the same function of
+     * the original vectors, so that standardizing becomes part of the matrix
+     * and bias. This does the same as {@link
+     * gov.sandia.cognition.learning.function.scalar.LinearDiscriminantWithBias#unstandardize}
+     * for each output.
+     *
+     * @param   standardizer
+     *      The standardizer for the inputs of this function. Cannot be null.
+     * @return
+     *      A new function that gives the same value for a vector as this one
+     *      does for the standardized vector.
+     * @since   4.1.0
+     */
+    public MultivariateDiscriminantWithBias unstandardize(
+        final VectorStandardizer standardizer)
+    {
+        final Matrix weights = this.getDiscriminant().clone();
+        for (int i = 0; i < weights.getNumRows(); i++)
+        {
+            weights.setRow(i, weights.getRow(i).dotDivide(
+                standardizer.getStandardDeviation()));
+        }
+        return new MultivariateDiscriminantWithBias(weights,
+            this.getBias().minus(weights.times(standardizer.getMean())));
     }
 
     @Override

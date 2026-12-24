@@ -48,6 +48,7 @@ import java.util.Iterator;
  *
  * @author  Kevin R. Dixon
  * @since   2.0
+ * @see     LinearDiscriminantWithBias#unstandardize
  */
 @PublicationReferences(
     references={
