@@ -11,7 +11,9 @@ permissions:
 jobs:
   build:
     name: Java ${{ matrix.java }}
-    runs-on: ubuntu-latest
+    # This image has every Java version below installed. Newer ones don't have
+    # Java 8, so it would have to be downloaded for each build.
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
       # Run every Java version even when one fails, to see the whole picture.
