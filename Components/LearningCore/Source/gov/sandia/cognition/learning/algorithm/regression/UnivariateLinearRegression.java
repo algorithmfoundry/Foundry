@@ -124,6 +124,9 @@ public class UnivariateLinearRegression
         /** The weighted sum of squared input differences from their mean. */
         protected double inputSumSquaredDifferences;
 
+        /** The weighted sum of squared output differences from their mean. */
+        protected double outputSumSquaredDifferences;
+
         /**
          * The weighted sum of the input difference from its mean times the
          * output difference from its mean.
@@ -204,7 +207,7 @@ public class UnivariateLinearRegression
             final double weight)
         {
             // One example is the same as a statistic that contains only it.
-            this.combine(1, Math.abs(weight), input, output, 0.0, 0.0);
+            this.combine(1, Math.abs(weight), input, output, 0.0, 0.0, 0.0);
         }
 
         /**
@@ -237,6 +240,7 @@ public class UnivariateLinearRegression
         {
             this.combine(other.count, other.weightSum, other.inputMean,
                 other.outputMean, other.inputSumSquaredDifferences,
+                other.outputSumSquaredDifferences,
                 other.sumDifferenceProducts);
         }
 
@@ -253,6 +257,8 @@ public class UnivariateLinearRegression
          *      The output mean of the other statistic.
          * @param   otherInputSumSquaredDifferences
          *      The input sum of squared differences of the other statistic.
+         * @param   otherOutputSumSquaredDifferences
+         *      The output sum of squared differences of the other statistic.
          * @param   otherSumDifferenceProducts
          *      The sum of difference products of the other statistic.
          */
@@ -262,6 +268,7 @@ public class UnivariateLinearRegression
             final double otherInputMean,
             final double otherOutputMean,
             final double otherInputSumSquaredDifferences,
+            final double otherOutputSumSquaredDifferences,
             final double otherSumDifferenceProducts)
         {
             this.count += otherCount;
@@ -285,6 +292,8 @@ public class UnivariateLinearRegression
                 this.weightSum * fraction * inputDelta;
             this.inputSumSquaredDifferences += otherInputSumSquaredDifferences
                 + weightedInputDelta * inputDelta;
+            this.outputSumSquaredDifferences += otherOutputSumSquaredDifferences
+                + this.weightSum * fraction * outputDelta * outputDelta;
             this.sumDifferenceProducts += otherSumDifferenceProducts
                 + weightedInputDelta * outputDelta;
 
@@ -335,6 +344,31 @@ public class UnivariateLinearRegression
         public double getInputSumSquaredDifferences()
         {
             return this.inputSumSquaredDifferences;
+        }
+
+        /**
+         * Gets the weighted sum of squared output differences from their mean.
+         *
+         * @return
+         *      The weighted sum of squared output differences from their mean.
+         */
+        public double getOutputSumSquaredDifferences()
+        {
+            return this.outputSumSquaredDifferences;
+        }
+
+        /**
+         * Gets the weighted correlation between the inputs and outputs.
+         *
+         * @return
+         *      The correlation, between -1 and 1. It is 1 if the inputs or the
+         *      outputs are all the same.
+         */
+        public double getCorrelation()
+        {
+            final double scale = Math.sqrt(this.inputSumSquaredDifferences)
+                * Math.sqrt(this.outputSumSquaredDifferences);
+            return scale <= 0.0 ? 1.0 : this.sumDifferenceProducts / scale;
         }
 
         /**

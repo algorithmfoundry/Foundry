@@ -463,6 +463,116 @@ public class LinearRegressionTest
 
     }
 
+    /**
+     * Tests that a weight in the statistic counts the same as repeating the
+     * values that many times.
+     */
+    public void testStatisticWeightSameAsRepeating()
+    {
+        final List<Double> targets = new ArrayList<>();
+        final List<Double> estimates = new ArrayList<>();
+        final List<Double> weights = new ArrayList<>();
+        final List<Double> repeatedTargets = new ArrayList<>();
+        final List<Double> repeatedEstimates = new ArrayList<>();
+        for (int i = 0; i < 20; i++)
+        {
+            final double target = random.nextGaussian();
+            final double estimate = target + random.nextGaussian();
+            final int weight = i % 5;
+            targets.add(target);
+            estimates.add(estimate);
+            weights.add((double) weight);
+            for (int j = 0; j < weight; j++)
+            {
+                repeatedTargets.add(target);
+                repeatedEstimates.add(estimate);
+            }
+        }
+
+        final LinearRegression.Statistic expected =
+            new LinearRegression.Statistic(
+                repeatedTargets, repeatedEstimates, 3);
+        final LinearRegression.Statistic actual =
+            new LinearRegression.Statistic(targets, estimates, weights, 3);
+        this.assertSameFit(expected, actual);
+        assertEquals(37.0, actual.getDegreesOfFreedom(), 1e-10);
+        assertEquals(20, actual.getNumSamples());
+    }
+
+    /**
+     * Tests that splitting values into parts with fractional weights does not
+     * change the statistic.
+     */
+    public void testStatisticFractionalWeights()
+    {
+        final List<Double> targets = new ArrayList<>();
+        final List<Double> estimates = new ArrayList<>();
+        final List<Double> splitTargets = new ArrayList<>();
+        final List<Double> splitEstimates = new ArrayList<>();
+        final List<Double> splitWeights = new ArrayList<>();
+        for (int i = 0; i < 20; i++)
+        {
+            final double target = random.nextGaussian();
+            final double estimate = target + random.nextGaussian();
+            targets.add(target);
+            estimates.add(estimate);
+            for (final double weight : new double[] {0.25, 0.75})
+            {
+                splitTargets.add(target);
+                splitEstimates.add(estimate);
+                splitWeights.add(weight);
+            }
+        }
+
+        this.assertSameFit(
+            new LinearRegression.Statistic(targets, estimates, 3),
+            new LinearRegression.Statistic(
+                splitTargets, splitEstimates, splitWeights, 3));
+    }
+
+    /**
+     * Tests that the statistic uses the absolute value of a weight, like the
+     * regression does.
+     */
+    public void testStatisticNegativeWeights()
+    {
+        final List<Double> targets = Arrays.asList(1.0, 2.0, 4.0, 3.0);
+        final List<Double> estimates = Arrays.asList(1.5, 1.0, 3.0, 3.5);
+        this.assertSameFit(
+            new LinearRegression.Statistic(targets, estimates,
+                Arrays.asList(1.0, 3.0, 2.0, 1.0), 1),
+            new LinearRegression.Statistic(targets, estimates,
+                Arrays.asList(-1.0, 3.0, -2.0, 1.0), 1));
+    }
+
+    /**
+     * Asserts that two statistics have the same measures of fit.
+     *
+     * @param   expected
+     *      The expected statistic.
+     * @param   actual
+     *      The actual statistic.
+     */
+    private void assertSameFit(
+        final LinearRegression.Statistic expected,
+        final LinearRegression.Statistic actual)
+    {
+        final double epsilon = 1e-10;
+        assertEquals(expected.getRootMeanSquaredError(),
+            actual.getRootMeanSquaredError(), epsilon);
+        assertEquals(expected.getMeanL1Error(),
+            actual.getMeanL1Error(), epsilon);
+        assertEquals(expected.getChiSquare(), actual.getChiSquare(), epsilon);
+        assertEquals(expected.getDegreesOfFreedom(),
+            actual.getDegreesOfFreedom(), epsilon);
+        assertEquals(expected.getNullHypothesisProbability(),
+            actual.getNullHypothesisProbability(), epsilon);
+        assertEquals(expected.getTargetEstimateCorrelation(),
+            actual.getTargetEstimateCorrelation(), epsilon);
+        assertEquals(expected.getUnpredictedErrorFraction(),
+            actual.getUnpredictedErrorFraction(), epsilon);
+    }
+
     /** Rejects mismatches even when two of the three sizes agree. */
     public void testMismatchedStatisticSizes()
     {

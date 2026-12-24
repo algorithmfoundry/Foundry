@@ -12,6 +12,7 @@ import gov.sandia.cognition.learning.data.DefaultWeightedInputOutputPair;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.function.scalar.LinearFunction;
+import gov.sandia.cognition.math.UnivariateStatisticsUtil;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedList;
@@ -342,6 +343,7 @@ public class UnivariateLinearRegressionTest
         assertEquals(0.0, instance.getInputMean(), 0.0);
         assertEquals(0.0, instance.getOutputMean(), 0.0);
         assertEquals(0.0, instance.getInputSumSquaredDifferences(), 0.0);
+        assertEquals(0.0, instance.getOutputSumSquaredDifferences(), 0.0);
         assertEquals(0.0, instance.getSumDifferenceProducts(), 0.0);
         assertEquals(0.0, instance.create().getSlope(), 0.0);
         assertEquals(0.0, instance.create().getOffset(), 0.0);
@@ -388,6 +390,7 @@ public class UnivariateLinearRegressionTest
         assertEquals(3.5, instance.getInputMean(), EPSILON);
         assertEquals(3.0, instance.getOutputMean(), EPSILON);
         assertEquals(9.0, instance.getInputSumSquaredDifferences(), EPSILON);
+        assertEquals(18.0, instance.getOutputSumSquaredDifferences(), EPSILON);
         assertEquals(0.0, instance.getSumDifferenceProducts(), EPSILON);
 
         // The function given to create is changed to the result.
@@ -395,6 +398,53 @@ public class UnivariateLinearRegressionTest
         instance.create(result);
         assertEquals(0.0, result.getSlope(), EPSILON);
         assertEquals(3.0, result.getOffset(), EPSILON);
+    }
+
+    /**
+     * Test of getCorrelation method, of class
+     * UnivariateLinearRegression.SufficientStatistic.
+     */
+    @Test
+    public void testSufficientStatisticGetCorrelation()
+    {
+        final UnivariateLinearRegression.SufficientStatistic instance =
+            new UnivariateLinearRegression.SufficientStatistic();
+        assertEquals(1.0, instance.getCorrelation(), 0.0);
+
+        // It is one when the inputs or the outputs are all the same.
+        instance.update(1.0, 2.0);
+        assertEquals(1.0, instance.getCorrelation(), 0.0);
+        instance.update(3.0, 2.0);
+        assertEquals(1.0, instance.getCorrelation(), 0.0);
+
+        // A decreasing line.
+        final UnivariateLinearRegression.SufficientStatistic line =
+            new UnivariateLinearRegression.SufficientStatistic();
+        line.update(1.0, 5.0);
+        line.update(2.0, 3.0);
+        line.update(4.0, -1.0);
+        assertEquals(-1.0, line.getCorrelation(), EPSILON);
+
+        // A weight counts the same as repeating the example.
+        final UnivariateLinearRegression.SufficientStatistic weighted =
+            new UnivariateLinearRegression.SufficientStatistic();
+        final List<Double> inputs = new ArrayList<>();
+        final List<Double> outputs = new ArrayList<>();
+        for (int i = 0; i < 20; i++)
+        {
+            final double input = this.random.nextGaussian();
+            final double output = input + this.random.nextGaussian();
+            final int weight = i % 4;
+            weighted.update(input, output, weight);
+            for (int j = 0; j < weight; j++)
+            {
+                inputs.add(input);
+                outputs.add(output);
+            }
+        }
+        assertEquals(
+            UnivariateStatisticsUtil.computeCorrelation(inputs, outputs),
+            weighted.getCorrelation(), EPSILON);
     }
 
     /**
@@ -504,6 +554,12 @@ public class UnivariateLinearRegressionTest
         assertEquals(expected.getOutputMean(), actual.getOutputMean(), EPSILON);
         assertEquals(expected.getInputSumSquaredDifferences(),
             actual.getInputSumSquaredDifferences(), EPSILON);
+        // These can be large, so allow for more rounding.
+        assertEquals(expected.getOutputSumSquaredDifferences(),
+            actual.getOutputSumSquaredDifferences(), EPSILON
+            * Math.max(1.0, expected.getOutputSumSquaredDifferences()));
+        assertEquals(expected.getCorrelation(), actual.getCorrelation(),
+            EPSILON);
         assertEquals(expected.getSumDifferenceProducts(),
             actual.getSumDifferenceProducts(), EPSILON);
         assertFunctionEquals(expected.create(), actual.create());
