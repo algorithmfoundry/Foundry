@@ -1296,6 +1296,21 @@ abstract public class VectorTestHarness
         {
         }
 
+        // The maximum index is inclusive, so the dimensionality is too large.
+        final int[][] outOfBounds = {{0, M}, {M, M}, {-1, 0}};
+        for (final int[] bounds : outOfBounds)
+        {
+            boolean exceptionThrown = false;
+            try
+            {
+                v1.subVector(bounds[0], bounds[1]);
+            }
+            catch (IndexOutOfBoundsException e)
+            {
+                exceptionThrown = true;
+            }
+            assertTrue(exceptionThrown);
+        }
     }
 
     /**

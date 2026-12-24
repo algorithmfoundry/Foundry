@@ -517,8 +517,7 @@ abstract class BaseMatrix
         final int maxCol)
     {
         if (maxRow < minRow || maxCol < minCol || minRow < 0 || minCol < 0
-            || maxRow
-            > getNumRows() || maxCol > getNumColumns())
+            || maxRow >= getNumRows() || maxCol >= getNumColumns())
         {
             throw new ArrayIndexOutOfBoundsException("Input range is invalid: ["
                 + minRow + ", " + maxRow + "], [" + minCol + ", " + maxCol + "]");
