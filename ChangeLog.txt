@@ -41,6 +41,7 @@ Changes since last release:
     * Added softmax and softmaxEquals to MathUtil for arrays and VectorUtil for vectors.
     * Added MathUtil.logSumExp.
     * Added MathUtil.log and logEquals for arrays.
+    * Added MathUtil.divideOrZero.
     * Fixed MutableInteger and MutableLong scaledPlusEquals and scaledMinusEquals not matching scaledPlus and scaledMinus.
     * Fixed custom SparseVector dotTimes and dotTimesEquals failing for some sparse vectors.
     * Fixed custom SparseVector stack failing when a vector stores zeros.

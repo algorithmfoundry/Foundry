@@ -15,6 +15,7 @@ package gov.sandia.cognition.statistics.distribution;
 
 import gov.sandia.cognition.factory.Factory;
 import gov.sandia.cognition.learning.algorithm.AbstractBatchAndIncrementalLearner;
+import gov.sandia.cognition.math.MathUtil;
 import gov.sandia.cognition.math.MutableDouble;
 import gov.sandia.cognition.statistics.AbstractDataDistribution;
 import gov.sandia.cognition.statistics.DataDistribution;
@@ -228,15 +229,7 @@ public class DefaultDataDistribution<KeyType>
      */
     public double getMeanValue()
     {
-        final int ds = this.getDomainSize();
-        if( ds > 0 )
-        {
-            return this.getTotal() / ds;
-        }
-        else
-        {
-            return 0.0;
-        }
+        return MathUtil.divideOrZero(this.getTotal(), this.getDomainSize());
     }
 
     /**

@@ -918,6 +918,27 @@ public class MathUtil
     }
 
     /**
+     * Divides the numerator by the denominator, unless the denominator is zero,
+     * in which case it returns zero. This is useful for averages, where there
+     * may be nothing to average.
+     *
+     * @param   numerator
+     *      The numerator.
+     * @param   denominator
+     *      The denominator.
+     * @return
+     *      The numerator divided by the denominator, or 0.0 if the denominator
+     *      is 0.0.
+     * @since   4.1.0
+     */
+    public static double divideOrZero(
+        final double numerator,
+        final double denominator)
+    {
+        return denominator == 0.0 ? 0.0 : numerator / denominator;
+    }
+
+    /**
      * Compares two double values to see if they are equal. It is safe on values
      * such as NaN in that if you pass two NaN values they will be equal.
      * 

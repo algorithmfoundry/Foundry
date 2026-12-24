@@ -12,6 +12,7 @@ import gov.sandia.cognition.learning.algorithm.SupervisedBatchLearner;
 import gov.sandia.cognition.learning.data.DatasetUtil;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.function.scalar.LinearFunction;
+import gov.sandia.cognition.math.MathUtil;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import java.util.Collection;
 
@@ -53,17 +54,9 @@ public class UnivariateLinearRegression
             weightSum += weight;
         }
 
-        if (weightSum == 0.0)
-        {
-            // Be nice in handling zeros.
-            xMean = 0.0;
-            yMean = 0.0;
-        }
-        else
-        {
-            xMean /= weightSum;
-            yMean /= weightSum;
-        }
+        // Be nice in handling zeros.
+        xMean = MathUtil.divideOrZero(xMean, weightSum);
+        yMean = MathUtil.divideOrZero(yMean, weightSum);
 
         // Compute m = sum_i (x_i - xMean) (y_i - yMean) / sum_i (x_i - xMean)^2
         // but with weights.
@@ -83,7 +76,7 @@ public class UnivariateLinearRegression
         }
 
         // Compute b = yMean - m * xMean.
-        final double slope = denominator == 0.0 ? 0.0 : numerator / denominator;
+        final double slope = MathUtil.divideOrZero(numerator, denominator);
         final double offset = yMean - slope * xMean;
 
         // Return the result.

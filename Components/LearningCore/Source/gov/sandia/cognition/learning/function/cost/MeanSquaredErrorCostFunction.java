@@ -18,6 +18,7 @@ import gov.sandia.cognition.learning.algorithm.gradient.GradientDescendable;
 import gov.sandia.cognition.learning.data.DatasetUtil;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.data.TargetEstimatePair;
+import gov.sandia.cognition.math.MathUtil;
 import gov.sandia.cognition.math.RingAccumulator;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.Vector;
@@ -82,13 +83,7 @@ public class MeanSquaredErrorCostFunction
             denominator += weight;
         }
 
-        double meanSquaredError = 0.0;
-        if (denominator != 0.0)
-        {
-            meanSquaredError = sumSquaredError / denominator;
-        }
-
-        return meanSquaredError;
+        return MathUtil.divideOrZero(sumSquaredError, denominator);
 
     }
 
