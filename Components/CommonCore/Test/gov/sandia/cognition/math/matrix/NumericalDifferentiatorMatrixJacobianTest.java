@@ -16,6 +16,7 @@ package gov.sandia.cognition.math.matrix;
 
 import gov.sandia.cognition.math.DifferentiableEvaluator;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import gov.sandia.cognition.math.signals.LinearDynamicalSystem;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import java.util.Random;
 
@@ -142,6 +143,27 @@ public class NumericalDifferentiatorMatrixJacobianTest
         {
             assertEquals( actual, sr );
         }
+    }
+
+    /**
+     * Tests that a stateful function is evaluated from the same state each
+     * time, and that its state is left as it was.
+     */
+    public void testDifferentiateStateful()
+    {
+        final VectorFactory<?> factory = VectorFactory.getDefault();
+        final LinearDynamicalSystem function = new LinearDynamicalSystem(1, 1);
+        function.convertFromVector(factory.copyValues(0.5, 3.0));
+        final Vector state = factory.copyValues(1.0);
+        function.setState(state);
+
+        // The output is A * state + B * input, so the derivative is B.
+        final NumericalDifferentiator.MatrixJacobian instance =
+            new NumericalDifferentiator.MatrixJacobian(function, 1e-5);
+        assertTrue(function.getB().equals(
+            instance.differentiate(factory.copyValues(2.0)), TOLERANCE));
+        assertSame(state, function.getState());
+        assertEquals(factory.copyValues(1.0), state);
     }
 
 }

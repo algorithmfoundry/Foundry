@@ -16,11 +16,13 @@ package gov.sandia.cognition.learning.algorithm.gradient;
 
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
+import gov.sandia.cognition.evaluator.StatefulEvaluator;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorizableVectorFunction;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.CloneableSerializable;
 import gov.sandia.cognition.util.ObjectUtil;
 
 /**
@@ -148,6 +150,8 @@ public class GradientDescendableApproximator
     /**
      * Computes a forward-differences approximation to the parameter Jacobian.
      * Changes the parameters of the function while it runs, then restores them.
+     * Evaluates a {@link StatefulEvaluator} from its current state each time and
+     * leaves that state as it was, so the gradient treats it as a constant.
      * @param function
      * Internal VectorizableVectorFunction to consider
      * @param input
@@ -162,7 +166,7 @@ public class GradientDescendableApproximator
         double deltaSize )
     {
         // Compute the Jacobian approximation as a forward difference
-        Vector fx = function.evaluate( input );
+        Vector fx = evaluatePreservingState( function, input );
         int M = fx.getDimensionality();
         Vector p = function.convertToVector();
         int N = p.getDimensionality();
@@ -180,7 +184,7 @@ public class GradientDescendableApproximator
                 double v = p.getElement( j );
                 p.setElement( j, v + deltaSize );
                 function.convertFromVector( p );
-                Vector fjx = function.evaluate( input );
+                Vector fjx = evaluatePreservingState( function, input );
                 fjx.minusEquals( fx );
                 fjx.scaleEquals( 1.0 / deltaSize );
                 J.setColumn( j, fjx );
@@ -195,6 +199,41 @@ public class GradientDescendableApproximator
 
         return J;
 
+    }
+
+    /**
+     * Evaluates a function without changing its state. A stateful function is
+     * evaluated from a copy of its state, because evaluating it may change the
+     * state object. Copying only the state is faster than cloning the function.
+     *
+     * @param   function
+     *      The function to evaluate.
+     * @param   input
+     *      The input to the function.
+     * @return
+     *      The output of the function from its current state.
+     */
+    private static Vector evaluatePreservingState(
+        final VectorizableVectorFunction function,
+        final Vector input)
+    {
+        if (!(function instanceof StatefulEvaluator))
+        {
+            return function.evaluate(input);
+        }
+
+        @SuppressWarnings("unchecked")
+        final StatefulEvaluator<Vector, Vector, CloneableSerializable> stateful =
+            (StatefulEvaluator<Vector, Vector, CloneableSerializable>) function;
+        final CloneableSerializable state = stateful.getState();
+        try
+        {
+            return stateful.evaluate(input, ObjectUtil.cloneSafe(state));
+        }
+        finally
+        {
+            stateful.setState(state);
+        }
     }
 
     /**
