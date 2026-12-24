@@ -889,7 +889,7 @@ public class SparseVector
             throw new NegativeArraySizeException("Input bounds [" + minIndex
                 + ", " + maxIndex + "] goes backwards!");
         }
-        if (minIndex < 0 || minIndex > maxIndex || maxIndex > dimensionality)
+        if (minIndex < 0 || minIndex > maxIndex || maxIndex >= dimensionality)
         {
             throw new ArrayIndexOutOfBoundsException("Input bounds for sub-"
                 + "vector [" + minIndex + ", " + maxIndex

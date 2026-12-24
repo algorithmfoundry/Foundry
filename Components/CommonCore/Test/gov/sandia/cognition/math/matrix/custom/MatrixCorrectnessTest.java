@@ -5918,6 +5918,39 @@ public class MatrixCorrectnessTest
     }
 
     /**
+     * Tests that getSubMatrix accepts the last row and column and throws an
+     * exception for the ones after them.
+     */
+    @Test
+    public void testGetSubMatrixBounds()
+    {
+        final Matrix[] matrices = {
+            new DenseMatrix(2, 2),
+            new SparseMatrix(2, 2),
+            createDiagonal(2)
+        };
+        final int[][] outOfBounds = {{0, 2, 0, 1}, {0, 1, 0, 2}, {0, 2, 0, 2}};
+        for (final Matrix matrix : matrices)
+        {
+            assertEquals(matrix, matrix.getSubMatrix(0, 1, 0, 1));
+            for (final int[] bounds : outOfBounds)
+            {
+                boolean exceptionThrown = false;
+                try
+                {
+                    matrix.getSubMatrix(
+                        bounds[0], bounds[1], bounds[2], bounds[3]);
+                }
+                catch (ArrayIndexOutOfBoundsException e)
+                {
+                    exceptionThrown = true;
+                }
+                assertTrue(exceptionThrown);
+            }
+        }
+    }
+
+    /**
      * Tests that the next method of sparse matrix iterators throws an
      * exception when there are no entries left.
      */
