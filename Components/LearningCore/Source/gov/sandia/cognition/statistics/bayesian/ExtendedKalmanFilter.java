@@ -153,11 +153,14 @@ public class ExtendedKalmanFilter
         // The only difference between the KF and EKF is that
         // in EKF we have to estimate the Jacobian (A), whereas the KF just
         // accesses the Jacobian directly.
+        // Estimate it first, so that the model ends at the predicted state.
         Vector x = belief.getMean();
-        Vector xpred = this.getMotionModel().evaluate(
-            this.currentInput, x );
         Matrix A = NumericalDifferentiator.MatrixJacobian.differentiate(
             x, new ModelJacobianEvaluator() );
+
+        // Use a copy because the model may change its state object.
+        Vector xpred = this.getMotionModel().evaluate(
+            this.currentInput, x.clone() );
         Matrix P = this.computePredictionCovariance(A, belief.getCovariance());
 
         // Load the updated belief
@@ -171,15 +174,17 @@ public class ExtendedKalmanFilter
         Vector observation)
     {
 
-        // Figure out what the model says the observation should be
         Vector xpred = belief.getMean();
-        Vector ypred = this.observationModel.evaluate( xpred );
 
         // The only difference between the EKF and the KF is that we have
         // to estimate the output-Jacobian, the derivative of the estimated
         // output with respected to the current estimated state.
+        // Estimate it first, because evaluating the model may change its state.
         Matrix C = NumericalDifferentiator.MatrixJacobian.differentiate(
             xpred, this.observationModel );
+
+        // Figure out what the model says the observation should be
+        Vector ypred = this.observationModel.evaluate( xpred );
 
         // Update step... compute the difference between the observation
         // and what the model says.

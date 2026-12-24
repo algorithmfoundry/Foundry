@@ -106,6 +106,7 @@ Changes since last release:
     * Exhaustive nearest neighbor searches now ignore examples whose divergence is NaN.
     * Fixed GradientDescendableApproximator changing the last parameter of its function.
     * Fixed GradientDescendableApproximator giving wrong gradients for stateful functions and changing their state.
+    * Fixed ExtendedKalmanFilter using and leaving the wrong state in its models.
   * Text:
     * Preserved small counts in logarithmic term weights.
     * Fixed ParallelLatentDirichletAllocationVectorGibbsSampler failing on counts that are not integers.
