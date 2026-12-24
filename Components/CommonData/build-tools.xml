@@ -16,7 +16,8 @@
    provide things such as source-code and byte-code analysis, metrics, and
    coverage reports.
 
-   To use the build script from NetBeans, you have to set the tools.dir to the
+   The coverage and checkstyle targets download what they need. To use the
+   other tools from NetBeans, you have to set the tools.dir to the
    location that contains the binaries for the set of build tools that the
    script makes use of. The place to do this is by modifying the
    nbproject/private/private.properties file. This ensures you can use a path
@@ -27,7 +28,7 @@
 <project name="Cognitive Foundry Common Data (tools)" default="default" basedir=".">
     <description>Extra build tools.</description>
 
-    <property name="tools.config.dir" value="../../Tools/Configuration"/>
+    <property name="tools.config.dir" location="../../Tools/Configuration"/>
 
     <!-- We make use of the NetBeans project build file. -->
     <import file="build.xml"/>

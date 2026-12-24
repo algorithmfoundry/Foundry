@@ -18,7 +18,7 @@
    also has a target for Hudson to run the tools.
 -->
 
-<project name="Cognitive Foundry Build Tools" default="all" basedir="." >
+<project name="Cognitive Foundry Build Tools" default="all" basedir="." xmlns:ivy="antlib:org.apache.ivy.ant" xmlns:jacoco="antlib:org.jacoco.ant">
     <description>Build script for extended build tools.</description>
 
     <!--
@@ -39,13 +39,10 @@
     <target name="-do-init-tools" depends="init,-pre-init-tools">
 
         <!-- These are the standard NetBeans properties we depend on. -->
-        <fail unless="src.dir">Must set src.dir</fail>
-        <fail unless="test.src.dir">Must set test.src.dir</fail>
         <fail unless="build.classes.dir">Must set build.classes.dir</fail>
         <fail unless="dist.jar">Must set dist.jar</fail>
 
         <!-- These are the properties that our tool config depends on. -->
-        <fail unless="tools.dir">Must set tools.dir</fail>
         <fail unless="tools.config.dir">Must set tools.config.dir</fail>
 
         <!-- Load in the tools properties. -->
@@ -76,6 +73,7 @@
         <property name="tool.javancss.report.xml.file" value="${build.reports.xml.dir}/javancss-report.xml"/>
         <property name="tool.javancss.report.html.file" value="${build.reports.html.dir}/javancss-report.html"/>
 
+        <fail unless="tools.dir">Must set tools.dir</fail>
         <fail unless="tool.javancss.dir">Must set tool.javancss.dir</fail>
         <fail unless="tool.javancss.xsl.file">Must set tool.javancss.xsl.file</fail>
 
@@ -118,57 +116,29 @@
             CHECKSTYLE SECTION
             ==================
     -->
-    <target name="-init-checkstyle" depends="init-tools">
-
-        <!-- Default properties -->
+    <target name="-init-checkstyle" depends="init-tools,-get-ivy">
         <property name="tool.checkstyle.report.xml.file" value="${build.reports.xml.dir}/checkstyle-report.xml"/>
         <property name="tool.checkstyle.report.html.file" value="${build.reports.html.dir}/checkstyle-report.html"/>
 
-        <fail unless="tool.checkstyle.dir">Must set tool.checkstyle.dir</fail>
-        <fail unless="tool.checkstyle.config.file">Must set tool.checkstyle.config.file</fail>
-        <fail unless="tool.checkstyle.xsl.file">Must set tool.checkstyle.xsl.file</fail>
-
-        <path id="tool.checkstyle.classpath">
-            <fileset dir="${tool.checkstyle.dir}">
-                <include name="*.jar"/>
-            </fileset>
-        </path>
+        <fail message="Checkstyle ${tool.checkstyle.version} needs Java 21 or later.">
+            <condition><not><javaversion atleast="21"/></not></condition>
+        </fail>
+        <ivy:cachepath pathid="tool.checkstyle.classpath" inline="true" organisation="com.puppycrawl.tools" module="checkstyle" revision="${tool.checkstyle.version}" log="download-only"/>
+        <taskdef resource="com/puppycrawl/tools/checkstyle/ant/checkstyle-ant-task.properties" classpathref="tool.checkstyle.classpath"/>
     </target>
 
-    <target name="-pre-checkstyle">
-        <!-- Customization hook. -->
-    </target>
-    <target name="-do-checkstyle" depends="-init-checkstyle,-pre-checkstyle">
-        <taskdef resource="checkstyletask.properties" classpathref="tool.checkstyle.classpath" />
-        <checkstyle config="${tool.checkstyle.config.file}"
-              failureProperty="checkstyle.failure"
-              failOnViolation="false">
+    <target name="checkstyle" depends="-init-checkstyle" description="Checks the code against the style rules.">
+        <checkstyle config="${tool.checkstyle.config.file}" failOnViolation="false">
             <formatter type="xml" tofile="${tool.checkstyle.report.xml.file}"/>
-
             <fileset dir="${src.dir}" excludes="${excludes}" includes="${includes}">
                 <filename name="**/*.java"/>
             </fileset>
         </checkstyle>
+        <xslt in="${tool.checkstyle.report.xml.file}" out="${tool.checkstyle.report.html.file}" style="${tool.checkstyle.xsl.file}">
+            <param name="basedir" expression="${basedir}"/>
+        </xslt>
+        <echo>Checkstyle report: ${basedir}/${tool.checkstyle.report.html.file}</echo>
     </target>
-    <target name="-post-checkstyle">
-        <!-- Customization hook. -->
-    </target>
-
-    <target name="-pre-checkstyle-report-html">
-        <!-- Customization hook. -->
-    </target>
-    <target name="-do-checkstyle-report-html" depends="checkstyle,-pre-checkstyle-report-html">
-        <xslt
-            in="${tool.checkstyle.report.xml.file}"
-            out="${tool.checkstyle.report.html.file}"
-            style="${tool.checkstyle.xsl.file}"/>
-    </target>
-    <target name="-post-checkstyle-report-html">
-        <!-- Customization hook. -->
-    </target>
-
-    <target name="checkstyle" depends="-init-checkstyle,-pre-checkstyle,-do-checkstyle,-post-checkstyle" description="Runs CheckStyle."/>
-    <target name="checkstyle-report-html" depends="checkstyle,-pre-checkstyle-report-html,-do-checkstyle-report-html,-post-checkstyle-report-html" description="Generates a HTML report for CheckStyle."/>
 
     <!--
             ===========
@@ -180,6 +150,7 @@
         <property name="tool.pmd.report.html.file" value="${build.reports.html.dir}/pmd-report.html"/>
 
 
+        <fail unless="tools.dir">Must set tools.dir</fail>
         <fail unless="tool.pmd.dir">Must set tool.pmd.dir</fail>
         <fail unless="tool.pmd.ruleset.dir">Must set tool.pmd.ruleset.dir</fail>
         <fail unless="tool.pmd.ruleset.files">Must set tool.pmd.ruleset.files</fail>
@@ -284,6 +255,7 @@
         <property name="tool.findbugs.report.xml.file" value="${build.reports.xml.dir}/findbugs-report.xml"/>
         <property name="tool.findbugs.report.html.file" value="${build.reports.html.dir}/findbugs-report.html"/>
 
+        <fail unless="tools.dir">Must set tools.dir</fail>
         <fail unless="tool.findbugs.dir">Must set tool.findbugs.dir</fail>
         <fail unless="tool.findbugs.report.xml.file">Must set tool.findbugs.report.xml.file</fail>
         <fail unless="tool.findbugs.report.html.file">Must set tool.findbugs.report.html.file</fail>
@@ -330,139 +302,42 @@
     <target name="findbugs-report-html" depends="findbugs,-pre-findbugs-report-html,-do-findbugs-report-html,-post-findbugs-report-html" description="Generates a HTML report for FindBugs."/>
 
     <!--
-            =================
-            COBERTURA SECTION
-            =================
+            ================
+            COVERAGE SECTION
+            ================
     -->
-    <target name="-init-cobertura" depends="init-tools">
-
-        <!-- Default property values -->
-        <!-- Note that cobertura automatically writes to this file. -->
-        <property name="tool.cobertura.report.xml.file" value="${build.reports.xml.dir}/coverage.xml" />
-        <property name="tool.cobertura.report.html.dir" value="${build.reports.html.dir}/cobertura" />
-        <property name="tool.cobertura.data.file" value="${build.test.cobertura.dir}/cobertura.ser"/>
-
-        <!-- This is required so that when Hudson loads a Cobertura report file
-             it can actually find the source and link to it. Doing this
-             property in this manner makes it come up as an absolute path. -->
-        <property name="tool.cobertura.source.dir" location="${src.dir}" />
-
-        <fail unless="tool.cobertura.dir">Must set tool.cobertura.dir</fail>
-        <fail unless="build.test.cobertura.dir">Must set build.test.cobertura.dir</fail>
-        <fail unless="build.test.cobertura.classes.dir">Must set build.test.cobertura.classes.dir</fail>
-        <fail unless="build.test.cobertura.results.dir">Must set build.test.cobertura.results.dir</fail>
-
-        <mkdir dir="${build.test.cobertura.dir}" />
-
-        <path id="tool.cobertura.classpath">
-            <fileset dir="${tool.cobertura.dir}/">
-                <include name="cobertura.jar" />
-                <include name="lib/*.jar" />
-            </fileset>
-        </path>
-        <taskdef classpathref="tool.cobertura.classpath" resource="tasks.properties"/>
+    <target name="-init-coverage" depends="init-tools,-get-ivy">
+        <ivy:cachepath pathid="tool.jacoco.classpath" inline="true" organisation="org.jacoco" module="org.jacoco.ant" revision="${tool.jacoco.version}" log="download-only"/>
+        <taskdef uri="antlib:org.jacoco.ant" resource="org/jacoco/ant/antlib.xml" classpathref="tool.jacoco.classpath"/>
+        <mkdir dir="${build.coverage.dir}"/>
+        <delete file="${build.coverage.file}"/>
+        <jacoco:agent property="tool.jacoco.jvmarg" destfile="${build.coverage.file}" includes="gov.sandia.*"/>
     </target>
 
-    <target name="-pre-cobertura-instrument">
-        <!-- Customization hook. -->
+    <target name="coverage" depends="-init-coverage" description="Runs the tests and reports what code they cover.">
+        <antcall target="test">
+            <param name="run.jvmargs" value="${run.jvmargs} &quot;${tool.jacoco.jvmarg}&quot;"/>
+        </antcall>
+        <jacoco:report>
+            <executiondata>
+                <fileset dir="${build.coverage.dir}" includes="*.exec"/>
+            </executiondata>
+            <structure name="${ant.project.name}">
+                <classfiles><fileset dir="${build.classes.dir}"/></classfiles>
+                <sourcefiles encoding="${source.encoding}"><fileset dir="${src.dir}"/></sourcefiles>
+            </structure>
+            <html destdir="${build.reports.html.dir}/coverage"/>
+            <xml destfile="${build.reports.xml.dir}/coverage.xml"/>
+        </jacoco:report>
+        <echo>Coverage report: ${basedir}/${build.reports.html.dir}/coverage/index.html</echo>
     </target>
-    <target name="-do-cobertura-instrument" depends="init,compile-test,-init-cobertura,-pre-cobertura-instrument">
-        <delete dir="${build.test.cobertura.classes.dir}" failonerror="false" />
-        <delete file="${tool.cobertura.data.file}" failonerror="false" />
-
-        <mkdir dir="${build.test.cobertura.classes.dir}" />
-        <cobertura-instrument todir="${build.test.cobertura.classes.dir}"
-            datafile="${tool.cobertura.data.file}" >
-            <fileset dir="${build.classes.dir}">
-                <include name="**/*.class"/>
-            </fileset>
-        </cobertura-instrument>
-    </target>
-    <target name="-post-cobertura-instrument">
-        <!-- Customization hook. -->
-    </target>
-    <target name="cobertura-instrument" depends="init,compile-test,-init-cobertura,-pre-cobertura-instrument,-do-cobertura-instrument,-post-cobertura-instrument"/>
-
-    <target name="-pre-cobertura-test-run">
-        <!-- Customization hook. -->
-    </target>
-    <target name="-do-cobertura-test-run" depends="cobertura-instrument,-pre-test-run,-pre-cobertura-test-run">
-
-        <mkdir dir="${build.test.cobertura.results.dir}" />
-
-        <!-- This is mostly copied from the -init-macrodef-junit in build-impl.xml -->
-        <junit dir="${work.dir}" errorproperty="tests.failed" failureproperty="tests.failed" 
-            fork="true" showoutput="true">
-            <!--
-                It is important that fork is true above so that cobertura will
-                produce its output.
-            -->
-
-            <batchtest todir="${build.test.cobertura.results.dir}">
-                <fileset dir="${test.src.dir}" excludes="${excludes}" includes="${includes}">
-                    <filename name="**/*Test.java"/>
-                </fileset>
-            </batchtest>
-
-            <!--
-                Specify the name of the coverage data file to use.
-            -->
-            <sysproperty key="net.sourceforge.cobertura.datafile" file="${tool.cobertura.data.file}"/>
-            
-            <!--
-                The instrumented classes reference classes used by the
-                Cobertura runtime, so Cobertura and its dependencies
-                must be on your classpath.
-            -->
-            <classpath refid="tool.cobertura.classpath"/>
-
-            <!--
-                Note the classpath order: instrumented classes are before the
-                original (uninstrumented) classes.  This is important.
-            -->
-            <classpath path="${build.test.cobertura.classes.dir}"/>
-
-            <classpath>
-                <path path="${run.test.classpath}"/>
-            </classpath>
-            
-            <syspropertyset>
-                <propertyref prefix="test-sys-prop."/>
-                <mapper from="test-sys-prop.*" to="*" type="glob"/>
-            </syspropertyset>
-            <formatter type="brief" usefile="false"/>
-            <formatter type="xml"/>
-            <jvmarg line="${run.jvmargs}"/>
-        </junit>
-    </target>
-    <target name="-post-cobertura-test-run">
-        <!-- Customization hook. -->
-    </target>
-
-    <target name="-do-cobertura-report-xml" depends="-init-cobertura">
-        <cobertura-report datafile="${tool.cobertura.data.file}" srcdir="${tool.cobertura.source.dir}" destdir="${build.reports.xml.dir}" format="xml" />
-    </target>
-
-    <target name="-pre-cobertura-report-html">
-        <!-- Customization hook. -->
-    </target>
-    <target name="-do-cobertura-report-html" depends="-init-cobertura">
-        <delete file="${tool.cobertura.report.html.dir}" failonerror="false" />
-        <cobertura-report datafile="${tool.cobertura.data.file}" srcdir="${tool.cobertura.source.dir}" destdir="${tool.cobertura.report.html.dir}" format="html" />
-    </target>
-    <target name="-post-cobertura-report-html">
-        <!-- Customization hook. -->
-    </target>
-    
-    <target name="cobertura-test-coverage" depends="-init-cobertura,-pre-cobertura-test-run,-do-cobertura-test-run,-do-cobertura-report-xml,-post-cobertura-test-run" description="Runs Cobertura code coverage on tests."/>
-    <target name="cobertura-test-coverage-report-html" depends="cobertura-test-coverage,-pre-cobertura-report-html,-do-cobertura-report-html,-post-cobertura-report-html" description="Generates a HTML report for Cobertura on tests."/>
 
     <!--
             ============
             META SECTION
             ============
     -->
-    <target name="all-tools" depends="jar,javadoc,test,javancss,checkstyle,pmd,cpd,findbugs,cobertura-test-coverage"/>
-    <target name="all-tools-report-html" depends="all-tools,javancss-report-html,checkstyle-report-html,pmd-report-html,pmd-report-html,cpd-report-html,findbugs-report-html,cobertura-test-coverage-report-html"/>
+    <target name="all-tools" depends="jar,javadoc,test,javancss,checkstyle,pmd,cpd,findbugs,coverage"/>
+    <target name="all-tools-report-html" depends="all-tools,javancss-report-html,pmd-report-html,pmd-report-html,cpd-report-html,findbugs-report-html"/>
     <target name="hudson" depends="clean,all-tools" description="Target used by Hudson."/>
 </project>
