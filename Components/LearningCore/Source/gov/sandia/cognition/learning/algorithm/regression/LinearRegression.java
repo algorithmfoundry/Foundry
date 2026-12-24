@@ -19,7 +19,7 @@ import gov.sandia.cognition.annotation.PublicationReferences;
 import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.collection.CollectionUtil;
 import gov.sandia.cognition.learning.data.InputOutputPair;
-import gov.sandia.cognition.math.UnivariateStatisticsUtil;
+import gov.sandia.cognition.math.MathUtil;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.Vector;
@@ -32,7 +32,6 @@ import gov.sandia.cognition.statistics.method.AbstractConfidenceStatistic;
 import gov.sandia.cognition.statistics.distribution.ChiSquareDistribution;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import gov.sandia.cognition.util.ArgumentChecker;
-import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Iterator;
@@ -298,7 +297,8 @@ public class LinearRegression
         private int numParameters;
 
         /**
-         * Degrees of freedom in the Regression = numSamples-numParameters
+         * Degrees of freedom in the Regression = sum of the weights -
+         * numParameters, and at least 1
          */
         private double degreesOfFreedom;
 
@@ -331,7 +331,8 @@ public class LinearRegression
          * Collection of estimates from the learned approximator
          * @param weights
          * Collection of weights to apply to the corresponding target-estimate
-         * pair
+         * pair. A weight counts the same as repeating the pair that many
+         * times, and can be fractional. Its absolute value is used.
          * @param numParameters
          * Number of parameters in the learned approximator
          */
@@ -377,7 +378,8 @@ public class LinearRegression
          * Collection of estimates from the learned approximator
          * @param weights
          * Collection of weights to apply to the corresponding target-estimate
-         * pair
+         * pair. A weight counts the same as repeating the pair that many
+         * times, and can be fractional. Its absolute value is used.
          * @param numParameters
          * Number of parameters in the learned approximator
          */
@@ -392,63 +394,40 @@ public class LinearRegression
             ArgumentChecker.assertSameSize("targets", targets, "weights", weights);
 
             // Compute the errors between the targets and the estimates
-            int num = targets.size();
-            ArrayList<Double> errors = new ArrayList<Double>( num );
-            double averageL1Error = 0.0;
-            double weightSum = 0.0;
-
-            Iterator<Double> it = targets.iterator();
-            Iterator<Double> ie = estimates.iterator();
-            Iterator<Double> iw = weights.iterator();
-            for (int n = 0; n < num; n++)
+            final UnivariateLinearRegression.SufficientStatistic statistic =
+                new UnivariateLinearRegression.SufficientStatistic();
+            double sumAbsoluteErrors = 0.0;
+            double chiSquared = 0.0;
+            final Iterator<Double> ie = estimates.iterator();
+            final Iterator<Double> iw = weights.iterator();
+            for (final double target : targets)
             {
-                double estimate = ie.next();
-                double target = it.next();
-                double weight = iw.next();
-
-                double error = weight * (target - estimate);
-                errors.add( error );
-
-                averageL1Error += Math.abs( error );
-                weightSum += weight;
-            }
-            if (weightSum > 0)
-            {
-                averageL1Error /= weightSum;
-            }
-            else
-            {
-                averageL1Error = 0.0;
+                final double estimate = ie.next();
+                final double weight = Math.abs(iw.next());
+                final double error = target - estimate;
+                sumAbsoluteErrors += weight * Math.abs(error);
+                chiSquared += weight * error * error;
+                statistic.update(target, estimate, weight);
             }
 
             // Make sure that the DOFs stays above 0.0
             // (so let's just cap it to a minimum of 1.0)
-            double dofs = num - numParameters;
-            if( dofs < 1.0 )
-            {
-                dofs = 1.0;
-            }
-            double chi2 = UnivariateStatisticsUtil.computeSumSquaredDifference( errors, 0.0 );
-
-            double pvalue = 1.0 - ChiSquareDistribution.CDF.evaluate(
-                chi2, dofs );
-
-            double rmsError =
-                UnivariateStatisticsUtil.computeRootMeanSquaredError( errors, 0.0 );
-
-            double correlation =
-                UnivariateStatisticsUtil.computeCorrelation( targets, estimates );
-
-            double unpredictedFraction = 1.0 - (correlation * correlation);
+            final double weightSum = statistic.getWeightSum();
+            final double dofs = Math.max(weightSum - numParameters, 1.0);
+            final double pvalue =
+                1.0 - ChiSquareDistribution.CDF.evaluate(chiSquared, dofs);
+            final double correlation = statistic.getCorrelation();
 
             this.setNullHypothesisProbability( pvalue );
-            this.setChiSquare( chi2 );
+            this.setChiSquare( chiSquared );
             this.setDegreesOfFreedom( dofs );
-            this.setMeanL1Error( averageL1Error );
-            this.setNumSamples( num );
-            this.setRootMeanSquaredError( rmsError );
+            this.setMeanL1Error(
+                MathUtil.divideOrZero(sumAbsoluteErrors, weightSum));
+            this.setNumSamples( targets.size() );
+            this.setRootMeanSquaredError(
+                Math.sqrt(MathUtil.divideOrZero(chiSquared, weightSum)));
             this.setTargetEstimateCorrelation( correlation );
-            this.setUnpredictedErrorFraction( unpredictedFraction );
+            this.setUnpredictedErrorFraction( 1.0 - correlation * correlation );
             this.setNumParameters( numParameters );
 
         }
@@ -540,7 +519,8 @@ public class LinearRegression
         /**
          * Getter for degreesOfFreedom
          * @return 
-         * Degrees of freedom in the Regression = numSamples-numParameters
+         * Degrees of freedom in the Regression = sum of the weights -
+         * numParameters, and at least 1
          */
         public double getDegreesOfFreedom()
         {
@@ -550,7 +530,8 @@ public class LinearRegression
         /**
          * Setter for degreesOfFreedom
          * @param degreesOfFreedom 
-         * Degrees of freedom in the Regression = numSamples-numParameters
+         * Degrees of freedom in the Regression = sum of the weights -
+         * numParameters, and at least 1
          */
         protected void setDegreesOfFreedom(
             double degreesOfFreedom )
