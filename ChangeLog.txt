@@ -71,6 +71,7 @@ Changes since last release:
     * Fixed CompositeBatchLearnerPair.clone sharing its learners.
     * Added SoftmaxFunction.
     * Added ExponentialFunction.
+    * Fixed OnlineMultiPerceptron.ProportionalUpdate giving NaN weights when the margin is met exactly.
     * DiscreteSamplingUtil now throws IllegalArgumentException for empty proportions or ones without a positive sum.
     * Fixed ProbabilityMassFunctionUtil.sampleSingle ignoring all but the first weight (#87).
     * Fixed data distributions sampling keys with a value of zero, or null because of rounding.
