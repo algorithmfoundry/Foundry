@@ -21,6 +21,7 @@ import gov.sandia.cognition.learning.algorithm.clustering.cluster.ClusterCreator
 import gov.sandia.cognition.learning.algorithm.clustering.divergence.CentroidClusterDivergenceFunction;
 import gov.sandia.cognition.learning.algorithm.clustering.initializer.FixedClusterInitializer;
 import gov.sandia.cognition.math.Metric;
+import gov.sandia.cognition.util.ObjectUtil;
 import java.util.ArrayList;
 import java.util.Iterator;
 
@@ -95,7 +96,7 @@ public class OptimizedKMeansClusterer<DataType>
         final OptimizedKMeansClusterer<DataType> result = 
             (OptimizedKMeansClusterer<DataType>) super.clone();
         
-        result.metric = (Metric<? super DataType>) result.divergenceFunction;
+        result.metric = ObjectUtil.cloneSmart(this.metric);
         
         result.lowerBounds = null;
         result.upperBounds = null;
@@ -136,6 +137,7 @@ public class OptimizedKMeansClusterer<DataType>
                 for (int j = i + 1; j < this.getNumClusters(); j++)
                 {
                     clusterDistances[i][j] = Double.POSITIVE_INFINITY;
+                    clusterDistances[j][i] = Double.POSITIVE_INFINITY;
                 }
                 continue;
             }
@@ -273,6 +275,7 @@ public class OptimizedKMeansClusterer<DataType>
                     distanceToCluster = this.metric.evaluate(element,
                         this.getClusterCentroid(assignment));
                     this.lowerBounds[i][assignment] = distanceToCluster;
+                    this.upperBounds[i] = distanceToCluster;
                     distanceToClusterComputed = true;
                 }
 

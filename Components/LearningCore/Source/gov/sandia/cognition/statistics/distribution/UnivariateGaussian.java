@@ -1153,6 +1153,37 @@ public class UnivariateGaussian
         }
 
         /**
+         * Adds the same value to the sufficient statistics the given number of
+         * times. The result is the same as calling update that many times,
+         * apart from rounding, but takes constant time.
+         *
+         * @param   value
+         *      The value to add.
+         * @param   times
+         *      The number of times to add the value. Cannot be negative.
+         * @since   4.1.0
+         */
+        public void updateRepeated(
+            final double value,
+            final long times)
+        {
+            ArgumentChecker.assertIsNonNegative("times", times);
+            if (times == 0)
+            {
+                return;
+            }
+
+            // This is the same as plusEquals with a statistic whose mean is the
+            // value and whose squared differences are zero.
+            final long newCount = this.count + times;
+            final double delta = value - this.mean;
+            this.mean += delta * times / newCount;
+            this.sumSquaredDifferences +=
+                delta * delta * this.count * times / newCount;
+            this.count = newCount;
+        }
+
+        /**
          * Removes a value to the sufficient statistics for the Gaussian.
          *
          * @param   value

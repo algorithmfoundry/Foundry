@@ -21,6 +21,7 @@ import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.data.ValueDiscriminantPair;
 import gov.sandia.cognition.math.UnivariateStatisticsUtil;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.util.ObjectUtil;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -172,9 +173,13 @@ public class BurrowsDeltaCategorizer<CategoryType>
                 featureStddev.add(stddev);
             }
 
-            // Reaturn evaluator
+            // Return evaluator
+            // The categorizer gets its own copy of the learner, so that learning
+            // again with this one doesn't change the categorizer's training
+            // set. The copy is shallow, so both share the training examples.
             BurrowsDeltaCategorizer<CategoryType> bdc = 
-                new BurrowsDeltaCategorizer<CategoryType>(this, featureStddev);
+                new BurrowsDeltaCategorizer<CategoryType>(
+                    ObjectUtil.cloneSafe(this), featureStddev);
             return bdc;
         }
     }

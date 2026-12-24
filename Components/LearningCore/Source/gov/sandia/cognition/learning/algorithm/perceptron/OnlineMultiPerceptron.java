@@ -410,7 +410,9 @@ public class OnlineMultiPerceptron<CategoryType>
             {
                 final double score = target.evaluateAsDouble(input, category);
                 double difference = score - actualScore;
-                if (difference >= 0.0 && !actual.equals(category))
+                // A difference of zero has no share of the update. If it was the
+                // only one, there would be nothing to divide the shares by.
+                if (difference > 0.0 && !actual.equals(category))
                 {
                     errors.add(DefaultWeightedValue.create(category, difference));
                     differenceSum += difference;

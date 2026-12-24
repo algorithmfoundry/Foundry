@@ -467,6 +467,50 @@ public class UnivariateGaussianTest
 
 
     /**
+     * Tests that updateRepeated is the same as calling update that many times.
+     */
+    public void testSufficientStatisticsUpdateRepeated()
+    {
+        final double epsilon = 1.0e-10;
+        final double[] values = {0.0, 4.0, -2.5, 0.0, 1.5};
+        final int[] times = {3, 1, 5, 0, 100};
+        final UnivariateGaussian.SufficientStatistic expected =
+            new UnivariateGaussian.SufficientStatistic();
+        final UnivariateGaussian.SufficientStatistic instance =
+            new UnivariateGaussian.SufficientStatistic();
+
+        // Adding nothing to an empty statistic leaves it empty.
+        instance.updateRepeated(7.0, 0);
+        assertEquals(0, instance.getCount());
+        assertEquals(0.0, instance.getMean());
+        assertEquals(0.0, instance.getSumSquaredDifferences());
+
+        for (int i = 0; i < values.length; i++)
+        {
+            for (int j = 0; j < times[i]; j++)
+            {
+                expected.update(values[i]);
+            }
+            instance.updateRepeated(values[i], times[i]);
+            assertEquals(expected.getCount(), instance.getCount());
+            assertEquals(expected.getMean(), instance.getMean(), epsilon);
+            assertEquals(expected.getSumSquaredDifferences(),
+                instance.getSumSquaredDifferences(), epsilon);
+        }
+
+        try
+        {
+            instance.updateRepeated(1.0, -1);
+            fail("Should have thrown an exception.");
+        }
+        catch (IllegalArgumentException e)
+        {
+            // Expected, and nothing changed.
+            assertEquals(expected.getCount(), instance.getCount());
+        }
+    }
+
+    /**
      * Tests adding together sufficient statistics
      */
     public void testSufficientStatisticsPlus()

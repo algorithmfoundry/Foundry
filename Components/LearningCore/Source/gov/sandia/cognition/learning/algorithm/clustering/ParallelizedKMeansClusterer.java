@@ -27,8 +27,6 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.concurrent.Callable;
 import java.util.concurrent.ThreadPoolExecutor;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 
 /**
  * This is a parallel implementation of the k-means clustering algorithm.  The
@@ -192,7 +190,7 @@ public class ParallelizedKMeansClusterer<DataType, ClusterType extends Cluster<D
         }
         catch (Exception ex)
         {
-            Logger.getLogger( ParallelizedKMeansClusterer.class.getName() ).log( Level.SEVERE, null, ex );
+            throw new RuntimeException( ex );
         }
         
         // Put the assignment array back together.
@@ -231,7 +229,7 @@ public class ParallelizedKMeansClusterer<DataType, ClusterType extends Cluster<D
                 clustersMembers.get( i );
         }
 
-        Collection<ClusterType> results = null;
+        final Collection<ClusterType> results;
         try
         {
             // Execute the assignments in parallel
@@ -240,7 +238,7 @@ public class ParallelizedKMeansClusterer<DataType, ClusterType extends Cluster<D
         }
         catch (Exception ex)
         {
-            Logger.getLogger( ParallelizedKMeansClusterer.class.getName() ).log( Level.SEVERE, null, ex );
+            throw new RuntimeException( ex );
         }
         
         int index = 0;
@@ -275,7 +273,9 @@ public class ParallelizedKMeansClusterer<DataType, ClusterType extends Cluster<D
         
         public ClusterType call()
         {
-            return ParallelizedKMeansClusterer.this.getCreator().createCluster( this.data );
+            // An empty cluster is null, like in the serial version.
+            return this.data.isEmpty() ? null
+                : ParallelizedKMeansClusterer.this.getCreator().createCluster( this.data );
         }
         
     }

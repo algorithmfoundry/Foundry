@@ -17,6 +17,7 @@ package gov.sandia.cognition.learning.function.cost;
 import gov.sandia.cognition.learning.data.DatasetUtil;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.data.TargetEstimatePair;
+import gov.sandia.cognition.math.MathUtil;
 import gov.sandia.cognition.math.matrix.Vector;
 import java.util.Collection;
 
@@ -76,13 +77,7 @@ public class MeanL1CostFunction
             denominator += weight;
         }
 
-        double meanWeightedL1Error = 0.0;
-        if (denominator != 0.0)
-        {
-            meanWeightedL1Error = sumL1 / denominator;
-        }
-
-        return meanWeightedL1Error;
+        return MathUtil.divideOrZero(sumL1, denominator);
     }
 
 }
