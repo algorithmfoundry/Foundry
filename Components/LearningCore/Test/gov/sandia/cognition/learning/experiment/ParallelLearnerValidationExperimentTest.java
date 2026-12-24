@@ -14,16 +14,20 @@
 
 package gov.sandia.cognition.learning.experiment;
 
+import gov.sandia.cognition.algorithm.ParallelUtil;
 import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.learning.algorithm.perceptron.Perceptron;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
+import gov.sandia.cognition.learning.function.categorization.LinearBinaryCategorizer;
 import gov.sandia.cognition.learning.performance.MeanZeroOneErrorEvaluator;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import gov.sandia.cognition.statistics.method.ConfidenceInterval;
 import gov.sandia.cognition.statistics.method.StudentTConfidence;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadPoolExecutor;
 import junit.framework.TestCase;
@@ -110,6 +114,51 @@ public class ParallelLearnerValidationExperimentTest
         assertEquals(examples.size(), instance.getNumTrials());
         assertEquals(examples.size(), instance.getStatistics().size());
         assertSame(result, instance.getSummary());
+    }
+
+    /**
+     * Tests that an exception from the learner reaches the caller.
+     */
+    public void testEvaluateFailure()
+    {
+        final IllegalStateException failure = new IllegalStateException();
+        ParallelLearnerValidationExperiment
+            <InputOutputPair<Vector, Boolean>, InputOutputPair<Vector, Boolean>, Evaluator<? super Vector, Boolean>, Double, ConfidenceInterval>
+            instance = new ParallelLearnerValidationExperiment
+                <InputOutputPair<Vector, Boolean>, InputOutputPair<Vector, Boolean>, Evaluator<? super Vector, Boolean>, Double, ConfidenceInterval>(
+                new LeaveOneOutFoldCreator<InputOutputPair<Vector, Boolean>>(),
+                new MeanZeroOneErrorEvaluator<Vector, Boolean>(),
+                new StudentTConfidence.Summary(0.95));
+        instance.setThreadPool(ParallelUtil.createThreadPool(2));
+
+        ArrayList<InputOutputPair<Vector, Boolean>> examples =
+            new ArrayList<InputOutputPair<Vector, Boolean>>();
+        examples.add(new DefaultInputOutputPair<Vector, Boolean>(new Vector2(1.0, 1.0), true));
+        examples.add(new DefaultInputOutputPair<Vector, Boolean>(new Vector2(2.0, 3.0), false));
+
+        Perceptron learner = new Perceptron()
+        {
+            @Override
+            public LinearBinaryCategorizer learn(
+                Collection<? extends InputOutputPair<? extends Vectorizable, Boolean>> data)
+            {
+                throw failure;
+            }
+        };
+        boolean exceptionThrown = false;
+        try
+        {
+            instance.evaluatePerformance(learner, examples);
+        }
+        catch (RuntimeException e)
+        {
+            exceptionThrown = true;
+            assertSame(failure, e.getCause().getCause());
+        }
+        finally
+        {
+            assertTrue(exceptionThrown);
+        }
     }
 
 }

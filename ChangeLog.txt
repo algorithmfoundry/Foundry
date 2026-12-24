@@ -62,6 +62,7 @@ Changes since last release:
     * Fixed OptimizedKMeansClusterer failing for empty clusters and in clone, and computing more distances than needed.
     * Fixed ParallelizedKMeansClusterer stopping early for empty clusters and hiding exceptions.
     * Fixed ParallelizedCostFunctionContainer gradients failing with fewer examples than threads.
+    * Parallel cost functions, genetic algorithm and validation experiment no longer hide exceptions.
     * Fixed linear regression regularizing the wrong number of coefficients.
     * Added DatasetUtil.transformInputs, transformOutputs, transformInputsAndOutputs and weighted versions.
     * Fixed SequentialMinimalOptimization stopping before the optimum, ignoring errorTolerance and failing for many examples.

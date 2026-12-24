@@ -27,8 +27,6 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.concurrent.Callable;
 import java.util.concurrent.ThreadPoolExecutor;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 
 /**
  * A cost function that automatically splits a ParallelizableCostFunction
@@ -181,7 +179,7 @@ public class ParallelizedCostFunctionContainer
             ((SubCostEvaluate) sce).evaluator = evaluator;
         }
         
-        Collection<Object> partialResults = null;
+        final Collection<Object> partialResults;
         try
         {
             partialResults = ParallelUtil.executeInParallel(
@@ -189,7 +187,7 @@ public class ParallelizedCostFunctionContainer
         }
         catch (Exception ex)
         {
-            Logger.getLogger( ParallelizedCostFunctionContainer.class.getName() ).log( Level.SEVERE, null, ex );
+            throw new RuntimeException( ex );
         }
         
         return this.getCostFunction().evaluateAmalgamate( partialResults );
@@ -219,7 +217,7 @@ public class ParallelizedCostFunctionContainer
             ((SubCostGradient) eval).evaluator = function;
         }
 
-        Collection<Object> results = null;
+        final Collection<Object> results;
         try
         {
             results = ParallelUtil.executeInParallel(
@@ -227,7 +225,7 @@ public class ParallelizedCostFunctionContainer
         }
         catch (Exception ex)
         {
-            Logger.getLogger( ParallelizedCostFunctionContainer.class.getName() ).log( Level.SEVERE, null, ex );
+            throw new RuntimeException( ex );
         }
         
         return this.getCostFunction().computeParameterGradientAmalgamate( results );

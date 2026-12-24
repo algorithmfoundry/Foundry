@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.learning.algorithm.genetic;
 
+import gov.sandia.cognition.learning.function.cost.EuclideanDistanceCostFunction;
 import gov.sandia.cognition.math.matrix.Vectorizable;
 import java.util.concurrent.ThreadPoolExecutor;
 
@@ -85,6 +86,39 @@ public class ParallelizedGeneticAlgorithmTest
         assertNull( instance.getThreadPool() );
         instance.setThreadPool( pool );
         assertSame( pool, instance.getThreadPool() );        
-    }   
-  
+    }
+
+    /**
+     * Tests that an exception from the cost function reaches the caller.
+     */
+    public void testEvaluatePopulationFailure()
+    {
+        final IllegalStateException failure = new IllegalStateException();
+        ParallelizedGeneticAlgorithm<Vectorizable, Vectorizable> instance =
+            this.createInstance();
+        instance.setCostFunction( new EuclideanDistanceCostFunction()
+        {
+            @Override
+            public Double evaluate(
+                Vectorizable target )
+            {
+                throw failure;
+            }
+        } );
+        boolean exceptionThrown = false;
+        try
+        {
+            instance.evaluatePopulation( this.initialPopulation );
+        }
+        catch (RuntimeException e)
+        {
+            exceptionThrown = true;
+            assertSame( failure, e.getCause().getCause() );
+        }
+        finally
+        {
+            assertTrue( exceptionThrown );
+        }
+    }
+
 }

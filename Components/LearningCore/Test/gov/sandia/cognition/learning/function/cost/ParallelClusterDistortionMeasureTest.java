@@ -18,6 +18,8 @@ import gov.sandia.cognition.learning.algorithm.clustering.cluster.CentroidCluste
 import gov.sandia.cognition.learning.algorithm.clustering.divergence.CentroidClusterDivergenceFunction;
 import gov.sandia.cognition.learning.function.distance.EuclideanDistanceMetric;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.math.matrix.VectorFactory;
+import java.util.Collections;
 
 /**
  * JUnit tests for class ParallelClusterDistortionMeasureTest
@@ -48,6 +50,42 @@ public class ParallelClusterDistortionMeasureTest
         return instance;
     }
 
-    
-    
+    /**
+     * Tests that an exception from the divergence function reaches the caller.
+     */
+    public void testEvaluateFailure()
+    {
+        final IllegalStateException failure = new IllegalStateException();
+        ParallelClusterDistortionMeasure<Vector, CentroidCluster<Vector>> instance =
+            this.createInstance();
+        instance.setCostParameters(
+            new CentroidClusterDivergenceFunction<Vector>( new EuclideanDistanceMetric() )
+        {
+            @Override
+            public double evaluate(
+                CentroidCluster<Vector> cluster,
+                Vector other )
+            {
+                throw failure;
+            }
+        } );
+        Vector point = VectorFactory.getDefault().copyValues( 1.0 );
+        CentroidCluster<Vector> cluster = new CentroidCluster<Vector>(
+            point, Collections.singletonList( point ) );
+        boolean exceptionThrown = false;
+        try
+        {
+            instance.evaluate( Collections.singletonList( cluster ) );
+        }
+        catch (RuntimeException e)
+        {
+            exceptionThrown = true;
+            assertSame( failure, e.getCause().getCause() );
+        }
+        finally
+        {
+            assertTrue( exceptionThrown );
+        }
+    }
+
 }

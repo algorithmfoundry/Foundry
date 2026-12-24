@@ -25,8 +25,6 @@ import java.util.List;
 import java.util.concurrent.Callable;
 import java.util.concurrent.Future;
 import java.util.concurrent.ThreadPoolExecutor;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 
 /**
  * This is a parallel implementation of the genetic algorithm.  The
@@ -192,7 +190,7 @@ public class ParallelizedGeneticAlgorithm <CostParametersType, GenomeType>
         }
         catch (Exception ex)
         {
-            Logger.getLogger( ParallelizedGeneticAlgorithm.class.getName() ).log( Level.SEVERE, null, ex );
+            throw new RuntimeException( ex );
         }
  
 
