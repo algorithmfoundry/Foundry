@@ -61,6 +61,8 @@ Changes since last release:
     * Fixed SequentialMinimalOptimization stopping before the optimum, ignoring errorTolerance and failing for many examples.
     * Added DatasetUtil.createTargetEstimatePairs for model predictions.
     * Improved accuracy of distribution tails and log probabilities.
+    * Fixed VectorNaiveBayesCategorizer.BatchGaussianLearner failing for constant features and losing precision for large values. Added a default variance to it.
+    * Added updateRepeated to UnivariateGaussian.SufficientStatistic.
     * Fixed negative samples for small geometric and Yule-Simon parameters.
     * Added VectorStandardizer for normalizing features to zero mean and unit variance (#7).
     * Added unstandardize to linear and logistic regression functions (#73).
