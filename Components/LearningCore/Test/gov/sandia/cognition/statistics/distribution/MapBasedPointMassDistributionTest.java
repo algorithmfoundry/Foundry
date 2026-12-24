@@ -119,6 +119,75 @@ public class MapBasedPointMassDistributionTest
     }
 
     /**
+     * Creates a random number generator whose nextDouble always returns the
+     * given value.
+     *
+     * @param   value
+     *      The value for nextDouble to return.
+     * @return
+     *      The random number generator.
+     */
+    protected Random createFixedRandom(
+        final double value)
+    {
+        return new Random(1)
+        {
+            @Override
+            public double nextDouble()
+            {
+                return value;
+            }
+        };
+    }
+
+    /**
+     * Tests that keys with a value of zero are never sampled.
+     */
+    public void testSampleZeroValues()
+    {
+        DefaultDataDistribution<String> instance =
+            new DefaultDataDistribution<String>();
+        assertNull(instance.sample(RANDOM));
+
+        // The only key has a value of zero.
+        instance.increment("a", 2.0);
+        instance.set("a", 0.0);
+        assertNull(instance.sample(RANDOM));
+
+        // The zero values are before, between and after the others, and the
+        // random values land exactly on the boundaries between the keys.
+        instance.increment("b", 2.0);
+        instance.increment("c", 1.0);
+        instance.increment("d", 2.0);
+        instance.increment("e", 1.0);
+        instance.set("c", 0.0);
+        instance.set("e", 0.0);
+        final double[] values = {0.0, 0.25, 0.5, 0.75, Math.nextDown(1.0)};
+        final String[] expected = {"b", "b", "d", "d", "d"};
+        for (int i = 0; i < values.length; i++)
+        {
+            final Random fixed = this.createFixedRandom(values[i]);
+            assertEquals(expected[i], instance.sample(fixed));
+            assertEquals(expected[i], instance.sample(fixed, 1).get(0));
+        }
+    }
+
+    /**
+     * Tests that sample returns a key when rounding makes the total larger
+     * than the sum of the values.
+     */
+    public void testSampleRounding()
+    {
+        DefaultDataDistribution<String> instance =
+            new DefaultDataDistribution<String>();
+        instance.increment("a", 1e16);
+        instance.increment("b", 3.0);
+        instance.set("a", 0.0);
+        assertTrue(instance.getTotal() > 3.0);
+        assertEquals("b", instance.sample(this.createFixedRandom(0.9)));
+    }
+
+    /**
      * Test of add method, of class DefaultDataDistribution.
      */
     public void testAdd()

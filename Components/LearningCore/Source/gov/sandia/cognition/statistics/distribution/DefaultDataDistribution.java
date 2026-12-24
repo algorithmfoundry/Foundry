@@ -28,7 +28,9 @@ import java.util.Map;
 
 /**
  * A default implementation of {@code ScalarDataDistribution} that uses a
- * backing map.
+ * backing map. It keeps the total of the values as they change, so change them
+ * with methods such as {@code set} and {@code increment}. Changes made through
+ * {@code entrySet}, {@code keySet} or {@code asMap} do not update the total.
  * 
  * @param <KeyType>
  * Type of Key in the distribution

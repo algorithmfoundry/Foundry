@@ -250,6 +250,15 @@ public class DiscreteSamplingUtil
             int insertionPoint = -index - 1;
             index = insertionPoint;
         }
+        else
+        {
+            // The value is exactly on the boundary after an index, so it
+            // belongs to the next index that has a positive proportion.
+            while (index < lastIndex && cumulativeProportions[index] <= value)
+            {
+                index++;
+            }
+        }
 
         return index;
     }
