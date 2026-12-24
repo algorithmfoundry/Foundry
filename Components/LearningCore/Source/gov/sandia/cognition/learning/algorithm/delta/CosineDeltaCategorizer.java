@@ -19,8 +19,10 @@ import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.learning.data.DefaultWeightedValueDiscriminant;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.data.ValueDiscriminantPair;
+import gov.sandia.cognition.math.MathUtil;
 import gov.sandia.cognition.math.UnivariateStatisticsUtil;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.util.ObjectUtil;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -132,8 +134,10 @@ public class CosineDeltaCategorizer<CategoryType>
                 unknownLength += Math.pow(unknown, 2);
             }
             
-            // Calculte cosine delta and record result
-            double preDelta = dotProduct / (Math.sqrt(knownLength) * Math.sqrt(unknownLength));
+            // Calculte cosine delta and record result. A vector equal to the
+            // mean has no direction, so its cosine is 0, as in Vector.cosine.
+            double preDelta = MathUtil.divideOrZero(dotProduct,
+                Math.sqrt(knownLength) * Math.sqrt(unknownLength));
             
             if (preDelta > 1.0) {
                 preDelta = 1.0;
@@ -221,8 +225,12 @@ public class CosineDeltaCategorizer<CategoryType>
             }
 
             // Return evaluator
+            // The categorizer gets its own copy of the learner, so that learning
+            // again with this one doesn't change the categorizer's training
+            // set. The copy is shallow, so both share the training examples.
             CosineDeltaCategorizer<CategoryType> bdc = 
-                new CosineDeltaCategorizer<CategoryType>(this, featureStddev, featureMean); 
+                new CosineDeltaCategorizer<CategoryType>(
+                    ObjectUtil.cloneSafe(this), featureStddev, featureMean);
             return bdc;
         }
     }

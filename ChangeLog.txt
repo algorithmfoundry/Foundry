@@ -81,6 +81,7 @@ Changes since last release:
     * DiscreteSamplingUtil now throws IllegalArgumentException for empty proportions or ones without a positive sum.
     * Fixed ProbabilityMassFunctionUtil.sampleSingle ignoring all but the first weight (#87).
     * Fixed data distributions sampling keys with a value of zero, or null because of rounding.
+    * Fixed Burrows and cosine delta categorizers changing when their learner is used again.
     * Fixed linear regression statistics accepting mismatched sample counts.
     * Fixed the mixture model EM learners ignoring points far from every initial cluster.
     * Fixed the mixture model EM learners ignoring the prior weights and failing when every density underflows.
