@@ -15,17 +15,17 @@
 package gov.sandia.cognition.learning.function.cost;
 
 import gov.sandia.cognition.learning.algorithm.gradient.GradientDescendableApproximator;
+import gov.sandia.cognition.learning.algorithm.regression.ParameterDifferentiableCostMinimizer;
 import gov.sandia.cognition.learning.data.DatasetUtil;
-import gov.sandia.cognition.learning.function.vector.MultivariateDiscriminant;
-import gov.sandia.cognition.math.RingAccumulator;
-import gov.sandia.cognition.math.matrix.Matrix;
-import java.util.ArrayList;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
+import gov.sandia.cognition.learning.function.vector.MultivariateDiscriminant;
+import gov.sandia.cognition.math.matrix.NumericalDifferentiator;
+import gov.sandia.cognition.math.signals.LinearDynamicalSystem;
+import java.util.ArrayList;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.data.TargetEstimatePair;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
-import gov.sandia.cognition.math.signals.LinearDynamicalSystem;
 import java.util.Collection;
 
 /**
@@ -130,26 +130,38 @@ public class MeanSquaredErrorCostFunctionTest
         assertNull( dummy.computeParameterGradient(targetFunction) );
 
 
+        // Compare with a numerical gradient of the cost itself, rather than
+        // repeating the formula. Weights are random.
         MeanSquaredErrorCostFunction costFunction = this.createInstance();
-
-        RingAccumulator<Vector> totaler = new RingAccumulator<Vector>();
-        double weightSum = 0.0;
-        for( InputOutputPair<? extends Vector,Vector> pair : costFunction.getCostParameters() )
-        {
-            Vector input = pair.getInput();
-            Vector estimate = estimateFunction.evaluate(input);
-            double weight = DatasetUtil.getWeight(pair);
-            weightSum += weight;
-            Vector error = pair.getOutput().minus( estimate ).scale( weight );
-
-            Matrix gradient = estimateFunction.computeParameterGradient( input );
-            totaler.accumulate( gradient.transpose().times( error ) );
-        }
-        
-        Vector expected = totaler.getSum().scale( -1.0 ).scale( 1.0/weightSum );
+        Vector expected = NumericalDifferentiator.VectorJacobian.differentiate(
+            estimateFunction,
+            new ParameterDifferentiableCostMinimizer.ParameterCostEvaluatorDerivativeBased(
+                estimateFunction.clone(), costFunction ),
+            1e-6 );
         Vector result = costFunction.computeParameterGradient( estimateFunction );
-        
-        assertEquals( expected, result );
+        assertTrue( expected.equals( result, TOLERANCE ) );
+    }
+
+    /**
+     * Test of computeParameterGradient method, of class
+     * MeanSquaredErrorCostFunction, against known values.
+     */
+    public void testComputeParameterGradientKnownValues()
+    {
+        // For f(x) = w * x with x = 1 and a target of 0, the cost is w^2.
+        VectorFactory<?> factory = VectorFactory.getDefault();
+        MultivariateDiscriminant function = new MultivariateDiscriminant( 1, 1 );
+        function.convertFromVector( factory.copyValues( 2.0 ) );
+        ArrayList<InputOutputPair<Vector,Vector>> dataset =
+            new ArrayList<InputOutputPair<Vector,Vector>>();
+        dataset.add( new DefaultInputOutputPair<Vector,Vector>(
+            factory.copyValues( 1.0 ), factory.copyValues( 0.0 ) ) );
+        MeanSquaredErrorCostFunction instance =
+            new MeanSquaredErrorCostFunction( dataset );
+
+        assertEquals( 4.0, instance.evaluate( function ) );
+        assertEquals( factory.copyValues( 4.0 ),
+            instance.computeParameterGradient( function ) );
     }
 
     /**
@@ -174,7 +186,7 @@ public class MeanSquaredErrorCostFunctionTest
         final Vector result = new MeanSquaredErrorCostFunction(data)
             .computeParameterGradient(
                 new GradientDescendableApproximator(function));
-        assertTrue(factory.copyValues(4.125 / 2.0, 5.0 / 2.0).equals(
+        assertTrue(factory.copyValues(4.125, 5.0).equals(
             result, TOLERANCE));
         assertEquals(factory.copyValues(2.75), function.getState());
     }

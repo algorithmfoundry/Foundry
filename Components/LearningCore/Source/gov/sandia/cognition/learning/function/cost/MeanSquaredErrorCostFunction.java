@@ -123,7 +123,8 @@ public class MeanSquaredErrorCostFunction
         Vector negativeSum = parameterDelta.getSum();
         if (denominator != 0.0)
         {
-            negativeSum.scaleEquals( 1.0 / denominator );
+            // The 2.0 comes from differentiating the squared error.
+            negativeSum.scaleEquals( 2.0 / denominator );
         }
 
         return negativeSum;

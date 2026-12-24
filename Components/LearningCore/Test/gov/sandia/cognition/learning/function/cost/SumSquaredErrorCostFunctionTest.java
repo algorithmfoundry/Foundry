@@ -15,14 +15,14 @@ package gov.sandia.cognition.learning.function.cost;
 
 import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.learning.algorithm.gradient.GradientDescendableApproximator;
+import gov.sandia.cognition.learning.algorithm.regression.ParameterDifferentiableCostMinimizer;
 import gov.sandia.cognition.learning.data.DatasetUtil;
-import gov.sandia.cognition.learning.data.DefaultWeightedTargetEstimatePair;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
+import gov.sandia.cognition.learning.data.DefaultWeightedTargetEstimatePair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.data.TargetEstimatePair;
 import gov.sandia.cognition.learning.function.vector.MultivariateDiscriminant;
-import gov.sandia.cognition.math.RingAccumulator;
-import gov.sandia.cognition.math.matrix.Matrix;
+import gov.sandia.cognition.math.matrix.NumericalDifferentiator;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.signals.LinearDynamicalSystem;
@@ -128,23 +128,16 @@ public class SumSquaredErrorCostFunctionTest
         
         SumSquaredErrorCostFunction instance = this.createInstance();
         
-        RingAccumulator<Vector> actual = new RingAccumulator<Vector>();
-        double weightSum = 0.0;
+        // Compare with a numerical gradient of the cost itself, rather than
+        // repeating the formula. Weights are random.
         MultivariateDiscriminant fhat = this.createEvaluator();
-        for( InputOutputPair<? extends Vector,Vector> sample : instance.getCostParameters() )
-        {
-            Vector input = sample.getInput();
-            Vector output = sample.getOutput();
-            Vector estimate = fhat.evaluate( input );
-            double weight = DatasetUtil.getWeight(sample);
-            weightSum += weight;
-            Vector deriv = output.minus( estimate ).scale( weight );
-            Matrix grad = fhat.computeParameterGradient( input );
-            actual.accumulate( grad.transpose().times( deriv ) );
-        }
-        weightSum *= 2.0;
-        
-        assertEquals( actual.getSum().scale( -1.0/weightSum ), instance.computeParameterGradient( fhat ) );
+        Vector expected = NumericalDifferentiator.VectorJacobian.differentiate(
+            fhat,
+            new ParameterDifferentiableCostMinimizer.ParameterCostEvaluatorDerivativeBased(
+                fhat.clone(), instance ),
+            1e-6 );
+        assertTrue( expected.equals(
+            instance.computeParameterGradient( fhat ), TOLERANCE ) );
 
         SumSquaredErrorCostFunction dummy = new SumSquaredErrorCostFunction(
             new LinkedList<InputOutputPair<Vector,Vector>>());
@@ -178,6 +171,39 @@ public class SumSquaredErrorCostFunctionTest
     }
 
     /**
+     * Test of computeParameterGradient method and Cache, of class
+     * SumSquaredErrorCostFunction, against known values.
+     */
+    public void testComputeParameterGradientKnownValues()
+    {
+        // For f(x) = w * x with x = 1 and a target of 0, the cost is w^2 / 2.
+        VectorFactory<?> factory = VectorFactory.getDefault();
+        MultivariateDiscriminant function = new MultivariateDiscriminant( 1, 1 );
+        function.convertFromVector( factory.copyValues( 2.0 ) );
+        LinkedList<InputOutputPair<Vector,Vector>> dataset =
+            new LinkedList<InputOutputPair<Vector,Vector>>();
+        dataset.add( new DefaultInputOutputPair<Vector,Vector>(
+            factory.copyValues( 1.0 ), factory.copyValues( 0.0 ) ) );
+        SumSquaredErrorCostFunction instance =
+            new SumSquaredErrorCostFunction( dataset );
+
+        Vector expected = factory.copyValues( 2.0 );
+        assertEquals( 2.0, instance.evaluate( function ) );
+        assertEquals( expected, instance.computeParameterGradient( function ) );
+
+        SumSquaredErrorCostFunction.Cache cache =
+            SumSquaredErrorCostFunction.Cache.compute( function, dataset );
+        assertEquals( 2.0, cache.parameterCost );
+        assertEquals( expected, cache.Jte );
+        assertEquals( 1.0, cache.J.getElement( 0, 0 ) );
+        assertEquals( 1.0, cache.JtJ.getElement( 0, 0 ) );
+
+        // The Gauss-Newton step goes from w = 2 straight to the minimum at 0.
+        assertTrue( expected.equals(
+            cache.JtJ.solve( cache.Jte ), TOLERANCE ) );
+    }
+
+    /**
      * Tests that the gradient for each example of a stateful function is taken
      * from the same state as its error.
      */
@@ -196,7 +222,7 @@ public class SumSquaredErrorCostFunctionTest
         // From state 1, the errors are 1.5 and 1.75, and the gradients are the
         // states and inputs: (1, 1) and (1.5, 2).
         function.setState(factory.copyValues(1.0));
-        final Vector expected = factory.copyValues(4.125 / 4.0, 5.0 / 4.0);
+        final Vector expected = factory.copyValues(4.125 / 2.0, 5.0 / 2.0);
         final Vector result = new SumSquaredErrorCostFunction(data)
             .computeParameterGradient(
                 new GradientDescendableApproximator(function));
@@ -209,8 +235,8 @@ public class SumSquaredErrorCostFunctionTest
             SumSquaredErrorCostFunction.Cache.compute(
                 new GradientDescendableApproximator(function), data);
         assertTrue(expected.equals(cache.Jte, TOLERANCE));
-        assertEquals(2.5 / 4.0, cache.J.getElement(0, 0), TOLERANCE);
-        assertEquals(3.0 / 4.0, cache.J.getElement(0, 1), TOLERANCE);
+        assertEquals(2.5 / 2.0, cache.J.getElement(0, 0), TOLERANCE);
+        assertEquals(3.0 / 2.0, cache.J.getElement(0, 1), TOLERANCE);
         assertEquals(factory.copyValues(2.75), function.getState());
     }
 

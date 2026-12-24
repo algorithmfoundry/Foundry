@@ -28,7 +28,10 @@ import gov.sandia.cognition.util.DefaultPair;
 import java.util.Collection;
 
 /**
- * This is the sum-squared error cost function
+ * This is the sum-squared error cost function. The sum is divided by twice the
+ * total weight of the examples, so the cost is half the weighted mean squared
+ * error.
+ *
  * @author Kevin R. Dixon
  * @since 2.1
  */
@@ -150,7 +153,9 @@ public class SumSquaredErrorCostFunction
         Vector scaleSum = numerator.getSum();
         if( denominator != 0.0 )
         {
-            scaleSum.scaleEquals( 1.0 / (2.0*denominator) );
+            // The 2.0 from differentiating the squared error cancels the 2.0
+            // that the cost is divided by.
+            scaleSum.scaleEquals( 1.0 / denominator );
         }
         return scaleSum;
     }
@@ -274,7 +279,6 @@ public class SumSquaredErrorCostFunction
                 gradientError.accumulate( negativeError.times( gradient ) );
             }
         
-            weightSum *= 2.0;
             if( weightSum == 0.0 )
             {
                 weightSum = 1.0;
@@ -285,15 +289,13 @@ public class SumSquaredErrorCostFunction
             J.scaleEquals( 1.0 / weightSum );
             Matrix JtJ = J.transpose().times( J );
             
-            // Have to use 1.0 here because we've been accumulating the 
-            // negativeError to save Vector allocations and the chain rule
-            // brings down the 2.0 from the exponent and we're already
-            // hitting the function with 0.5, so it's a wash.
+            // This is the gradient of the cost. The 2.0 from differentiating
+            // the squared error cancels the 2.0 that the cost is divided by.
             Vector Jte = gradientError.getSum();
             Jte.scaleEquals( 1.0 / weightSum );
             
             // Make sure the cost is normalized by the weights
-            parameterCost /= weightSum;
+            parameterCost /= 2.0 * weightSum;
             
             return new Cache( J, JtJ, Jte, parameterCost );
         }
