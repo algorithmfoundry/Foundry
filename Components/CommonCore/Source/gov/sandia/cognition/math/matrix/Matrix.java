@@ -33,6 +33,27 @@ public interface Matrix
     public Matrix clone();
 
     /**
+     * Creates a dense copy of this matrix. It is always a new matrix, even if
+     * this one is already dense.
+     *
+     * @return
+     *      A new dense matrix with the same values.
+     * @since   4.1.0
+     */
+    public Matrix cloneDense();
+
+    /**
+     * Creates a sparse copy of this matrix that stores only the nonzero
+     * elements. It is always a new matrix, even if this one is already sparse.
+     * Unlike {@code clone()}, it does not keep any zeros that are stored.
+     *
+     * @return
+     *      A new sparse matrix with the same values.
+     * @since   4.1.0
+     */
+    public Matrix cloneSparse();
+
+    /**
      * Returns the number of rows in the Matrix 
      *
      * @return Number of rows in the Matrix

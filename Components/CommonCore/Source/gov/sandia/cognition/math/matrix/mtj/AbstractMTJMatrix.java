@@ -84,6 +84,20 @@ public abstract class AbstractMTJMatrix
         return clone;
     }
 
+    @Override
+    public Matrix cloneDense()
+    {
+        return this.isSparse()
+            ? DenseMatrixFactoryMTJ.INSTANCE.copyMatrix(this)
+            : this.clone();
+    }
+
+    @Override
+    public Matrix cloneSparse()
+    {
+        return SparseMatrixFactoryMTJ.INSTANCE.copyMatrix(this);
+    }
+
     /**
      * Gets the internal MTJ matrix that this class is wrapping.
      * 
@@ -133,7 +147,7 @@ public abstract class AbstractMTJMatrix
         final int columnIndex,
         final double value)
     {
-        this.internalMatrix.set(rowIndex, columnIndex, value);
+        this.setElement(rowIndex, columnIndex, value);
     }
 
     public double getElement(

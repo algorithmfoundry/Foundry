@@ -77,6 +77,20 @@ public abstract class AbstractMTJVector
     }
 
     @Override
+    public Vector cloneDense()
+    {
+        return this.isSparse()
+            ? DenseVectorFactoryMTJ.INSTANCE.copyVector(this)
+            : this.clone();
+    }
+
+    @Override
+    public Vector cloneSparse()
+    {
+        return SparseVectorFactoryMTJ.INSTANCE.copyVector(this);
+    }
+
+    @Override
     public int getDimensionality()
     {
         return this.internalVector.size();

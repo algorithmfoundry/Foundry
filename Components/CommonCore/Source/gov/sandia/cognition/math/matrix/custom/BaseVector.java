@@ -38,6 +38,20 @@ abstract class BaseVector
     }
 
     @Override
+    public Vector cloneDense()
+    {
+        return this.isSparse()
+            ? CustomDenseVectorFactory.INSTANCE.copyVector(this)
+            : this.clone();
+    }
+
+    @Override
+    public Vector cloneSparse()
+    {
+        return CustomSparseVectorFactory.INSTANCE.copyVector(this);
+    }
+
+    @Override
     final public void plusEquals(
         final Vector other)
     {

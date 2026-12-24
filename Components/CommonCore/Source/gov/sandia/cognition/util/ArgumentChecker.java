@@ -13,6 +13,7 @@
 
 package gov.sandia.cognition.util;
 
+import gov.sandia.cognition.math.matrix.Vector;
 import java.util.Collection;
 
 /**
@@ -219,6 +220,64 @@ public class ArgumentChecker
             throw new IllegalArgumentException(
                 "" + argument + " must be between "
                 + lowerBound + " and " + upperBound + " (was " + value + ").");
+        }
+    }
+
+    /**
+     * Asserts that all elements of the given vector are in the given range,
+     * exclusive. If the assertion is violated, an IllegalArgumentException is
+     * thrown. NaNs are treated as outside of the range. Elements that a sparse
+     * vector does not store are checked as zeros.
+     *
+     * @param   argument
+     *      The name of the argument.
+     * @param   vector
+     *      The vector to check the elements of. Cannot be null.
+     * @param   lowerBound
+     *      The lower bound of the elements (exclusive).
+     * @param   upperBound
+     *      The upper bound of the elements (exclusive).
+     * @since   4.1.0
+     */
+    public static void assertIsInRangeExclusive(
+        final String argument,
+        final Vector vector,
+        final double lowerBound,
+        final double upperBound)
+    {
+        assertIsNotNull(argument, vector);
+        final int dimensionality = vector.getDimensionality();
+        for (int i = 0; i < dimensionality; i++)
+        {
+            final double value = vector.get(i);
+            if (!(value > lowerBound && value < upperBound))
+            {
+                throw new IllegalArgumentException(
+                    argument + " element " + i + " must be between "
+                    + lowerBound + " and " + upperBound
+                    + " (was " + value + ").");
+            }
+        }
+    }
+
+    /**
+     * Asserts that the given collection is not null or empty. If the assertion
+     * is violated, an IllegalArgumentException is thrown.
+     *
+     * @param   argument
+     *      The name of the argument.
+     * @param   collection
+     *      The collection to check. Cannot be null or empty.
+     * @since   4.1.0
+     */
+    public static void assertIsNotEmpty(
+        final String argument,
+        final Collection<?> collection)
+    {
+        assertIsNotNull(argument, collection);
+        if (collection.isEmpty())
+        {
+            throw new IllegalArgumentException(argument + " cannot be empty.");
         }
     }
 

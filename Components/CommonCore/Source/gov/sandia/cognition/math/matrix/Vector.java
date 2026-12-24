@@ -41,6 +41,27 @@ public interface Vector
     public Vector clone();
 
     /**
+     * Creates a dense copy of this vector. It is always a new vector, even if
+     * this one is already dense.
+     *
+     * @return
+     *      A new dense vector with the same values.
+     * @since   4.1.0
+     */
+    public Vector cloneDense();
+
+    /**
+     * Creates a sparse copy of this vector that stores only the nonzero
+     * elements. It is always a new vector, even if this one is already sparse.
+     * Unlike {@code clone()}, it does not keep any zeros that are stored.
+     *
+     * @return
+     *      A new sparse vector with the same values.
+     * @since   4.1.0
+     */
+    public Vector cloneSparse();
+
+    /**
      * Returns the number of elements in the Vector
      *
      * @return number of elements in the Vector

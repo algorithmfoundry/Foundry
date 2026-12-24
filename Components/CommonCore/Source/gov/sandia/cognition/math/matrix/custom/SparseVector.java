@@ -13,6 +13,7 @@
 
 package gov.sandia.cognition.math.matrix.custom;
 
+import gov.sandia.cognition.collection.ArrayUtil;
 import gov.sandia.cognition.math.MutableDouble;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.Vector;
@@ -242,6 +243,45 @@ public class SparseVector
             clone.indices = Arrays.copyOf(this.indices, this.indices.length);
         }
         return clone;
+    }
+
+    @Override
+    public SparseVector cloneSparse()
+    {
+        final SparseVector result = this.clone();
+        result.compact();
+        return result;
+    }
+
+    /**
+     * Compacts the vector, removing any stored zeros. This differs from
+     * {@link #compress()}, which only changes the format and can keep stored
+     * zeros. Upon completion this is compressed.
+     *
+     * @since   4.1.0
+     */
+    public void compact()
+    {
+        this.compress();
+        final int count = ArrayUtil.countNonZeros(this.values);
+        if (count < this.values.length)
+        {
+            final double[] newValues = new double[count];
+            final int[] newIndices = new int[count];
+            int next = 0;
+            for (int i = 0; i < this.values.length; i++)
+            {
+                if (this.values[i] != 0.0)
+                {
+                    newValues[next] = this.values[i];
+                    newIndices[next] = this.indices[i];
+                    next++;
+                }
+            }
+            this.values = newValues;
+            this.indices = newIndices;
+        }
+        // else - There are no zeros to remove.
     }
 
     @Override

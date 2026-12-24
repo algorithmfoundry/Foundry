@@ -10,6 +10,8 @@ Changes since last release:
     * Fixed DefaultKeyValuePair.equals for null keys and values.
     * FiniteCapacityBuffer.addFirst/addLast now return void (Java 21).
     * Added ArgumentChecker.assertSameSize for paired collections.
+    * Added ArgumentChecker.assertIsInRangeExclusive for vectors.
+    * Added ArgumentChecker.assertIsNotEmpty for collections.
     * Added Evaluator.evaluateAll for evaluating collections in order.
     * Upgraded XStream to 1.4.21. XML reading now allows only Foundry, MTJ and standard Java types by default.
     * On Java 17 and later, XStream needs --add-opens for java.base/java.util and java.base/java.lang.
@@ -18,11 +20,14 @@ Changes since last release:
     * An MTJ SparseVector times a sparse matrix now returns a SparseVector.
     * SparseVectorFactoryMTJ.copyArray now stores only nonzero values.
     * Faster MTJ dot products between dense and sparse vectors (#18).
+    * Fixed MTJ sparse matrix set storing zeros and DiagonalMatrixMTJ set failing for zeros off the diagonal.
     * Faster MTJ SparseVector hashCode.
     * Fixed IntArrayList.randomizeOrder never giving some orders.
     * Added CollectionUtil.countNonNull.
     * Added ArrayUtil.countNonZeros, gallopingSearch and createRange.
     * Added Matrix.incrementDiagonal.
+    * Added cloneDense and cloneSparse to Vector and Matrix.
+    * Added compact to the custom SparseVector and SparseMatrix.
     * Added VectorIntersectionIterator and VectorUtil.nextNonZeroOrNull.
     * Added VectorUtil.divideBySum and divideBySumEquals.
     * Added softmax and softmaxEquals to MathUtil for arrays and VectorUtil for vectors.

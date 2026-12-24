@@ -8,13 +8,18 @@
 
 package gov.sandia.cognition.math.matrix;
 
+import gov.sandia.cognition.collection.ArrayUtil;
 import gov.sandia.cognition.collection.CollectionUtil;
 import static gov.sandia.cognition.math.matrix.MatrixInteroperabilityTest.assertEquals;
 import gov.sandia.cognition.math.matrix.mtj.DenseMatrixFactoryMTJ;
+import gov.sandia.cognition.math.matrix.mtj.DiagonalMatrixFactoryMTJ;
 import gov.sandia.cognition.math.matrix.mtj.SparseMatrixFactoryMTJ;
 import gov.sandia.cognition.math.matrix.custom.CustomDenseMatrixFactory;
+import gov.sandia.cognition.math.matrix.custom.CustomDiagonalMatrixFactory;
 import gov.sandia.cognition.math.matrix.custom.CustomSparseMatrixFactory;
+import gov.sandia.cognition.math.matrix.custom.ParallelSparseMatrix;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Random;
@@ -84,6 +89,101 @@ public class MatrixInteroperabilityTest
         }
     }
     
+    /**
+     * Tests the cloneDense and cloneSparse methods.
+     */
+    @Test
+    public void testCloneDenseAndCloneSparse()
+    {
+        final double[][][] examples =
+        {
+            {{0.0, 0.0}, {0.0, 0.0}, {0.0, 0.0}},
+            {{1.0, 2.0, 3.0}, {4.0, 5.0, 6.0}},
+            {{0.0, Double.NaN, 0.0}, {0.0, 0.0, 0.0}, {-1.0, 0.0, 2.0}}
+        };
+        final double[][] mask =
+            {{0.0, 1.0, 0.0}, {0.0, 0.0, 0.0}, {1.0, 1.0, 0.0}};
+        final Matrix denseMask = new CustomDenseMatrixFactory().copyArray(mask);
+        for (final MatrixFactory<?> factory : getFactories())
+        {
+            this.checkCloneDenseAndCloneSparse(factory.createMatrix(0, 0));
+            for (final double[][] values : examples)
+            {
+                this.checkCloneDenseAndCloneSparse(factory.copyArray(values));
+            }
+
+            // Multiply some of the elements by zero, which sparse matrices
+            // may then store as zeros.
+            final Matrix matrix = factory.copyArray(new double[][]
+                {{1.0, 2.0, 3.0}, {4.0, 5.0, 6.0}, {7.0, 8.0, 9.0}});
+            matrix.dotTimesEquals(denseMask);
+            this.checkCloneDenseAndCloneSparse(matrix);
+        }
+
+        // Diagonal matrices are sparse, but can only change on the diagonal.
+        for (final MatrixFactory<?> factory : Arrays.asList(
+            new DiagonalMatrixFactoryMTJ(), new CustomDiagonalMatrixFactory()))
+        {
+            final Matrix diagonal = factory.createMatrix(3, 3);
+            diagonal.set(0, 0, 2.0);
+            diagonal.set(2, 2, -1.0);
+            this.checkCloneDenseAndCloneSparse(diagonal);
+        }
+
+        // A parallel matrix stays parallel, without its stored zeros.
+        final Matrix parallel = new ParallelSparseMatrix(3, 3, 2);
+        parallel.set(0, 0, 1.0);
+        parallel.set(0, 1, 2.0);
+        parallel.set(2, 2, 3.0);
+        parallel.dotTimesEquals(denseMask);
+        this.checkCloneDenseAndCloneSparse(parallel);
+        assertTrue(parallel.cloneSparse() instanceof ParallelSparseMatrix);
+    }
+
+    /**
+     * Checks the results of cloneDense and cloneSparse on a matrix.
+     *
+     * @param   matrix
+     *      The matrix to clone.
+     */
+    protected void checkCloneDenseAndCloneSparse(
+        final Matrix matrix)
+    {
+        final Matrix original = matrix.clone();
+        final Matrix dense = matrix.cloneDense();
+        final Matrix sparse = matrix.cloneSparse();
+        TestCase.assertFalse(dense.isSparse());
+        assertTrue(sparse.isSparse());
+
+        int nonZeros = 0;
+        for (final double[] row : matrix.toArray())
+        {
+            nonZeros += ArrayUtil.countNonZeros(row);
+        }
+        TestCase.assertEquals(nonZeros, sparse.getEntryCount());
+
+        for (final Matrix clone : Arrays.asList(dense, sparse))
+        {
+            assertTrue(matrix.equals(clone, 0.0));
+
+            // The result comes from the same package.
+            TestCase.assertEquals(matrix.getClass().getPackage(),
+                clone.getClass().getPackage());
+
+            // It is a copy, so changing it doesn't change the original.
+            TestCase.assertNotSame(matrix, clone);
+            for (int i = 0; i < clone.getNumRows(); i++)
+            {
+                for (int j = 0; j < clone.getNumColumns(); j++)
+                {
+                    clone.set(i, j, 10.0 + i + j);
+                    TestCase.assertEquals(10.0 + i + j, clone.get(i, j));
+                }
+            }
+            assertTrue(original.equals(matrix, 0.0));
+        }
+    }
+
     @Test
     public void testEquals()
     {
@@ -519,6 +619,43 @@ public class MatrixInteroperabilityTest
         }
     }
     
+    /**
+     * Tests that setting elements that are not stored to zero does not store
+     * them in a sparse or diagonal matrix.
+     */
+    @Test
+    public void testSetZeroNotStored()
+    {
+        final List<Matrix> matrices = new ArrayList<>();
+        for (final MatrixFactory<?> factory : this.factories)
+        {
+            matrices.add(factory.createMatrix(3, 3));
+        }
+        matrices.add(SparseMatrixFactoryMTJ.INSTANCE.createWrapper(
+            new no.uib.cipr.matrix.sparse.FlexCompRowMatrix(3, 3)));
+        matrices.add(SparseMatrixFactoryMTJ.INSTANCE.createWrapper(
+            new no.uib.cipr.matrix.sparse.FlexCompColMatrix(3, 3)));
+        matrices.add(new DiagonalMatrixFactoryMTJ().createMatrix(3, 3));
+        matrices.add(new CustomDiagonalMatrixFactory().createMatrix(3, 3));
+
+        for (final Matrix matrix : matrices)
+        {
+            matrix.set(1, 1, 2.0);
+            final int entryCount = matrix.getEntryCount();
+            matrix.set(0, 1, 0.0);
+            matrix.set(2, 2, 0.0);
+            TestCase.assertEquals(entryCount, matrix.getEntryCount());
+            TestCase.assertEquals(0.0, matrix.get(0, 1));
+            TestCase.assertEquals(2.0, matrix.get(1, 1));
+
+            // A stored element can still be changed and set to zero.
+            matrix.set(1, 1, 3.0);
+            TestCase.assertEquals(3.0, matrix.get(1, 1));
+            matrix.set(1, 1, 0.0);
+            assertTrue(matrix.isZero());
+        }
+    }
+
     public static void assertEquals(
         final Matrix expected,
         final Matrix actual,
