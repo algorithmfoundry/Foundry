@@ -128,17 +128,7 @@ public class VectorUtil
     public static Vector softmax(
         final Vector input)
     {
-        final Vector result;
-        if (input.isSparse())
-        {
-            // The output is dense, so copy a sparse input into a dense vector.
-            result = VectorFactory.getDenseDefault().copyVector(input);
-        }
-        else
-        {
-            // A dense input can be copied directly.
-            result = input.clone();
-        }
+        final Vector result = input.cloneDense();
         softmaxEquals(result);
         return result;
     }

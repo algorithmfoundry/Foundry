@@ -43,6 +43,20 @@ abstract class BaseMatrix
     }
 
     @Override
+    public Matrix cloneDense()
+    {
+        return this.isSparse()
+            ? CustomDenseMatrixFactory.INSTANCE.copyMatrix(this)
+            : this.clone();
+    }
+
+    @Override
+    public Matrix cloneSparse()
+    {
+        return CustomSparseMatrixFactory.INSTANCE.copyMatrix(this);
+    }
+
+    @Override
     final public Matrix plus(
         final Matrix other)
     {

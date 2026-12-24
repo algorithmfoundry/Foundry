@@ -84,6 +84,20 @@ public abstract class AbstractMTJMatrix
         return clone;
     }
 
+    @Override
+    public Matrix cloneDense()
+    {
+        return this.isSparse()
+            ? DenseMatrixFactoryMTJ.INSTANCE.copyMatrix(this)
+            : this.clone();
+    }
+
+    @Override
+    public Matrix cloneSparse()
+    {
+        return SparseMatrixFactoryMTJ.INSTANCE.copyMatrix(this);
+    }
+
     /**
      * Gets the internal MTJ matrix that this class is wrapping.
      * 
