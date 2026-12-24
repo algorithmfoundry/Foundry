@@ -131,17 +131,21 @@ public class ParallelizedCostFunctionContainer
     }
     
     /**
-     * Splits the data across the numComponents cost functions
+     * Splits the data across the cost functions, using one for each thread but
+     * no more than there are examples.
      */
     protected void createPartitions()
     {
-        int numThreads = this.getNumThreads();
+        // An empty partition has no gradient, so only create one if there are
+        // no examples at all.
+        int numPartitions = Math.max( 1, Math.min(
+            this.getNumThreads(), this.getCostParameters().size() ) );
         ArrayList<ArrayList<InputOutputPair<? extends Vector, Vector>>> partitions =
             SequentialDataMultiPartitioner.create(
-                this.getCostParameters(), numThreads );
-        this.evaluationComponents = new ArrayList<Callable<Object>>( numThreads );
-        this.gradientComponents = new ArrayList<Callable<Object>>( numThreads );
-        for( int i = 0; i < numThreads; i++ )
+                this.getCostParameters(), numPartitions );
+        this.evaluationComponents = new ArrayList<Callable<Object>>( numPartitions );
+        this.gradientComponents = new ArrayList<Callable<Object>>( numPartitions );
+        for( int i = 0; i < numPartitions; i++ )
         {
             ParallelizableCostFunction subcost =
                 (ParallelizableCostFunction) this.getCostFunction().clone();
