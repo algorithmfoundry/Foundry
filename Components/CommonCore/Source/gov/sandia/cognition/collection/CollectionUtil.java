@@ -16,6 +16,7 @@ package gov.sandia.cognition.collection;
 
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
@@ -787,6 +788,71 @@ public class CollectionUtil
             {
                 result++;
             }
+        }
+        return result;
+    }
+
+    /**
+     * Finds the first k elements of the data in the order of the given
+     * comparator, without sorting all of the data when k is small.
+     * Elements that compare as equal stay in the order of the data. To get the
+     * last elements instead, reverse the comparator.
+     *
+     * @param   <DataType>
+     *      The data type.
+     * @param   data
+     *      The data to get the elements from. It is not changed.
+     * @param   k
+     *      The maximum number of elements to get. Cannot be negative.
+     * @param   comparator
+     *      The comparator that determines the order.
+     * @return
+     *      A new, sorted list of the first k elements, or of all the elements
+     *      if there are fewer than k.
+     * @since   4.1.0
+     */
+    public static <DataType> ArrayList<DataType> findFirstK(
+        final Iterable<? extends DataType> data,
+        final int k,
+        final Comparator<? super DataType> comparator)
+    {
+        ArgumentChecker.assertIsNonNegative("k", k);
+
+        // The size is not set from k, which can be much larger than the data.
+        final ArrayList<DataType> result = new ArrayList<>();
+        if (k == 0)
+        {
+            return result;
+        }
+
+        // Collect up to 2k candidates before sorting them and keeping the
+        // first k. This way each sort is paid for by k new candidates.
+        boolean hasLast = false;
+        DataType last = null;
+        for (final DataType element : data)
+        {
+            if (hasLast && comparator.compare(element, last) >= 0)
+            {
+                // There are already k elements that come before this one.
+                continue;
+            }
+
+            result.add(element);
+
+            // This is size >= 2k, written so that it cannot overflow.
+            if (result.size() - k >= k)
+            {
+                result.sort(comparator);
+                result.subList(k, result.size()).clear();
+                last = result.get(k - 1);
+                hasLast = true;
+            }
+        }
+
+        result.sort(comparator);
+        if (result.size() > k)
+        {
+            result.subList(k, result.size()).clear();
         }
         return result;
     }

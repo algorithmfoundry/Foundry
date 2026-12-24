@@ -16,6 +16,8 @@ package gov.sandia.cognition.math.matrix;
 
 import gov.sandia.cognition.collection.IntegerSpan;
 import gov.sandia.cognition.collection.ScalarMap;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -554,5 +556,128 @@ public class DefaultInfiniteVectorTest
         instance.compact();
         assertTrue( instance.size() < s1 );
     }
-    
+
+    /**
+     * Test of getTopValueKeys method, of class NumericMap.
+     */
+    public void testGetTopValueKeys()
+    {
+        System.out.println("getTopValueKeys");
+        final ScalarMap<Integer> instance = this.createInstance();
+        instance.clear();
+        assertEquals(Arrays.asList(), instance.getTopValueKeys(3));
+
+        instance.set(10, 2.0);
+        instance.set(11, 5.0);
+        instance.set(12, 2.0);
+        instance.set(13, 1.0);
+        instance.set(14, 7.0);
+        assertEquals(Arrays.asList(), instance.getTopValueKeys(0));
+        assertEquals(Arrays.asList(14), instance.getTopValueKeys(1));
+        assertEquals(instance.getMaxValueKey(),
+            instance.getTopValueKeys(1).get(0));
+
+        // Keys 10 and 12 are tied, so 10 comes first.
+        assertEquals(Arrays.asList(14, 11, 10),
+            instance.getTopValueKeys(3));
+        assertEquals(Arrays.asList(14, 11, 10, 12),
+            instance.getTopValueKeys(4));
+        final List<Integer> all = Arrays.asList(14, 11, 10, 12, 13);
+        assertEquals(all, instance.getTopValueKeys(5));
+        assertEquals(all, instance.getTopValueKeys(Integer.MAX_VALUE));
+
+        // The result is not connected to the map.
+        instance.getTopValueKeys(5).clear();
+        assertEquals(5, instance.size());
+
+        boolean exceptionThrown = false;
+        try
+        {
+            instance.getTopValueKeys(-1);
+        }
+        catch (IllegalArgumentException e)
+        {
+            exceptionThrown = true;
+        }
+        finally
+        {
+            assertTrue(exceptionThrown);
+        }
+    }
+
+    /**
+     * Test of getBottomValueKeys method, of class NumericMap.
+     */
+    public void testGetBottomValueKeys()
+    {
+        System.out.println("getBottomValueKeys");
+        final ScalarMap<Integer> instance = this.createInstance();
+        instance.clear();
+        assertEquals(Arrays.asList(), instance.getBottomValueKeys(3));
+
+        instance.set(10, 2.0);
+        instance.set(11, 5.0);
+        instance.set(12, 2.0);
+        instance.set(13, 1.0);
+        instance.set(14, 7.0);
+        assertEquals(Arrays.asList(), instance.getBottomValueKeys(0));
+        assertEquals(Arrays.asList(13), instance.getBottomValueKeys(1));
+        assertEquals(instance.getMinValueKey(),
+            instance.getBottomValueKeys(1).get(0));
+
+        // Keys 10 and 12 are tied, so 10 comes first.
+        assertEquals(Arrays.asList(13, 10),
+            instance.getBottomValueKeys(2));
+        assertEquals(Arrays.asList(13, 10, 12),
+            instance.getBottomValueKeys(3));
+        final List<Integer> all = Arrays.asList(13, 10, 12, 11, 14);
+        assertEquals(all, instance.getBottomValueKeys(5));
+        assertEquals(all, instance.getBottomValueKeys(Integer.MAX_VALUE));
+
+        // The result is not connected to the map.
+        instance.getBottomValueKeys(5).clear();
+        assertEquals(5, instance.size());
+
+        boolean exceptionThrown = false;
+        try
+        {
+            instance.getBottomValueKeys(-1);
+        }
+        catch (IllegalArgumentException e)
+        {
+            exceptionThrown = true;
+        }
+        finally
+        {
+            assertTrue(exceptionThrown);
+        }
+    }
+
+    /**
+     * Tests that getTopValueKeys and getBottomValueKeys leave out NaN wherever
+     * it is in the map, order infinite values, and treat 0.0 and -0.0 as tied.
+     */
+    public void testGetTopAndBottomValueKeysSpecialValues()
+    {
+        final ScalarMap<Integer> instance = this.createInstance();
+        instance.clear();
+
+        // Zeros are only stored for keys that are already in the map.
+        instance.setAll(new IntegerSpan(10, 16), 1.0);
+        instance.set(10, Double.NaN);
+        instance.set(11, -0.0);
+        instance.set(12, 0.0);
+        instance.set(13, Double.NEGATIVE_INFINITY);
+        instance.set(14, Double.NaN);
+        instance.set(15, Double.POSITIVE_INFINITY);
+        instance.set(16, -0.0);
+
+        assertEquals(Arrays.asList(15, 11), instance.getTopValueKeys(2));
+        assertEquals(Arrays.asList(15, 11, 12, 16, 13),
+            instance.getTopValueKeys(7));
+        assertEquals(Arrays.asList(13, 11), instance.getBottomValueKeys(2));
+        assertEquals(Arrays.asList(13, 11, 12, 16, 15),
+            instance.getBottomValueKeys(7));
+    }
+
 }

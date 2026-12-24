@@ -18,6 +18,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
@@ -659,6 +660,84 @@ public class CollectionUtilTest
         assertEquals(0, CollectionUtil.countNonNull(Arrays.asList(null, null)));
         final List<String> values = Arrays.asList("a", null, "a", "b");
         assertEquals(3, CollectionUtil.countNonNull((Iterable<String>) values::iterator));
+    }
+
+    /**
+     * Test of findFirstK method, of class CollectionUtil.
+     */
+    public void testFindFirstK()
+    {
+        final Comparator<Integer> comparator = Comparator.naturalOrder();
+        final List<Integer> data = Arrays.asList(5, 2, 9, 2, 7, 1, 8);
+        final List<Integer> copy = new ArrayList<>(data);
+        assertEquals(Arrays.asList(),
+            CollectionUtil.findFirstK(data, 0, comparator));
+        assertEquals(Arrays.asList(1),
+            CollectionUtil.findFirstK(data, 1, comparator));
+        assertEquals(Arrays.asList(1, 2, 2),
+            CollectionUtil.findFirstK(data, 3, comparator));
+        assertEquals(Arrays.asList(9, 8, 7),
+            CollectionUtil.findFirstK(data, 3,
+                comparator.reversed()));
+
+        // More than there are, including where 2k overflows.
+        final List<Integer> sorted = Arrays.asList(1, 2, 2, 5, 7, 8, 9);
+        assertEquals(sorted,
+            CollectionUtil.findFirstK(data, 7, comparator));
+        assertEquals(sorted, CollectionUtil.findFirstK(
+            data, Integer.MAX_VALUE, comparator));
+        assertEquals(copy, data);
+
+        assertEquals(Arrays.asList(), CollectionUtil.findFirstK(
+            Collections.<Integer>emptyList(), 3, comparator));
+
+        // Nulls are up to the comparator.
+        assertEquals(Arrays.asList(null, null, 1),
+            CollectionUtil.findFirstK(
+                Arrays.asList(3, null, 2, null, 1, 4, 5, 6), 3,
+                Comparator.nullsFirst(comparator)));
+
+        boolean exceptionThrown = false;
+        try
+        {
+            CollectionUtil.findFirstK(data, -1, comparator);
+        }
+        catch (IllegalArgumentException e)
+        {
+            exceptionThrown = true;
+        }
+        finally
+        {
+            assertTrue(exceptionThrown);
+        }
+    }
+
+    /**
+     * Compares findFirstK with a stable sort of all of the data, where
+     * many elements are equal but can be told apart by identity.
+     */
+    public void testFindFirstKMatchesFullSort()
+    {
+        final Comparator<double[]> comparator =
+            Comparator.comparingDouble(element -> element[0]);
+        for (int size = 0; size <= 40; size++)
+        {
+            final List<double[]> data = new ArrayList<>(size);
+            for (int i = 0; i < size; i++)
+            {
+                data.add(new double[] {RANDOM.nextInt(6)});
+            }
+            final List<double[]> sorted = new ArrayList<>(data);
+            sorted.sort(comparator);
+
+            for (int k = 0; k <= size + 1; k++)
+            {
+                // Arrays are only equal if they are the same object.
+                assertEquals(sorted.subList(0, Math.min(k, size)),
+                    CollectionUtil.findFirstK(
+                        data::iterator, k, comparator));
+            }
+        }
     }
 
 }

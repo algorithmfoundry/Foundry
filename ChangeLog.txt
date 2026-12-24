@@ -29,7 +29,8 @@ Changes since last release:
     * Faster MTJ Euclidean distances with a sparse vector.
     * Element-wise products with an MTJ SparseVector are faster and treat unstored elements as zero, even against NaN.
     * Fixed IntArrayList.randomizeOrder never giving some orders.
-    * Added CollectionUtil.countNonNull.
+    * Added getTopValueKeys and getBottomValueKeys to NumericMap (#20).
+    * Added CollectionUtil.countNonNull and findFirstK.
     * Added ArrayUtil.countNonZeros, gallopingSearch and createRange.
     * Added Matrix.incrementDiagonal.
     * Added cloneDense and cloneSparse to Vector and Matrix.

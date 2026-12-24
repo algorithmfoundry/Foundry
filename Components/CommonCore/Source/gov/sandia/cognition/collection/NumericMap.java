@@ -13,6 +13,7 @@
 
 package gov.sandia.cognition.collection;
 
+import java.util.List;
 import java.util.Set;
 
 /**
@@ -102,5 +103,37 @@ public interface NumericMap<KeyType>
      *      Set of all keys associated with the minimum value in the map.
      */
     public Set<KeyType> getMinValueKeys();
+
+    /**
+     * Gets the keys with the largest values in the map, ordered from the
+     * largest value to the smallest. Keys with equal values are in the order
+     * of the map, which also decides which of them are included when there is
+     * not room for all of them. Keys whose value is NaN are left out.
+     *
+     * @param   k
+     *      The maximum number of keys to get. Cannot be negative.
+     * @return
+     *      A new list of the keys with the k largest values. It has fewer than
+     *      k keys if the map does not have that many values that are not NaN.
+     * @since   4.1.0
+     */
+    public List<KeyType> getTopValueKeys(
+        final int k);
+
+    /**
+     * Gets the keys with the smallest values in the map, ordered from the
+     * smallest value to the largest. Keys with equal values are in the order
+     * of the map, which also decides which of them are included when there is
+     * not room for all of them. Keys whose value is NaN are left out.
+     *
+     * @param   k
+     *      The maximum number of keys to get. Cannot be negative.
+     * @return
+     *      A new list of the keys with the k smallest values. It has fewer than
+     *      k keys if the map does not have that many values that are not NaN.
+     * @since   4.1.0
+     */
+    public List<KeyType> getBottomValueKeys(
+        final int k);
 
 }
