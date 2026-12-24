@@ -305,6 +305,27 @@ public class MaximumAPosterioriCategorizerTest
     }
 
     /**
+     * Test of evaluate method, of class MaximumAPosterioriCategorizer, when
+     * some posteriors are NaN.
+     */
+    public void testEvaluateNaN()
+    {
+        final MaximumAPosterioriCategorizer<Double, String> instance =
+            new MaximumAPosterioriCategorizer<Double, String>();
+        instance.addCategory("A", 1.0,
+            new UnivariateGaussian.PDF(Double.NaN, 1.0));
+        instance.addCategory("B", 1.0, new UnivariateGaussian.PDF(0.0, 1.0));
+        instance.addCategory("C", 1.0, new UnivariateGaussian.PDF(5.0, 1.0));
+
+        // The category whose posterior is NaN is ignored.
+        assertEquals("B", instance.evaluate(1.0));
+        assertEquals("C", instance.evaluate(4.0));
+
+        // Every posterior is NaN.
+        assertNull(instance.evaluate(Double.NaN));
+    }
+
+    /**
      * Tests that the discriminant is the posterior of the best category.
      */
     public void testEvaluateWithDiscriminant()

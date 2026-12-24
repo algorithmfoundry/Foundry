@@ -71,7 +71,8 @@ public interface NumericMap<KeyType>
     /**
      * Gets the non-unique key associated with the maximum value in the map.
      * There can be several keys returning the maximum and this method returns
-     * one of them. If the map is empty, it returns null.
+     * one of them. Keys whose value is NaN are ignored. If the map is empty or
+     * every value is NaN, it returns null.
      *
      * @return
      *      Non-unique key associated with the maximum value in the map.
@@ -89,7 +90,8 @@ public interface NumericMap<KeyType>
     /**
      * Gets the non-unique key associated with the minimum value in the map.
      * There can be several keys returning the minimum and this method returns
-     * one of them. If the map is empty, it returns null.
+     * one of them. Keys whose value is NaN are ignored. If the map is empty or
+     * every value is NaN, it returns null.
      *
      * @return
      *      Non-unique key associated with the minimum value in the map.

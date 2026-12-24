@@ -680,4 +680,32 @@ public class DefaultInfiniteVectorTest
             instance.getBottomValueKeys(7));
     }
 
+    /**
+     * Tests that getMaxValueKey and getMinValueKey ignore NaN wherever it is in
+     * the map.
+     */
+    public void testGetMaxAndMinValueKeyNaN()
+    {
+        final ScalarMap<Integer> instance = this.createInstance();
+        instance.clear();
+        instance.set(10, Double.NaN);
+        assertNull(instance.getMaxValueKey());
+        assertNull(instance.getMinValueKey());
+
+        instance.set(11, 1.0);
+        instance.set(12, 3.0);
+        instance.set(13, Double.NaN);
+        instance.set(14, 2.0);
+        assertEquals(12, instance.getMaxValueKey().intValue());
+        assertEquals(11, instance.getMinValueKey().intValue());
+
+        // Infinite values are not ignored.
+        instance.clear();
+        instance.set(10, Double.NaN);
+        instance.set(11, Double.NEGATIVE_INFINITY);
+        assertEquals(11, instance.getMaxValueKey().intValue());
+        instance.set(11, Double.POSITIVE_INFINITY);
+        assertEquals(11, instance.getMinValueKey().intValue());
+    }
+
 }

@@ -89,13 +89,14 @@ public class WinnerTakeAllCategorizer<InputType, CategoryType>
     /**
      * Finds the best category (and its output value) from the given vector
      * of outputs from a vector evaluator. Ties are broken by taking the first
-     * category with the highest value.
+     * category with the highest value. Values that are NaN are ignored.
      *
      * @param   output
      *      The vector of outputs, one corresponding to each category.
      * @return
      *      The category with the highest output value. Ties are broken by
-     *      taking the first category with the highest value.
+     *      taking the first category with the highest value. The category is
+     *      null if every value is NaN.
      */
     public DefaultWeightedValueDiscriminant<CategoryType> findBestCategory(
         final Vector output)
@@ -110,7 +111,9 @@ public class WinnerTakeAllCategorizer<InputType, CategoryType>
         {
             final double value = output.getElement(index);
             
-            if (best == null || value > bestValue)
+            // A value of NaN is ignored.
+            if (   !Double.isNaN(value)
+                && (best == null || value > bestValue))
             {
                 best = category;
                 bestValue = value;

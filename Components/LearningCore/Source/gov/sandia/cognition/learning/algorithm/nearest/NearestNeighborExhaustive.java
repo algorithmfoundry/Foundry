@@ -110,7 +110,8 @@ public class NearestNeighborExhaustive<InputType, OutputType>
      * 
      * @param   input The input to evaluate.
      * @return  The output associated with the input that is the most similar
-     *      (least divergent) to the input.
+     *      (least divergent) to the input. Examples whose divergence is NaN are
+     *      ignored. It is null if there are no other examples.
      */
     public OutputType evaluate(
         final InputType input)
@@ -127,7 +128,9 @@ public class NearestNeighborExhaustive<InputType, OutputType>
             final double divergence = 
                 this.divergenceFunction.evaluate(input, example.getInput());
             
-            if (bestExample == null || divergence < bestDivergence)
+            // A divergence of NaN is ignored.
+            if (   !Double.isNaN(divergence)
+                && (bestExample == null || divergence < bestDivergence))
             {
                 bestExample = example;
                 bestDivergence = divergence;

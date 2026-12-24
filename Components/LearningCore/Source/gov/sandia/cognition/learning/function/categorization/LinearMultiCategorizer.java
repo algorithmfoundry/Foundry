@@ -95,6 +95,16 @@ public class LinearMultiCategorizer<CategoryType>
         return this.evaluateWithDiscriminant(input).getValue();
     }
 
+    /**
+     * Finds the category with the highest score for the given input. Scores
+     * that are NaN are ignored.
+     *
+     * @param   input
+     *      The input to categorize.
+     * @return
+     *      The category and its score. The category is null if there are no
+     *      categories or every score is NaN.
+     */
     @Override
     public DefaultWeightedValueDiscriminant<CategoryType> evaluateWithDiscriminant(
         final Vectorizable input)
@@ -109,7 +119,9 @@ public class LinearMultiCategorizer<CategoryType>
         {
             final double score = this.evaluateAsDouble(inputVector, category);
 
-            if (bestCategory == null || score > bestScore)
+            // A score of NaN is ignored.
+            if (   !Double.isNaN(score)
+                && (bestCategory == null || score > bestScore))
             {
                 bestScore = score;
                 bestCategory = category;

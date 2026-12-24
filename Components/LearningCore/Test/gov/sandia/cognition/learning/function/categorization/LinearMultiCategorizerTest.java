@@ -149,6 +149,14 @@ public class LinearMultiCategorizerTest
         result = instance.evaluateWithDiscriminant(new Vector2(-1.0, 10.0));
         assertEquals("c", result.getValue());
         assertEquals(36.0, result.getDiscriminant(), 0.0);
+
+        // Scores that are NaN are ignored.
+        instance.getPrototypes().put("a",
+            new LinearBinaryCategorizer(null, Double.NaN));
+        result = instance.evaluateWithDiscriminant(new Vector2(-1.0, 10.0));
+        assertEquals("c", result.getValue());
+        assertEquals(36.0, result.getDiscriminant(), 0.0);
+        assertNull(instance.evaluate(new Vector2(Double.NaN, 0.0)));
     }
 
     /**

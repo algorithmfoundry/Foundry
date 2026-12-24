@@ -153,6 +153,16 @@ public class MaximumAPosterioriCategorizer<ObservationType,CategoryType>
         return this.evaluateWithDiscriminant(input).getValue();
     }
     
+    /**
+     * Finds the category with the highest posterior for the given input.
+     * Posteriors that are NaN are ignored.
+     *
+     * @param   input
+     *      The input to categorize.
+     * @return
+     *      The category and its posterior. The category is null if there are no
+     *      categories or every posterior is NaN.
+     */
     @Override
     public DefaultWeightedValueDiscriminant<CategoryType> evaluateWithDiscriminant(
         final ObservationType input)
@@ -164,7 +174,9 @@ public class MaximumAPosterioriCategorizer<ObservationType,CategoryType>
         for( CategoryType category : this.getCategories() )
         {
             double logPosterior = this.computeLogPosterior(input, category);
-            if( maxCategory == null || maxLogPosterior < logPosterior )
+            // A posterior of NaN is ignored.
+            if(    !Double.isNaN(logPosterior)
+                && (maxCategory == null || maxLogPosterior < logPosterior) )
             {
                 maxLogPosterior = logPosterior;
                 maxCategory = category;
