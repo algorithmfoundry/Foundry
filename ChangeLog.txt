@@ -77,6 +77,7 @@ Changes since last release:
     * Fixed MaximumAPosterioriCategorizer choosing the wrong category for unlikely inputs, getMean never returning and clone sharing state.
     * Added SoftmaxFunction.
     * Added ExponentialFunction.
+    * Added OneVersusAllCategorizer and a learner for ScalarFunctionToBinaryCategorizerAdapter (#70).
     * Fixed OnlineMultiPerceptron.ProportionalUpdate giving NaN weights when the margin is met exactly.
     * DiscreteSamplingUtil now throws IllegalArgumentException for empty proportions or ones without a positive sum.
     * Fixed ProbabilityMassFunctionUtil.sampleSingle ignoring all but the first weight (#87).

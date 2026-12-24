@@ -43,6 +43,7 @@ import java.util.Set;
  *      The type of the output categories.
  * @author  Justin Basilico
  * @since   3.0
+ * @see     OneVersusAllCategorizer
  */
 public class BinaryVersusCategorizer<InputType, CategoryType>
     extends AbstractDiscriminantCategorizer<InputType, CategoryType, Double>
