@@ -9,6 +9,7 @@
 <!-- in the project's Project Properties dialog box.-->
 <project name="Cognitive_Foundry" default="jar" basedir=".">
     <description>Builds, tests, and runs the project Cognitive Foundry.</description>
+    <import file="Tools/Configuration/ant-common.xml"/>
     <import file="nbproject/build-impl.xml"/>
     <!--
 
@@ -116,7 +117,9 @@
             <mappedresources>
                 <fileset dir="Dependencies" includes="**">
                     <exclude name="copylibs-*/**" />
-                    <exclude name="junit-*/**" />
+                    <exclude name="lib/.fetched" />
+                    <exclude name="lib/junit-*.jar" />
+                    <exclude name="lib/hamcrest-core-*.jar" />
                 </fileset>
                 <globmapper from="*" to="${dist.binary.name}/Dependencies/*" />
             </mappedresources>
@@ -150,7 +153,7 @@
         <delete file="${dist.source.zip}" />
         <zip destfile="${dist.source.zip}">
             <mappedresources>
-                <fileset dir="." includes="**" excludes="**/Build/**, **/Distribution/**, **/nbproject/private/**" />
+                <fileset dir="." includes="**" excludes="**/Build/**, **/Distribution/**, **/nbproject/private/**, Dependencies/lib/**" />
                 <globmapper from="*" to="${dist.source.name}/*" />
             </mappedresources>
         </zip>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Shared by every build.xml. Each one imports it before
+     nbproject/build-impl.xml, so its targets and properties win. -->
+<project name="foundry-common" xmlns:if="ant:if" xmlns:unless="ant:unless" xmlns:ivy="antlib:org.apache.ivy.ant">
+    <dirname property="foundry-common.dir" file="${ant.file.foundry-common}"/>
+    <property name="foundry.dir" location="${foundry-common.dir}/../.."/>
+    <property name="foundry.lib.dir" location="${foundry.dir}/Dependencies/lib"/>
+    <property name="foundry.lib.marker" location="${foundry.lib.dir}/.fetched"/>
+
+    <!-- On Java 9 and later, compile against the Java 8 API, and open the
+         packages XStream needs. The same settings as in pom.xml. -->
+    <condition property="java.9.or.later"><javaversion atleast="9"/></condition>
+    <condition property="java.21.or.later"><javaversion atleast="21"/></condition>
+    <condition property="foundry.lint" value="-Xlint:-options -Xlint:-this-escape">
+        <isset property="java.21.or.later"/>
+    </condition>
+    <property name="foundry.lint" value="-Xlint:-options"/>
+    <presetdef name="javac" if:set="java.9.or.later">
+        <javac release="8"><compilerarg line="${foundry.lint}"/></javac>
+    </presetdef>
+    <property if:set="java.9.or.later" name="run.jvmargs" value="--add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/java.lang=ALL-UNNAMED"/>
+
+    <!-- Tests use pure Java BLAS, so results don't depend on the machine. -->
+    <property name="test-sys-prop.com.github.fommil.netlib.BLAS" value="com.github.fommil.netlib.F2jBLAS"/>
+    <property name="test-sys-prop.com.github.fommil.netlib.LAPACK" value="com.github.fommil.netlib.F2jLAPACK"/>
+    <property name="test-sys-prop.com.github.fommil.netlib.ARPACK" value="com.github.fommil.netlib.F2jARPACK"/>
+
+    <!-- Run each component's tests in one JVM, as Maven does. -->
+    <property name="junit.forkmode" value="once"/>
+
+    <!-- Downloads the libraries if they are missing, or if ivy.xml has changed
+         since they were downloaded. -->
+    <target name="-pre-init">
+        <uptodate property="foundry.libs.current" srcfile="${foundry.dir}/ivy.xml" targetfile="${foundry.lib.marker}"/>
+        <antcall target="fetch-dependencies" unless:set="foundry.libs.current"/>
+    </target>
+
+    <!-- nblibraries.properties names each jar with its version, so it has to
+         change along with ivy.xml. -->
+    <target name="-post-init">
+        <pathconvert property="foundry.libs.missing" pathsep=", " setonempty="false">
+            <restrict>
+                <path path="${libs.junit.classpath}:${libs.mtj.classpath}:${libs.netlib-java.classpath}:${libs.xstream.classpath}:${libs.porter-stemmer.classpath}"/>
+                <not><exists/></not>
+            </restrict>
+        </pathconvert>
+        <fail if="foundry.libs.missing">Dependencies/nblibraries.properties names libraries that don't exist: ${foundry.libs.missing}. Its versions must match ivy.xml.</fail>
+    </target>
+
+    <!-- Some Ants, such as the one in NetBeans, don't include Ivy. -->
+    <property name="ivy.version" value="2.5.3"/>
+    <property name="ivy.sha256" value="9502aa5aabf0b1484924a13ef4b5d24f121f7f91aab6768f11cc9d0906c0803b"/>
+    <property name="ivy.jar" location="${foundry.dir}/Build/ivy/ivy-${ivy.version}.jar"/>
+    <available property="ivy.present" classname="org.apache.ivy.ant.IvyRetrieve"/>
+    <target name="-get-ivy" unless="ivy.present">
+        <dirname property="ivy.jar.dir" file="${ivy.jar}"/>
+        <mkdir dir="${ivy.jar.dir}"/>
+        <get src="https://repo1.maven.org/maven2/org/apache/ivy/ivy/${ivy.version}/ivy-${ivy.version}.jar" dest="${ivy.jar}" skipexisting="true"/>
+        <checksum file="${ivy.jar}" algorithm="SHA-256" property="${ivy.sha256}" verifyProperty="ivy.verified"/>
+        <fail message="Ivy's checksum is wrong: ${ivy.jar}"><condition><isfalse value="${ivy.verified}"/></condition></fail>
+        <taskdef resource="org/apache/ivy/ant/antlib.xml" uri="antlib:org.apache.ivy.ant" classpath="${ivy.jar}"/>
+    </target>
+    <target name="fetch-dependencies" depends="-get-ivy" description="Download the libraries into Dependencies/lib.">
+        <ivy:resolve file="${foundry.dir}/ivy.xml"/>
+        <ivy:retrieve pattern="${foundry.lib.dir}/[artifact]-[revision].[ext]" type="jar,bundle" sync="true"/>
+        <touch file="${foundry.lib.marker}"/>
+    </target>
+</project>

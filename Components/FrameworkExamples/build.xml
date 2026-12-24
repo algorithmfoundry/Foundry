@@ -9,6 +9,7 @@
 <!-- in the project's Project Properties dialog box.-->
 <project name="Cognitive_Foundry_Framework_Examples" default="default" basedir=".">
     <description>Builds, tests, and runs the project Cognitive Foundry Framework Examples.</description>
+    <import file="../../Tools/Configuration/ant-common.xml"/>
     <import file="nbproject/build-impl.xml"/>
     <!--
 
