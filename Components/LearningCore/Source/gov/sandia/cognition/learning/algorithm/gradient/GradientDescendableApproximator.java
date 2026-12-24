@@ -146,7 +146,8 @@ public class GradientDescendableApproximator
     }
 
     /**
-     * Computes a forward-differences approximation to the parameter Jacobian
+     * Computes a forward-differences approximation to the parameter Jacobian.
+     * Changes the parameters of the function while it runs, then restores them.
      * @param function
      * Internal VectorizableVectorFunction to consider
      * @param input
@@ -166,19 +167,30 @@ public class GradientDescendableApproximator
         Vector p = function.convertToVector();
         int N = p.getDimensionality();
 
+        // Copy the parameters because p may be the function's own vector.
+        final Vector originalParameters = p.clone();
+
         Matrix J = MatrixFactory.getDefault().createMatrix( M, N );
 
-        for (int j = 0; j < N; j++)
+        try
         {
-            // Add a unit vector in the jth direction
-            double v = p.getElement( j );
-            p.setElement( j, v + deltaSize );
-            function.convertFromVector( p );
-            Vector fjx = function.evaluate( input );
-            fjx.minusEquals( fx );
-            fjx.scaleEquals( 1.0 / deltaSize );
-            J.setColumn( j, fjx );
-            p.setElement( j, v );
+            for (int j = 0; j < N; j++)
+            {
+                // Add a unit vector in the jth direction
+                double v = p.getElement( j );
+                p.setElement( j, v + deltaSize );
+                function.convertFromVector( p );
+                Vector fjx = function.evaluate( input );
+                fjx.minusEquals( fx );
+                fjx.scaleEquals( 1.0 / deltaSize );
+                J.setColumn( j, fjx );
+                p.setElement( j, v );
+            }
+        }
+        finally
+        {
+            // Leave the function as it was, even if evaluating it failed.
+            function.convertFromVector( originalParameters );
         }
 
         return J;

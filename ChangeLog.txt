@@ -102,6 +102,7 @@ Changes since last release:
     * Fixed multi-category, polynomial, time series and random subspace learners dropping example weights.
     * Linear, winner-take-all and maximum a posteriori categorizers now ignore NaN scores, giving null if all are NaN.
     * Exhaustive nearest neighbor searches now ignore examples whose divergence is NaN.
+    * Fixed GradientDescendableApproximator changing the last parameter of its function.
   * Text:
     * Preserved small counts in logarithmic term weights.
     * Fixed ParallelLatentDirichletAllocationVectorGibbsSampler failing on counts that are not integers.
