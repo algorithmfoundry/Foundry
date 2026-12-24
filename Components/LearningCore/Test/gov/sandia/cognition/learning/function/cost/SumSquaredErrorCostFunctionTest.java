@@ -18,10 +18,12 @@ import gov.sandia.cognition.learning.algorithm.gradient.GradientDescendableAppro
 import gov.sandia.cognition.learning.algorithm.regression.ParameterDifferentiableCostMinimizer;
 import gov.sandia.cognition.learning.data.DatasetUtil;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
+import gov.sandia.cognition.learning.data.DefaultWeightedInputOutputPair;
 import gov.sandia.cognition.learning.data.DefaultWeightedTargetEstimatePair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.data.TargetEstimatePair;
 import gov.sandia.cognition.learning.function.vector.MultivariateDiscriminant;
+import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.NumericalDifferentiator;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
@@ -201,6 +203,39 @@ public class SumSquaredErrorCostFunctionTest
         // The Gauss-Newton step goes from w = 2 straight to the minimum at 0.
         assertTrue( expected.equals(
             cache.JtJ.solve( cache.Jte ), TOLERANCE ) );
+    }
+
+    /**
+     * Test of JtJ in Cache, of class SumSquaredErrorCostFunction.
+     */
+    public void testCacheJtJ()
+    {
+        // The second derivatives of the cost of a linear function are exactly
+        // JtJ. Weights are random and there are several outputs.
+        SumSquaredErrorCostFunction instance = this.createInstance();
+        MultivariateDiscriminant function = this.createEvaluator();
+        final ParameterDifferentiableCostMinimizer.ParameterCostEvaluatorDerivativeBased cost =
+            new ParameterDifferentiableCostMinimizer.ParameterCostEvaluatorDerivativeBased(
+                function.clone(), instance );
+        Matrix expected = NumericalDifferentiator.MatrixJacobian.differentiate(
+            function.convertToVector(), cost::differentiate, 1e-3 );
+        SumSquaredErrorCostFunction.Cache cache =
+            SumSquaredErrorCostFunction.Cache.compute(
+                function, instance.getCostParameters() );
+        assertTrue( expected.equals( cache.JtJ, TOLERANCE ) );
+
+        // Jacobians that cancel must not cancel in JtJ. For f(x) = w * x with
+        // inputs of 1 and -1, it is (1 * 1 + 3 * 1) / 4 with weights 1 and 3.
+        VectorFactory<?> factory = VectorFactory.getDefault();
+        LinkedList<InputOutputPair<Vector,Vector>> dataset =
+            new LinkedList<InputOutputPair<Vector,Vector>>();
+        dataset.add( new DefaultWeightedInputOutputPair<Vector,Vector>(
+            factory.copyValues( 1.0 ), factory.copyValues( 0.0 ), 1.0 ) );
+        dataset.add( new DefaultWeightedInputOutputPair<Vector,Vector>(
+            factory.copyValues( -1.0 ), factory.copyValues( 0.0 ), 3.0 ) );
+        cache = SumSquaredErrorCostFunction.Cache.compute(
+            new MultivariateDiscriminant( 1, 1 ), dataset );
+        assertEquals( 1.0, cache.JtJ.getElement( 0, 0 ) );
     }
 
     /**
