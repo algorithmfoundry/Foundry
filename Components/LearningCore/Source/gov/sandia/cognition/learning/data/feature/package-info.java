@@ -14,7 +14,8 @@
  */
 
 /**
- * Provides data feature extractors.
+ * Provides data feature extractors and transforms, including ones that
+ * normalize, standardize or decorrelate features.
  *
  * @author  Justin Basilico
  * @since   2.0
