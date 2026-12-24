@@ -9,6 +9,9 @@
 <!-- in the project's Project Properties dialog box.-->
 <project name="Cognitive_Foundry" default="jar" basedir=".">
     <description>Builds, tests, and runs the project Cognitive Foundry.</description>
+    <!-- The version is only set in pom.xml. -->
+    <xmlproperty file="pom.xml" prefix="pom"/>
+    <property name="application.version" value="${pom.project.version}"/>
     <import file="Tools/Configuration/ant-common.xml"/>
     <import file="nbproject/build-impl.xml"/>
     <!--
@@ -81,11 +84,15 @@
         <ant antfile="${project.Cognitive_Foundry_Framework_Learning}/build.xml" inheritall="false" target="test"/>
         <ant antfile="${project.Cognitive_Foundry_Learning_Core}/build.xml" inheritall="false" target="test"/>
         <ant antfile="${project.Cognitive_Foundry_Learning_Examples}/build.xml" inheritall="false" target="test"/>
+        <ant antfile="${project.Cognitive_Foundry_Text_Core}/build.xml" inheritall="false" target="test"/>
+        <ant antfile="${project.Cognitive_Foundry_Text_Examples}/build.xml" inheritall="false" target="test"/>
         <ant antfile="${project.Cognitive_Foundry_Graph_Core}/build.xml" inheritall="false" target="test"/>
         <ant antfile="${project.Cognitive_Foundry_Graph_Examples}/build.xml" inheritall="false" target="test"/>
     </target>
 
-    <target depends="init" name="package-binary" description="Package binary as zip.">
+    <target depends="deps-test" name="test" description="Test every component."/>
+
+    <target depends="init,jar" name="package-binary" description="Package binary as zip.">
         <delete file="${dist.binary.zip}" />
         
         
@@ -101,26 +108,15 @@
                 <globmapper from="*" to="${dist.binary.name}/*" />
             </mappedresources>
             
-            <!-- Copy the documents. -->
-            <mappedresources>
-                <url url="http://foundry.sandia.gov/publications/SAND2008-2163C.pdf" />
-                <globmapper from="publications/*" to="${dist.binary.name}/Documents/*" />
-            </mappedresources>
-            
             <!-- Copy Libraries. -->
             <mappedresources>
                 <fileset dir="${dist.dir}/lib" includes="*.jar" excludes="*-examples.jar" />
                 <globmapper from="*" to="${dist.binary.name}/Libraries/*" />
             </mappedresources>
             
-            <!-- Copy Dependencies. -->
+            <!-- Copy the licenses of the libraries. -->
             <mappedresources>
-                <fileset dir="Dependencies" includes="**">
-                    <exclude name="copylibs-*/**" />
-                    <exclude name="lib/.fetched" />
-                    <exclude name="lib/junit-*.jar" />
-                    <exclude name="lib/hamcrest-core-*.jar" />
-                </fileset>
+                <fileset dir="Dependencies" includes="*/LICENSE.txt" />
                 <globmapper from="*" to="${dist.binary.name}/Dependencies/*" />
             </mappedresources>
             
@@ -153,7 +149,7 @@
         <delete file="${dist.source.zip}" />
         <zip destfile="${dist.source.zip}">
             <mappedresources>
-                <fileset dir="." includes="**" excludes="**/Build/**, **/Distribution/**, **/nbproject/private/**, Dependencies/lib/**" />
+                <fileset dir="." includes="**" excludes="**/Build/**, **/Distribution/**, **/target/**, **/nbproject/private/**, Dependencies/lib/**, **/dependency-reduced-pom.xml, .claude/**, .bloop/**, .metals/**, .vscode/**, .idea/**" />
                 <globmapper from="*" to="${dist.source.name}/*" />
             </mappedresources>
         </zip>
@@ -171,7 +167,6 @@
             <fileset dir="${project.Cognitive_Foundry_Framework_Learning}/Source" includes="**/*.java"/>
             <fileset dir="${project.Cognitive_Foundry_Text_Core}/Source" includes="**/*.java"/>
             <fileset dir="${project.Cognitive_Foundry_Graph_Core}/Source" includes="**/*.java"/>
-            <link href="${reference.jdk.javadoc}" />
         </javadoc>
     </target>
     
