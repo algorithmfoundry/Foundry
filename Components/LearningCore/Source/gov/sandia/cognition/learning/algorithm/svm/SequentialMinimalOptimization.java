@@ -278,8 +278,9 @@ public class SequentialMinimalOptimization<InputType>
         // Create the kernel cache, if requested.
         if (this.kernelCacheSize > 1 && this.dataSize > 1)
         {
-            final int cacheSize =
-                Math.min(dataSize * dataSize, this.kernelCacheSize);
+            // The number of pairs of examples can be larger than an int.
+            final int cacheSize = (int) Math.min(
+                (long) this.dataSize * this.dataSize, this.kernelCacheSize);
 
             // This creates a cache with a least-recently-used removal policy.
             this.kernelCache =
@@ -354,6 +355,11 @@ public class SequentialMinimalOptimization<InputType>
     @Override
     protected void cleanupAlgorithm()
     {
+        // The steps only find the bias from the two points they change, which
+        // can leave it wrong when no weight is between its bounds. Find the
+        // final one from all of the points.
+        this.setBias(this.computeBias());
+
         this.dataList = null;
         this.supportsMap = null;
         this.nonBoundAlphaIndices = null;
@@ -378,7 +384,7 @@ public class SequentialMinimalOptimization<InputType>
     {
         // Map our parameters to variables whose names are closer to the paper.
         final double c = this.maxPenalty;
-        final double tolerance = this.effectiveZero;
+        final double tolerance = this.errorTolerance;
         final double yJ = this.getTarget(j);
         final double alphaJ = this.getAlpha(j);
         final double eJ = this.getError(j);
@@ -628,6 +634,45 @@ public class SequentialMinimalOptimization<InputType>
 
 
     /**
+     * Computes the bias from the current weights. Each example gives a bound on
+     * the bias, or both bounds if its weight is between zero and the maximum
+     * penalty. The result is the middle of the range that they leave.
+     *
+     * @return
+     *      The bias.
+     */
+    private double computeBias()
+    {
+        final double oldBias = this.getBias();
+        double lowerBound = Double.NEGATIVE_INFINITY;
+        double upperBound = Double.POSITIVE_INFINITY;
+        for (int i = 0; i < this.dataSize; i++)
+        {
+            // This is the bias that puts the example exactly on the margin.
+            final double target = this.getTarget(i);
+            final double bias = target - (this.getSVMOutput(i) - oldBias);
+            final double alpha = this.getAlpha(i);
+            final boolean isPositive = target > 0.0;
+
+            // An example below the maximum penalty must be on or outside of the
+            // margin, and one above zero must be on or inside of it.
+            if (isPositive ? alpha < this.maxPenalty : alpha > 0.0)
+            {
+                lowerBound = Math.max(lowerBound, bias);
+            }
+
+            if (isPositive ? alpha > 0.0 : alpha < this.maxPenalty)
+            {
+                upperBound = Math.min(upperBound, bias);
+            }
+        }
+
+        // Both bounds are always finite. There are examples of both categories,
+        // and the weights of the two have the same sum.
+        return (lowerBound + upperBound) / 2.0;
+    }
+
+    /**
      * Updates the error cache
      * @param i
      * @param yI
@@ -654,14 +699,16 @@ public class SequentialMinimalOptimization<InputType>
     {
         if (newAlphaI <= 0.0 || newAlphaI >= this.maxPenalty)
         {
-            // Point i is no longer a non-bound error.
-//            this.errorCache.remove(i);
+            // Point i is no longer a non-bound error. Remove its cached error,
+            // since only the errors of non-bound points are kept up to date.
+            this.errorCache.remove(i);
         }
 
         if (newAlphaJ <= 0.0 || newAlphaJ >= this.maxPenalty)
         {
-            // Point j is no longer a non-bound error.
-//            this.errorCache.remove(j);
+            // Point j is no longer a non-bound error. Remove its cached error,
+            // since only the errors of non-bound points are kept up to date.
+            this.errorCache.remove(j);
         }
 
         // Compute how much each weight ended up changing, pus how much
@@ -1055,10 +1102,7 @@ public class SequentialMinimalOptimization<InputType>
     public void setMaxPenalty(
         final double maxPenalty)
     {
-        if (maxPenalty <= 0.0)
-        {
-            throw new IllegalArgumentException("maxPenalty must be positive.");
-        }
+        ArgumentChecker.assertIsPositive("maxPenalty", maxPenalty);
 
         this.maxPenalty = maxPenalty;
     }
@@ -1089,11 +1133,7 @@ public class SequentialMinimalOptimization<InputType>
     public void setErrorTolerance(
         final double errorTolerance)
     {
-        if (errorTolerance < 0.0)
-        {
-            throw new IllegalArgumentException(
-                "errorTolerance cannot be negative.");
-        }
+        ArgumentChecker.assertIsNonNegative("errorTolerance", errorTolerance);
 
         this.errorTolerance = errorTolerance;
     }
@@ -1124,11 +1164,7 @@ public class SequentialMinimalOptimization<InputType>
     public void setEffectiveZero(
         final double effectiveZero)
     {
-        if (effectiveZero < 0.0)
-        {
-            throw new IllegalArgumentException(
-                "effectiveZero cannot be negative.");
-        }
+        ArgumentChecker.assertIsNonNegative("effectiveZero", effectiveZero);
 
         this.effectiveZero = effectiveZero;
     }

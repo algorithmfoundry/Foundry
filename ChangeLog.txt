@@ -55,6 +55,7 @@ Changes since last release:
     * Fixed normalized centroid creation modifying a zero first member.
     * Fixed linear regression regularizing the wrong number of coefficients.
     * Added DatasetUtil.transformInputs, transformOutputs, transformInputsAndOutputs and weighted versions.
+    * Fixed SequentialMinimalOptimization stopping before the optimum, ignoring errorTolerance and failing for many examples.
     * Added DatasetUtil.createTargetEstimatePairs for model predictions.
     * Improved accuracy of distribution tails and log probabilities.
     * Fixed negative samples for small geometric and Yule-Simon parameters.
