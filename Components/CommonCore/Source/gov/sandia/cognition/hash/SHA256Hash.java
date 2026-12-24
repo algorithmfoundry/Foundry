@@ -20,6 +20,10 @@ import java.util.Arrays;
 
 /**
  * The SHA-2, 256-bit (32 byte) hash function.
+ * <p>
+ * Warning: This does not give the standard SHA-256 value for input of 256 MB
+ * or more. This behavior is kept in this release so that stored hashes still
+ * match. Use {@link java.security.MessageDigest} for the standard values.
  * @author Kevin R. Dixon
  * @since  3.4.2
  */

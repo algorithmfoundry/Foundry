@@ -20,7 +20,9 @@ import gov.sandia.cognition.util.ObjectUtil;
 
 /**
  * This implements the 32-bit "evahash" due to Robert Jenkins.  This is a Java
- * port of Jenkins's C implementation.
+ * port of Jenkins's C implementation. It gives different values than the C
+ * implementation for most input with a byte of 0x80 or above, such as
+ * non-ASCII text in UTF-8, because Java's bytes are signed.
  * @author Kevin R. Dixon
  * @since  3.4.2
  */
