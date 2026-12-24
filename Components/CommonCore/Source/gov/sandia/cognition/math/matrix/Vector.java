@@ -146,8 +146,9 @@ public interface Vector
 
     /**
      * Element-wise division of {@code this} by {@code other}. Note that if
-     * {@code other} has zero elements the result will contain {@code NaN}
-     * values.
+     * {@code other} has zero elements the result can contain {@code NaN} or
+     * infinite values. The exception is that when {@code this} is sparse and
+     * {@code other} is dense, the zeros in {@code this} stay zero.
      *
      * @param   other
      *      The other ring whose elements will divide into this one.
@@ -161,8 +162,9 @@ public interface Vector
 
     /**
      * Inline element-wise division of {@code this} by {@code other}. Note
-     * that if {@code other} has zero elements this will contain {@code NaN}
-     * values.
+     * that if {@code other} has zero elements this can contain {@code NaN} or
+     * infinite values. The exception is that when {@code this} is sparse and
+     * {@code other} is dense, the zeros in {@code this} stay zero.
      *
      * @param   other
      *      The other vector whose elements will divide into this one.

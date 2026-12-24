@@ -232,6 +232,61 @@ public class SparseVectorTest extends VectorTestHarness
     }
 
     /**
+     * Tests that adding or subtracting a dense vector gives a dense vector,
+     * and that a sparse one still gives a sparse vector.
+     */
+    public void testPlusAndMinusResultType()
+    {
+        final double[] values = {0.0, 2.0, 0.0, Double.NaN, 0.0, -1.0};
+        final double[] otherValues =
+            {0.0, 5.0, 3.0, 1.0, Double.NEGATIVE_INFINITY, -1.0};
+        final double[] sum =
+            {0.0, 7.0, 3.0, Double.NaN, Double.NEGATIVE_INFINITY, -2.0};
+        final double[] difference =
+            {0.0, -3.0, -3.0, Double.NaN, Double.POSITIVE_INFINITY, 0.0};
+        final SparseVector vector = SparseVectorFactoryMTJ.INSTANCE.copyArray(
+            values);
+
+        final Vector[] denseOthers =
+        {
+            DenseVectorFactoryMTJ.INSTANCE.copyArray(otherValues),
+            CustomDenseVectorFactory.INSTANCE.copyArray(otherValues)
+        };
+        for (final Vector other : denseOthers)
+        {
+            final Vector plus = vector.plus(other);
+            assertFalse(plus.isSparse());
+            assertTrue(new DenseVector(sum).equals(plus, 0.0));
+
+            final Vector minus = vector.minus(other);
+            assertFalse(minus.isSparse());
+            assertTrue(new DenseVector(difference).equals(minus, 0.0));
+
+            // Zero minus zero is not negative zero.
+            assertEquals(0, Double.compare(0.0, minus.get(0)));
+
+            // The arguments are not changed.
+            assertTrue(new DenseVector(values).equals(vector, 0.0));
+            assertEquals(3, vector.getEntryCount());
+            assertTrue(new DenseVector(otherValues).equals(other, 0.0));
+        }
+
+        final Vector[] sparseOthers =
+        {
+            SparseVectorFactoryMTJ.INSTANCE.copyArray(otherValues),
+            CustomSparseVectorFactory.INSTANCE.copyArray(otherValues)
+        };
+        for (final Vector other : sparseOthers)
+        {
+            assertTrue(vector.plus(other).isSparse());
+            assertTrue(new DenseVector(sum).equals(vector.plus(other), 0.0));
+            assertTrue(vector.minus(other).isSparse());
+            assertTrue(new DenseVector(difference).equals(
+                vector.minus(other), 0.0));
+        }
+    }
+
+    /**
      * Asserts that the dot product of two vectors, taken in both orders
      * through the general Vector method, is the expected value.
      *

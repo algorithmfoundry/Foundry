@@ -304,11 +304,17 @@ public abstract class AbstractVector
     {
         this.assertSameDimensionality(other);
 
-        // This is a dense loop since there is no sparsity in division.
-        final int dimensionality = this.getDimensionality();
-        for (int i = 0; i < dimensionality; i++)
+        if (this.isSparse() && !other.isSparse())
         {
-            this.setElement(i, this.getElement(i) / other.getElement(i));
+            // Zeros stay zero, so divide only the nonzero elements.
+            this.transformNonZerosEquals((int index, double value) ->
+                value / other.get(index));
+        }
+        else
+        {
+            // Every element is divided since zeros in the divisor give NaN.
+            this.transformEquals((int index, double value) ->
+                value / other.get(index));
         }
     }
 

@@ -21,6 +21,9 @@ Changes since last release:
     * SparseVectorFactoryMTJ.copyArray now stores only nonzero values.
     * Faster MTJ dot products between dense and sparse vectors (#18).
     * Fixed MTJ sparse matrix set storing zeros and DiagonalMatrixMTJ set failing for zeros off the diagonal.
+    * An MTJ SparseVector plus or minus a dense vector now returns a dense vector.
+    * Fixed MTJ SparseVector.set and transformEquals storing zeros.
+    * Faster division of sparse vectors by dense vectors, where zeros now always stay zero.
     * Faster MTJ SparseVector hashCode.
     * Fixed IntArrayList.randomizeOrder never giving some orders.
     * Added CollectionUtil.countNonNull.
