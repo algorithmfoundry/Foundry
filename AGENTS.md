@@ -71,6 +71,7 @@ missing or `ivy.xml` changes:
 
 ```bash
 ant jar                                          # build everything
+ant test                                         # test everything
 (cd Components/LearningCore && ant test)         # test one component
 ```
 
