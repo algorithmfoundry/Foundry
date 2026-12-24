@@ -15,7 +15,13 @@
 package gov.sandia.cognition.learning.function.categorization;
 
 import gov.sandia.cognition.evaluator.Evaluator;
+import gov.sandia.cognition.learning.algorithm.AbstractBatchLearnerContainer;
+import gov.sandia.cognition.learning.algorithm.BatchLearner;
+import gov.sandia.cognition.learning.algorithm.SupervisedBatchLearner;
+import gov.sandia.cognition.learning.data.DatasetUtil;
+import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.util.ObjectUtil;
+import java.util.Collection;
 
 /**
  * Adapts a scalar function to be a categorizer using a threshold.
@@ -110,5 +116,114 @@ public class ScalarFunctionToBinaryCategorizerAdapter<InputType>
     {
         this.evaluator = evaluator;
     }
-    
+
+    /**
+     * A learner for the adapter. It lets a learning algorithm that produces a
+     * scalar function, such as logistic regression, be used as a learner for
+     * a binary categorizer. The scalar function is trained to give 1.0 for
+     * true and 0.0 for false.
+     *
+     * @param   <InputType>
+     *      The type of the input data for the learner.
+     * @since   4.1.0
+     */
+    public static class Learner<InputType>
+        extends AbstractBatchLearnerContainer<BatchLearner<? super Collection<? extends InputOutputPair<? extends InputType, Double>>, ? extends Evaluator<? super InputType, Double>>>
+        implements SupervisedBatchLearner<InputType, Boolean, ScalarFunctionToBinaryCategorizerAdapter<InputType>>
+    {
+
+        /**
+         * The default threshold is {@value}, which is halfway between the
+         * values for true and false.
+         */
+        public static final double DEFAULT_THRESHOLD = 0.5;
+
+        /** The threshold to give the learned categorizers. */
+        protected double threshold;
+
+        /**
+         * Creates a new learner adapter with no internal learner and the
+         * default threshold.
+         */
+        public Learner()
+        {
+            this(null);
+        }
+
+        /**
+         * Creates a new learner adapter with the given internal learner and
+         * the default threshold.
+         *
+         * @param   learner
+         *      The scalar function learner to adapt.
+         */
+        public Learner(
+            final BatchLearner<? super Collection<? extends InputOutputPair<? extends InputType, Double>>, ? extends Evaluator<? super InputType, Double>> learner)
+        {
+            this(learner, DEFAULT_THRESHOLD);
+        }
+
+        /**
+         * Creates a new learner adapter with the given internal learner and
+         * threshold.
+         *
+         * @param   learner
+         *      The scalar function learner to adapt.
+         * @param   threshold
+         *      The threshold to give the learned categorizers.
+         */
+        public Learner(
+            final BatchLearner<? super Collection<? extends InputOutputPair<? extends InputType, Double>>, ? extends Evaluator<? super InputType, Double>> learner,
+            final double threshold)
+        {
+            super(learner);
+
+            this.setThreshold(threshold);
+        }
+
+        @Override
+        public ScalarFunctionToBinaryCategorizerAdapter<InputType> learn(
+            final Collection<? extends InputOutputPair<? extends InputType, Boolean>> data)
+        {
+            // Convert the outputs to numbers. This keeps any example weights.
+            final Collection<InputOutputPair<InputType, Double>> scalarData =
+                DatasetUtil.transformOutputs(data, (
+                    final Boolean output) -> output ? 1.0 : 0.0);
+
+            final Evaluator<? super InputType, Double> learned =
+                this.getLearner().learn(scalarData);
+
+            // Learners return null when they cannot learn from the data.
+            return learned == null ? null
+                : new ScalarFunctionToBinaryCategorizerAdapter<InputType>(
+                    learned, this.getThreshold());
+        }
+
+        /**
+         * Gets the threshold to give the learned categorizers. A function
+         * value greater than or equal to it means true.
+         *
+         * @return
+         *      The threshold.
+         */
+        public double getThreshold()
+        {
+            return this.threshold;
+        }
+
+        /**
+         * Sets the threshold to give the learned categorizers. A function
+         * value greater than or equal to it means true.
+         *
+         * @param   threshold
+         *      The threshold.
+         */
+        public void setThreshold(
+            final double threshold)
+        {
+            this.threshold = threshold;
+        }
+
+    }
+
 }

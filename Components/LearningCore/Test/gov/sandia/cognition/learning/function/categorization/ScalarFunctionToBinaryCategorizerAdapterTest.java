@@ -15,7 +15,15 @@
 package gov.sandia.cognition.learning.function.categorization;
 
 import gov.sandia.cognition.evaluator.Evaluator;
+import gov.sandia.cognition.learning.algorithm.baseline.WeightedMeanLearner;
+import gov.sandia.cognition.learning.algorithm.regression.LogisticRegression;
+import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
+import gov.sandia.cognition.learning.data.DefaultWeightedInputOutputPair;
+import gov.sandia.cognition.learning.data.InputOutputPair;
+import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Unit tests for ScalarFunctionToBinaryCategorizerAdapterTest.
@@ -148,6 +156,87 @@ public class ScalarFunctionToBinaryCategorizerAdapterTest
         assertNull( instance.getEvaluator() );
         instance.setEvaluator(f);
         assertSame( f, instance.getEvaluator() );
+    }
+
+    /**
+     * Test of the constructors, setters and clone of the Learner class.
+     */
+    public void testLearnerProperties()
+    {
+        assertEquals(0.5, ScalarFunctionToBinaryCategorizerAdapter.Learner.DEFAULT_THRESHOLD);
+
+        ScalarFunctionToBinaryCategorizerAdapter.Learner<Vector2> instance =
+            new ScalarFunctionToBinaryCategorizerAdapter.Learner<>();
+        assertNull(instance.getLearner());
+        assertEquals(0.5, instance.getThreshold());
+
+        final LogisticRegression learner = new LogisticRegression(0.1);
+        instance = new ScalarFunctionToBinaryCategorizerAdapter.Learner<>(learner);
+        assertSame(learner, instance.getLearner());
+        assertEquals(0.5, instance.getThreshold());
+
+        instance = new ScalarFunctionToBinaryCategorizerAdapter.Learner<>(
+            learner, 0.7);
+        assertSame(learner, instance.getLearner());
+        assertEquals(0.7, instance.getThreshold());
+
+        final ScalarFunctionToBinaryCategorizerAdapter.Learner<?> clone =
+            (ScalarFunctionToBinaryCategorizerAdapter.Learner<?>) instance.clone();
+        assertNotSame(instance.getLearner(), clone.getLearner());
+        assertEquals(0.7, clone.getThreshold());
+
+        instance.setThreshold(0.2);
+        assertEquals(0.2, instance.getThreshold());
+        assertEquals(0.7, clone.getThreshold());
+    }
+
+    /**
+     * Test of learn method of the Learner class with logistic regression.
+     */
+    public void testLearnerLearn()
+    {
+        final List<InputOutputPair<Vector2, Boolean>> data = new ArrayList<>();
+        final ScalarFunctionToBinaryCategorizerAdapter.Learner<Vector2> instance =
+            new ScalarFunctionToBinaryCategorizerAdapter.Learner<>(
+                new LogisticRegression(0.1));
+
+        // Logistic regression cannot learn from no data.
+        assertNull(instance.learn(data));
+
+        data.add(DefaultInputOutputPair.create(new Vector2(1.0, 2.0), true));
+        data.add(DefaultInputOutputPair.create(new Vector2(2.0, 1.0), true));
+        data.add(DefaultInputOutputPair.create(new Vector2(-1.0, -2.0), false));
+        data.add(DefaultInputOutputPair.create(new Vector2(-2.0, -1.0), false));
+
+        final ScalarFunctionToBinaryCategorizerAdapter<Vector2> result =
+            instance.learn(data);
+        assertEquals(0.5, result.getThreshold());
+        for (final InputOutputPair<Vector2, Boolean> example : data)
+        {
+            assertEquals(example.getOutput(),
+                result.evaluate(example.getInput()));
+            assertEquals(
+                result.getEvaluator().evaluate(example.getInput()) - 0.5,
+                result.evaluateAsDouble(example.getInput()));
+        }
+    }
+
+    /**
+     * Test that the Learner class passes on example weights.
+     */
+    public void testLearnerWeights()
+    {
+        final List<InputOutputPair<String, Boolean>> data = new ArrayList<>();
+        data.add(DefaultWeightedInputOutputPair.create("a", true, 3.0));
+        data.add(DefaultWeightedInputOutputPair.create("b", false, 1.0));
+
+        // The weighted mean of the outputs is 0.75.
+        final ScalarFunctionToBinaryCategorizerAdapter<String> result =
+            new ScalarFunctionToBinaryCategorizerAdapter.Learner<String>(
+                new WeightedMeanLearner(), 0.7).learn(data);
+        assertEquals(0.75, result.getEvaluator().evaluate("c"), 1e-12);
+        assertEquals(0.05, result.evaluateAsDouble("c"), 1e-12);
+        assertTrue(result.evaluate("c"));
     }
 
 }
