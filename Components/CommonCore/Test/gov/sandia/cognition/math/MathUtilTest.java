@@ -685,4 +685,21 @@ public class MathUtilTest
         assertEquals(Double.NaN, MathUtil.divideOrZero(Double.NaN, 2.0));
         assertEquals(Double.NaN, MathUtil.divideOrZero(5.0, Double.NaN));
     }
+
+    /**
+     * Tests that the incomplete gamma and beta functions give NaN for NaN.
+     */
+    public void testIncompleteFunctionsNaN()
+    {
+        final double nan = Double.NaN;
+        assertEquals(nan, MathUtil.lowerIncompleteGammaFunction(nan, 2.0));
+        assertEquals(nan, MathUtil.lowerIncompleteGammaFunction(2.0, nan));
+        assertEquals(nan,
+            MathUtil.regularizedIncompleteBetaFunction(nan, 3.0, 0.5));
+        assertEquals(nan,
+            MathUtil.regularizedIncompleteBetaFunction(2.0, nan, 0.5));
+        assertEquals(nan,
+            MathUtil.regularizedIncompleteBetaFunction(2.0, 3.0, nan));
+    }
+
 }

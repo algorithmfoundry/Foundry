@@ -203,6 +203,12 @@ public class LentzMethod
             this.result = this.getFractionValue();
             this.keepGoing = false;
         }
+        else if (Double.isNaN(delta))
+        {
+            // Every later value would be NaN too, so NaN is the result.
+            this.result = Double.NaN;
+            this.keepGoing = false;
+        }
         
         // We've iterated too much, so stop
         if( this.iteration >= this.maxIterations )

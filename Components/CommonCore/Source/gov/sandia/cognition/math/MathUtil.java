@@ -324,6 +324,13 @@ public class MathUtil
             lentz.iterate(aterm, bterm);
         }
 
+        if (!lentz.isResultValid())
+        {
+            throw new OperationNotConvergedException(
+                "Lentz's Method failed in Gamma continued fraction: "
+                + String.format("a = %f, x = %f", a, x));
+        }
+
         double gln = logGammaFunction( a );
         double gcf = lentz.getResult();
         double gamma = 1.0 - Math.exp( -x + a * Math.log( x ) - gln ) * gcf;

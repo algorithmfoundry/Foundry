@@ -247,4 +247,18 @@ public class LentzMethodTest
         assertEquals( fractionValue, instance.getFractionValue() );
     }
 
+    /**
+     * Tests that the method stops with a result of NaN once a value is NaN.
+     */
+    public void testIterateNaN()
+    {
+        final LentzMethod instance = new LentzMethod();
+        instance.initializeAlgorithm(0.0);
+        assertTrue(instance.iterate(1.0, 1.0));
+        assertFalse(instance.iterate(1.0, Double.NaN));
+        assertEquals(2, instance.getIteration());
+        assertTrue(instance.isResultValid());
+        assertEquals(Double.NaN, instance.getResult());
+    }
+
 }
