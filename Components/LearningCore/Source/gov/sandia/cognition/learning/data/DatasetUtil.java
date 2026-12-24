@@ -19,6 +19,7 @@ import gov.sandia.cognition.collection.DefaultMultiCollection;
 import gov.sandia.cognition.collection.MultiCollection;
 import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.evaluator.IdentityEvaluator;
+import gov.sandia.cognition.math.MathUtil;
 import gov.sandia.cognition.math.matrix.DimensionalityMismatchException;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Matrix;
@@ -337,15 +338,8 @@ public class DatasetUtil
             count++;
         }
 
-        if (count <= 0)
-        {
-            // No elements, so zero mean.
-            return 0.0;
-        }
-        else
-        {
-            return sum / count;
-        }
+        // If there are no elements, the mean is zero.
+        return MathUtil.divideOrZero(sum, count);
     }
     
     
@@ -374,15 +368,8 @@ public class DatasetUtil
             weightSum += weight;
         }
 
-        if (weightSum == 0.0)
-        {
-            // No elements, so zero mean.
-            return 0.0;
-        }
-        else
-        {
-            return sum / weightSum;
-        }
+        // If there is no weight, the mean is zero.
+        return MathUtil.divideOrZero(sum, weightSum);
     }
 
     /**

@@ -19,6 +19,7 @@ import gov.sandia.cognition.learning.algorithm.gradient.GradientDescendable;
 import gov.sandia.cognition.learning.data.DatasetUtil;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.data.TargetEstimatePair;
+import gov.sandia.cognition.math.MathUtil;
 import gov.sandia.cognition.math.RingAccumulator;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.Vector;
@@ -94,14 +95,7 @@ public class SumSquaredErrorCostFunction
             denominator += sse.getSecond();
         }
         
-        if( denominator == 0.0 )
-        {
-            return 0.0;
-        }
-        else
-        {
-            return numerator / denominator;
-        }
+        return MathUtil.divideOrZero(numerator, denominator);
     }
 
     public Object computeParameterGradientPartial(
@@ -178,14 +172,7 @@ public class SumSquaredErrorCostFunction
         }
         weightSum *= 2.0;
 
-        if( weightSum == 0.0 )
-        {
-            return 0.0;
-        }
-        else
-        {
-            return sumSquaredError / weightSum;
-        }
+        return MathUtil.divideOrZero(sumSquaredError, weightSum);
     }
     
     /**

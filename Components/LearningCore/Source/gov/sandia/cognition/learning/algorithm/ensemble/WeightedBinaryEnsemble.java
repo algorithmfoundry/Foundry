@@ -16,6 +16,7 @@ package gov.sandia.cognition.learning.algorithm.ensemble;
 
 import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.learning.function.categorization.AbstractDiscriminantBinaryCategorizer;
+import gov.sandia.cognition.math.MathUtil;
 import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.DefaultWeightedValue;
 import gov.sandia.cognition.util.WeightedValue;
@@ -139,7 +140,7 @@ public class WeightedBinaryEnsemble<InputType, MemberType extends Evaluator<? su
         }
 
         // Return the result.
-        return weightSum == 0.0 ? 0.0 : (sum / weightSum);
+        return MathUtil.divideOrZero(sum, weightSum);
     }
 
     /**

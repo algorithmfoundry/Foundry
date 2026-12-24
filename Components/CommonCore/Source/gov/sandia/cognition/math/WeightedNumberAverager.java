@@ -77,15 +77,7 @@ public class WeightedNumberAverager
             totalWeight += weight;
         }
 
-        // Make sure we do not divide by zero.
-        if (totalWeight == 0.0)
-        {
-            return 0.0;
-        }
-        else
-        {
-            return weightedSum / totalWeight;
-        }
+        return MathUtil.divideOrZero(weightedSum, totalWeight);
     }
 
 }

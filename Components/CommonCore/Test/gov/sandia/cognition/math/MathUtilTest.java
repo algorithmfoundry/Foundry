@@ -664,4 +664,25 @@ public class MathUtilTest
             assertTrue(MathUtil.equals(x, x, eps));
         }
     }
+
+    /**
+     * Test of divideOrZero method, of class MathUtil.
+     */
+    public void testDivideOrZero()
+    {
+        assertEquals(2.5, MathUtil.divideOrZero(5.0, 2.0));
+        assertEquals(-2.5, MathUtil.divideOrZero(5.0, -2.0));
+        assertEquals(0.0, MathUtil.divideOrZero(0.0, 2.0));
+
+        assertEquals(0.0, MathUtil.divideOrZero(0.0, 0.0));
+        assertEquals(0.0, MathUtil.divideOrZero(5.0, 0.0));
+        assertEquals(0.0, MathUtil.divideOrZero(-5.0, -0.0));
+        assertEquals(0.0, MathUtil.divideOrZero(Double.NaN, 0.0));
+
+        // Only a denominator of zero is special.
+        assertEquals(5.0 / Double.MIN_NORMAL,
+            MathUtil.divideOrZero(5.0, Double.MIN_NORMAL));
+        assertEquals(Double.NaN, MathUtil.divideOrZero(Double.NaN, 2.0));
+        assertEquals(Double.NaN, MathUtil.divideOrZero(5.0, Double.NaN));
+    }
 }

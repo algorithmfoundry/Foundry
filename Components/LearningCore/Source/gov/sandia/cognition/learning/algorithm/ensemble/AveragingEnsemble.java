@@ -10,6 +10,7 @@ package gov.sandia.cognition.learning.algorithm.ensemble;
 
 import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.learning.function.regression.Regressor;
+import gov.sandia.cognition.math.MathUtil;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -79,14 +80,7 @@ public class AveragingEnsemble<InputType, MemberType extends Evaluator<? super I
         }
 
         // Return the average.
-        if (count <= 0)
-        {
-            return 0.0;
-        }
-        else
-        {
-            return sum / count;
-        }
+        return MathUtil.divideOrZero(sum, count);
     }
 
 }
