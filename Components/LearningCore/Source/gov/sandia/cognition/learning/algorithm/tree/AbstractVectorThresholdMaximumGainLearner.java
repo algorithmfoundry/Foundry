@@ -139,7 +139,8 @@ public abstract class AbstractVectorThresholdMaximumGainLearner<OutputType>
             // Compute the best gain-threshold pair for the given dimension of
             // the data.
             final DefaultPair<Double, Double> gainThresholdPair =
-                this.computeBestGainAndThreshold(data, index, baseCounts);
+                this.computeBestGainAndThreshold(
+                    data, index, baseCounts, workspace);
 
             if (gainThresholdPair == null)
             {

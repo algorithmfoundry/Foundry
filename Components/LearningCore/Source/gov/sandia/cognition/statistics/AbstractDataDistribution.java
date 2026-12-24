@@ -103,15 +103,25 @@ public abstract class AbstractDataDistribution<KeyType>
         final Random random)
     {
         double w = random.nextDouble() * this.getTotal();
+        KeyType last = null;
         for (ScalarMap.Entry<KeyType> entry : this.entrySet())
         {
-            w -= entry.getValue();
-            if (w <= 0.0)
+            final double value = entry.getValue();
+            if (value > 0.0)
             {
-                return entry.getKey();
+                last = entry.getKey();
+                if (w < value)
+                {
+                    return last;
+                }
+                w -= value;
             }
+            // else - A key with a value of zero is never sampled.
         }
-        return null;
+
+        // Rounding can leave w at or above the last value. Return the last
+        // key with a positive value, or null if there is none.
+        return last;
     }
 
     @Override

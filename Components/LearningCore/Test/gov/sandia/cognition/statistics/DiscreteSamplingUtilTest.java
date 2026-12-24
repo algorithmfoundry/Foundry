@@ -305,6 +305,34 @@ public class DiscreteSamplingUtilTest
     }
 
     /**
+     * Tests that proportions of zero are never sampled, even when the random
+     * value lands exactly on a cumulative proportion.
+     */
+    public void testSampleIndexFromCumulativeProportionsZeros()
+    {
+        final double[] cumulativeProportions =
+            {0.0, 0.0, 1.0, 1.0, 1.0, 3.0, 4.0, 4.0};
+        final double[] values =
+            {0.0, 0.125, 0.25, 0.5, 0.75, Math.nextDown(1.0)};
+        final int[] expected = {2, 2, 5, 5, 6, 6};
+        for (int i = 0; i < values.length; i++)
+        {
+            final double value = values[i];
+            final Random fixed = new Random(1)
+            {
+                @Override
+                public double nextDouble()
+                {
+                    return value;
+                }
+            };
+            assertEquals(expected[i],
+                DiscreteSamplingUtil.sampleIndexFromCumulativeProportions(
+                    fixed, cumulativeProportions));
+        }
+    }
+
+    /**
      * Test of sampleIndicesFromCumulativeProportions method, of class DiscreteSamplingUtil.
      */
     public void testSampleIndicesFromCumulativeProportions()
