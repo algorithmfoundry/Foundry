@@ -16,8 +16,10 @@ package gov.sandia.cognition.math.matrix.custom;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 
 /**
  * This package-private class simplifies parallelizing Matrix operations. It
@@ -175,11 +177,20 @@ abstract class ParallelMatrixFunction<InputType1, InputType2, OutputType>
         ExecutorService threads = Executors.newFixedThreadPool(numThreads);
         try
         {
-            threads.invokeAll(pieces);
+            // The results are ignored, but getting them throws any exception
+            // from the pieces.
+            for (Future<Integer> result : threads.invokeAll(pieces))
+            {
+                result.get();
+            }
         }
         catch (InterruptedException e)
         {
             throw new RuntimeException("Threads stopped prematurely", e);
+        }
+        catch (ExecutionException e)
+        {
+            throw new RuntimeException(e);
         }
         finally
         {

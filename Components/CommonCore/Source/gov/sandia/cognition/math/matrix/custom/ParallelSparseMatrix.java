@@ -199,6 +199,7 @@ public class ParallelSparseMatrix
     public Vector times(
         final SparseVector vector)
     {
+        vector.assertDimensionalityEquals(this.getNumColumns());
         if (!isCompressed())
         {
             compress();
@@ -282,6 +283,7 @@ public class ParallelSparseMatrix
     public Vector times(
         final DenseVector vector)
     {
+        vector.assertDimensionalityEquals(this.getNumColumns());
         if (!isCompressed())
         {
             compress();
