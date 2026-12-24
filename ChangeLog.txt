@@ -57,6 +57,7 @@ Changes since last release:
   * Learning:
     * Fixed normalized centroid creation modifying a zero first member.
     * Fixed OptimizedKMeansClusterer failing for empty clusters and in clone, and computing more distances than needed.
+    * Fixed ParallelizedKMeansClusterer stopping early for empty clusters and hiding exceptions.
     * Fixed linear regression regularizing the wrong number of coefficients.
     * Added DatasetUtil.transformInputs, transformOutputs, transformInputsAndOutputs and weighted versions.
     * Fixed SequentialMinimalOptimization stopping before the optimum, ignoring errorTolerance and failing for many examples.
