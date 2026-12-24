@@ -33,6 +33,7 @@ import gov.sandia.cognition.math.matrix.Vector;
  *     and output types are a {@link Vector}.
  * @author Kevin R. Dixon
  * @since  2.0
+ * @see    GradientChecker
  */
 public interface ParameterGradientEvaluator<InputType, OutputType, GradientType>
     extends Evaluator<InputType, OutputType>,

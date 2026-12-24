@@ -36,7 +36,7 @@ public class GradientDescendableTestHarness extends TestCase
         super(testName);
     }
 
-    public static double EPS = 1e-2;
+    public static double EPS = 1e-4;
     
     /**
      * Tests the first-order approximation power of the gradient!
@@ -50,31 +50,14 @@ public class GradientDescendableTestHarness extends TestCase
         
         System.out.print( "testGradient: " + instance.getClass().getSimpleName() );
 
-        // Test the (presumed) gradient against the first-order approximation
-        GradientDescendableApproximator approx = 
-            new GradientDescendableApproximator( instance, 1e-5 );
-        
-        // Compare the approximated forward-difference gradient to
-        // the "claimed" actual gradient.
+        // Compare the "claimed" actual gradient to a forward-difference one.
         // The theory here is that I believe the approximation algorithm
         // produces reasonable results, so the actual should be close to the
         // forward-difference approximation
-        Matrix gradApprox = approx.computeParameterGradient( input );
-        Matrix gradEstimate = instance.computeParameterGradient( input );
-        
-        assertEquals( gradApprox.getNumRows(), gradEstimate.getNumRows() );
-        assertEquals( gradApprox.getNumColumns(), gradEstimate.getNumColumns() );
-
-         
-        double norm = gradApprox.minus( gradEstimate ).normFrobenius() /
-            (gradApprox.getNumRows()*gradApprox.getNumColumns());
-        System.out.println( " Norm = " + norm );
-        if( norm > EPS )
-        {
-            System.out.println( "Approximated Gradient:\n" + gradApprox );
-            System.out.println( "Estimated Actual Gradient:\n" + gradEstimate );
-            assertEquals( 0.0, norm, EPS );
-        }
+        double error = new GradientChecker().computeParameterGradientError(
+            instance, input );
+        System.out.println( " Error = " + error );
+        assertEquals( 0.0, error, EPS );
     }
     
     
