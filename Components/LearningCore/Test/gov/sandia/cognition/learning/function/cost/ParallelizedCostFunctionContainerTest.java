@@ -14,6 +14,8 @@
 package gov.sandia.cognition.learning.function.cost;
 
 import gov.sandia.cognition.algorithm.ParallelUtil;
+import gov.sandia.cognition.evaluator.Evaluator;
+import gov.sandia.cognition.learning.algorithm.gradient.GradientDescendable;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.DefaultTargetEstimatePair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
@@ -286,6 +288,91 @@ public class ParallelizedCostFunctionContainerTest
         {
             assertTrue( exceptionThrown );
         }
+    }
+
+    /**
+     * Tests that an exception from computing part of the cost reaches the
+     * caller.
+     */
+    public void testEvaluateFailure()
+    {
+        final IllegalStateException failure = new IllegalStateException();
+        ParallelizedCostFunctionContainer instance = this.createFailing( failure );
+        boolean exceptionThrown = false;
+        try
+        {
+            instance.evaluate( new MultivariateDiscriminant( 1, 1 ) );
+        }
+        catch (RuntimeException e)
+        {
+            exceptionThrown = true;
+            assertSame( failure, e.getCause().getCause() );
+        }
+        finally
+        {
+            assertTrue( exceptionThrown );
+        }
+    }
+
+    /**
+     * Tests that an exception from computing part of the gradient reaches the
+     * caller.
+     */
+    public void testComputeParameterGradientFailure()
+    {
+        final IllegalStateException failure = new IllegalStateException();
+        ParallelizedCostFunctionContainer instance = this.createFailing( failure );
+        boolean exceptionThrown = false;
+        try
+        {
+            instance.computeParameterGradient( new MultivariateDiscriminant( 1, 1 ) );
+        }
+        catch (RuntimeException e)
+        {
+            exceptionThrown = true;
+            assertSame( failure, e.getCause().getCause() );
+        }
+        finally
+        {
+            assertTrue( exceptionThrown );
+        }
+    }
+
+    /**
+     * Creates a container whose cost function always throws an exception.
+     *
+     * @param   failure
+     *      The exception to throw.
+     * @return
+     *      The container, with one example.
+     */
+    private ParallelizedCostFunctionContainer createFailing(
+        final RuntimeException failure )
+    {
+        ParallelizedCostFunctionContainer instance = new ParallelizedCostFunctionContainer(
+            new SumSquaredErrorCostFunction()
+        {
+            @Override
+            public Object evaluatePartial(
+                Evaluator<? super Vector, ? extends Vector> evaluator )
+            {
+                throw failure;
+            }
+
+            @Override
+            public Object computeParameterGradientPartial(
+                GradientDescendable function )
+            {
+                throw failure;
+            }
+        }, ParallelUtil.createThreadPool( 2 ) );
+        ArrayList<InputOutputPair<Vector, Vector>> data =
+            new ArrayList<InputOutputPair<Vector, Vector>>();
+        data.add( new DefaultInputOutputPair<Vector, Vector>(
+            VectorFactory.getDefault().copyValues( 1.0 ),
+            VectorFactory.getDefault().copyValues( 1.0 ) ) );
+        instance.setCostParameters( data );
+        return instance;
     }
 
 }

@@ -25,8 +25,6 @@ import java.util.Collection;
 import java.util.LinkedList;
 import java.util.concurrent.Callable;
 import java.util.concurrent.ThreadPoolExecutor;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 
 /**
  * Parallel version of the LearnerValidationExperiment class that executes
@@ -111,14 +109,14 @@ public class ParallelLearnerValidationExperiment<InputDataType, FoldDataType, Le
             trials.add(trial);
         }
         
-        Collection<StatisticType> results = null;
+        final Collection<StatisticType> results;
         try
         {
             results = ParallelUtil.executeInParallel( trials, this.getThreadPool() );
         }
         catch (Exception ex)
         {
-            Logger.getLogger(ParallelLearnerValidationExperiment.class.getName()).log(Level.SEVERE, null, ex);
+            throw new RuntimeException(ex);
         }
 
         this.getStatistics().addAll( results );
