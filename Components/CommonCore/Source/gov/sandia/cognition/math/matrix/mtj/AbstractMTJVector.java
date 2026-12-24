@@ -225,7 +225,7 @@ public abstract class AbstractMTJVector
     public void plusEquals(
         final AbstractMTJVector other )
     {
-        this.internalVector.add( other.internalVector );
+        this.scaledPlusEquals(1.0, other);
     }
     
     @Override
@@ -252,7 +252,7 @@ public abstract class AbstractMTJVector
     public void minusEquals(
         final AbstractMTJVector other)
     {
-        this.internalVector.add( -1.0, other.internalVector );
+        this.scaledPlusEquals(-1.0, other);
     }
 
     @Override
@@ -330,6 +330,7 @@ public abstract class AbstractMTJVector
         final double scaleFactor,
         final AbstractMTJVector other)
     {
+        this.assertSameDimensionality(other);
         this.internalVector.add(scaleFactor, other.internalVector);
     }
 

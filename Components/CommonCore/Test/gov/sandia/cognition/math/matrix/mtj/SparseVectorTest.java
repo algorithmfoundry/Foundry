@@ -14,10 +14,13 @@
 
 package gov.sandia.cognition.math.matrix.mtj;
 
+import gov.sandia.cognition.collection.ArrayUtil;
+import gov.sandia.cognition.math.matrix.DimensionalityMismatchException;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorTestHarness;
 import gov.sandia.cognition.math.matrix.custom.CustomDenseVectorFactory;
 import gov.sandia.cognition.math.matrix.custom.CustomSparseVectorFactory;
+import java.util.Random;
 
 /**
  * JUnit tests for class SparseVector
@@ -25,6 +28,9 @@ import gov.sandia.cognition.math.matrix.custom.CustomSparseVectorFactory;
  */
 public class SparseVectorTest extends VectorTestHarness
 {
+
+    /** The random number generator for the tests. */
+    protected Random random = new Random(1);
 
     /**
      * Constructor
@@ -304,5 +310,212 @@ public class SparseVectorTest extends VectorTestHarness
     {
         assertEquals(expected, first.dotProduct(second), 0.0);
         assertEquals(expected, second.dotProduct(first), 0.0);
+    }
+
+    /**
+     * Tests adding a scaled sparse vector: in place when this one stores all
+     * of the other's indices, and merging from the first one it does not.
+     */
+    public void testScaledPlusEqualsSparse()
+    {
+        // This is [1, 0, 2, 0, 0, 0], with a stored zero at index 3.
+        final SparseVector vector = createStoring(6,
+            new int[] {0, 2, 3}, new double[] {1.0, 2.0, 0.0});
+
+        // In place with only nonzero sums, the stored zero can stay.
+        SparseVector result = (SparseVector) vector.clone();
+        result.scaledPlusEquals(2.0, createStoring(6,
+            new int[] {0, 2}, new double[] {1.0, 3.0}));
+        assertTrue(new DenseVector(3.0, 0.0, 8.0, 0.0, 0.0, 0.0).equals(
+            result, 0.0));
+        assertEquals(3, result.getEntryCount());
+
+        // In place with a sum that cancels.
+        result = (SparseVector) vector.clone();
+        result.minusEquals(createStoring(6,
+            new int[] {2}, new double[] {2.0}));
+        assertStoresOnlyNonZeros(result, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0);
+
+        // In place up to index 2, which cancels, then merged. The zero the
+        // other vector stores at index 4 is not stored.
+        final SparseVector other = createStoring(6, new int[] {0, 2, 4, 5},
+            new double[] {4.0, -2.0, 0.0, Double.NaN});
+        result = (SparseVector) vector.clone();
+        result.plusEquals(other);
+        assertStoresOnlyNonZeros(result, 5.0, 0.0, 0.0, 0.0, 0.0, Double.NaN);
+
+        // Merged from the start, with indices before, between and shared.
+        result = createStoring(6,
+            new int[] {1, 2, 5}, new double[] {5.0, 1.0, 7.0});
+        result.scaledPlusEquals(-0.5, vector);
+        assertStoresOnlyNonZeros(result, -0.5, 5.0, 0.0, 0.0, 0.0, 7.0);
+
+        // Adding a vector to itself, and taking it from itself.
+        result = (SparseVector) vector.clone();
+        result.plusEquals(result);
+        assertStoresOnlyNonZeros(result, 2.0, 0.0, 4.0, 0.0, 0.0, 0.0);
+        result.minusEquals(result);
+        assertEquals(0, result.getEntryCount());
+
+        // Adding zero times a vector changes nothing, even with a NaN.
+        result = (SparseVector) vector.clone();
+        result.scaledPlusEquals(0.0, other);
+        assertTrue(vector.equals(result, 0.0));
+        assertEquals(3, result.getEntryCount());
+
+        // Empty vectors.
+        result = new SparseVector(6);
+        result.plusEquals(vector);
+        assertStoresOnlyNonZeros(result, 1.0, 0.0, 2.0, 0.0, 0.0, 0.0);
+        result.plusEquals(new SparseVector(6));
+        assertStoresOnlyNonZeros(result, 1.0, 0.0, 2.0, 0.0, 0.0, 0.0);
+        result = new SparseVector(0);
+        result.plusEquals(new SparseVector(0));
+        assertEquals(0, result.getEntryCount());
+
+        // The dimensionalities must match, even when adding zero times one.
+        for (final double scaleFactor : new double[] {0.0, 1.0})
+        {
+            try
+            {
+                vector.scaledPlusEquals(scaleFactor, new SparseVector(5));
+                fail("Expected DimensionalityMismatchException");
+            }
+            catch (DimensionalityMismatchException e)
+            {
+                // Good.
+            }
+        }
+    }
+
+    /**
+     * Tests that in-place operations on a row of a sparse matrix change the
+     * matrix, which shares the row's storage.
+     */
+    public void testInPlaceOperationsChangeSharedRow()
+    {
+        final SparseRowMatrix matrix = new SparseRowMatrix(1, 4);
+        matrix.setElement(0, 2, 1.0);
+        final SparseVector row = matrix.getRow(0);
+
+        // Added in place, then merged.
+        row.plusEquals(createStoring(4, new int[] {2}, new double[] {4.0}));
+        assertEquals(5.0, matrix.getElement(0, 2), 0.0);
+        row.plusEquals(createStoring(4,
+            new int[] {0, 3}, new double[] {2.0, 3.0}));
+        assertTrue(new DenseVector(2.0, 0.0, 5.0, 3.0).equals(
+            matrix.getRow(0), 0.0));
+    }
+
+    /**
+     * Tests the operations against the same ones on arrays, for random
+     * vectors of several sizes and densities. Many of the values are small
+     * integers, so they cancel and include stored zeros.
+     */
+    public void testSparseOperationsMatchArrays()
+    {
+        final int[] dimensionalities = {1, 2, 7, 40};
+        final double[] densities = {0.0, 0.1, 0.5, 1.0};
+        for (int trial = 0; trial < 1000; trial++)
+        {
+            final int dimensionality = dimensionalities[
+                this.random.nextInt(dimensionalities.length)];
+            final SparseVector first = this.createRandomStoring(dimensionality,
+                densities[this.random.nextInt(densities.length)]);
+            final SparseVector second = this.createRandomStoring(
+                dimensionality,
+                densities[this.random.nextInt(densities.length)]);
+            final double scaleFactor = this.random.nextInt(5) - 2.5;
+            final double[] sum = new double[dimensionality];
+            for (int i = 0; i < dimensionality; i++)
+            {
+                final double x = first.getElement(i);
+                final double y = second.getElement(i);
+                sum[i] = x + scaleFactor * y;
+            }
+
+            // Without the zeros it already stored, the sum stores no others.
+            SparseVector result = (SparseVector) first.clone();
+            result.compact();
+            result.scaledPlusEquals(scaleFactor, second);
+            assertStoresOnlyNonZeros(result, sum);
+            result = (SparseVector) first.clone();
+            result.scaledPlusEquals(scaleFactor, second);
+            assertTrue(new DenseVector(sum).equals(result, 0.0));
+        }
+    }
+
+    /**
+     * Creates a sparse vector that stores the given values, zeros included.
+     * Its raw arrays have room for every element, so they can be longer than
+     * it uses.
+     *
+     * @param   dimensionality
+     *      The dimensionality.
+     * @param   indices
+     *      The indices to store, in increasing order.
+     * @param   values
+     *      The values to store, the same length as indices.
+     * @return
+     *      A new sparse vector.
+     */
+    protected static SparseVector createStoring(
+        final int dimensionality,
+        final int[] indices,
+        final double[] values)
+    {
+        final SparseVector result = new SparseVector(dimensionality,
+            dimensionality);
+        for (int p = 0; p < indices.length; p++)
+        {
+            result.getInternalVector().set(indices[p], values[p]);
+        }
+        return result;
+    }
+
+    /**
+     * Creates a random sparse vector. Half its values are integers from -2
+     * to 2 and the rest are Gaussian.
+     *
+     * @param   dimensionality
+     *      The dimensionality.
+     * @param   density
+     *      The probability of storing each element.
+     * @return
+     *      A new sparse vector.
+     */
+    protected SparseVector createRandomStoring(
+        final int dimensionality,
+        final double density)
+    {
+        final SparseVector result = new SparseVector(dimensionality);
+        for (int i = 0; i < dimensionality; i++)
+        {
+            if (this.random.nextDouble() < density)
+            {
+                result.getInternalVector().set(i, this.random.nextBoolean()
+                    ? this.random.nextInt(5) - 2
+                    : this.random.nextGaussian());
+            }
+        }
+        return result;
+    }
+
+    /**
+     * Asserts that a sparse vector has the expected elements, and stores
+     * only the nonzero ones.
+     *
+     * @param   actual
+     *      The vector to check.
+     * @param   expected
+     *      The expected elements, which may include NaN.
+     */
+    protected static void assertStoresOnlyNonZeros(
+        final SparseVector actual,
+        final double... expected)
+    {
+        assertTrue(new DenseVector(expected).equals(actual, 0.0));
+        assertEquals(ArrayUtil.countNonZeros(expected),
+            actual.getEntryCount());
     }
 }

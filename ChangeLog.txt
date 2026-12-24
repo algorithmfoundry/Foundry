@@ -27,6 +27,7 @@ Changes since last release:
     * Fixed MTJ SparseVector.set and transformEquals storing zeros.
     * Faster division of sparse vectors by dense vectors, where zeros now always stay zero.
     * Faster MTJ SparseVector hashCode.
+    * Faster MTJ sums of two sparse vectors, which no longer store the zeros they compute.
     * Fixed IntArrayList.randomizeOrder never giving some orders.
     * Added CollectionUtil.countNonNull.
     * Added ArrayUtil.countNonZeros, gallopingSearch and createRange.
