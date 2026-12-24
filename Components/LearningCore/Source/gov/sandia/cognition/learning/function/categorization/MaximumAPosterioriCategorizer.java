@@ -24,6 +24,7 @@ import gov.sandia.cognition.math.Ring;
 import gov.sandia.cognition.statistics.AbstractDistribution;
 import gov.sandia.cognition.statistics.ComputableDistribution;
 import gov.sandia.cognition.statistics.DataDistribution;
+import gov.sandia.cognition.statistics.DistributionWithMean;
 import gov.sandia.cognition.statistics.ProbabilityFunction;
 import gov.sandia.cognition.statistics.distribution.DefaultDataDistribution;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
@@ -33,6 +34,7 @@ import gov.sandia.cognition.util.WeightedValue;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.LinkedList;
 import java.util.Map;
 import java.util.Random;
@@ -78,14 +80,25 @@ public class MaximumAPosterioriCategorizer<ObservationType,CategoryType>
     {
         this.categoryPriors = new DefaultDataDistribution.PMF<CategoryType>( 2 );
         this.categoryConditionals =
-            new HashMap<CategoryType, ProbabilityFunction<ObservationType>>( 2 );
+            new LinkedHashMap<CategoryType, ProbabilityFunction<ObservationType>>( 2 );
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public MaximumAPosterioriCategorizer<ObservationType,CategoryType> clone()
     {
-        return (MaximumAPosterioriCategorizer<ObservationType,CategoryType>) super.clone();
+        final MaximumAPosterioriCategorizer<ObservationType,CategoryType> clone =
+            (MaximumAPosterioriCategorizer<ObservationType,CategoryType>) super.clone();
+        clone.categoryPriors = ObjectUtil.cloneSmart( this.categoryPriors );
+        clone.categoryConditionals =
+            new LinkedHashMap<CategoryType, ProbabilityFunction<ObservationType>>(
+                this.categoryConditionals.size() );
+        for( CategoryType category : this.getCategories() )
+        {
+            clone.categoryConditionals.put( category,
+                ObjectUtil.cloneSmart( this.categoryConditionals.get(category) ) );
+        }
+        return clone;
     }
 
     /**
@@ -144,19 +157,22 @@ public class MaximumAPosterioriCategorizer<ObservationType,CategoryType>
     public DefaultWeightedValueDiscriminant<CategoryType> evaluateWithDiscriminant(
         final ObservationType input)
     {
+        // Compare the logs, since the posteriors of an unlikely observation can
+        // all round to zero.
         CategoryType maxCategory = null;
-        double maxPosterior = Double.NEGATIVE_INFINITY;
+        double maxLogPosterior = Double.NEGATIVE_INFINITY;
         for( CategoryType category : this.getCategories() )
         {
-            double posterior = this.computePosterior(input, category);
-            if( maxPosterior < posterior )
+            double logPosterior = this.computeLogPosterior(input, category);
+            if( maxCategory == null || maxLogPosterior < logPosterior )
             {
-                maxPosterior = posterior;
+                maxLogPosterior = logPosterior;
                 maxCategory = category;
             }
         }
 
-        return DefaultWeightedValueDiscriminant.create(maxCategory, maxPosterior);
+        return DefaultWeightedValueDiscriminant.create(
+            maxCategory, Math.exp(maxLogPosterior) );
     }
 
     /**
@@ -195,7 +211,37 @@ public class MaximumAPosterioriCategorizer<ObservationType,CategoryType>
     }
 
     /**
-     * Gets the mean category, if it is a number or ring.
+     * Computes the natural logarithm of the posterior of the observation given
+     * the category. Like computePosterior, it is not normalized, but it doesn't
+     * round to zero for an unlikely observation.
+     *
+     * @param   observation
+     *      The observation to consider.
+     * @param   category
+     *      The category to consider.
+     * @return
+     *      The log posterior. It is negative infinity for an unknown category.
+     * @since   4.1.0
+     */
+    public double computeLogPosterior(
+        final ObservationType observation,
+        final CategoryType category )
+    {
+        final ProbabilityFunction<ObservationType> conditional =
+            this.categoryConditionals.get(category);
+        if( conditional == null )
+        {
+            return Double.NEGATIVE_INFINITY;
+        }
+
+        return this.categoryPriors.logEvaluate(category)
+            + conditional.logEvaluate(observation);
+    }
+
+    /**
+     * Gets the mean observation, which is the mean of each category's
+     * conditional distribution weighted by its prior. The conditional
+     * distributions must have means that are numbers or rings.
      *
      * @return
      *      The mean.
@@ -208,7 +254,17 @@ public class MaximumAPosterioriCategorizer<ObservationType,CategoryType>
 
         for( CategoryType category : this.getCategories() )
         {
-            ObservationType categoryMean = this.getMean();
+            final ProbabilityFunction<ObservationType> conditional =
+                this.categoryConditionals.get(category);
+            if( !(conditional instanceof DistributionWithMean<?>) )
+            {
+                throw new UnsupportedOperationException(
+                    "The conditional distribution for category " + category
+                    + " has no mean." );
+            }
+
+            ObservationType categoryMean =
+                ((DistributionWithMean<ObservationType>) conditional).getMean();
             double prior = this.categoryPriors.evaluate(category);
             if( categoryMean instanceof Number )
             {

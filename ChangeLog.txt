@@ -73,6 +73,7 @@ Changes since last release:
     * PCA learners can now be combined with other learners.
     * StandardDistributionNormalizer can now be reversed and used to normalize outputs.
     * Fixed CompositeBatchLearnerPair.clone sharing its learners.
+    * Fixed MaximumAPosterioriCategorizer choosing the wrong category for unlikely inputs, getMean never returning and clone sharing state.
     * Added SoftmaxFunction.
     * Added ExponentialFunction.
     * DiscreteSamplingUtil now throws IllegalArgumentException for empty proportions or ones without a positive sum.
