@@ -35,6 +35,7 @@ import java.util.Collection;
  * L2 regularization.
  * @author Kevin R. Dixon
  * @since 3.2.1
+ * @see MultivariateDiscriminantWithBias#unstandardize
  */
 @PublicationReferences(
     references={

@@ -14,10 +14,19 @@
 
 package gov.sandia.cognition.learning.function.scalar;
 
+import gov.sandia.cognition.learning.data.feature.VectorStandardizer;
+import gov.sandia.cognition.math.matrix.DimensionalityMismatchException;
+import gov.sandia.cognition.math.matrix.custom.CustomDenseVectorFactory;
+import gov.sandia.cognition.math.matrix.custom.CustomSparseVectorFactory;
+import gov.sandia.cognition.math.matrix.mtj.DenseVectorFactoryMTJ;
+import gov.sandia.cognition.math.matrix.mtj.SparseVectorFactoryMTJ;
+import gov.sandia.cognition.math.matrix.mtj.Vector2;
+import gov.sandia.cognition.math.matrix.mtj.Vector3;
 import junit.framework.TestCase;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import java.util.Random;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Tests for class LinearDiscriminantWithBiasTest.
@@ -178,6 +187,63 @@ public class LinearDiscriminantWithBiasTest
             System.out.println( "Good: " + e );
         }
 
+    }
+
+    /**
+     * Test of unstandardize method, of class LinearDiscriminantWithBias.
+     */
+    public void testUnstandardize()
+    {
+        for (final VectorFactory<?> factory : new VectorFactory<?>[] {
+            new DenseVectorFactoryMTJ(), new SparseVectorFactoryMTJ(),
+            new CustomDenseVectorFactory(), new CustomSparseVectorFactory()})
+        {
+            final VectorStandardizer standardizer = new VectorStandardizer(
+                factory.copyValues(1.0, 0.0, -1000.0),
+                factory.copyValues(2.0, 1.0, 50.0));
+            final LinearDiscriminantWithBias instance =
+                new LinearDiscriminantWithBias(
+                    factory.copyValues(4.0, 0.0, -3.0), 5.0);
+            final LinearDiscriminantWithBias result =
+                instance.unstandardize(standardizer);
+
+            // The bias is 5 - (2 * 1 + 0 * 0 + -0.06 * -1000).
+            assertTrue(new Vector3(2.0, 0.0, -0.06).equals(
+                result.getWeightVector(), 1e-10));
+            assertEquals(-57.0, result.getBias(), 1e-10);
+
+            for (int i = 0; i < 20; i++)
+            {
+                final Vector input = VectorFactory.getDefault()
+                    .createUniformRandom(3, -1000.0, 1000.0, RANDOM);
+                assertEquals(
+                    instance.evaluateAsDouble(standardizer.evaluate(input)),
+                    result.evaluateAsDouble(input), 1e-8);
+            }
+
+            // The original function is not changed.
+            assertEquals(4.0, instance.getWeightVector().get(0));
+            assertEquals(5.0, instance.getBias());
+
+            // The reverse gives back the function of standardized vectors.
+            final LinearDiscriminantWithBias back =
+                result.unstandardize(standardizer.reverse());
+            assertTrue(instance.getWeightVector().equals(
+                back.getWeightVector(), 1e-10));
+            assertEquals(instance.getBias(), back.getBias(), 1e-10);
+        }
+    }
+
+    /**
+     * Tests that unstandardize rejects a standardizer of a different size.
+     */
+    public void testUnstandardizeDimensionalityMismatch()
+    {
+        final VectorStandardizer standardizer =
+            new VectorStandardizer(new Vector2(), new Vector2(1.0, 1.0));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> new LinearDiscriminantWithBias(new Vector3(), 0.0)
+                .unstandardize(standardizer));
     }
 
 }

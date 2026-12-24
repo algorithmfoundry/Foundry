@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.learning.function.scalar;
 
+import gov.sandia.cognition.learning.data.feature.VectorStandardizer;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Vectorizable;
@@ -99,6 +100,31 @@ public class LinearDiscriminantWithBias
         final Vectorizable input)
     {
         return this.bias + super.evaluateAsDouble(input);
+    }
+
+    /**
+     * Converts this function of standardized vectors into the same function of
+     * the original vectors, so that standardizing becomes part of the weights
+     * and bias:
+     * <BR><BR>
+     *    weight'_i = weight_i / standardDeviation_i
+     * <BR>
+     *    bias' = bias - sum_i weight'_i * mean_i
+     *
+     * @param   standardizer
+     *      The standardizer for the inputs of this function. Cannot be null.
+     * @return
+     *      A new function that gives the same value for a vector as this one
+     *      does for the standardized vector.
+     * @since   4.1.0
+     */
+    public LinearDiscriminantWithBias unstandardize(
+        final VectorStandardizer standardizer)
+    {
+        final Vector weights = this.getWeightVector().dotDivide(
+            standardizer.getStandardDeviation());
+        return new LinearDiscriminantWithBias(weights,
+            this.getBias() - weights.dotProduct(standardizer.getMean()));
     }
 
     @Override

@@ -11,10 +11,13 @@ package examples;
 import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.learning.algorithm.InputOutputTransformedBatchLearner;
 import gov.sandia.cognition.learning.algorithm.nearest.KNearestNeighborExhaustive;
+import gov.sandia.cognition.learning.algorithm.regression.LinearRegression;
+import gov.sandia.cognition.learning.data.DatasetUtil;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.data.feature.VectorStandardizer;
 import gov.sandia.cognition.learning.function.distance.EuclideanDistanceMetric;
+import gov.sandia.cognition.learning.function.scalar.LinearDiscriminantWithBias;
 import gov.sandia.cognition.learning.performance.MeanAbsoluteErrorEvaluator;
 import gov.sandia.cognition.math.NumberAverager;
 import gov.sandia.cognition.math.matrix.Vector;
@@ -98,6 +101,20 @@ public class FeatureStandardizationExample
                 new VectorStandardizer.Learner(), learner).learn(train);
         System.out.println("Mean absolute error with standardizing: "
             + error.evaluatePerformance(predictor, test));
+
+        // Version 3:
+        // For a linear function, standardizing can be made part of its weights
+        // and bias. Here the regularization treats both features the same
+        // because they are standardized, but the result is still a function of
+        // the original features. This also works for logistic regression.
+        final LinearRegression regression = new LinearRegression(1.0, false);
+        final LinearDiscriminantWithBias function = regression
+            .learn(DatasetUtil.transformInputs(train, standardizer))
+            .unstandardize(standardizer);
+        System.out.println("Price for each room and meter from the sea: "
+            + function.getWeightVector());
+        System.out.println("Mean absolute error of linear regression: "
+            + error.evaluatePerformance(function, test));
     }
 
     /**
