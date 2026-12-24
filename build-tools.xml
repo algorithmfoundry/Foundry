@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Runs the extra build tools on every component:
        ant -f build-tools.xml checkstyle
+       ant -f build-tools.xml pmd
+       ant -f build-tools.xml cpd
+       ant -f build-tools.xml spotbugs
        ant -f build-tools.xml coverage
+     or all-tools for all of them.
      The tools are in Tools/Configuration/build-tools-impl.xml. -->
 <project name="Cognitive Foundry (tools)" default="coverage" basedir="." xmlns:jacoco="antlib:org.jacoco.ant">
     <description>Extra build tools for every component.</description>
@@ -12,6 +16,26 @@
 
     <target name="checkstyle" description="Checks every component against the style rules.">
         <subant target="checkstyle" antfile="build-tools.xml">
+            <dirset dir="Components" includes="*"/>
+        </subant>
+    </target>
+
+    <target name="pmd" description="Looks for common mistakes in every component with PMD.">
+        <subant target="pmd" antfile="build-tools.xml">
+            <dirset dir="Components" includes="*"/>
+        </subant>
+    </target>
+
+    <!-- One report, so that it also finds code copied between components. -->
+    <target name="cpd" depends="-init-pmd" description="Looks for copied code with PMD's copy-paste detector.">
+        <cpd minimumTokenCount="100" ignoreLiterals="true" encoding="${source.encoding}" outputFile="${tool.cpd.report.file}">
+            <fileset dir="Components" includes="*/Source/**/*.java"/>
+        </cpd>
+        <echo>CPD report: ${basedir}/${tool.cpd.report.file}</echo>
+    </target>
+
+    <target name="spotbugs" description="Looks for likely bugs in every component with SpotBugs.">
+        <subant target="spotbugs" antfile="build-tools.xml">
             <dirset dir="Components" includes="*"/>
         </subant>
     </target>

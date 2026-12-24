@@ -14,8 +14,8 @@
 
    Description:
    This is an Ant build script for extending a standard NetBeans project
-   with extra tools. It is meant to be included from a base build script. It
-   also has a target for Hudson to run the tools.
+   with extra tools. It is meant to be included from a base build script. The
+   tools are downloaded when they are first used.
 -->
 
 <project name="Cognitive Foundry Build Tools" default="all" basedir="." xmlns:ivy="antlib:org.apache.ivy.ant" xmlns:jacoco="antlib:org.jacoco.ant">
@@ -63,55 +63,6 @@
     <target name="init-tools" depends="init,-pre-init-tools,-do-init-tools,-post-init-tools"/>
 
     <!--
-            ================
-            JAVANCSS SECTION
-            ================
-    -->
-
-    <target name="-init-javancss" depends="init,init-tools">
-        <!-- Default properties -->
-        <property name="tool.javancss.report.xml.file" value="${build.reports.xml.dir}/javancss-report.xml"/>
-        <property name="tool.javancss.report.html.file" value="${build.reports.html.dir}/javancss-report.html"/>
-
-        <fail unless="tools.dir">Must set tools.dir</fail>
-        <fail unless="tool.javancss.dir">Must set tool.javancss.dir</fail>
-        <fail unless="tool.javancss.xsl.file">Must set tool.javancss.xsl.file</fail>
-
-        <path id="tool.javancss.classpath">
-            <fileset dir="${tool.javancss.dir}/lib">
-                <include name="*.jar"/>
-            </fileset>
-        </path>
-        <taskdef name="javancss" classpathref="tool.javancss.classpath" classname="javancss.JavancssAntTask" />
-    </target>
-
-    <target name="-pre-javancss">
-        <!-- Customization hook. -->
-    </target>
-    <target name="-do-javancss" depends="-init-javancss,-pre-javancss">
-        <javancss srcdir="${src.dir}" includes="**/*.java" generateReport="true" outputfile="${tool.javancss.report.xml.file}" format="xml"/>
-    </target>
-    <target name="-post-javancss">
-        <!-- Customization hook. -->
-    </target>
-
-    <target name="-pre-javancss-report-html">
-        <!-- Customization hook. -->
-    </target>
-    <target name="-do-javancss-report-html" depends="javancss,-pre-javancss-report-html">
-        <xslt
-            in="${tool.javancss.report.xml.file}"
-            out="${tool.javancss.report.html.file}"
-            style="${tool.javancss.xsl.file}" />
-    </target>
-    <target name="-post-javancss-report-html">
-        <!-- Customization hook. -->
-    </target>
-
-    <target name="javancss" depends="-init-javancss,-pre-javancss,-do-javancss,-post-javancss"/>
-    <target name="javancss-report-html" depends="javancss,-pre-javancss-report-html,-do-javancss-report-html,-post-javancss-report-html"/>
-
-    <!--
             ==================
             CHECKSTYLE SECTION
             ==================
@@ -123,7 +74,7 @@
         <fail message="Checkstyle ${tool.checkstyle.version} needs Java 21 or later.">
             <condition><not><javaversion atleast="21"/></not></condition>
         </fail>
-        <ivy:cachepath pathid="tool.checkstyle.classpath" inline="true" organisation="com.puppycrawl.tools" module="checkstyle" revision="${tool.checkstyle.version}" log="download-only"/>
+        <ivy:cachepath pathid="tool.checkstyle.classpath" inline="true" organisation="com.puppycrawl.tools" module="checkstyle" revision="${tool.checkstyle.version}" conf="default" log="download-only"/>
         <taskdef resource="com/puppycrawl/tools/checkstyle/ant/checkstyle-ant-task.properties" classpathref="tool.checkstyle.classpath"/>
     </target>
 
@@ -145,161 +96,76 @@
             PMD SECTION
             ===========
     -->
-    <target name="-init-pmd" depends="init-tools">
+    <target name="-init-pmd" depends="init-tools,-get-ivy">
         <property name="tool.pmd.report.xml.file" value="${build.reports.xml.dir}/pmd-report.xml"/>
         <property name="tool.pmd.report.html.file" value="${build.reports.html.dir}/pmd-report.html"/>
+        <property name="tool.cpd.report.file" value="${build.reports.dir}/cpd-report.txt"/>
 
-
-        <fail unless="tools.dir">Must set tools.dir</fail>
-        <fail unless="tool.pmd.dir">Must set tool.pmd.dir</fail>
-        <fail unless="tool.pmd.ruleset.dir">Must set tool.pmd.ruleset.dir</fail>
-        <fail unless="tool.pmd.ruleset.files">Must set tool.pmd.ruleset.files</fail>
-        <fail unless="tool.pmd.xsl.file">Must set tool.pmd.xsl.file</fail>
-
+        <ivy:cachepath pathid="tool.pmd.ant.classpath" inline="true" organisation="net.sourceforge.pmd" module="pmd-ant" revision="${tool.pmd.version}" conf="default" log="download-only"/>
+        <ivy:cachepath pathid="tool.pmd.java.classpath" inline="true" organisation="net.sourceforge.pmd" module="pmd-java" revision="${tool.pmd.version}" conf="default" log="download-only"/>
         <path id="tool.pmd.classpath">
-            <fileset dir="${tool.pmd.dir}/lib">
-                <include name="*.jar"/>
-            </fileset>
+            <path refid="tool.pmd.ant.classpath"/>
+            <path refid="tool.pmd.java.classpath"/>
         </path>
+        <taskdef name="pmd" classname="net.sourceforge.pmd.ant.PMDTask" classpathref="tool.pmd.classpath"/>
+        <taskdef name="cpd" classname="net.sourceforge.pmd.ant.CPDTask" classpathref="tool.pmd.classpath"/>
     </target>
 
-    <target name="-pre-pmd">
-        <!-- Customization hook. -->
-    </target>
-    <target name="-do-pmd" depends="-init-pmd,-pre-pmd">
-        <taskdef name="pmd" classpathref="tool.pmd.classpath" classname="net.sourceforge.pmd.ant.PMDTask" />
-        <pmd shortFilenames="true"
-             rulesetfiles="${tool.pmd.ruleset.files}"
-             auxclasspath="${tool.pmd.ruleset.dir}">
+    <target name="pmd" depends="compile,-init-pmd" description="Looks for common mistakes in the code with PMD.">
+        <pmd rulesetfiles="${tool.pmd.ruleset.file}" noCache="true">
+            <sourceLanguage name="java" version="${javac.source}"/>
+            <auxclasspath path="${javac.classpath}:${build.classes.dir}"/>
             <formatter type="xml" toFile="${tool.pmd.report.xml.file}"/>
-            <!-- <formatter type="summaryhtml" toFile="${tool.pmd.report.html.file}" /> -->
-
+            <formatter type="summaryhtml" toFile="${tool.pmd.report.html.file}"/>
             <fileset dir="${src.dir}" excludes="${excludes}" includes="${includes}">
                 <filename name="**/*.java"/>
             </fileset>
         </pmd>
+        <echo>PMD report: ${basedir}/${tool.pmd.report.html.file}</echo>
     </target>
-    <target name="-post-pmd">
-        <!-- Customization hook. -->
-    </target>
-
-    <target name="-pre-pmd-report-html">
-        <!-- Customization hook. -->
-    </target>
-    <target name="-do-pmd-report-html" depends="pmd,-pre-pmd-report-html">
-        <xslt
-            in="${tool.pmd.report.xml.file}"
-            out="${tool.pmd.report.html.file}"
-            style="${tool.pmd.xsl.file}" />
-    </target>
-    <target name="-post-pmd-report-html">
-        <!-- Customization hook. -->
-    </target>
-
-    <target name="pmd" depends="-init-pmd,-pre-pmd,-do-pmd,-post-pmd" description="Runs PMD static code analyzer."/>
-    <target name="pmd-report-html" depends="pmd,-pre-pmd-report-html,-do-pmd-report-html,-post-pmd-report-html" description="Generates a HTML report for PMD"/>
 
     <!--
             ===========
             CPD SECTION
             ===========
     -->
-    <target name="-init-cpd" depends="init-tools,-init-pmd">
-        <property name="tool.cpd.report.xml.file" value="${build.reports.xml.dir}/cpd-report.xml"/>
-        <property name="tool.cpd.report.html.file" value="${build.reports.html.dir}/cpd-report.html"/>
-
-        <fail unless="tool.cpd.xsl.file">Must set tool.cpd.xsl.file</fail>
-    </target>
-
-    <target name="-pre-cpd">
-        <!-- Customization hook. -->
-    </target>
-    <target name="-do-cpd" depends="-init-cpd,-pre-cpd">
-        <taskdef name="cpd" classpathref="tool.pmd.classpath" classname="net.sourceforge.pmd.cpd.CPDTask"/>
-        <cpd minimumTokenCount="100"
-            ignoreLiterals="true" format="xml" encoding="UTF-8"
-            outputFile="${tool.cpd.report.xml.file}">
+    <target name="cpd" depends="-init-pmd" description="Looks for copied code with PMD's copy-paste detector.">
+        <cpd minimumTokenCount="100" ignoreLiterals="true" encoding="${source.encoding}" outputFile="${tool.cpd.report.file}">
             <fileset dir="${src.dir}" excludes="${excludes}" includes="${includes}">
                 <filename name="**/*.java"/>
             </fileset>
         </cpd>
+        <echo>CPD report: ${basedir}/${tool.cpd.report.file}</echo>
     </target>
-    <target name="-post-cpd">
-        <!-- Customization hook. -->
-    </target>
-
-    <target name="-pre-cpd-report-html">
-        <!-- Customization hook. -->
-    </target>
-    <target name="-do-cpd-report-html" depends="cpd,-pre-cpd-report-html">
-        <xslt
-            in="${tool.cpd.report.xml.file}"
-            out="${tool.cpd.report.html.file}"
-            style="${tool.cpd.xsl.file}" />
-    </target>
-    <target name="-post-cpd-report-html">
-        <!-- Customization hook. -->
-    </target>
-
-    <target name="cpd" depends="-init-cpd,-pre-cpd,-do-cpd,-post-cpd" description="Runs Copy-Paste-Detector (CPD) static code analyzer, from PMD."/>
-    <target name="cpd-report-html" depends="cpd,-pre-cpd-report-html,-do-cpd-report-html,-post-cpd-report-html" description="Generates a HTML report for CPD."/>
 
     <!--
             ================
-            FINDBUGS SECTION
+            SPOTBUGS SECTION
             ================
     -->
-    <target name="-init-findbugs" depends="init-tools">
+    <target name="-init-spotbugs" depends="init-tools,-get-ivy">
+        <property name="tool.spotbugs.report.xml.file" value="${build.reports.xml.dir}/spotbugs-report.xml"/>
+        <property name="tool.spotbugs.report.html.file" value="${build.reports.html.dir}/spotbugs-report.html"/>
 
-        <!-- Default property values -->
-        <property name="tool.findbugs.report.xml.file" value="${build.reports.xml.dir}/findbugs-report.xml"/>
-        <property name="tool.findbugs.report.html.file" value="${build.reports.html.dir}/findbugs-report.html"/>
-
-        <fail unless="tools.dir">Must set tools.dir</fail>
-        <fail unless="tool.findbugs.dir">Must set tool.findbugs.dir</fail>
-        <fail unless="tool.findbugs.report.xml.file">Must set tool.findbugs.report.xml.file</fail>
-        <fail unless="tool.findbugs.report.html.file">Must set tool.findbugs.report.html.file</fail>
-        <fail unless="tool.findbugs.xsl.file">Must set tool.findbugs.xsl.file</fail>
-
-        <path id="tool.findbugs.classpath">
-            <fileset dir="${tool.findbugs.dir}/lib">
-                <include name="*.jar"/>
-            </fileset>
-        </path>
+        <fail message="SpotBugs ${tool.spotbugs.version} needs Java 11 or later.">
+            <condition><not><javaversion atleast="11"/></not></condition>
+        </fail>
+        <ivy:cachepath pathid="tool.spotbugs.classpath" inline="true" organisation="com.github.spotbugs" module="spotbugs-ant" revision="${tool.spotbugs.version}" conf="default" log="download-only"/>
+        <taskdef name="spotbugs" classname="edu.umd.cs.findbugs.anttask.FindBugsTask" classpathref="tool.spotbugs.classpath"/>
     </target>
 
-    <target name="-pre-findbugs">
-        <!-- Customization hook. -->
+    <target name="spotbugs" depends="jar,-init-spotbugs" description="Looks for likely bugs in the compiled code with SpotBugs.">
+        <spotbugs classpathref="tool.spotbugs.classpath" excludeFilter="${tool.spotbugs.exclude.file}" output="xml:withMessages" outputFile="${tool.spotbugs.report.xml.file}">
+            <auxClasspath path="${javac.classpath}"/>
+            <sourcePath path="${src.dir}"/>
+            <class location="${dist.jar}"/>
+        </spotbugs>
+        <xslt in="${tool.spotbugs.report.xml.file}" out="${tool.spotbugs.report.html.file}" classpathref="tool.spotbugs.classpath">
+            <factory name="net.sf.saxon.TransformerFactoryImpl"/>
+            <style><javaresource name="default.xsl" classpathref="tool.spotbugs.classpath"/></style>
+        </xslt>
+        <echo>SpotBugs report: ${basedir}/${tool.spotbugs.report.html.file}</echo>
     </target>
-    <target name="-do-findbugs" depends="jar,-init-findbugs,-pre-findbugs">
-        <taskdef name="findbugs" classpathref="tool.findbugs.classpath" classname="edu.umd.cs.findbugs.anttask.FindBugsTask" />
-        <findbugs home="${tool.findbugs.dir}"
-              output="xml" outputFile="${tool.findbugs.report.xml.file}"
-              jvmargs="${tool.findbugs.jvmargs}">
-            <auxClasspath path="${javac.classpath}" />
-            <sourcePath path="${src.dir}" />
-            <class location="${dist.jar}" />
-        </findbugs>
-    </target>
-    <target name="-post-findbugs">
-        <!-- Customization hook. -->
-    </target>
-
-    <target name="-pre-findbugs-report-html">
-        <!-- Customization hook. -->
-    </target>
-    <target name="-do-findbugs-report-html" depends="findbugs,-pre-findbugs-report-html">
-        <xslt
-            in="${tool.findbugs.report.xml.file}"
-            out="${tool.findbugs.report.html.file}"
-            style="${tool.findbugs.xsl.file}" />
-    </target>
-    <target name="-post-findbugs-report-html">
-        <!-- Customization hook. -->
-    </target>
-
-    <target name="findbugs" depends="-init-findbugs,-pre-findbugs,-do-findbugs,-post-findbugs" description="Runs FindBugs static code analyzer."/>
-    <target name="findbugs-report-html" depends="findbugs,-pre-findbugs-report-html,-do-findbugs-report-html,-post-findbugs-report-html" description="Generates a HTML report for FindBugs."/>
 
     <!--
             ================
@@ -307,7 +173,7 @@
             ================
     -->
     <target name="-init-coverage" depends="init-tools,-get-ivy">
-        <ivy:cachepath pathid="tool.jacoco.classpath" inline="true" organisation="org.jacoco" module="org.jacoco.ant" revision="${tool.jacoco.version}" log="download-only"/>
+        <ivy:cachepath pathid="tool.jacoco.classpath" inline="true" organisation="org.jacoco" module="org.jacoco.ant" revision="${tool.jacoco.version}" conf="default" log="download-only"/>
         <taskdef uri="antlib:org.jacoco.ant" resource="org/jacoco/ant/antlib.xml" classpathref="tool.jacoco.classpath"/>
         <mkdir dir="${build.coverage.dir}"/>
         <delete file="${build.coverage.file}"/>
@@ -337,7 +203,5 @@
             META SECTION
             ============
     -->
-    <target name="all-tools" depends="jar,javadoc,test,javancss,checkstyle,pmd,cpd,findbugs,coverage"/>
-    <target name="all-tools-report-html" depends="all-tools,javancss-report-html,pmd-report-html,pmd-report-html,cpd-report-html,findbugs-report-html"/>
-    <target name="hudson" depends="clean,all-tools" description="Target used by Hudson."/>
+    <target name="all-tools" depends="checkstyle,pmd,cpd,spotbugs,coverage" description="Runs every tool."/>
 </project>

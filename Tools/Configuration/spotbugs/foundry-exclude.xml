@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The SpotBugs patterns that StyleGuide.md disagrees with. -->
+<FindBugsFilter>
+    <!-- Objects share their vectors, matrices and collections rather than
+         copying them. -->
+    <Match><Bug pattern="EI_EXPOSE_REP,EI_EXPOSE_REP2,MS_EXPOSE_REP"/></Match>
+
+    <!-- Constructors call setters, which check their arguments and can be
+         overridden. -->
+    <Match><Bug pattern="CT_CONSTRUCTOR_THROW,MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR,MC_OVERRIDABLE_METHOD_CALL_IN_CLONE"/></Match>
+
+    <!-- Objects are saved with XStream and not meant for long-term storage. -->
+    <Match><Bug pattern="SE_NO_SERIALVERSIONID,SE_BAD_FIELD,SE_TRANSIENT_FIELD_NOT_RESTORED"/></Match>
+</FindBugsFilter>
