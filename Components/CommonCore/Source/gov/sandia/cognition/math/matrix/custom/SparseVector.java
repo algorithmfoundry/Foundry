@@ -593,7 +593,11 @@ public class SparseVector
             {
                 for (int j = 0; j < numCols; ++j)
                 {
-                    row.elements.put(j, new MutableDouble(values[idx] * other.values[j]));
+                    final double value = values[idx] * other.values[j];
+                    if (value != 0.0)
+                    {
+                        row.elements.put(j, new MutableDouble(value));
+                    }
                 }
                 ++idx;
             }
@@ -621,7 +625,12 @@ public class SparseVector
             {
                 for (int j = 0; j < other.indices.length; ++j)
                 {
-                    row.elements.put(other.indices[j], new MutableDouble(values[idx] * other.values[j]));
+                    final double value = values[idx] * other.values[j];
+                    if (value != 0.0)
+                    {
+                        row.elements.put(other.indices[j],
+                            new MutableDouble(value));
+                    }
                 }
                 ++idx;
             }
@@ -679,10 +688,11 @@ public class SparseVector
         compress();
         other.compress();
         int len = dimensionality + other.dimensionality;
-        int nnz = countNonZeros() + other.countNonZeros();
+        // This includes any stored zeros, since they are copied too.
+        int numEntries = indices.length + other.indices.length;
         SparseVector result = new SparseVector(len);
-        result.values = new double[nnz];
-        result.indices = new int[nnz];
+        result.values = new double[numEntries];
+        result.indices = new int[numEntries];
         int idx = 0;
         for (int i = 0; i < indices.length; ++i)
         {
@@ -889,7 +899,8 @@ public class SparseVector
         SparseVector result = new SparseVector(maxIndex - minIndex + 1);
         for (int i = 0; i < indices.length; ++i)
         {
-            if ((indices[i] >= minIndex) && (indices[i] <= maxIndex))
+            if ((indices[i] >= minIndex) && (indices[i] <= maxIndex)
+                && (values[i] != 0.0))
             {
                 result.elements.put(indices[i] - minIndex, new MutableDouble(values[i]));
             }
