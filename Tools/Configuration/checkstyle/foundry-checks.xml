@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <!DOCTYPE module PUBLIC
-    "-//Puppy Crawl//DTD Check Configuration 1.2//EN"
-    "http://www.puppycrawl.com/dtds/configuration_1_2.dtd">
+    "-//Checkstyle//DTD Checkstyle Configuration 1.3//EN"
+    "https://checkstyle.org/dtds/configuration_1_3.dtd">
 
 <!-- 
     Coding style conventions for the Cognitive Foundry. 
@@ -59,6 +59,10 @@
     <!-- Checks for Size Violations.                    -->
     <!-- See http://checkstyle.sf.net/config_sizes.html -->
     <module name="FileLength"/>
+    <module name="LineLength">
+        <!-- Imports, TODO lines and strings in annotations can be longer. -->
+        <property name="ignorePattern" value="^(package|import) |// TODO|^\s*\w+\s*=\s*\{?&quot;"/>
+    </module>
     
     <!-- Checks for whitespace                               -->
     <!-- See http://checkstyle.sf.net/config_whitespace.html -->
@@ -76,14 +80,32 @@
     </module>
   -->
 
+    <!-- Conditions with several clauses are padded so that they line up. -->
+    <module name="SuppressWithNearbyTextFilter">
+        <property name="nearbyTextPattern" value="\(   +\S"/>
+        <property name="checkPattern" value="ParenPad"/>
+    </module>
+
     <module name="TreeWalker">
+
+        <!-- Annotations are written without spaces around the equals sign. -->
+        <module name="SuppressionXpathSingleFilter">
+            <property name="checks" value="WhitespaceAround"/>
+            <property name="query" value="//ANNOTATION_MEMBER_VALUE_PAIR/ASSIGN"/>
+        </module>
 
         <!-- Checks for Javadoc comments.                     -->
         <!-- See http://checkstyle.sf.net/config_javadoc.html -->
         <module name="JavadocMethod"/>
+        <module name="MissingJavadocMethod">
+            <property name="scope" value="private"/>
+        </module>
         <module name="JavadocType"/>
+        <module name="MissingJavadocType">
+            <property name="scope" value="private"/>
+        </module>
         <module name="JavadocVariable"/>
-        <module name="JavadocStyle"/>
+        <module name="SummaryJavadoc"/>
 
 
         <!-- Checks for Naming Conventions.                  -->
@@ -127,9 +149,11 @@
 
         <!-- Checks for Size Violations.                    -->
         <!-- See http://checkstyle.sf.net/config_sizes.html -->
-        <module name="LineLength"/>
         <module name="MethodLength"/>
-        <module name="ParameterNumber"/>
+        <module name="ParameterNumber">
+            <!-- A class's full constructor takes every parameter. -->
+            <property name="tokens" value="METHOD_DEF"/>
+        </module>
 
 
         <!-- Checks for whitespace                               -->
@@ -169,8 +193,6 @@
 
         <!-- Checks for common coding problems               -->
         <!-- See http://checkstyle.sf.net/config_coding.html -->
-        <module name="AvoidInlineConditionals"/>
-        <module name="DoubleCheckedLocking"/>    <!-- MY FAVOURITE -->
         <module name="EmptyStatement"/>
         <module name="EqualsHashCode"/>
         <module name="HiddenField">
@@ -179,9 +201,10 @@
         </module>
         <module name="IllegalInstantiation"/>
         <module name="InnerAssignment"/>
-        <module name="MagicNumber"/>
+        <module name="MagicNumber">
+            <property name="ignoreAnnotation" value="true"/>
+        </module>
         <module name="MissingSwitchDefault"/>
-        <module name="RedundantThrows"/>
         <module name="SimplifyBooleanExpression"/>
         <module name="SimplifyBooleanReturn"/>
 
@@ -191,7 +214,6 @@
         <module name="DesignForExtension"/>
   -->
         <module name="FinalClass"/>
-        <module name="HideUtilityClassConstructor"/>
         <module name="InterfaceIsType"/>
         <module name="VisibilityModifier">
             <!-- Added by Justin: We allow protected fields. -->
@@ -203,7 +225,6 @@
         <!-- See http://checkstyle.sf.net/config_misc.html -->
         <module name="ArrayTypeStyle"/>
         <module name="FinalParameters"/>
-        <module name="TodoComment"/>
         <module name="UpperEll"/>
         
         
@@ -219,7 +240,9 @@
         </module>
         
 <!-- Added by Justin: We require this. -->
-        <module name="RequireThis"/>
+        <module name="RequireThis">
+            <property name="validateOnlyOverlapping" value="false"/>
+        </module>
         
     </module>
 

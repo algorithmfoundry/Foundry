@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Runs the extra build tools on every component:
+       ant -f build-tools.xml checkstyle
+       ant -f build-tools.xml coverage
+     The tools are in Tools/Configuration/build-tools-impl.xml. -->
+<project name="Cognitive Foundry (tools)" default="coverage" basedir="." xmlns:jacoco="antlib:org.jacoco.ant">
+    <description>Extra build tools for every component.</description>
+
+    <property name="tools.config.dir" location="Tools/Configuration"/>
+    <import file="build.xml"/>
+    <import file="Tools/Configuration/build-tools-impl.xml"/>
+
+    <target name="checkstyle" description="Checks every component against the style rules.">
+        <subant target="checkstyle" antfile="build-tools.xml">
+            <dirset dir="Components" includes="*"/>
+        </subant>
+    </target>
+
+    <!-- Besides each component's own report, makes one for all of them. It
+         counts code as covered when any component's tests run it. -->
+    <target name="coverage" depends="-init-coverage" description="Runs every component's tests and reports what code they cover.">
+        <subant target="coverage" antfile="build-tools.xml">
+            <dirset dir="Components" includes="*"/>
+        </subant>
+        <jacoco:report>
+            <executiondata>
+                <fileset dir="Components" includes="*/Build/coverage/*.exec"/>
+            </executiondata>
+            <structure name="Cognitive Foundry">
+                <group name="CommonCore">
+                    <classfiles><fileset dir="Components/CommonCore/Build/classes"/></classfiles>
+                    <sourcefiles encoding="${source.encoding}"><fileset dir="Components/CommonCore/Source"/></sourcefiles>
+                </group>
+                <group name="CommonData">
+                    <classfiles><fileset dir="Components/CommonData/Build/classes"/></classfiles>
+                    <sourcefiles encoding="${source.encoding}"><fileset dir="Components/CommonData/Source"/></sourcefiles>
+                </group>
+                <group name="LearningCore">
+                    <classfiles><fileset dir="Components/LearningCore/Build/classes"/></classfiles>
+                    <sourcefiles encoding="${source.encoding}"><fileset dir="Components/LearningCore/Source"/></sourcefiles>
+                </group>
+                <group name="TextCore">
+                    <classfiles><fileset dir="Components/TextCore/Build/classes"/></classfiles>
+                    <sourcefiles encoding="${source.encoding}"><fileset dir="Components/TextCore/Source"/></sourcefiles>
+                </group>
+                <group name="GraphCore">
+                    <classfiles><fileset dir="Components/GraphCore/Build/classes"/></classfiles>
+                    <sourcefiles encoding="${source.encoding}"><fileset dir="Components/GraphCore/Source"/></sourcefiles>
+                </group>
+                <group name="FrameworkCore">
+                    <classfiles><fileset dir="Components/FrameworkCore/Build/classes"/></classfiles>
+                    <sourcefiles encoding="${source.encoding}"><fileset dir="Components/FrameworkCore/Source"/></sourcefiles>
+                </group>
+                <group name="FrameworkLearning">
+                    <classfiles><fileset dir="Components/FrameworkLearning/Build/classes"/></classfiles>
+                    <sourcefiles encoding="${source.encoding}"><fileset dir="Components/FrameworkLearning/Source"/></sourcefiles>
+                </group>
+            </structure>
+            <html destdir="${build.reports.html.dir}/coverage"/>
+            <xml destfile="${build.reports.xml.dir}/coverage.xml"/>
+        </jacoco:report>
+        <echo>Coverage report for every component: ${basedir}/${build.reports.html.dir}/coverage/index.html</echo>
+    </target>
+</project>

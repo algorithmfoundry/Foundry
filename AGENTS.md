@@ -32,7 +32,8 @@ Maven layout (`src/main/java` and so on).
 - `Components/<Name>/Test`: its tests, in the same packages as the code.
 - `Components/<Name>/Build`: build output. Never commit it.
 - `Tools/PackageAll`: builds one combined jar of everything.
-- `Tools/Configuration`: old Checkstyle and PMD settings.
+- `Tools/Configuration`: settings for Checkstyle and the other Ant build tools.
+  The PMD ones are old.
 - `Dependencies`, `ivy.xml`, `build.xml`, `nbproject`: the Ant and NetBeans
   build. `ivy.xml` lists its libraries; keep their versions the same as in
   `Dependencies/nblibraries.properties` and the `pom.xml` files. Settings all
@@ -73,7 +74,13 @@ missing or `ivy.xml` changes:
 ant jar                                          # build everything
 ant test                                         # test everything
 (cd Components/LearningCore && ant test)         # test one component
+ant -f build-tools.xml coverage                  # report test coverage
+ant -f build-tools.xml checkstyle                # check style (Java 21 or later)
 ```
+
+The last two put a report for each component in its `Build/reports/html`, and
+also work in one component's folder. The top `Build/reports/html/coverage`
+covers all of them.
 
 - Use `verify`, not `install`. `install` copies development snapshots into the
   local Maven repository, where other builds and checkouts can pick them up.

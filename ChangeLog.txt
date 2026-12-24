@@ -6,8 +6,6 @@ Changes since last release:
     * Removed historical code review annotations from types; kept the annotation definitions for compatibility.
     * Added the Graph component to the combined cognitive-foundry jar.
     * XML, CSV and stop list files are now read and written as UTF-8, matching Java 18's default, rather than the platform encoding.
-    * The Ant and NetBeans build now downloads its libraries with Ivy and works on Java 9 and later.
-    * Fixed the Ant targets that test every component and package a release.
   * Common:
     * Fixed DefaultKeyValuePair.equals for null keys and values.
     * FiniteCapacityBuffer.addFirst/addLast now return void (Java 21).
