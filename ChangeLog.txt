@@ -70,6 +70,7 @@ Changes since last release:
     * Added VectorStandardizer for normalizing features to zero mean and unit variance (#7).
     * Added unstandardize to linear and logistic regression functions (#73).
     * Fixed linear regression using the square of each example's weight.
+    * Added incremental and static versions of UnivariateLinearRegression and fixed its slope for identical inputs (#5).
     * Added an example of layering learners (#11).
     * PCA learners can now be combined with other learners.
     * StandardDistributionNormalizer can now be reversed and used to normalize outputs.
