@@ -18,6 +18,7 @@ import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.collection.ArrayUtil;
 import gov.sandia.cognition.math.MathUtil;
+import gov.sandia.cognition.math.MutableInteger;
 import gov.sandia.cognition.math.UnivariateScalarFunction;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorEntry;
@@ -28,6 +29,7 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
+import java.util.Arrays;
 
 /**
  * A generally useful vector representation that allocates a fixed-size
@@ -246,9 +248,42 @@ public class DenseVector
     }
 
     @Override
+    public void dotTimesEquals(
+        final Vector other)
+    {
+        if (other instanceof SparseVector)
+        {
+            // Multiply by the stored elements, which come in index order, and
+            // zero the ones between them, even NaN.
+            this.assertSameDimensionality(other);
+            final MutableInteger start = new MutableInteger(0);
+            other.forEachEntry((
+                final int index,
+                final double value) ->
+            {
+                Arrays.fill(this.array, start.value, index, 0.0);
+                this.array[index] *= value;
+                start.value = index + 1;
+            });
+            Arrays.fill(this.array, start.value, this.array.length, 0.0);
+        }
+        else
+        {
+            // Multiply each element by the other vector's element.
+            super.dotTimesEquals(other);
+        }
+    }
+
+    @Override
     public double euclideanDistanceSquared(
         Vector other )
     {
+        if (other instanceof SparseVector)
+        {
+            // Avoid searching the sparse vector for each element.
+            return other.euclideanDistanceSquared(this);
+        }
+
         this.assertSameDimensionality( other );
         
         double sumSquared = 0.0;

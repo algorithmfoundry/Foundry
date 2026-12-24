@@ -15,6 +15,7 @@
 package gov.sandia.cognition.math.matrix.mtj;
 
 import gov.sandia.cognition.collection.ArrayUtil;
+import gov.sandia.cognition.math.MutableDouble;
 import gov.sandia.cognition.math.matrix.SparseVectorFactory;
 import gov.sandia.cognition.math.UnivariateScalarFunction;
 import gov.sandia.cognition.math.matrix.Vector;
@@ -27,8 +28,9 @@ import java.util.Arrays;
 /**
  * A vector that stores only some of its elements, the rest being zero, and
  * relies on MTJ's SparseVector. It may also store zeros, which compact()
- * removes. It has fast traversal by skipping the elements it does not store,
- * but has slow indexing.
+ * removes. Adding a sparse vector in place stores no new zeros, but may keep
+ * ones that were already stored. It has fast traversal by skipping the
+ * elements it does not store, but has slow indexing.
  *
  * @author Kevin R. Dixon
  * @since  1.0
@@ -282,6 +284,66 @@ public class SparseVector
     }
 
     /**
+     * Creates the sum of an MTJ sparse vector and a scaled one: first +
+     * scaleFactor * second. It merges their stored elements in index order
+     * and stores only the nonzero sums.
+     *
+     * @param   first
+     *      The first vector.
+     * @param   scaleFactor
+     *      The scale factor to multiply the second vector by.
+     * @param   second
+     *      The second vector, with the same dimensionality.
+     * @param   secondStart
+     *      The position of the first stored element of the second vector to
+     *      add. The ones before it are left out.
+     * @return
+     *      A new sparse vector of the nonzero sums.
+     */
+    protected static no.uib.cipr.matrix.sparse.SparseVector createScaledSum(
+        final no.uib.cipr.matrix.sparse.SparseVector first,
+        final double scaleFactor,
+        final no.uib.cipr.matrix.sparse.SparseVector second,
+        final int secondStart)
+    {
+        final int[] firstIndices = first.getRawIndex();
+        final double[] firstValues = first.getRawData();
+        final int firstUsed = first.getUsed();
+        final int[] secondIndices = second.getRawIndex();
+        final double[] secondValues = second.getRawData();
+        final int secondUsed = second.getUsed();
+
+        // Shared indices leave zeros at the end, which wrapAndCompact removes.
+        final int capacity = firstUsed + secondUsed - secondStart;
+        final int[] indices = new int[capacity];
+        final double[] values = new double[capacity];
+        int p = 0;
+        int q = secondStart;
+        for (int r = 0; p < firstUsed || q < secondUsed; r++)
+        {
+            // A vector that has run out has no index left to be the lowest.
+            final int firstIndex =
+                p < firstUsed ? firstIndices[p] : Integer.MAX_VALUE;
+            final int secondIndex =
+                q < secondUsed ? secondIndices[q] : Integer.MAX_VALUE;
+            indices[r] = Math.min(firstIndex, secondIndex);
+            if (firstIndex <= secondIndex)
+            {
+                // The first vector stores this index.
+                values[r] = firstValues[p];
+                p++;
+            }
+            if (secondIndex <= firstIndex)
+            {
+                // The second vector stores this index, maybe as well.
+                values[r] += scaleFactor * secondValues[q];
+                q++;
+            }
+        }
+        return wrapAndCompact(first.size(), indices, values);
+    }
+
+    /**
      * Wraps index and value arrays in an MTJ sparse vector without copying
      * them, removing any zero values, which stored zeros or cancellation can
      * leave.
@@ -422,10 +484,109 @@ public class SparseVector
     }
 
     @Override
+    public void scaledPlusEquals(
+        final double scaleFactor,
+        final AbstractMTJVector other)
+    {
+        if (!(other instanceof SparseVector) || scaleFactor == 0.0)
+        {
+            // MTJ adds a dense vector, and leaves this one as it is when the
+            // scale factor is zero.
+            super.scaledPlusEquals(scaleFactor, other);
+            return;
+        }
+
+        // Add in place up to the first index this vector does not store, then
+        // merge the rest, since MTJ would shift the stored elements for each
+        // new index. Keep the same MTJ vector, because a matrix row or column
+        // can share it.
+        this.assertSameDimensionality(other);
+        final no.uib.cipr.matrix.sparse.SparseVector internal =
+            this.getInternalVector();
+        final no.uib.cipr.matrix.sparse.SparseVector otherInternal =
+            ((SparseVector) other).getInternalVector();
+        final double[] values = internal.getRawData();
+        boolean hasZero = false;
+        int from = 0;
+        for (int p = 0; p < otherInternal.getUsed(); p++)
+        {
+            final int position = ArrayUtil.gallopingSearch(
+                internal.getRawIndex(), from, internal.getUsed(),
+                otherInternal.getRawIndex()[p]);
+            if (position < 0)
+            {
+                // This vector does not store the index, so merge from here.
+                internal.set(createScaledSum(
+                    internal, scaleFactor, otherInternal, p));
+                return;
+            }
+            values[position] += scaleFactor * otherInternal.getRawData()[p];
+            hasZero |= values[position] == 0.0;
+            from = position + 1;
+        }
+        if (hasZero)
+        {
+            internal.compact();
+        }
+        // else - Every sum is nonzero, so there is nothing to remove.
+    }
+
+    @Override
+    public void dotTimesEquals(
+        final Vector other)
+    {
+        if (!(other instanceof SparseVector))
+        {
+            // Multiply each stored element by the other vector's element.
+            super.dotTimesEquals(other);
+            return;
+        }
+
+        // An element the other vector does not store gives zero, even for NaN.
+        this.assertSameDimensionality(other);
+        final no.uib.cipr.matrix.sparse.SparseVector internal =
+            this.getInternalVector();
+        final no.uib.cipr.matrix.sparse.SparseVector otherInternal =
+            ((SparseVector) other).getInternalVector();
+        final double[] values = internal.getRawData();
+        int from = 0;
+        for (int p = 0; p < internal.getUsed(); p++)
+        {
+            final int position = ArrayUtil.gallopingSearch(
+                otherInternal.getRawIndex(), from, otherInternal.getUsed(),
+                internal.getRawIndex()[p]);
+            values[p] = position >= 0
+                ? values[p] * otherInternal.getRawData()[position] : 0.0;
+            from = position >= 0 ? position : -position - 1;
+        }
+        internal.compact();
+    }
+
+    @Override
     public double euclideanDistanceSquared(
         final Vector other )
     {
-        return this.minus( other ).norm2Squared();
+        if (other instanceof DenseVector)
+        {
+            // The difference would be a new dense vector, so walk the two
+            // together instead.
+            this.assertSameDimensionality(other);
+            final double[] otherArray = ((DenseVector) other).getArray();
+            final MutableDouble result = new MutableDouble();
+            this.forEachElement((
+                final int index,
+                final double value) ->
+            {
+                final double difference = value - otherArray[index];
+                result.value += difference * difference;
+            });
+            return result.value;
+        }
+        else
+        {
+            // The difference of two sparse vectors is sparse.
+            return this.minus( other ).norm2Squared();
+        }
     }
 
     @Override
