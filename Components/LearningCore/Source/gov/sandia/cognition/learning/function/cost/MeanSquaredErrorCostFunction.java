@@ -101,6 +101,9 @@ public class MeanSquaredErrorCostFunction
             Vector input = pair.getInput();
             Vector target = pair.getOutput();
 
+            // Compute the gradient first, because evaluating a stateful
+            // function changes its state.
+            Matrix gradient = function.computeParameterGradient( input );
             Vector negativeError = function.evaluate( input );
             negativeError.minusEquals( target );
 
@@ -113,7 +116,6 @@ public class MeanSquaredErrorCostFunction
 
             denominator += weight;
 
-            Matrix gradient = function.computeParameterGradient( input );
             Vector parameterUpdate = negativeError.times( gradient );
             parameterDelta.accumulate( parameterUpdate );
         }

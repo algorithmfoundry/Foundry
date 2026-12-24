@@ -14,14 +14,18 @@
 
 package gov.sandia.cognition.learning.function.cost;
 
+import gov.sandia.cognition.learning.algorithm.gradient.GradientDescendableApproximator;
 import gov.sandia.cognition.learning.data.DatasetUtil;
 import gov.sandia.cognition.learning.function.vector.MultivariateDiscriminant;
 import gov.sandia.cognition.math.RingAccumulator;
 import gov.sandia.cognition.math.matrix.Matrix;
 import java.util.ArrayList;
+import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.data.TargetEstimatePair;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.math.matrix.VectorFactory;
+import gov.sandia.cognition.math.signals.LinearDynamicalSystem;
 import java.util.Collection;
 
 /**
@@ -146,6 +150,33 @@ public class MeanSquaredErrorCostFunctionTest
         Vector result = costFunction.computeParameterGradient( estimateFunction );
         
         assertEquals( expected, result );
+    }
+
+    /**
+     * Tests that the gradient for each example of a stateful function is taken
+     * from the same state as its error.
+     */
+    public void testComputeParameterGradientStateful()
+    {
+        final VectorFactory<?> factory = VectorFactory.getDefault();
+        final LinearDynamicalSystem function = new LinearDynamicalSystem(1, 1);
+        function.convertFromVector(factory.copyValues(0.5, 1.0));
+        final ArrayList<InputOutputPair<Vector, Vector>> data =
+            new ArrayList<InputOutputPair<Vector, Vector>>();
+        data.add(DefaultInputOutputPair.create(
+            (Vector) factory.copyValues(1.0), (Vector) factory.copyValues(0.0)));
+        data.add(DefaultInputOutputPair.create(
+            (Vector) factory.copyValues(2.0), (Vector) factory.copyValues(1.0)));
+
+        // From state 1, the errors are 1.5 and 1.75, and the gradients are the
+        // states and inputs: (1, 1) and (1.5, 2).
+        function.setState(factory.copyValues(1.0));
+        final Vector result = new MeanSquaredErrorCostFunction(data)
+            .computeParameterGradient(
+                new GradientDescendableApproximator(function));
+        assertTrue(factory.copyValues(4.125 / 2.0, 5.0 / 2.0).equals(
+            result, TOLERANCE));
+        assertEquals(factory.copyValues(2.75), function.getState());
     }
 
 }

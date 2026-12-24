@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.math.matrix;
 
+import gov.sandia.cognition.evaluator.AbstractStatefulEvaluator;
 import gov.sandia.cognition.math.DifferentiableEvaluator;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
@@ -98,5 +99,47 @@ public class NumericalDifferentiatorVectorJacobianTest
         assertEquals( sr, f.differentiate(input) );
     }
 
+    /**
+     * A stateful function that adds the sum of its input to its state.
+     */
+    public static class SumFunction
+        extends AbstractStatefulEvaluator<Vector, Double, Vector>
+    {
+
+        @Override
+        public Vector createDefaultState()
+        {
+            return VectorFactory.getDefault().createVector(1);
+        }
+
+        @Override
+        public Double evaluate(
+            final Vector input)
+        {
+            final Vector state = this.getState();
+            state.increment(0, input.sum());
+            return state.getElement(0);
+        }
+
+    }
+
+    /**
+     * Tests that a stateful function is evaluated from the same state each
+     * time, and that its state is left as it was.
+     */
+    public void testDifferentiateStateful()
+    {
+        final VectorFactory<?> factory = VectorFactory.getDefault();
+        final SumFunction function = new SumFunction();
+        final Vector state = factory.copyValues(5.0);
+        function.setState(state);
+
+        final NumericalDifferentiator.VectorJacobian instance =
+            new NumericalDifferentiator.VectorJacobian(function, 1e-5);
+        assertTrue(factory.copyValues(1.0, 1.0).equals(
+            instance.differentiate(factory.copyValues(2.0, 3.0)), TOLERANCE));
+        assertSame(state, function.getState());
+        assertEquals(factory.copyValues(5.0), state);
+    }
 
 }

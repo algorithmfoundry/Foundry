@@ -57,6 +57,7 @@ Changes since last release:
     * Fixed DynamicArrayMap entries not being equal to other Map.Entry objects.
     * NumericMap getMaxValueKey and getMinValueKey now ignore NaN values, giving null if all are NaN.
     * Fixed FiniteCapacityBuffer.remove failing on null elements.
+    * Fixed NumericalDifferentiator giving wrong derivatives for stateful functions and changing their state.
   * Learning:
     * Fixed normalized centroid creation modifying a zero first member.
     * Fixed OptimizedKMeansClusterer failing for empty clusters and in clone, and computing more distances than needed.
@@ -105,6 +106,9 @@ Changes since last release:
     * Linear, winner-take-all and maximum a posteriori categorizers now ignore NaN scores, giving null if all are NaN.
     * Exhaustive nearest neighbor searches now ignore examples whose divergence is NaN.
     * Fixed GradientDescendableApproximator changing the last parameter of its function.
+    * Fixed GradientDescendableApproximator giving wrong gradients for stateful functions and changing their state.
+    * Fixed ExtendedKalmanFilter using and leaving the wrong state in its models.
+    * Fixed the squared error cost functions computing gradients of stateful functions one state late.
   * Text:
     * Preserved small counts in logarithmic term weights.
     * Fixed ParallelLatentDirichletAllocationVectorGibbsSampler failing on counts that are not integers.

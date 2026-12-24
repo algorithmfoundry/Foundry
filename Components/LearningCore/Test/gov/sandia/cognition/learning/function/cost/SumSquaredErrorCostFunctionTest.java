@@ -14,14 +14,19 @@
 package gov.sandia.cognition.learning.function.cost;
 
 import gov.sandia.cognition.evaluator.Evaluator;
+import gov.sandia.cognition.learning.algorithm.gradient.GradientDescendableApproximator;
 import gov.sandia.cognition.learning.data.DatasetUtil;
 import gov.sandia.cognition.learning.data.DefaultWeightedTargetEstimatePair;
+import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.data.TargetEstimatePair;
 import gov.sandia.cognition.learning.function.vector.MultivariateDiscriminant;
 import gov.sandia.cognition.math.RingAccumulator;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.math.matrix.VectorFactory;
+import gov.sandia.cognition.math.signals.LinearDynamicalSystem;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedList;
 
@@ -170,6 +175,43 @@ public class SumSquaredErrorCostFunctionTest
         assertEquals( instance.evaluate( fhat ), cache.parameterCost, TOLERANCE );
         assertEquals( instance.computeParameterGradient( fhat ), cache.Jte );
         
+    }
+
+    /**
+     * Tests that the gradient for each example of a stateful function is taken
+     * from the same state as its error.
+     */
+    public void testComputeParameterGradientStateful()
+    {
+        final VectorFactory<?> factory = VectorFactory.getDefault();
+        final LinearDynamicalSystem function = new LinearDynamicalSystem(1, 1);
+        function.convertFromVector(factory.copyValues(0.5, 1.0));
+        final ArrayList<InputOutputPair<Vector, Vector>> data =
+            new ArrayList<InputOutputPair<Vector, Vector>>();
+        data.add(DefaultInputOutputPair.create(
+            (Vector) factory.copyValues(1.0), (Vector) factory.copyValues(0.0)));
+        data.add(DefaultInputOutputPair.create(
+            (Vector) factory.copyValues(2.0), (Vector) factory.copyValues(1.0)));
+
+        // From state 1, the errors are 1.5 and 1.75, and the gradients are the
+        // states and inputs: (1, 1) and (1.5, 2).
+        function.setState(factory.copyValues(1.0));
+        final Vector expected = factory.copyValues(4.125 / 4.0, 5.0 / 4.0);
+        final Vector result = new SumSquaredErrorCostFunction(data)
+            .computeParameterGradient(
+                new GradientDescendableApproximator(function));
+        assertTrue(expected.equals(result, TOLERANCE));
+        assertEquals(factory.copyValues(2.75), function.getState());
+
+        // The cache computes the same gradient.
+        function.setState(factory.copyValues(1.0));
+        final SumSquaredErrorCostFunction.Cache cache =
+            SumSquaredErrorCostFunction.Cache.compute(
+                new GradientDescendableApproximator(function), data);
+        assertTrue(expected.equals(cache.Jte, TOLERANCE));
+        assertEquals(2.5 / 4.0, cache.J.getElement(0, 0), TOLERANCE);
+        assertEquals(3.0 / 4.0, cache.J.getElement(0, 1), TOLERANCE);
+        assertEquals(factory.copyValues(2.75), function.getState());
     }
 
 }

@@ -14,7 +14,9 @@
 
 package gov.sandia.cognition.math.matrix;
 
+import gov.sandia.cognition.collection.FiniteCapacityBuffer;
 import gov.sandia.cognition.math.DifferentiableEvaluator;
+import gov.sandia.cognition.math.signals.MovingAverageFilter;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 
 /**
@@ -93,6 +95,25 @@ public class NumericalDifferentiatorDoubleJacobianTest
         double sr = NumericalDifferentiator.DoubleJacobian.differentiate(
             input, f.getInternalFunction() );
         assertEquals( sr, f.differentiate(input) );
+    }
+
+    /**
+     * Tests that a stateful function is evaluated from the same state each
+     * time, and that its state is left as it was.
+     */
+    public void testDifferentiateStateful()
+    {
+        final MovingAverageFilter function = new MovingAverageFilter(2);
+        function.evaluate(4.0);
+        final FiniteCapacityBuffer<Double> state = function.getState();
+
+        // The output is the average of the input and the previous input.
+        final NumericalDifferentiator.DoubleJacobian instance =
+            new NumericalDifferentiator.DoubleJacobian(function, 1e-5);
+        assertEquals(0.5, instance.differentiate(2.0), TOLERANCE);
+        assertSame(state, function.getState());
+        assertEquals(1, state.size());
+        assertEquals(4.0, state.getFirst());
     }
 
 }

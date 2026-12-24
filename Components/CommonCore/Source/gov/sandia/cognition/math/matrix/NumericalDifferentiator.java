@@ -17,12 +17,16 @@ package gov.sandia.cognition.math.matrix;
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.evaluator.Evaluator;
+import gov.sandia.cognition.evaluator.StatefulEvaluator;
 import gov.sandia.cognition.math.DifferentiableEvaluator;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.CloneableSerializable;
 import gov.sandia.cognition.util.ObjectUtil;
 
 /**
  * Automatically differentiates a function by the method of forward differences.
+ * Differentiating a {@link StatefulEvaluator} evaluates it from its current
+ * state each time and leaves that state as it was.
  * 
  * @param <InputType> Class of the input to the Evaluator
  * @param <OutputType> Class of the output from the Evaluator
@@ -134,6 +138,45 @@ public abstract class NumericalDifferentiator<InputType,OutputType,DerivativeTyp
     {
         return this.getInternalFunction().evaluate( input );
     }
+
+    /**
+     * Evaluates a function without changing its state. A stateful function is
+     * evaluated from a copy of its state, because evaluating it may change the
+     * state object. Copying only the state is faster than cloning the function.
+     *
+     * @param   <InputType>
+     *      The type of the input.
+     * @param   <OutputType>
+     *      The type of the output.
+     * @param   function
+     *      The function to evaluate.
+     * @param   input
+     *      The input to the function.
+     * @return
+     *      The output of the function from its current state.
+     */
+    private static <InputType, OutputType> OutputType evaluatePreservingState(
+        final Evaluator<InputType, OutputType> function,
+        final InputType input)
+    {
+        if (!(function instanceof StatefulEvaluator))
+        {
+            return function.evaluate(input);
+        }
+
+        @SuppressWarnings("unchecked")
+        final StatefulEvaluator<InputType, OutputType, CloneableSerializable> stateful =
+            (StatefulEvaluator<InputType, OutputType, CloneableSerializable>) function;
+        final CloneableSerializable state = stateful.getState();
+        try
+        {
+            return stateful.evaluate(input, ObjectUtil.cloneSafe(state));
+        }
+        finally
+        {
+            stateful.setState(state);
+        }
+    }
     
     /**
      * Numerical differentiator based on a Vector Jacobian.
@@ -207,8 +250,8 @@ public abstract class NumericalDifferentiator<InputType,OutputType,DerivativeTyp
             Evaluator<? super Double,Double> f,
             double h )
         {
-            double forig = f.evaluate( input );
-            double fdelta =  f.evaluate( input + h );
+            double forig = evaluatePreservingState( f, input );
+            double fdelta =  evaluatePreservingState( f, input + h );
             return (fdelta-forig) / h;
         }
         
@@ -294,7 +337,7 @@ public abstract class NumericalDifferentiator<InputType,OutputType,DerivativeTyp
             final double h )
         {
             final Vector x = input.convertToVector();
-            final double forig = f.evaluate( x );
+            final double forig = evaluatePreservingState( f, x );
             final Vector inputPlusDeltai = x.clone();
             
             int M = x.getDimensionality();
@@ -303,7 +346,7 @@ public abstract class NumericalDifferentiator<InputType,OutputType,DerivativeTyp
             {
                 final double xi = x.getElement( i );
                 inputPlusDeltai.setElement( i, xi+h );
-                final double fi = f.evaluate( inputPlusDeltai );
+                final double fi = evaluatePreservingState( f, inputPlusDeltai );
                 final double di = (fi - forig) / h;
                 inputPlusDeltai.setElement( i, xi );
                 
@@ -396,7 +439,7 @@ public abstract class NumericalDifferentiator<InputType,OutputType,DerivativeTyp
             final double h )
         {
             final Vector x = input.convertToVector();
-            final Vector forig = f.evaluate( x );
+            final Vector forig = evaluatePreservingState( f, x );
             final Vector inputPlusDeltaj = x.clone();
             
             final int M = forig.getDimensionality();
@@ -408,7 +451,7 @@ public abstract class NumericalDifferentiator<InputType,OutputType,DerivativeTyp
             {
                 xj = x.getElement(j);
                 inputPlusDeltaj.setElement( j, xj+h );
-                Vector fj = f.evaluate( inputPlusDeltaj );
+                Vector fj = evaluatePreservingState( f, inputPlusDeltaj );
                 for( int i = 0; i < M; i++ )
                 {
                     Jij = (fj.getElement(i) - forig.getElement(i)) / h;
