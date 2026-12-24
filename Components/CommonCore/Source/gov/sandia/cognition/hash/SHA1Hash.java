@@ -63,9 +63,16 @@ import java.util.Arrays;
 /**
  * A Java implementation of the Secure Hash Algorithm, SHA-1, as defined
  * in FIPS PUB 180-1.  This is a 160-bit (20-byte) cryptographic
- * hash function.  SHA1 is generally secure, though there are potential
- * weaknesses on the order of 2^51.  This implementation is based on the
- * implementation due to Sam Ruby, Paul Johnson, and John Wilson.
+ * hash function.  SHA-1 is no longer considered secure.  This implementation
+ * is based on the implementation due to Sam Ruby, Paul Johnson, and John
+ * Wilson.
+ * <p>
+ * Warning: This does not give the standard SHA-1 value for most input with a
+ * byte of 0x80 or above, such as non-ASCII text in UTF-8, or for input of
+ * 512 MB or more. Different input with such bytes can also get the same hash,
+ * because each one can hide up to three bytes before it. This behavior is kept
+ * in this release so that stored hashes still match. Use
+ * {@link java.security.MessageDigest} for the standard values.
  * @author krdixon
  * @since  3.4.2
  */

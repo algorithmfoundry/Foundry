@@ -20,6 +20,11 @@ import java.util.Arrays;
 
 /**
  * The SHA-2 512-bit (64-byte) hash function.
+ * <p>
+ * Warning: This does not give the standard SHA-512 value for input with a
+ * length in bytes that is 112 to 119 modulo 128, or for input of 256 MB or
+ * more. This behavior is kept in this release so that stored hashes still
+ * match. Use {@link java.security.MessageDigest} for the standard values.
  * @author Kevin R. Dixon
  * @since  3.4.2
  */
