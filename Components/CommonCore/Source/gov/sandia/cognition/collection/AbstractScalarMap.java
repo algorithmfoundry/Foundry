@@ -14,8 +14,11 @@
 package gov.sandia.cognition.collection;
 
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -289,6 +292,53 @@ public abstract class AbstractScalarMap<KeyType,NumberType extends Number>
         }
 
         return minKeys;
+    }
+
+    @Override
+    public List<KeyType> getTopValueKeys(
+        final int k)
+    {
+        // Subtracting from zero reverses the order but keeps NaN last, and
+        // makes 0.0 and -0.0 equal.
+        return this.findFirstKeys(k,
+            Comparator.comparingDouble(entry -> 0.0 - entry.getValue()));
+    }
+
+    @Override
+    public List<KeyType> getBottomValueKeys(
+        final int k)
+    {
+        // Adding to zero makes 0.0 and -0.0 equal. NaN is last.
+        return this.findFirstKeys(k,
+            Comparator.comparingDouble(entry -> 0.0 + entry.getValue()));
+    }
+
+    /**
+     * Finds the keys of the first k entries in the order of the given
+     * comparator, leaving out the ones whose value is NaN.
+     *
+     * @param   k
+     *      The maximum number of keys. Cannot be negative.
+     * @param   comparator
+     *      The comparator for the entries. Must put NaN values last.
+     * @return
+     *      A new list of the keys, in order.
+     */
+    private List<KeyType> findFirstKeys(
+        final int k,
+        final Comparator<Entry<KeyType>> comparator)
+    {
+        final List<Entry<KeyType>> entries =
+            CollectionUtil.findFirstK(this.entrySet(), k, comparator);
+        final ArrayList<KeyType> result = new ArrayList<>(entries.size());
+        for (Entry<KeyType> entry : entries)
+        {
+            if (!Double.isNaN(entry.getValue()))
+            {
+                result.add(entry.getKey());
+            }
+        }
+        return result;
     }
 
     @Override
