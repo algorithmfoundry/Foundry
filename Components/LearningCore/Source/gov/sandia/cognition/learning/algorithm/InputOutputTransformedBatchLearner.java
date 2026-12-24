@@ -64,6 +64,7 @@ import java.util.List;
  *      {@code TransformedOutputType}, or vice-versa.
  * @author  Justin Basilico
  * @since   3.3.3
+ * @see     CompositeBatchLearnerPair
  */
 public class InputOutputTransformedBatchLearner<InputType, TransformedInputType, TransformedOutputType, OutputType>
     extends AbstractBatchLearnerContainer<BatchLearner<? super Collection<? extends InputOutputPair<? extends TransformedInputType, TransformedOutputType>>, ? extends Evaluator<? super TransformedInputType, ? extends TransformedOutputType>>>

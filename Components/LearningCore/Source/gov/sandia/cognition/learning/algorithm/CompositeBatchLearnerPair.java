@@ -25,6 +25,9 @@ import java.util.Collection;
  * two evaluators together to create a composite evaluator. Thus, this class
  * can be used to layer learning algorithms.
  *
+ * To layer unsupervised learners before a supervised one, pass this as the
+ * input learner of {@link InputOutputTransformedBatchLearner}.
+ *
  * @param   <InputType>
  *      The type of the input data. It is passed to the first learning
  *      algorithm to learn the evaluator that takes this type and returns the

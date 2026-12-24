@@ -12,6 +12,17 @@ import java.util.Arrays;
 import gov.sandia.cognition.learning.algorithm.baseline.ConstantLearner;
 import gov.sandia.cognition.data.convert.vector.UniqueBooleanVectorEncoder;
 import gov.sandia.cognition.evaluator.CompositeEvaluatorPair;
+import gov.sandia.cognition.evaluator.CompositeEvaluatorTriple;
+import gov.sandia.cognition.learning.algorithm.nearest.KNearestNeighborExhaustive;
+import gov.sandia.cognition.learning.algorithm.pca.GeneralizedHebbianAlgorithm;
+import gov.sandia.cognition.learning.algorithm.pca.PrincipalComponentsAnalysis;
+import gov.sandia.cognition.learning.algorithm.pca.ThinSingularValueDecomposition;
+import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
+import gov.sandia.cognition.learning.data.InputOutputPair;
+import gov.sandia.cognition.learning.data.feature.VectorStandardizer;
+import gov.sandia.cognition.learning.function.distance.EuclideanDistanceMetric;
+import gov.sandia.cognition.math.NumberAverager;
+import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.VectorEntry;
 import gov.sandia.cognition.learning.algorithm.InputOutputTransformedBatchLearnerTest.UniqueStringEncoderLearner;
 import gov.sandia.cognition.math.matrix.Vector;
@@ -19,7 +30,9 @@ import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.statistics.DataDistribution;
 import gov.sandia.cognition.statistics.distribution.DefaultDataDistribution;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.List;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
@@ -110,6 +123,60 @@ public class CompositeBatchLearnerPairTest
 
         assertNotSame(result, instance.learn(data));
         assertNotNull(instance.learn(data));
+    }
+
+    /**
+     * Tests using a pair of feature learners as the input learner for a
+     * supervised learner.
+     */
+    @Test
+    public void testLearnLayeredFeatures()
+    {
+        final List<InputOutputPair<Vector, Double>> data = new ArrayList<>();
+        final List<Vector> inputs = new ArrayList<>();
+        for (int i = 0; i < 20; i++)
+        {
+            final Vector input = VectorFactory.getDefault().copyValues(
+                i, -1000.0 * i, 3.0 + i % 2);
+            inputs.add(input);
+            data.add(DefaultInputOutputPair.create(input, 2.0 * i));
+        }
+
+        for (final PrincipalComponentsAnalysis reducer
+            : new PrincipalComponentsAnalysis[] {
+                new ThinSingularValueDecomposition(1),
+                new GeneralizedHebbianAlgorithm(1, 0.01, 100, 0.01)})
+        {
+            final CompositeBatchLearnerPair<Vector, Vector, Vector> features =
+                CompositeBatchLearnerPair.create(
+                    new VectorStandardizer.Learner(), reducer);
+            final CompositeEvaluatorTriple<Vector, Vector, Double, Double> result =
+                InputOutputTransformedBatchLearner.createInputTransformed(
+                    features,
+                    new KNearestNeighborExhaustive.Learner<Vector, Double>(1,
+                        EuclideanDistanceMetric.INSTANCE,
+                        NumberAverager.INSTANCE)).learn(data);
+
+            // The features are the same as learning each layer by hand.
+            final VectorStandardizer standardizer =
+                new VectorStandardizer.Learner().learn(inputs);
+            final List<Vector> standardized = new ArrayList<>();
+            for (Vector input : inputs)
+            {
+                standardized.add(standardizer.evaluate(input));
+            }
+            final Evaluator<Vector, Vector> expected =
+                reducer.learn(standardized);
+            for (int i = 0; i < inputs.size(); i++)
+            {
+                final Vector reduced =
+                    result.getFirst().evaluate(inputs.get(i));
+                assertEquals(1, reduced.getDimensionality());
+                assertTrue(expected.evaluate(standardized.get(i)).equals(
+                    reduced, 1e-10));
+                assertEquals(2.0 * i, result.evaluate(inputs.get(i)), 0.0);
+            }
+        }
     }
 
     /**

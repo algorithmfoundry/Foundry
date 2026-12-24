@@ -38,6 +38,7 @@ import java.util.Collection;
  * @author  Justin Basilico
  * @author  Kevin R. Dixon
  * @since   2.1
+ * @see     InputOutputTransformedBatchLearner
  */
 public interface SupervisedBatchLearner
         <InputType, OutputType, 
