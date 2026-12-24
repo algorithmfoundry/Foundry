@@ -228,4 +228,64 @@ public class ParallelizedCostFunctionContainerTest
         
     }
 
+    /**
+     * Test of evaluate and computeParameterGradient with fewer examples than
+     * threads, of class ParallelizedCostFunctionContainer.
+     */
+    public void testFewerExamplesThanThreads()
+    {
+        int dim = 3;
+        double r = 1.0;
+        int numThreads = 4;
+
+        MultivariateDiscriminant f = new MultivariateDiscriminant(
+            MatrixFactory.getDefault().createUniformRandom( dim, dim, -r, r, RANDOM ) );
+        SumSquaredErrorCostFunction costFunction = new SumSquaredErrorCostFunction();
+        ParallelizedCostFunctionContainer instance = new ParallelizedCostFunctionContainer(
+            costFunction, ParallelUtil.createThreadPool( numThreads ) );
+
+        ArrayList<InputOutputPair<Vector, Vector>> data =
+            new ArrayList<InputOutputPair<Vector, Vector>>();
+        for( int num = 1; num <= numThreads + 1; num++ )
+        {
+            data.add( new DefaultInputOutputPair<Vector, Vector>(
+                VectorFactory.getDefault().createUniformRandom( dim, -r, r, RANDOM ),
+                VectorFactory.getDefault().createUniformRandom( dim, -r, r, RANDOM ) ) );
+            instance.setCostParameters( data );
+            costFunction.setCostParameters( data );
+
+            assertEquals( costFunction.evaluate( f ), instance.evaluate( f ), 1e-5 );
+            assertTrue( costFunction.computeParameterGradient( f ).equals(
+                instance.computeParameterGradient( f ), 1e-5 ) );
+        }
+    }
+
+    /**
+     * Test of evaluate and computeParameterGradient without any examples, of
+     * class ParallelizedCostFunctionContainer.
+     */
+    public void testNoExamples()
+    {
+        MultivariateDiscriminant f = new MultivariateDiscriminant( 1, 1 );
+        ParallelizedCostFunctionContainer instance = new ParallelizedCostFunctionContainer(
+            new SumSquaredErrorCostFunction(), ParallelUtil.createThreadPool( 4 ) );
+        instance.setCostParameters( new ArrayList<InputOutputPair<Vector, Vector>>() );
+
+        assertEquals( 0.0, instance.evaluate( f ), 0.0 );
+
+        boolean exceptionThrown = false;
+        try
+        {
+            instance.computeParameterGradient( f );
+        }
+        catch (NullPointerException e)
+        {
+            exceptionThrown = true;
+        }
+        finally
+        {
+            assertTrue( exceptionThrown );
+        }
+    }
+
 }
