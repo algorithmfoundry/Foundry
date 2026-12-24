@@ -33,9 +33,13 @@ Maven layout (`src/main/java` and so on).
 - `Components/<Name>/Build`: build output. Never commit it.
 - `Tools/PackageAll`: builds one combined jar of everything.
 - `Tools/Configuration`: old Checkstyle and PMD settings.
-- `Dependencies`, `build.xml`, `nbproject`: the older Ant and NetBeans build.
-  NetBeans regenerates the files in `nbproject` when it upgrades a project;
-  don't commit those regenerated changes, and don't edit them by hand.
+- `Dependencies`, `ivy.xml`, `build.xml`, `nbproject`: the Ant and NetBeans
+  build. `ivy.xml` lists its libraries; keep their versions the same as in
+  `Dependencies/nblibraries.properties` and the `pom.xml` files. Settings all
+  components share are in `Tools/Configuration/ant-common.xml`. NetBeans
+  regenerates the files in `nbproject` when it upgrades a project. Commit that
+  only as a deliberate upgrade of every project, in its own commit. Don't edit
+  those files by hand, except for `project.properties` when a library changes.
 
 Components, in build order, and what each depends on:
 
@@ -52,13 +56,22 @@ Components, in build order, and what each depends on:
 
 ## Building and testing
 
-Maven is the build. From the top folder:
+There are two builds, Maven and Ant. Check changes with Maven, from the top
+folder:
 
 ```bash
 mvn -B verify                                    # build and test everything
 mvn -B verify -DskipTests                        # build only
 mvn -B verify -pl Components/LearningCore -am    # one component and what it needs
 mvn -B verify -pl Components/LearningCore -am -Dtest=ProbabilityMassFunctionUtilTest -Dsurefire.failIfNoSpecifiedTests=false
+```
+
+The Ant build, which NetBeans uses, downloads its libraries when they are
+missing or `ivy.xml` changes:
+
+```bash
+ant jar                                          # build everything
+(cd Components/LearningCore && ant test)         # test one component
 ```
 
 - Use `verify`, not `install`. `install` copies development snapshots into the

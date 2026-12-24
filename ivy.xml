@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The libraries the Ant and NetBeans build uses. The build downloads them into
+     Dependencies/lib when they are missing or this file changes. Keep the
+     versions the same as in Dependencies/nblibraries.properties and the Maven
+     pom.xml files. -->
+<ivy-module version="2.0">
+    <info organisation="gov.sandia.foundry" module="foundry-ant"/>
+    <configurations defaultconfmapping="default->default">
+        <conf name="default"/>
+    </configurations>
+    <dependencies>
+        <dependency org="com.thoughtworks.xstream" name="xstream" rev="1.4.21"/>
+        <!-- MTJ's own dependencies include native libraries for every
+             platform. Only the pure Java parts are needed. -->
+        <dependency org="com.googlecode.matrix-toolkits-java" name="mtj" rev="1.0.3" transitive="false"/>
+        <dependency org="com.github.fommil.netlib" name="core" rev="1.1.2" transitive="false"/>
+        <dependency org="net.sourceforge.f2j" name="arpack_combined_all" rev="0.1" transitive="false"/>
+        <dependency org="gov.sandia.foundry" name="porter-stemmer" rev="1.4"/>
+        <dependency org="junit" name="junit" rev="4.13.1"/>
+    </dependencies>
+</ivy-module>
