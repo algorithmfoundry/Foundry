@@ -214,7 +214,9 @@ public abstract class AbstractScalarMap<KeyType,NumberType extends Number>
         {
             final KeyType key = entry.getKey();
             final double value = entry.getValue();
-            if (maxKey == null || value > maxValue)
+            // A value of NaN is ignored.
+            if (   !Double.isNaN(value)
+                && (maxKey == null || value > maxValue))
             {
                 maxKey = key;
                 maxValue = value;
@@ -259,7 +261,9 @@ public abstract class AbstractScalarMap<KeyType,NumberType extends Number>
         {
             final KeyType key = entry.getKey();
             final double value = entry.getValue();
-            if (minKey == null || value < minValue)
+            // A value of NaN is ignored.
+            if (   !Double.isNaN(value)
+                && (minKey == null || value < minValue))
             {
                 minKey = key;
                 minValue = value;

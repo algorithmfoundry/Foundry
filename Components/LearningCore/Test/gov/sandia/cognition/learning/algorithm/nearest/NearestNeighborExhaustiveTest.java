@@ -135,4 +135,30 @@ public class NearestNeighborExhaustiveTest
         assertTrue( nn.getData().containsAll(POINTS) );
     }
 
+    /**
+     * Test of evaluate method, of class NearestNeighborExhaustive, when some
+     * divergences are NaN.
+     */
+    public void testEvaluateNaN()
+    {
+        final LinkedList<InputOutputPair<? extends Vector, String>> data =
+            new LinkedList<InputOutputPair<? extends Vector, String>>();
+        data.add(new DefaultInputOutputPair<Vector, String>(
+            new Vector3(Double.NaN, 0.0, 0.0), "a"));
+        data.add(new DefaultInputOutputPair<Vector, String>(
+            new Vector3(0.0, 2.0, 0.0), "b"));
+        data.add(new DefaultInputOutputPair<Vector, String>(
+            new Vector3(0.0, 0.0, 3.0), "c"));
+
+        // The example whose divergence is NaN is ignored.
+        final NearestNeighborExhaustive<Vector, String> instance =
+            new NearestNeighborExhaustive<Vector, String>(
+                EuclideanDistanceMetric.INSTANCE, data);
+        assertEquals("b", instance.evaluate(new Vector3(0.0, 2.0, 1.0)));
+        assertEquals("c", instance.evaluate(new Vector3(0.0, 1.0, 3.0)));
+
+        // Every divergence is NaN.
+        assertNull(instance.evaluate(new Vector3(Double.NaN, 0.0, 0.0)));
+    }
+
 }

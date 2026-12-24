@@ -150,6 +150,24 @@ public class WinnerTakeAllCategorizerTest
         result = instance.findBestCategory(new Vector3(0.0, 0.0, 0.0));
         assertEquals("a", result.getValue());
         assertEquals(0.0, result.getWeight());
+
+        // Values that are NaN are ignored, wherever they are.
+        result = instance.findBestCategory(new Vector3(Double.NaN, 0.1, 0.2));
+        assertEquals("c", result.getValue());
+        assertEquals(0.2, result.getWeight());
+
+        result = instance.findBestCategory(new Vector3(0.1, Double.NaN, 0.0));
+        assertEquals("a", result.getValue());
+        assertEquals(0.1, result.getWeight());
+
+        result = instance.findBestCategory(
+            new Vector3(Double.NaN, Double.NaN, Double.NaN));
+        assertNull(result.getValue());
+
+        // Infinite values are not ignored.
+        result = instance.findBestCategory(new Vector3(
+            Double.NaN, Double.NEGATIVE_INFINITY, Double.NaN));
+        assertEquals("b", result.getValue());
     }
 
     /**

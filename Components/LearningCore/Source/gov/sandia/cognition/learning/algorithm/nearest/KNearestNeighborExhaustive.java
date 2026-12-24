@@ -115,7 +115,11 @@ public class KNearestNeighborExhaustive<InputType, OutputType>
             final double divergence = this.getDivergenceFunction().evaluate(
                 key, example.getFirst());
             
-            if (neighbors.size() < maxNumNeighbors)
+            if (Double.isNaN(divergence))
+            {
+                // It is not known how near this example is, so ignore it.
+            }
+            else if (neighbors.size() < maxNumNeighbors)
             {
                 // The queue isn't even full yet, so add the neighbor.
                 neighbors.add(new Neighbor(example.getSecond(), divergence));

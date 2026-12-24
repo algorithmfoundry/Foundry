@@ -55,6 +55,7 @@ Changes since last release:
     * Fixed IntArrayList and DoubleArrayList failing to grow from zero capacity, and shrinkToFit doing nothing.
     * DoubleArrayList equals now treats NaN as equal to itself and 0.0 as different from -0.0, matching hashCode.
     * Fixed DynamicArrayMap entries not being equal to other Map.Entry objects.
+    * NumericMap getMaxValueKey and getMinValueKey now ignore NaN values, giving null if all are NaN.
     * Fixed FiniteCapacityBuffer.remove failing on null elements.
   * Learning:
     * Fixed normalized centroid creation modifying a zero first member.
@@ -99,6 +100,8 @@ Changes since last release:
     * Fixed HolmCorrection not accepting all remaining hypotheses after the first accepted one.
     * Fixed ShafferStaticCorrection reporting an adjusted alpha of 0 after the first accepted hypothesis.
     * Fixed multi-category, polynomial, time series and random subspace learners dropping example weights.
+    * Linear, winner-take-all and maximum a posteriori categorizers now ignore NaN scores, giving null if all are NaN.
+    * Exhaustive nearest neighbor searches now ignore examples whose divergence is NaN.
   * Text:
     * Preserved small counts in logarithmic term weights.
     * Fixed ParallelLatentDirichletAllocationVectorGibbsSampler failing on counts that are not integers.

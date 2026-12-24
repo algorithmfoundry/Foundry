@@ -14,12 +14,15 @@
 
 package gov.sandia.cognition.learning.algorithm.nearest;
 
+import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.function.distance.EuclideanDistanceMetric;
 import gov.sandia.cognition.math.NumberAverager;
 import gov.sandia.cognition.util.Pair;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.math.matrix.mtj.Vector3;
 import java.util.Collection;
+import java.util.LinkedList;
 
 /**
  * Unit tests for KNearestNeighborExhaustiveTest
@@ -150,6 +153,40 @@ public class KNearestNeighborExhaustiveTest
 
         assertEquals( knn.getData().size(), result.getData().size() );
 
+    }
+
+    /**
+     * Test of evaluate method, of class KNearestNeighborExhaustive, when some
+     * divergences are NaN.
+     */
+    public void testEvaluateNaN()
+    {
+        final LinkedList<InputOutputPair<? extends Vector, Double>> data =
+            new LinkedList<InputOutputPair<? extends Vector, Double>>();
+        data.add(new DefaultInputOutputPair<Vector, Double>(
+            new Vector3(Double.NaN, 0.0, 0.0), 100.0));
+        data.add(new DefaultInputOutputPair<Vector, Double>(
+            new Vector3(9.0, 0.0, 0.0), 50.0));
+        data.add(new DefaultInputOutputPair<Vector, Double>(
+            new Vector3(1.0, 0.0, 0.0), 1.0));
+        data.add(new DefaultInputOutputPair<Vector, Double>(
+            new Vector3(2.0, 0.0, 0.0), 3.0));
+
+        // The example whose divergence is NaN is ignored.
+        final Vector input = new Vector3(0.0, 0.0, 0.0);
+        final KNearestNeighborExhaustive<Vector, Double> instance =
+            new KNearestNeighborExhaustive<Vector, Double>(1, data,
+                EuclideanDistanceMetric.INSTANCE, NumberAverager.INSTANCE);
+        assertEquals(1.0, instance.evaluate(input));
+        instance.setK(2);
+        assertEquals(2.0, instance.evaluate(input));
+
+        // It is not used even when there are fewer than k others.
+        instance.setK(4);
+        assertEquals(18.0, instance.evaluate(input));
+
+        // Every divergence is NaN.
+        assertNull(instance.evaluate(new Vector3(Double.NaN, 0.0, 0.0)));
     }
 
 }
