@@ -107,6 +107,7 @@ Changes since last release:
     * Fixed GradientDescendableApproximator changing the last parameter of its function.
     * Fixed GradientDescendableApproximator giving wrong gradients for stateful functions and changing their state.
     * Fixed ExtendedKalmanFilter using and leaving the wrong state in its models.
+    * Fixed the squared error cost functions computing gradients of stateful functions one state late.
   * Text:
     * Preserved small counts in logarithmic term weights.
     * Fixed ParallelLatentDirichletAllocationVectorGibbsSampler failing on counts that are not integers.

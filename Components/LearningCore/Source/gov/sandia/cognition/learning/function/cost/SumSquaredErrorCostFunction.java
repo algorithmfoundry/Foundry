@@ -111,6 +111,9 @@ public class SumSquaredErrorCostFunction
             Vector input = pair.getInput();
             Vector target = pair.getOutput();
 
+            // Compute the gradient first, because evaluating a stateful
+            // function changes its state.
+            Matrix gradient = function.computeParameterGradient( input );
             Vector negativeError = function.evaluate( input );
             negativeError.minusEquals( target );
 
@@ -123,7 +126,6 @@ public class SumSquaredErrorCostFunction
 
             denominator += weight;
 
-            Matrix gradient = function.computeParameterGradient( input );
             Vector parameterUpdate = negativeError.times( gradient );
             parameterDelta.accumulate( parameterUpdate );
         }
@@ -247,6 +249,11 @@ public class SumSquaredErrorCostFunction
             double parameterCost = 0.0;
             for (InputOutputPair<? extends Vector, ? extends Vector> pair : data)
             {
+                // Compute the gradient first, because evaluating a stateful
+                // function changes its state.
+                Matrix gradient =
+                    objectToOptimize.computeParameterGradient( pair.getInput() );
+
                 // Compute the negativeError to save on Vector allocations
                 // (can't use pair.getOutput because we'll alter the dataset)
                 Vector negativeError = objectToOptimize.evaluate( pair.getInput() );
@@ -262,8 +269,6 @@ public class SumSquaredErrorCostFunction
 
                 parameterCost += norm2 * weight;
 
-                Matrix gradient = 
-                    objectToOptimize.computeParameterGradient( pair.getInput() );
                 gradientAverage.accumulate( gradient );
 
                 gradientError.accumulate( negativeError.times( gradient ) );
