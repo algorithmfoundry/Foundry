@@ -62,6 +62,7 @@ Changes since last release:
     * Improved accuracy of distribution tails and log probabilities.
     * Fixed negative samples for small geometric and Yule-Simon parameters.
     * Added VectorStandardizer for normalizing features to zero mean and unit variance (#7).
+    * Fixed CompositeBatchLearnerPair.clone sharing its learners.
     * Added SoftmaxFunction.
     * Added ExponentialFunction.
     * DiscreteSamplingUtil now throws IllegalArgumentException for empty proportions or ones without a positive sum.

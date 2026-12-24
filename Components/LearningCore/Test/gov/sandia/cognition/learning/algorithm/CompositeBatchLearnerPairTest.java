@@ -64,6 +64,29 @@ public class CompositeBatchLearnerPairTest
     }
     
     /**
+     * Test of clone method, of class CompositeBatchLearnerPair.
+     */
+    @Test
+    public void testClone()
+    {
+        final CompositeBatchLearnerPair<String, Vector, Double> instance =
+            CompositeBatchLearnerPair.create(
+                new UniqueStringEncoderLearner(),
+                new MostFrequentFeatureLearner());
+        final CompositeBatchLearnerPair<String, Vector, Double> clone =
+            instance.clone();
+        assertNotSame(instance, clone);
+        assertNotNull(clone.getFirstLearner());
+        assertNotNull(clone.getSecondLearner());
+        assertNotSame(instance.getFirstLearner(), clone.getFirstLearner());
+        assertNotSame(instance.getSecondLearner(), clone.getSecondLearner());
+
+        // Empty pairs can be cloned too.
+        assertNull(new CompositeBatchLearnerPair<String, Vector, Double>()
+            .clone().getFirstLearner());
+    }
+
+    /**
      * Test of learn method, of class CompositeBatchLearnerPair.
      */
     @Test
