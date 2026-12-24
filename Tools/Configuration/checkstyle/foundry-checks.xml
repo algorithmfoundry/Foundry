@@ -94,6 +94,12 @@
             <property name="query" value="//ANNOTATION_MEMBER_VALUE_PAIR/ASSIGN"/>
         </module>
 
+        <!-- Interface methods say public. -->
+        <module name="SuppressionXpathSingleFilter">
+            <property name="checks" value="RedundantModifier"/>
+            <property name="query" value="//INTERFACE_DEF/OBJBLOCK/METHOD_DEF/MODIFIERS/LITERAL_PUBLIC"/>
+        </module>
+
         <!-- Checks for Javadoc comments.                     -->
         <!-- See http://checkstyle.sf.net/config_javadoc.html -->
         <module name="JavadocMethod"/>
@@ -203,6 +209,8 @@
         <module name="InnerAssignment"/>
         <module name="MagicNumber">
             <property name="ignoreAnnotation" value="true"/>
+            <property name="ignoreHashCodeMethod" value="true"/>
+            <property name="ignoreNumbers" value="-1, 0, 0.5, 1, 2"/>
         </module>
         <module name="MissingSwitchDefault"/>
         <module name="SimplifyBooleanExpression"/>
@@ -213,7 +221,6 @@
 <!-- Commented out by Justin: We use a different design methodology.
         <module name="DesignForExtension"/>
   -->
-        <module name="FinalClass"/>
         <module name="InterfaceIsType"/>
         <module name="VisibilityModifier">
             <!-- Added by Justin: We allow protected fields. -->
