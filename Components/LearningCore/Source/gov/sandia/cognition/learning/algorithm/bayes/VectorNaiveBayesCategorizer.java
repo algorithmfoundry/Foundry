@@ -22,7 +22,6 @@ import gov.sandia.cognition.learning.data.DefaultWeightedValueDiscriminant;
 import gov.sandia.cognition.learning.function.categorization.Categorizer;
 import gov.sandia.cognition.learning.function.categorization.DiscriminantCategorizer;
 import gov.sandia.cognition.math.LogMath;
-import gov.sandia.cognition.math.RingAccumulator;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorInputEvaluator;
 import gov.sandia.cognition.math.matrix.Vectorizable;
@@ -32,6 +31,7 @@ import gov.sandia.cognition.statistics.UnivariateProbabilityDensityFunction;
 import gov.sandia.cognition.statistics.distribution.DefaultDataDistribution;
 import gov.sandia.cognition.statistics.distribution.UnivariateGaussian;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -440,12 +440,35 @@ public class VectorNaiveBayesCategorizer<CategoryType, DistributionType extends 
         implements SupervisedBatchLearner<Vectorizable, CategoryType, VectorNaiveBayesCategorizer<CategoryType, UnivariateGaussian.PDF>>
     {
 
+        /** The default value for the default variance is {@value}. */
+        public static final double DEFAULT_DEFAULT_VARIANCE =
+            UnivariateGaussian.MaximumLikelihoodEstimator.DEFAULT_VARIANCE;
+
+        /** Amount to add to the variances to keep them from being 0.0. */
+        protected double defaultVariance;
+
         /**
-         * Creates a new {@code BatchGaussianLearner}.
+         * Creates a new {@code BatchGaussianLearner} with the default variance.
          */
         public BatchGaussianLearner()
         {
+            this(DEFAULT_DEFAULT_VARIANCE);
+        }
+
+        /**
+         * Creates a new {@code BatchGaussianLearner} with the given default
+         * variance.
+         *
+         * @param   defaultVariance
+         *      The default variance. Cannot be negative.
+         * @since   4.1.0
+         */
+        public BatchGaussianLearner(
+            final double defaultVariance)
+        {
             super();
+
+            this.setDefaultVariance(defaultVariance);
         }
 
         @Override
@@ -468,53 +491,73 @@ public class VectorNaiveBayesCategorizer<CategoryType, DistributionType extends 
                 final List<Vectorizable> examples =
                     examplesPerCategory.get(category);
 
-                // Try to compute the mean and variance for each dimension in
-                // one pass by using the sum of values and the sum of squared
-                // values.
-                final RingAccumulator<Vector> sumsAccumulator =
-                    new RingAccumulator<Vector>();
-                final RingAccumulator<Vector> sumsOfSquaresAccumulator =
-                    new RingAccumulator<Vector>();
-                for (Vectorizable input : examples)
-                {
-                    final Vector vector = input.convertToVector();
-                    sumsAccumulator.accumulate(vector);
-                    sumsOfSquaresAccumulator.accumulate(vector.dotTimes(vector));
-                }
-
-                // Transform the accumuators into vectors.
-                final Vector sums = sumsAccumulator.getSum();
-                final Vector sumsOfSquares = sumsOfSquaresAccumulator.getSum();
-
-                // Figure out the number of instances and the denominator for
-                // the variance. We check for values greater than 1 to avoid a
-                // divide-by-zero.
-                final int count = examples.size();
-                final long varianceDenominator =
-                    count > 1 ? (count - 1) : 1;
-                final List<UnivariateGaussian.PDF> conditionals =
-                    new ArrayList<UnivariateGaussian.PDF>(dimensionality);
-                
+                // Compute the mean and variance of each dimension in one pass.
+                final UnivariateGaussian.SufficientStatistic[] statistics =
+                    new UnivariateGaussian.SufficientStatistic[dimensionality];
                 for (int i = 0; i < dimensionality; i++)
                 {
-                    // Figure out the mean and variance.
-                    final double sum = sums.getElement(i);
-                    final double sumOfSquares = sumsOfSquares.getElement(i);
-                    final double mean = sum / count;
-                    final double variance = (sumOfSquares - sum * mean)
-                        / varianceDenominator;
+                    statistics[i] =
+                        new UnivariateGaussian.SufficientStatistic();
+                }
 
-                    // Create the univariate gaussian PDF.
-                    conditionals.add(
-                        new UnivariateGaussian.PDF(mean, variance));
+                for (Vectorizable input : examples)
+                {
+                    input.convertToVector().forEachEntry(
+                        (final int i, final double value) ->
+                            statistics[i].update(value));
+                }
+
+                // Create the univariate gaussian PDFs.
+                final List<UnivariateGaussian.PDF> conditionals =
+                    new ArrayList<UnivariateGaussian.PDF>(dimensionality);
+                for (UnivariateGaussian.SufficientStatistic statistic
+                    : statistics)
+                {
+                    // The elements that sparse vectors do not store are zeros.
+                    statistic.updateRepeated(0.0,
+                        examples.size() - statistic.getCount());
+                    conditionals.add(new UnivariateGaussian.PDF(
+                        statistic.getMean(),
+                        this.defaultVariance + statistic.getVariance()));
                 }
 
                 // Add the category to the priors and its conditional.
-                result.priors.increment(category, count);
+                result.priors.increment(category, examples.size());
                 result.conditionals.put(category, conditionals);
             }
 
             return result;
+        }
+
+        /**
+         * Gets the default variance, which is the amount added to the variance
+         * of each feature. If this is greater than zero, it avoids creating
+         * zero variance when a feature is constant within a category.
+         *
+         * @return
+         *      The default variance. Cannot be negative.
+         * @since   4.1.0
+         */
+        public double getDefaultVariance()
+        {
+            return this.defaultVariance;
+        }
+
+        /**
+         * Sets the default variance, which is the amount added to the variance
+         * of each feature. If this is greater than zero, it avoids creating
+         * zero variance when a feature is constant within a category.
+         *
+         * @param   defaultVariance
+         *      The default variance. Cannot be negative.
+         * @since   4.1.0
+         */
+        public void setDefaultVariance(
+            final double defaultVariance)
+        {
+            ArgumentChecker.assertIsNonNegative(
+                "defaultVariance", defaultVariance);
+            this.defaultVariance = defaultVariance;
         }
 
     }
