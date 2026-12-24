@@ -13,6 +13,9 @@
 
 package gov.sandia.cognition.util;
 
+import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.math.matrix.mtj.SparseVectorFactoryMTJ;
+import gov.sandia.cognition.math.matrix.mtj.Vector3;
 import java.util.Collections;
 import junit.framework.TestCase;
 import static org.junit.Assert.assertThrows;
@@ -315,6 +318,61 @@ public class ArgumentCheckerTest
                  assertTrue(exceptionThrown);
             }
         }
+    }
+
+    /**
+     * Test of assertIsInRangeExclusive method, of class ArgumentChecker, for
+     * vectors.
+     */
+    public void testAssertIsInRangeExclusiveVector()
+    {
+        ArgumentChecker.assertIsInRangeExclusive("x",
+            new Vector3(1.2, 2.1, 3.3), 1.1, 3.4);
+        ArgumentChecker.assertIsInRangeExclusive("x",
+            SparseVectorFactoryMTJ.INSTANCE.createVector(0), 1.1, 3.4);
+        ArgumentChecker.assertIsInRangeExclusive("x",
+            SparseVectorFactoryMTJ.INSTANCE.createVector(3), -1.0, 1.0);
+
+        final double[] badValues = {0.0, 1.1, 3.4, 10.0,
+            Double.NEGATIVE_INFINITY, Double.POSITIVE_INFINITY, Double.NaN};
+        for (final double badValue : badValues)
+        {
+            for (int i = 0; i < 3; i++)
+            {
+                final Vector vector = new Vector3(2.0, 2.0, 2.0);
+                vector.set(i, badValue);
+                final IllegalArgumentException error = assertThrows(
+                    IllegalArgumentException.class, () ->
+                    ArgumentChecker.assertIsInRangeExclusive(
+                        "x", vector, 1.1, 3.4));
+                assertTrue(error.getMessage().startsWith("x element " + i));
+                assertTrue(error.getMessage().contains("was " + badValue));
+            }
+        }
+
+        // Elements that are not stored are zero.
+        assertThrows(IllegalArgumentException.class, () ->
+            ArgumentChecker.assertIsInRangeExclusive("x",
+                SparseVectorFactoryMTJ.INSTANCE.createVector(3), 0.0, 1.0));
+        assertThrows(IllegalArgumentException.class, () ->
+            ArgumentChecker.assertIsInRangeExclusive("x",
+                (Vector) null, 0.0, 1.0));
+    }
+
+    /**
+     * Test of assertIsNotEmpty method, of class ArgumentChecker.
+     */
+    public void testAssertIsNotEmpty()
+    {
+        ArgumentChecker.assertIsNotEmpty("x", Collections.singleton(1));
+        ArgumentChecker.assertIsNotEmpty("x", Collections.singleton(null));
+        IllegalArgumentException error = assertThrows(
+            IllegalArgumentException.class, () ->
+            ArgumentChecker.assertIsNotEmpty("x", Collections.emptyList()));
+        assertEquals("x cannot be empty.", error.getMessage());
+        error = assertThrows(IllegalArgumentException.class, () ->
+            ArgumentChecker.assertIsNotEmpty("x", null));
+        assertEquals("x cannot be null.", error.getMessage());
     }
 
     /** Checks sizes independently of element types. */
