@@ -14,13 +14,20 @@
 
 package gov.sandia.cognition.learning.function.categorization;
 
-import gov.sandia.cognition.learning.algorithm.BatchLearner;
-import gov.sandia.cognition.statistics.ComputableDistribution;
+import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
+import gov.sandia.cognition.learning.data.DefaultWeightedValueDiscriminant;
+import gov.sandia.cognition.learning.data.InputOutputPair;
+import gov.sandia.cognition.math.matrix.Matrix;
+import gov.sandia.cognition.math.matrix.MatrixFactory;
+import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import gov.sandia.cognition.statistics.ProbabilityFunction;
+import gov.sandia.cognition.statistics.distribution.DefaultDataDistribution;
+import gov.sandia.cognition.statistics.distribution.MultivariateGaussian;
 import gov.sandia.cognition.statistics.distribution.UnivariateGaussian;
 import gov.sandia.cognition.util.WeightedValue;
 import java.util.ArrayList;
-import java.util.Collection;
+import java.util.Arrays;
 import junit.framework.TestCase;
 import java.util.Random;
 
@@ -191,19 +198,214 @@ public class MaximumAPosterioriCategorizerTest
 
     }
 
+    /**
+     * Tests that changing a clone doesn't change the original.
+     */
+    public void testCloneIsIndependent()
+    {
+        final MaximumAPosterioriCategorizer<Double, String> instance =
+            new MaximumAPosterioriCategorizer<Double, String>();
+        final UnivariateGaussian.PDF conditional =
+            new UnivariateGaussian.PDF(1.0, 2.0);
+        instance.addCategory("a", 1.0, conditional);
+
+        final MaximumAPosterioriCategorizer<Double, String> clone =
+            instance.clone();
+        clone.addCategory("b", 3.0, new UnivariateGaussian.PDF(5.0, 2.0));
+        assertEquals(2, clone.getCategories().size());
+        assertEquals(0.25, clone.getCategory("a").getWeight());
+        assertNotSame(conditional, clone.getCategory("a").getValue());
+
+        assertEquals(1, instance.getCategories().size());
+        assertEquals(1.0, instance.getCategory("a").getWeight());
+        assertSame(conditional, instance.getCategory("a").getValue());
+    }
+
+    /**
+     * Test of getMean method, of class MaximumAPosterioriCategorizer.
+     */
+    public void testGetMean()
+    {
+        final MaximumAPosterioriCategorizer<Double, String> instance =
+            new MaximumAPosterioriCategorizer<Double, String>();
+        assertNull(instance.getMean());
+        instance.addCategory("a", 1.0, new UnivariateGaussian.PDF(2.0, 1.0));
+        assertEquals(2.0, instance.getMean(), TOLERANCE);
+        instance.addCategory("b", 3.0, new UnivariateGaussian.PDF(-4.0, 1.0));
+        assertEquals(-2.5, instance.getMean(), TOLERANCE);
+    }
+
+    /**
+     * Test of getMean method, of class MaximumAPosterioriCategorizer, for
+     * vectors.
+     */
+    public void testGetMeanVector()
+    {
+        final MaximumAPosterioriCategorizer<Vector, String> instance =
+            new MaximumAPosterioriCategorizer<Vector, String>();
+        final Vector meanA = new Vector2(2.0, 0.0);
+        final Vector meanB = new Vector2(-4.0, 1.0);
+        final Matrix covariance =
+            MatrixFactory.getDefault().createIdentity(2, 2);
+        instance.addCategory(
+            "a", 1.0, new MultivariateGaussian.PDF(meanA, covariance));
+        instance.addCategory(
+            "b", 3.0, new MultivariateGaussian.PDF(meanB, covariance));
+        assertTrue(new Vector2(-2.5, 0.75).equals(
+            instance.getMean(), TOLERANCE));
+
+        // The means of the conditionals have to stay the same.
+        assertEquals(new Vector2(2.0, 0.0), meanA);
+        assertEquals(new Vector2(-4.0, 1.0), meanB);
+    }
+
+    /**
+     * Tests that getMean fails with a clear exception when a conditional has
+     * no mean, or one that can't be averaged.
+     */
+    public void testGetMeanUnsupported()
+    {
+        final MaximumAPosterioriCategorizer<String, String> instance =
+            new MaximumAPosterioriCategorizer<String, String>();
+        instance.addCategory("a", 1.0,
+            new DefaultDataDistribution.PMF<String>(Arrays.asList("x", "y")));
+        boolean exceptionThrown = false;
+        try
+        {
+            instance.getMean();
+        }
+        catch (UnsupportedOperationException e)
+        {
+            exceptionThrown = true;
+        }
+        finally
+        {
+            assertTrue(exceptionThrown);
+        }
+    }
+
+    /**
+     * Tests evaluating an observation that is so unlikely in every category
+     * that its probabilities all round to zero.
+     */
+    public void testEvaluateUnlikelyObservation()
+    {
+        final MaximumAPosterioriCategorizer<Double, String> instance =
+            new MaximumAPosterioriCategorizer<Double, String>();
+        instance.addCategory("A", 1.0, new UnivariateGaussian.PDF(0.0, 1.0));
+        instance.addCategory("B", 1.0, new UnivariateGaussian.PDF(200.0, 1.0));
+        assertEquals(0.0, instance.computePosterior(99.0, "A"));
+        assertEquals(0.0, instance.computePosterior(101.0, "B"));
+
+        assertEquals("A", instance.evaluate(99.0));
+        assertEquals("B", instance.evaluate(101.0));
+
+        // The discriminant is the posterior, which is still zero.
+        assertEquals(0.0, instance.evaluateWithDiscriminant(101.0).getWeight());
+    }
+
+    /**
+     * Tests that the discriminant is the posterior of the best category.
+     */
+    public void testEvaluateWithDiscriminant()
+    {
+        final MaximumAPosterioriCategorizer<Double, String> instance =
+            this.createInstance();
+        for (double input = -5.0; input <= 5.0; input += 0.5)
+        {
+            double expected = 0.0;
+            for (String category : instance.getCategories())
+            {
+                expected = Math.max(expected,
+                    instance.computePosterior(input, category));
+            }
+            final DefaultWeightedValueDiscriminant<String> result =
+                instance.evaluateWithDiscriminant(input);
+            assertEquals(expected, result.getWeight(), 1.0e-10);
+            assertEquals(expected,
+                instance.computePosterior(input, result.getValue()), 1.0e-10);
+        }
+    }
+
+    /**
+     * Test of computePosterior method, of class MaximumAPosterioriCategorizer.
+     */
+    public void testComputePosterior()
+    {
+        final MaximumAPosterioriCategorizer<Double, String> instance =
+            this.createInstance();
+        final WeightedValue<ProbabilityFunction<Double>> category =
+            instance.getCategory("A");
+        assertEquals(
+            category.getWeight() * category.getValue().evaluate(0.5),
+            instance.computePosterior(0.5, "A"), TOLERANCE);
+        assertEquals(0.0, instance.computePosterior(0.5, "Nothing there"));
+    }
+
+    /**
+     * Test of computeLogPosterior method, of class
+     * MaximumAPosterioriCategorizer.
+     */
+    public void testComputeLogPosterior()
+    {
+        final MaximumAPosterioriCategorizer<Double, String> instance =
+            this.createInstance();
+        for (String category : instance.getCategories())
+        {
+            assertEquals(Math.log(instance.computePosterior(0.5, category)),
+                instance.computeLogPosterior(0.5, category), 1.0e-10);
+        }
+        assertEquals(Double.NEGATIVE_INFINITY,
+            instance.computeLogPosterior(0.5, "Nothing there"));
+    }
+
+    /**
+     * Test of class MaximumAPosterioriCategorizer.Learner.
+     */
     public void testLearner()
     {
-        System.out.println( "Learner" );
+        MaximumAPosterioriCategorizer.Learner<Double, String> learner =
+            new MaximumAPosterioriCategorizer.Learner<Double, String>();
+        assertNull(learner.getConditionalLearner());
 
-        MaximumAPosterioriCategorizer<? extends Number,String> instance = this.createInstance();
+        final UnivariateGaussian.MaximumLikelihoodEstimator conditionalLearner =
+            new UnivariateGaussian.MaximumLikelihoodEstimator();
+        learner = new MaximumAPosterioriCategorizer.Learner<Double, String>(
+            conditionalLearner);
+        assertSame(conditionalLearner, learner.getConditionalLearner());
 
-        BatchLearner<Collection<? extends Double>, ? extends ComputableDistribution<Double>> conditionalLearner
-            = new UnivariateGaussian.MaximumLikelihoodEstimator();
+        final MaximumAPosterioriCategorizer.Learner<Double, String> clone =
+            learner.clone();
+        assertNotNull(clone.getConditionalLearner());
+        assertNotSame(conditionalLearner, clone.getConditionalLearner());
 
-        MaximumAPosterioriCategorizer.Learner<Double,String> learner =
-            new MaximumAPosterioriCategorizer.Learner<Double, String>( conditionalLearner );
+        final ArrayList<InputOutputPair<Double, String>> data =
+            new ArrayList<InputOutputPair<Double, String>>();
+        final ArrayList<Double> valuesA = new ArrayList<Double>();
+        final ArrayList<Double> valuesB = new ArrayList<Double>();
+        for (int i = 0; i < NUM_SAMPLES; i++)
+        {
+            // Make the second category three times as likely as the first.
+            final boolean isA = i % 4 == 0;
+            final double value = RANDOM.nextGaussian() + (isA ? -5.0 : 5.0);
+            data.add(DefaultInputOutputPair.create(value, isA ? "A" : "B"));
+            (isA ? valuesA : valuesB).add(value);
+        }
 
+        final MaximumAPosterioriCategorizer<Double, String> instance =
+            learner.learn(data);
+        assertEquals(2, instance.getCategories().size());
+        assertEquals(0.25, instance.getCategory("A").getWeight(), TOLERANCE);
+        assertEquals(0.75, instance.getCategory("B").getWeight(), TOLERANCE);
+        assertEquals(conditionalLearner.learn(valuesA).evaluate(-4.0),
+            instance.getCategory("A").getValue().evaluate(-4.0), TOLERANCE);
+        assertEquals(conditionalLearner.learn(valuesB).evaluate(4.0),
+            instance.getCategory("B").getValue().evaluate(4.0), TOLERANCE);
+        assertEquals("A", instance.evaluate(-5.0));
+        assertEquals("B", instance.evaluate(5.0));
 
+        // The priors move the boundary between the categories.
+        assertEquals("B", instance.evaluate(0.0));
     }
 
 }
