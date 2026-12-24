@@ -446,15 +446,18 @@ public class SparseMatrix
     public SparseMatrix cloneSparse()
     {
         final SparseMatrix result = (SparseMatrix) this.clone();
-        result.removeZeros();
+        result.compact();
         return result;
     }
 
     /**
-     * Removes any stored zeros. Upon completion this is in the compressed Yale
-     * format.
+     * Compacts the matrix, removing any stored zeros. This differs from
+     * {@link #compress()}, which only changes the format and can keep stored
+     * zeros. Upon completion this is in the compressed Yale format.
+     *
+     * @since   4.1.0
      */
-    private void removeZeros()
+    public void compact()
     {
         this.compress();
         final int count = ArrayUtil.countNonZeros(this.values);

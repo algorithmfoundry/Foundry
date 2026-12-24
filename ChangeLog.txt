@@ -27,6 +27,7 @@ Changes since last release:
     * Added ArrayUtil.countNonZeros, gallopingSearch and createRange.
     * Added Matrix.incrementDiagonal.
     * Added cloneDense and cloneSparse to Vector and Matrix.
+    * Added compact to the custom SparseVector and SparseMatrix.
     * Added VectorIntersectionIterator and VectorUtil.nextNonZeroOrNull.
     * Added VectorUtil.divideBySum and divideBySumEquals.
     * Added softmax and softmaxEquals to MathUtil for arrays and VectorUtil for vectors.

@@ -249,14 +249,18 @@ public class SparseVector
     public SparseVector cloneSparse()
     {
         final SparseVector result = this.clone();
-        result.removeZeros();
+        result.compact();
         return result;
     }
 
     /**
-     * Removes any stored zeros. Upon completion this is compressed.
+     * Compacts the vector, removing any stored zeros. This differs from
+     * {@link #compress()}, which only changes the format and can keep stored
+     * zeros. Upon completion this is compressed.
+     *
+     * @since   4.1.0
      */
-    private void removeZeros()
+    public void compact()
     {
         this.compress();
         final int count = ArrayUtil.countNonZeros(this.values);

@@ -257,6 +257,47 @@ public class SparseVectorTest
     }
 
     /**
+     * Test of compact method, of class SparseVector.
+     */
+    public void testCompact()
+    {
+        final SparseVector v = new SparseVector(new DenseVector(
+            new double[] {1.0, 0.0, 2.0, Double.NaN, 3.0}));
+        v.compress();
+        v.set(0, 0.0);
+        v.set(4, 0.0);
+        assertEquals(4, v.getEntryCount());
+
+        // Compacting again changes nothing.
+        for (int i = 0; i < 2; i++)
+        {
+            v.compact();
+            assertEquals(2, v.getEntryCount());
+            assertTrue(v.isCompressed());
+            assertEquals(5, v.getDimensionality());
+            assertEquals(0.0, v.get(0));
+            assertEquals(2.0, v.get(2));
+            assertTrue(Double.isNaN(v.get(3)));
+            assertEquals(0.0, v.get(4));
+        }
+
+        // It can still be changed.
+        v.set(1, 5.0);
+        v.compact();
+        assertEquals(3, v.getEntryCount());
+        assertEquals(5.0, v.get(1));
+
+        // Everything is removed, or there is nothing to remove.
+        v.scaleEquals(0.0);
+        v.set(3, 0.0);
+        v.compact();
+        assertEquals(0, v.getEntryCount());
+        final SparseVector empty = new SparseVector(0);
+        empty.compact();
+        assertEquals(0, empty.getEntryCount());
+    }
+
+    /**
      * Test of iterator method, of class SparseVector, when there are no
      * entries left.
      */
