@@ -23,6 +23,7 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.VectorizableVectorFunction;
+import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import java.util.Random;
 import junit.framework.TestCase;
 
@@ -115,6 +116,79 @@ public class GradientDescendableApproximatorTest extends TestCase
         {
             this.evals++;
             return super.evaluate(input);
+        }
+
+    }
+
+    /**
+     * A function that multiplies its input by its parameters. It returns its
+     * own parameter vector rather than a copy, and can fail part way through.
+     */
+    public static class SharedParametersFunction
+        extends AbstractCloneableSerializable
+        implements VectorizableVectorFunction
+    {
+
+        /** The parameters. */
+        protected Vector parameters;
+
+        /** The number of evaluations left before it fails. */
+        protected int evaluationsLeft;
+
+        /**
+         * Creates a new {@link SharedParametersFunction}.
+         *
+         * @param   parameters
+         *      The parameters.
+         * @param   evaluationsLeft
+         *      The number of evaluations before it fails.
+         */
+        public SharedParametersFunction(
+            final Vector parameters,
+            final int evaluationsLeft)
+        {
+            super();
+
+            this.parameters = parameters;
+            this.evaluationsLeft = evaluationsLeft;
+        }
+
+        @Override
+        public SharedParametersFunction clone()
+        {
+            final SharedParametersFunction clone =
+                (SharedParametersFunction) super.clone();
+            clone.parameters = this.parameters.clone();
+            return clone;
+        }
+
+        @Override
+        public Vector evaluate(
+            final Vector input)
+        {
+            if (this.evaluationsLeft <= 0)
+            {
+                throw new IllegalStateException("No evaluations left.");
+            }
+            this.evaluationsLeft--;
+            return input.dotTimes(this.parameters);
+        }
+
+        @Override
+        public Vector convertToVector()
+        {
+            return this.parameters;
+        }
+
+        @Override
+        public void convertFromVector(
+            final Vector parameters)
+        {
+            // Copy the values, so the vector stays the same object.
+            for (int i = 0; i < parameters.getDimensionality(); i++)
+            {
+                this.parameters.setElement(i, parameters.getElement(i));
+            }
         }
 
     }
@@ -258,6 +332,72 @@ public class GradientDescendableApproximatorTest extends TestCase
 
         }
 
+    }
+
+    /**
+     * Tests that computeParameterGradient leaves the parameters of the function
+     * exactly as they were.
+     */
+    public void testComputeParameterGradientRestoresParameters()
+    {
+        final Vector input = VectorFactory.getDefault().createUniformRandom(
+            NUM_INPUTS, -1.0, 1.0, random);
+        final GradientDescendableApproximator instance = this.createInstance();
+        final Vector expected = instance.convertToVector().clone();
+
+        final Matrix first = instance.computeParameterGradient(input);
+        assertEquals(expected, instance.convertToVector());
+
+        // Repeated calls don't drift.
+        for (int i = 0; i < 100; i++)
+        {
+            assertEquals(first, instance.computeParameterGradient(input));
+        }
+        assertEquals(expected, instance.convertToVector());
+    }
+
+    /**
+     * Tests that computeParameterGradient restores the parameters when the
+     * function returns its own parameter vector, and when evaluating it fails.
+     */
+    public void testComputeParameterGradientRestoresSharedParameters()
+    {
+        final VectorFactory<?> factory = VectorFactory.getDefault();
+        final Vector input = factory.copyValues(3.0, 4.0);
+        final Vector expected = factory.copyValues(1.0, 2.0);
+
+        // It takes three evaluations: one for the original parameters and one
+        // for each of the two parameters.
+        final SharedParametersFunction function =
+            new SharedParametersFunction(expected.clone(), 3);
+        final Matrix gradient =
+            GradientDescendableApproximator.computeParameterGradient(
+                function, input, DELTA_SIZE);
+        assertTrue(gradient.equals(
+            MatrixFactory.getDefault().createDiagonal(input), 1e-5));
+        assertEquals(0, function.evaluationsLeft);
+        assertEquals(expected, function.convertToVector());
+
+        // Fail at each evaluation in turn.
+        for (int evaluations = 0; evaluations < 3; evaluations++)
+        {
+            function.evaluationsLeft = evaluations;
+            boolean exceptionThrown = false;
+            try
+            {
+                GradientDescendableApproximator.computeParameterGradient(
+                    function, input, DELTA_SIZE);
+            }
+            catch (IllegalStateException e)
+            {
+                exceptionThrown = true;
+            }
+            finally
+            {
+                assertTrue(exceptionThrown);
+            }
+            assertEquals(expected, function.convertToVector());
+        }
     }
 
     /**

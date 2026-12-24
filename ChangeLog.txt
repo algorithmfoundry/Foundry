@@ -99,6 +99,7 @@ Changes since last release:
     * Fixed HolmCorrection not accepting all remaining hypotheses after the first accepted one.
     * Fixed ShafferStaticCorrection reporting an adjusted alpha of 0 after the first accepted hypothesis.
     * Fixed multi-category, polynomial, time series and random subspace learners dropping example weights.
+    * Fixed GradientDescendableApproximator changing the last parameter of its function.
   * Text:
     * Preserved small counts in logarithmic term weights.
     * Fixed ParallelLatentDirichletAllocationVectorGibbsSampler failing on counts that are not integers.
