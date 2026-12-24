@@ -30,6 +30,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.LinkedList;
+import java.util.List;
 import java.util.Random;
 import junit.framework.TestCase;
 import static org.junit.Assert.assertThrows;
@@ -168,9 +169,10 @@ public class LinearRegressionTest
         LinearDiscriminantWithBias result = regression.learn(vectorData);
         System.out.println( "Weights: " + result.convertToVector() );
 
-        // I computed this result by hand in octave
-        assertEquals(  2.4210526316, result.getWeightVector().getElement(0), EPS );
-        assertEquals( -3.3684210526, result.getBias(), EPS );
+        // The weighted means are x = 14/6 and y = 14/6, so the slope is
+        // (40 - 6 * (14/6)^2) / (36 - 6 * (14/6)^2) = 22/10.
+        assertEquals(  2.2, result.getWeightVector().getElement(0), EPS );
+        assertEquals( -2.8, result.getBias(), EPS );
         
     }    
     
@@ -472,6 +474,41 @@ public class LinearRegressionTest
             new LinearRegression.Statistic(full, shorter, full, 1));
         assertThrows(IllegalArgumentException.class, () ->
             new LinearRegression.Statistic(shorter, full, shorter, 1));
+    }
+
+    /**
+     * Tests that an example with a weight counts the same as repeating it that
+     * many times.
+     */
+    public void testWeightSameAsRepeating()
+    {
+        final List<InputOutputPair<Vector, Double>> weighted = new ArrayList<>();
+        final List<InputOutputPair<Vector, Double>> repeated = new ArrayList<>();
+        for (int i = 0; i < 20; i++)
+        {
+            final Vector input = VectorFactory.getDefault()
+                .createUniformRandom(3, -1.0, 1.0, random);
+            final Double output = random.nextGaussian();
+            final int weight = i % 5;
+            weighted.add(DefaultWeightedInputOutputPair.create(
+                input, output, (double) weight));
+            for (int j = 0; j < weight; j++)
+            {
+                repeated.add(DefaultInputOutputPair.create(input, output));
+            }
+        }
+
+        final LinearRegression instance = new LinearRegression();
+        assertTrue(instance.learn(repeated).convertToVector().equals(
+            instance.learn(weighted).convertToVector(), 1e-10));
+
+        instance.setUsePseudoInverse(false);
+        for (final double regularization : new double[] {0.0, 2.0})
+        {
+            instance.setRegularization(regularization);
+            assertTrue(instance.learn(repeated).convertToVector().equals(
+                instance.learn(weighted).convertToVector(), 1e-10));
+        }
     }
 
 }
