@@ -15,6 +15,7 @@
 package gov.sandia.cognition.math.matrix.mtj;
 
 import gov.sandia.cognition.collection.ArrayUtil;
+import gov.sandia.cognition.math.MutableDouble;
 import gov.sandia.cognition.math.matrix.SparseVectorFactory;
 import gov.sandia.cognition.math.UnivariateScalarFunction;
 import gov.sandia.cognition.math.matrix.Vector;
@@ -534,7 +535,27 @@ public class SparseVector
     public double euclideanDistanceSquared(
         final Vector other )
     {
-        return this.minus( other ).norm2Squared();
+        if (other instanceof DenseVector)
+        {
+            // The difference would be a new dense vector, so walk the two
+            // together instead.
+            this.assertSameDimensionality(other);
+            final double[] otherArray = ((DenseVector) other).getArray();
+            final MutableDouble result = new MutableDouble();
+            this.forEachElement((
+                final int index,
+                final double value) ->
+            {
+                final double difference = value - otherArray[index];
+                result.value += difference * difference;
+            });
+            return result.value;
+        }
+        else
+        {
+            // The difference of two sparse vectors is sparse.
+            return this.minus( other ).norm2Squared();
+        }
     }
 
     @Override

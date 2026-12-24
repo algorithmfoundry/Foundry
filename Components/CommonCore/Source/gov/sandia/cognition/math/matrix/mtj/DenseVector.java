@@ -249,6 +249,12 @@ public class DenseVector
     public double euclideanDistanceSquared(
         Vector other )
     {
+        if (other instanceof SparseVector)
+        {
+            // Avoid searching the sparse vector for each element.
+            return other.euclideanDistanceSquared(this);
+        }
+
         this.assertSameDimensionality( other );
         
         double sumSquared = 0.0;

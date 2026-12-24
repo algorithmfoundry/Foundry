@@ -427,11 +427,13 @@ public class SparseVectorTest extends VectorTestHarness
                 densities[this.random.nextInt(densities.length)]);
             final double scaleFactor = this.random.nextInt(5) - 2.5;
             final double[] sum = new double[dimensionality];
+            double distance = 0.0;
             for (int i = 0; i < dimensionality; i++)
             {
                 final double x = first.getElement(i);
                 final double y = second.getElement(i);
                 sum[i] = x + scaleFactor * y;
+                distance += (x - y) * (x - y);
             }
 
             // Without the zeros it already stored, the sum stores no others.
@@ -442,6 +444,50 @@ public class SparseVectorTest extends VectorTestHarness
             result = (SparseVector) first.clone();
             result.scaledPlusEquals(scaleFactor, second);
             assertTrue(new DenseVector(sum).equals(result, 0.0));
+
+            assertEuclideanDistanceSquared(distance, first, second);
+            assertEuclideanDistanceSquared(distance, first,
+                new DenseVector(second));
+        }
+    }
+
+    /**
+     * Tests the squared Euclidean distance between sparse and dense vectors.
+     * An element a sparse vector does not store is a zero.
+     */
+    public void testEuclideanDistanceSquaredMixed()
+    {
+        // These are [1, 0, 2, 0] and [3, 5, 0, -1], with a stored zero.
+        final SparseVector first = createStoring(4,
+            new int[] {0, 1, 2}, new double[] {1.0, 0.0, 2.0});
+        final SparseVector second = createStoring(4,
+            new int[] {0, 1, 3}, new double[] {3.0, 5.0, -1.0});
+        final SparseVector nan = createStoring(4,
+            new int[] {3}, new double[] {Double.NaN});
+        assertEuclideanDistanceSquared(34.0, first, second);
+        assertEuclideanDistanceSquared(34.0, first, new DenseVector(second));
+        assertEuclideanDistanceSquared(5.0, first, new DenseVector(4));
+        assertEuclideanDistanceSquared(5.0, first, new SparseVector(4));
+        assertEuclideanDistanceSquared(Double.NaN, first, nan);
+        assertEuclideanDistanceSquared(Double.NaN, first,
+            new DenseVector(nan));
+        assertEuclideanDistanceSquared(0.0,
+            new SparseVector(0), new DenseVector(0));
+
+        // The dimensionalities must match, in both orders.
+        final Vector longer = new DenseVector(5);
+        for (final Vector[] pair : new Vector[][]
+            {{first, longer}, {longer, first}})
+        {
+            try
+            {
+                pair[0].euclideanDistanceSquared(pair[1]);
+                fail("Expected DimensionalityMismatchException");
+            }
+            catch (DimensionalityMismatchException e)
+            {
+                // Good.
+            }
         }
     }
 
@@ -517,5 +563,25 @@ public class SparseVectorTest extends VectorTestHarness
         assertTrue(new DenseVector(expected).equals(actual, 0.0));
         assertEquals(ArrayUtil.countNonZeros(expected),
             actual.getEntryCount());
+    }
+
+    /**
+     * Asserts the squared Euclidean distance between two vectors, taken in
+     * both orders.
+     *
+     * @param   expected
+     *      The expected squared distance, which may be NaN.
+     * @param   first
+     *      The first vector.
+     * @param   second
+     *      The second vector.
+     */
+    protected static void assertEuclideanDistanceSquared(
+        final double expected,
+        final Vector first,
+        final Vector second)
+    {
+        assertEquals(expected, first.euclideanDistanceSquared(second), 1e-10);
+        assertEquals(expected, second.euclideanDistanceSquared(first), 1e-10);
     }
 }
