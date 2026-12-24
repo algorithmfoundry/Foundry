@@ -413,6 +413,38 @@ public class VectorInteroperabilityTest
         }
     }
 
+    /**
+     * Tests that setting elements that are not stored to zero does not store
+     * them in a sparse vector.
+     */
+    @Test
+    public void testSetZeroNotStored()
+    {
+        for (final VectorFactory<?> factory : getFactories())
+        {
+            final Vector vector = factory.copyValues(0.0, 2.0, 0.0, 0.0);
+            final int entryCount = vector.isSparse() ? 1 : 4;
+            vector.set(0, 0.0);
+            org.junit.Assert.assertEquals(
+                entryCount, vector.getEntryCount());
+
+            vector.transformEquals((double value) -> 2.0 * value);
+            org.junit.Assert.assertEquals(
+                entryCount, vector.getEntryCount());
+            vector.transformEquals((int index, double value) -> 2.0 * value);
+            org.junit.Assert.assertEquals(
+                entryCount, vector.getEntryCount());
+            assertTrue(vector.equals(
+                factory.copyValues(0.0, 8.0, 0.0, 0.0), 0.0));
+
+            // A stored element can still be set to zero, and others added.
+            vector.set(1, 0.0);
+            vector.set(3, 5.0);
+            assertTrue(vector.equals(
+                factory.copyValues(0.0, 0.0, 0.0, 5.0), 0.0));
+        }
+    }
+
     @Test
     public void testScaledPlus()
     {

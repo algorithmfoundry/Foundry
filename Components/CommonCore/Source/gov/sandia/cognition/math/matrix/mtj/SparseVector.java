@@ -111,6 +111,14 @@ public class SparseVector
     }
 
     @Override
+    public void set(
+        final int index,
+        final double value)
+    {
+        this.setElement(index, value);
+    }
+
+    @Override
     public void setElement(
         final int index,
         final double value)
