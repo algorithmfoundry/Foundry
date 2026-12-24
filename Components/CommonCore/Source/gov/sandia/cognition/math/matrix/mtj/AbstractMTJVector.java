@@ -289,6 +289,7 @@ public abstract class AbstractMTJVector
     public void dotTimesEquals(
         final Vector other)
     {
+        this.assertSameDimensionality(other);
         for (final VectorEntry entry : this)
         {
             entry.setValue( 

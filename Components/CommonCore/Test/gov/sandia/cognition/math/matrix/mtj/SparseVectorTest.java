@@ -389,6 +389,69 @@ public class SparseVectorTest extends VectorTestHarness
     }
 
     /**
+     * Tests that an element-wise product skips the elements a sparse vector
+     * does not store, even against NaN, but uses its stored zeros.
+     */
+    public void testDotTimesEqualsStoredEntries()
+    {
+        // This is [0, 4, 0, 0, 1], with a stored zero at index 2.
+        final SparseVector vector = createStoring(5,
+            new int[] {1, 2, 4}, new double[] {4.0, 0.0, 1.0});
+        final double infinity = Double.POSITIVE_INFINITY;
+
+        // A NaN and an infinity meet unstored elements, and a NaN meets the
+        // stored zero.
+        final DenseVector dense = new DenseVector(
+            Double.NaN, 2.0, Double.NaN, infinity, 5.0);
+        dense.dotTimesEquals(vector);
+        assertTrue(new DenseVector(0.0, 8.0, Double.NaN, 0.0, 5.0).equals(
+            dense, 0.0));
+
+        // The same between two sparse vectors, in both orders. The last
+        // element of the first vector meets an unstored one.
+        final SparseVector other = createStoring(5, new int[] {0, 1, 2, 3},
+            new double[] {Double.NaN, 2.0, Double.NaN, infinity});
+        SparseVector result = (SparseVector) other.clone();
+        result.dotTimesEquals(vector);
+        assertStoresOnlyNonZeros(result, 0.0, 8.0, Double.NaN, 0.0, 0.0);
+        result = (SparseVector) vector.clone();
+        result.dotTimesEquals(other);
+        assertStoresOnlyNonZeros(result, 0.0, 8.0, Double.NaN, 0.0, 0.0);
+
+        // A dense vector stores its zeros, so they are used.
+        result = (SparseVector) other.clone();
+        result.dotTimesEquals(new DenseVector(vector));
+        assertTrue(new DenseVector(Double.NaN, 8.0, Double.NaN, Double.NaN,
+            0.0).equals(result, 0.0));
+
+        // Empty vectors.
+        dense.dotTimesEquals(new SparseVector(5));
+        assertTrue(new DenseVector(5).equals(dense, 0.0));
+        result.dotTimesEquals(new SparseVector(5));
+        assertEquals(0, result.getEntryCount());
+        result.dotTimesEquals(vector);
+        assertEquals(0, result.getEntryCount());
+
+        // The dimensionalities must match.
+        for (final Vector first : new Vector[] {vector, dense})
+        {
+            for (final Vector second : new Vector[]
+                {new SparseVector(6), new DenseVector(6)})
+            {
+                try
+                {
+                    first.dotTimesEquals(second);
+                    fail("Expected DimensionalityMismatchException");
+                }
+                catch (DimensionalityMismatchException e)
+                {
+                    // Good.
+                }
+            }
+        }
+    }
+
+    /**
      * Tests that in-place operations on a row of a sparse matrix change the
      * matrix, which shares the row's storage.
      */
@@ -405,6 +468,11 @@ public class SparseVectorTest extends VectorTestHarness
             new int[] {0, 3}, new double[] {2.0, 3.0}));
         assertTrue(new DenseVector(2.0, 0.0, 5.0, 3.0).equals(
             matrix.getRow(0), 0.0));
+
+        // Multiplied, which removes two elements.
+        row.dotTimesEquals(createStoring(4,
+            new int[] {2}, new double[] {2.0}));
+        assertStoresOnlyNonZeros(matrix.getRow(0), 0.0, 0.0, 10.0, 0.0);
     }
 
     /**
@@ -427,12 +495,14 @@ public class SparseVectorTest extends VectorTestHarness
                 densities[this.random.nextInt(densities.length)]);
             final double scaleFactor = this.random.nextInt(5) - 2.5;
             final double[] sum = new double[dimensionality];
+            final double[] product = new double[dimensionality];
             double distance = 0.0;
             for (int i = 0; i < dimensionality; i++)
             {
                 final double x = first.getElement(i);
                 final double y = second.getElement(i);
                 sum[i] = x + scaleFactor * y;
+                product[i] = x * y;
                 distance += (x - y) * (x - y);
             }
 
@@ -448,6 +518,13 @@ public class SparseVectorTest extends VectorTestHarness
             assertEuclideanDistanceSquared(distance, first, second);
             assertEuclideanDistanceSquared(distance, first,
                 new DenseVector(second));
+
+            result = (SparseVector) first.clone();
+            result.dotTimesEquals(second);
+            assertStoresOnlyNonZeros(result, product);
+            final DenseVector dense = new DenseVector(first);
+            dense.dotTimesEquals(second);
+            assertTrue(new DenseVector(product).equals(dense, 0.0));
         }
     }
 

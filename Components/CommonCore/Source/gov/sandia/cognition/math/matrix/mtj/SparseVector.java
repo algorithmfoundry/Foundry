@@ -532,6 +532,37 @@ public class SparseVector
     }
 
     @Override
+    public void dotTimesEquals(
+        final Vector other)
+    {
+        if (!(other instanceof SparseVector))
+        {
+            // Multiply each stored element by the other vector's element.
+            super.dotTimesEquals(other);
+            return;
+        }
+
+        // An element the other vector does not store gives zero, even for NaN.
+        this.assertSameDimensionality(other);
+        final no.uib.cipr.matrix.sparse.SparseVector internal =
+            this.getInternalVector();
+        final no.uib.cipr.matrix.sparse.SparseVector otherInternal =
+            ((SparseVector) other).getInternalVector();
+        final double[] values = internal.getRawData();
+        int from = 0;
+        for (int p = 0; p < internal.getUsed(); p++)
+        {
+            final int position = ArrayUtil.gallopingSearch(
+                otherInternal.getRawIndex(), from, otherInternal.getUsed(),
+                internal.getRawIndex()[p]);
+            values[p] = position >= 0
+                ? values[p] * otherInternal.getRawData()[position] : 0.0;
+            from = position >= 0 ? position : -position - 1;
+        }
+        internal.compact();
+    }
+
+    @Override
     public double euclideanDistanceSquared(
         final Vector other )
     {
