@@ -208,8 +208,9 @@ Older code puts the description on the same line as the tag
   `factorCount`, `dimensionality`. If the paper's symbol helps the reader,
   mention it in the Javadoc ("The learning rate (eta in the paper)."). Short
   names are fine for loop indices and small local math where the formula is
-  right there (`x`, `y`, `d`), but never for fields, parameters or public
-  API.
+  right there (`x`, `y`, `d`), but not for fields, parameters or public API,
+  except for letters that readers already know, such as `k` for how many to
+  pick and `n` for how many there are (`KDTree.findNearest(key, k, metric)`).
 - **Generic type parameters are full words ending in `Type`**: `InputType`,
   `OutputType`, `DataType`, `ResultType`, `KeyType`. Not `T` or `E`.
 - The qualifier goes after the noun for related fields: `marginPositive` /
@@ -234,18 +235,21 @@ Older code puts the description on the same line as the tag
   acronyms.
 - Constants: `DEFAULT_<PROPERTY>` for every configurable parameter that has a
   default.
-- **Method names say what happens, and nothing it doesn't:**
-  - Don't suggest caching or hidden state unless there is some: a dot
-    product over stored entries is `intersectionDotProduct`, not
-    `storedDotProduct`, which reads as if it were cached.
-  - A method that returns a new object starts with `create`
-    (`ArrayUtil.createRange`, not `range`, which could be reusing an array).
-  - A method that returns a copy of `this` in another form starts with
-    `clone` (`cloneDense`, not `toDense`, which might not copy).
-  - Use a verb for the action (`accumulateBySorting`, `copyStoredEntries`,
-    `wrapAndCompact`).
-  - Don't repeat what the parameter types already say:
-    `timesInto(..., DenseMatrix ...)`, not `timesDenseInto`.
+- **Method names tell the caller what to expect.** Read the name where it is
+  called, without the Javadoc, and ask what someone would think it does. Look
+  at what similar methods in the library and the JDK are called. These are
+  hints from past reviews, not required prefixes:
+  - `create` says that the result is new. It helps when a caller could wonder:
+    `ArrayUtil.range` might have been reusing an array, so it became
+    `createRange`. When another word says more, use that.
+  - `clone` says that the result is a copy of `this`, perhaps in another form
+    (`cloneDense`; `toDense` might not copy).
+  - `find` suits a search or a selection, and returns what it found, even when
+    that is a new list (`KDTree.findNearest`, `CollectionUtil.findFirstK`).
+  - Watch for words that promise something else. `storedDotProduct` read as if
+    the result were cached, so it became `intersectionDotProduct`.
+  - Leave out what the call already shows, such as the parameter types:
+    `timesInto(..., DenseMatrix ...)` rather than `timesDenseInto`.
 - **`getInternal*` returns the object's own internals, uncopied**, like
   `getInternalMatrix()`. An accessor that builds something new, even an array
   of shared parts, is not `getInternal*` API: keep it `protected` and say in
@@ -672,8 +676,7 @@ review and keeps `git blame` useful.
 - [ ] Setters validate with `ArgumentChecker`; constraints in the `@param`
       text, no `@throws` for argument checks
 - [ ] No boolean parameters that switch behavior and no hidden tuning
-      constants; method names say what happens (`create*` for new objects,
-      nothing that sounds cached)
+      constants; method names tell the caller what to expect
 - [ ] `clone()` resets run state and deep-copies owned mutable objects
 - [ ] Injected `Random` and `VectorFactory`; scratch memory bounded by the
       input

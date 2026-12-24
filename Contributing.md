@@ -80,7 +80,7 @@ else
 - Don’t put multiple variable declarations on the same line.
 - Capitalize acronyms where it makes sense. For example: `getXML()` not `getXml()`.
 - Organize imports alphabetically. Avoid wildcard imports.
-- Method names say what happens and nothing more. A method that returns a new object starts with `create` (`ArrayUtil.createRange`). Don't use names that suggest caching or hidden state unless there is some. Use verbs for actions, and don't repeat what the parameter types already say (`timesInto(DenseMatrix)`, not `timesDenseInto`).
+- Method names tell the caller what to expect. Pick what reads best where the method is called, in words that the library and the JDK already use for similar things. No prefix is required: `create`, for example, helps when a caller could wonder whether the result is new (`ArrayUtil.createRange`), but a search reads better as `find`.
 - `getInternal*` methods return an object's own internals, uncopied. A method that builds something new is not `getInternal*`.
 - Name a method's return variable `result`.
 - A method that works like a binary operator names its argument `other` (`plus`, `dotProduct`).
