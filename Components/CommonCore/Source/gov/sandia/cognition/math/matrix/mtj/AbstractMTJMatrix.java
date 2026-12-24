@@ -133,7 +133,7 @@ public abstract class AbstractMTJMatrix
         final int columnIndex,
         final double value)
     {
-        this.internalMatrix.set(rowIndex, columnIndex, value);
+        this.setElement(rowIndex, columnIndex, value);
     }
 
     public double getElement(

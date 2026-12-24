@@ -11,8 +11,10 @@ package gov.sandia.cognition.math.matrix;
 import gov.sandia.cognition.collection.CollectionUtil;
 import static gov.sandia.cognition.math.matrix.MatrixInteroperabilityTest.assertEquals;
 import gov.sandia.cognition.math.matrix.mtj.DenseMatrixFactoryMTJ;
+import gov.sandia.cognition.math.matrix.mtj.DiagonalMatrixFactoryMTJ;
 import gov.sandia.cognition.math.matrix.mtj.SparseMatrixFactoryMTJ;
 import gov.sandia.cognition.math.matrix.custom.CustomDenseMatrixFactory;
+import gov.sandia.cognition.math.matrix.custom.CustomDiagonalMatrixFactory;
 import gov.sandia.cognition.math.matrix.custom.CustomSparseMatrixFactory;
 import java.util.ArrayList;
 import java.util.LinkedList;
@@ -519,6 +521,43 @@ public class MatrixInteroperabilityTest
         }
     }
     
+    /**
+     * Tests that setting elements that are not stored to zero does not store
+     * them in a sparse or diagonal matrix.
+     */
+    @Test
+    public void testSetZeroNotStored()
+    {
+        final List<Matrix> matrices = new ArrayList<>();
+        for (final MatrixFactory<?> factory : this.factories)
+        {
+            matrices.add(factory.createMatrix(3, 3));
+        }
+        matrices.add(SparseMatrixFactoryMTJ.INSTANCE.createWrapper(
+            new no.uib.cipr.matrix.sparse.FlexCompRowMatrix(3, 3)));
+        matrices.add(SparseMatrixFactoryMTJ.INSTANCE.createWrapper(
+            new no.uib.cipr.matrix.sparse.FlexCompColMatrix(3, 3)));
+        matrices.add(new DiagonalMatrixFactoryMTJ().createMatrix(3, 3));
+        matrices.add(new CustomDiagonalMatrixFactory().createMatrix(3, 3));
+
+        for (final Matrix matrix : matrices)
+        {
+            matrix.set(1, 1, 2.0);
+            final int entryCount = matrix.getEntryCount();
+            matrix.set(0, 1, 0.0);
+            matrix.set(2, 2, 0.0);
+            TestCase.assertEquals(entryCount, matrix.getEntryCount());
+            TestCase.assertEquals(0.0, matrix.get(0, 1));
+            TestCase.assertEquals(2.0, matrix.get(1, 1));
+
+            // A stored element can still be changed and set to zero.
+            matrix.set(1, 1, 3.0);
+            TestCase.assertEquals(3.0, matrix.get(1, 1));
+            matrix.set(1, 1, 0.0);
+            assertTrue(matrix.isZero());
+        }
+    }
+
     public static void assertEquals(
         final Matrix expected,
         final Matrix actual,

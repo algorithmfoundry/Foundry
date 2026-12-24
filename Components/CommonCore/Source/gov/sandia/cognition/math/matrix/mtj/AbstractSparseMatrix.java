@@ -331,16 +331,11 @@ public abstract class AbstractSparseMatrix
         int columnIndex,
         double value )
     {
-        // Only set a value in a SparseVector if it's different than what's
-        // in there already!
-        // (This is to prevent us from adding zeros into the SparseVector
-        // unnecessarily)
-        double existing = this.getElement( rowIndex, columnIndex );
-        if (existing != value)
+        // Do not store a zero for an element that is not already stored.
+        if (value != 0.0 || this.getElement( rowIndex, columnIndex ) != 0.0)
         {
             super.setElement( rowIndex, columnIndex, value );
         }
-
     }
 
     /**
