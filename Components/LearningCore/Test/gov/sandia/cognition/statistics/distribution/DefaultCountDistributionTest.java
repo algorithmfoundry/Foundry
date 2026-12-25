@@ -413,6 +413,43 @@ public class DefaultCountDistributionTest
     }
 
     /**
+     * Tests that a count or total that is too large for a long is an error
+     * that leaves the distribution as it was.
+     */
+    @Test
+    public void testOverflow()
+    {
+        final DefaultCountDistribution<String> instance =
+            new DefaultCountDistribution<>();
+        instance.set("a", Long.MAX_VALUE - 1);
+        assertEquals(Long.MAX_VALUE, instance.increment("a"));
+
+        // The count is too large.
+        assertThrows(ArithmeticException.class,
+            () -> instance.increment("a"));
+        // The counts fit, but the total is too large.
+        assertThrows(ArithmeticException.class,
+            () -> instance.increment("b"));
+        assertThrows(ArithmeticException.class,
+            () -> instance.set("b", 1));
+        assertEquals(1, instance.getDomainSize());
+        assertEquals(Long.MAX_VALUE, instance.get("a"));
+        assertEquals(Long.MAX_VALUE, instance.getTotal());
+
+        // Replacing or lowering a large count still works.
+        instance.set("a", Long.MAX_VALUE);
+        assertEquals(Long.MAX_VALUE, instance.getTotal());
+        instance.set("a", Long.MAX_VALUE - 2);
+        instance.set("b", 1);
+        assertThrows(ArithmeticException.class,
+            () -> instance.set("b", 3));
+        assertEquals(1, instance.get("b"));
+        assertEquals(Long.MAX_VALUE - 1, instance.getTotal());
+        assertEquals(0, instance.increment("a", Long.MIN_VALUE));
+        assertEquals(1, instance.getTotal());
+    }
+
+    /**
      * Tests remove.
      */
     @Test
