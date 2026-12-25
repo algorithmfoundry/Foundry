@@ -61,6 +61,7 @@ Changes since last release:
     * NumericMap getMaxValueKey and getMinValueKey now ignore NaN values, giving null if all are NaN.
     * Fixed FiniteCapacityBuffer.remove failing on null elements.
     * Fixed NumericalDifferentiator giving wrong derivatives for stateful functions and changing their state.
+    * Added ReadOnlyMapView, a read-only view of a map that converts its values.
   * Learning:
     * Fixed normalized centroid creation modifying a zero first member.
     * Fixed OptimizedKMeansClusterer failing for empty clusters and in clone, and computing more distances than needed.
@@ -96,6 +97,9 @@ Changes since last release:
     * DiscreteSamplingUtil now throws IllegalArgumentException for empty proportions or ones without a positive sum.
     * Fixed ProbabilityMassFunctionUtil.sampleSingle ignoring all but the first weight (#87).
     * Fixed data distributions sampling keys with a value of zero, or null because of rounding.
+    * DefaultDataDistribution.asMap and keySet are now read-only, and asMap returns copies of the values.
+    * Setting the value of a DefaultDataDistribution entry now updates the total.
+    * Added DefaultDataDistribution.remove.
     * Fixed Burrows and cosine delta categorizers changing when their learner is used again.
     * Fixed linear regression statistics accepting mismatched sample counts.
     * Fixed the mixture model EM learners ignoring points far from every initial cluster.
