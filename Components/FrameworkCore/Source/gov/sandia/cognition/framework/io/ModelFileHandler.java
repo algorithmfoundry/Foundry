@@ -21,8 +21,14 @@ import gov.sandia.cognition.io.CSVParseException;
 import gov.sandia.cognition.io.FileUtil;
 import gov.sandia.cognition.io.ObjectSerializationHandler;
 import gov.sandia.cognition.io.XStreamSerializationHandler;
+import java.io.BufferedInputStream;
+import java.io.BufferedReader;
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 
 /**
  * The <code>ModelFileHandler</code> class is an entry point for reading files
@@ -81,28 +87,7 @@ public class ModelFileHandler
         throws IOException
     {
         // Use the extension as a best guess.
-        String extension = FileUtil.getExtension(file);
-        
-        if ( extension == null )
-        {
-            return readModelXMLSerialized(file);
-        }
-        else if ( extension.equalsIgnoreCase(XML_SERIALIZED_EXTENSION) )
-        {
-            return readModelXMLSerialized(file);
-        }
-        else if ( extension.equalsIgnoreCase(BINARY_SERIALIZED_EXTENSION) )
-        {
-            return readModelBinarySerialized(file);
-        }
-        else if ( extension.equalsIgnoreCase(CSV_EXTENSION) )
-        {
-            return readModelCSV(file);
-        }
-        else
-        {
-            return readModelXMLSerialized(file);
-        }
+        return castOrCreateModel(read(file, FileUtil.getExtension(file)));
     }
     
     /**
@@ -152,8 +137,7 @@ public class ModelFileHandler
         File file)
         throws IOException
     {
-        Object o = XStreamSerializationHandler.readFromFile(file);
-        return castOrCreateModel(o);
+        return castOrCreateModel(read(file, XML_SERIALIZED_EXTENSION));
     }
     
     /**
@@ -169,15 +153,7 @@ public class ModelFileHandler
         File file)
         throws IOException
     {
-        try
-        {
-            Object o = ObjectSerializationHandler.readFromFile(file);
-            return castOrCreateModel(o);
-        }
-        catch ( ClassNotFoundException ex )
-        {
-            throw new IOException(ex.getMessage());
-        }
+        return castOrCreateModel(read(file, BINARY_SERIALIZED_EXTENSION));
     }
     
     /**
@@ -193,25 +169,7 @@ public class ModelFileHandler
         File file)
         throws IOException
     {
-        try
-        {
-            CognitiveModelFactory factory =
-                CSVDefaultCognitiveModelLiteHandler.parseCSVToModelFactory(
-                    file.getAbsolutePath(), false);
-
-            if ( factory == null )
-            {
-                return null;
-            }
-            else
-            {
-                return factory.createModel();
-            }
-        }
-        catch ( CSVParseException ex )
-        {
-            throw new IOException(ex.getMessage());
-        }
+        return castOrCreateModel(read(file, CSV_EXTENSION));
     }
     
     /**
@@ -241,28 +199,8 @@ public class ModelFileHandler
         File file)
         throws IOException
     {
-        String extension = FileUtil.getExtension(file);
-        
-        if ( extension == null )
-        {
-            return readModelFactoryXMLSerialized(file);
-        }
-        else if ( extension.equalsIgnoreCase(XML_SERIALIZED_EXTENSION) )
-        {
-            return readModelFactoryXMLSerialized(file);
-        }
-        else if ( extension.equalsIgnoreCase(BINARY_SERIALIZED_EXTENSION) )
-        {
-            return readModelFactoryBinarySerialized(file);
-        }
-        else if ( extension.equalsIgnoreCase(CSV_EXTENSION) )
-        {
-            return readModelFactoryCSV(file);
-        }
-        else
-        {
-            return readModelFactoryXMLSerialized(file);
-        }
+        // Use the extension as a best guess.
+        return castFactory(read(file, FileUtil.getExtension(file)));
     }
     
     /**
@@ -279,8 +217,7 @@ public class ModelFileHandler
         File file)
         throws IOException
     {
-        return (CognitiveModelFactory)
-            XStreamSerializationHandler.readFromFile(file);
+        return castFactory(read(file, XML_SERIALIZED_EXTENSION));
     }
     
     /**
@@ -297,15 +234,7 @@ public class ModelFileHandler
         File file)
         throws IOException
     {
-        try
-        {
-            return (CognitiveModelFactory)
-                ObjectSerializationHandler.readFromFile(file);
-        }
-        catch ( ClassNotFoundException ex )
-        {
-            throw new IOException(ex.getMessage());
-        }
+        return castFactory(read(file, BINARY_SERIALIZED_EXTENSION));
     }
     
     /**
@@ -322,14 +251,86 @@ public class ModelFileHandler
         File file)
         throws IOException
     {
+        return castFactory(read(file, CSV_EXTENSION));
+    }
+
+    /**
+     * Casts the given object to a CognitiveModelFactory.
+     *
+     * @param  o The object to cast.
+     * @return The object as a CognitiveModelFactory, or null if it is null.
+     * @throws IOException If the object is not a CognitiveModelFactory.
+     */
+    static CognitiveModelFactory castFactory(
+        final Object o)
+        throws IOException
+    {
+        if ( o != null && !(o instanceof CognitiveModelFactory) )
+        {
+            throw new IOException(
+                "Not a CognitiveModelFactory object: "
+                + o.getClass().getName());
+        }
+        return (CognitiveModelFactory) o;
+    }
+
+    /**
+     * Reads the object in the given file.
+     *
+     * @param  file The file.
+     * @param  extension The extension for the format to read it as.
+     * @return The object read from the file.
+     * @throws IOException If there is an error reading the file.
+     */
+    private static Object read(
+        final File file,
+        final String extension)
+        throws IOException
+    {
+        try ( InputStream stream = new FileInputStream(file) )
+        {
+            return read(stream, extension);
+        }
+    }
+
+    /**
+     * Reads the object in the given stream.
+     *
+     * @param  stream The stream.
+     * @param  extension The extension for the format to read it as, ignoring
+     *         case. It is read as XML if this is null or unknown.
+     * @return The object read from the stream. For CSV it is a
+     *         CognitiveModelFactory.
+     * @throws IOException If there is an error reading the stream.
+     */
+    static Object read(
+        final InputStream stream,
+        final String extension)
+        throws IOException
+    {
         try
         {
-            return CSVDefaultCognitiveModelLiteHandler.parseCSVToModelFactory(
-                file.getAbsolutePath(), false);
+            if ( BINARY_SERIALIZED_EXTENSION.equalsIgnoreCase(extension) )
+            {
+                return ObjectSerializationHandler.readFromStream(
+                    new BufferedInputStream(stream));
+            }
+            else if ( CSV_EXTENSION.equalsIgnoreCase(extension) )
+            {
+                return CSVDefaultCognitiveModelLiteHandler
+                    .parseCSVToModelFactory(new BufferedReader(
+                        new InputStreamReader(stream, StandardCharsets.UTF_8)),
+                        false);
+            }
+            else
+            {
+                return XStreamSerializationHandler.read(
+                    new BufferedInputStream(stream));
+            }
         }
-        catch ( CSVParseException ex )
+        catch ( ClassNotFoundException | CSVParseException e )
         {
-            throw new IOException(ex.getMessage());
+            throw new IOException(e.getMessage(), e);
         }
     }
 }
