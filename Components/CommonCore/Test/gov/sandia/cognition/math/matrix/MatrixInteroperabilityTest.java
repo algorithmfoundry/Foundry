@@ -141,6 +141,37 @@ public class MatrixInteroperabilityTest
     }
 
     /**
+     * Tests adding and subtracting different types of diagonal matrices, which
+     * can only change on the diagonal.
+     */
+    @Test
+    public void testPlusAndMinusEqualsDiagonal()
+    {
+        final List<? extends MatrixFactory<?>> diagonalFactories =
+            Arrays.asList(new DiagonalMatrixFactoryMTJ(),
+                new CustomDiagonalMatrixFactory());
+        for (final MatrixFactory<?> f : diagonalFactories)
+        {
+            for (final MatrixFactory<?> g : diagonalFactories)
+            {
+                final Matrix a = f.createIdentity(3, 3);
+                final Matrix b = g.createMatrix(3, 3);
+                b.setElement(0, 0, 2.0);
+                b.setElement(2, 2, -4.0);
+
+                a.plusEquals(b);
+                assertEquals(new CustomDenseMatrixFactory().copyArray(
+                    new double[][] {{3, 0, 0}, {0, 1, 0}, {0, 0, -3}}), a, 0.0);
+                a.minusEquals(b);
+                assertEquals(f.createIdentity(3, 3), a, 0.0);
+                a.scaledPlusEquals(0.5, b);
+                assertEquals(new CustomDenseMatrixFactory().copyArray(
+                    new double[][] {{2, 0, 0}, {0, 1, 0}, {0, 0, -1}}), a, 0.0);
+            }
+        }
+    }
+
+    /**
      * Checks the results of cloneDense and cloneSparse on a matrix.
      *
      * @param   matrix

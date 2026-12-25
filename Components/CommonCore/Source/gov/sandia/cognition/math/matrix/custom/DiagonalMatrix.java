@@ -15,10 +15,13 @@ package gov.sandia.cognition.math.matrix.custom;
 
 import gov.sandia.cognition.math.ComplexNumber;
 import gov.sandia.cognition.math.matrix.Matrix;
+import gov.sandia.cognition.math.matrix.MatrixEntry;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.Arrays;
+import java.util.Iterator;
+import java.util.NoSuchElementException;
 
 /**
  * Diagonal matrices are a special case, but a rather common one with very quick
@@ -945,5 +948,68 @@ public class DiagonalMatrix
     {
         return this.diagonal.length;
     }
-    
+
+    /**
+     * {@inheritDoc}
+     *
+     * This visits only the entries on the diagonal, including any zeros.
+     *
+     * @return {@inheritDoc}
+     */
+    @Override
+    public Iterator<MatrixEntry> iterator()
+    {
+        return new DiagonalIterator();
+    }
+
+    /**
+     * Iterates over the entries on the diagonal, from the top left.
+     */
+    private class DiagonalIterator
+        implements Iterator<MatrixEntry>
+    {
+
+        /** The row and column index of the next entry. */
+        private int index;
+
+        /**
+         * Creates a new iterator at the start of the diagonal.
+         */
+        private DiagonalIterator()
+        {
+            super();
+
+            this.index = 0;
+        }
+
+        @Override
+        public boolean hasNext()
+        {
+            return this.index < diagonal.length;
+        }
+
+        @Override
+        public MatrixEntry next()
+        {
+            if (!this.hasNext())
+            {
+                throw new NoSuchElementException(
+                    "There are no entries left on the diagonal.");
+            }
+
+            final MatrixEntry result = new BaseMatrixEntry(
+                DiagonalMatrix.this, this.index, this.index);
+            this.index++;
+            return result;
+        }
+
+        @Override
+        public void remove()
+        {
+            throw new UnsupportedOperationException(
+                "Elements can't be removed from matrices.");
+        }
+
+    }
+
 }

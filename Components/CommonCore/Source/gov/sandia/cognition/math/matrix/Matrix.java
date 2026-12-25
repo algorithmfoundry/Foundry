@@ -17,6 +17,7 @@ package gov.sandia.cognition.math.matrix;
 import gov.sandia.cognition.math.ComplexNumber;
 import gov.sandia.cognition.math.Ring;
 import java.text.NumberFormat;
+import java.util.Iterator;
 import java.util.List;
 
 /**
@@ -31,6 +32,20 @@ public interface Matrix
 
     @Override
     public Matrix clone();
+
+    /**
+     * Gets an iterator over the entries of this matrix. It visits every entry
+     * that is not zero, but may skip ones that are zero. Dense matrices visit
+     * every entry, while sparse and diagonal matrices visit only the ones they
+     * store, which can include zeros. The order depends on the type of matrix.
+     * The iterator may return the same entry object each time with new values,
+     * so do not keep an entry after moving to the next one.
+     *
+     * @return
+     *      An iterator over the entries of this matrix.
+     */
+    @Override
+    public Iterator<MatrixEntry> iterator();
 
     /**
      * Creates a dense copy of this matrix. It is always a new matrix, even if
