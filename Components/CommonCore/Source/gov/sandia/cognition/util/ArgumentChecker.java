@@ -13,6 +13,7 @@
 
 package gov.sandia.cognition.util;
 
+import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.Vector;
 import java.util.Collection;
 
@@ -299,12 +300,135 @@ public class ArgumentChecker
     {
         assertIsNotNull(firstName, first);
         assertIsNotNull(secondName, second);
-        final int firstSize = first.size();
-        final int secondSize = second.size();
+        assertSameSize(firstName, first.size(), secondName, second.size());
+    }
+
+    /**
+     * Asserts that two sizes are the same, such as the lengths of two arrays.
+     * If the assertion is violated, an IllegalArgumentException is thrown. To
+     * check that two vectors match, use
+     * {@link Vector#assertSameDimensionality}.
+     *
+     * @param   firstName
+     *      The name of the first argument.
+     * @param   firstSize
+     *      The size of the first argument.
+     * @param   secondName
+     *      The name of the second argument.
+     * @param   secondSize
+     *      The size of the second argument. Must be the same as the first.
+     * @since   4.1.0
+     */
+    public static void assertSameSize(
+        final String firstName,
+        final int firstSize,
+        final String secondName,
+        final int secondSize)
+    {
         if (firstSize != secondSize)
         {
             throw new IllegalArgumentException(firstName + " and " + secondName
-                + " must have the same size (" + firstSize + " != " + secondSize + ").");
+                + " must have the same size (" + firstSize + " != "
+                + secondSize + ").");
+        }
+    }
+
+    /**
+     * Asserts that a size is the expected one, such as the length of an array.
+     * If the assertion is violated, an IllegalArgumentException is thrown.
+     *
+     * @param   argument
+     *      The name of the argument.
+     * @param   size
+     *      The size of the argument.
+     * @param   expectedSize
+     *      The size that the argument must have.
+     * @since   4.1.0
+     */
+    public static void assertSizeEquals(
+        final String argument,
+        final int size,
+        final int expectedSize)
+    {
+        if (size != expectedSize)
+        {
+            throw new IllegalArgumentException(argument + " must have size "
+                + expectedSize + " (was " + size + ").");
+        }
+    }
+
+    /**
+     * Asserts that the given value is at least the given minimum. If the
+     * assertion is violated, an IllegalArgumentException is thrown.
+     *
+     * @param   argument
+     *      The name of the argument.
+     * @param   value
+     *      The value of the argument.
+     * @param   minimum
+     *      The smallest value allowed.
+     * @since   4.1.0
+     */
+    public static void assertIsAtLeast(
+        final String argument,
+        final int value,
+        final int minimum)
+    {
+        if (value < minimum)
+        {
+            throw new IllegalArgumentException(argument + " must be at least "
+                + minimum + " (was " + value + ").");
+        }
+    }
+
+    /**
+     * Asserts that the given vector is not null and has the given
+     * dimensionality. If the assertion is violated, an
+     * IllegalArgumentException is thrown. To check that two vectors match, use
+     * {@link Vector#assertSameDimensionality}.
+     *
+     * @param   argument
+     *      The name of the argument.
+     * @param   vector
+     *      The vector to check. Cannot be null.
+     * @param   dimensionality
+     *      The dimensionality that the vector must have.
+     * @since   4.1.0
+     */
+    public static void assertDimensionalityEquals(
+        final String argument,
+        final Vector vector,
+        final int dimensionality)
+    {
+        assertIsNotNull(argument, vector);
+        if (vector.getDimensionality() != dimensionality)
+        {
+            throw new IllegalArgumentException(argument
+                + " must have dimensionality " + dimensionality
+                + " (was " + vector.getDimensionality() + ").");
+        }
+    }
+
+    /**
+     * Asserts that the given matrix is not null and is square. If the
+     * assertion is violated, an IllegalArgumentException is thrown.
+     *
+     * @param   argument
+     *      The name of the argument.
+     * @param   matrix
+     *      The matrix to check. Cannot be null.
+     * @since   4.1.0
+     */
+    public static void assertIsSquare(
+        final String argument,
+        final Matrix matrix)
+    {
+        assertIsNotNull(argument, matrix);
+        if (!matrix.isSquare())
+        {
+            throw new IllegalArgumentException(argument + " must be square"
+                + " (was " + matrix.getNumRows() + "x"
+                + matrix.getNumColumns() + ").");
         }
     }
 }
