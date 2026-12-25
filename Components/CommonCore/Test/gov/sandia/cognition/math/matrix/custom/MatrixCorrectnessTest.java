@@ -5951,6 +5951,45 @@ public class MatrixCorrectnessTest
     }
 
     /**
+     * Tests that the iterator method of a diagonal matrix visits only the
+     * diagonal, including zeros on it, and that its entries can be changed.
+     */
+    @Test
+    public void testDiagonalIterator()
+    {
+        final DiagonalMatrix matrix = new DiagonalMatrix(3);
+        matrix.setElement(0, 0, 4.0);
+        matrix.setElement(2, 2, 5.0);
+        testIter(matrix.iterator(), new double[]
+        {
+            4.0, 0.0, 5.0
+        }, new int[]
+        {
+            0, 1, 2
+        }, new int[]
+        {
+            0, 1, 2
+        });
+
+        for (final MatrixEntry entry : matrix)
+        {
+            entry.setValue(entry.getValue() + 1.0);
+        }
+        assertEquals(5.0, matrix.getElement(0, 0), 0.0);
+        assertEquals(1.0, matrix.getElement(1, 1), 0.0);
+        assertEquals(6.0, matrix.getElement(2, 2), 0.0);
+
+        final Iterator<MatrixEntry> iterator = matrix.iterator();
+        for (int i = 0; i < 3; i++)
+        {
+            iterator.next();
+        }
+        assertNextThrows(iterator);
+
+        assertFalse(new DiagonalMatrix(0).iterator().hasNext());
+    }
+
+    /**
      * Tests that the next method of sparse matrix iterators throws an
      * exception when there are no entries left.
      */
