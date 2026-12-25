@@ -306,12 +306,11 @@ public class FletcherXuHybridEstimation
         else
         {
             // Suggested by Fletcher, PMOO p.117, Equation 6.1.15
-            // I've modified it slightly, the last term sould be:
-            // cache.J.transpose().minus( lastCost.J ).times( cache.error )
-            // However, I don't cache the errors individually, so this is
-            // as close as I can get... It seems to be very effective.
-            Vector gamma = cache.JtJ.times( this.lineFunction.getDirection().scale( 2.0 ) ).plus(
-                cache.Jte.minus( lastCost.Jte ) );
+            // This leaves out the last term, which needs the Jacobian and error
+            // of each example, and they are not cached. Without that term,
+            // delta.dotProduct( gamma ) can't be negative, which keeps the
+            // estimated inverse of the Hessian positive definite.
+            Vector gamma = cache.JtJ.times( delta );
             FunctionMinimizerBFGS.BFGSupdateRule( 
                 this.hessianInverse, delta, gamma, this.getTolerance() );        
             
