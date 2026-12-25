@@ -62,6 +62,7 @@ Changes since last release:
     * Fixed FiniteCapacityBuffer.remove failing on null elements.
     * Fixed NumericalDifferentiator giving wrong derivatives for stateful functions and changing their state.
     * Added ReadOnlyMapView, a read-only view of a map that converts its values.
+    * Added LongMap, a map from keys to long values, with AbstractLongMap and AbstractMutableLongMap.
   * Learning:
     * Fixed normalized centroid creation modifying a zero first member.
     * Fixed OptimizedKMeansClusterer failing for empty clusters and in clone, and computing more distances than needed.
@@ -69,6 +70,7 @@ Changes since last release:
     * Fixed ParallelizedCostFunctionContainer gradients failing with fewer examples than threads.
     * Parallel cost functions, genetic algorithm and validation experiment no longer hide exceptions.
     * Fixed linear regression regularizing the wrong number of coefficients.
+    * Added CountDistribution and DefaultCountDistribution for distributions of long counts (#36).
     * Added DatasetUtil.transformInputs, transformOutputs, transformInputsAndOutputs and weighted versions.
     * Fixed SequentialMinimalOptimization stopping before the optimum, ignoring errorTolerance and failing for many examples.
     * Added DatasetUtil.createTargetEstimatePairs for model predictions.
