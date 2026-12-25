@@ -16,6 +16,7 @@
 package gov.sandia.cognition.framework;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import junit.framework.*;
 
 /**
@@ -114,5 +115,50 @@ public class DefaultSemanticIdentifierMapTest
         }
     }
 
+    /**
+     * Tests adding listeners to the map and removing them.
+     */
+    public void testListeners()
+    {
+        final DefaultSemanticIdentifierMap map =
+            new DefaultSemanticIdentifierMap();
+        final ArrayList<SemanticIdentifierMapEvent> events =
+            new ArrayList<SemanticIdentifierMapEvent>();
+        final SemanticIdentifierMapListener listener = events::add;
+
+        // Null listeners are ignored, and so is removing one before any have
+        // been added.
+        map.addSemanticIdentifierMapListener(null);
+        map.removeSemanticIdentifierMapListener(null);
+        map.removeSemanticIdentifierMapListener(listener);
+        assertNull(map.getListeners());
+
+        map.addSemanticIdentifierMapListener(listener);
+        assertEquals(Arrays.asList(listener), map.getListeners());
+
+        final SemanticIdentifier a =
+            map.addLabel(new DefaultSemanticLabel("a"));
+        assertEquals(1, events.size());
+        final SemanticIdentifierMapEvent event = events.get(0);
+        assertSame(map, event.getMap());
+        assertSame(a, event.getIdentifier());
+        assertSame(SemanticIdentifierMapEventType.SemanticIdentifierAdded,
+            event.getEventType());
+
+        // There is no event for a label that is already in the map.
+        map.addLabel(new DefaultSemanticLabel("a"));
+        assertEquals(1, events.size());
+
+        // The listeners are not cloned.
+        final DefaultSemanticIdentifierMap clone = map.clone();
+        assertNull(clone.getListeners());
+        clone.addLabel(new DefaultSemanticLabel("b"));
+        assertEquals(1, events.size());
+
+        // A removed listener gets no more events.
+        map.removeSemanticIdentifierMapListener(listener);
+        map.addLabel(new DefaultSemanticLabel("c"));
+        assertEquals(1, events.size());
+    }
 
 }

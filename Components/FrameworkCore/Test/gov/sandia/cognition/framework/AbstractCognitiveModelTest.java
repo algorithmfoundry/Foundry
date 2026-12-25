@@ -19,6 +19,8 @@ import gov.sandia.cognition.framework.lite.CognitiveModelLiteFactory;
 import gov.sandia.cognition.framework.lite.SharedSemanticMemoryLiteFactory;
 import gov.sandia.cognition.framework.lite.SimplePatternRecognizer;
 import junit.framework.*;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.Random;
 
@@ -91,9 +93,18 @@ public class AbstractCognitiveModelTest extends TestCase
         CognitiveModelListener listener = null;
         AbstractCognitiveModel instance = this.createTestInstance();
 
-        // For now, just make sure we can handle null pointers
+        // A null listener is ignored.
         instance.addCognitiveModelListener(listener);
+        assertNull(instance.getModelListeners());
 
+        listener = event -> { };
+        instance.addCognitiveModelListener(listener);
+        assertEquals(Arrays.asList(listener), instance.getModelListeners());
+
+        final CognitiveModelListener other = event -> { };
+        instance.addCognitiveModelListener(other);
+        assertEquals(Arrays.asList(listener, other),
+            instance.getModelListeners());
     }
 
     /**
@@ -105,9 +116,20 @@ public class AbstractCognitiveModelTest extends TestCase
         
         AbstractCognitiveModel instance = this.createTestInstance();
         
-        // For now, just make sure we can handle null pointers
+        // A null listener is ignored, and so is removing one before any have
+        // been added.
         CognitiveModelListener listener = null;
         instance.removeCognitiveModelListener(listener);
+        listener = event -> { };
+        instance.removeCognitiveModelListener(listener);
+        assertNull(instance.getModelListeners());
+
+        final CognitiveModelListener other = event -> { };
+        instance.addCognitiveModelListener(listener);
+        instance.addCognitiveModelListener(other);
+        instance.removeCognitiveModelListener(null);
+        instance.removeCognitiveModelListener(listener);
+        assertEquals(Arrays.asList(other), instance.getModelListeners());
     }
 
     /**
@@ -119,8 +141,37 @@ public class AbstractCognitiveModelTest extends TestCase
         
         AbstractCognitiveModel instance = this.createTestInstance();
         
+        // It works without any listeners.
         instance.fireModelStateChangedEvent();
 
+        final ArrayList<CognitiveModelStateChangeEvent> first =
+            new ArrayList<CognitiveModelStateChangeEvent>();
+        final ArrayList<CognitiveModelStateChangeEvent> second =
+            new ArrayList<CognitiveModelStateChangeEvent>();
+        final CognitiveModelListener firstListener = first::add;
+        instance.addCognitiveModelListener(firstListener);
+        instance.addCognitiveModelListener(second::add);
+
+        instance.fireModelStateChangedEvent();
+        assertEquals(1, first.size());
+        assertSame(instance, first.get(0).getModel());
+        assertSame(instance.getCurrentState(), first.get(0).getState());
+        assertEquals(first, second);
+
+        // A given event is passed on as it is, and a null one is ignored.
+        final CognitiveModelStateChangeEvent event =
+            new CognitiveModelStateChangeEvent(
+                instance, instance.getCurrentState());
+        instance.fireModelStateChangedEvent(event);
+        instance.fireModelStateChangedEvent(null);
+        assertEquals(2, first.size());
+        assertSame(event, first.get(1));
+
+        // A removed listener gets no more events.
+        instance.removeCognitiveModelListener(firstListener);
+        instance.fireModelStateChangedEvent();
+        assertEquals(2, first.size());
+        assertEquals(3, second.size());
     }
 
     /**
