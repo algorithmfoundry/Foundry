@@ -78,6 +78,9 @@ Changes since last release:
     * Added VectorStandardizer for normalizing features to zero mean and unit variance (#7).
     * Added unstandardize to linear and logistic regression functions (#73).
     * Fixed linear regression using the square of each example's weight.
+    * Fixed squared error cost gradients being half the correct value; halve gradient descent learning rates to keep the same steps.
+    * Fixed the Gauss-Newton, Levenberg-Marquardt and Fletcher-Xu learners combining the Jacobians of examples incorrectly.
+    * Fixed FletcherXuHybridEstimation stopping early with a poor fit.
     * Fixed linear regression statistics not counting weights like repeated examples.
     * Added incremental and static versions of UnivariateLinearRegression and fixed its slope for identical inputs (#5).
     * Added an example of layering learners (#11).

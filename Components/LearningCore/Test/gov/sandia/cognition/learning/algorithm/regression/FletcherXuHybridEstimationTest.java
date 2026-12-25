@@ -15,6 +15,14 @@ package gov.sandia.cognition.learning.algorithm.regression;
 
 import gov.sandia.cognition.learning.algorithm.SupervisedLearnerTestHarness;
 import gov.sandia.cognition.learning.algorithm.gradient.GradientDescendable;
+import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
+import gov.sandia.cognition.learning.data.InputOutputPair;
+import gov.sandia.cognition.learning.function.cost.SumSquaredErrorCostFunction;
+import gov.sandia.cognition.learning.function.vector.ThreeLayerFeedforwardNeuralNetwork;
+import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.math.matrix.VectorFactory;
+import java.util.ArrayList;
+import java.util.Random;
 
 /**
  * JUnit tests for class FletcherXuHybridEstimationTest
@@ -41,6 +49,40 @@ public class FletcherXuHybridEstimationTest
         FletcherXuHybridEstimation fx = new FletcherXuHybridEstimation();
         fx.setObjectToOptimize( objectToOptimize );
         return fx;
+    }
+
+    /**
+     * Tests learning a neural network from noisy examples.
+     */
+    public void testLearnNeuralNetwork()
+    {
+        Random random = new Random( 1 );
+        VectorFactory<?> factory = VectorFactory.getDefault();
+        ThreeLayerFeedforwardNeuralNetwork target =
+            new ThreeLayerFeedforwardNeuralNetwork( 3, 4, 2 );
+        ThreeLayerFeedforwardNeuralNetwork initial =
+            new ThreeLayerFeedforwardNeuralNetwork( 3, 4, 2 );
+        int numParameters = target.convertToVector().getDimensionality();
+        target.convertFromVector(
+            factory.createUniformRandom( numParameters, -2.0, 2.0, random ) );
+        initial.convertFromVector(
+            factory.createUniformRandom( numParameters, -1.0, 1.0, random ) );
+
+        ArrayList<InputOutputPair<Vector, Vector>> data =
+            new ArrayList<InputOutputPair<Vector, Vector>>();
+        for( int i = 0; i < 100; i++ )
+        {
+            Vector input = factory.createUniformRandom( 3, -1.0, 1.0, random );
+            Vector noise = factory.createUniformRandom( 2, -0.1, 0.1, random );
+            data.add( new DefaultInputOutputPair<Vector, Vector>(
+                input, target.evaluate( input ).plus( noise ) ) );
+        }
+
+        // The best fit to the data costs no more than the network that
+        // generated it.
+        GradientDescendable result = this.createInstance( initial ).learn( data );
+        SumSquaredErrorCostFunction cost = new SumSquaredErrorCostFunction( data );
+        assertTrue( cost.evaluate( result ) <= cost.evaluate( target ) );
     }
 
 }

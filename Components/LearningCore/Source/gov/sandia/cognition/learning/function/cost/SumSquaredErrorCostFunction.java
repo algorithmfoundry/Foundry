@@ -23,12 +23,16 @@ import gov.sandia.cognition.math.MathUtil;
 import gov.sandia.cognition.math.RingAccumulator;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.math.matrix.VectorEntry;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import gov.sandia.cognition.util.DefaultPair;
 import java.util.Collection;
 
 /**
- * This is the sum-squared error cost function
+ * This is the sum-squared error cost function. The sum is divided by twice the
+ * total weight of the examples, so the cost is half the weighted mean squared
+ * error.
+ *
  * @author Kevin R. Dixon
  * @since 2.1
  */
@@ -150,7 +154,9 @@ public class SumSquaredErrorCostFunction
         Vector scaleSum = numerator.getSum();
         if( denominator != 0.0 )
         {
-            scaleSum.scaleEquals( 1.0 / (2.0*denominator) );
+            // The 2.0 from differentiating the squared error cancels the 2.0
+            // that the cost is divided by.
+            scaleSum.scaleEquals( 1.0 / denominator );
         }
         return scaleSum;
     }
@@ -184,12 +190,14 @@ public class SumSquaredErrorCostFunction
         extends AbstractCloneableSerializable
     {
         /**
-         * Jacobian
+         * Sum of the Jacobian of each example, divided by the total weight
          */
         public final Matrix J;
         
         /**
-         * Inner-product of the Jacobian matrix: J.transpose().times( J )
+         * Gauss-Newton approximation of the second derivatives of the cost:
+         * the weighted average of J_i.transpose().times( J_i ), where J_i is
+         * the Jacobian of one example
          */
         public final Matrix JtJ;
         
@@ -206,9 +214,9 @@ public class SumSquaredErrorCostFunction
         /**
          * Creates a new instance of Cache
          * @param J
-         * Jacobian
+         * Sum of the Jacobian of each example, divided by the total weight
          * @param JtJ
-         * Inner-product of the Jacobian matrix: J.transpose().times( J )
+         * Weighted average of J_i.transpose().times( J_i ) over the examples
          * @param Jte
          * Jacobian transpose times Error: J.transpose().times( error )
          * @param parameterCost
@@ -241,6 +249,7 @@ public class SumSquaredErrorCostFunction
             Collection<? extends InputOutputPair<? extends Vector,Vector>> data )
         {
             RingAccumulator<Matrix> gradientAverage = new RingAccumulator<Matrix>();
+            Matrix JtJ = null;
             RingAccumulator<Vector> gradientError = new RingAccumulator<Vector>();
             
             // This is very close to the
@@ -271,31 +280,71 @@ public class SumSquaredErrorCostFunction
 
                 gradientAverage.accumulate( gradient );
 
+                // Multiply before summing, because the Jacobians of different
+                // examples can cancel.
+                if (JtJ == null)
+                {
+                    final int numParameters = gradient.getNumColumns();
+                    // A sparse JtJ uses an iterative solver, which copes with
+                    // parameters that the data does not determine.
+                    JtJ = gradient.getMatrixFactory().createMatrix(
+                        numParameters, numParameters );
+                }
+                accumulateProduct( gradient, weight, JtJ );
+
                 gradientError.accumulate( negativeError.times( gradient ) );
             }
         
-            weightSum *= 2.0;
             if( weightSum == 0.0 )
             {
                 weightSum = 1.0;
             }
             
-            // This is the Jacobian
             Matrix J = gradientAverage.getSum();
             J.scaleEquals( 1.0 / weightSum );
-            Matrix JtJ = J.transpose().times( J );
+            JtJ.scaleEquals( 1.0 / weightSum );
             
-            // Have to use 1.0 here because we've been accumulating the 
-            // negativeError to save Vector allocations and the chain rule
-            // brings down the 2.0 from the exponent and we're already
-            // hitting the function with 0.5, so it's a wash.
+            // This is the gradient of the cost. The 2.0 from differentiating
+            // the squared error cancels the 2.0 that the cost is divided by.
             Vector Jte = gradientError.getSum();
             Jte.scaleEquals( 1.0 / weightSum );
             
             // Make sure the cost is normalized by the weights
-            parameterCost /= weightSum;
+            parameterCost /= 2.0 * weightSum;
             
             return new Cache( J, JtJ, Jte, parameterCost );
+        }
+
+        /**
+         * Adds weight * gradient.transpose().times( gradient ) to the sum,
+         * without creating a matrix of that size for each example.
+         * @param gradient
+         * Jacobian of one example
+         * @param weight
+         * Weight of the example
+         * @param sum
+         * Square matrix to add to, which is modified
+         */
+        private static void accumulateProduct(
+            final Matrix gradient,
+            final double weight,
+            final Matrix sum )
+        {
+            final int numRows = gradient.getNumRows();
+            for (int i = 0; i < numRows; i++)
+            {
+                final Vector row = gradient.getRow( i );
+                for (final VectorEntry first : row)
+                {
+                    final int index = first.getIndex();
+                    final double value = weight * first.getValue();
+                    for (final VectorEntry second : row)
+                    {
+                        sum.increment( index, second.getIndex(),
+                            value * second.getValue() );
+                    }
+                }
+            }
         }
         
     }
