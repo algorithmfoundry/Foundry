@@ -13,6 +13,8 @@
 
 package gov.sandia.cognition.statistics.distribution;
 
+import gov.sandia.cognition.collection.AbstractMutableDoubleMap;
+import gov.sandia.cognition.collection.ReadOnlyMapView;
 import gov.sandia.cognition.factory.Factory;
 import gov.sandia.cognition.learning.algorithm.AbstractBatchAndIncrementalLearner;
 import gov.sandia.cognition.math.MathUtil;
@@ -24,14 +26,19 @@ import gov.sandia.cognition.statistics.DistributionWeightedEstimator;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.WeightedValue;
+import java.util.AbstractSet;
+import java.util.Collections;
+import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * A default implementation of {@code ScalarDataDistribution} that uses a
  * backing map. It keeps the total of the values as they change, so change them
- * with methods such as {@code set} and {@code increment}. Changes made through
- * {@code entrySet}, {@code keySet} or {@code asMap} do not update the total.
+ * with methods such as {@code set} and {@code increment}, or by setting the
+ * value of an entry. The sets and map from {@code entrySet}, {@code keySet}
+ * and {@code asMap} cannot be used to add or remove keys.
  * 
  * @param <KeyType>
  * Type of Key in the distribution
@@ -196,6 +203,53 @@ public class DefaultDataDistribution<KeyType>
         }
     }
 
+    /**
+     * Removes the given key and its value.
+     *
+     * @param   key
+     *      The key to remove.
+     * @return
+     *      The value that was removed, or zero if the key was not there.
+     * @since   4.1.0
+     */
+    public double remove(
+        final KeyType key)
+    {
+        final MutableDouble removed = this.map.remove(key);
+        if (removed == null)
+        {
+            return 0.0;
+        }
+        this.total -= removed.value;
+        return removed.value;
+    }
+
+    /**
+     * Gets a read-only view of this distribution as a {@code java.util.Map}.
+     * It follows later changes to this distribution, but cannot be used to
+     * change it. The numbers it returns are copies.
+     *
+     * @return
+     *      A read-only {@code Map} view of this distribution.
+     */
+    @Override
+    public Map<KeyType, MutableDouble> asMap()
+    {
+        return new ReadOnlyMapView<>(this.map, MutableDouble::clone);
+    }
+
+    @Override
+    public Set<AbstractMutableDoubleMap.Entry<KeyType>> entrySet()
+    {
+        return new TotalEntrySet();
+    }
+
+    @Override
+    public Set<KeyType> keySet()
+    {
+        return Collections.unmodifiableSet(super.keySet());
+    }
+
     @Override
     public double getTotal()
     {
@@ -230,6 +284,88 @@ public class DefaultDataDistribution<KeyType>
     public double getMeanValue()
     {
         return MathUtil.divideOrZero(this.getTotal(), this.getDomainSize());
+    }
+
+    /**
+     * The set of entries of the distribution. Setting the value of an entry
+     * updates the total. Entries cannot be removed.
+     */
+    protected class TotalEntrySet
+        extends AbstractSet<AbstractMutableDoubleMap.Entry<KeyType>>
+    {
+
+        /**
+         * Creates a new {@link TotalEntrySet}.
+         */
+        protected TotalEntrySet()
+        {
+            super();
+        }
+
+        @Override
+        public Iterator<AbstractMutableDoubleMap.Entry<KeyType>> iterator()
+        {
+            final Iterator<Map.Entry<KeyType, MutableDouble>> delegate =
+                DefaultDataDistribution.this.map.entrySet().iterator();
+            return new Iterator<AbstractMutableDoubleMap.Entry<KeyType>>()
+            {
+
+                @Override
+                public boolean hasNext()
+                {
+                    return delegate.hasNext();
+                }
+
+                @Override
+                public AbstractMutableDoubleMap.Entry<KeyType> next()
+                {
+                    final Map.Entry<KeyType, MutableDouble> entry =
+                        delegate.next();
+                    return new TotalEntry(
+                        entry.getKey(), entry.getValue());
+                }
+
+            };
+        }
+
+        @Override
+        public int size()
+        {
+            return DefaultDataDistribution.this.size();
+        }
+
+    }
+
+    /**
+     * An entry of the distribution. Setting its value calls {@code set} on
+     * the distribution, which updates the total.
+     */
+    protected class TotalEntry
+        extends SimpleEntry<KeyType>
+    {
+
+        /**
+         * Creates a new {@link TotalEntry}.
+         *
+         * @param   key
+         *      The key of the entry.
+         * @param   value
+         *      The value of the entry, as stored in the distribution.
+         */
+        protected TotalEntry(
+            final KeyType key,
+            final MutableDouble value)
+        {
+            super(key, value);
+        }
+
+        @Override
+        public void setValue(
+            final double value)
+        {
+            DefaultDataDistribution.this.set(this.key, value);
+        }
+
     }
 
     /**

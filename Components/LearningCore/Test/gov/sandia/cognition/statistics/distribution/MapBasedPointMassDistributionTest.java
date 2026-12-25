@@ -14,14 +14,19 @@
 
 package gov.sandia.cognition.statistics.distribution;
 
+import gov.sandia.cognition.collection.ScalarMap;
+import gov.sandia.cognition.math.MutableDouble;
 import gov.sandia.cognition.statistics.DataDistribution;
 import gov.sandia.cognition.statistics.ProbabilityMassFunctionUtil;
 import gov.sandia.cognition.util.DefaultWeightedValue;
 import gov.sandia.cognition.util.WeightedValue;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Map;
 import junit.framework.TestCase;
 import java.util.Random;
+import java.util.Set;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for MapBasedPointMassDistributionTest.
@@ -627,6 +632,84 @@ public class MapBasedPointMassDistributionTest
         DefaultDataDistribution<String> instance = this.createInstance();
         assertNotNull( instance.asMap() );
 
+        final Map<String, MutableDouble> map = instance.asMap();
+        assertEquals(3, map.size());
+        assertEquals(0.5, map.get("a").value);
+        assertTrue(map.containsKey("a"));
+        assertFalse(map.containsKey("d"));
+        assertNull(map.get("d"));
+    }
+
+    /**
+     * Test of remove method, of class DefaultDataDistribution.
+     */
+    public void testRemoveKey()
+    {
+        final DefaultDataDistribution<String> instance = this.createInstance();
+        assertEquals(0.5, instance.remove("a"));
+        assertFalse(instance.containsKey("a"));
+        assertEquals(2, instance.getDomainSize());
+        assertEquals(4.5, instance.getTotal());
+        assertEquals(2.5 / 4.5, instance.getFraction("c"));
+        assertEquals(0.0, instance.remove("a"));
+        assertEquals(4.5, instance.getTotal());
+
+        // Other keys with a value of zero are kept.
+        instance.set("b", 0.0);
+        assertEquals(2.5, instance.remove("c"));
+        assertTrue(instance.containsKey("b"));
+        assertEquals(0.0, instance.getTotal());
+    }
+
+    /**
+     * Tests that the entries, keys and map cannot be used to make changes
+     * that would leave the total wrong.
+     */
+    public void testViewsKeepTotal()
+    {
+        final DefaultDataDistribution<String> instance = this.createInstance();
+
+        // Setting the value of an entry updates the total.
+        for (ScalarMap.Entry<String> entry : instance.entrySet())
+        {
+            entry.setValue(entry.getValue() * 2.0);
+            assertEquals(instance.get(entry.getKey()), entry.getValue());
+        }
+        assertEquals(1.0, instance.get("a"));
+        assertEquals(10.0, instance.getTotal());
+
+        // The numbers in the map are copies.
+        final Map<String, MutableDouble> map = instance.asMap();
+        map.get("a").value = 100.0;
+        for (MutableDouble value : map.values())
+        {
+            value.value = 100.0;
+        }
+        assertEquals(1.0, instance.get("a"));
+
+        // Other changes are not allowed.
+        assertThrows(UnsupportedOperationException.class,
+            () -> map.put("a", new MutableDouble(9.0)));
+        assertThrows(UnsupportedOperationException.class,
+            () -> map.remove("a"));
+        assertThrows(UnsupportedOperationException.class, map::clear);
+        assertThrows(UnsupportedOperationException.class,
+            () -> map.keySet().remove("a"));
+        assertThrows(UnsupportedOperationException.class,
+            () -> instance.keySet().remove("a"));
+        assertThrows(UnsupportedOperationException.class,
+            () -> instance.getDomain().clear());
+        assertThrows(UnsupportedOperationException.class,
+            () -> instance.entrySet().clear());
+        assertEquals(3, instance.size());
+        assertEquals(10.0, instance.getTotal());
+
+        // The views follow later changes.
+        final Set<String> keys = instance.keySet();
+        instance.increment("d");
+        assertEquals(4, map.size());
+        assertTrue(map.containsKey("d"));
+        assertTrue(keys.contains("d"));
     }
 
     /**
