@@ -14,18 +14,29 @@
 
 package gov.sandia.cognition.learning.function.scalar;
 
-import junit.framework.TestCase;
-
 /**
  *
  * @author jdbasil
  */
-public class SigmoidFunctionTest extends TestCase
+public class SigmoidFunctionTest
+    extends DifferentiableUnivariateScalarFunctionTestHarness
 {
 
     public SigmoidFunctionTest(String testName)
     {
         super(testName);
+    }
+
+    @Override
+    public SigmoidFunction createInstance()
+    {
+        return new SigmoidFunction();
+    }
+
+    @Override
+    public void testConstructors()
+    {
+        assertEquals(0.5, new SigmoidFunction().evaluate(0.0), 0.0);
     }
 
     public void testClone()

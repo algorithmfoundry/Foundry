@@ -27,6 +27,7 @@ import gov.sandia.cognition.math.matrix.VectorizableVectorFunction;
  * @author Justin Basilico
  * @author Kevin R. Dixon
  * @since  1.0
+ * @see    GradientChecker
  */
 public interface GradientDescendable
     extends VectorizableVectorFunction,

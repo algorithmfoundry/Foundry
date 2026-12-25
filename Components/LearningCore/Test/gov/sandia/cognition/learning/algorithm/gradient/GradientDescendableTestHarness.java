@@ -14,9 +14,7 @@
  */
 package gov.sandia.cognition.learning.algorithm.gradient;
 
-import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.DifferentiableVectorFunction;
-import gov.sandia.cognition.math.matrix.Matrix;
 import junit.framework.*;
 import gov.sandia.cognition.math.matrix.Vector;
 import java.util.Random;
@@ -36,7 +34,7 @@ public class GradientDescendableTestHarness extends TestCase
         super(testName);
     }
 
-    public static double EPS = 1e-2;
+    public static double EPS = 1e-4;
     
     /**
      * Tests the first-order approximation power of the gradient!
@@ -50,61 +48,34 @@ public class GradientDescendableTestHarness extends TestCase
         
         System.out.print( "testGradient: " + instance.getClass().getSimpleName() );
 
-        // Test the (presumed) gradient against the first-order approximation
-        GradientDescendableApproximator approx = 
-            new GradientDescendableApproximator( instance, 1e-5 );
-        
-        // Compare the approximated forward-difference gradient to
-        // the "claimed" actual gradient.
+        // Compare the "claimed" actual gradient to a forward-difference one.
         // The theory here is that I believe the approximation algorithm
         // produces reasonable results, so the actual should be close to the
         // forward-difference approximation
-        Matrix gradApprox = approx.computeParameterGradient( input );
-        Matrix gradEstimate = instance.computeParameterGradient( input );
-        
-        assertEquals( gradApprox.getNumRows(), gradEstimate.getNumRows() );
-        assertEquals( gradApprox.getNumColumns(), gradEstimate.getNumColumns() );
-
-         
-        double norm = gradApprox.minus( gradEstimate ).normFrobenius() /
-            (gradApprox.getNumRows()*gradApprox.getNumColumns());
-        System.out.println( " Norm = " + norm );
-        if( norm > EPS )
-        {
-            System.out.println( "Approximated Gradient:\n" + gradApprox );
-            System.out.println( "Estimated Actual Gradient:\n" + gradEstimate );
-            assertEquals( 0.0, norm, EPS );
-        }
+        double error = new GradientChecker().computeParameterGradientError(
+            instance, input );
+        System.out.println( " Error = " + error );
+        assertEquals( 0.0, error, EPS );
     }
     
     
     /**
-     * Test of differentiate method, of class gov.sandia.cognition.math.matrix.DifferentiableVectorFunction.
+     * Tests the derivative of a function with respect to its input by
+     * comparing it to a forward-difference approximation.
+     * @param function
+     * @param input
      */
     public static void testDifferentiate(
         DifferentiableVectorFunction function,
-        Vector x1,
-        Random random)
+        Vector input )
     {
-        System.out.println("testDifferentiate:" + function.getClass() );
-        
-        double small = 0.1;
-        Vector delta = VectorFactory.getDefault().createUniformRandom( x1.getDimensionality(), -small, small, random );
-        Vector x2 = x1.plus( delta );
-        
-        Vector y1 = function.evaluate( x1 );
-        Vector y2 = function.evaluate( x2 );
-        
-        Matrix d1 = function.differentiate( x1 );
-        assertEquals( y1.getDimensionality(), d1.getNumRows() );
-        assertEquals( x1.getDimensionality(), d1.getNumColumns() );
-        
-        Vector y2hat = y1.plus( d1.times( x2.minus( x1 ) ) );
-        
-        System.out.println( "Error norm2: " + y2.minus( y2hat ).norm2() );
-        
-        assertTrue( y2.equals( y2hat, small ) );
-        
+        System.out.print( "testDifferentiate: "
+            + function.getClass().getSimpleName() );
+
+        double error = new GradientChecker().computeInputGradientError(
+            function, input );
+        System.out.println( " Error = " + error );
+        assertEquals( 0.0, error, EPS );
     }
-    
+
 }
