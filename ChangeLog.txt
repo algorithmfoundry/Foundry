@@ -48,6 +48,7 @@ Changes since last release:
     * Custom SparseVector subVector now rejects a maximum index past the end.
     * Custom matrix getSubMatrix now rejects a maximum row or column past the end.
     * Fixed custom SparseMatrix operations with a DiagonalMatrix giving wrong results.
+    * Fixed ParallelSparseMatrix giving wrong products for vectors of the wrong size.
     * Fixed custom SparseMatrix iterator failing for a matrix with no rows.
     * Custom SparseMatrix and SparseVector iterators now throw NoSuchElementException when no entries are left.
     * Fixed Vector and Matrix equals treating NaN as equal to other values (#79).
