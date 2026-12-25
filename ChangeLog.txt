@@ -71,6 +71,7 @@ Changes since last release:
     * Parallel cost functions, genetic algorithm and validation experiment no longer hide exceptions.
     * Fixed linear regression regularizing the wrong number of coefficients.
     * Added CountDistribution and DefaultCountDistribution for distributions of long counts (#36).
+    * Added LogDataDistribution, a DataDistribution that stores the logarithms of its values (#57).
     * Added DatasetUtil.transformInputs, transformOutputs, transformInputsAndOutputs and weighted versions.
     * Fixed SequentialMinimalOptimization stopping before the optimum, ignoring errorTolerance and failing for many examples.
     * Added DatasetUtil.createTargetEstimatePairs for model predictions.
