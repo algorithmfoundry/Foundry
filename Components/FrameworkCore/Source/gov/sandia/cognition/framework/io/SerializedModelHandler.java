@@ -135,16 +135,12 @@ public class SerializedModelHandler
         CognitiveModel model)
         throws IOException
     {
-        // Create the output stream.
-        final ObjectOutputStream out = new ObjectOutputStream(
-            new FileOutputStream(file));
-
-        // Write the object.
-        out.writeObject(model);
-
-        // Make sure the stream gets cleaned up.
-        out.flush();
-        out.close();
+        // Close the file, also when writing fails.
+        try ( FileOutputStream stream = new FileOutputStream(file);
+            ObjectOutputStream out = new ObjectOutputStream(stream) )
+        {
+            out.writeObject(model);
+        }
     }
 }
 

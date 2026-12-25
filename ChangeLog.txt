@@ -122,6 +122,9 @@ Changes since last release:
   * Graph:
     * Louvain, Permanence and PersonalizedPageRank now implement Randomized. Deprecated setRandomSet in favor of setRandom.
     * DenseMemoryGraph and WeightedDenseMemoryGraph now sort edges in a repeatable order.
+  * Framework:
+    * Fixed ModelFileHandler throwing ClassCastException for files without a model factory.
+    * Fixed files being left open after reading CSV models.
 
 Release 4.0.1 (2019-03-05):
   * Common:
