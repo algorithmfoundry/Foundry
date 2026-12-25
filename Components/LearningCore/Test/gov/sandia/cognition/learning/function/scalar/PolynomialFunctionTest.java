@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.learning.function.scalar;
 
+import gov.sandia.cognition.learning.algorithm.gradient.GradientChecker;
 import gov.sandia.cognition.learning.algorithm.minimization.line.InputOutputSlopeTriplet;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.DefaultWeightedInputOutputPair;
@@ -177,6 +178,15 @@ public class PolynomialFunctionTest extends TestCase
         assertEquals( g.getDimensionality(), ghat.getDimensionality() );
         assertTrue( g.equals( p2.computeParameterGradient( x ), EPS ) );
 
+        // Compare with a numerical gradient, which does not repeat the formula.
+        final GradientChecker checker = new GradientChecker();
+        for (int i = 0; i < 10; i++)
+        {
+            p2 = new PolynomialFunction( random.nextDouble() * 3.0 );
+            x = random.nextDouble() * 2.0;
+            assertEquals( 0.0,
+                checker.computeParameterGradientError( p2, x ), EPS );
+        }
     }
 
     /**

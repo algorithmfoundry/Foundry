@@ -8,6 +8,7 @@
 
 package gov.sandia.cognition.learning.algorithm.factor.machine;
 
+import gov.sandia.cognition.learning.algorithm.gradient.GradientChecker;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
@@ -245,6 +246,18 @@ public class FactorizationMachineTest
                 }
                 assertEquals(expected, actual, epsilon);
             }
+        }
+
+        // Compare with a numerical gradient, which does not repeat the formula.
+        final GradientChecker checker = new GradientChecker();
+        for (int i = 0; i < 10; i++)
+        {
+            instance = new FactorizationMachine(d, k);
+            instance.convertFromVector(vf.createUniformRandom(
+                instance.getParameterCount(), -1, 1, random));
+            input = vf.createUniformRandom(d, -1, 1, random);
+            assertEquals(0.0,
+                checker.computeParameterGradientError(instance, input), 1e-5);
         }
     }
     

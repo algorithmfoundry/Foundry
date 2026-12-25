@@ -208,7 +208,7 @@ public class MultivariateDiscriminantTest
             instance = this.createRandom();
             input = VectorFactory.getDefault().createUniformRandom(
                 instance.getInputDimensionality(), -100, 100, random );
-            GradientDescendableTestHarness.testDifferentiate( instance, input, random );
+            GradientDescendableTestHarness.testDifferentiate( instance, input );
         }
         
         

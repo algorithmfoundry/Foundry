@@ -14,6 +14,7 @@
 package gov.sandia.cognition.learning.function.cost;
 
 import gov.sandia.cognition.evaluator.Evaluator;
+import gov.sandia.cognition.learning.algorithm.gradient.GradientChecker;
 import gov.sandia.cognition.learning.algorithm.gradient.GradientDescendableApproximator;
 import gov.sandia.cognition.learning.algorithm.regression.ParameterDifferentiableCostMinimizer;
 import gov.sandia.cognition.learning.data.DatasetUtil;
@@ -133,13 +134,8 @@ public class SumSquaredErrorCostFunctionTest
         // Compare with a numerical gradient of the cost itself, rather than
         // repeating the formula. Weights are random.
         MultivariateDiscriminant fhat = this.createEvaluator();
-        Vector expected = NumericalDifferentiator.VectorJacobian.differentiate(
-            fhat,
-            new ParameterDifferentiableCostMinimizer.ParameterCostEvaluatorDerivativeBased(
-                fhat.clone(), instance ),
-            1e-6 );
-        assertTrue( expected.equals(
-            instance.computeParameterGradient( fhat ), TOLERANCE ) );
+        assertEquals( 0.0, new GradientChecker().computeParameterGradientError(
+            instance, fhat ), TOLERANCE );
 
         SumSquaredErrorCostFunction dummy = new SumSquaredErrorCostFunction(
             new LinkedList<InputOutputPair<Vector,Vector>>());

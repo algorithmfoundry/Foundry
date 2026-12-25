@@ -14,9 +14,7 @@
  */
 package gov.sandia.cognition.learning.algorithm.gradient;
 
-import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.DifferentiableVectorFunction;
-import gov.sandia.cognition.math.matrix.Matrix;
 import junit.framework.*;
 import gov.sandia.cognition.math.matrix.Vector;
 import java.util.Random;
@@ -62,32 +60,22 @@ public class GradientDescendableTestHarness extends TestCase
     
     
     /**
-     * Test of differentiate method, of class gov.sandia.cognition.math.matrix.DifferentiableVectorFunction.
+     * Tests the derivative of a function with respect to its input by
+     * comparing it to a forward-difference approximation.
+     * @param function
+     * @param input
      */
     public static void testDifferentiate(
         DifferentiableVectorFunction function,
-        Vector x1,
-        Random random)
+        Vector input )
     {
-        System.out.println("testDifferentiate:" + function.getClass() );
-        
-        double small = 0.1;
-        Vector delta = VectorFactory.getDefault().createUniformRandom( x1.getDimensionality(), -small, small, random );
-        Vector x2 = x1.plus( delta );
-        
-        Vector y1 = function.evaluate( x1 );
-        Vector y2 = function.evaluate( x2 );
-        
-        Matrix d1 = function.differentiate( x1 );
-        assertEquals( y1.getDimensionality(), d1.getNumRows() );
-        assertEquals( x1.getDimensionality(), d1.getNumColumns() );
-        
-        Vector y2hat = y1.plus( d1.times( x2.minus( x1 ) ) );
-        
-        System.out.println( "Error norm2: " + y2.minus( y2hat ).norm2() );
-        
-        assertTrue( y2.equals( y2hat, small ) );
-        
+        System.out.print( "testDifferentiate: "
+            + function.getClass().getSimpleName() );
+
+        double error = new GradientChecker().computeInputGradientError(
+            function, input );
+        System.out.println( " Error = " + error );
+        assertEquals( 0.0, error, EPS );
     }
-    
+
 }

@@ -14,12 +14,11 @@
 
 package gov.sandia.cognition.learning.function.cost;
 
+import gov.sandia.cognition.learning.algorithm.gradient.GradientChecker;
 import gov.sandia.cognition.learning.algorithm.gradient.GradientDescendableApproximator;
-import gov.sandia.cognition.learning.algorithm.regression.ParameterDifferentiableCostMinimizer;
 import gov.sandia.cognition.learning.data.DatasetUtil;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.function.vector.MultivariateDiscriminant;
-import gov.sandia.cognition.math.matrix.NumericalDifferentiator;
 import gov.sandia.cognition.math.signals.LinearDynamicalSystem;
 import java.util.ArrayList;
 import gov.sandia.cognition.learning.data.InputOutputPair;
@@ -133,13 +132,8 @@ public class MeanSquaredErrorCostFunctionTest
         // Compare with a numerical gradient of the cost itself, rather than
         // repeating the formula. Weights are random.
         MeanSquaredErrorCostFunction costFunction = this.createInstance();
-        Vector expected = NumericalDifferentiator.VectorJacobian.differentiate(
-            estimateFunction,
-            new ParameterDifferentiableCostMinimizer.ParameterCostEvaluatorDerivativeBased(
-                estimateFunction.clone(), costFunction ),
-            1e-6 );
-        Vector result = costFunction.computeParameterGradient( estimateFunction );
-        assertTrue( expected.equals( result, TOLERANCE ) );
+        assertEquals( 0.0, new GradientChecker().computeParameterGradientError(
+            costFunction, estimateFunction ), TOLERANCE );
     }
 
     /**

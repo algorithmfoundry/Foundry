@@ -107,5 +107,20 @@ public class DifferentiableGeneralizedLinearModelTest
         
 
     }
+
+    /**
+     * Test of differentiate method, of class DifferentiableGeneralizedLinearModel.
+     */
+    public void testDifferentiate()
+    {
+        System.out.println("differentiate");
+        for( int i = 0; i < 10; i++ )
+        {
+            DifferentiableGeneralizedLinearModel instance = this.createRandom();
+            Vector input = VectorFactory.getDefault().createUniformRandom(
+                instance.getInputDimensionality(), -1.0, 1.0, random );
+            GradientDescendableTestHarness.testDifferentiate( instance, input );
+        }
+    }
     
 }
