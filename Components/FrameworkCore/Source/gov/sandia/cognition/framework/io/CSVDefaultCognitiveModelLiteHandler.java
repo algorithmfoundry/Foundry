@@ -402,10 +402,11 @@ public class CSVDefaultCognitiveModelLiteHandler
         throws CSVParseException, IOException
     {
         // Create the stream and parse it.
-        return parseCSVToModuleFactory(
-            new BufferedReader(new InputStreamReader(
-                new FileInputStream(fileName), StandardCharsets.UTF_8)),
-            mutable);
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(
+            new FileInputStream(fileName), StandardCharsets.UTF_8)))
+        {
+            return parseCSVToModuleFactory(reader, mutable);
+        }
     }
 
     /**
@@ -466,8 +467,11 @@ public class CSVDefaultCognitiveModelLiteHandler
         throws CSVParseException, IOException
     {
         // Create the stream and parse it.
-        return parseCSVToModelFactory(new BufferedReader(new InputStreamReader(
-            new FileInputStream(fileName), StandardCharsets.UTF_8)), mutable);
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(
+            new FileInputStream(fileName), StandardCharsets.UTF_8)))
+        {
+            return parseCSVToModelFactory(reader, mutable);
+        }
     }
 
     /**
