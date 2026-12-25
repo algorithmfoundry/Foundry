@@ -92,7 +92,8 @@ public class Quadtree<DataType extends Vectorizable>
     /**
      * Creates a new, empty {@code Quadtree} with the given initial bounds.
      * 
-     * @param   initialBounds The initial bounds for the quadtree.
+     * @param   initialBounds
+     *      The initial bounds for the quadtree. May be null.
      */
     public Quadtree(
         final Rectangle2D.Double initialBounds)
@@ -107,7 +108,7 @@ public class Quadtree<DataType extends Vectorizable>
      *      The maximum number of items allowed in a tree leaf node before
      *      it is split. Must be positive.
      * @param   initialBounds 
-     *      The initial bounds for the quadtree.
+     *      The initial bounds for the quadtree. May be null.
      */
     public Quadtree(
         final int splitThreshold,
@@ -116,9 +117,9 @@ public class Quadtree<DataType extends Vectorizable>
         super();
         
         this.items = new LinkedList<DataType>();
+        this.initalBounds = initialBounds;
         
-        this.root = new Node(null, null);
-        
+        // This also builds the root node.
         this.setSplitThreshold(splitThreshold);
     }
     
@@ -151,6 +152,18 @@ public class Quadtree<DataType extends Vectorizable>
         this.rebuild();
     }
     
+    @Override
+    public Quadtree<DataType> clone()
+    {
+        @SuppressWarnings("unchecked")
+        final Quadtree<DataType> clone = (Quadtree<DataType>) super.clone();
+        clone.items = new LinkedList<DataType>(this.items);
+
+        // The nodes belong to the tree that made them, so make new ones.
+        clone.rebuild();
+        return clone;
+    }
+
     /**
      * Adds an item to the tree. If the item is outside the current bounds of
      * the tree, it will rebuild the tree to fit the new item.
@@ -249,10 +262,12 @@ public class Quadtree<DataType extends Vectorizable>
     
     /**
      * Computes the bounding rectangle of a given collection of points. This
-     * takes into account the initial bounds of the quadtree, fi they are specified.
+     * takes into account the initial bounds of the quadtree, if they are
+     * specified.
      * 
      * @param   items The items to compute the bounds for.
-     * @return  The minimum bounding rectangle for the given items.
+     * @return  The minimum bounding square for the given items. Null if there
+     *      are no items and no initial bounds.
      */
     protected Rectangle2D.Double computeBounds(
         final Collection<? extends DataType> items)
@@ -261,7 +276,7 @@ public class Quadtree<DataType extends Vectorizable>
         Rectangle2D.Double bounds = this.initalBounds;
         
         // Go through all the items and compute their bounds.
-        for (DataType item : this.items)
+        for (DataType item : items)
         {
             final Vector2 point = this.convertTo2D(item);
             
@@ -273,7 +288,11 @@ public class Quadtree<DataType extends Vectorizable>
             }
             else
             {
-                bounds.add(point.getX(), point.getY());
+                bounds = createBounds(
+                    Math.min(bounds.getMinX(), point.getX()),
+                    Math.min(bounds.getMinY(), point.getY()),
+                    Math.max(bounds.getMaxX(), point.getX()),
+                    Math.max(bounds.getMaxY(), point.getY()));
             }
         }
         
@@ -282,13 +301,35 @@ public class Quadtree<DataType extends Vectorizable>
             // Make the bounding box a bounding square by using the larger of
             // the width and the height.
             final double size = Math.max(bounds.getWidth(), bounds.getHeight());
-            bounds.width = size;
-            bounds.height = size;
+            bounds = new Rectangle2D.Double(bounds.x, bounds.y, size, size);
         }
         
         return bounds;
     }
     
+    /**
+     * Creates a rectangle from its corners. Its size is rounded up when needed
+     * so that it always contains the maximum corner.
+     *
+     * @param   minX The minimum x-coordinate.
+     * @param   minY The minimum y-coordinate.
+     * @param   maxX The maximum x-coordinate.
+     * @param   maxY The maximum y-coordinate.
+     * @return  A new rectangle containing both corners.
+     */
+    private static Rectangle2D.Double createBounds(
+        final double minX,
+        final double minY,
+        final double maxX,
+        final double maxY)
+    {
+        final double width = maxX - minX;
+        final double height = maxY - minY;
+        return new Rectangle2D.Double(minX, minY,
+            minX + width < maxX ? Math.nextUp(width) : width,
+            minY + height < maxY ? Math.nextUp(height) : height);
+    }
+
     /**
      * Determines if a given node should be split. This is done according to
      * the split threshold.
@@ -331,18 +372,23 @@ public class Quadtree<DataType extends Vectorizable>
         final double minY = bounds.getMinY();
         final double midX = bounds.getCenterX();
         final double midY = bounds.getCenterY();
-        final double splitWidth = midX - minX;
-        final double splitHeight = midY - minY;
+        final double maxX = bounds.getMaxX();
+        final double maxY = bounds.getMaxY();
+        if (!(minX < midX && midX < maxX && minY < midY && midY < maxY))
+        {
+            // The node is too small (or not finite) to split any further.
+            return;
+        }
         
         // Create the children.
-        node.setLowerLeft(new Node(node, 
-            new Rectangle2D.Double(minX, minY, splitWidth, splitHeight)));
-        node.setLowerRight(new Node(node, 
-            new Rectangle2D.Double(midX, minY, splitWidth, splitHeight)));
-        node.setUpperLeft(new Node(node, 
-            new Rectangle2D.Double(minX, midY, splitWidth, splitHeight)));
-        node.setUpperRight(new Node(node, 
-            new Rectangle2D.Double(midX, midY, splitWidth, splitHeight)));
+        node.setLowerLeft(new Node(node,
+            createBounds(minX, minY, midX, midY)));
+        node.setLowerRight(new Node(node,
+            createBounds(midX, minY, maxX, midY)));
+        node.setUpperLeft(new Node(node,
+            createBounds(minX, midY, midX, maxY)));
+        node.setUpperRight(new Node(node,
+            createBounds(midX, midY, maxX, maxY)));
         
         // Build the list of children.
         final ArrayList<Node> children = new ArrayList<Node>(4);
@@ -449,7 +495,7 @@ public class Quadtree<DataType extends Vectorizable>
     
     /**
      * Finds all of the items in the quadtree that are contained in the given
-     * rectangle.
+     * rectangle, including the ones on its edges.
      * 
      * @param   rectangle The rectangle to search for.
      * @return  The items in the quad tree that fit in the given rectangle.
@@ -736,7 +782,7 @@ public class Quadtree<DataType extends Vectorizable>
         
         /**
          * Returns true if the given rectangle intersects the bounds for this
-         * node.
+         * node, including when only their edges touch.
          * 
          * @param   rectangle The rectangle to test.
          * @return  True if-and-only-if the given rectangle intersects with
@@ -745,7 +791,14 @@ public class Quadtree<DataType extends Vectorizable>
         public boolean boundsOverlap(
             final Rectangle2D rectangle)
         {
-            return this.bounds.intersects(rectangle);
+            // Note: This does not call the method on the Rectangle2D since it
+            // does not count edges that touch, where there can be items, or
+            // rectangles without any width or height.
+            return this.bounds != null
+                && rectangle.getMaxX() >= this.bounds.getMinX()
+                && rectangle.getMaxY() >= this.bounds.getMinY()
+                && rectangle.getMinX() <= this.bounds.getMaxX()
+                && rectangle.getMinY() <= this.bounds.getMaxY();
         }
         
         /**
@@ -823,7 +876,8 @@ public class Quadtree<DataType extends Vectorizable>
         
         /**
          * Finds all of the items that fall within the region defined by this
-         * node (and its children) and adds it to the given list.
+         * node (and its children) and the given rectangle, including its edges,
+         * and adds them to the given list.
          * 
          * @param   rectangle The rectangle to search in.
          * @param   result The result list to put the items in.
@@ -848,7 +902,10 @@ public class Quadtree<DataType extends Vectorizable>
                     for (DataType item : this.localItems)
                     {
                         final Vector2 point = convertTo2D(item);
-                        if (rectangle.contains(point.getX(), point.getY()))
+                        if (point.getX() >= rectangle.getMinX()
+                            && point.getY() >= rectangle.getMinY()
+                            && point.getX() <= rectangle.getMaxX()
+                            && point.getY() <= rectangle.getMaxY())
                         {
                             result.add(item);
                         }
