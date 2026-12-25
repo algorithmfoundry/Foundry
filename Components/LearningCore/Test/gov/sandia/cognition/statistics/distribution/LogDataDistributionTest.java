@@ -644,6 +644,21 @@ public class LogDataDistributionTest
     }
 
     /**
+     * Tests that setting a value to infinity again keeps the total infinite.
+     */
+    @Test
+    public void testSetLogInfinityTwice()
+    {
+        final LogDataDistribution<String> instance =
+            new LogDataDistribution<>();
+        instance.setLog("a", Double.POSITIVE_INFINITY);
+        instance.setLog("a", Double.POSITIVE_INFINITY);
+        assertEquals(Double.POSITIVE_INFINITY, instance.getLogTotal(), 0.0);
+        instance.setLog("a", 1.0);
+        assertEquals(1.0, instance.getLogTotal(), 0.0);
+    }
+
+    /**
      * Tests remove.
      */
     @Test

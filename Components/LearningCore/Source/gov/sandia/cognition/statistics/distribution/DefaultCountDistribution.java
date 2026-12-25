@@ -22,6 +22,8 @@ import java.util.Map;
 /**
  * A default implementation of {@code CountDistribution} that uses a
  * backing map.
+ * The total cannot be more than {@code Long.MAX_VALUE}; a change that would
+ * make it larger throws an {@code ArithmeticException} and changes nothing.
  *
  * @param   <KeyType>
  *      The type of the key in the distribution.
@@ -124,41 +126,11 @@ public class DefaultCountDistribution<KeyType>
         final long value)
     {
         final MutableLong entry = this.map.get(key);
-        long newValue = 0;
-        long delta;
-        if (entry == null)
-        {
-            if (value > 0)
-            {
-                // Put directly rather than calling set, to avoid another
-                // lookup.
-                this.map.put(key, new MutableLong(value));
-                delta = value;
-                newValue = value;
-            }
-            else
-            {
-                // Counts cannot go below zero.
-                delta = 0;
-            }
-        }
-        else
-        {
-            if ((entry.value + value) >= 0)
-            {
-                delta = value;
-                entry.value += value;
-                newValue = entry.value;
-            }
-            else
-            {
-                // Counts cannot go below zero.
-                delta = -entry.value;
-                entry.value = 0;
-            }
-        }
+        final long oldValue = (entry == null) ? 0 : entry.value;
 
-        this.total += delta;
+        // Counts cannot go below zero.
+        final long newValue = Math.max(0, Math.addExact(oldValue, value));
+        this.replace(key, entry, newValue);
         return newValue;
     }
 
@@ -167,28 +139,37 @@ public class DefaultCountDistribution<KeyType>
         final KeyType key,
         final long value)
     {
-        // This does not call super.set, to avoid another lookup.
-        final MutableLong entry = this.map.get(key);
-        if (entry == null)
+        // Counts cannot go below zero.
+        this.replace(key, this.map.get(key), Math.max(0, value));
+    }
+
+    /**
+     * Replaces the count of the given key and updates the total. It takes
+     * the entry to avoid another lookup.
+     *
+     * @param   key
+     *      The key.
+     * @param   entry
+     *      The entry in the map for the key. Null if it has none.
+     * @param   newValue
+     *      The new count. Cannot be negative.
+     */
+    private void replace(
+        final KeyType key,
+        final MutableLong entry,
+        final long newValue)
+    {
+        // Compute the total first, so an overflow changes nothing.
+        final long oldValue = (entry == null) ? 0 : entry.value;
+        this.total = Math.addExact(this.total, newValue - oldValue);
+        if (entry != null)
+        {
+            entry.value = newValue;
+        }
+        else if (newValue > 0)
         {
             // Only allocate an entry for a positive count.
-            if (value > 0)
-            {
-                this.map.put(key, new MutableLong(value));
-                this.total += value;
-            }
-        }
-        else if (value > 0)
-        {
-            // Replace the existing count.
-            this.total += value - entry.value;
-            entry.value = value;
-        }
-        else
-        {
-            // Counts cannot go below zero.
-            this.total -= entry.value;
-            entry.value = 0;
+            this.map.put(key, new MutableLong(newValue));
         }
     }
 
