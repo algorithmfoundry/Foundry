@@ -178,6 +178,28 @@ public class LogNumberTest
         }
     }
 
+    /**
+     * Tests that a zero with a negative sign, which subtracting can give, is
+     * the same as any other zero.
+     */
+    public void testNegativeZero()
+    {
+        LogNumber zero = new LogNumber();
+        LogNumber negativeZero = LogNumber.createFromValue(3.0);
+        negativeZero.plusEquals(LogNumber.createFromValue(-3.0));
+        assertTrue(negativeZero.isZero());
+        assertTrue(negativeZero.isNegative());
+
+        assertEquals(zero, negativeZero);
+        assertEquals(zero.hashCode(), negativeZero.hashCode());
+        assertEquals(0, zero.compareTo(negativeZero));
+        assertEquals(0, negativeZero.compareTo(zero));
+        assertEquals(1, negativeZero.compareTo(
+            LogNumber.createFromValue(-2.0)));
+        assertEquals(-1, negativeZero.compareTo(
+            LogNumber.createFromValue(2.0)));
+    }
+
     @Override
     public void testPlusEquals()
     {
