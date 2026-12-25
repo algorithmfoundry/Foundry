@@ -685,4 +685,72 @@ public class MathUtilTest
         assertEquals(Double.NaN, MathUtil.divideOrZero(Double.NaN, 2.0));
         assertEquals(Double.NaN, MathUtil.divideOrZero(5.0, Double.NaN));
     }
+
+    /**
+     * Tests that the incomplete gamma and beta functions give NaN for NaN.
+     */
+    public void testIncompleteFunctionsNaN()
+    {
+        final double nan = Double.NaN;
+        assertEquals(nan, MathUtil.lowerIncompleteGammaFunction(nan, 2.0));
+        assertEquals(nan, MathUtil.lowerIncompleteGammaFunction(2.0, nan));
+        assertEquals(nan,
+            MathUtil.regularizedIncompleteBetaFunction(nan, 3.0, 0.5));
+        assertEquals(nan,
+            MathUtil.regularizedIncompleteBetaFunction(2.0, nan, 0.5));
+        assertEquals(nan,
+            MathUtil.regularizedIncompleteBetaFunction(2.0, 3.0, nan));
+    }
+
+    /**
+     * Tests the incomplete gamma and beta functions with large parameters,
+     * which take more steps. The expected values were computed separately with
+     * 50 digits.
+     */
+    public void testIncompleteFunctionsLargeParameters()
+    {
+        final double epsilon = 1.0e-4;
+        assertEquals(0.461482425709,
+            MathUtil.lowerIncompleteGammaFunction(1.0e4, 9990.0), epsilon);
+        assertEquals(0.541137462893,
+            MathUtil.lowerIncompleteGammaFunction(1.0e4, 10010.0), epsilon);
+        assertEquals(0.443951018719,
+            MathUtil.lowerIncompleteGammaFunction(5.0e5, 499900.0), epsilon);
+        assertEquals(0.556413917478,
+            MathUtil.lowerIncompleteGammaFunction(5.0e5, 500100.0), epsilon);
+        assertEquals(0.611350047857, MathUtil.regularizedIncompleteBetaFunction(
+            1.0e4, 1.0e4, 0.501), epsilon);
+        assertEquals(0.158655253931, MathUtil.regularizedIncompleteBetaFunction(
+            5.0e5, 5.0e5, 0.4995), epsilon);
+    }
+
+    /**
+     * Tests that the parts of the incomplete gamma function stop with an
+     * exception when they take too many steps.
+     */
+    public void testIncompleteGammaNotConverged()
+    {
+        try
+        {
+            MathUtil.incompleteGammaContinuedFraction(2.5, -3.0);
+            fail("Should have thrown an exception.");
+        }
+        catch (OperationNotConvergedException e)
+        {
+            // Expected.
+        }
+
+        // This is far larger than the values that lowerIncompleteGammaFunction
+        // uses the series for.
+        try
+        {
+            MathUtil.incompleteGammaSeriesExpansion(1.0e13, 1.0e13);
+            fail("Should have thrown an exception.");
+        }
+        catch (OperationNotConvergedException e)
+        {
+            // Expected.
+        }
+    }
+
 }

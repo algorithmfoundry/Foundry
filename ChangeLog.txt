@@ -41,6 +41,8 @@ Changes since last release:
     * Added MathUtil.logSumExp.
     * Added MathUtil.log and logEquals for arrays.
     * Added MathUtil.divideOrZero.
+    * Fixed the incomplete gamma and beta functions throwing exceptions for NaN. They now give NaN.
+    * Fixed the incomplete gamma and beta functions failing for large parameters.
     * Fixed MutableInteger and MutableLong scaledPlusEquals and scaledMinusEquals not matching scaledPlus and scaledMinus.
     * Fixed custom SparseVector dotTimes and dotTimesEquals failing for some sparse vectors.
     * Fixed custom SparseVector stack failing when a vector stores zeros.

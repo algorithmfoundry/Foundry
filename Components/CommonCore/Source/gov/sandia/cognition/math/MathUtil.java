@@ -28,6 +28,15 @@ import gov.sandia.cognition.util.ArgumentChecker;
  */
 public class MathUtil
 {
+
+    /**
+     * The maximum number of steps for the incomplete gamma and beta functions.
+     * It only stops inputs that would take too long or never converge. The
+     * number of steps grows with the parameters, but even values of 1e10 need
+     * less than a third of this.
+     */
+    private static final int MAX_INCOMPLETE_FUNCTION_ITERATIONS = 1000000;
+
     /**
      * Returns the log of the given base of the given value,
      * y=log_b(x) such that x=b^y
@@ -241,7 +250,6 @@ public class MathUtil
         final double a,
         final double x )
     {
-        final int MAX_ITERATIONS = 1000;
         final double EPS = 3e-7;
         double gamser = 0.0;
 
@@ -259,24 +267,22 @@ public class MathUtil
             double del, sum;
             double ap = a;
             del = sum = 1.0 / a;
-            int n;
-            for (n = 1; n <= MAX_ITERATIONS; n++)
+
+            int iteration = 0;
+            while (Math.abs(del) > Math.abs(sum) * EPS)
             {
+                if (iteration >= MAX_INCOMPLETE_FUNCTION_ITERATIONS)
+                {
+                    throw new OperationNotConvergedException(
+                        "Gamma series expansion did not converge: "
+                        + String.format("a = %f, x = %f", a, x));
+                }
+                iteration++;
                 ap++;
                 del *= x / ap;
                 sum += del;
-                if (Math.abs( del ) < (Math.abs( sum ) * EPS))
-                {
-                    gamser = sum * Math.exp( -x + a * Math.log( x ) - gln );
-                    break;
-                }
             }
-
-            if (n > MAX_ITERATIONS)
-            {
-                throw new OperationNotConvergedException(
-                    "a too large, MAX_ITERATIONS too small in seriesExpansion()" );
-            }
+            gamser = sum * Math.exp( -x + a * Math.log( x ) - gln );
 
         }
 
@@ -312,7 +318,9 @@ public class MathUtil
         final double x )
     {
 
-        LentzMethod lentz = new LentzMethod();
+        final LentzMethod lentz = new LentzMethod(
+            MAX_INCOMPLETE_FUNCTION_ITERATIONS,
+            LentzMethod.DEFAULT_TOLERANCE, LentzMethod.DEFAULT_MIN_DENOMINATOR);
 
         lentz.initializeAlgorithm(0.0);
         lentz.iterate(1.0, (x+1-a) );
@@ -322,6 +330,13 @@ public class MathUtil
             double aterm = -i * (i-a);
             double bterm = x + (2*i+1)-a;
             lentz.iterate(aterm, bterm);
+        }
+
+        if (!lentz.isResultValid())
+        {
+            throw new OperationNotConvergedException(
+                "Lentz's Method failed in Gamma continued fraction: "
+                + String.format("a = %f, x = %f", a, x));
         }
 
         double gln = logGammaFunction( a );
@@ -524,7 +539,9 @@ public class MathUtil
     {
 
         double apb = a+b;
-        LentzMethod lentz = new LentzMethod();
+        final LentzMethod lentz = new LentzMethod(
+            MAX_INCOMPLETE_FUNCTION_ITERATIONS,
+            LentzMethod.DEFAULT_TOLERANCE, LentzMethod.DEFAULT_MIN_DENOMINATOR);
         lentz.initializeAlgorithm( 0.0 );
         lentz.iterate(1.0, 1.0);
         while( lentz.getKeepGoing() )
