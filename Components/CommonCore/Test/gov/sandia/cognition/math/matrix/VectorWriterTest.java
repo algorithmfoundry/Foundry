@@ -13,10 +13,8 @@
  */
 package gov.sandia.cognition.math.matrix;
 
-import java.io.File;
-import java.io.FileReader;
-import java.io.FileWriter;
-import java.io.Reader;
+import java.io.StringReader;
+import java.io.StringWriter;
 import java.io.Writer;
 import java.util.Arrays;
 import java.util.List;
@@ -29,8 +27,6 @@ import junit.framework.TestCase;
  */
 public class VectorWriterTest extends TestCase
 {
-    
-    public String FILENAME = "DenseVectorWriterTest.txt";
     
     protected Random random = new Random(1);
     
@@ -49,16 +45,15 @@ public class VectorWriterTest extends TestCase
         
         try
         {
-            File tempFile = File.createTempFile( FILENAME, null );            
-            Writer file = new FileWriter( tempFile );
-            VectorWriter instance = new VectorWriter( file );
+            Writer out = new StringWriter();
+            VectorWriter instance = new VectorWriter( out );
             Vector vector = VectorFactory.getDefault().copyValues(
                 random.nextGaussian(), random.nextGaussian() );
             instance.write( vector );
             instance = null;
             
-            Reader fin = new FileReader( tempFile );
-            VectorReader reader = new VectorReader( fin );
+            VectorReader reader = new VectorReader(
+                new StringReader( out.toString() ) );
             Vector result = reader.read();
             assertEquals( vector, result );
         }
@@ -76,17 +71,16 @@ public class VectorWriterTest extends TestCase
 
         try
         {
-            File tempFile = File.createTempFile( FILENAME, null );
-            Writer file = new FileWriter( tempFile );
-            VectorWriter instance = new VectorWriter( file );
+            Writer out = new StringWriter();
+            VectorWriter instance = new VectorWriter( out );
             List<Vector> list = Arrays.asList(
                 VectorFactory.getDefault().copyValues( random.nextGaussian(), random.nextGaussian() ),
                 VectorFactory.getDefault().copyValues( random.nextGaussian(), random.nextGaussian(), random.nextGaussian() ) );
             instance.writeCollection( list );
             instance = null;
 
-            Reader fin = new FileReader( tempFile );
-            VectorReader reader = new VectorReader( fin );
+            VectorReader reader = new VectorReader(
+                new StringReader( out.toString() ) );
             List<Vector> vectors = reader.readCollection(false);
             assertEquals( list.size(), vectors.size() );
             for( int i = 0; i < list.size(); i++ )
@@ -94,7 +88,7 @@ public class VectorWriterTest extends TestCase
                 assertEquals( list.get(i), vectors.get(i) );
             }
 
-            reader = new VectorReader(new FileReader( tempFile ));
+            reader = new VectorReader( new StringReader( out.toString() ) );
             try
             {
                 reader.readCollection(true);
@@ -122,10 +116,9 @@ public class VectorWriterTest extends TestCase
                 
         try
         {
-            File tempFile = File.createTempFile( FILENAME, null );            
-            Writer file = new FileWriter( tempFile );
-            VectorWriter instance = new VectorWriter( file );
-            assertEquals( file, instance.getWriter() );
+            Writer out = new StringWriter();
+            VectorWriter instance = new VectorWriter( out );
+            assertEquals( out, instance.getWriter() );
         }
         catch (Exception e)
         {
@@ -143,13 +136,11 @@ public class VectorWriterTest extends TestCase
         
         try
         {
-            File tempFile = File.createTempFile( FILENAME, null );            
-            Writer f1 = new FileWriter( tempFile );
+            Writer f1 = new StringWriter();
             VectorWriter instance = new VectorWriter( f1 );
             assertEquals( f1, instance.getWriter() );
             
-            File tempFile2 = File.createTempFile( FILENAME + "2", null );            
-            Writer f2 = new FileWriter( tempFile2 );
+            Writer f2 = new StringWriter();
             instance.setWriter( f2 );
             assertTrue( f1 != instance.getWriter() );
             assertEquals( f2, instance.getWriter() );
