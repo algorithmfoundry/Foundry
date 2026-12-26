@@ -32,15 +32,16 @@ For the people who use it:
 For the people who read it:
 
 4. **Can it be followed in one pass, and does it look like the code around it?** Clear names, small pieces, steps in a natural order, and comments that say why. Follow how similar classes already do it, so that knowing one helps with the next.
-5. **Is it the smallest change that fully solves the problem?** Reuse what exists, remove what is no longer needed, and leave out what nobody asked for. Tools that only help with working on the code stay out of the repository.
-6. **Is this the right layer?** If simple code is wrong or slow, or needs special cases to work around what it calls, fix what it calls. When one distribution's test took eleven seconds, the fix belonged in the shared method it called, not in the test.
+5. **Is each piece one idea, defined by its essentials?** Aim for small, atomic interfaces, classes and methods that say what something is and no more, so that each is defined once and rarely needs to change. `Evaluator` only asks for an output for an input, and `Weighted` only for a weight, so many classes can use them without knowing about each other. When a piece mixes two ideas, or needs to know about many other classes, look for the smaller pieces it could be combined from.
+6. **Is it the smallest change that fully solves the problem?** Reuse what exists, remove what is no longer needed, and leave out what nobody asked for. Tools that only help with working on the code stay out of the repository.
+7. **Is this the right layer?** If simple code is wrong or slow, or needs special cases to work around what it calls, fix what it calls. When one distribution's test took eleven seconds, the fix belonged in the shared method it called, not in the test.
 
 For the results:
 
-7. **Where else does this happen?** A bug, a slow loop or a repeated piece of code is rarely the only one. Look in sibling classes, parallel implementations, opposite operations and callers, and search for what the code does as well as its name. The same softmax loop, written by hand, was in several learners and in the graph code. Report what you find, and fix it on the same branch only if it is the same concept.
-8. **Does it do only the work the result needs?** Time and memory should follow the size of the real input: no hidden copies, and nothing in a loop that could be done once. Know what a change adds to the common case.
-9. **Is the answer the same whichever way it is computed?** It shouldn't depend on the order of the input, on which implementation is used, or on the run, unless that is the point. Randomness is passed in, so that a run can be repeated.
-10. **What shows that it works?** Prefer evidence to argument: a test that failed before, a measurement, a comparison with an independent calculation. Check the result a user would get, not only the line that changed. A feature that exists but is hard to find or awkward to use is not finished.
+8. **Where else does this happen?** A bug, a slow loop or a repeated piece of code is rarely the only one. Look in sibling classes, parallel implementations, opposite operations and callers, and search for what the code does as well as its name. The same softmax loop, written by hand, was in several learners and in the graph code. Report what you find, and fix it on the same branch only if it is the same concept.
+9. **Does it do only the work the result needs?** Time and memory should follow the size of the real input: no hidden copies, and nothing in a loop that could be done once. Know what a change adds to the common case.
+10. **Is the answer the same whichever way it is computed?** It shouldn't depend on the order of the input, on which implementation is used, or on the run, unless that is the point. Randomness is passed in, so that a run can be repeated.
+11. **What shows that it works?** Prefer evidence to argument: a test that failed before, a measurement, a comparison with an independent calculation. Check the result a user would get, not only the line that changed. A feature that exists but is hard to find or awkward to use is not finished.
 
 ## Style guidelines
 
@@ -135,6 +136,7 @@ The Foundry is a production-grade Java library for machine learning and associat
 - Make tests repeatable. Seed randomness with a `Random` field such as `protected Random random = new Random(1);`, and pass it to the code under test through `setRandom` or its constructor.
 - Compare results with the library's own equality (`Vector.equals(other, epsilon)`, `Matrix.equals(other, epsilon)`, `MathUtil.equals`) rather than writing new assertion helpers.
 - Keep test comments in step with the code they describe.
+- Avoid real input and output in tests, so they stay fast: use in-memory streams, readers and writers rather than files.
 
 Before submitting a pull request, make sure all unit tests pass.
 

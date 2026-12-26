@@ -66,7 +66,8 @@ public void setLearningRate(
 ```
 
 Methods with no parameters stay on one line: `public double getLearningRate()`.
-Interface methods are wrapped the same way, without `final`.
+Interface methods are wrapped the same way, without `final`, and are written
+with an explicit `public`.
 
 ### Expressions and statements
 - No spaces inside parentheses: `foo(a, b)`, `if (x)`.
@@ -290,7 +291,8 @@ Older code puts the description on the same line as the tag
    ```
 
    Every class with parameters has a public no-argument constructor, as a
-   bean must.
+   bean must. Cloneable data classes also have a copy constructor that takes
+   their own type, even when a more general constructor would accept it.
 4. The `clone()` override, if needed.
 5. The core behavior (`evaluate`, `learn`, or the `initializeAlgorithm` /
    `step` / `cleanupAlgorithm` trio).
@@ -323,6 +325,21 @@ are mixed in as extra interfaces rather than through deep concrete
 hierarchies. When adding a feature, first ask which existing interface it is
 an instance of, and implement that.
 
+Each type should be close to atomic: defined once by its essentials, so that
+nobody needs to come back and change it later. This matters most for
+interfaces, since every method on one is something each implementation has to
+provide.
+- Put only what defines the idea in the interface. What can be built from
+  that goes in a `default` method, an `Abstract*` base or a utility.
+- A second idea gets its own type, and a class that needs both combines them.
+- Keep types from having to know about each other. One design for
+  standardizing inputs put a flag in three regression learners. Instead,
+  `VectorStandardizer` works in front of any learner, and the learned
+  functions have an `unstandardize` method, so no learner knows about it.
+
+This is a goal rather than a strict rule: some ideas need several methods, and
+splitting a type that is only ever used whole makes it harder to follow.
+
 A `default` method on an interface is fine for an easy helper, or to add a
 method without breaking classes that already implement the interface. Be
 careful when implementations are meant to differ: one that forgets to override
@@ -341,6 +358,9 @@ result. So:
   constant.
 - The learner holds the latest result (`getResult()`), so it can be
   inspected during a run and after.
+- An example's weight generally means the same as repeating the example: a
+  weight of 3 gives the same answer as three copies, and fractional weights
+  fill in between. This makes a good test.
 
 ### 5.4 The anytime, iterative algorithm lifecycle
 Most learners extend `AbstractAnytimeBatchLearner` (or its supervised
@@ -370,9 +390,12 @@ Check preconditions with `ArgumentChecker.assertIsPositive`,
 `assertIsNonNegative`, `assertIsNotNull`, `assertIsInRangeInclusive` and so
 on, passing the argument name. They throw `IllegalArgumentException` with a
 consistent message ("learningRate must be positive (was -1.0)."). Write
-checks as `!(value > 0.0)` so NaN fails. Dimension mismatches throw
-`DimensionalityMismatchException`. Use these rather than hand-written checks
-or Java `assert`.
+checks as `!(value > 0.0)` so NaN fails. Use these rather than hand-written
+checks or Java `assert`.
+- When one vector or matrix argument has the wrong size, use an
+  `ArgumentChecker` check, which says which argument is wrong. When two
+  vectors or matrices don't match each other, throw
+  `DimensionalityMismatchException`, as `assertSameDimensionality` does.
 - The name passed to `ArgumentChecker` is the real argument or field name
   (`"proportionSum"`), not a description (`"sum of weights"`).
 - A private assertion helper takes the argument name first, like
@@ -580,6 +603,8 @@ repeated, and the principle of least constraint for interfaces and generics.
   through their condition, a flag (`keepGoing`), or a `return` from a small
   method. Restructure the loop condition, or pull the loop into a method that
   returns.
+- **Avoid `do` / `while`** unless the body really has to run once before the
+  check; a plain `while` is easier to follow.
 - **`continue` only as a guard at the top of a loop body** to skip an item
   (`if (example == null) { continue; }`), not in the middle of the logic.
 - **Branches go from special to general**: null or invalid input first, then
