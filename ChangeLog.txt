@@ -148,6 +148,7 @@ Changes since last release:
     * Preserved small counts in logarithmic term weights.
     * Fixed ParallelLatentDirichletAllocationVectorGibbsSampler failing on counts that are not integers.
     * Argument checks in TextCore now name the argument and reject NaN.
+    * Fixed ValenceSpreader failing on scores for documents that were never added.
   * Graph:
     * Louvain, Permanence and PersonalizedPageRank now implement Randomized. Deprecated setRandomSet in favor of setRandom.
     * DenseMemoryGraph and WeightedDenseMemoryGraph now sort edges in a repeatable order.
