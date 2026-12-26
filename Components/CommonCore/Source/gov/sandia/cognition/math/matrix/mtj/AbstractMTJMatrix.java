@@ -116,11 +116,7 @@ public abstract class AbstractMTJMatrix
     protected void setInternalMatrix(
         no.uib.cipr.matrix.Matrix internalMatrix)
     {
-        if( internalMatrix == null )
-        {
-            throw new IllegalArgumentException(
-                "internalMatrix cannot be null!" );
-        }
+        ArgumentChecker.assertIsNotNull("internalMatrix", internalMatrix);
         this.internalMatrix = internalMatrix;
     }
 

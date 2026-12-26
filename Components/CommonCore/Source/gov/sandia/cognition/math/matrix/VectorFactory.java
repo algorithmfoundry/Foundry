@@ -381,11 +381,8 @@ public abstract class VectorFactory<VectorType extends Vector>
         final double[] values)
     {
         final int length = indices.length;
-        if (length != values.length)
-        {
-            throw new IllegalArgumentException(
-                "indices and values must have the same length");
-        }
+        ArgumentChecker.assertSameSize(
+            "indices", length, "values", values.length);
 
         final VectorType result = this.createVector(dimensionality);
 

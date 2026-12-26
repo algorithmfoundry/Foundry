@@ -164,4 +164,14 @@ public class FriedmanConfidenceTest
 
     }
 
+    /**
+     * Tests computeTreatmentRankMeans with treatments of different sizes.
+     */
+    @Test
+    public void testComputeTreatmentRankMeansWrongSize()
+    {
+        assertThrows(IllegalArgumentException.class, () ->
+            FriedmanConfidence.computeTreatmentRankMeans(Arrays.asList(
+                Arrays.asList(1.0, 2.0), Arrays.asList(3.0))));
+    }
 }

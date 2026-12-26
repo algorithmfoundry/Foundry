@@ -108,6 +108,34 @@ public class ArgumentChecker
     }
 
     /**
+     * Asserts that all elements of the given vector are positive. If the
+     * assertion is violated, an IllegalArgumentException is thrown. NaNs are
+     * treated as not positive.
+     *
+     * @param   argument
+     *      The name of the argument.
+     * @param   vector
+     *      The vector to check the elements of. Cannot be null.
+     * @since   4.1.0
+     */
+    public static void assertIsPositive(
+        final String argument,
+        final Vector vector)
+    {
+        assertIsNotNull(argument, vector);
+        final int dimensionality = vector.getDimensionality();
+        for (int i = 0; i < dimensionality; i++)
+        {
+            final double value = vector.get(i);
+            if (!(value > 0.0))
+            {
+                throw new IllegalArgumentException(argument + " element " + i
+                    + " must be positive (was " + value + ").");
+            }
+        }
+    }
+
+    /**
      * Asserts that the given argument is non-negative (>=0.0). If the assertion
      * is violated, an IllegalArgumentException is thrown.
      *
@@ -169,6 +197,34 @@ public class ArgumentChecker
     }
 
     /**
+     * Asserts that all elements of the given vector are non-negative. If the
+     * assertion is violated, an IllegalArgumentException is thrown. NaNs are
+     * treated as not non-negative.
+     *
+     * @param   argument
+     *      The name of the argument.
+     * @param   vector
+     *      The vector to check the elements of. Cannot be null.
+     * @since   4.1.0
+     */
+    public static void assertIsNonNegative(
+        final String argument,
+        final Vector vector)
+    {
+        assertIsNotNull(argument, vector);
+        final int dimensionality = vector.getDimensionality();
+        for (int i = 0; i < dimensionality; i++)
+        {
+            final double value = vector.get(i);
+            if (!(value >= 0.0))
+            {
+                throw new IllegalArgumentException(argument + " element " + i
+                    + " cannot be negative (was " + value + ").");
+            }
+        }
+    }
+
+    /**
      * Asserts that the given argument is in the given range, inclusive.
      * If the assertion is violated, an IllegalArgumentException is thrown.
      * NaNs are treated as outside of the range.
@@ -192,6 +248,33 @@ public class ArgumentChecker
         {
             throw new IllegalArgumentException(
                 "" + argument + " must be between "
+                + lowerBound + " and " + upperBound + " (was " + value + ").");
+        }
+    }
+
+    /**
+     * Asserts that the given argument is in the given range, inclusive.
+     * If the assertion is violated, an IllegalArgumentException is thrown.
+     *
+     * @param   argument
+     *      The name of the argument.
+     * @param   value
+     *      The value of the argument.
+     * @param   lowerBound
+     *      The lower bound of the value (inclusive).
+     * @param   upperBound
+     *      The upper bound of the value (inclusive).
+     * @since   4.1.0
+     */
+    public static void assertIsInRangeInclusive(
+        final String argument,
+        final int value,
+        final int lowerBound,
+        final int upperBound)
+    {
+        if (value < lowerBound || value > upperBound)
+        {
+            throw new IllegalArgumentException(argument + " must be between "
                 + lowerBound + " and " + upperBound + " (was " + value + ").");
         }
     }
@@ -258,6 +341,66 @@ public class ArgumentChecker
                     + lowerBound + " and " + upperBound
                     + " (was " + value + ").");
             }
+        }
+    }
+
+    /**
+     * Asserts that the given argument is greater than the given lower bound and
+     * at most the given upper bound. If the assertion is violated, an
+     * IllegalArgumentException is thrown. NaNs are treated as outside of the
+     * range.
+     *
+     * @param   argument
+     *      The name of the argument.
+     * @param   value
+     *      The value of the argument.
+     * @param   lowerBound
+     *      The lower bound of the value (exclusive).
+     * @param   upperBound
+     *      The upper bound of the value (inclusive).
+     * @since   4.1.0
+     */
+    public static void assertIsInRangeLowerExclusive(
+        final String argument,
+        final double value,
+        final double lowerBound,
+        final double upperBound)
+    {
+        if (!(value > lowerBound && value <= upperBound))
+        {
+            throw new IllegalArgumentException(argument
+                + " must be greater than " + lowerBound + " and at most "
+                + upperBound + " (was " + value + ").");
+        }
+    }
+
+    /**
+     * Asserts that the given argument is at least the given lower bound and
+     * less than the given upper bound. If the assertion is violated, an
+     * IllegalArgumentException is thrown. NaNs are treated as outside of the
+     * range.
+     *
+     * @param   argument
+     *      The name of the argument.
+     * @param   value
+     *      The value of the argument.
+     * @param   lowerBound
+     *      The lower bound of the value (inclusive).
+     * @param   upperBound
+     *      The upper bound of the value (exclusive).
+     * @since   4.1.0
+     */
+    public static void assertIsInRangeUpperExclusive(
+        final String argument,
+        final double value,
+        final double lowerBound,
+        final double upperBound)
+    {
+        if (!(value >= lowerBound && value < upperBound))
+        {
+            throw new IllegalArgumentException(argument
+                + " must be at least " + lowerBound + " and less than "
+                + upperBound + " (was " + value + ").");
         }
     }
 
@@ -358,6 +501,32 @@ public class ArgumentChecker
     }
 
     /**
+     * Asserts that a size is at least the given minimum, such as the number of
+     * examples in a dataset. If the assertion is violated, an
+     * IllegalArgumentException is thrown.
+     *
+     * @param   argument
+     *      The name of the argument.
+     * @param   size
+     *      The size of the argument.
+     * @param   minimum
+     *      The smallest size allowed.
+     * @since   4.1.0
+     */
+    public static void assertSizeAtLeast(
+        final String argument,
+        final int size,
+        final int minimum)
+    {
+        if (size < minimum)
+        {
+            throw new IllegalArgumentException(argument
+                + " must have size at least " + minimum + " (was " + size
+                + ").");
+        }
+    }
+
+    /**
      * Asserts that the given value is at least the given minimum. If the
      * assertion is violated, an IllegalArgumentException is thrown.
      *
@@ -375,6 +544,31 @@ public class ArgumentChecker
         final int minimum)
     {
         if (value < minimum)
+        {
+            throw new IllegalArgumentException(argument + " must be at least "
+                + minimum + " (was " + value + ").");
+        }
+    }
+
+    /**
+     * Asserts that the given value is at least the given minimum. If the
+     * assertion is violated, an IllegalArgumentException is thrown. NaNs are
+     * treated as less than the minimum.
+     *
+     * @param   argument
+     *      The name of the argument.
+     * @param   value
+     *      The value of the argument.
+     * @param   minimum
+     *      The smallest value allowed.
+     * @since   4.1.0
+     */
+    public static void assertIsAtLeast(
+        final String argument,
+        final double value,
+        final double minimum)
+    {
+        if (!(value >= minimum))
         {
             throw new IllegalArgumentException(argument + " must be at least "
                 + minimum + " (was " + value + ").");

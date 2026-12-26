@@ -15,6 +15,7 @@
 package gov.sandia.cognition.math;
 
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for class ProbabilityUtil.
@@ -76,4 +77,12 @@ public class ProbabilityUtilTest
 
     }
 
+    /**
+     * Tests that NaN is not a probability.
+     */
+    public void testAssertIsProbabilityNaN()
+    {
+        assertThrows(IllegalArgumentException.class, () ->
+            ProbabilityUtil.assertIsProbability(Double.NaN));
+    }
 }

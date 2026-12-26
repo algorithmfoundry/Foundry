@@ -6036,4 +6036,22 @@ public class MatrixCorrectnessTest
         fail("Expected NoSuchElementException");
     }
 
+    /**
+     * Tests moving a matrix entry out of the bounds of its matrix.
+     */
+    @Test
+    public void testEntryIndexOutOfBounds()
+    {
+        final MatrixEntry entry = new DenseMatrix(2, 3).iterator().next();
+        entry.setRowIndex(1);
+        entry.setColumnIndex(2);
+        assertThrows(IllegalArgumentException.class, () ->
+            entry.setRowIndex(2));
+        assertThrows(IllegalArgumentException.class, () ->
+            entry.setRowIndex(-1));
+        assertThrows(IllegalArgumentException.class, () ->
+            entry.setColumnIndex(3));
+        assertThrows(IllegalArgumentException.class, () ->
+            entry.setColumnIndex(-1));
+    }
 }

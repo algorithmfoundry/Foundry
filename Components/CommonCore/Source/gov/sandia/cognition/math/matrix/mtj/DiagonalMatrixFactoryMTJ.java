@@ -16,6 +16,7 @@ package gov.sandia.cognition.math.matrix.mtj;
 
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.Random;
 
 /**
@@ -77,11 +78,8 @@ public class DiagonalMatrixFactoryMTJ
         int numRows,
         int numColumns )
     {
-        if( numRows != numColumns )
-        {
-            throw new IllegalArgumentException(
-                "Matrix must be square and diagonal!" );            
-        }
+        ArgumentChecker.assertSameSize(
+            "numRows", numRows, "numColumns", numColumns);
         
         return this.createMatrix( numRows );
         
@@ -151,10 +149,8 @@ public class DiagonalMatrixFactoryMTJ
         final int numColumns,
         final Random random)
     {
-        if (numRows != numColumns)
-        {
-            throw new IllegalArgumentException("numRows != numColumns");
-        }
+        ArgumentChecker.assertSameSize(
+            "numRows", numRows, "numColumns", numColumns);
         
         return this.createUniformRandom(numRows, 0.0, 1.0, random);
     }
@@ -167,11 +163,8 @@ public class DiagonalMatrixFactoryMTJ
         double max,
         Random random)
     {
-        if( numRows != numColumns )
-        {
-            throw new IllegalArgumentException(
-                "numRows != numColumns" );
-        }
+        ArgumentChecker.assertSameSize(
+            "numRows", numRows, "numColumns", numColumns);
 
         return this.createUniformRandom(numRows, min, max, random);
     }
@@ -213,10 +206,8 @@ public class DiagonalMatrixFactoryMTJ
         final int numColumns,
         final Random random)
     {
-        if (numRows != numColumns)
-        {
-            throw new IllegalArgumentException("numRows != numColumns");
-        }
+        ArgumentChecker.assertSameSize(
+            "numRows", numRows, "numColumns", numColumns);
 
         return this.createGaussianRandom(numRows, random);
     }

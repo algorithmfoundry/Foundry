@@ -470,4 +470,145 @@ public class ArgumentCheckerTest
             ArgumentChecker.assertIsSquare("x", null));
         assertEquals("x cannot be null.", error.getMessage());
     }
+
+    /**
+     * Test of assertIsPositive method for a vector, of class ArgumentChecker.
+     */
+    public void testAssertIsPositiveVector()
+    {
+        ArgumentChecker.assertIsPositive("x",
+            new Vector3(1.0, Double.MIN_VALUE, Double.POSITIVE_INFINITY));
+        final IllegalArgumentException error = assertThrows(
+            IllegalArgumentException.class, () ->
+            ArgumentChecker.assertIsPositive("x",
+                new Vector3(1.0, 0.0, 3.0)));
+        assertEquals("x element 1 must be positive (was 0.0).",
+            error.getMessage());
+        assertThrows(IllegalArgumentException.class, () ->
+            ArgumentChecker.assertIsPositive("x",
+                new Vector3(1.0, 2.0, Double.NaN)));
+        assertThrows(IllegalArgumentException.class, () ->
+            ArgumentChecker.assertIsPositive("x",
+                SparseVectorFactoryMTJ.INSTANCE.createVector(2)));
+        assertThrows(IllegalArgumentException.class, () ->
+            ArgumentChecker.assertIsPositive("x", null));
+    }
+
+    /**
+     * Test of assertIsNonNegative method for a vector, of class
+     * ArgumentChecker.
+     */
+    public void testAssertIsNonNegativeVector()
+    {
+        ArgumentChecker.assertIsNonNegative("x",
+            new Vector3(1.0, 0.0, Double.POSITIVE_INFINITY));
+        ArgumentChecker.assertIsNonNegative("x",
+            SparseVectorFactoryMTJ.INSTANCE.createVector(2));
+        final IllegalArgumentException error = assertThrows(
+            IllegalArgumentException.class, () ->
+            ArgumentChecker.assertIsNonNegative("x",
+                new Vector3(1.0, -2.0, 3.0)));
+        assertEquals("x element 1 cannot be negative (was -2.0).",
+            error.getMessage());
+        assertThrows(IllegalArgumentException.class, () ->
+            ArgumentChecker.assertIsNonNegative("x",
+                new Vector3(1.0, 2.0, Double.NaN)));
+        assertThrows(IllegalArgumentException.class, () ->
+            ArgumentChecker.assertIsNonNegative("x", null));
+    }
+
+    /**
+     * Test of assertIsInRangeInclusive method for integers, of class
+     * ArgumentChecker.
+     */
+    public void testAssertIsInRangeInclusiveInt()
+    {
+        ArgumentChecker.assertIsInRangeInclusive("x", 0, 0, 3);
+        ArgumentChecker.assertIsInRangeInclusive("x", 3, 0, 3);
+        final IllegalArgumentException error = assertThrows(
+            IllegalArgumentException.class, () ->
+            ArgumentChecker.assertIsInRangeInclusive("x", 4, 0, 3));
+        assertEquals("x must be between 0 and 3 (was 4).",
+            error.getMessage());
+        assertThrows(IllegalArgumentException.class, () ->
+            ArgumentChecker.assertIsInRangeInclusive("x", -1, 0, 3));
+        assertThrows(IllegalArgumentException.class, () ->
+            ArgumentChecker.assertIsInRangeInclusive("x", 0, 0, -1));
+    }
+
+    /**
+     * Test of assertIsInRangeLowerExclusive method, of class ArgumentChecker.
+     */
+    public void testAssertIsInRangeLowerExclusive()
+    {
+        ArgumentChecker.assertIsInRangeLowerExclusive(
+            "x", 0.1, 0.0, 1.0);
+        ArgumentChecker.assertIsInRangeLowerExclusive(
+            "x", 1.0, 0.0, 1.0);
+        final IllegalArgumentException error = assertThrows(
+            IllegalArgumentException.class, () ->
+            ArgumentChecker.assertIsInRangeLowerExclusive(
+                "x", 0.0, 0.0, 1.0));
+        assertEquals("x must be greater than 0.0 and at most 1.0 (was 0.0).",
+            error.getMessage());
+        assertThrows(IllegalArgumentException.class, () ->
+            ArgumentChecker.assertIsInRangeLowerExclusive(
+                "x", 1.1, 0.0, 1.0));
+        assertThrows(IllegalArgumentException.class, () ->
+            ArgumentChecker.assertIsInRangeLowerExclusive(
+                "x", Double.NaN, 0.0, 1.0));
+    }
+
+    /**
+     * Test of assertIsInRangeUpperExclusive method, of class ArgumentChecker.
+     */
+    public void testAssertIsInRangeUpperExclusive()
+    {
+        ArgumentChecker.assertIsInRangeUpperExclusive(
+            "x", 0.0, 0.0, 1.0);
+        ArgumentChecker.assertIsInRangeUpperExclusive(
+            "x", 0.9, 0.0, 1.0);
+        final IllegalArgumentException error = assertThrows(
+            IllegalArgumentException.class, () ->
+            ArgumentChecker.assertIsInRangeUpperExclusive(
+                "x", 1.0, 0.0, 1.0));
+        assertEquals("x must be at least 0.0 and less than 1.0 (was 1.0).",
+            error.getMessage());
+        assertThrows(IllegalArgumentException.class, () ->
+            ArgumentChecker.assertIsInRangeUpperExclusive(
+                "x", -0.1, 0.0, 1.0));
+        assertThrows(IllegalArgumentException.class, () ->
+            ArgumentChecker.assertIsInRangeUpperExclusive(
+                "x", Double.NaN, 0.0, 1.0));
+    }
+
+    /**
+     * Test of assertSizeAtLeast method, of class ArgumentChecker.
+     */
+    public void testAssertSizeAtLeast()
+    {
+        ArgumentChecker.assertSizeAtLeast("x", 2, 2);
+        ArgumentChecker.assertSizeAtLeast("x", 3, 2);
+        final IllegalArgumentException error = assertThrows(
+            IllegalArgumentException.class, () ->
+            ArgumentChecker.assertSizeAtLeast("x", 1, 2));
+        assertEquals("x must have size at least 2 (was 1).",
+            error.getMessage());
+    }
+
+    /**
+     * Test of assertIsAtLeast method for doubles, of class ArgumentChecker.
+     */
+    public void testAssertIsAtLeastDouble()
+    {
+        ArgumentChecker.assertIsAtLeast("x", 1.5, 1.5);
+        ArgumentChecker.assertIsAtLeast("x", Double.POSITIVE_INFINITY, 1.5);
+        final IllegalArgumentException error = assertThrows(
+            IllegalArgumentException.class, () ->
+            ArgumentChecker.assertIsAtLeast("x", 1.4, 1.5));
+        assertEquals("x must be at least 1.5 (was 1.4).",
+            error.getMessage());
+        assertThrows(IllegalArgumentException.class, () ->
+            ArgumentChecker.assertIsAtLeast("x", Double.NaN, 1.5));
+    }
 }

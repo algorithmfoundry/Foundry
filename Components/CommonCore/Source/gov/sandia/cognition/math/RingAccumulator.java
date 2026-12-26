@@ -14,6 +14,8 @@
 
 package gov.sandia.cognition.math;
 
+import gov.sandia.cognition.util.ArgumentChecker;
+
 
 /**
  * The <code>RingAccumulator</code> class implements a simple object that
@@ -51,8 +53,8 @@ public class RingAccumulator<RingType extends Ring<RingType>>
      * Creates a new instance of RingAccumulator, adding all of the given
      * items to start with.
      *
-     * @param  items The initial set of items to add to the accumulator,
-     *         throws NullPointerException if null
+     * @param  items The initial set of items to add to the accumulator.
+     *         Cannot be null.
      */
     public RingAccumulator(
         Iterable<? extends RingType> items )
@@ -73,17 +75,13 @@ public class RingAccumulator<RingType extends Ring<RingType>>
     /**
      * Adds the given object to the accumulation.
      *
-     * @param  item The object to add to the accumulation,
-     *         throws NullPointerException if null.
+     * @param  item The object to add to the accumulation.
+     *         Cannot be null.
      */
     public void accumulate(
         RingType item )
     {
-        if (item == null)
-        {
-            // Error: Bad parameter.
-            throw new NullPointerException( "Cannot add null." );
-        }
+        ArgumentChecker.assertIsNotNull("item", item);
 
         // We are adding an object so increment the count.
         this.setCount( this.getCount() + 1 );
@@ -104,8 +102,8 @@ public class RingAccumulator<RingType extends Ring<RingType>>
     /**
      * Adds all of the given set of objects onto the accumulation.
      *
-     * @param  items The objects to add to the accumulation,
-     *         throws NullPointerException if null
+     * @param  items The objects to add to the accumulation.
+     *         Cannot be null.
      */
     public void accumulate(
         Iterable<? extends RingType> items )

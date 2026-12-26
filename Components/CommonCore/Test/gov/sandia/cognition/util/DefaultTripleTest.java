@@ -18,9 +18,11 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.LinkedList;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Tests of DefaultTriple
@@ -221,4 +223,16 @@ public class DefaultTripleTest
 
     }
 
+    /**
+     * Tests mergeCollections when the seconds or thirds do not match.
+     */
+    public void testMergeCollectionsWrongSize()
+    {
+        final Collection<Integer> two = Arrays.asList(1, 2);
+        final Collection<Integer> three = Arrays.asList(1, 2, 3);
+        assertThrows(IllegalArgumentException.class, () ->
+            DefaultTriple.mergeCollections(two, three, two));
+        assertThrows(IllegalArgumentException.class, () ->
+            DefaultTriple.mergeCollections(two, two, three));
+    }
 }

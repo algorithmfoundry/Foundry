@@ -14,6 +14,7 @@
 package gov.sandia.cognition.math.matrix.custom;
 
 import gov.sandia.cognition.math.matrix.MatrixEntry;
+import gov.sandia.cognition.util.ArgumentChecker;
 
 /**
  * Implementation is the same for all matrix classes. It seemed less dangerous
@@ -88,12 +89,8 @@ class BaseMatrixEntry
     final public void setRowIndex(
         final int rowIndex)
     {
-        if ((rowIndex < 0) || (rowIndex >= this.matrix.getNumRows()))
-        {
-            throw new IllegalArgumentException("Unable to set row index "
-                + "beyond bounds: " + rowIndex + " not within [0, "
-                + matrix.getNumRows() + ")");
-        }
+        ArgumentChecker.assertIsInRangeInclusive(
+            "rowIndex", rowIndex, 0, this.matrix.getNumRows() - 1);
 
         this.rowIndex = rowIndex;
     }
@@ -116,12 +113,8 @@ class BaseMatrixEntry
     final public void setColumnIndex(
         final int columnIndex)
     {
-        if ((columnIndex < 0) || (columnIndex >= matrix.getNumColumns()))
-        {
-            throw new IllegalArgumentException("Unable to set row index "
-                + "beyond bounds: " + columnIndex + " not within [0, "
-                + matrix.getNumColumns() + ")");
-        }
+        ArgumentChecker.assertIsInRangeInclusive(
+            "columnIndex", columnIndex, 0, this.matrix.getNumColumns() - 1);
 
         this.columnIndex = columnIndex;
     }

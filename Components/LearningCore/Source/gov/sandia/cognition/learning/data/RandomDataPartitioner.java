@@ -96,11 +96,7 @@ public class RandomDataPartitioner<DataType>
         final Random random)
     {
         final int numTotal = data.size();
-        if ( numTotal < 2 )
-        {
-            throw new IllegalArgumentException(
-                "data must have at least 2 items");
-        }
+        ArgumentChecker.assertSizeAtLeast("data", numTotal, 2);
         
         // Make sure the training percent is within range.
         RandomDataPartitioner.checkTrainingPercent(trainingPercent);

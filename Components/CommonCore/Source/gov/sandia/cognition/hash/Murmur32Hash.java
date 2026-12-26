@@ -24,6 +24,7 @@ package gov.sandia.cognition.hash;
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationReferences;
 import gov.sandia.cognition.annotation.PublicationType;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 
 
@@ -88,11 +89,7 @@ public class Murmur32Hash
         byte[] output,
         byte[] seed)
     {
-        if( output.length != 4 )
-        {
-            throw new IllegalArgumentException(
-                "Expected output as length " + LENGTH );
-        }
+        ArgumentChecker.assertSizeEquals("output", output.length, LENGTH);
 
         final int key = hash( input, HashFunctionUtil.toInteger(seed) );
         HashFunctionUtil.toByteArray(key, output);

@@ -110,4 +110,15 @@ public class DoubleReuseRandomTest
         //double randGaussian = rand.nextGaussian();
     }
 
+    /**
+     * Tests the constructors with a length that is not positive.
+     */
+    @Test
+    public void testConstructorsBadLength()
+    {
+        assertThrows(IllegalArgumentException.class, () ->
+            new DoubleReuseRandom(0));
+        assertThrows(IllegalArgumentException.class, () ->
+            new DoubleReuseRandom(0, 1L));
+    }
 }

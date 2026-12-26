@@ -24,7 +24,9 @@ import gov.sandia.cognition.math.matrix.mtj.DenseMatrix;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
 import gov.sandia.cognition.math.matrix.mtj.decomposition.CholeskyDecompositionMTJ;
 import gov.sandia.cognition.statistics.MultivariateClosedFormComputableDistributionTestHarness;
+import gov.sandia.cognition.util.DefaultWeightedValue;
 import java.util.ArrayList;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -547,4 +549,20 @@ public class MultivariateGaussianTest
 
     }
 
+    /**
+     * Tests the maximum likelihood estimators with a single example.
+     */
+    public void testMaximumLikelihoodTooFew()
+    {
+        final ArrayList<Vector> data = new ArrayList<Vector>();
+        data.add(new Vector3(1.0, 2.0, 3.0));
+        final ArrayList<DefaultWeightedValue<Vector>> weighted =
+            new ArrayList<DefaultWeightedValue<Vector>>();
+        weighted.add(new DefaultWeightedValue<Vector>(data.get(0), 2.0));
+        assertThrows(IllegalArgumentException.class, () ->
+            MultivariateGaussian.MaximumLikelihoodEstimator.learn(data, 0.1));
+        assertThrows(IllegalArgumentException.class, () ->
+            MultivariateGaussian.WeightedMaximumLikelihoodEstimator.learn(
+                weighted, 0.1));
+    }
 }

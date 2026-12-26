@@ -21,6 +21,7 @@ import gov.sandia.cognition.math.UnivariateStatisticsUtil;
 import gov.sandia.cognition.statistics.distribution.ChiSquareDistribution;
 import gov.sandia.cognition.statistics.distribution.SnedecorFDistribution;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -142,11 +143,7 @@ public class FriedmanConfidence
             new ArrayList<ArrayList<Double>>( K );
         for( Collection<? extends Number> treatment : data )
         {
-            if( treatment.size() != N )
-            {
-                throw new IllegalArgumentException(
-                    "All treatments must be the same size!" );
-            }
+            ArgumentChecker.assertSizeEquals("treatment", treatment.size(), N);
             int n = 0;
             for( Number observation : treatment )
             {

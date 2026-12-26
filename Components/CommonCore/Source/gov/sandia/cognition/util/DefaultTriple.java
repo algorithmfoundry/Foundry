@@ -160,11 +160,8 @@ public class DefaultTriple<FirstType, SecondType, ThirdType>
     {
         // Ensure that the two collections are of the same size.
         final int count = firsts.size();
-        if (count != seconds.size() || count != thirds.size())
-        {
-            throw new IllegalArgumentException(
-                "Collections are not the same size.");
-        }
+        ArgumentChecker.assertSameSize("firsts", firsts, "seconds", seconds);
+        ArgumentChecker.assertSameSize("firsts", firsts, "thirds", thirds);
 
         // Create the result list.
         final ArrayList<DefaultTriple<FirstType, SecondType, ThirdType>> result 

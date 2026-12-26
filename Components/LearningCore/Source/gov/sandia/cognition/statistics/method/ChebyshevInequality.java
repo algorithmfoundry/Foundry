@@ -16,6 +16,7 @@ package gov.sandia.cognition.statistics.method;
 
 import gov.sandia.cognition.math.UnivariateStatisticsUtil;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.Pair;
 import java.util.Collection;
 
@@ -102,12 +103,8 @@ public class ChebyshevInequality
         double confidence )
     {
         
-        if( (confidence <= 0.0) ||
-            (confidence > 1.0) )
-        {
-            throw new IllegalArgumentException(
-                "Confidence must be 0 < confidence <= 1" );
-        }
+        ArgumentChecker.assertIsInRangeLowerExclusive(
+            "confidence", confidence, 0.0, 1.0);
         
         // 1-confidence = Pr{ abs(X-mean) >= a } <= variance / a^2
         

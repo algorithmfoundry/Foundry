@@ -59,8 +59,7 @@ public class Combinations
         int k )
     {
         ArgumentChecker.assertIsPositive("N", N );
-        ArgumentChecker.assertIsNonNegative("k", k );
-        ArgumentChecker.assertIsInRangeInclusive("0<=k<=N", k, 0, N);
+        ArgumentChecker.assertIsInRangeInclusive("k", k, 0, N);
         this.N = N;
         this.k = k;
     }

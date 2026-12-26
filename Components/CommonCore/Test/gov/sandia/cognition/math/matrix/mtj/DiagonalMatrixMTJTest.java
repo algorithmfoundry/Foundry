@@ -784,4 +784,17 @@ public class DiagonalMatrixMTJTest
         assertThrows(DimensionalityMismatchException.class, () ->
             instance.times(DenseVectorFactoryMTJ.INSTANCE.createVector(4)));
     }
+
+    /**
+     * Tests getSubMatrix with a maximum less than the minimum.
+     */
+    public void testGetSubMatrixBadRange()
+    {
+        final DiagonalMatrixMTJ instance =
+            DiagonalMatrixFactoryMTJ.INSTANCE.createMatrix(3);
+        assertThrows(IllegalArgumentException.class, () ->
+            instance.getSubMatrix(2, 1, 0, 1));
+        assertThrows(IllegalArgumentException.class, () ->
+            instance.getSubMatrix(0, 1, 2, 1));
+    }
 }

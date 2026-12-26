@@ -269,4 +269,24 @@ public class StudentizedRangeDistributionTest
                 StudentizedRangeDistribution.APStat.qtrng(bad, 5.0, 3.0));
         }
     }
+
+    /**
+     * Tests APStat of class StudentizedRangeDistribution with bad degrees of
+     * freedom or numbers of samples.
+     */
+    public void testBadDegreesOfFreedomOrSamples()
+    {
+        assertThrows(IllegalArgumentException.class, () ->
+            StudentizedRangeDistribution.APStat.prtrng(3.0, 0.9, 3.0));
+        assertThrows(IllegalArgumentException.class, () ->
+            StudentizedRangeDistribution.APStat.prtrng(3.0, 5.0, 1.9));
+        assertThrows(IllegalArgumentException.class, () ->
+            StudentizedRangeDistribution.APStat.prtrng(3.0, Double.NaN, 3.0));
+        assertThrows(IllegalArgumentException.class, () ->
+            StudentizedRangeDistribution.APStat.qtrng(0.95, 0.9, 3.0));
+        assertThrows(IllegalArgumentException.class, () ->
+            StudentizedRangeDistribution.APStat.qtrng(0.95, 5.0, 1.9));
+        assertThrows(IllegalArgumentException.class, () ->
+            StudentizedRangeDistribution.APStat.qtrng(0.95, Double.NaN, 3.0));
+    }
 }

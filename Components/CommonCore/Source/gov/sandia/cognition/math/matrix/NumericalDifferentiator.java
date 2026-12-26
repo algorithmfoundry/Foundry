@@ -20,6 +20,7 @@ import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.evaluator.StatefulEvaluator;
 import gov.sandia.cognition.math.DifferentiableEvaluator;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.CloneableSerializable;
 import gov.sandia.cognition.util.ObjectUtil;
 
@@ -125,11 +126,7 @@ public abstract class NumericalDifferentiator<InputType,OutputType,DerivativeTyp
     public void setDelta(
         double delta )
     {
-        if( delta <= 0.0 )
-        {
-            throw new IllegalArgumentException(
-                "delta must be > 0.0" );
-        }
+        ArgumentChecker.assertIsPositive("delta", delta);
         this.delta = delta;
     }
 

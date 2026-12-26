@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.collection;
 
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.AbstractList;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -73,11 +74,7 @@ public class RangeExcludedArrayList<E>
             throw new IndexOutOfBoundsException(
                 "toIndex = " + toIndex);
         }
-        else if (fromIndex > toIndex)
-        {
-            throw new IllegalArgumentException(
-                "fromIndex(" + fromIndex + ") > toIndex(" + toIndex + ")");
-        }
+        ArgumentChecker.assertIsAtLeast("toIndex", toIndex, fromIndex);
 
         // Save the data. We save the size exlcuded in order to avoid computing
         // the difference each time.

@@ -20,6 +20,7 @@ import gov.sandia.cognition.statistics.method.ConfidenceInterval;
 import java.util.Arrays;
 import junit.framework.*;
 import java.util.Collection;
+import static org.junit.Assert.assertThrows;
 
 /**
  *
@@ -83,5 +84,19 @@ public class BernoulliConfidenceTest extends TestCase
         assertEquals( n, nhat );
         
     }
-    
+
+    /**
+     * Tests computeSampleSize with values that are not in (0, 1].
+     */
+    public void testComputeSampleSizeBadValues()
+    {
+        assertThrows(IllegalArgumentException.class, () ->
+            BernoulliConfidence.computeSampleSize(0.0, 0.95));
+        assertThrows(IllegalArgumentException.class, () ->
+            BernoulliConfidence.computeSampleSize(1.1, 0.95));
+        assertThrows(IllegalArgumentException.class, () ->
+            BernoulliConfidence.computeSampleSize(0.01, 0.0));
+        assertThrows(IllegalArgumentException.class, () ->
+            BernoulliConfidence.computeSampleSize(0.01, 1.1));
+    }
 }

@@ -15,6 +15,7 @@
 package gov.sandia.cognition.math;
 
 import gov.sandia.cognition.collection.ArrayUtil;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Random;
@@ -139,12 +140,8 @@ public class Permutation
         final int k,
         final Random random)
     {
-        if (k > n)
-        {
-            throw new IllegalArgumentException(
-                "The value k (" + k + ") cannot be greater than n (" + n + ")");
-        }
-        else if (k == n)
+        ArgumentChecker.assertIsInRangeInclusive("k", k, 0, n);
+        if (k == n)
         {
             return createPermutation(n, random);
         }

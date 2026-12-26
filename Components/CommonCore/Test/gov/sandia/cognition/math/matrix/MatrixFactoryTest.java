@@ -15,6 +15,7 @@
 package gov.sandia.cognition.math.matrix;
 
 import java.util.Random;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for MatrixFactoryTest.
@@ -59,4 +60,13 @@ public class MatrixFactoryTest
         return this.createFactory().createUniformRandom(M, N, -RANGE, RANGE, random);
     }
 
+    /**
+     * Tests copyArray with rows of different sizes.
+     */
+    public void testCopyArrayRowSizes()
+    {
+        assertThrows(IllegalArgumentException.class, () ->
+            MatrixFactory.getDefault().copyArray(
+                new double[][] {{1.0, 2.0}, {3.0}}));
+    }
 }

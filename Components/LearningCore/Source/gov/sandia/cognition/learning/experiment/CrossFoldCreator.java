@@ -118,11 +118,7 @@ public class CrossFoldCreator<DataType>
         final Random random)
     {
         final int total = data.size();
-        if (total  < 2)
-        {
-            throw new IllegalArgumentException(
-                "data must have at least 2 items");
-        }
+        ArgumentChecker.assertSizeAtLeast("data", total, 2);
         CrossFoldCreator.checkNumFolds(numFolds);
         
         // Randomize the data before splitting it.

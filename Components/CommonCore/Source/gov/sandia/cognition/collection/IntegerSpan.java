@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.collection;
 
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.CloneableSerializable;
 import java.util.AbstractSet;
 import java.util.Iterator;
@@ -55,10 +56,7 @@ public class IntegerSpan
         final int minValue,
         final int maxValue )
     {
-        if (minValue > maxValue)
-        {
-            throw new IllegalArgumentException( "minValue must be < maxValue" );
-        }
+        ArgumentChecker.assertIsAtLeast("maxValue", maxValue, minValue);
         this.setMinValue( minValue );
         this.setMaxValue( maxValue );
     }

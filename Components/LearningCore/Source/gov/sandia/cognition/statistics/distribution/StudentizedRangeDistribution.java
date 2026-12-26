@@ -534,15 +534,9 @@ public class StudentizedRangeDistribution
 
             double prtrng = 0;
 
-            if (v < 1) {
-                throw new IllegalArgumentException(
-                        "Degrees of freedom must be >= 1.");
-            }
+            ArgumentChecker.assertIsAtLeast("v", v, 1.0);
 
-            if (r < 2) {
-                throw new IllegalArgumentException(
-                        "Number of samples must be >= 2.");
-            }
+            ArgumentChecker.assertIsAtLeast("r", r, 2.0);
 
             if (q <= 0) {
                 return prtrng;
@@ -696,15 +690,9 @@ public class StudentizedRangeDistribution
 
             // Check input parameters
 
-            if (v < 1) {
-                throw new IllegalArgumentException(
-                        "Degrees of freedom must be >= 1.");
-            }
+            ArgumentChecker.assertIsAtLeast("v", v, 1.0);
 
-            if (r < 2) {
-                throw new IllegalArgumentException(
-                        "Number of samples must be >= 2.");
-            }
+            ArgumentChecker.assertIsAtLeast("r", r, 2.0);
 
             ArgumentChecker.assertIsInRangeInclusive("p", p, 0.9, 0.99);
 

@@ -94,12 +94,7 @@ public class RandomByTwoFoldCreator<DataType>
         final Collection<? extends DataType> data)
     {
         final int size = CollectionUtil.size(data);
-        if (size < 2)
-        {
-            // Need at least two elements.
-            throw new IllegalArgumentException(
-                "data must have at least 2 elements.");
-        }
+        ArgumentChecker.assertSizeAtLeast("data", size, 2);
 
         // Figure out the actual number of splits and folds
         final int actualNumSplits = Math.min(size, this.getNumSplits());

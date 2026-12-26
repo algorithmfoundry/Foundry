@@ -18,6 +18,7 @@ import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.math.ProbabilityUtil;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.Collection;
 
 /**
@@ -167,18 +168,11 @@ public class BernoulliConfidence
         double confidence )
     {
         
-        if( (accuracy <= 0.0) ||
-            (accuracy > 1.0) )
-        {
-            throw new IllegalArgumentException( "Accuracy must be (0,1]" );
-        }
+        ArgumentChecker.assertIsInRangeLowerExclusive(
+            "accuracy", accuracy, 0.0, 1.0);
         
-        if( (confidence <= 0.0) ||
-            (confidence > 1.0) )
-        {
-            throw new IllegalArgumentException(
-                "Confidence must be (0,1]" );
-        }
+        ArgumentChecker.assertIsInRangeLowerExclusive(
+            "confidence", confidence, 0.0, 1.0);
         
         
         // We're using the Chebyshev Inequality with a Binomial assumption here:

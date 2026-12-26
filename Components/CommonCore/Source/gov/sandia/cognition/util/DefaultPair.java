@@ -214,11 +214,7 @@ public class DefaultPair<FirstType, SecondType>
     {
         // Ensure that the two collections are of the same size.
         int count = firsts.size();
-        if (count != seconds.size())
-        {
-            throw new IllegalArgumentException(
-                "Collections are not the same size.");
-        }
+        ArgumentChecker.assertSameSize("firsts", firsts, "seconds", seconds);
 
         // Create the result list.
         ArrayList<DefaultPair<FirstType, SecondType>> result =
