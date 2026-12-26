@@ -18,6 +18,7 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 import java.util.ArrayList;
 
@@ -96,11 +97,8 @@ public abstract class LinearCombinationFunction<InputType, OutputType>
     public void setCoefficients(
         Vector coefficients )
     {
-        if (coefficients.getDimensionality() != this.getBasisFunctions().size())
-        {
-            throw new IllegalArgumentException(
-                "Must have as many coefficients as basis functions!" );
-        }
+        ArgumentChecker.assertDimensionalityEquals("coefficients", coefficients,
+            this.getBasisFunctions().size());
         this.coefficients = coefficients;
     }
 

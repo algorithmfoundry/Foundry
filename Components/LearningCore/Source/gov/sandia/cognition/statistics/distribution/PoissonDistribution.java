@@ -30,6 +30,7 @@ import gov.sandia.cognition.statistics.EstimableDistribution;
 import gov.sandia.cognition.statistics.ProbabilityMassFunction;
 import gov.sandia.cognition.statistics.ProbabilityMassFunctionUtil;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.WeightedValue;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -167,7 +168,7 @@ public class PoissonDistribution
     public void convertFromVector(
         final Vector parameters)
     {
-        parameters.assertDimensionalityEquals(1);
+        ArgumentChecker.assertDimensionalityEquals("parameters", parameters, 1);
         this.setRate( parameters.getElement(0) );
     }
 

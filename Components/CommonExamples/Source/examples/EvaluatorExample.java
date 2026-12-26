@@ -19,6 +19,7 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 
 /**
  * This class shows how to create an Evaluator, one of the most basic
@@ -402,11 +403,9 @@ public class EvaluatorExample
         public void convertFromVector(
             Vector parameters)
         {
-            if( parameters.getDimensionality() != 2 )
-            {
-                throw new IllegalArgumentException(
-                    "Expected 2 parameters: [ magnitude phase ]" );
-            }
+            // The parameters are the magnitude and phase.
+            ArgumentChecker.assertDimensionalityEquals(
+                "parameters", parameters, 2);
             this.setMagnitude(parameters.getElement(0));
             this.setPhase(parameters.getElement(1));
         }

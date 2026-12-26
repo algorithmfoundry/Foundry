@@ -27,6 +27,7 @@ import gov.sandia.cognition.math.matrix.VectorInputEvaluator;
 import gov.sandia.cognition.math.matrix.VectorOutputEvaluator;
 import gov.sandia.cognition.math.matrix.VectorizableVectorFunction;
 import gov.sandia.cognition.util.AbstractRandomized;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 import java.util.Random;
 
@@ -352,7 +353,8 @@ public class ThreeLayerFeedforwardNeuralNetwork
         int num3 = numHidden * numOutput;
         int num4 = numOutput;
         int num = num1 + num2 + num3 + num4;
-        parameters.assertDimensionalityEquals(num);
+        ArgumentChecker.assertDimensionalityEquals(
+            "parameters", parameters, num);
 
         Vector p1 = parameters.subVector(0,num1-1);
         Vector p2 = parameters.subVector(num1,num1+num2-1);

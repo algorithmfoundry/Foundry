@@ -28,6 +28,7 @@ import gov.sandia.cognition.statistics.InvertibleCumulativeDistributionFunction;
 import gov.sandia.cognition.statistics.UnivariateProbabilityDensityFunction;
 import gov.sandia.cognition.statistics.SmoothCumulativeDistributionFunction;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.WeightedValue;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -194,7 +195,7 @@ public class LaplaceDistribution
     public void convertFromVector(
         final Vector parameters)
     {
-        parameters.assertDimensionalityEquals(2);
+        ArgumentChecker.assertDimensionalityEquals("parameters", parameters, 2);
         this.setMean( parameters.getElement(0) );
         this.setScale( parameters.getElement(1) );
     }

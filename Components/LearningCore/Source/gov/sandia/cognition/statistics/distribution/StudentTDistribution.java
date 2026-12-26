@@ -30,6 +30,7 @@ import gov.sandia.cognition.statistics.UnivariateProbabilityDensityFunction;
 import gov.sandia.cognition.statistics.SmoothCumulativeDistributionFunction;
 import gov.sandia.cognition.statistics.method.InverseTransformSampling;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.Pair;
 import gov.sandia.cognition.util.WeightedValue;
 import java.util.ArrayList;
@@ -226,7 +227,7 @@ public class StudentTDistribution
     public void convertFromVector(
         final Vector parameters )
     {
-        parameters.assertDimensionalityEquals(3);
+        ArgumentChecker.assertDimensionalityEquals("parameters", parameters, 3);
         this.setDegreesOfFreedom( parameters.getElement( 0 ) );
         this.setMean( parameters.getElement(1) );
         this.setPrecision( parameters.getElement(2) );

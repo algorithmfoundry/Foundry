@@ -176,7 +176,7 @@ public class ExponentialDistribution
     public void convertFromVector(
         final Vector parameters)
     {
-        parameters.assertDimensionalityEquals(1);
+        ArgumentChecker.assertDimensionalityEquals("parameters", parameters, 1);
         this.setRate( parameters.getElement(0) );
     }
 

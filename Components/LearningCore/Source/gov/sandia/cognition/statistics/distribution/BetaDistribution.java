@@ -27,6 +27,7 @@ import gov.sandia.cognition.statistics.EstimableDistribution;
 import gov.sandia.cognition.statistics.UnivariateProbabilityDensityFunction;
 import gov.sandia.cognition.statistics.SmoothCumulativeDistributionFunction;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.Pair;
 import gov.sandia.cognition.util.WeightedValue;
 import java.util.ArrayList;
@@ -171,11 +172,7 @@ public class BetaDistribution
     public void convertFromVector(
         final Vector parameters )
     {
-        if (parameters.getDimensionality() != 2)
-        {
-            throw new IllegalArgumentException(
-                "Expecting 2-dimensional parameter Vector!" );
-        }
+        ArgumentChecker.assertDimensionalityEquals("parameters", parameters, 2);
 
         this.setAlpha( parameters.getElement( 0 ) );
         this.setBeta( parameters.getElement( 1 ) );

@@ -23,6 +23,7 @@ import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.VectorUtil;
 import gov.sandia.cognition.math.matrix.decomposition.EigenvectorPowerIteration;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 
 /**
@@ -99,11 +100,8 @@ public class MarkovChain
         Matrix transitionProbability )
     {
 
-        if( !transitionProbability.isSquare() )
-        {
-            throw new IllegalArgumentException(
-                "transitionProbability must be square!" );
-        }
+        ArgumentChecker.assertIsSquare(
+            "transitionProbability", transitionProbability);
 
         final int k = transitionProbability.getNumRows();
         initialProbability.assertDimensionalityEquals( k );
@@ -223,11 +221,8 @@ public class MarkovChain
     public void setTransitionProbability(
         Matrix transitionProbability)
     {
-        if( !transitionProbability.isSquare() )
-        {
-            throw new IllegalArgumentException(
-                "Transition Probability must be square" );
-        }
+        ArgumentChecker.assertIsSquare(
+            "transitionProbability", transitionProbability);
         this.normalizeTransitionMatrix(transitionProbability);
         this.transitionProbability = transitionProbability;
     }

@@ -22,6 +22,7 @@ import gov.sandia.cognition.statistics.AbstractClosedFormSmoothUnivariateDistrib
 import gov.sandia.cognition.statistics.InvertibleCumulativeDistributionFunction;
 import gov.sandia.cognition.statistics.UnivariateProbabilityDensityFunction;
 import gov.sandia.cognition.statistics.SmoothCumulativeDistributionFunction;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.ArrayList;
 import java.util.Random;
 
@@ -243,7 +244,7 @@ public class ParetoDistribution
     public void convertFromVector(
         Vector parameters)
     {
-        parameters.assertDimensionalityEquals(3);
+        ArgumentChecker.assertDimensionalityEquals("parameters", parameters, 3);
         this.setShape( parameters.getElement(0) );
         this.setScale( parameters.getElement(1) );
         this.setShift( parameters.getElement(2) );

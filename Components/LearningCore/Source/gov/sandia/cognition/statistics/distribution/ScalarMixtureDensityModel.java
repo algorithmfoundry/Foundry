@@ -179,7 +179,8 @@ public class ScalarMixtureDensityModel
             ps.add( p );
         }
 
-        parameters.assertDimensionalityEquals(dim);
+        ArgumentChecker.assertDimensionalityEquals(
+            "parameters", parameters, dim);
 
         int index = 0;
         for( int i = 0; i < this.getDistributionCount(); i++ )

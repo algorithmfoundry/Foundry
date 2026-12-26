@@ -17,6 +17,7 @@ package gov.sandia.cognition.learning.function.categorization;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.Vectorizable;
+import gov.sandia.cognition.util.ArgumentChecker;
 
 /**
  * The {@code ScalarThresholdBinaryCategorizer} class implements a binary 
@@ -78,11 +79,7 @@ public class ScalarThresholdBinaryCategorizer
     public void convertFromVector(
         final Vector parameters)
     {
-        if( parameters.getDimensionality() != 1 )
-        {
-            throw new IllegalArgumentException(
-                "Parameter size must be 1." );
-        }
+        ArgumentChecker.assertDimensionalityEquals("parameters", parameters, 1);
         this.setThreshold(parameters.getElement(0));
     }
 

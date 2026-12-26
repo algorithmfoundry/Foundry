@@ -4,6 +4,7 @@ package gov.sandia.cognition.learning.algorithm.minimization.matrix;
 import gov.sandia.cognition.algorithm.IterativeAlgorithm;
 import gov.sandia.cognition.algorithm.IterativeAlgorithmListener;
 import gov.sandia.cognition.learning.data.InputOutputPair;
+import gov.sandia.cognition.math.matrix.DimensionalityMismatchException;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.custom.DenseVector;
 import gov.sandia.cognition.math.matrix.custom.DiagonalMatrix;
@@ -432,7 +433,7 @@ public class IterativeMatrixSolversTest
             steepDesc.learn(mvm);
             assertFalse(true);
         }
-        catch (IllegalArgumentException e)
+        catch (DimensionalityMismatchException e)
         {
             // Correct path
         }
@@ -441,7 +442,7 @@ public class IterativeMatrixSolversTest
             conjGrad.learn(mvm);
             assertFalse(true);
         }
-        catch (IllegalArgumentException e)
+        catch (DimensionalityMismatchException e)
         {
             // Correct path
         }

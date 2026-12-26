@@ -18,6 +18,7 @@ import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.custom.DiagonalMatrix;
+import gov.sandia.cognition.util.ArgumentChecker;
 
 /**
  * Implements a diagonal preconditioner for a matrix-vector multiplier.
@@ -53,11 +54,7 @@ public class MatrixVectorMultiplierDiagonalPreconditioner
     public MatrixVectorMultiplierDiagonalPreconditioner(Matrix m)
     {
         super(m);
-        if (!m.isSquare())
-        {
-            throw new IllegalArgumentException("This preconditioner only works "
-                + "on square matrices");
-        }
+        ArgumentChecker.assertIsSquare("m", m);
         int n = m.getNumRows();
         Minv = new DiagonalMatrix(n);
         for (int i = 0; i < n; ++i)

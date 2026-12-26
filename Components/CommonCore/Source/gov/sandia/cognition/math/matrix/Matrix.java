@@ -399,6 +399,13 @@ public interface Matrix
     public boolean isSquare();
 
     /**
+     * Throws a DimensionalityMismatchException if this matrix is not square.
+     *
+     * @since   4.1.0
+     */
+    public void assertIsSquare();
+
+    /**
      * Solves for "X" in the equation: this*X = B
      *
      * @param B Must satisfy this.getNumColumns() == B.getNumRows();

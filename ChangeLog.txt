@@ -36,6 +36,9 @@ Changes since last release:
     * Added CollectionUtil.countNonNull and findFirstK.
     * Added ArrayUtil.countNonZeros, gallopingSearch and createRange.
     * Added Matrix.incrementDiagonal.
+    * Added Matrix.assertIsSquare.
+    * Matrix operations throw DimensionalityMismatchException for wrong sizes.
+    * convertFromVector throws IllegalArgumentException for wrong sizes.
     * Added cloneDense and cloneSparse to Vector and Matrix.
     * Added compact to the custom SparseVector and SparseMatrix.
     * Added VectorIntersectionIterator and VectorUtil.nextNonZeroOrNull.

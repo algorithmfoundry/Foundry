@@ -14,7 +14,6 @@
 
 package gov.sandia.cognition.math;
 
-import gov.sandia.cognition.math.matrix.DimensionalityMismatchException;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.mtj.Vector1;
@@ -300,7 +299,7 @@ public class MutableLongTest
         {
             instance.convertFromVector(new Vector2());
         }
-        catch (DimensionalityMismatchException e)
+        catch (IllegalArgumentException e)
         {
             exceptionThrown = true;
         }

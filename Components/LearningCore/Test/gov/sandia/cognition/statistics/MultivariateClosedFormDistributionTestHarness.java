@@ -122,8 +122,10 @@ public abstract class MultivariateClosedFormDistributionTestHarness<RingType ext
             f.convertFromVector( z1 );
             fail( "Cannot convert from a N-1 dimension Vector!" );
         }
-        catch (Exception e)
+        catch (IllegalArgumentException e)
         {
+            assertTrue(e.getMessage().startsWith(
+                "parameters must have dimensionality"));
             System.out.println( "Good: " + e );
         }
 
@@ -133,8 +135,10 @@ public abstract class MultivariateClosedFormDistributionTestHarness<RingType ext
             f.convertFromVector( z1 );
             fail( "Cannot convert from a N+1 dimension Vector!" );
         }
-        catch (Exception e)
+        catch (IllegalArgumentException e)
         {
+            assertTrue(e.getMessage().startsWith(
+                "parameters must have dimensionality"));
             System.out.println( "Good: " + e );
         }
 

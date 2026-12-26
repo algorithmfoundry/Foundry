@@ -23,6 +23,7 @@ import gov.sandia.cognition.math.matrix.MatrixEntry;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.MatrixReader;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
@@ -447,12 +448,9 @@ public class DenseMatrix
     {
 
         double[] myParameters = this.getArray();
+        ArgumentChecker.assertDimensionalityEquals(
+            "parameters", parameters, myParameters.length);
         double[] vectorParameters = parameters.getArray();
-
-        if (myParameters.length != vectorParameters.length)
-        {
-            throw new IllegalArgumentException( "Dimensions do not match" );
-        }
 
         for (int i = 0; i < myParameters.length; i++)
         {

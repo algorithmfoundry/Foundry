@@ -26,6 +26,7 @@ import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.statistics.bayesian.AbstractBayesianParameter;
 import gov.sandia.cognition.statistics.bayesian.BayesianParameter;
 import gov.sandia.cognition.statistics.distribution.MultivariateGaussian;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.Arrays;
 
 /**
@@ -226,8 +227,9 @@ public class MultivariateGaussianMeanBayesianEstimator
     public MultivariateGaussian createConditionalDistribution(
         Vector parameter)
     {
-        parameter.assertDimensionalityEquals(
-            this.parameter.getConditionalDistribution().getInputDimensionality() );
+        ArgumentChecker.assertDimensionalityEquals("parameter", parameter,
+            this.parameter.getConditionalDistribution()
+                .getInputDimensionality());
         return super.createConditionalDistribution(parameter);
     }
 

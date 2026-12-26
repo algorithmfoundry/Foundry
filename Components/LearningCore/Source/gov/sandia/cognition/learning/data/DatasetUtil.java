@@ -123,12 +123,8 @@ public class DatasetUtil
 
         for (InputOutputPair<? extends Vector, ? extends Vector> pair : dataset)
         {
-            if ((pair.getInput().getDimensionality() != M) ||
-                (pair.getOutput().getDimensionality() != M))
-            {
-                throw new IllegalArgumentException(
-                    "All input-output Vectors must have same dimension!");
-            }
+            pair.getInput().assertDimensionalityEquals(M);
+            pair.getOutput().assertDimensionalityEquals(M);
 
             for (int i = 0; i < M; i++)
             {
@@ -178,11 +174,7 @@ public class DatasetUtil
         for (Vector data : dataset)
         {
 
-            if (M != data.getDimensionality())
-            {
-                throw new IllegalArgumentException(
-                    "All vectors in the dataset must be the same size");
-            }
+            data.assertDimensionalityEquals(M);
 
             for (int i = 0; i < M; i++)
             {

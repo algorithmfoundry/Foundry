@@ -23,6 +23,7 @@ import gov.sandia.cognition.statistics.DistributionEstimator;
 import gov.sandia.cognition.statistics.EstimableDistribution;
 import gov.sandia.cognition.statistics.ProbabilityMassFunction;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.Pair;
 import java.util.Collection;
 import java.util.Random;
@@ -137,7 +138,7 @@ public class UniformIntegerDistribution
     public void convertFromVector(
         final Vector parameters)
     {
-        parameters.assertDimensionalityEquals(2);
+        ArgumentChecker.assertDimensionalityEquals("parameters", parameters, 2);
         final int a = (int) parameters.getElement(0);
         final int b = (int) parameters.getElement(1);
 

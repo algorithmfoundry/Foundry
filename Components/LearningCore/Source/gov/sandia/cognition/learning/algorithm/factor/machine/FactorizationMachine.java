@@ -19,6 +19,7 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorEntry;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.VectorInputEvaluator;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 
 /**
@@ -295,7 +296,8 @@ public class FactorizationMachine
     public void convertFromVector(
         final Vector parameters)
     {
-        parameters.assertDimensionalityEquals(this.getParameterCount());
+        ArgumentChecker.assertDimensionalityEquals(
+            "parameters", parameters, this.getParameterCount());
         final int d = this.getInputDimensionality();
         
         // Get the bias.

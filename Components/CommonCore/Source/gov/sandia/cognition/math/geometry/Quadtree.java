@@ -430,11 +430,7 @@ public class Quadtree<DataType extends Vectorizable>
         final DataType item)
     {
         final Vector vector = item.convertToVector();
-        if (vector.getDimensionality() != 2)
-        {
-            throw new IllegalArgumentException(
-                "Quadtree only accepts two-dimensional data");
-        }
+        ArgumentChecker.assertDimensionalityEquals("item", vector, 2);
         return new Vector2(vector);
     }
     

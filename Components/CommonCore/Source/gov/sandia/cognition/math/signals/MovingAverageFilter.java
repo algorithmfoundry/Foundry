@@ -20,6 +20,7 @@ import gov.sandia.cognition.collection.FiniteCapacityBuffer;
 import gov.sandia.cognition.evaluator.AbstractStatefulEvaluator;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
+import gov.sandia.cognition.util.ArgumentChecker;
 
 /**
  * A type of filter using a moving-average calculation.  That is, a finite
@@ -129,10 +130,8 @@ public class MovingAverageFilter
     public void convertFromVector(
         Vector parameters )
     {
-        if( this.getNumMovingAverageCoefficients() != parameters.getDimensionality() )
-        {
-            throw new IllegalArgumentException( "Wrong number of parameters!" );
-        }
+        ArgumentChecker.assertDimensionalityEquals("parameters", parameters,
+            this.getNumMovingAverageCoefficients());
         this.setMovingAverageCoefficients( parameters );
     }
 

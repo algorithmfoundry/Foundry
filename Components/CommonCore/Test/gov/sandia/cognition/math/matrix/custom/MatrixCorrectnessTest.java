@@ -3819,7 +3819,7 @@ public class MatrixCorrectnessTest
             m1.convertFromVector(v1);
             assertFalse(true);
         }
-        catch (DimensionalityMismatchException e)
+        catch (IllegalArgumentException e)
         {
         }
         try
@@ -3827,7 +3827,7 @@ public class MatrixCorrectnessTest
             m1.convertFromVector(v2);
             assertFalse(true);
         }
-        catch (DimensionalityMismatchException e)
+        catch (IllegalArgumentException e)
         {
         }
         try
@@ -3835,7 +3835,7 @@ public class MatrixCorrectnessTest
             diag1.convertFromVector(v1);
             assertFalse(true);
         }
-        catch (DimensionalityMismatchException e)
+        catch (IllegalArgumentException e)
         {
         }
         try
@@ -3843,7 +3843,7 @@ public class MatrixCorrectnessTest
             diag1.convertFromVector(v2);
             assertFalse(true);
         }
-        catch (DimensionalityMismatchException e)
+        catch (IllegalArgumentException e)
         {
         }
         try
@@ -3859,7 +3859,7 @@ public class MatrixCorrectnessTest
             s1.convertFromVector(v1);
             assertFalse(true);
         }
-        catch (DimensionalityMismatchException e)
+        catch (IllegalArgumentException e)
         {
         }
         try
@@ -3867,7 +3867,7 @@ public class MatrixCorrectnessTest
             s1.convertFromVector(v2);
             assertFalse(true);
         }
-        catch (DimensionalityMismatchException e)
+        catch (IllegalArgumentException e)
         {
         }
 
@@ -4382,7 +4382,7 @@ public class MatrixCorrectnessTest
             m1.inverse();
             assertTrue(false);
         }
-        catch (IllegalStateException e)
+        catch (DimensionalityMismatchException e)
         { // correct path 
         }
         try
@@ -4390,7 +4390,7 @@ public class MatrixCorrectnessTest
             m1.getSubMatrix(0, 2, 3, 4).inverse();
             assertTrue(false);
         }
-        catch (IllegalStateException e)
+        catch (DimensionalityMismatchException e)
         { // correct path 
         }
         try
@@ -4398,7 +4398,7 @@ public class MatrixCorrectnessTest
             s1.inverse();
             assertTrue(false);
         }
-        catch (IllegalStateException e)
+        catch (DimensionalityMismatchException e)
         { // correct path 
         }
         try
@@ -4406,7 +4406,7 @@ public class MatrixCorrectnessTest
             s1.getSubMatrix(0, 0, 0, 1).inverse();
             assertTrue(false);
         }
-        catch (IllegalStateException e)
+        catch (DimensionalityMismatchException e)
         { // correct path 
         }
         // diag can't be non-square
@@ -4493,7 +4493,7 @@ public class MatrixCorrectnessTest
             m1.logDeterminant();
             assertFalse(true);
         }
-        catch (IllegalStateException e)
+        catch (DimensionalityMismatchException e)
         {
             // correct path
         }
@@ -4502,7 +4502,7 @@ public class MatrixCorrectnessTest
             m2.logDeterminant();
             assertFalse(true);
         }
-        catch (IllegalStateException e)
+        catch (DimensionalityMismatchException e)
         {
             // correct path
         }
@@ -4511,7 +4511,7 @@ public class MatrixCorrectnessTest
             s1.logDeterminant();
             assertFalse(true);
         }
-        catch (IllegalStateException e)
+        catch (DimensionalityMismatchException e)
         {
             // correct path
         }
@@ -4520,7 +4520,7 @@ public class MatrixCorrectnessTest
             s2.logDeterminant();
             assertFalse(true);
         }
-        catch (IllegalStateException e)
+        catch (DimensionalityMismatchException e)
         {
             // correct path
         }
@@ -5319,7 +5319,7 @@ public class MatrixCorrectnessTest
             m1.solve(m2);
             assertFalse(true);
         }
-        catch (IllegalStateException e)
+        catch (DimensionalityMismatchException e)
         {
             // Correct path
         }
@@ -5328,7 +5328,7 @@ public class MatrixCorrectnessTest
             m2.solve(m1);
             assertFalse(true);
         }
-        catch (IllegalStateException e)
+        catch (DimensionalityMismatchException e)
         {
             // Correct path
         }
@@ -5337,7 +5337,7 @@ public class MatrixCorrectnessTest
             s1.solve(m2.getSubMatrix(0, 1, 0, 1));
             assertFalse(true);
         }
-        catch (IllegalStateException e)
+        catch (DimensionalityMismatchException e)
         {
             // Correct path
         }
@@ -5346,7 +5346,7 @@ public class MatrixCorrectnessTest
             s2.getSubMatrix(0, 2, 0, 1).solve(m2);
             assertFalse(true);
         }
-        catch (IllegalStateException e)
+        catch (DimensionalityMismatchException e)
         {
             // Correct path
         }
@@ -5356,7 +5356,7 @@ public class MatrixCorrectnessTest
             m1.getSubMatrix(0, 1, 0, 1).solve(m2);
             assertFalse(true);
         }
-        catch (IllegalArgumentException e)
+        catch (DimensionalityMismatchException e)
         {
             // correct path
         }
@@ -5365,7 +5365,7 @@ public class MatrixCorrectnessTest
             m1.getSubMatrix(0, 2, 0, 2).solve(m2.getSubMatrix(0, 1, 0, 1));
             assertFalse(true);
         }
-        catch (IllegalArgumentException e)
+        catch (DimensionalityMismatchException e)
         {
             // correct path
         }
@@ -5374,7 +5374,7 @@ public class MatrixCorrectnessTest
             s1.getSubMatrix(0, 1, 0, 1).solve(m2);
             assertFalse(true);
         }
-        catch (IllegalArgumentException e)
+        catch (DimensionalityMismatchException e)
         {
             // correct path
         }
@@ -5383,7 +5383,7 @@ public class MatrixCorrectnessTest
             s2.getSubMatrix(0, 5, 0, 5).solve(m2);
             assertFalse(true);
         }
-        catch (IllegalArgumentException e)
+        catch (DimensionalityMismatchException e)
         {
             // correct path
         }
@@ -5392,7 +5392,7 @@ public class MatrixCorrectnessTest
             diag1.solve(m2);
             assertFalse(true);
         }
-        catch (IllegalArgumentException e)
+        catch (DimensionalityMismatchException e)
         {
             // correct path
         }
@@ -5401,7 +5401,7 @@ public class MatrixCorrectnessTest
             diag2.solve(s2);
             assertFalse(true);
         }
-        catch (IllegalArgumentException e)
+        catch (DimensionalityMismatchException e)
         {
             // correct path
         }
@@ -5413,7 +5413,7 @@ public class MatrixCorrectnessTest
             m1.solve(v1.subVector(0, 2));
             assertFalse(true);
         }
-        catch (IllegalStateException e)
+        catch (DimensionalityMismatchException e)
         {
             // Correct path
         }
@@ -5422,7 +5422,7 @@ public class MatrixCorrectnessTest
             m2.solve(v1.subVector(0, 2));
             assertFalse(true);
         }
-        catch (IllegalStateException e)
+        catch (DimensionalityMismatchException e)
         {
             // Correct path
         }
@@ -5431,7 +5431,7 @@ public class MatrixCorrectnessTest
             s1.solve(v1.subVector(0, 1));
             assertFalse(true);
         }
-        catch (IllegalStateException e)
+        catch (DimensionalityMismatchException e)
         {
             // Correct path
         }
@@ -5440,7 +5440,7 @@ public class MatrixCorrectnessTest
             s2.solve(v1.subVector(0, 5));
             assertFalse(true);
         }
-        catch (IllegalStateException e)
+        catch (DimensionalityMismatchException e)
         {
             // Correct path
         }
@@ -5450,7 +5450,7 @@ public class MatrixCorrectnessTest
             m1.getSubMatrix(0, 1, 0, 1).solve(v1);
             assertFalse(true);
         }
-        catch (IllegalArgumentException e)
+        catch (DimensionalityMismatchException e)
         {
             // correct path
         }
@@ -5459,7 +5459,7 @@ public class MatrixCorrectnessTest
             m1.getSubMatrix(0, 2, 0, 2).solve(v1.subVector(0, 1));
             assertFalse(true);
         }
-        catch (IllegalArgumentException e)
+        catch (DimensionalityMismatchException e)
         {
             // correct path
         }
@@ -5468,7 +5468,7 @@ public class MatrixCorrectnessTest
             s1.getSubMatrix(0, 1, 0, 1).solve(v1);
             assertFalse(true);
         }
-        catch (IllegalArgumentException e)
+        catch (DimensionalityMismatchException e)
         {
             // correct path
         }
@@ -5477,7 +5477,7 @@ public class MatrixCorrectnessTest
             s2.getSubMatrix(0, 5, 0, 5).solve(v1.subVector(0, 4));
             assertFalse(true);
         }
-        catch (IllegalArgumentException e)
+        catch (DimensionalityMismatchException e)
         {
             // correct path
         }
@@ -5486,7 +5486,7 @@ public class MatrixCorrectnessTest
             diag1.solve(v1.subVector(0, 2));
             assertFalse(true);
         }
-        catch (IllegalArgumentException e)
+        catch (DimensionalityMismatchException e)
         {
             // correct path
         }
@@ -5495,7 +5495,7 @@ public class MatrixCorrectnessTest
             diag2.solve(v1.subVector(0, 2));
             assertFalse(true);
         }
-        catch (IllegalArgumentException e)
+        catch (DimensionalityMismatchException e)
         {
             // correct path
         }

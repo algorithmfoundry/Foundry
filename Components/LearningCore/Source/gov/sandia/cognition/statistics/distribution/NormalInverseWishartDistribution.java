@@ -23,6 +23,7 @@ import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.statistics.AbstractDistribution;
 import gov.sandia.cognition.statistics.ClosedFormComputableDistribution;
 import gov.sandia.cognition.statistics.ProbabilityDensityFunction;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -265,7 +266,8 @@ public class NormalInverseWishartDistribution
         Vector parameters)
     {
         final int d = this.getInputDimensionality();
-        parameters.assertDimensionalityEquals( 1+d + 1+d*d );
+        ArgumentChecker.assertDimensionalityEquals(
+            "parameters", parameters, 1+d + 1+d*d);
         this.setCovarianceDivisor( parameters.getElement(0) );
         Vector mean = parameters.subVector(1, d);
         this.gaussian.setMean(mean);

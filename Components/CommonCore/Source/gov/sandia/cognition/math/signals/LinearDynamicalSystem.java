@@ -18,6 +18,7 @@ import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationReferences;
 import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.evaluator.AbstractStatefulEvaluator;
+import gov.sandia.cognition.math.matrix.DimensionalityMismatchException;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
@@ -25,6 +26,7 @@ import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.VectorInputEvaluator;
 import gov.sandia.cognition.math.matrix.VectorOutputEvaluator;
 import gov.sandia.cognition.math.matrix.VectorizableVectorFunction;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 
 
@@ -156,18 +158,15 @@ public class LinearDynamicalSystem
         Matrix C )
     {
         
-        if( !A.isSquare() )
-        {
-            throw new IllegalArgumentException( "A must be square!" );
-        }
+        ArgumentChecker.assertIsSquare("A", A);
         if( A.getNumRows() != B.getNumRows() )
         {
-            throw new IllegalArgumentException(
+            throw new DimensionalityMismatchException(
                 "A and B must have same number of rows!" );
         }
         if( A.getNumRows() != C.getNumColumns() )
         {
-            throw new IllegalArgumentException(
+            throw new DimensionalityMismatchException(
                 "Number of A rows must equal number of C columns!" );
         }
 
@@ -214,11 +213,8 @@ public class LinearDynamicalSystem
 
         int Adim = this.A.getNumRows() * this.A.getNumColumns();
         int Bdim = this.B.getNumRows() * this.B.getNumColumns();
-        if( Adim+Bdim != parameters.getDimensionality() )
-        {
-            throw new IllegalArgumentException(
-                "Number of parameters doesn't equal A and B elements!" );
-        }
+        ArgumentChecker.assertDimensionalityEquals(
+            "parameters", parameters, Adim + Bdim);
 
         Vector av = parameters.subVector(0, Adim-1);
         Vector bv = parameters.subVector(Adim,parameters.getDimensionality()-1);

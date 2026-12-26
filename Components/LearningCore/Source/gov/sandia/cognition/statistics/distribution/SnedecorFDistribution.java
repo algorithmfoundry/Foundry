@@ -21,6 +21,7 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.statistics.AbstractClosedFormUnivariateDistribution;
 import gov.sandia.cognition.statistics.ClosedFormCumulativeDistributionFunction;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Random;
@@ -207,11 +208,7 @@ public class SnedecorFDistribution
     public void convertFromVector(
         final Vector parameters )
     {
-        if( parameters.getDimensionality() != 2 )
-        {
-            throw new IllegalArgumentException(
-                "Parameters must have dimensionality 2" );
-        }
+        ArgumentChecker.assertDimensionalityEquals("parameters", parameters, 2);
         this.setV1( parameters.getElement( 0 ) );
         this.setV2( parameters.getElement( 1 ) );
     }

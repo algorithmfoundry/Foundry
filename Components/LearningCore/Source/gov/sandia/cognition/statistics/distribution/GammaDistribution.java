@@ -236,11 +236,7 @@ public class GammaDistribution
     public void convertFromVector(
         final Vector parameters )
     {
-        if (parameters.getDimensionality() != 2)
-        {
-            throw new IllegalArgumentException(
-                "Expected a 2-dimensional Vector!" );
-        }
+        ArgumentChecker.assertDimensionalityEquals("parameters", parameters, 2);
 
         this.setShape( parameters.getElement( 0 ) );
         this.setScale( parameters.getElement( 1 ) );
