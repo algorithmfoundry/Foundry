@@ -12,6 +12,7 @@ import gov.sandia.cognition.math.matrix.custom.DenseVector;
 import gov.sandia.cognition.math.matrix.custom.DiagonalMatrix;
 import gov.sandia.cognition.math.matrix.custom.ParallelSparseMatrix;
 import gov.sandia.cognition.math.matrix.custom.SparseMatrix;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
@@ -243,17 +244,11 @@ public class MultipartiteValenceMatrix
     private void checkNode(int group,
         int index)
     {
-        if ((group < 0) || (group > (eachPartsStart.length - 1)))
-        {
-            throw new IllegalArgumentException("Input group (" + group
-                + ") outside allowed bounds.");
-        }
-        if ((index < 0) || (index > (eachPartsStart[group + 1]
-            - eachPartsStart[group])))
-        {
-            throw new IllegalArgumentException("Input within group index ("
-                + index + ") outside allowed bounds.");
-        }
+        // The starts have one more entry than there are groups.
+        ArgumentChecker.assertIsInRangeInclusive(
+            "group", group, 0, eachPartsStart.length - 2);
+        ArgumentChecker.assertIsInRangeInclusive("index", index, 0,
+            eachPartsStart[group + 1] - eachPartsStart[group] - 1);
     }
 
     /**

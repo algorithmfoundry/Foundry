@@ -4,6 +4,7 @@ package gov.sandia.cognition.learning.algorithm.semisupervised.valence;
 import gov.sandia.cognition.learning.algorithm.minimization.matrix.ConjugateGradientMatrixSolver;
 import gov.sandia.cognition.math.matrix.Vector;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import org.junit.Test;
 
@@ -140,4 +141,33 @@ public class MultipartiteValenceMatrixTest
         assertTrue(result.getElement(9) < -0.5);
     }
 
+    /**
+     * Tests that groups and indexes past the end are not accepted.
+     */
+    @Test
+    public void testNodeOutOfBounds()
+    {
+        final MultipartiteValenceMatrix instance =
+            new MultipartiteValenceMatrix(Arrays.asList(2, 3), 1);
+
+        // The last node of each group.
+        instance.setElementsScore(0, 1, 1.0, 1.0);
+        instance.setElementsScore(1, 2, 1.0, 1.0);
+        instance.addRelationship(0, 1, 1, 2, 1.0);
+
+        // Each of these is a group and an index.
+        final int[][] badNodes = {{0, 2}, {1, 3}, {2, 0}, {-1, 0}, {0, -1}};
+        for (final int[] bad : badNodes)
+        {
+            assertThrows(IllegalArgumentException.class, () ->
+                instance.setElementsScore(bad[0], bad[1], 1.0, 1.0));
+        }
+        assertThrows(IllegalArgumentException.class, () ->
+            instance.addRelationship(0, 2, 1, 0, 1.0));
+        assertThrows(IllegalArgumentException.class, () ->
+            instance.addRelationship(1, 0, 0, 2, 1.0));
+
+        // The score for the bad index did not go to the next group.
+        assertEquals(0.0, instance.init().get(2), 0.0);
+    }
 }
