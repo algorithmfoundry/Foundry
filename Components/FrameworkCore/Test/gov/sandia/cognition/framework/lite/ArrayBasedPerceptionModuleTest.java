@@ -24,6 +24,7 @@ import gov.sandia.cognition.framework.DefaultSemanticLabel;
 import gov.sandia.cognition.framework.SemanticIdentifier;
 import gov.sandia.cognition.framework.SemanticIdentifierMap;
 import junit.framework.*;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -122,5 +123,18 @@ public class ArrayBasedPerceptionModuleTest
         
         // The module has no settings.
         assertNull(instance.getSettings());
+    }
+
+    /**
+     * Tests the constructor with a null map or factory.
+     */
+    public void testConstructorNull()
+    {
+        assertThrows(IllegalArgumentException.class, () ->
+            new ArrayBasedPerceptionModule(null,
+                DefaultCogxelFactory.INSTANCE));
+        assertThrows(IllegalArgumentException.class, () ->
+            new ArrayBasedPerceptionModule(
+                new DefaultSemanticIdentifierMap(), null));
     }
 }

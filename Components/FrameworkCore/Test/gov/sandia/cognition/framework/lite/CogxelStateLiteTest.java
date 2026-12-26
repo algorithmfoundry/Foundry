@@ -19,11 +19,13 @@ import gov.sandia.cognition.framework.DefaultCogxelFactory;
 import junit.framework.*;
 import gov.sandia.cognition.framework.Cogxel;
 import gov.sandia.cognition.framework.DefaultCogxel;
+import gov.sandia.cognition.framework.DefaultSemanticIdentifier;
 import gov.sandia.cognition.framework.DefaultSemanticIdentifierMap;
 import gov.sandia.cognition.framework.DefaultSemanticLabel;
 import gov.sandia.cognition.framework.SemanticIdentifier;
 import java.util.Collection;
 import java.util.Iterator;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -116,10 +118,6 @@ public class CogxelStateLiteTest
         try
         {
             instance.addCogxel(new DefaultCogxel((SemanticIdentifier) null));
-        }
-        catch ( NullPointerException e )
-        {
-            exceptionThrown = true;
         }
         catch ( IllegalArgumentException e )
         {
@@ -397,5 +395,24 @@ public class CogxelStateLiteTest
         double badl = instance.getCogxelActivation(null);
         assertEquals( 0.0, badl );
 
+    }
+
+    /**
+     * Tests addCogxel with a cogxel that has no identifier.
+     */
+    public void testAddCogxelNoIdentifier()
+    {
+        final CogxelStateLite instance = new CogxelStateLite();
+        final Cogxel cogxel = new DefaultCogxel(
+            new DefaultSemanticIdentifier(new DefaultSemanticLabel("a"), 0))
+        {
+            @Override
+            public SemanticIdentifier getSemanticIdentifier()
+            {
+                return null;
+            }
+        };
+        assertThrows(IllegalArgumentException.class, () ->
+            instance.addCogxel(cogxel));
     }
 }

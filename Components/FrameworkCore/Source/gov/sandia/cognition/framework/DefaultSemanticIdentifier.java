@@ -15,6 +15,8 @@
 
 package gov.sandia.cognition.framework;
 
+import gov.sandia.cognition.util.ArgumentChecker;
+
 /**
  * The <code>DefaultSemanticIdentifier</code> class implements a default 
  * version of the <code>SemanticIdentifier</code> interface that stores the
@@ -83,10 +85,7 @@ public class DefaultSemanticIdentifier
     private void setLabel(
         SemanticLabel label)
     {
-        if ( label  == null )
-        {
-            throw new NullPointerException("The label cannot be null.");
-        }
+        ArgumentChecker.assertIsNotNull("label", label);
         
         this.label = label;
     }

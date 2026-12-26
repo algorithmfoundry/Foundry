@@ -21,6 +21,7 @@ import gov.sandia.cognition.framework.SemanticLabel;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.ArrayList;
 import java.util.Collection;
 
@@ -198,10 +199,7 @@ public class CogxelMatrixConverter
     protected void setColumnConverters(
         ArrayList<CogxelVectorConverter> columnConverters)
     {
-        if( columnConverters == null )
-        {
-            throw new NullPointerException( "columnConverters cannot be null!" );
-        }
+        ArgumentChecker.assertIsNotNull("columnConverters", columnConverters);
         this.columnConverters = columnConverters;
     }
 

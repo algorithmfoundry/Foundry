@@ -32,6 +32,7 @@ import gov.sandia.cognition.math.matrix.mtj.Vector3;
 import java.util.ArrayList;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes: CogxelVectorConverter
@@ -531,5 +532,17 @@ public class CogxelVectorConverterTest
         
         instance.setCogxelFactory(null);
         assertNull(instance.getCogxelFactory());
+    }
+
+    /**
+     * Tests adding a null label and converting null data.
+     */
+    public void testNullArguments()
+    {
+        final CogxelVectorConverter instance = new CogxelVectorConverter();
+        assertThrows(IllegalArgumentException.class, () ->
+            instance.addLabel(null));
+        assertThrows(IllegalArgumentException.class, () ->
+            instance.toCogxels(null, new CogxelStateLite()));
     }
 }

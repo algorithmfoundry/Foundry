@@ -22,6 +22,7 @@ import gov.sandia.cognition.text.relation.SimilarityFunction;
 import gov.sandia.cognition.text.term.TermIndex;
 import gov.sandia.cognition.text.term.vector.CosineSimilarityFunction;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.Collection;
 
 /**
@@ -223,11 +224,7 @@ public class TermVectorSimilarityNetworkCreator
     public void setEffectiveZero(
         final double effectiveZero)
     {
-        if (effectiveZero < 0.0)
-        {
-            throw new IllegalArgumentException(
-                "effectiveZero must be non-negative");
-        }
+        ArgumentChecker.assertIsNonNegative("effectiveZero", effectiveZero);
 
         this.effectiveZero = effectiveZero;
     }

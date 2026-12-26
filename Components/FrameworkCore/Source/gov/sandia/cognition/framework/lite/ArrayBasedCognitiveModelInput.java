@@ -18,6 +18,7 @@ package gov.sandia.cognition.framework.lite;
 
 import gov.sandia.cognition.framework.CognitiveModelInput;
 import gov.sandia.cognition.framework.SemanticIdentifier;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.io.Serializable;
 
 /**
@@ -75,18 +76,10 @@ public class ArrayBasedCognitiveModelInput
     {
         super();
         
-        if ( identifiers == null || values == null )
-        {
-            // Error: Bad inputs.
-            throw new NullPointerException();
-        }
-        else if ( identifiers.length != values.length )
-        {
-            // Error: The two arrays must be the same size.
-            throw new IllegalArgumentException(
-                  "The size of the array of identifiers must match "
-                + "the size of the array of values.");
-        }
+        ArgumentChecker.assertIsNotNull("identifiers", identifiers);
+        ArgumentChecker.assertIsNotNull("values", values);
+        ArgumentChecker.assertSameSize(
+            "identifiers", identifiers.length, "values", values.length);
         
         // We need top copy the arrays.
         if ( copy )
@@ -175,11 +168,7 @@ public class ArrayBasedCognitiveModelInput
     private void setIdentifiers(
         SemanticIdentifier[] identifiers)
     {
-        if ( identifiers == null )
-        {
-            // Error: Bad identifiers.
-            throw new NullPointerException("The identifiers cannot be null.");
-        }
+        ArgumentChecker.assertIsNotNull("identifiers", identifiers);
             
         this.identifiers = identifiers;
     }
@@ -194,11 +183,7 @@ public class ArrayBasedCognitiveModelInput
     private void setValues(
         double[] values)
     {
-        if ( values == null )
-        {
-            // Error: Bad values.
-            throw new NullPointerException("The values cannot be null.");
-        }
+        ArgumentChecker.assertIsNotNull("values", values);
         
         this.values = values;
     }

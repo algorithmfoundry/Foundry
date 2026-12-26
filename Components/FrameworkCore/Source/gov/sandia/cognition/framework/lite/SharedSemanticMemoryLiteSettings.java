@@ -17,6 +17,7 @@ package gov.sandia.cognition.framework.lite;
 
 import gov.sandia.cognition.framework.ShareableCognitiveModuleSettings;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 
 /**
@@ -91,11 +92,7 @@ public class SharedSemanticMemoryLiteSettings
     private void setRecognizer(
         PatternRecognizerLite recognizer)
     {
-        if ( recognizer == null )
-        {
-            // Error: The recognizer cannot be null.
-            throw new NullPointerException("The recognizer cannot be null.");
-        }
+        ArgumentChecker.assertIsNotNull("recognizer", recognizer);
         
         this.recognizer = recognizer;
     }

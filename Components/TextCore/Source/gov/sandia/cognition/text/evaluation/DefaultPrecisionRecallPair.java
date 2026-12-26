@@ -17,6 +17,7 @@ package gov.sandia.cognition.text.evaluation;
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 
 /**
  * A default implementation of the {@code PrecisionRecallPair} interface.
@@ -88,10 +89,8 @@ public class DefaultPrecisionRecallPair
     public void setPrecision(
         final double precision)
     {
-        if (precision < 0.0 || precision > 1.0)
-        {
-            throw new IllegalArgumentException("precision must be between 0.0 and 1.0, inclusive.");
-        }
+        ArgumentChecker.assertIsInRangeInclusive(
+            "precision", precision, 0.0, 1.0);
 
         this.precision = precision;
     }
@@ -110,10 +109,7 @@ public class DefaultPrecisionRecallPair
     public void setRecall(
         final double recall)
     {
-        if (recall < 0.0 || recall > 1.0)
-        {
-            throw new IllegalArgumentException("recall must be between 0.0 and 1.0, inclusive.");
-        }
+        ArgumentChecker.assertIsInRangeInclusive("recall", recall, 0.0, 1.0);
 
         this.recall = recall;
     }

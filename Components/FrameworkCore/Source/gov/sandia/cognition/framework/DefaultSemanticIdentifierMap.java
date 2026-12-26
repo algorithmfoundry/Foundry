@@ -16,6 +16,7 @@
 package gov.sandia.cognition.framework;
 
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -96,11 +97,7 @@ public class DefaultSemanticIdentifierMap
     public SemanticIdentifier addLabel(
         SemanticLabel label)
     {
-        if ( label == null )
-        {
-            // Error: Bad label.
-            throw new IllegalArgumentException("The label cannot be null.");
-        }
+        ArgumentChecker.assertIsNotNull("label", label);
         
         // Look to see if the identifier exists.
         SemanticIdentifier identifier = this.findIdentifier(label);
@@ -256,11 +253,7 @@ public class DefaultSemanticIdentifierMap
     protected void setMapping(
         LinkedHashMap<SemanticLabel, SemanticIdentifier> mapping)
     {
-        if ( mapping == null )
-        {
-            // Error: Bad mapping.
-            throw new NullPointerException("The mapping cannot be null.");
-        }
+        ArgumentChecker.assertIsNotNull("mapping", mapping);
         
         this.mapping = mapping;
     }

@@ -18,6 +18,7 @@ package gov.sandia.cognition.framework.lite;
 import gov.sandia.cognition.framework.SemanticIdentifier;
 import gov.sandia.cognition.framework.SemanticIdentifierMap;
 import gov.sandia.cognition.framework.SemanticLabel;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -364,12 +365,7 @@ public class MutableSemanticMemoryLite
     private void setMutableRecognizer(
         MutablePatternRecognizerLite mutableRecognizer)
     {
-        if ( mutableRecognizer == null )
-        {
-            // Error: Bad mutable recognizer.
-            throw new NullPointerException(
-                "The mutableRecognizer cannot be null.");
-        }
+        ArgumentChecker.assertIsNotNull("mutableRecognizer", mutableRecognizer);
         
         this.mutableRecognizer = mutableRecognizer;
     }
@@ -382,12 +378,8 @@ public class MutableSemanticMemoryLite
     private void setIdentifierToInputIndexMap(
         HashMap<Integer, Integer> identifierToInputIndexMap)
     {
-        if ( identifierToInputIndexMap == null )
-        {
-            // Error: Bad mapping.
-            throw new NullPointerException(
-                "The identifierToInputIndexMap cannot be null.");
-        }
+        ArgumentChecker.assertIsNotNull(
+            "identifierToInputIndexMap", identifierToInputIndexMap);
         
         this.identifierToInputIndexMap = identifierToInputIndexMap;
     }
@@ -400,11 +392,7 @@ public class MutableSemanticMemoryLite
     private void setNodeSet(
         HashSet<SemanticLabel> nodeSet)
     {
-        if ( nodeSet == null )
-        {
-            // Error: Bad label set.
-            throw new NullPointerException("The nodeSet cannot be null.");
-        }
+        ArgumentChecker.assertIsNotNull("nodeSet", nodeSet);
         
         this.nodeSet = nodeSet;
     }

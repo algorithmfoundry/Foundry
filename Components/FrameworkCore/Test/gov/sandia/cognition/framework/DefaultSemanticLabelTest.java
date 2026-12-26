@@ -78,7 +78,7 @@ public class DefaultSemanticLabelTest
         {
             DefaultSemanticLabel badLabel = new DefaultSemanticLabel(null);
         }
-        catch ( NullPointerException npe )
+        catch (IllegalArgumentException npe)
         {
             exceptionThrown = true;
         }

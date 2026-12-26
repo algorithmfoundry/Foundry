@@ -146,12 +146,16 @@ Changes since last release:
   * Text:
     * Preserved small counts in logarithmic term weights.
     * Fixed ParallelLatentDirichletAllocationVectorGibbsSampler failing on counts that are not integers.
+    * Argument checks in TextCore now name the argument and reject NaN.
   * Graph:
     * Louvain, Permanence and PersonalizedPageRank now implement Randomized. Deprecated setRandomSet in favor of setRandom.
     * DenseMemoryGraph and WeightedDenseMemoryGraph now sort edges in a repeatable order.
+    * Argument checks in Louvain and CommunityComparisons now name the argument.
+    * Fixed Louvain exceptions for levels past the end and for nodes that are not in the graph.
   * Framework:
     * Fixed ModelFileHandler throwing ClassCastException for files without a model factory.
     * Fixed files being left open after reading CSV models.
+    * Null arguments now throw IllegalArgumentException, which names the argument.
 
 Release 4.0.1 (2019-03-05):
   * Common:

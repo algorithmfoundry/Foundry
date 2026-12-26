@@ -33,6 +33,7 @@ import gov.sandia.cognition.math.matrix.mtj.Vector3;
 import gov.sandia.cognition.math.signals.LinearDynamicalSystem;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -109,6 +110,8 @@ public class StatefulEvaluatorBasedCognitiveModuleTest
         assertNotNull(internalState);
         assertEquals(evaluator.createDefaultState(), internalState);
 
+        assertThrows(IllegalArgumentException.class, () ->
+            module.readState(null, null));
     }
 
     /**

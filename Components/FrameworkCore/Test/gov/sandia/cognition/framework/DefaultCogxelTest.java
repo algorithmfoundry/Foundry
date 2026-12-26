@@ -80,7 +80,7 @@ public class DefaultCogxelTest
             SemanticIdentifier badID = null;
             DefaultCogxel bad = new DefaultCogxel(badID);
         }
-        catch (NullPointerException npe)
+        catch (IllegalArgumentException npe)
         {
             exceptionThrown = true;
         }
@@ -95,7 +95,7 @@ public class DefaultCogxelTest
         {
             DefaultCogxel bad = new DefaultCogxel(null, 1.0);
         }
-        catch (NullPointerException npe)
+        catch (IllegalArgumentException npe)
         {
             exceptionThrown = true;
         }

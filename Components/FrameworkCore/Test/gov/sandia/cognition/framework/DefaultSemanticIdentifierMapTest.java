@@ -18,6 +18,7 @@ package gov.sandia.cognition.framework;
 import java.util.ArrayList;
 import java.util.Arrays;
 import junit.framework.*;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -161,4 +162,14 @@ public class DefaultSemanticIdentifierMapTest
         assertEquals(1, events.size());
     }
 
+    /**
+     * Tests setMapping with null.
+     */
+    public void testSetMappingNull()
+    {
+        final DefaultSemanticIdentifierMap instance =
+            new DefaultSemanticIdentifierMap();
+        assertThrows(IllegalArgumentException.class, () ->
+            instance.setMapping(null));
+    }
 }

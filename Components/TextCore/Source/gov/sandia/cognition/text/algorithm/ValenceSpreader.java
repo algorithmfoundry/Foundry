@@ -5,6 +5,7 @@ import gov.sandia.cognition.learning.algorithm.minimization.matrix.ConjugateGrad
 import gov.sandia.cognition.learning.algorithm.semisupervised.valence.MultipartiteValenceMatrix;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.Pair;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -97,11 +98,7 @@ public class ValenceSpreader<TermType extends Comparable<TermType>, DocIdType ex
      */
     public void setNumThreads(int numThreads)
     {
-        if (numThreads <= 0)
-        {
-            throw new IllegalArgumentException("Unable to set the number of "
-                + "threads to less than 1");
-        }
+        ArgumentChecker.assertIsPositive("numThreads", numThreads);
         this.numThreads = numThreads;
     }
 
@@ -116,11 +113,7 @@ public class ValenceSpreader<TermType extends Comparable<TermType>, DocIdType ex
      */
     public void setIterativeSolverTolerance(double tolerance)
     {
-        if (tolerance <= 0)
-        {
-            throw new IllegalArgumentException("Unable to set the tolerance "
-                + "to a value less than or equal to zero.");
-        }
+        ArgumentChecker.assertIsPositive("tolerance", tolerance);
         this.tolerance = tolerance;
     }
 
@@ -157,11 +150,7 @@ public class ValenceSpreader<TermType extends Comparable<TermType>, DocIdType ex
         double score,
         double trust)
     {
-        if (trust <= 0)
-        {
-            throw new IllegalArgumentException("Trust must be greater than 0.  "
-                + "Input: " + trust);
-        }
+        ArgumentChecker.assertIsPositive("trust", trust);
         weightedTerms.put(term,
             new DefaultInputOutputPair<Double, Double>(score, trust));
     }
@@ -200,11 +189,7 @@ public class ValenceSpreader<TermType extends Comparable<TermType>, DocIdType ex
         double score,
         double trust)
     {
-        if (trust <= 0)
-        {
-            throw new IllegalArgumentException("Trust must be greater than 0.  "
-                + "Input: " + trust);
-        }
+        ArgumentChecker.assertIsPositive("trust", trust);
         weightedDocuments.put(documentId,
             new DefaultInputOutputPair<Double, Double>(score, trust));
     }
@@ -334,11 +319,7 @@ public class ValenceSpreader<TermType extends Comparable<TermType>, DocIdType ex
      */
     public Result<TermType, DocIdType> spreadValence(int power)
     {
-        if (power <= 0)
-        {
-            throw new IllegalArgumentException("Unable to work with "
-                + "non-positive power: " + power);
-        }
+        ArgumentChecker.assertIsPositive("power", power);
 
         int numDocs = documents.size();
         // First get all of the terms in all of the documents

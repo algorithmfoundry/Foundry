@@ -15,6 +15,7 @@
 package gov.sandia.cognition.framework;
 
 import junit.framework.*;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -235,5 +236,15 @@ public class DefaultSemanticNetworkTest
         // Make sure that a self loop with c still is in the network.
         assertEquals(3.0, net.getAssociation(c, c));
         assertEquals(1, net.getOutLinks(c).size());
+    }
+
+    /**
+     * Tests setLabelNodeMap with null.
+     */
+    public void testSetLabelNodeMapNull()
+    {
+        final DefaultSemanticNetwork instance = new DefaultSemanticNetwork();
+        assertThrows(IllegalArgumentException.class, () ->
+            instance.setLabelNodeMap(null));
     }
 }

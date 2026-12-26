@@ -20,6 +20,7 @@ import gov.sandia.cognition.framework.CognitiveModule;
 import gov.sandia.cognition.framework.CognitiveModuleState;
 import gov.sandia.cognition.framework.DefaultSemanticIdentifierMap;
 import gov.sandia.cognition.framework.SemanticIdentifierMap;
+import gov.sandia.cognition.util.ArgumentChecker;
 
 /**
  * The AbstractCognitiveModelLite class is an abstract class that implements
@@ -71,12 +72,8 @@ public abstract class AbstractCognitiveModelLite
     public void setCognitiveState(
         CognitiveModelLiteState state)
     {
-        if ( this.numModules != state.getNumModuleStates() )
-        {
-            // Error: Wrong number of modules.
-            throw new IllegalArgumentException(
-                "State does not have the proper number of module states.");
-        }
+        ArgumentChecker.assertSizeEquals(
+            "state", state.getNumModuleStates(), this.numModules);
         
         this.state = state;
         
@@ -101,12 +98,8 @@ public abstract class AbstractCognitiveModelLite
     public void initializeCognitiveState(
         CognitiveModelLiteState state)
     {
-        if ( this.numModules != state.getNumModuleStates() )
-        {
-            // Error: Wrong number of modules.
-            throw new IllegalArgumentException(
-                "State does not have the proper number of module states.");
-        }
+        ArgumentChecker.assertSizeEquals(
+            "state", state.getNumModuleStates(), this.numModules);
         
         // Clear the state.
         state.clear();
@@ -162,12 +155,8 @@ public abstract class AbstractCognitiveModelLite
     protected void setSemanticIdentifierMap(
         DefaultSemanticIdentifierMap semanticIdentifierMap)
     {
-        if ( semanticIdentifierMap == null )
-        {
-            // Error: Bad semantic identifier map.
-            throw new NullPointerException(
-                "The semanticIdentifierMap cannot be null.");
-        }
+        ArgumentChecker.assertIsNotNull(
+            "semanticIdentifierMap", semanticIdentifierMap);
         
         this.semanticIdentifierMap = semanticIdentifierMap;
     }

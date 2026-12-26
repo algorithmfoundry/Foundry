@@ -131,7 +131,7 @@ public class CogxelMatrixConverterTest extends TestCase
         try
         {
             instance.fromCogxels( null );
-            fail( "Should have thrown NullPointerException" );
+            fail( "Should have thrown IllegalArgumentException" );
         }
         catch (Exception e)
         {
@@ -171,7 +171,7 @@ public class CogxelMatrixConverterTest extends TestCase
         try
         {
             instance.toCogxels( null, cogxels );
-            fail( "Should have thrown NullPointerException" );
+            fail( "Should have thrown IllegalArgumentException" );
         }
         catch (Exception e)
         {
@@ -184,7 +184,7 @@ public class CogxelMatrixConverterTest extends TestCase
         try
         {
             instance.toCogxels( values, null );
-            fail( "Should have thrown NullPointerException" );
+            fail( "Should have thrown IllegalArgumentException" );
         }
         catch (Exception e)
         {
@@ -238,7 +238,7 @@ public class CogxelMatrixConverterTest extends TestCase
         try
         {
             instance.setColumnConverters( null );
-            fail( "Should have thrown NullPointerException" );
+            fail( "Should have thrown IllegalArgumentException" );
         }
         catch (Exception e)
         {

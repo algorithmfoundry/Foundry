@@ -19,6 +19,7 @@ import gov.sandia.cognition.framework.DefaultSemanticLabel;
 import gov.sandia.cognition.framework.DefaultSemanticNetwork;
 import gov.sandia.cognition.framework.DummyModuleFactory;
 import junit.framework.*;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -132,5 +133,14 @@ public class MutableSemanticMemoryLiteFactoryTest
         assertTrue( recognizer != instance.getRecognizer() );
         instance.setRecognizer(recognizer);
         assertTrue( recognizer == instance.getRecognizer() );
+    }
+
+    /**
+     * Tests setting a null recognizer.
+     */
+    public void testSetRecognizerNull()
+    {
+        assertThrows(IllegalArgumentException.class, () ->
+            new MutableSemanticMemoryLiteFactory(null));
     }
 }

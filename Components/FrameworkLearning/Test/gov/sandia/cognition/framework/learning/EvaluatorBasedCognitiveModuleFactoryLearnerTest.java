@@ -36,6 +36,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedList;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -334,4 +335,24 @@ public class EvaluatorBasedCognitiveModuleFactoryLearnerTest
         assertNull(instance.getLearningDataConverter());
     }
 
+    /**
+     * Tests learn with a null model or with no datasets.
+     */
+    public void testLearnBadArguments()
+    {
+        final EvaluatorBasedCognitiveModuleFactoryLearner
+            <Vector, Vector, Vector> instance =
+            new EvaluatorBasedCognitiveModuleFactoryLearner
+            <Vector, Vector, Vector>();
+        final CognitiveModel model =
+            new CognitiveModelLiteFactory().createModel();
+        final Collection<Collection<CognitiveModelInput>> datasets =
+            new LinkedList<Collection<CognitiveModelInput>>();
+        assertThrows(IllegalArgumentException.class, () ->
+            instance.learn(null, datasets));
+        assertThrows(IllegalArgumentException.class, () ->
+            instance.learn(model, null));
+        assertThrows(IllegalArgumentException.class, () ->
+            instance.learn(model, datasets));
+    }
 }

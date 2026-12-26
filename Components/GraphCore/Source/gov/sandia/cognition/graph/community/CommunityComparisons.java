@@ -16,6 +16,7 @@ package gov.sandia.cognition.graph.community;
 
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -111,12 +112,7 @@ public class CommunityComparisons<NodeNameType>
         // First, make sure they partition the same space
         Set<NodeNameType> su = u.getAllMembers();
         Set<NodeNameType> sv = v.getAllMembers();
-        if (su.size() != sv.size())
-        {
-            throw new IllegalArgumentException(
-                "Input partitionings do not contain the same number of members: "
-                + su.size() + " != " + sv.size());
-        }
+        ArgumentChecker.assertSameSize("u", su, "v", sv);
         Set<NodeNameType> tmp = new HashSet<>(su);
         tmp.retainAll(sv);
         if (tmp.size() != sv.size())

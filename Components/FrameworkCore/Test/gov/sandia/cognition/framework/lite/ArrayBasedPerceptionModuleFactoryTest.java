@@ -20,6 +20,7 @@ import gov.sandia.cognition.framework.DummyModuleFactory;
 import junit.framework.*;
 import gov.sandia.cognition.framework.CogxelFactory;
 import gov.sandia.cognition.framework.DefaultCogxelFactory;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -83,5 +84,14 @@ public class ArrayBasedPerceptionModuleFactoryTest
         ArrayBasedPerceptionModuleFactory instance = 
             new ArrayBasedPerceptionModuleFactory(factory);
         assertEquals(factory, instance.getCogxelFactory());
+    }
+
+    /**
+     * Tests the constructor with a null factory.
+     */
+    public void testConstructorNull()
+    {
+        assertThrows(IllegalArgumentException.class, () ->
+            new ArrayBasedPerceptionModuleFactory(null));
     }
 }

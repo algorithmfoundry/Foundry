@@ -16,6 +16,7 @@
 package gov.sandia.cognition.framework;
 
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 
 /**
  * The <code>DefaultCogxel</code> provides a default implementation of the
@@ -119,20 +120,15 @@ public class DefaultCogxel
     /**
      * Sets the SemanticIdentifier for the Cogxel.
      *
-     * @param semanticIdentifier The new SemanticIdentifier.
-     * @throws NullPointerException If an invalid identifier is given.
+     * @param semanticIdentifier The new SemanticIdentifier. Cannot be null.
      */
     // Note: This setter is private because it should only be called once
     // (from the constructor).
     private void setSemanticIdentifier(
         SemanticIdentifier semanticIdentifier)
     {
-        if ( semanticIdentifier == null )
-        {
-            // Error: Bad identifier.
-            throw new NullPointerException(
-                "A SemanticIdentifier cannot be null.");
-        }
+        ArgumentChecker.assertIsNotNull(
+            "semanticIdentifier", semanticIdentifier);
         
         this.semanticIdentifier = semanticIdentifier;
     }

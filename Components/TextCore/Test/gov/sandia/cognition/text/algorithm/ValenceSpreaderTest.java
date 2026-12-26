@@ -163,4 +163,27 @@ public class ValenceSpreaderTest
         assertTrue(r.documentWeights.get("mean3") <= -.4);
     }
 
+    /**
+     * Tests settings, trusts and powers that are not positive.
+     */
+    @Test
+    public void testBadArguments()
+    {
+        final ValenceSpreader<String, String> instance =
+            new ValenceSpreader<String, String>();
+        assertThrows(IllegalArgumentException.class, () ->
+            instance.setNumThreads(0));
+        assertThrows(IllegalArgumentException.class, () ->
+            instance.setIterativeSolverTolerance(0.0));
+        assertThrows(IllegalArgumentException.class, () ->
+            instance.setIterativeSolverTolerance(Double.NaN));
+        assertThrows(IllegalArgumentException.class, () ->
+            instance.addWeightedTerm("a", 1.0, 0.0));
+        assertThrows(IllegalArgumentException.class, () ->
+            instance.addWeightedTerm("a", 1.0, Double.NaN));
+        assertThrows(IllegalArgumentException.class, () ->
+            instance.addWeightedDocument("a", 1.0, 0.0));
+        assertThrows(IllegalArgumentException.class, () ->
+            instance.spreadValence(0));
+    }
 }

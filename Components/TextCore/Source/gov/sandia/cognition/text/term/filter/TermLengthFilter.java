@@ -17,6 +17,7 @@ package gov.sandia.cognition.text.term.filter;
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.text.term.TermOccurrence;
+import gov.sandia.cognition.util.ArgumentChecker;
 
 /**
  * Implements a filter based on the length of a term. The length is computed
@@ -125,10 +126,9 @@ public class TermLengthFilter
     public void setMinimumLength(
         final Integer minimumLength)
     {
-        if (minimumLength != null && minimumLength < 0)
+        if (minimumLength != null)
         {
-            throw new IllegalArgumentException(
-                "minimumLength must be non-negative");
+            ArgumentChecker.assertIsNonNegative("minimumLength", minimumLength);
         }
         this.minimumLength = minimumLength;
     }
@@ -155,10 +155,9 @@ public class TermLengthFilter
     public void setMaximumLength(
         final Integer maximumLength)
     {
-        if (maximumLength != null && maximumLength <= 0)
+        if (maximumLength != null)
         {
-            throw new IllegalArgumentException(
-                "maximumLength must be non-negative");
+            ArgumentChecker.assertIsPositive("maximumLength", maximumLength);
         }
         this.maximumLength = maximumLength;
     }

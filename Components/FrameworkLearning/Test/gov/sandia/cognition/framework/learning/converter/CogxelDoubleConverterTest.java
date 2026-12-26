@@ -25,6 +25,7 @@ import gov.sandia.cognition.framework.SemanticIdentifierMap;
 import gov.sandia.cognition.framework.SemanticLabel;
 import gov.sandia.cognition.framework.lite.CogxelStateLite;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -200,5 +201,19 @@ public class CogxelDoubleConverterTest
         assertFalse(instance1.equals(null));
         assertFalse(instance2.equals(null));
         assertFalse(instance1.equals("a"));
+    }
+
+    /**
+     * Tests converting to and from cogxels with null arguments.
+     */
+    public void testNullArguments()
+    {
+        final CogxelDoubleConverter instance = new CogxelDoubleConverter();
+        assertThrows(IllegalArgumentException.class, () ->
+            instance.fromCogxels(null));
+        assertThrows(IllegalArgumentException.class, () ->
+            instance.toCogxels(null, new CogxelStateLite()));
+        assertThrows(IllegalArgumentException.class, () ->
+            instance.toCogxels(1.0, null));
     }
 }

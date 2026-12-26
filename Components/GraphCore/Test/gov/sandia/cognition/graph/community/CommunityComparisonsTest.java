@@ -208,4 +208,17 @@ public class CommunityComparisonsTest
             1e-4);
     }
 
+    /**
+     * Tests partitionings with different numbers of members.
+     */
+    @Test
+    public void testDifferentSizes()
+    {
+        final TestPartitioning two =
+            new TestPartitioning(new String[][] {{"a", "b"}});
+        final TestPartitioning three =
+            new TestPartitioning(new String[][] {{"a", "b"}, {"c"}});
+        assertThrows(IllegalArgumentException.class, () ->
+            new CommunityComparisons<String>(two, three));
+    }
 }

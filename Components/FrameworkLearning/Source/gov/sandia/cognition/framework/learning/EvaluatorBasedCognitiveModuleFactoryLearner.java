@@ -21,6 +21,7 @@ import gov.sandia.cognition.framework.CognitiveModelState;
 import gov.sandia.cognition.learning.algorithm.BatchLearner;
 import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 import java.util.Collection;
 import java.util.LinkedList;
@@ -181,14 +182,8 @@ public class EvaluatorBasedCognitiveModuleFactoryLearner<InputType, OutputType,
         Collection<? extends Collection<? extends CognitiveModelInput>> datasets)
     {
         // Check the arguments to make sure they are valid.
-        if ( model == null )
-        {
-            throw new IllegalArgumentException("model is null");
-        }
-        else if ( datasets == null || datasets.size() <= 0 )
-        {
-            throw new IllegalArgumentException("dataSets is null");
-        }
+        ArgumentChecker.assertIsNotNull("model", model);
+        ArgumentChecker.assertIsNotEmpty("datasets", datasets);
         
         // Check the state to make sure it is valid.
         // Note we don't need an output converter at this point, so
