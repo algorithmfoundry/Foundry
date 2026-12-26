@@ -23,6 +23,7 @@ import gov.sandia.cognition.framework.SemanticIdentifier;
 import gov.sandia.cognition.math.matrix.Vector;
 import java.util.Arrays;
 import java.util.Random;
+import static org.junit.Assert.assertThrows;
 
 /**
  *
@@ -177,5 +178,18 @@ public class VectorBasedCognitiveModelInputTest extends TestCase
         assertEquals( instance.getIdentifiers().length, instance.getNumInputs() );
         assertEquals( instance.getValues().getDimensionality(), instance.getNumInputs() );
     }
-    
+
+    /**
+     * Tests the constructor of class VectorBasedCognitiveModelInput with
+     * different numbers of identifiers and values.
+     */
+    public void testConstructorWrongSizes()
+    {
+        final IllegalArgumentException error = assertThrows(
+            IllegalArgumentException.class, () ->
+            new VectorBasedCognitiveModelInput(new SemanticIdentifier[2],
+                VectorFactory.getDefault().createVector(3)));
+        assertEquals("identifiers and values must have the same size (2 != 3).",
+            error.getMessage());
+    }
 }

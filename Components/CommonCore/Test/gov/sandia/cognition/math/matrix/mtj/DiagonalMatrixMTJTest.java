@@ -15,12 +15,14 @@ package gov.sandia.cognition.math.matrix.mtj;
 
 import gov.sandia.cognition.math.ComplexNumber;
 import gov.sandia.cognition.math.RingTestHarness;
+import gov.sandia.cognition.math.matrix.DimensionalityMismatchException;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import junit.framework.Test;
 import junit.framework.TestSuite;
+import static org.junit.Assert.assertThrows;
 
 /**
  * JUnit tests for class DiagonalMatrixMTJTest
@@ -749,7 +751,13 @@ public class DiagonalMatrixMTJTest
         {
             assertEquals( v[i], r.getElement( i ) );
         }
-        
+
+        final IllegalArgumentException error = assertThrows(
+            IllegalArgumentException.class, () ->
+            instance.convertFromVector(
+                VectorFactory.getDefault().createVector(9)));
+        assertEquals("parameters must have dimensionality 3 (was 9).",
+            error.getMessage());
     }
 
     /**
@@ -762,6 +770,18 @@ public class DiagonalMatrixMTJTest
         String r = instance.toString();
         assertNotNull( r );
         System.out.println( "String:\n" + r );
-    }   
+    }
 
+    /**
+     * Tests the times methods, of class DiagonalMatrixMTJ, with sizes that do
+     * not match.
+     */
+    public void testTimesWrongSize()
+    {
+        final DiagonalMatrixMTJ instance = new DiagonalMatrixMTJ(3);
+        assertThrows(DimensionalityMismatchException.class, () ->
+            instance.timesEquals(new DiagonalMatrixMTJ(2)));
+        assertThrows(DimensionalityMismatchException.class, () ->
+            instance.times(DenseVectorFactoryMTJ.INSTANCE.createVector(4)));
+    }
 }

@@ -13,11 +13,13 @@
  */
 package gov.sandia.cognition.math.matrix.mtj;
 
+import gov.sandia.cognition.math.matrix.DimensionalityMismatchException;
 import gov.sandia.cognition.math.matrix.MatrixTestHarness;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixEntry;
 import junit.framework.Test;
 import junit.framework.TestSuite;
+import static org.junit.Assert.assertThrows;
 
 /**
  * JUnit tests for AbstractMTJMatrixTest
@@ -359,5 +361,17 @@ public class AbstractMTJMatrixTest
         Matrix m1 = this.createRandom();
         assertTrue(m1 instanceof DenseMatrix ^ m1.isSparse());
     }
-    
+
+    /**
+     * Test of timesInto method, of class AbstractMTJMatrix, with a destination
+     * of the wrong size.
+     */
+    public void testTimesIntoWrongSize()
+    {
+        final AbstractMTJMatrix matrix =
+            DenseMatrixFactoryMTJ.INSTANCE.createMatrix(2, 3);
+        final DenseVectorFactoryMTJ factory = DenseVectorFactoryMTJ.INSTANCE;
+        assertThrows(DimensionalityMismatchException.class, () ->
+            matrix.timesInto(factory.createVector(3), factory.createVector(3)));
+    }
 }

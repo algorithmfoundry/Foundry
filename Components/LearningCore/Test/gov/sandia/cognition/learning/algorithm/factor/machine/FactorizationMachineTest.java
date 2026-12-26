@@ -390,6 +390,14 @@ public class FactorizationMachineTest
         assertEquals(bias, instance.getBias(), 0.0);
         assertEquals(weights, instance.getWeights());
         assertNull(instance.getFactors());
+
+        final FactorizationMachine wrongSize = new FactorizationMachine(2, 1);
+        final IllegalArgumentException error = assertThrows(
+            IllegalArgumentException.class, () ->
+            wrongSize.convertFromVector(
+                VectorFactory.getDefault().createVector(4)));
+        assertEquals("parameters must have dimensionality 5 (was 4).",
+            error.getMessage());
     }
 
     /**

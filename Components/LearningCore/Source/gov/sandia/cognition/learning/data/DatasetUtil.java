@@ -153,8 +153,8 @@ public class DatasetUtil
      * Takes a dataset of M-dimensional Vectors and turns it into M
      * datasets of Doubles
      * @param dataset
-     * M-dimensional Vectors, throws IllegalArgumentException if all Vectors
-     * aren't the same dimensionality
+     * M-dimensional Vectors, throws DimensionalityMismatchException if all
+     * Vectors aren't the same dimensionality
      * @return
      * M datasets of dataset.size() Doubles
      */

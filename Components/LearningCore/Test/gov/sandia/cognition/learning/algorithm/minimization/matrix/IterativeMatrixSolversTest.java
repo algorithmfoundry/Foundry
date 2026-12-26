@@ -5,6 +5,7 @@ import gov.sandia.cognition.algorithm.IterativeAlgorithm;
 import gov.sandia.cognition.algorithm.IterativeAlgorithmListener;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.math.matrix.DimensionalityMismatchException;
+import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.custom.DenseVector;
 import gov.sandia.cognition.math.matrix.custom.DiagonalMatrix;
@@ -567,4 +568,16 @@ public class IterativeMatrixSolversTest
 
     };
 
+    /**
+     * Tests that the diagonal preconditioner needs a square matrix.
+     */
+    @Test
+    public void diagonalPreconditionerNotSquare()
+    {
+        final IllegalArgumentException error = assertThrows(
+            IllegalArgumentException.class, () ->
+            new MatrixVectorMultiplierDiagonalPreconditioner(
+                MatrixFactory.getDefault().createMatrix(2, 3)));
+        assertEquals("m must be square (was 2x3).", error.getMessage());
+    }
 }

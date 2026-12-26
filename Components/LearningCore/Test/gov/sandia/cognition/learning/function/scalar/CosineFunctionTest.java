@@ -16,6 +16,7 @@ package gov.sandia.cognition.learning.function.scalar;
 
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for CosineFunctionTest.
@@ -232,6 +233,11 @@ public class CosineFunctionTest
         Vector v2 = f.convertToVector();
         assertEquals( v, v2 );
 
+        final IllegalArgumentException error = assertThrows(
+            IllegalArgumentException.class, () ->
+            f.convertFromVector(VectorFactory.getDefault().createVector(2)));
+        assertEquals("parameters must have dimensionality 3 (was 2).",
+            error.getMessage());
     }
 
 
