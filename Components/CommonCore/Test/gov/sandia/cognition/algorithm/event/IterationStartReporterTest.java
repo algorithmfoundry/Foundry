@@ -78,21 +78,24 @@ public class IterationStartReporterTest
 
         algorithm.setIteration(1);
         instance.stepStarted(algorithm);
-        assertEquals("Iteration 1\n", out.toString());
+        assertEquals(String.format("Iteration 1%n"), out.toString());
         instance.stepEnded(algorithm);
 
         algorithm.setIteration(2);
         instance.stepStarted(algorithm);
-        assertEquals("Iteration 1\nIteration 2\n", out.toString());
+        assertEquals(String.format("Iteration 1%nIteration 2%n"),
+            out.toString());
         instance.stepEnded(algorithm);
 
         algorithm.setIteration(104);
         instance.stepStarted(algorithm);
-        assertEquals("Iteration 1\nIteration 2\nIteration 104\n", out.toString());
+        assertEquals(String.format("Iteration 1%nIteration 2%nIteration 104%n"),
+            out.toString());
         instance.stepEnded(algorithm);
 
         instance.algorithmEnded(algorithm);
-        assertEquals("Iteration 1\nIteration 2\nIteration 104\n", out.toString());
+        assertEquals(String.format("Iteration 1%nIteration 2%nIteration 104%n"),
+            out.toString());
 
         out.reset();
         algorithm = new DummyAlgorithm();
@@ -100,16 +103,18 @@ public class IterationStartReporterTest
 
         instance.algorithmStarted(algorithm);
         instance.stepStarted(algorithm);
-        assertEquals("Iteration 0\n", out.toString());
+        assertEquals(String.format("Iteration 0%n"), out.toString());
         instance.stepEnded(algorithm);
 
         algorithm.setIteration(-1);
         instance.stepStarted(algorithm);
-        assertEquals("Iteration 0\nIteration -1\n", out.toString());
+        assertEquals(String.format("Iteration 0%nIteration -1%n"),
+            out.toString());
         instance.stepEnded(algorithm);
 
         instance.algorithmEnded(algorithm);
-        assertEquals("Iteration 0\nIteration -1\n", out.toString());
+        assertEquals(String.format("Iteration 0%nIteration -1%n"),
+            out.toString());
 
         out.reset();
         instance = new IterationStartReporter(outPrintStream, "i=%d");
@@ -117,14 +122,14 @@ public class IterationStartReporterTest
         algorithm.setIteration(321);
         instance.algorithmStarted(algorithm);
         instance.stepStarted(algorithm);
-        assertEquals("i=321\n", out.toString());
+        assertEquals(String.format("i=321%n"), out.toString());
 
         algorithm.setIteration(322);
         instance.stepStarted(algorithm);
-        assertEquals("i=321\ni=322\n", out.toString());
+        assertEquals(String.format("i=321%ni=322%n"), out.toString());
         
         instance.algorithmEnded(algorithm);
-        assertEquals("i=321\ni=322\n", out.toString());
+        assertEquals(String.format("i=321%ni=322%n"), out.toString());
 
         out.reset();
         instance.algorithmStarted(algorithm);
