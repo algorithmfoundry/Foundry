@@ -13,6 +13,7 @@
 
 package gov.sandia.cognition.math.matrix.custom;
 
+import gov.sandia.cognition.io.ObjectSerializationHandler;
 import gov.sandia.cognition.math.ComplexNumber;
 import gov.sandia.cognition.math.matrix.DimensionalityMismatchException;
 import gov.sandia.cognition.math.matrix.Matrix;
@@ -21,12 +22,7 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.DenseMatrixFactoryMTJ;
 import gov.sandia.cognition.testutil.AssertUtil;
 import gov.sandia.cognition.testutil.MatrixUtil;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
 import java.io.IOException;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
 import java.text.DecimalFormat;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
@@ -66,19 +62,15 @@ public class MatrixCorrectnessTest
         m.setElement(3, 2, -1);
         m.setElement(3, 3, 2);
         // Stream it out
-        File f = new File("tmp.oos");
-        ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(f));
-        oos.writeObject(m);
-        oos.close();
+        byte[] bytes = ObjectSerializationHandler.convertToBytes(m);
 
         // Read it back into another matrix
-        ObjectInputStream ois = new ObjectInputStream(new FileInputStream(f));
-        SparseMatrix input = (SparseMatrix) ois.readObject();
+        SparseMatrix input =
+            (SparseMatrix) ObjectSerializationHandler.convertFromBytes(bytes);
         // Make sure the two are the same
         assertEquals(input, m);
         // Make sure the read-in version is as expected
         assertTrue(input.isCompressed());
-        f.delete();
 
         // Now let's make sure it can do basic ops w/o problem
         Vector v = new DenseVector(4);
