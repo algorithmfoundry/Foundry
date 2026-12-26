@@ -14,12 +14,14 @@
 
 package gov.sandia.cognition.math.signals;
 
+import gov.sandia.cognition.math.matrix.DimensionalityMismatchException;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import junit.framework.TestCase;
 import java.util.Random;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for LinearDynamicalSystemTest.
@@ -306,4 +308,22 @@ public class LinearDynamicalSystemTest
         System.out.println( "LDS:\n" + s );
     }
 
+    /**
+     * Tests the constructor of class LinearDynamicalSystem with matrices of
+     * the wrong size.
+     */
+    public void testConstructorWrongSizes()
+    {
+        final MatrixFactory<?> factory = MatrixFactory.getDefault();
+        final Matrix a = factory.createMatrix(2, 2);
+        final Matrix b = factory.createMatrix(2, 3);
+        final IllegalArgumentException error = assertThrows(
+            IllegalArgumentException.class, () ->
+            new LinearDynamicalSystem(b, b));
+        assertEquals("A must be square (was 2x3).", error.getMessage());
+        assertThrows(DimensionalityMismatchException.class, () ->
+            new LinearDynamicalSystem(a, factory.createMatrix(3, 2)));
+        assertThrows(DimensionalityMismatchException.class, () ->
+            new LinearDynamicalSystem(a, b, factory.createMatrix(2, 3)));
+    }
 }

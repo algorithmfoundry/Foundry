@@ -203,7 +203,7 @@ public class StudentizedRangeDistribution
     public void convertFromVector(
         final Vector parameters)
     {
-        parameters.assertDimensionalityEquals(2);
+        ArgumentChecker.assertDimensionalityEquals("parameters", parameters, 2);
         this.setTreatmentCount( (int) parameters.getElement(0) );
         this.setDegreesOfFreedom( parameters.getElement(1) );
     }

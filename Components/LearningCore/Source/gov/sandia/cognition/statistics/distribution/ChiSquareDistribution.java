@@ -21,6 +21,7 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.statistics.AbstractClosedFormSmoothUnivariateDistribution;
 import gov.sandia.cognition.statistics.UnivariateProbabilityDensityFunction;
 import gov.sandia.cognition.statistics.SmoothCumulativeDistributionFunction;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.ArrayList;
 import java.util.Random;
 
@@ -154,11 +155,7 @@ public class ChiSquareDistribution
     public void convertFromVector(
         final Vector parameters )
     {
-        if (parameters.getDimensionality() != 1)
-        {
-            throw new IllegalArgumentException(
-                "Expected 1-dimensional Vector of parameters!" );
-        }
+        ArgumentChecker.assertDimensionalityEquals("parameters", parameters, 1);
         this.setDegreesOfFreedom( parameters.getElement( 0 ) );
     }
 

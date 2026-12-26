@@ -248,11 +248,7 @@ public class UnivariateGaussian
     public void convertFromVector(
         final Vector parameters )
     {
-        if( parameters.getDimensionality() != 2 )
-        {
-            throw new IllegalArgumentException(
-                "Must have parameters of dimension 2" );
-        }
+        ArgumentChecker.assertDimensionalityEquals("parameters", parameters, 2);
         this.setMean( parameters.getElement( 0 ) );
         this.setVariance( parameters.getElement( 1 ) );
     }

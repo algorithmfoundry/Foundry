@@ -9,7 +9,9 @@ Changes since last release:
   * Common:
     * Fixed DefaultKeyValuePair.equals for null keys and values.
     * FiniteCapacityBuffer.addFirst/addLast now return void (Java 21).
-    * Added ArgumentChecker.assertSameSize for paired collections.
+    * Added ArgumentChecker.assertSameSize for collections and sizes.
+    * Added ArgumentChecker.assertSizeEquals and assertIsAtLeast.
+    * Added ArgumentChecker.assertDimensionalityEquals and assertIsSquare.
     * Added ArgumentChecker.assertIsInRangeExclusive for vectors.
     * Added ArgumentChecker.assertIsNotEmpty for collections.
     * Added Evaluator.evaluateAll for evaluating collections in order.
@@ -34,6 +36,9 @@ Changes since last release:
     * Added CollectionUtil.countNonNull and findFirstK.
     * Added ArrayUtil.countNonZeros, gallopingSearch and createRange.
     * Added Matrix.incrementDiagonal.
+    * Added Matrix.assertIsSquare.
+    * Matrix operations throw DimensionalityMismatchException for wrong sizes.
+    * convertFromVector throws IllegalArgumentException for wrong sizes.
     * Added cloneDense and cloneSparse to Vector and Matrix.
     * Added compact to the custom SparseVector and SparseMatrix.
     * Added VectorIntersectionIterator and VectorUtil.nextNonZeroOrNull.

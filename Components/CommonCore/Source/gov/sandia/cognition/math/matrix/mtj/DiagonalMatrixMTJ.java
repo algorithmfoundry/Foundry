@@ -21,6 +21,7 @@ import gov.sandia.cognition.math.matrix.DiagonalMatrix;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
@@ -144,10 +145,7 @@ public class DiagonalMatrixMTJ
         DiagonalMatrix matrix)
     {
 
-        if( !this.checkSameDimensions(matrix) )
-        {
-            throw new IllegalArgumentException( "Matrix must be the same size as this" );
-        }
+        this.assertSameDimensions(matrix);
 
         final int M = this.getDimensionality();
 
@@ -168,11 +166,7 @@ public class DiagonalMatrixMTJ
         AbstractMTJVector vector )
     {
         final int M = this.getDimensionality();
-        if( M != vector.getDimensionality() )
-        {
-            throw new IllegalArgumentException(
-                "Number of Columns != vector.getDimensionality()" );
-        }
+        vector.assertDimensionalityEquals(M);
         double[] diagonal = this.getDiagonal();
         double[] retval = new double[ diagonal.length ];
         for( int i = 0; i < M; i++ )
@@ -493,11 +487,8 @@ public class DiagonalMatrixMTJ
     public void convertFromVector(
         Vector parameters )
     {
-        if( this.getNumRows() != parameters.getDimensionality() )
-        {
-            throw new IllegalArgumentException(
-                "Wrong number of parameters!" );
-        }
+        ArgumentChecker.assertDimensionalityEquals(
+            "parameters", parameters, this.getNumRows());
         
         double[] diagonal = this.getDiagonal();
         for( int i = 0; i < diagonal.length; i++ )

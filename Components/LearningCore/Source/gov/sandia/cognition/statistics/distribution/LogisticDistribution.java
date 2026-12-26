@@ -139,7 +139,7 @@ public class LogisticDistribution
     public void convertFromVector(
         final Vector parameters)
     {
-        parameters.assertDimensionalityEquals(2);
+        ArgumentChecker.assertDimensionalityEquals("parameters", parameters, 2);
         this.setMean( parameters.getElement(0) );
         this.setScale( parameters.getElement(1) );
     }

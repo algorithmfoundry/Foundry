@@ -19,6 +19,7 @@ import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 
 /**
@@ -166,7 +167,8 @@ public class MultivariateDiscriminantWithBias
     {
         final int num =
             this.getInputDimensionality() * this.getOutputDimensionality();
-        parameters.assertDimensionalityEquals(num + this.getOutputDimensionality());
+        ArgumentChecker.assertDimensionalityEquals(
+            "parameters", parameters, num + this.getOutputDimensionality());
         Vector mp = parameters.subVector(0,num-1);
         Vector bp = parameters.subVector(num, num+this.getOutputDimensionality()-1);
         super.convertFromVector( mp );

@@ -20,6 +20,7 @@ import gov.sandia.cognition.collection.FiniteCapacityBuffer;
 import gov.sandia.cognition.evaluator.AbstractStatefulEvaluator;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.DefaultPair;
 
 /**
@@ -182,11 +183,8 @@ public class AutoRegressiveMovingAverageFilter
     {
         int M = this.getNumAutoRegressiveCoefficients();
         int N = this.getNumMovingAverageCoefficients();
-        if( (M+N) != parameters.getDimensionality() )
-        {
-            throw new IllegalArgumentException(
-                "Number of dimensions of the parameter Vector aren't equal to the number expected." );
-        }
+        ArgumentChecker.assertDimensionalityEquals(
+            "parameters", parameters, M + N);
 
         this.setAutoregressiveCoefficients( parameters.subVector( 0, M-1 ) );
         this.setMovingAverageCoefficients( parameters.subVector( M, N+M-1 ) );

@@ -30,6 +30,7 @@ import gov.sandia.cognition.statistics.EstimableDistribution;
 import gov.sandia.cognition.statistics.ProbabilityMassFunction;
 import gov.sandia.cognition.statistics.ProbabilityMassFunctionUtil;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.Collection;
 import java.util.Random;
 
@@ -171,7 +172,7 @@ public class GeometricDistribution
     public void convertFromVector(
         Vector parameters)
     {
-        parameters.assertDimensionalityEquals(1);
+        ArgumentChecker.assertDimensionalityEquals("parameters", parameters, 1);
         this.setP( parameters.getElement(0) );
     }
 

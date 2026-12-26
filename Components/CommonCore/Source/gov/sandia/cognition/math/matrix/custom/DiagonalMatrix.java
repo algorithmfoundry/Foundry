@@ -75,11 +75,7 @@ public class DiagonalMatrix
     public DiagonalMatrix(
         final Matrix m)
     {
-        if (m.getNumRows() != m.getNumColumns())
-        {
-            throw new IllegalArgumentException("Unable to copy a non-square "
-                + "matrix into a diagonal matrix.");
-        }
+        ArgumentChecker.assertIsSquare("m", m);
 
         diagonal = new double[m.getNumRows()];
         final int numRows = this.getNumRows();
@@ -877,7 +873,8 @@ public class DiagonalMatrix
     final public void convertFromVector(
         final Vector parameters)
     {
-        parameters.assertDimensionalityEquals(this.getNumRows() * getNumColumns());
+        ArgumentChecker.assertDimensionalityEquals(
+            "parameters", parameters, this.getNumRows() * getNumColumns());
 
         final int numRows = this.getNumRows();
         final int numColumns = this.getNumColumns();

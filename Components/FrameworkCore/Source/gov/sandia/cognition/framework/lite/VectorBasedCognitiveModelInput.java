@@ -19,6 +19,7 @@ import gov.sandia.cognition.framework.CognitiveModelInput;
 import gov.sandia.cognition.framework.SemanticIdentifier;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 import java.util.Arrays;
 
@@ -62,13 +63,8 @@ public class VectorBasedCognitiveModelInput
         
         this.setIdentifiers( identifiers );
         this.setValues( values );
-        if( identifiers.length != values.getDimensionality() )
-        {
-            throw new IllegalArgumentException( 
-                 "The number of identifiers (" + identifiers.length + ") "
-                + "must equal the number of values ("
-                + values.getDimensionality() + ")");
-        }
+        ArgumentChecker.assertSameSize("identifiers", identifiers.length,
+            "values", values.getDimensionality());
     }    
 
     /**

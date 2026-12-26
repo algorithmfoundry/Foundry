@@ -18,6 +18,7 @@ import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.learning.algorithm.minimization.FunctionMinimizer;
 import gov.sandia.cognition.learning.data.InputOutputPair;
+import gov.sandia.cognition.math.matrix.DimensionalityMismatchException;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.CloneableSerializable;
@@ -175,8 +176,8 @@ abstract public class IterativeMatrixSolver<Operator extends MatrixVectorMultipl
     {
         if (!function.canEvaluateAgainst(x0, rhs))
         {
-            throw new IllegalArgumentException("Input matrix solves for a "
-                + "dimensionality than the input x0 and rhs");
+            throw new DimensionalityMismatchException("Input matrix solves "
+                + "for a different dimensionality than the input x0 and rhs");
         }
         iterationCounter = 0;
         shouldStop = false;

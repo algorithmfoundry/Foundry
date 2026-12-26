@@ -29,6 +29,7 @@ import gov.sandia.cognition.math.matrix.MatrixEntry;
 import gov.sandia.cognition.math.matrix.decomposition.SingularValueDecomposition;
 import gov.sandia.cognition.math.matrix.TwoMatrixEntry;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.Iterator;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -168,10 +169,7 @@ public abstract class AbstractMTJMatrix
     public ComplexNumber logDeterminant()
     {
 
-        if (this.isSquare() == false)
-        {
-            throw new IllegalArgumentException("Matrix must be square");
-        }
+        this.assertIsSquare();
 
         DenseMatrix decompositionMatrix;
 
@@ -702,11 +700,7 @@ public abstract class AbstractMTJMatrix
     public Matrix inverse()
     {
 
-        if (this.isSquare() == false)
-        {
-            throw new UnsupportedOperationException(
-                "Can only invert square matrices.");
-        }
+        this.assertIsSquare();
 
         DenseMatrix I = DenseMatrixFactoryMTJ.INSTANCE.createIdentity(
             this.getNumRows(), this.getNumColumns());
@@ -735,11 +729,7 @@ public abstract class AbstractMTJMatrix
         double effectiveZero)
     {
 
-        if (this.isSquare() == false)
-        {
-            throw new DimensionalityMismatchException(
-                this.getNumRows(), this.getNumColumns());
-        }
+        this.assertIsSquare();
 // TODO: Make this support sparse better.
         double difference;
 
@@ -898,11 +888,7 @@ public abstract class AbstractMTJMatrix
         AbstractMTJVector destinationVector)
     {
         int M = this.getNumRows();
-        if (M != destinationVector.getDimensionality())
-        {
-            throw new DimensionalityMismatchException(
-                M, destinationVector.getDimensionality());
-        }
+        destinationVector.assertDimensionalityEquals(M);
 
         this.internalMatrix.mult(
             multiplicationVector.getInternalVector(),
@@ -925,11 +911,8 @@ public abstract class AbstractMTJMatrix
         int M = this.getNumRows();
         int N = this.getNumColumns();
 
-        if ((M * N) != parameters.getDimensionality())
-        {
-            throw new IllegalArgumentException(
-                "Elements in this does not equal elements in parameters");
-        }
+        ArgumentChecker.assertDimensionalityEquals(
+            "parameters", parameters, M * N);
 
         int index = 0;
         for (int j = 0; j < N; j++)

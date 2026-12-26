@@ -118,7 +118,7 @@ public class VectorEntryFunction
         final Vector parameters)
     {
         // The parameters must be of dimensionality 1.
-        parameters.assertDimensionalityEquals(1);
+        ArgumentChecker.assertDimensionalityEquals("parameters", parameters, 1);
 
         // Set the index.
         this.setIndex((int) parameters.getElement(0));

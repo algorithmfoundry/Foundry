@@ -29,6 +29,7 @@ import gov.sandia.cognition.statistics.EstimableDistribution;
 import gov.sandia.cognition.statistics.ProbabilityMassFunction;
 import gov.sandia.cognition.statistics.ProbabilityMassFunctionUtil;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.Pair;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -269,7 +270,7 @@ public class BetaBinomialDistribution
     public void convertFromVector(
         final Vector parameters)
     {
-        parameters.assertDimensionalityEquals(3);
+        ArgumentChecker.assertDimensionalityEquals("parameters", parameters, 3);
         this.setN( (int) parameters.getElement(0) );
         this.setShape(parameters.getElement(1) );
         this.setScale(parameters.getElement(2) );

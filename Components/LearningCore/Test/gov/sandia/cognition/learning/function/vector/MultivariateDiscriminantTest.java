@@ -21,6 +21,7 @@ import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -167,7 +168,14 @@ public class MultivariateDiscriminantTest
         p.scaleEquals( random.nextGaussian() );
         instance.convertFromVector(p);
         assertEquals( p, instance.convertToVector() );
-        
+
+        final int size = p.getDimensionality();
+        final IllegalArgumentException error = assertThrows(
+            IllegalArgumentException.class, () ->
+            instance.convertFromVector(
+                VectorFactory.getDefault().createVector(size + 1)));
+        assertEquals("parameters must have dimensionality " + size
+            + " (was " + (size + 1) + ").", error.getMessage());
     }
 
     /**

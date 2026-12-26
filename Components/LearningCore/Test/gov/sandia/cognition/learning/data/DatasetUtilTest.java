@@ -117,7 +117,16 @@ public class DatasetUtilTest
             }
         }
 
-
+        // All of the inputs and outputs must be the same size.
+        final Vector v2 = new Vector2();
+        final Vector v3 = new Vector3();
+        assertThrows(DimensionalityMismatchException.class, () ->
+            DatasetUtil.decoupleVectorPairDataset(Arrays.asList(
+                DefaultInputOutputPair.create(v2, v2),
+                DefaultInputOutputPair.create(v3, v2))));
+        assertThrows(DimensionalityMismatchException.class, () ->
+            DatasetUtil.decoupleVectorPairDataset(Arrays.asList(
+                DefaultInputOutputPair.create(v2, v3))));
     }
 
     /**
@@ -147,6 +156,10 @@ public class DatasetUtilTest
                 assertEquals( dataset.get( n ).getElement( i ), result.get( i ).get( n ) );
             }
         }
+
+        assertThrows(DimensionalityMismatchException.class, () ->
+            DatasetUtil.decoupleVectorDataset(
+                Arrays.<Vector>asList(new Vector2(), new Vector3())));
     }
 
     /**

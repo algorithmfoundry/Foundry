@@ -30,6 +30,7 @@ import gov.sandia.cognition.statistics.EstimableDistribution;
 import gov.sandia.cognition.statistics.ProbabilityMassFunction;
 import gov.sandia.cognition.statistics.ProbabilityMassFunctionUtil;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Random;
@@ -181,11 +182,7 @@ public class BinomialDistribution
     public void convertFromVector(
         final Vector parameters )
     {
-        if( parameters.getDimensionality() != 2 )
-        {
-            throw new IllegalArgumentException(
-                "Parameters must have dimension 2" );
-        }
+        ArgumentChecker.assertDimensionalityEquals("parameters", parameters, 2);
         this.setN( (int) parameters.getElement(0) );
         this.setP( parameters.getElement(1) );
     }

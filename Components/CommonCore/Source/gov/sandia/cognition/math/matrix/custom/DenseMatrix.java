@@ -891,11 +891,7 @@ public class DenseMatrix
     @Override
     final public Matrix inverse()
     {
-        if (!isSquare())
-        {
-            throw new IllegalStateException("Unable to compute inverse of non-"
-                + "square matrix.");
-        }
+        this.assertIsSquare();
         Matrix I = new DiagonalMatrix(getNumRows());
         I.identity();
 
@@ -948,10 +944,7 @@ public class DenseMatrix
     @Override
     final public ComplexNumber logDeterminant()
     {
-        if (!isSquare())
-        {
-            throw new IllegalStateException("Matrix must be square");
-        }
+        this.assertIsSquare();
 
         LU lu = luDecompose();
         // The "L" matrix has a determinant of one, so the real action is
@@ -1465,11 +1458,7 @@ public class DenseMatrix
     {
         // This should be tested in the solve methods, this is here just to
         // make sure no one else calls this w/o checking
-        if (!R.isSquare())
-        {
-            throw new IllegalArgumentException("Called with a non-square "
-                + "matrix.");
-        }
+        ArgumentChecker.assertIsSquare("R", R);
 
         // Test bottom triangle is zero
         // And test that all diagonals are non-zero (else you can't solve)
@@ -1520,11 +1509,7 @@ public class DenseMatrix
         final Matrix B)
     {
         checkSolveDimensions(B);
-        if (!isSquare())
-        {
-            throw new IllegalStateException("Solve only works on square "
-                + "matrices (this is " + getNumRows() + " x " + getNumColumns());
-        }
+        this.assertIsSquare();
 
         QR qr = qrDecompose();
         // I'll only use it as the transpose
@@ -1546,11 +1531,7 @@ public class DenseMatrix
         final Vector b)
     {
         checkSolveDimensions(b);
-        if (!isSquare())
-        {
-            throw new IllegalStateException("Solve only works on square "
-                + "matrices (this is " + getNumRows() + " x " + getNumColumns());
-        }
+        this.assertIsSquare();
 
         QR qr = qrDecompose();
 
@@ -1618,7 +1599,8 @@ public class DenseMatrix
     final public void convertFromVector(
         final Vector v)
     {
-        v.assertDimensionalityEquals(this.getNumRows() * this.getNumColumns());
+        ArgumentChecker.assertDimensionalityEquals(
+            "v", v, this.getNumRows() * this.getNumColumns());
 
         final int numRows = this.getNumRows();
         final int numColumns = this.getNumColumns();

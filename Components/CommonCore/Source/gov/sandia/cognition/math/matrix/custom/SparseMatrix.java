@@ -2226,7 +2226,8 @@ public class SparseMatrix
     final public void convertFromVector(
         final Vector parameters)
     {
-        parameters.assertDimensionalityEquals(numRows * numCols);
+        ArgumentChecker.assertDimensionalityEquals(
+            "parameters", parameters, numRows * numCols);
 
         // Count how many non-zero elements there will be at the end
         int nnz = 0;

@@ -13,6 +13,7 @@
 
 package gov.sandia.cognition.util;
 
+import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.SparseVectorFactoryMTJ;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
@@ -389,5 +390,84 @@ public class ArgumentCheckerTest
             ArgumentChecker.assertSameSize("x", null, "y", Collections.emptyList()));
         assertThrows(IllegalArgumentException.class, () ->
             ArgumentChecker.assertSameSize("x", Collections.emptyList(), "y", null));
+    }
+
+    /**
+     * Test of assertSameSize method, of class ArgumentChecker, for sizes.
+     */
+    public void testAssertSameSizeInt()
+    {
+        ArgumentChecker.assertSameSize("x", 0, "y", 0);
+        ArgumentChecker.assertSameSize("x", 3, "y", 3);
+        final IllegalArgumentException error = assertThrows(
+            IllegalArgumentException.class, () ->
+            ArgumentChecker.assertSameSize("x", 3, "y", 4));
+        assertEquals("x and y must have the same size (3 != 4).",
+            error.getMessage());
+    }
+
+    /**
+     * Test of assertSizeEquals method, of class ArgumentChecker.
+     */
+    public void testAssertSizeEquals()
+    {
+        ArgumentChecker.assertSizeEquals("x", 0, 0);
+        ArgumentChecker.assertSizeEquals("x", 4, 4);
+        final IllegalArgumentException error = assertThrows(
+            IllegalArgumentException.class, () ->
+            ArgumentChecker.assertSizeEquals("x", 3, 4));
+        assertEquals("x must have size 4 (was 3).", error.getMessage());
+        assertThrows(IllegalArgumentException.class, () ->
+            ArgumentChecker.assertSizeEquals("x", 5, 4));
+    }
+
+    /**
+     * Test of assertIsAtLeast method, of class ArgumentChecker.
+     */
+    public void testAssertIsAtLeast()
+    {
+        ArgumentChecker.assertIsAtLeast("x", 2, 2);
+        ArgumentChecker.assertIsAtLeast("x", Integer.MAX_VALUE, 2);
+        ArgumentChecker.assertIsAtLeast("x", -3, -3);
+        final IllegalArgumentException error = assertThrows(
+            IllegalArgumentException.class, () ->
+            ArgumentChecker.assertIsAtLeast("x", 1, 2));
+        assertEquals("x must be at least 2 (was 1).", error.getMessage());
+        assertThrows(IllegalArgumentException.class, () ->
+            ArgumentChecker.assertIsAtLeast("x", Integer.MIN_VALUE, 2));
+    }
+
+    /**
+     * Test of assertDimensionalityEquals method, of class ArgumentChecker.
+     */
+    public void testAssertDimensionalityEquals()
+    {
+        ArgumentChecker.assertDimensionalityEquals("x", new Vector3(), 3);
+        ArgumentChecker.assertDimensionalityEquals("x",
+            SparseVectorFactoryMTJ.INSTANCE.createVector(0), 0);
+        IllegalArgumentException error = assertThrows(
+            IllegalArgumentException.class, () ->
+            ArgumentChecker.assertDimensionalityEquals("x", new Vector3(), 2));
+        assertEquals("x must have dimensionality 2 (was 3).",
+            error.getMessage());
+        error = assertThrows(IllegalArgumentException.class, () ->
+            ArgumentChecker.assertDimensionalityEquals("x", null, 2));
+        assertEquals("x cannot be null.", error.getMessage());
+    }
+
+    /**
+     * Test of assertIsSquare method, of class ArgumentChecker.
+     */
+    public void testAssertIsSquare()
+    {
+        final MatrixFactory<?> factory = MatrixFactory.getDefault();
+        ArgumentChecker.assertIsSquare("x", factory.createMatrix(3, 3));
+        IllegalArgumentException error = assertThrows(
+            IllegalArgumentException.class, () ->
+            ArgumentChecker.assertIsSquare("x", factory.createMatrix(3, 5)));
+        assertEquals("x must be square (was 3x5).", error.getMessage());
+        error = assertThrows(IllegalArgumentException.class, () ->
+            ArgumentChecker.assertIsSquare("x", null));
+        assertEquals("x cannot be null.", error.getMessage());
     }
 }

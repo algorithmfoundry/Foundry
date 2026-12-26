@@ -312,11 +312,7 @@ public abstract class AbstractMatrix
     public double trace()
     {
 
-        if (this.isSquare() == false)
-        {
-            throw new DimensionalityMismatchException(
-                "Matrix must be square for trace()" );
-        }
+        this.assertIsSquare();
 
         // find the min dimension... should be same, but this is more robust
         int M = this.getNumRows();
@@ -503,6 +499,16 @@ public abstract class AbstractMatrix
     public boolean isSquare()
     {
         return this.getNumRows() == this.getNumColumns();
+    }
+
+    @Override
+    public void assertIsSquare()
+    {
+        if (!this.isSquare())
+        {
+            throw new DimensionalityMismatchException("Matrix must be square: "
+                + this.getNumRows() + "x" + this.getNumColumns());
+        }
     }
 
     @Override

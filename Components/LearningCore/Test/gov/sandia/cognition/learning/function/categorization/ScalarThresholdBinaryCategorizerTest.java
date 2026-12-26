@@ -16,6 +16,7 @@ package gov.sandia.cognition.learning.function.categorization;
 
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
+import static org.junit.Assert.assertThrows;
 
 
 /**
@@ -104,9 +105,13 @@ public class ScalarThresholdBinaryCategorizerTest
         Vector parameters = VectorFactory.getDefault().copyValues( t2 );
         instance.convertFromVector( parameters );
         assertEquals( t2, instance.getThreshold() );
-        
-        
-        
+
+        final IllegalArgumentException error = assertThrows(
+            IllegalArgumentException.class, () ->
+            instance.convertFromVector(
+                VectorFactory.getDefault().createVector(2)));
+        assertEquals("parameters must have dimensionality 1 (was 2).",
+            error.getMessage());
     }
 
     @Override

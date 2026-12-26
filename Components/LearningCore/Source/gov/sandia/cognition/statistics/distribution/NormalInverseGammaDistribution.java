@@ -23,6 +23,7 @@ import gov.sandia.cognition.math.matrix.VectorInputEvaluator;
 import gov.sandia.cognition.statistics.AbstractDistribution;
 import gov.sandia.cognition.statistics.ClosedFormComputableDistribution;
 import gov.sandia.cognition.statistics.ProbabilityDensityFunction;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Random;
@@ -192,7 +193,7 @@ public class NormalInverseGammaDistribution
     public void convertFromVector(
         Vector parameters)
     {
-        parameters.assertDimensionalityEquals(4);
+        ArgumentChecker.assertDimensionalityEquals("parameters", parameters, 4);
         this.setLocation( parameters.getElement(0) );
         this.setPrecision( parameters.getElement(1) );
         this.setShape( parameters.getElement(2) );

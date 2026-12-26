@@ -14,7 +14,9 @@
 
 package gov.sandia.cognition.statistics.distribution;
 
+import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.statistics.UnivariateDistributionTestHarness;
+import static org.junit.Assert.assertThrows;
 
 /**
  *
@@ -72,4 +74,18 @@ public class KolmogorovDistributionTest
         assertNotNull( f );
     }
 
+    /**
+     * Test of convertFromVector method, of class KolmogorovDistribution.
+     */
+    public void testConvertFromVector()
+    {
+        final KolmogorovDistribution instance = this.createInstance();
+        instance.convertFromVector(instance.convertToVector());
+        final IllegalArgumentException error = assertThrows(
+            IllegalArgumentException.class, () ->
+            instance.convertFromVector(
+                VectorFactory.getDefault().createVector(1)));
+        assertEquals("parameters must have dimensionality 0 (was 1).",
+            error.getMessage());
+    }
 }

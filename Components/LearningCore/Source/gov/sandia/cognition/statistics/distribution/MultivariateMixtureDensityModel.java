@@ -22,6 +22,7 @@ import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.statistics.ClosedFormComputableDistribution;
 import gov.sandia.cognition.statistics.ProbabilityDensityFunction;
 import gov.sandia.cognition.statistics.ProbabilityFunction;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 import java.util.Arrays;
 import java.util.Collection;
@@ -115,7 +116,8 @@ public class MultivariateMixtureDensityModel<DistributionType extends ClosedForm
     public void convertFromVector(
         Vector parameters)
     {
-        parameters.assertDimensionalityEquals( this.getDistributionCount() );
+        ArgumentChecker.assertDimensionalityEquals(
+            "parameters", parameters, this.getDistributionCount());
         for( int k = 0; k < parameters.getDimensionality(); k++ )
         {
             this.priorWeights[k] = parameters.getElement(k);

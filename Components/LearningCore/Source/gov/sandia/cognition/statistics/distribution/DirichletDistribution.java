@@ -23,6 +23,7 @@ import gov.sandia.cognition.math.matrix.VectorInputEvaluator;
 import gov.sandia.cognition.statistics.AbstractDistribution;
 import gov.sandia.cognition.statistics.ClosedFormComputableDistribution;
 import gov.sandia.cognition.statistics.ProbabilityDensityFunction;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -182,7 +183,8 @@ public class DirichletDistribution
     public void convertFromVector(
         final Vector parameters)
     {
-        parameters.assertSameDimensionality( this.getParameters() );
+        ArgumentChecker.assertDimensionalityEquals("parameters", parameters,
+            this.getParameters().getDimensionality());
         this.setParameters( ObjectUtil.cloneSafe(parameters) );
     }
 

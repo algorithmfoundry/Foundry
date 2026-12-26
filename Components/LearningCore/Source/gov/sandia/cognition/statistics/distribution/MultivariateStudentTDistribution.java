@@ -26,6 +26,7 @@ import gov.sandia.cognition.math.matrix.VectorInputEvaluator;
 import gov.sandia.cognition.statistics.AbstractDistribution;
 import gov.sandia.cognition.statistics.ClosedFormComputableDistribution;
 import gov.sandia.cognition.statistics.ProbabilityDensityFunction;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -276,7 +277,8 @@ public class MultivariateStudentTDistribution
         Vector parameters)
     {
         final int dim = this.getInputDimensionality();
-        parameters.assertDimensionalityEquals(1+dim+dim*dim);
+        ArgumentChecker.assertDimensionalityEquals(
+            "parameters", parameters, 1+dim+dim*dim);
         this.setDegreesOfFreedom( parameters.getElement(0) );
         this.setMean( parameters.subVector(1, dim) );
         Matrix p = this.getPrecision();

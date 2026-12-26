@@ -25,6 +25,7 @@ import gov.sandia.cognition.statistics.ClosedFormDiscreteUnivariateDistribution;
 import gov.sandia.cognition.statistics.ClosedFormCumulativeDistributionFunction;
 import gov.sandia.cognition.statistics.ProbabilityMassFunction;
 import gov.sandia.cognition.statistics.ProbabilityMassFunctionUtil;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.Collection;
 import java.util.Random;
 
@@ -164,11 +165,7 @@ public class BernoulliDistribution
     public void convertFromVector(
         final Vector parameters )
     {
-        if( parameters.getDimensionality() != 1 )
-        {
-            throw new IllegalArgumentException(
-                "parameter dimension must be 1" );
-        }
+        ArgumentChecker.assertDimensionalityEquals("parameters", parameters, 1);
         this.setP( parameters.getElement(0) );
     }
 

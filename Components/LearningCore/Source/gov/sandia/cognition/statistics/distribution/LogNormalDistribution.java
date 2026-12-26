@@ -26,6 +26,7 @@ import gov.sandia.cognition.statistics.EstimableDistribution;
 import gov.sandia.cognition.statistics.UnivariateProbabilityDensityFunction;
 import gov.sandia.cognition.statistics.SmoothCumulativeDistributionFunction;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.DefaultWeightedValue;
 import gov.sandia.cognition.util.Pair;
 import gov.sandia.cognition.util.WeightedValue;
@@ -138,11 +139,7 @@ public class LogNormalDistribution
     public void convertFromVector(
         final Vector parameters )
     {
-        if( parameters.getDimensionality() != 2 )
-        {
-            throw new IllegalArgumentException(
-                "Parameters must be dimension 2" );
-        }
+        ArgumentChecker.assertDimensionalityEquals("parameters", parameters, 2);
         this.setLogNormalMean( parameters.getElement( 0 ) );
         this.setLogNormalVariance( parameters.getElement( 1 ) );
     }

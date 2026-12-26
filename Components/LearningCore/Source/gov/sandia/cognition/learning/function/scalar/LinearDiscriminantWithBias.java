@@ -18,6 +18,7 @@ import gov.sandia.cognition.learning.data.feature.VectorStandardizer;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Vectorizable;
+import gov.sandia.cognition.util.ArgumentChecker;
 
 /**
  * A LinearDiscriminant with an additional bias term that gets added to the
@@ -145,7 +146,8 @@ public class LinearDiscriminantWithBias
         Vector parameters)
     {
         final int dim = this.getInputDimensionality() + 1;
-        parameters.assertDimensionalityEquals( dim );
+        ArgumentChecker.assertDimensionalityEquals(
+            "parameters", parameters, dim);
         this.setWeightVector( parameters.subVector(0, dim-2) );
         this.setBias( parameters.getElement(dim-1) );
     }

@@ -23,6 +23,7 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for {@name}.
@@ -178,6 +179,14 @@ extends TestCase
         ann.convertFromVector(p2);
         Vector p3 = ann.convertToVector();
         assertEquals( p2, p3 );
+
+        final int size = p1.getDimensionality();
+        final IllegalArgumentException error = assertThrows(
+            IllegalArgumentException.class, () ->
+            ann.convertFromVector(
+                VectorFactory.getDefault().createVector(size + 1)));
+        assertEquals("parameters must have dimensionality " + size
+            + " (was " + (size + 1) + ").", error.getMessage());
     }
 
     /**

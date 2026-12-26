@@ -17,6 +17,7 @@ package gov.sandia.cognition.statistics.distribution;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.statistics.AbstractDistribution;
 import gov.sandia.cognition.statistics.ClosedFormDistribution;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -174,7 +175,8 @@ public class MultivariateGaussianInverseGammaDistribution
     {
         int dim = this.getGaussian().getInputDimensionality();
         int N = dim + dim*dim;
-        parameters.assertDimensionalityEquals(N+2);
+        ArgumentChecker.assertDimensionalityEquals(
+            "parameters", parameters, N+2);
         this.getGaussian().convertFromVector(parameters.subVector(0, N-1) );
         this.getInverseGamma().convertFromVector( parameters.subVector(N, N+1) );
     }

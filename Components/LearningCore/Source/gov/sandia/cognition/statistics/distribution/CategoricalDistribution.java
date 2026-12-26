@@ -24,6 +24,7 @@ import gov.sandia.cognition.statistics.AbstractDistribution;
 import gov.sandia.cognition.statistics.ClosedFormComputableDiscreteDistribution;
 import gov.sandia.cognition.statistics.ProbabilityMassFunction;
 import gov.sandia.cognition.statistics.ProbabilityMassFunctionUtil;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -191,7 +192,8 @@ public class CategoricalDistribution
     public void convertFromVector(
         final Vector parameters)
     {
-        this.parameters.assertSameDimensionality(parameters);
+        ArgumentChecker.assertDimensionalityEquals("parameters", parameters,
+            this.getParameters().getDimensionality());
         this.setParameters(parameters);
     }
 

@@ -17,6 +17,7 @@ package gov.sandia.cognition.math;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.math.matrix.mtj.Vector1;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.CloneableSerializable;
 
 /**
@@ -379,7 +380,7 @@ public class MutableDouble
     public void convertFromVector(
         final Vector parameters)
     {
-        parameters.assertDimensionalityEquals(1);
+        ArgumentChecker.assertDimensionalityEquals("parameters", parameters, 1);
         this.value = parameters.getElement(0);
     }
 

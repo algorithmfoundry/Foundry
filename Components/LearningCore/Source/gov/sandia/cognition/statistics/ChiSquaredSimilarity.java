@@ -92,9 +92,7 @@ public class ChiSquaredSimilarity
      * @return The chi-squared statistic.
      */
     public double compute() {
-        if(categorizedVector.getDimensionality() != testingVector.getDimensionality()) {
-            throw new RuntimeException("Dimension mismatch.");
-        }
+        categorizedVector.assertSameDimensionality(testingVector);
         
         double sumCat = categorizedVector.norm1();
         double sumTest = testingVector.norm1();

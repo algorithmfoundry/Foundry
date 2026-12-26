@@ -28,6 +28,7 @@ import gov.sandia.cognition.math.matrix.mtj.decomposition.CholeskyDecompositionM
 import gov.sandia.cognition.statistics.AbstractDistribution;
 import gov.sandia.cognition.statistics.ClosedFormComputableDistribution;
 import gov.sandia.cognition.statistics.ProbabilityDensityFunction;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -231,7 +232,8 @@ public class InverseWishartDistribution
         final Vector parameters)
     {
         int p = this.getInputDimensionality();
-        parameters.assertDimensionalityEquals( 1 + p*p );
+        ArgumentChecker.assertDimensionalityEquals(
+            "parameters", parameters, 1 + p*p);
         int dof = (int) Math.round(parameters.getElement(0));
         Vector matrix =
             parameters.subVector(1, parameters.getDimensionality()-1 );

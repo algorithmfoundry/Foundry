@@ -23,6 +23,7 @@ import java.util.Iterator;
 import java.util.List;
 import static junit.framework.TestCase.assertEquals;
 import static junit.framework.TestCase.assertTrue;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Test suite for all implementations of Matrix
@@ -1600,6 +1601,21 @@ abstract public class MatrixTestHarness
         Matrix m3 = this.createMatrix( d1, d1 + 1 );
         assertFalse( m3.isSquare() );
 
+    }
+
+    /**
+     * Test of assertIsSquare method, of class Matrix.
+     */
+    public void testAssertIsSquare()
+    {
+        this.createMatrix(3, 3).assertIsSquare();
+        for (final int numColumns : new int[] {2, 4})
+        {
+            final DimensionalityMismatchException error = assertThrows(
+                DimensionalityMismatchException.class, () ->
+                this.createMatrix(3, numColumns).assertIsSquare());
+            assertTrue(error.getMessage().contains("3x" + numColumns));
+        }
     }
 
     /**

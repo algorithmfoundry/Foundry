@@ -18,6 +18,7 @@ import gov.sandia.cognition.math.AbstractDifferentiableUnivariateScalarFunction;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Vectorizable;
+import gov.sandia.cognition.util.ArgumentChecker;
 
 /**
  * A closed-form cosine function.  The output "y" is given by the equation
@@ -198,11 +199,8 @@ public class CosineFunction
     public void convertFromVector(
         Vector parameters)
     {
-        if( parameters.getDimensionality() != 3 )
-        {
-            throw new IllegalArgumentException(
-                "Expected three parameters: amplitude, frequency, phase" );
-        }
+        // The parameters are the amplitude, frequency and phase.
+        ArgumentChecker.assertDimensionalityEquals("parameters", parameters, 3);
 
         this.amplitude = parameters.getElement(0);
         this.frequency = parameters.getElement(1);

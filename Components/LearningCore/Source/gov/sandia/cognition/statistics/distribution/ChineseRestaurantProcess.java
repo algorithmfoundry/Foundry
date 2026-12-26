@@ -307,7 +307,7 @@ public class ChineseRestaurantProcess
     public void convertFromVector(
         final Vector parameters)
     {
-        parameters.assertDimensionalityEquals(2);
+        ArgumentChecker.assertDimensionalityEquals("parameters", parameters, 2);
         this.setAlpha( parameters.getElement(0) );
         this.setNumCustomers( (int) Math.round( parameters.getElement(1) ) );
     }

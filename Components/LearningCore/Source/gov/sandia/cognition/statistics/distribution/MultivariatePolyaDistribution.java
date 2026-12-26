@@ -200,7 +200,8 @@ public class MultivariatePolyaDistribution
     public void convertFromVector(
         final Vector parameters)
     {
-        parameters.assertSameDimensionality( this.getParameters() );
+        ArgumentChecker.assertDimensionalityEquals("parameters", parameters,
+            this.getParameters().getDimensionality());
         this.setParameters( ObjectUtil.cloneSafe(parameters) );
     }
 

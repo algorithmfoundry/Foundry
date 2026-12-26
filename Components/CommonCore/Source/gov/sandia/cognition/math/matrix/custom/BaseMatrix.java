@@ -543,19 +543,13 @@ abstract class BaseMatrix
      * numRows (otherwise, there can be no solution for Ax = b).
      *
      * @param b The RHS vector
-     * @throws IllegalArgumentException if the input's size doesn't match this's
-     * numRows
+     * @throws DimensionalityMismatchException if the input's size doesn't match
+     * this's numRows
      */
     final protected void checkSolveDimensions(
         final Vector b)
     {
-        if (b.getDimensionality() != this.getNumRows())
-        {
-            throw new IllegalArgumentException("Input vector (length = "
-                + b.getDimensionality()
-                + ") can't be \"solved\" with by a matrix with dimensions "
-                + getNumRows() + "x" + getNumColumns());
-        }
+        b.assertDimensionalityEquals(this.getNumRows());
     }
 
     /**
@@ -563,15 +557,15 @@ abstract class BaseMatrix
      * (otherwise, there can be no soluation for Ax = b).
      *
      * @param b The RHS matrix
-     * @throws IllegalArgumentException if the input's size doesn't match this's
-     * numRows
+     * @throws DimensionalityMismatchException if the input's size doesn't match
+     * this's numRows
      */
     final protected void checkSolveDimensions(
         final Matrix b)
     {
         if (b.getNumRows() != this.getNumRows())
         {
-            throw new IllegalArgumentException("Input matrix (numRows = "
+            throw new DimensionalityMismatchException("Input matrix (numRows = "
                 + b.getNumRows()
                 + ") can't be \"solved\" with by a matrix with dimensions "
                 + getNumRows() + "x" + getNumColumns());
