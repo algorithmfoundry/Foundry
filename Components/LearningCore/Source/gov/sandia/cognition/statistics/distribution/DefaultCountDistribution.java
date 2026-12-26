@@ -29,6 +29,8 @@ import java.util.Map;
  *      The type of the key in the distribution.
  * @author  Justin Basilico
  * @since   4.1.0
+ * @see     DefaultDataDistribution
+ * @see     LogDataDistribution
  */
 public class DefaultCountDistribution<KeyType>
     extends AbstractCountDistribution<KeyType>

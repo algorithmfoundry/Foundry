@@ -44,6 +44,8 @@ import java.util.Set;
  * Type of Key in the distribution
  * @author  Justin Basilico
  * @since   3.1.2
+ * @see     DefaultCountDistribution
+ * @see     LogDataDistribution
  */
 public class DefaultDataDistribution<KeyType>
     extends AbstractDataDistribution<KeyType>

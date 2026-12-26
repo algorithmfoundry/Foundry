@@ -56,6 +56,7 @@ import java.util.Set;
  *      {@code String}.
  * @author  Justin Basilico
  * @since   4.1.0
+ * @see     DefaultCountDistribution
  * @see     DefaultDataDistribution
  */
 public class LogDataDistribution<KeyType>
