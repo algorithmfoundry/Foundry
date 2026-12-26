@@ -385,8 +385,11 @@ public class ValenceSpreader<TermType extends Comparable<TermType>, DocIdType ex
             : weightedDocuments.entrySet())
         {
             Integer idx = reverseLookupDocuments.get(e.getKey());
-            mvm.setElementsScore(1, idx.intValue(), e.getValue().getSecond(),
-                e.getValue().getFirst());
+            if (idx != null)
+            {
+                mvm.setElementsScore(1, idx.intValue(), e.getValue().getSecond(),
+                    e.getValue().getFirst());
+            }
         }
 
         // Now, solve the stupid thing!

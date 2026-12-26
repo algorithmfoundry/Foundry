@@ -186,4 +186,33 @@ public class ValenceSpreaderTest
         assertThrows(IllegalArgumentException.class, () ->
             instance.spreadValence(0));
     }
+
+    /**
+     * Tests that scores for terms and documents that were never added are not
+     * used.
+     */
+    @Test
+    public void testUnknownTermAndDocument()
+    {
+        final ValenceSpreader<String, String> expected =
+            new ValenceSpreader<String, String>();
+        fillData(expected);
+        expected.addWeightedDocument("nice1", 1.0);
+        expected.addWeightedDocument("mean1", -1.0);
+
+        final ValenceSpreader<String, String> instance =
+            new ValenceSpreader<String, String>();
+        fillData(instance);
+        instance.addWeightedDocument("nice1", 1.0);
+        instance.addWeightedDocument("mean1", -1.0);
+        instance.addWeightedTerm("unknown", 1.0);
+        instance.addWeightedDocument("unknown", 1.0);
+
+        final ValenceSpreader.Result<String, String> expectedResult =
+            expected.spreadValence();
+        final ValenceSpreader.Result<String, String> result =
+            instance.spreadValence();
+        assertEquals(expectedResult.termWeights, result.termWeights);
+        assertEquals(expectedResult.documentWeights, result.documentWeights);
+    }
 }
