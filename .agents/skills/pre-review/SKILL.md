@@ -44,19 +44,39 @@ looking rather than from memory. For each, this is what to do:
    and check what each relies on.
 4. **One pass:** read the diff next to a similar class, and note where you had
    to stop or go back.
-5. **Smallest:** look for an existing utility for each new helper or loop, and
-   for anything the diff would work without.
-6. **Layer:** for each special case or workaround, name what it works around,
+5. **One idea:** describe each new class, interface and method in one sentence.
+   If that takes an "and", or it names several other classes, try splitting
+   it. For an interface, ask whether each method is essential to the idea or
+   could be built from the others.
+6. **Smallest:** look for an existing utility for each new helper or loop.
+   Then count the added lines of library code, without tests and comments. Try
+   a smaller version of every large new piece, not only the largest, and
+   report the sizes before and after. Look for:
+   - the same logic written twice, or a helper that only moves lines out of
+     its one caller instead of naming a step of its own;
+   - a setting or flag for something existing pieces can already be combined
+     to do;
+   - new public or protected methods that only buy a small speedup;
+   - a fix for something no caller does, where a simpler guard or a note in
+     the Javadoc would be enough.
+7. **Layer:** for each special case or workaround, name what it works around,
    and say why the fix isn't there.
-7. **Where else:** search all components for the same pattern. List what you
+8. **Where else:** search all components for the same pattern. List what you
    found and what you did about each.
-8. **Work:** follow what each loop calls, into the class's own methods and the
+9. **Work:** follow what each loop calls, into the class's own methods and the
    libraries', looking for copies and repeated work. Say what the change adds
    to the common case.
-9. **Same answer:** change the order of the input and the implementation it
-   runs on, and run it twice.
-10. **Evidence:** run the feature or algorithm from the outside, against an
-    independent calculation where there is one.
+10. **Same answer:** change the order of the input and the implementation it
+    runs on, and run it twice.
+11. **Evidence:** run the feature or algorithm from the outside. If the change
+    affects a formula, a gradient, a statistic or an optimizer, don't wait to
+    be asked for a double check:
+    - Compare it with a separate calculation from the definition, or with a
+      published example, on many random and difficult inputs.
+    - Break the code on purpose in a few places, and see whether the tests
+      notice.
+    - Where the right behavior is a convention, say what well-known libraries
+      do.
 
 Then check the diff against the specific rules for what it touches: the
 style, design and implementation lists in `Contributing.md`, and the matching
@@ -91,7 +111,8 @@ an older file.
 - `@since` on new public classes and methods.
 - A `ChangeLog.txt` line under the right component for anything users would
   notice: one short line, like the older releases' entries, with no
-  benchmarks or explanation. Those go in the commit message.
+  benchmarks or explanation. Those go in the commit message. Build changes
+  don't get a line.
 
 ## 7. Commits
 - Messages: a past-tense first line ending with a period, an explanation,
@@ -101,7 +122,8 @@ an older file.
 - Fixes from earlier review rounds are folded into the commits they fix.
 
 ## 8. Review packet
-End with the packet `AGENTS.md` describes: what changed and why, how to see
-the diff, tests run with counts and which new tests failed before the fix,
-benchmarks before and after, judgement calls and doubts, and anything found
-but left alone.
+End with the packet `AGENTS.md` describes: what changed and why, a current
+command to see the diff, tests run with counts and which new tests failed
+before the fix, benchmarks before and after, the sizes of the large new
+pieces and the smaller versions tried, how the math was checked, judgement
+calls and doubts, and anything found but left alone.

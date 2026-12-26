@@ -122,6 +122,10 @@ and copied code reports for all of the components.
 - Before starting, fetch and check that the problem still exists on the
   latest `upstream/master` and isn't already fixed on another branch. Bug
   reports and local checkouts go stale quickly.
+- Check that nobody else is already doing the work. Several agents often work
+  at once, so look at `git worktree list`, the recently changed branches
+  (`git branch --sort=-committerdate`) and any other sessions you can see. If
+  something overlaps, say so before starting.
 - One concept per branch. A new utility that also replaces code elsewhere
   goes on its own branch.
 - Branch names: `feature-<topic>` for additions, `fix-<topic>` for bug fixes.
@@ -150,12 +154,17 @@ and copied code reports for all of the components.
 - Add a line to the "Changes since last release" section of `ChangeLog.txt`
   for changes users would notice. Keep it to one short line, like the older
   releases' entries; benchmarks and explanations go in the commit message.
+  It is for people using the library, so leave out changes to the build.
 
 ## Things that have caught agents before
 
 - **`git stash` is shared by every worktree**, and the maintainer keeps work
   in it. Don't use it. To set a change aside, save it as a patch file outside
   the repository or make a temporary commit on your own branch.
+- **Temporary folders get emptied.** macOS cleaned out two worktrees in
+  `/private/tmp`, and one had 24 uncommitted files. Put worktrees beside the
+  main checkout or where your tool keeps them, never in a temporary folder,
+  and commit unfinished work on your own branch before you stop.
 - **`ChangeLog.txt` conflicts on nearly every merge**, because branches add
   lines in the same place. Keep both sides, then compare the file with the
   new base: only your own lines should differ. A rebase has silently dropped
@@ -210,6 +219,13 @@ In the matrix code (`gov.sandia.cognition.math.matrix`):
   the diff, the tests run with their counts and which new tests failed before
   the fix, benchmarks before and after for performance work, judgement calls
   and doubts, and anything found but left alone.
+- Give a `git diff` command that works now in every message that asks for a
+  review, even if an earlier message had one: branches move, and the
+  maintainer may be coming back days later. For a large change, add a second
+  command for the library code alone.
+- Explain in the packet any line that would make a reader stop, such as a
+  method that returns a constant, a removed limit or an unusual `finally`. If
+  the reason isn't clear from the code, put it in a comment there too.
 - Write for someone who last saw the code ten years ago. Say what a class or
   algorithm is for before what is wrong with it, and show the problem with a
   small example: the input, what it gave, and what it should give.
@@ -227,6 +243,10 @@ In the matrix code (`gov.sandia.cognition.math.matrix`):
   `upstream/master` and run the full build without being asked. Then ask one
   question that covers pushing it, opening the pull request and turning on
   any automatic fixing of the pull request.
+- "Approve and send" answers that question in advance: do all of it without
+  asking again. It covers only the branches named or just presented. Stop and
+  ask if the build fails, or if the rebase changes more than `ChangeLog.txt`
+  or needs a decision.
 - Squash to a single commit unless there is a clear reason to keep some
   history, such as separate concepts or a reformatting commit; say what you
   kept and why. Squash only after review, because separate commits let the
@@ -238,11 +258,19 @@ In the matrix code (`gov.sandia.cognition.math.matrix`):
   branches into a new branch from `master` and run the full build. Before
   pushing, show the maintainer the list of branches in it and get their
   confirmation.
-- Once the maintainer says a branch is merged, fetch, check that its commits
-  are in `upstream/master`, and remove your own worktree and local branch for
-  it. Ask before deleting anything else, including branches on the fork. Keep
-  the maintainer's own older feature branches, even when newer ones replace
-  them.
+- Once the maintainer says a branch is merged, finish the cleanup without
+  being asked:
+  1. Fetch, and check that its changes are in `upstream/master`.
+  2. Remove the worktree, the local branch and the branch on the fork that
+     you made for it. Check first that the worktree has nothing uncommitted
+     and that neither branch has newer commits.
+  3. Fast-forward the main checkout (`git merge --ff-only upstream/master`)
+     if it is clean, on `master` and not in use by another agent.
+  4. Say what is left from the original request, including follow-ups found
+     along the way, or that nothing is.
+
+  Ask before deleting anything else. Keep the maintainer's own older feature
+  branches, locally and on the fork, even when newer ones replace them.
 - When the maintainer relays notes from another reviewer or agent, evaluate
   them, measuring when it matters, and say which you would take and why,
   rather than applying them all.
