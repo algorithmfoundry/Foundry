@@ -181,11 +181,8 @@ public class Louvain<NodeNameType>
         int maxNumPasses,
         double minModularityGain)
     {
-        if (minModularityGain < 0)
-        {
-            throw new IllegalArgumentException(
-                "Minimum modularity gain must be postive.");
-        }
+        ArgumentChecker.assertIsNonNegative(
+            "minModularityGain", minModularityGain);
         ArgumentChecker.assertIsPositive("maxNumPasses", maxNumPasses);
         // Copy the input parameters
         this.maxNumPasses = maxNumPasses;
@@ -340,9 +337,9 @@ public class Louvain<NodeNameType>
         for (Map.Entry<NodeNameType, Integer> community : initPart.entrySet())
         {
             // Get the node's local ID
-            int nodeId = nodeMap.get(community.getKey());
+            Integer nodeId = nodeMap.get(community.getKey());
             // If there is no such node, throw an exception
-            if (nodeId == -1)
+            if (nodeId == null)
             {
                 throw new IllegalArgumentException(
                     "There is no node in the graph at " + community.getKey());
@@ -940,13 +937,8 @@ public class Louvain<NodeNameType>
          */
         public double getModularity(int level)
         {
-            if (level > numLevels() || level < 0)
-            {
-                throw new IllegalArgumentException(
-                    "Unable to return modularity at level " + level
-                    + " as levels are only defined in [0 ... " + numLevels()
-                    + ")");
-            }
+            ArgumentChecker.assertIsInRangeInclusive(
+                "level", level, 0, numLevels() - 1);
 
             return modularities.get(level);
         }
@@ -963,13 +955,8 @@ public class Louvain<NodeNameType>
          */
         public int getNumCommunitiesAtLevel(int level)
         {
-            if (level > numLevels() || level < 0)
-            {
-                throw new IllegalArgumentException(
-                    "Unable to find number of communities at level " + level
-                    + " as levels are only defined in [0 ... " + numLevels()
-                    + ")");
-            }
+            ArgumentChecker.assertIsInRangeInclusive(
+                "level", level, 0, numLevels() - 1);
 
             // This works because the next level has an entry for each community in this level
             if (level < (numLevels() - 1))
@@ -1013,13 +1000,8 @@ public class Louvain<NodeNameType>
         public int getCommunityForNodeAtLevelById(int nodeId,
             int level)
         {
-            if (level > numLevels() || level < 0)
-            {
-                throw new IllegalArgumentException(
-                    "Unable to find communities at level " + level
-                    + " as levels are only defined in [0 ... " + numLevels()
-                    + ")");
-            }
+            ArgumentChecker.assertIsInRangeInclusive(
+                "level", level, 0, numLevels() - 1);
 
             // March up the hierarchy until you find the community at the right level
             // Level 0

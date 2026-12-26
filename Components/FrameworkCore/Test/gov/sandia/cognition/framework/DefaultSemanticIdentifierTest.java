@@ -86,7 +86,7 @@ public class DefaultSemanticIdentifierTest
         {
             SemanticIdentifier badIdentifier = new DefaultSemanticIdentifier(null, 0);
         }
-        catch (NullPointerException e)
+        catch (IllegalArgumentException e)
         {
             exceptionThrown = true;
         }

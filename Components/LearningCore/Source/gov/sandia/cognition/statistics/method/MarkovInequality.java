@@ -17,6 +17,7 @@ package gov.sandia.cognition.statistics.method;
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.Collection;
 
 /**
@@ -116,12 +117,8 @@ public class MarkovInequality
         final double confidence )
     {
         
-        if( (confidence <= 0.0) ||
-            (confidence > 1.0) )
-        {
-            throw new IllegalArgumentException( 
-                "Confidence must be 0 < confidence <= 1" );
-        }        
+        ArgumentChecker.assertIsInRangeLowerExclusive(
+            "confidence", confidence, 0.0, 1.0);
         
         // 1-confidence = Pr{ abs(X) >= a } <= mean(abs(X)) / a
         

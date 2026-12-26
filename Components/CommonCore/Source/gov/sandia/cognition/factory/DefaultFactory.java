@@ -15,6 +15,7 @@
 package gov.sandia.cognition.factory;
 
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.lang.reflect.Modifier;
 
 /**
@@ -89,11 +90,8 @@ public class DefaultFactory<CreatedType>
     public void setCreatedClass(
         final Class<? extends CreatedType> createdClass)
     {
-        if (createdClass == null)
-        {
-            throw new IllegalArgumentException("createdClass cannot be null");
-        }
-        else if (createdClass.isInterface())
+        ArgumentChecker.assertIsNotNull("createdClass", createdClass);
+        if (createdClass.isInterface())
         {
             throw new IllegalArgumentException(
                 "createdClass cannot be an interface.");

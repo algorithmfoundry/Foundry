@@ -20,6 +20,7 @@ import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.ArrayList;
 
 /**
@@ -190,11 +191,8 @@ public class EigenvectorPowerIteration
         // Get the number of rows (and columns).
         final int M = A.getNumRows();
 
-        if (numEigenvectors < 0 || numEigenvectors > M)
-        {
-            throw new IllegalArgumentException(
-                "The number of eigenvectors must be between 1 " + "and the size of the matrix." );
-        }
+        ArgumentChecker.assertIsInRangeInclusive(
+            "numEigenvectors", numEigenvectors, 0, M);
 
         // Create a list where the resulting eigenvectors will be stored.
         final ArrayList<Vector> eigenvectors =

@@ -15,6 +15,7 @@ package gov.sandia.cognition.math.matrix.custom;
 
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
+import gov.sandia.cognition.util.ArgumentChecker;
 
 /**
  * Factory for diagonal matrices.
@@ -54,12 +55,8 @@ public class CustomDiagonalMatrixFactory
         final int numRows,
         final int numColumns)
     {
-        if (numRows != numColumns)
-        {
-            throw new IllegalArgumentException("Diagonal matrices must be "
-                + "sqaure. Non-square (" + numRows + " x " + numColumns
-                + ") diagonal matrix requested.");
-        }
+        ArgumentChecker.assertSameSize(
+            "numRows", numRows, "numColumns", numColumns);
 
         return new DiagonalMatrix(numRows);
     }

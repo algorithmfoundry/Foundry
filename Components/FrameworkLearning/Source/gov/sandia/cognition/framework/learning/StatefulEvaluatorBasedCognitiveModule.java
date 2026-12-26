@@ -22,6 +22,7 @@ import gov.sandia.cognition.framework.lite.CognitiveModuleStateWrapper;
 import gov.sandia.cognition.util.CloneableSerializable;
 import gov.sandia.cognition.evaluator.StatefulEvaluator;
 import gov.sandia.cognition.framework.CogxelState;
+import gov.sandia.cognition.util.ArgumentChecker;
 
 /**
  * The StatefulEvaluatorBasedCognitiveModule implements a CognitiveModule that 
@@ -90,12 +91,9 @@ public class StatefulEvaluatorBasedCognitiveModule<InputType, OutputType>
         CognitiveModuleState previousModuleState)
     {
         // Make sure the previous module state is valid.
-        if ( previousModuleState == null )
-        {
-            throw new IllegalArgumentException(
-                "previousModuleState cannot be null");
-        }
-        else if (!(previousModuleState instanceof CognitiveModuleStateWrapper) )
+        ArgumentChecker.assertIsNotNull(
+            "previousModuleState", previousModuleState);
+        if (!(previousModuleState instanceof CognitiveModuleStateWrapper) )
         {
             throw new IllegalArgumentException("previousModuleState is not of "
                 + "type CognitiveModuleStateWrapper");

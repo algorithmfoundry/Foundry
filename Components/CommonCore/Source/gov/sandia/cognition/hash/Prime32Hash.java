@@ -13,6 +13,7 @@
  */
 package gov.sandia.cognition.hash;
 
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 
 /**
@@ -78,11 +79,7 @@ public class Prime32Hash
         byte[] output,
         byte[] seed)
     {
-        if( seed.length != LENGTH )
-        {
-            throw new IllegalArgumentException(
-                "Expected seed to be of length: " + LENGTH );
-        }
+        ArgumentChecker.assertSizeEquals("seed", seed.length, LENGTH);
 
         final int hash = hash( input, HashFunctionUtil.toInteger(seed) );
         HashFunctionUtil.toByteArray( hash, output );

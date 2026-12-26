@@ -19,6 +19,7 @@ import gov.sandia.cognition.framework.CognitiveModule;
 import gov.sandia.cognition.framework.DefaultSemanticLabel;
 import gov.sandia.cognition.framework.DefaultSemanticNetwork;
 import junit.framework.*;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -95,5 +96,16 @@ public class SharedSemanticMemoryLiteFactoryTest
         SharedSemanticMemoryLiteSettings settings = factory.getSettings();
         assertNotNull(settings);
         assertNotSame(recognizer, settings.getRecognizer());
+    }
+
+    /**
+     * Tests createModule with a null model.
+     */
+    public void testCreateModuleNull()
+    {
+        final SharedSemanticMemoryLiteFactory instance =
+            new SharedSemanticMemoryLiteFactory(new SimplePatternRecognizer());
+        assertThrows(IllegalArgumentException.class, () ->
+            instance.createModule(null));
     }
 }

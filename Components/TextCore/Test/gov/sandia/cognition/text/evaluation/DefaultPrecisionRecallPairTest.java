@@ -181,4 +181,17 @@ public class DefaultPrecisionRecallPairTest
         assertEquals(recall, instance.getSecond(), 0.0);
     }
 
+    /**
+     * Tests that NaN is not a precision or recall.
+     */
+    @Test
+    public void testNaN()
+    {
+        final DefaultPrecisionRecallPair instance =
+            new DefaultPrecisionRecallPair();
+        assertThrows(IllegalArgumentException.class, () ->
+            instance.setPrecision(Double.NaN));
+        assertThrows(IllegalArgumentException.class, () ->
+            instance.setRecall(Double.NaN));
+    }
 }

@@ -15,6 +15,7 @@ package gov.sandia.cognition.hash;
 
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
+import gov.sandia.cognition.util.ArgumentChecker;
 
 /**
  * Static class with helper functions for hash codes
@@ -52,11 +53,7 @@ public class HashFunctionUtil
         int value,
         byte[] output )
     {
-        if( output.length != 4 )
-        {
-            throw new IllegalArgumentException(
-                "Expected output array of length 4, got length = " + output.length );
-        }
+        ArgumentChecker.assertSizeEquals("output", output.length, 4);
         output[0] = (byte)(value >>> 24);
         output[1] = (byte)(value >>> 16);
         output[2] = (byte)(value >>> 8);
@@ -91,11 +88,7 @@ public class HashFunctionUtil
         long value,
         byte[] output )
     {
-        if( output.length != 8 )
-        {
-            throw new IllegalArgumentException(
-                "Expected output array of length 8, got length = " + output.length );
-        }
+        ArgumentChecker.assertSizeEquals("output", output.length, 8);
         output[0] = (byte)(value >>> 56);
         output[1] = (byte)(value >>> 48);
         output[2] = (byte)(value >>> 40);
@@ -381,11 +374,7 @@ public class HashFunctionUtil
     public static int toInteger(
         final byte[] data )
     {
-        if( data.length != 4 )
-        {
-            throw new IllegalArgumentException(
-                "data must be of length 4" );
-        }
+        ArgumentChecker.assertSizeEquals("data", data.length, 4);
         return toInteger(data,0);
     }
 
@@ -419,11 +408,7 @@ public class HashFunctionUtil
     public static long toLong(
         final byte[] data )
     {
-        if( data.length != 8 )
-        {
-            throw new IllegalArgumentException(
-                "data must be of length 8" );
-        }
+        ArgumentChecker.assertSizeEquals("data", data.length, 8);
         return toLong( data, 0 );
     }
 

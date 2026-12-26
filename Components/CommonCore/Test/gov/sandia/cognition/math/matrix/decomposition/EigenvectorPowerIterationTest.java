@@ -24,6 +24,7 @@ import gov.sandia.cognition.math.matrix.mtj.decomposition.EigenDecompositionRigh
 import java.util.ArrayList;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  *
@@ -180,4 +181,17 @@ public class EigenvectorPowerIterationTest extends TestCase
 
     }
 
+    /**
+     * Tests estimateEigenvectors with too many or a negative number.
+     */
+    public void testEstimateEigenvectorsBadNumber()
+    {
+        final Matrix A = MatrixFactory.getDefault().createIdentity(3, 3);
+        assertThrows(IllegalArgumentException.class, () ->
+            EigenvectorPowerIteration.estimateEigenvectors(
+                A, 4, 1.0e-5, 10));
+        assertThrows(IllegalArgumentException.class, () ->
+            EigenvectorPowerIteration.estimateEigenvectors(
+                A, -1, 1.0e-5, 10));
+    }
 }

@@ -18,6 +18,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.LinkedList;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  *
@@ -133,6 +134,16 @@ public class CombinationsTest
         }
 
         assertEquals( instance.size(), n );
-    }    
-    
+    }
+
+    /**
+     * Tests the constructor with a k that is outside of 0 to N.
+     */
+    public void testConstructorBadK()
+    {
+        assertThrows(IllegalArgumentException.class, () ->
+            new Combinations(3, 4));
+        assertThrows(IllegalArgumentException.class, () ->
+            new Combinations(3, -1));
+    }
 }

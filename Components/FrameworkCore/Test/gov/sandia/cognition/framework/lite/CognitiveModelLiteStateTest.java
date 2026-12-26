@@ -27,6 +27,7 @@ import gov.sandia.cognition.framework.SemanticIdentifier;
 import java.util.Collection;
 import gov.sandia.cognition.framework.CognitiveModelState;
 import java.util.Arrays;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -236,7 +237,7 @@ public class CognitiveModelLiteStateTest
         {
             instance.setCogxels(null);
         }
-        catch ( NullPointerException e )
+        catch (IllegalArgumentException e)
         {
             exceptionThrown = true;
         }
@@ -246,4 +247,14 @@ public class CognitiveModelLiteStateTest
         }
     }
 
+    /**
+     * Tests setModuleStatesArray with null.
+     */
+    public void testSetModuleStatesArrayNull()
+    {
+        final CognitiveModelLiteState instance =
+            new CognitiveModelLiteState(1);
+        assertThrows(IllegalArgumentException.class, () ->
+            instance.setModuleStatesArray(null));
+    }
 }

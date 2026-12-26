@@ -244,14 +244,8 @@ public class SparseRowMatrix
         int maxColumn )
     {
 
-        if (minRow > maxRow)
-        {
-            throw new IllegalArgumentException( "minRow > maxRow" );
-        }
-        if (minColumn > maxColumn)
-        {
-            throw new IllegalArgumentException( "minColumn > maxColumn" );
-        }
+        ArgumentChecker.assertIsAtLeast("maxRow", maxRow, minRow);
+        ArgumentChecker.assertIsAtLeast("maxColumn", maxColumn, minColumn);
         int numRows = maxRow - minRow + 1;
         int numColumns = maxColumn - minColumn + 1;
         SparseRowMatrix submatrix = new SparseRowMatrix( numRows, numColumns );

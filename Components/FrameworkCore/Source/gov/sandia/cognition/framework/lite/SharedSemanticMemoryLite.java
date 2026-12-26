@@ -18,6 +18,7 @@ package gov.sandia.cognition.framework.lite;
 import gov.sandia.cognition.framework.SemanticIdentifier;
 import gov.sandia.cognition.framework.SemanticIdentifierMap;
 import gov.sandia.cognition.framework.SemanticLabel;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.Collection;
 import java.util.Map.Entry;
 import java.util.TreeMap;
@@ -145,12 +146,7 @@ public class SharedSemanticMemoryLite
     private void setSharedSettings(
         SharedSemanticMemoryLiteSettings sharedSettings)
     {
-        if ( sharedSettings == null )
-        {
-            // Error: Illegal settings.
-            throw new NullPointerException(
-                "The sharedSettings cannot be null.");
-        }
+        ArgumentChecker.assertIsNotNull("sharedSettings", sharedSettings);
         
         this.sharedSettings = sharedSettings;
     }

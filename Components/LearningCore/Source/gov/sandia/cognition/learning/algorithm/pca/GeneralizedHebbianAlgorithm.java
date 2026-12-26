@@ -268,12 +268,8 @@ public class GeneralizedHebbianAlgorithm
     public void setLearningRate(
         double learningRate)
     {
-        if( (learningRate <= 0.0) ||
-            (learningRate > 1.0) )
-        {
-            throw new IllegalArgumentException(
-                "LearningRate must be (0,1]" );
-        }
+        ArgumentChecker.assertIsInRangeLowerExclusive(
+            "learningRate", learningRate, 0.0, 1.0);
         this.learningRate = learningRate;
     }    
     

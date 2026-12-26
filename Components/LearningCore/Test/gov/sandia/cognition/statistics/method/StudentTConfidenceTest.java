@@ -21,6 +21,7 @@ import java.util.LinkedList;
 import java.util.Random;
 import java.util.Collection;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  *
@@ -282,5 +283,19 @@ public class StudentTConfidenceTest
         // This is a degenerate variance case.
         c2 = StudentTConfidence.INSTANCE.computeConfidenceInterval(2.0, 0, 3, 0.99);
         assertEquals(c2.getLowerBound(), c2.getUpperBound());
+    }
+
+    /**
+     * Tests computeConfidenceInterval with a confidence not in (0, 1].
+     */
+    public void testComputeConfidenceIntervalBadConfidence()
+    {
+        final StudentTConfidence instance = new StudentTConfidence();
+        assertThrows(IllegalArgumentException.class, () ->
+            instance.computeConfidenceInterval(1.0, 2.0, 10, 0.0));
+        assertThrows(IllegalArgumentException.class, () ->
+            instance.computeConfidenceInterval(1.0, 2.0, 10, 1.1));
+        assertThrows(IllegalArgumentException.class, () ->
+            instance.computeConfidenceInterval(1.0, 2.0, 10, Double.NaN));
     }
 }

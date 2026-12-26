@@ -19,6 +19,7 @@ import gov.sandia.cognition.text.term.DefaultTermNGram;
 import gov.sandia.cognition.text.term.Term;
 import gov.sandia.cognition.text.term.TermOccurrence;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.Collection;
 import java.util.Iterator;
 import java.util.LinkedList;
@@ -164,10 +165,7 @@ public class NGramFilter
     public void setSize(
         final int size)
     {
-        if (size <= 1)
-        {
-            throw new IllegalArgumentException("size must be greater than 1");
-        }
+        ArgumentChecker.assertIsAtLeast("size", size, 2);
 
         this.size = size;
     }

@@ -21,6 +21,7 @@ import gov.sandia.cognition.framework.DefaultCogxelFactory;
 import gov.sandia.cognition.framework.SemanticIdentifier;
 import gov.sandia.cognition.framework.SemanticIdentifierMap;
 import gov.sandia.cognition.framework.SemanticLabel;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 
 /**
@@ -153,10 +154,7 @@ public class CogxelBooleanConverter
         final CogxelState cogxels)
     {
         // Validate the parameters.
-        if ( cogxels == null )
-        {
-            throw new IllegalArgumentException("cogxels is null");
-        }
+        ArgumentChecker.assertIsNotNull("cogxels", cogxels);
 
         // Validate the state.
         if ( this.getSemanticIdentifierMap() == null )
@@ -179,14 +177,8 @@ public class CogxelBooleanConverter
         final CogxelState cogxels)
     {
         // Validate the parameters.
-        if ( data == null )
-        {
-            throw new IllegalArgumentException("data is null");
-        }
-        else if ( cogxels == null )
-        {
-            throw new IllegalArgumentException("cogxels is null");
-        }
+        ArgumentChecker.assertIsNotNull("data", data);
+        ArgumentChecker.assertIsNotNull("cogxels", cogxels);
 
         // Validate the state.
         if ( this.getSemanticIdentifierMap() == null )

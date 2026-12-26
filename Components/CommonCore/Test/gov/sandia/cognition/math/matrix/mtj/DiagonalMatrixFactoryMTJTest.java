@@ -18,10 +18,12 @@ import gov.sandia.cognition.math.UnivariateStatisticsUtil;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.MatrixFactoryTestHarness;
+import java.util.Random;
 import static junit.framework.TestCase.assertEquals;
 import static junit.framework.TestCase.assertFalse;
 import static junit.framework.TestCase.assertNotNull;
 import static junit.framework.TestCase.assertNotSame;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for DiagonalMatrixFactoryMTJTest.
@@ -150,6 +152,21 @@ public class DiagonalMatrixFactoryMTJTest
         assertEquals(1.0, variance, 1e-2);
     }
 
-    
-
+    /**
+     * Tests creating matrices that are not square.
+     */
+    public void testCreateNotSquare()
+    {
+        final DiagonalMatrixFactoryMTJ factory =
+            DiagonalMatrixFactoryMTJ.INSTANCE;
+        final Random random = new Random(1);
+        assertThrows(IllegalArgumentException.class, () ->
+            factory.createMatrix(2, 3));
+        assertThrows(IllegalArgumentException.class, () ->
+            factory.createUniformRandom(2, 3, random));
+        assertThrows(IllegalArgumentException.class, () ->
+            factory.createUniformRandom(2, 3, 0.0, 1.0, random));
+        assertThrows(IllegalArgumentException.class, () ->
+            factory.createGaussianRandom(2, 3, random));
+    }
 }

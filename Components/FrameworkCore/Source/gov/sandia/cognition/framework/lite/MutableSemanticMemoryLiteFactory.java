@@ -18,6 +18,7 @@ package gov.sandia.cognition.framework.lite;
 import gov.sandia.cognition.framework.CognitiveModel;
 import gov.sandia.cognition.framework.CognitiveModule;
 import gov.sandia.cognition.framework.CognitiveModuleFactory;
+import gov.sandia.cognition.util.ArgumentChecker;
 
 /**
  * The MutableSemanticMemoryLiteFactory implements a CognitiveModuleFactory
@@ -88,10 +89,7 @@ public class MutableSemanticMemoryLiteFactory
     public void setRecognizer(
         MutablePatternRecognizerLite recognizer)
     {
-        if ( recognizer == null )
-        {
-            throw new NullPointerException("The recognizer cannot be null.");
-        }
+        ArgumentChecker.assertIsNotNull("recognizer", recognizer);
         
         this.recognizer = recognizer;
     }

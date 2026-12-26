@@ -18,6 +18,7 @@ import gov.sandia.cognition.collection.CollectionUtil;
 import gov.sandia.cognition.collection.RangeExcludedArrayList;
 import gov.sandia.cognition.learning.data.DefaultPartitionedDataset;
 import gov.sandia.cognition.learning.data.PartitionedDataset;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -60,11 +61,7 @@ public class LeaveOneOutFoldCreator<DataType>
         final Collection<? extends DataType> data)
     {
         final int count = data.size();
-        if ( count < 2 )
-        {
-            throw new IllegalArgumentException(
-                "data must have at least 2 items");
-        }
+        ArgumentChecker.assertSizeAtLeast("data", count, 2);
 
         // Create the data array that will be underlying each fold.
         final ArrayList<DataType> dataArray =

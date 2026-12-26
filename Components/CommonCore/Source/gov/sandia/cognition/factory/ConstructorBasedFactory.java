@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.factory;
 
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 import java.lang.reflect.Constructor;
 
@@ -117,10 +118,7 @@ public class ConstructorBasedFactory<CreatedType>
     public void setConstructor(
         final Constructor<? extends CreatedType> constructor)
     {
-        if (constructor == null)
-        {
-            throw new IllegalArgumentException("constructor cannot be null.");
-        }
+        ArgumentChecker.assertIsNotNull("constructor", constructor);
 
         this.constructor = constructor;
     }

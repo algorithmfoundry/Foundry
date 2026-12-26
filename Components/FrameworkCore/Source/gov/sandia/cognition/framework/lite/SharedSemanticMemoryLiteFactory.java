@@ -18,6 +18,7 @@ package gov.sandia.cognition.framework.lite;
 import gov.sandia.cognition.framework.CognitiveModel;
 import gov.sandia.cognition.framework.CognitiveModuleFactory;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 
 /**
@@ -70,10 +71,7 @@ public class SharedSemanticMemoryLiteFactory
     public SharedSemanticMemoryLite createModule(
         CognitiveModel model)
     {
-        if ( model == null )
-        {
-            throw new NullPointerException("The module cannot be null.");
-        }
+        ArgumentChecker.assertIsNotNull("model", model);
         
         return new SharedSemanticMemoryLite(
             model.getSemanticIdentifierMap(), this.getSettings());
@@ -100,11 +98,7 @@ public class SharedSemanticMemoryLiteFactory
     private void setSettings(
         SharedSemanticMemoryLiteSettings settings)
     {
-        if ( settings == null )
-        {
-            // Error: Illegal settings.
-            throw new NullPointerException("The settings cannot be null.");
-        }
+        ArgumentChecker.assertIsNotNull("settings", settings);
         
         this.settings = settings;
     }

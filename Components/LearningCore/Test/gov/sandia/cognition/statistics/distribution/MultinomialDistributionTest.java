@@ -16,6 +16,8 @@ package gov.sandia.cognition.statistics.distribution;
 
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
+import gov.sandia.cognition.math.matrix.mtj.Vector1;
+import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import gov.sandia.cognition.statistics.MultivariateClosedFormComputableDiscreteDistributionTestHarness;
 import gov.sandia.cognition.statistics.ProbabilityMassFunction;
 import gov.sandia.cognition.statistics.method.ChiSquareConfidence;
@@ -420,4 +422,15 @@ public class MultinomialDistributionTest
         assertNotSame( instance.getParameters(), p );
     }
 
+    /**
+     * Tests setParameters with too few parameters or NaN.
+     */
+    public void testSetParametersBadValues()
+    {
+        final MultinomialDistribution instance = this.createInstance();
+        assertThrows(IllegalArgumentException.class, () ->
+            instance.setParameters(new Vector1(1.0)));
+        assertThrows(IllegalArgumentException.class, () ->
+            instance.setParameters(new Vector2(1.0, Double.NaN)));
+    }
 }

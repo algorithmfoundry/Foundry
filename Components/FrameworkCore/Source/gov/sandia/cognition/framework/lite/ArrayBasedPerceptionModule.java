@@ -25,6 +25,7 @@ import gov.sandia.cognition.framework.CogxelState;
 import gov.sandia.cognition.framework.SemanticIdentifier;
 import gov.sandia.cognition.framework.SemanticIdentifierMap;
 import gov.sandia.cognition.framework.concurrent.AbstractConcurrentCognitiveModule;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.io.Serializable;
 
 /**
@@ -200,12 +201,8 @@ public class ArrayBasedPerceptionModule
     protected void setSemanticIdentifierMap(
         SemanticIdentifierMap semanticIdentifierMap)
     {
-        if ( semanticIdentifierMap == null )
-        {
-            // Error: Bad semanticIdentifierMap.
-            throw new NullPointerException(
-                "The semanticIdentifierMap cannot be null.");
-        }
+        ArgumentChecker.assertIsNotNull(
+            "semanticIdentifierMap", semanticIdentifierMap);
         
         this.semanticIdentifierMap = semanticIdentifierMap;
     }
@@ -218,11 +215,7 @@ public class ArrayBasedPerceptionModule
     protected void setCogxelFactory(
         CogxelFactory cogxelFactory)
     {
-        if ( cogxelFactory == null )
-        {
-            // Error: Bad factory.
-            throw new NullPointerException("The cogxelFactory cannot be null.");
-        }
+        ArgumentChecker.assertIsNotNull("cogxelFactory", cogxelFactory);
         
         this.cogxelFactory = cogxelFactory;
     }

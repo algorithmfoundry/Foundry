@@ -591,10 +591,7 @@ public class UnivariateStatisticsUtil
         int moment )
     {
 
-        if( moment < 1 )
-        {
-            throw new IllegalArgumentException( "Moment must be >= 1" );
-        }
+        ArgumentChecker.assertIsPositive("moment", moment);
 
         int num = 0;
         double sum = 0.0;
@@ -635,10 +632,7 @@ public class UnivariateStatisticsUtil
         int moment )
     {
 
-        if( moment < 1 )
-        {
-            throw new IllegalArgumentException( "Moment must be >= 1" );
-        }
+        ArgumentChecker.assertIsPositive("moment", moment);
 
         int num = 0;
         double sum = 0.0;

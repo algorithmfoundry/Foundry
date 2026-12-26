@@ -326,18 +326,10 @@ public class DiagonalMatrixMTJ
         int minColumn,
         int maxColumn )
     {
+        ArgumentChecker.assertIsAtLeast("maxRow", maxRow, minRow);
+        ArgumentChecker.assertIsAtLeast("maxColumn", maxColumn, minColumn);
         int numRows = maxRow - minRow + 1;
-        if (numRows <= 0)
-        {
-            throw new IllegalArgumentException( "minRow " + minRow +
-                " >= maxRow " + maxRow );
-        }
         int numColumns = maxColumn - minColumn + 1;
-        if (numColumns <= 0)
-        {
-            throw new IllegalArgumentException( "minCol " + minColumn +
-                " >= maxCol " + maxColumn );
-        }
         
         SparseMatrix submatrix = 
             SparseMatrixFactoryMTJ.INSTANCE.createMatrix( numRows, numColumns );

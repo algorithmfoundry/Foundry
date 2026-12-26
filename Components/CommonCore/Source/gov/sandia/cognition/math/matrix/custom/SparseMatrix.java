@@ -2437,12 +2437,8 @@ public class SparseMatrix
         public NonZeroEntryIterator(
             final int startRow)
         {
-            if (startRow >= getNumRows() || startRow < 0)
-            {
-                throw new IllegalArgumentException("Input row index ("
-                    + startRow + ") greater than number of rows: "
-                    + getNumRows());
-            }
+            ArgumentChecker.assertIsInRangeInclusive(
+                "startRow", startRow, 0, getNumRows() - 1);
             rowIdx = startRow;
             columnValueIndex = firstIndicesForRows[rowIdx];
             // If there are no-entry rows, we need to skip past them

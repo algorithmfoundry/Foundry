@@ -225,12 +225,8 @@ public class StandardDistributionNormalizer
         double outlierPercent)
     {
         ArgumentChecker.assertIsNotEmpty("values", values);
-        if (outlierPercent < 0.0 || outlierPercent >= 1.0)
-        {
-            // Error: Bad outlier percent.
-            throw new IllegalArgumentException(
-                "outlierPercent must be [0.0, 1.0)");
-        }
+        ArgumentChecker.assertIsInRangeUpperExclusive(
+            "outlierPercent", outlierPercent, 0.0, 1.0);
 
         int count = values.size();
 
@@ -334,11 +330,8 @@ public class StandardDistributionNormalizer
         public void setOutlierPercent(
             final double outlierPercent)
         {
-            if (outlierPercent < 0.0 || outlierPercent >= 1.0)
-            {
-                throw new IllegalArgumentException(
-                    "outlierPercent must be [0.0, 1.0)");
-            }
+            ArgumentChecker.assertIsInRangeUpperExclusive(
+                "outlierPercent", outlierPercent, 0.0, 1.0);
 
             this.outlierPercent = outlierPercent;
         }

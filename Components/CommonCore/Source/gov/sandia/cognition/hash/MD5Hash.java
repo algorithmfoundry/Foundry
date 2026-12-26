@@ -17,6 +17,7 @@ package gov.sandia.cognition.hash;
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationReferences;
 import gov.sandia.cognition.annotation.PublicationType;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 import java.util.Arrays;
 
@@ -141,17 +142,9 @@ public class MD5Hash
         byte[] seed)
     {
 
-        if( output.length != LENGTH )
-        {
-            throw new IllegalArgumentException(
-                "Output must be of length " + LENGTH );
-        }
+        ArgumentChecker.assertSizeEquals("output", output.length, LENGTH);
 
-        if( seed.length != LENGTH )
-        {
-            throw new IllegalArgumentException(
-                "Expected seed to be of length: " + LENGTH );
-        }
+        ArgumentChecker.assertSizeEquals("seed", seed.length, LENGTH);
 
         if( input == null )
         {

@@ -748,11 +748,7 @@ public class MultivariateGaussian
         {
 
             final int N = data.size();
-            if (N <= 1)
-            {
-                throw new IllegalArgumentException(
-                    "Need at least 2 data points to compute covariance");
-            }
+            ArgumentChecker.assertSizeAtLeast("data", N, 2);
             Pair<Vector, Matrix> mle
                 = MultivariateStatisticsUtil.computeMeanAndCovariance(data);
             Vector mean = mle.getFirst();
@@ -864,12 +860,7 @@ public class MultivariateGaussian
 
             // Make sure there are enough samples.
             final int N = data.size();
-            if (N <= 1)
-            {
-                // Error: Not enough samples.
-                throw new IllegalArgumentException(
-                    "The number of samples must be greater than 1.");
-            }
+            ArgumentChecker.assertSizeAtLeast("data", N, 2);
 
             Pair<Vector, Matrix> mle
                 = MultivariateStatisticsUtil.computeWeightedMeanAndCovariance(

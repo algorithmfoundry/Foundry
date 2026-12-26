@@ -134,23 +134,9 @@ public class CategoricalDistribution
     public void setParameters(
         final Vector parameters)
     {
-
-        final int N = parameters.getDimensionality();
-
-        if( N < 2 )
-        {
-            throw new IllegalArgumentException( "Dimensionality must be >= 2" );
-        }
-
-        for( int i = 0; i < N; i++ )
-        {
-            if( parameters.getElement(i) < 0.0 )
-            {
-                throw new IllegalArgumentException(
-                    "All parameter elements must be >= 0.0" );
-            }
-        }
-
+        ArgumentChecker.assertSizeAtLeast(
+            "parameters", parameters.getDimensionality(), 2);
+        ArgumentChecker.assertIsNonNegative("parameters", parameters);
         this.parameters = parameters;
     }
 

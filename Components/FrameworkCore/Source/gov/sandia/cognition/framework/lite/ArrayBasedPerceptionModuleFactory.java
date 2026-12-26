@@ -19,6 +19,7 @@ import gov.sandia.cognition.framework.CognitiveModel;
 import gov.sandia.cognition.framework.CognitiveModuleFactory;
 import gov.sandia.cognition.framework.CogxelFactory;
 import gov.sandia.cognition.framework.DefaultCogxelFactory;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.io.Serializable;
 
 /**
@@ -89,11 +90,7 @@ public class ArrayBasedPerceptionModuleFactory
     private void setCogxelFactory(
         CogxelFactory cogxelFactory)
     {
-        if ( cogxelFactory == null )
-        {
-            // Error: Bad factory.
-            throw new NullPointerException("The cogxelFactory cannot be null.");
-        }
+        ArgumentChecker.assertIsNotNull("cogxelFactory", cogxelFactory);
         
         this.cogxelFactory = cogxelFactory;
     }

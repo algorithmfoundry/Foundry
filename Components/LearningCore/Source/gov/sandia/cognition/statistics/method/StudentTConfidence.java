@@ -163,12 +163,8 @@ public class StudentTConfidence
         double confidence)
     {
         
-        if ((confidence <= 0.0) ||
-            (confidence > 1.0))
-        {
-            throw new IllegalArgumentException(
-                "Confidence must be on the interval (0,1]" );
-        }
+        ArgumentChecker.assertIsInRangeLowerExclusive(
+            "confidence", confidence, 0.0, 1.0);
 
         double alpha = 1.0 - confidence;
         int dof = numSamples - 1;

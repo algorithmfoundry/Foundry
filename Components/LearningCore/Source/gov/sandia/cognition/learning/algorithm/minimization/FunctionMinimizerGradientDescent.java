@@ -18,6 +18,7 @@ package gov.sandia.cognition.learning.algorithm.minimization;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.math.DifferentiableEvaluator;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.util.ArgumentChecker;
 
 /**
  * This is an implementation of the classic Gradient Descent algorithm, also
@@ -203,12 +204,8 @@ public class FunctionMinimizerGradientDescent
     public void setLearningRate(
         double learningRate )
     {
-        if ((learningRate <= 0.0) ||
-            (learningRate > 1.0))
-        {
-            throw new IllegalArgumentException(
-                "Learning rate " + learningRate + " must be (0,1]." );
-        }
+        ArgumentChecker.assertIsInRangeLowerExclusive(
+            "learningRate", learningRate, 0.0, 1.0);
 
         this.learningRate = learningRate;
     }
@@ -231,12 +228,8 @@ public class FunctionMinimizerGradientDescent
     public void setMomentum(
         double momentum )
     {
-        if ((momentum < 0.0) ||
-            (momentum >= 1.0))
-        {
-            throw new IllegalArgumentException(
-                "momentum must be 0.0 <= momentum < 1.0" );
-        }
+        ArgumentChecker.assertIsInRangeUpperExclusive(
+            "momentum", momentum, 0.0, 1.0);
 
         this.momentum = momentum;
     }    

@@ -13,6 +13,9 @@ Changes since last release:
     * Added ArgumentChecker.assertSizeEquals and assertIsAtLeast.
     * Added ArgumentChecker.assertDimensionalityEquals and assertIsSquare.
     * Added ArgumentChecker.assertIsInRangeExclusive for vectors.
+    * Added ArgumentChecker.assertIsInRangeLowerExclusive and assertIsInRangeUpperExclusive.
+    * Added ArgumentChecker.assertSizeAtLeast.
+    * Added ArgumentChecker checks for positive and non-negative vectors, integer ranges and decimal minimums.
     * Added ArgumentChecker.assertIsNotEmpty for collections.
     * Added Evaluator.evaluateAll for evaluating collections in order.
     * Upgraded XStream to 1.4.21. XML reading now allows only Foundry, MTJ and standard Java types by default.
@@ -38,6 +41,7 @@ Changes since last release:
     * Added Matrix.incrementDiagonal.
     * Added Matrix.assertIsSquare.
     * Matrix operations throw DimensionalityMismatchException for wrong sizes.
+    * Argument checks in CommonCore now name the argument, and null arguments throw IllegalArgumentException.
     * convertFromVector throws IllegalArgumentException for wrong sizes.
     * Argument checks in LearningCore now reject NaN and name the argument.
     * Added cloneDense and cloneSparse to Vector and Matrix.
@@ -142,12 +146,16 @@ Changes since last release:
   * Text:
     * Preserved small counts in logarithmic term weights.
     * Fixed ParallelLatentDirichletAllocationVectorGibbsSampler failing on counts that are not integers.
+    * Argument checks in TextCore now name the argument and reject NaN.
   * Graph:
     * Louvain, Permanence and PersonalizedPageRank now implement Randomized. Deprecated setRandomSet in favor of setRandom.
     * DenseMemoryGraph and WeightedDenseMemoryGraph now sort edges in a repeatable order.
+    * Argument checks in Louvain and CommunityComparisons now name the argument.
+    * Fixed Louvain exceptions for levels past the end and for nodes that are not in the graph.
   * Framework:
     * Fixed ModelFileHandler throwing ClassCastException for files without a model factory.
     * Fixed files being left open after reading CSV models.
+    * Null arguments now throw IllegalArgumentException, which names the argument.
 
 Release 4.0.1 (2019-03-05):
   * Common:

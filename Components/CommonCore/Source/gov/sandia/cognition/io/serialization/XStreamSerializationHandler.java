@@ -16,6 +16,7 @@ package gov.sandia.cognition.io.serialization;
 
 import com.thoughtworks.xstream.XStream;
 import com.thoughtworks.xstream.io.xml.StaxDriver;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.io.IOException;
 import java.io.Reader;
 import java.io.Serializable;
@@ -148,10 +149,7 @@ public class XStreamSerializationHandler
     {
         super();
 
-        if (xstream == null)
-        {
-            throw new NullPointerException("xstream cannot be null.");
-        }
+        ArgumentChecker.assertIsNotNull("xstream", xstream);
 
         this.xstream = xstream;
     }

@@ -280,7 +280,7 @@ public class ParallelizedCostFunctionContainerTest
         {
             instance.computeParameterGradient( f );
         }
-        catch (NullPointerException e)
+        catch (IllegalArgumentException e)
         {
             exceptionThrown = true;
         }

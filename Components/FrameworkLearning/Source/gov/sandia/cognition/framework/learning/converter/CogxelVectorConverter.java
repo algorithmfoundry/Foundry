@@ -28,6 +28,7 @@ import gov.sandia.cognition.math.matrix.DimensionalityMismatchException;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.VectorFactoryContainer;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -202,10 +203,7 @@ public class CogxelVectorConverter
         SemanticLabel label)
     {
         // Validate the parameters.
-        if ( label == null )
-        {
-            throw new IllegalArgumentException("label is null");
-        }
+        ArgumentChecker.assertIsNotNull("label", label);
         
         // Add the label.
         this.getLabels().add(label);
@@ -298,10 +296,7 @@ public class CogxelVectorConverter
         CogxelState cogxels)
     {
         // Validate the parameters.
-        if ( cogxels == null )
-        {
-            throw new IllegalArgumentException("cogxels is null");
-        }
+        ArgumentChecker.assertIsNotNull("cogxels", cogxels);
         
         // Validate the state.
         if ( this.getSemanticIdentifierMap() == null )
@@ -365,14 +360,8 @@ public class CogxelVectorConverter
         CogxelState cogxels)
     {
         // Validate the parameters.
-        if ( data == null )
-        {
-            throw new IllegalArgumentException("data is null");
-        }
-        else if ( cogxels == null )
-        {
-            throw new IllegalArgumentException("cogxels is null");
-        }
+        ArgumentChecker.assertIsNotNull("data", data);
+        ArgumentChecker.assertIsNotNull("cogxels", cogxels);
 
         // Validate the state.
         if ( this.getSemanticIdentifierMap() == null )

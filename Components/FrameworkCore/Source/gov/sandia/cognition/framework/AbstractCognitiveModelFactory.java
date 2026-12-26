@@ -15,6 +15,7 @@
 
 package gov.sandia.cognition.framework;
 
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.ArrayList;
 import java.util.Collection;
 
@@ -67,11 +68,7 @@ public abstract class AbstractCognitiveModelFactory
     public void addModuleFactory(
         CognitiveModuleFactory factory)
     {
-        if ( factory == null )
-        {
-            // Error: Bad factory.
-            throw new NullPointerException("The factory cannot be null.");
-        }
+        ArgumentChecker.assertIsNotNull("factory", factory);
         
         this.getModuleFactories().add(factory);
     }
@@ -95,12 +92,7 @@ public abstract class AbstractCognitiveModelFactory
     public void setModuleFactories(
         ArrayList<CognitiveModuleFactory> moduleFactories)
     {
-        if ( moduleFactories == null )
-        {
-            // Error: Bad module factories.
-            throw new NullPointerException(
-                "The module factories cannot be null.");
-        }
+        ArgumentChecker.assertIsNotNull("moduleFactories", moduleFactories);
         
         this.moduleFactories = moduleFactories;
     }

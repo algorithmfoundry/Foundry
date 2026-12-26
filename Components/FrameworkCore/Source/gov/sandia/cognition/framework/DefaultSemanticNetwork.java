@@ -15,6 +15,7 @@
 
 package gov.sandia.cognition.framework;
 
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.Collection;
 import java.util.TreeMap;
 
@@ -292,11 +293,7 @@ public class DefaultSemanticNetwork
     void setLabelNodeMap(
         TreeMap<SemanticLabel, DefaultSemanticNetworkNode> labelNodeMap)
     {
-        if( labelNodeMap == null )
-        {
-            // Error: Bad nodes.
-            throw new NullPointerException("The nodes cannot be null.");
-        }
+        ArgumentChecker.assertIsNotNull("labelNodeMap", labelNodeMap);
         this.labelNodeMap = labelNodeMap;
     }
     

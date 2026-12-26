@@ -15,6 +15,7 @@
 
 package gov.sandia.cognition.framework;
 
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.io.Serializable;
 
 /**
@@ -143,11 +144,7 @@ public class DefaultSemanticLabel
     private void setLabel(
         String label)
     {
-        if ( label == null )
-        {
-            // Error: Bad label.
-            throw new NullPointerException("The label cannot be null");
-        }
+        ArgumentChecker.assertIsNotNull("label", label);
         
         this.label = label;
     }

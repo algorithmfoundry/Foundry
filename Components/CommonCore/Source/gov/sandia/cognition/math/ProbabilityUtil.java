@@ -14,6 +14,8 @@
 
 package gov.sandia.cognition.math;
 
+import gov.sandia.cognition.util.ArgumentChecker;
+
 /**
  * Utility methods for dealing with probabilities.
  * 
@@ -31,11 +33,8 @@ public class ProbabilityUtil
     public static void assertIsProbability(
         final double probability)
     {
-        if ( probability < 0.0 || probability > 1.0 )
-        {
-            throw new IllegalArgumentException(
-                "Probability (" + probability + ") must be in [0.0, 1.0]");
-        }
+        ArgumentChecker.assertIsInRangeInclusive(
+            "probability", probability, 0.0, 1.0);
     }
 
 }

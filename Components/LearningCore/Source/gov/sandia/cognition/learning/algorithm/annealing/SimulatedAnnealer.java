@@ -18,6 +18,7 @@ import gov.sandia.cognition.algorithm.MeasurablePerformanceAlgorithm;
 import gov.sandia.cognition.learning.algorithm.AbstractAnytimeBatchLearner;
 import gov.sandia.cognition.learning.algorithm.BatchCostMinimizationLearner;
 import gov.sandia.cognition.learning.function.cost.CostFunction;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.DefaultNamedValue;
 import gov.sandia.cognition.util.NamedValue;
 import gov.sandia.cognition.util.ObjectUtil;
@@ -428,10 +429,8 @@ public class SimulatedAnnealer<CostParametersType, AnnealedType>
     public void setCoolingFactor(
         double coolingFactor )
     {
-        if (coolingFactor <= 0.0 || coolingFactor > 1.0)
-        {
-            throw new IllegalArgumentException( "The cooling factor must be" + "greater than zero and less than or equal to one." );
-        }
+        ArgumentChecker.assertIsInRangeLowerExclusive(
+            "coolingFactor", coolingFactor, 0.0, 1.0);
 
         this.coolingFactor = coolingFactor;
     }

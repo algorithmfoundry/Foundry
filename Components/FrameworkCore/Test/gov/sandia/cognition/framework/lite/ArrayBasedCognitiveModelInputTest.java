@@ -20,6 +20,7 @@ import gov.sandia.cognition.framework.DefaultSemanticLabel;
 import junit.framework.*;
 import gov.sandia.cognition.framework.SemanticIdentifier;
 import java.util.Arrays;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -156,5 +157,19 @@ public class ArrayBasedCognitiveModelInputTest
         ArrayBasedCognitiveModelInput instance = 
             new ArrayBasedCognitiveModelInput(ids, values, false);
         assertSame(values, instance.getValues());
+    }
+
+    /**
+     * Tests the constructor with null arrays or arrays of different sizes.
+     */
+    public void testConstructorBadArrays()
+    {
+        final SemanticIdentifier[] identifiers = new SemanticIdentifier[2];
+        assertThrows(IllegalArgumentException.class, () ->
+            new ArrayBasedCognitiveModelInput(null, new double[2]));
+        assertThrows(IllegalArgumentException.class, () ->
+            new ArrayBasedCognitiveModelInput(identifiers, null));
+        assertThrows(IllegalArgumentException.class, () ->
+            new ArrayBasedCognitiveModelInput(identifiers, new double[3]));
     }
 }

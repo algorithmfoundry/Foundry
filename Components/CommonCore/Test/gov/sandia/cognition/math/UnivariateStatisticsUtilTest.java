@@ -25,6 +25,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 
 /**
@@ -705,5 +706,14 @@ public class UnivariateStatisticsUtilTest
         assertEquals( k, scale*scale*(khat+3.0)-3.0, EPS );
 
     }
-    
+
+    /**
+     * Tests computeWeightedCentralMoment with a moment that is not positive.
+     */
+    public void testComputeWeightedCentralMomentBadMoment()
+    {
+        assertThrows(IllegalArgumentException.class, () ->
+            UnivariateStatisticsUtil.computeWeightedCentralMoment(
+                new ArrayList<DefaultWeightedValue<Double>>(), 0.0, 0));
+    }
 }

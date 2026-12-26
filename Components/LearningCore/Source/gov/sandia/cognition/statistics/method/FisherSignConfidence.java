@@ -135,11 +135,9 @@ public class FisherSignConfidence
                 BinomialDistribution.CDF.evaluate(numDifferent, numPositiveSign, 0.5),
                 1.0 - BinomialDistribution.CDF.evaluate(numDifferent, numPositiveSign, 0.5)));
 
-            if (numPositiveSign > numDifferent)
-            {
-                throw new IllegalArgumentException(
-                    "numPositiveSign must be <= numDifferent");
-            }
+            ArgumentChecker.assertIsInRangeInclusive(
+                "numPositiveSign", numPositiveSign, 0,
+                numDifferent);
             this.setNumPositiveSign(numPositiveSign);
             this.setNumDifferent(numDifferent);
         }

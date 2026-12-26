@@ -22,6 +22,7 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.Random;
 import junit.framework.*;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for RingAccumulatorTest
@@ -165,5 +166,16 @@ public class RingAccumulatorTest extends TestCase
         }
 
     }
-    
+
+    /**
+     * Tests accumulate with a null item.
+     */
+    public void testAccumulateNull()
+    {
+        final RingAccumulator<Vector> instance = new RingAccumulator<Vector>();
+        final Vector item = null;
+        assertThrows(IllegalArgumentException.class, () ->
+            instance.accumulate(item));
+        assertEquals(0, instance.getCount());
+    }
 }

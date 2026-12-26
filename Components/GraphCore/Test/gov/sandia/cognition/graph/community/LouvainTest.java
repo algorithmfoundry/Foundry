@@ -15,6 +15,7 @@
 package gov.sandia.cognition.graph.community;
 
 import gov.sandia.cognition.graph.DenseMemoryGraph;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Random;
@@ -742,4 +743,47 @@ public class LouvainTest
         return graph;
     }
 
+    /**
+     * Tests the constructor with a bad minimum modularity gain.
+     */
+    @Test
+    public void testConstructorBadGain()
+    {
+        final DenseMemoryGraph<Integer> graph = createCycle();
+        assertThrows(IllegalArgumentException.class, () ->
+            new Louvain<>(graph, 10, -0.1));
+        assertThrows(IllegalArgumentException.class, () ->
+            new Louvain<>(graph, 10, Double.NaN));
+    }
+
+    /**
+     * Tests asking for levels that the hierarchy does not have.
+     */
+    @Test
+    public void testLevelOutOfRange()
+    {
+        final Louvain.LouvainHierarchy<Integer> results =
+            new Louvain<>(createCycle()).solveCommunities();
+        final int numLevels = results.numLevels();
+        for (final int level : new int[] {-1, numLevels})
+        {
+            assertThrows(IllegalArgumentException.class, () ->
+                results.getModularity(level));
+            assertThrows(IllegalArgumentException.class, () ->
+                results.getNumCommunitiesAtLevel(level));
+            assertThrows(IllegalArgumentException.class, () ->
+                results.getCommunityForNodeAtLevelById(0, level));
+        }
+    }
+
+    /**
+     * Tests initialPartition with a node that is not in the graph.
+     */
+    @Test
+    public void testInitialPartitionUnknownNode()
+    {
+        final Louvain<Integer> instance = new Louvain<>(createCycle());
+        assertThrows(IllegalArgumentException.class, () ->
+            instance.initialPartition(Collections.singletonMap(-7, 0)));
+    }
 }

@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.collection;
 
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.io.Serializable;
 import java.util.Collection;
 import java.util.Iterator;
@@ -156,12 +157,8 @@ public class MultiIterator<EntryType>
     private void setRemainingIterators(
         LinkedList<Iterator<EntryType>> remainingIterators )
     {
-        if (remainingIterators == null)
-        {
-            // Error: Bad parameter.
-            throw new NullPointerException(
-                "The remainingIterators cannot be null." );
-        }
+        ArgumentChecker.assertIsNotNull(
+            "remainingIterators", remainingIterators);
 
         this.remainingIterators = remainingIterators;
     }

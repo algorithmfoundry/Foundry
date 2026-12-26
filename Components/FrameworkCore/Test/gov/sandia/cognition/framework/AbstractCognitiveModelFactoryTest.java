@@ -19,6 +19,7 @@ import gov.sandia.cognition.framework.lite.CognitiveModelLiteFactory;
 import junit.framework.*;
 import java.util.ArrayList;
 import java.util.Collection;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for AbstractCognitiveModelFactoryTest
@@ -114,7 +115,14 @@ public class AbstractCognitiveModelFactoryTest extends TestCase
         assertEquals( instance.getModuleFactories(), factories );
     }
 
-
-
-    
+    /**
+     * Tests setModuleFactories with null.
+     */
+    public void testSetModuleFactoriesNull()
+    {
+        final AbstractCognitiveModelFactory instance =
+            new CognitiveModelLiteFactory();
+        assertThrows(IllegalArgumentException.class, () ->
+            instance.setModuleFactories(null));
+    }
 }

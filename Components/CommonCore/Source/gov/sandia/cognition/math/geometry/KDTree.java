@@ -22,6 +22,7 @@ import gov.sandia.cognition.math.Metric;
 import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.math.matrix.VectorizableIndexComparator;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.CloneableSerializable;
 import gov.sandia.cognition.util.ObjectUtil;
 import gov.sandia.cognition.util.Pair;
@@ -174,11 +175,8 @@ public class KDTree<VectorType extends Vectorizable, DataType, PairType extends 
         this.parent = parent;
         this.comparator = comparator;
         this.num = points.size();
-        if (num <= 0)
-        {
-            throw new IllegalArgumentException("No points!");
-        }
-        else if (num == 1)
+        ArgumentChecker.assertIsNotEmpty("points", points);
+        if (num == 1)
         {
             this.value = points.get(0);
         }

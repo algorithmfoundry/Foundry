@@ -26,6 +26,7 @@ import java.io.StringWriter;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for class XStreamSerializationHandler.
@@ -333,4 +334,12 @@ public class XStreamSerializationHandlerTest
         }
     }
 
+    /**
+     * Tests the constructor with no XStream.
+     */
+    public void testConstructorNull()
+    {
+        assertThrows(IllegalArgumentException.class, () ->
+            new XStreamSerializationHandler(null));
+    }
 }

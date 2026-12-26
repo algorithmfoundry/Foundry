@@ -19,6 +19,7 @@ import gov.sandia.cognition.framework.CognitiveModelInput;
 import gov.sandia.cognition.framework.CognitiveModelState;
 import gov.sandia.cognition.framework.CognitiveModuleState;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.Arrays;
 import java.util.Collection;
 
@@ -228,11 +229,7 @@ public class CognitiveModelLiteState
     protected void setCogxels(
         CogxelStateLite cogxels)
     {
-        if ( cogxels == null )
-        {
-            // Error: The cogxels cannot be null.
-            throw new NullPointerException("The cogxels cannot be null.");
-        }
+        ArgumentChecker.assertIsNotNull("cogxels", cogxels);
         
         this.cogxels = cogxels;
     }
@@ -255,12 +252,7 @@ public class CognitiveModelLiteState
     protected void setModuleStatesArray(
         CognitiveModuleState[] moduleStatesArray)
     {
-        if ( moduleStatesArray == null )
-        {
-            // Error: The module states cannot be null.
-            throw new NullPointerException(
-                "The moduleStates cannot be null.");
-        }
+        ArgumentChecker.assertIsNotNull("moduleStatesArray", moduleStatesArray);
         
         this.moduleStatesArray = moduleStatesArray;
     }

@@ -13,6 +13,8 @@
  */
 package gov.sandia.cognition.hash;
 
+import static org.junit.Assert.assertThrows;
+
 /**
  * Unit tests for SHA256HashTest.
  *
@@ -96,4 +98,18 @@ public class SHA256HashTest
 
     }
 
+    /**
+     * Tests hash with an output or seed of the wrong size.
+     */
+    public void testHashWrongSize()
+    {
+        assertThrows(IllegalArgumentException.class, () ->
+            SHA256Hash.hash(new byte[3],
+                new byte[SHA256Hash.LENGTH - 1],
+                new byte[SHA256Hash.LENGTH]));
+        assertThrows(IllegalArgumentException.class, () ->
+            SHA256Hash.hash(new byte[3],
+                new byte[SHA256Hash.LENGTH],
+                new byte[SHA256Hash.LENGTH - 1]));
+    }
 }

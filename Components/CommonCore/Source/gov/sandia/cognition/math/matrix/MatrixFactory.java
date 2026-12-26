@@ -18,6 +18,7 @@ import gov.sandia.cognition.collection.CollectionUtil;
 import gov.sandia.cognition.math.matrix.mtj.DenseMatrixFactoryMTJ;
 import gov.sandia.cognition.math.matrix.mtj.DiagonalMatrixFactoryMTJ;
 import gov.sandia.cognition.math.matrix.mtj.SparseMatrixFactoryMTJ;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.io.Serializable;
 import java.util.Arrays;
 import java.util.Collection;
@@ -126,11 +127,7 @@ public abstract class MatrixFactory<MatrixType extends Matrix>
         
         for( int i = 0; i < M; i++ )
         {
-            if( values[i].length != N )
-            {
-                throw new IllegalArgumentException(
-                    "Array columns are not same size!" );
-            }
+            ArgumentChecker.assertSizeEquals("values row", values[i].length, N);
             for( int j = 0; j < N; j++ )
             {
                 m.setElement( i,j, values[i][j] );

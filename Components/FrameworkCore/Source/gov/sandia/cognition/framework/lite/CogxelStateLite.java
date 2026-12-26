@@ -21,6 +21,7 @@ import gov.sandia.cognition.framework.CogxelFactory;
 import gov.sandia.cognition.framework.CogxelState;
 import gov.sandia.cognition.framework.SemanticIdentifier;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.Collection;
 import java.util.Iterator;
 
@@ -128,19 +129,11 @@ public class CogxelStateLite
     public void addCogxel(
         Cogxel cogxel)
     {
-        if ( cogxel == null )
-        {
-            // Error: Bad cogxel.
-            throw new IllegalArgumentException("Invalid cogxel given.");
-        }
+        ArgumentChecker.assertIsNotNull("cogxel", cogxel);
         
         SemanticIdentifier identifier = cogxel.getSemanticIdentifier();
         
-        if ( identifier == null )
-        {
-            // Error: Bad identifier.
-            throw new IllegalArgumentException("Invalid identifier given.");
-        }
+        ArgumentChecker.assertIsNotNull("semanticIdentifier", identifier);
         
         this.cogxels.put(identifier.getIdentifier(), cogxel);
     }
@@ -227,11 +220,7 @@ public class CogxelStateLite
     public boolean removeCogxel(
         SemanticIdentifier identifier)
     {
-        if ( identifier == null )
-        {
-            // Error: Bad identifier.
-            throw new IllegalArgumentException("Invalid identifier given.");
-        }
+        ArgumentChecker.assertIsNotNull("identifier", identifier);
         
         return (this.cogxels.remove(identifier.getIdentifier()) != null);
     }
@@ -246,11 +235,7 @@ public class CogxelStateLite
     public boolean removeCogxel(
         Cogxel cogxel)
     {
-        if ( cogxel == null )
-        {
-            // Error: Bad cogxel.
-            throw new IllegalArgumentException("Invalid cogxel given.");
-        }
+        ArgumentChecker.assertIsNotNull("cogxel", cogxel);
         
         // Remove the Cogxel by removing the semantic identifier.
         return this.removeCogxel(cogxel.getSemanticIdentifier());
@@ -319,11 +304,7 @@ public class CogxelStateLite
     private void setCogxels(
         DynamicArrayMap<Cogxel> cogxels)
     {
-        if ( cogxels == null )
-        {
-            // Error: Bad cogxels.
-            throw new NullPointerException("The cogxels cannot be null.");
-        }
+        ArgumentChecker.assertIsNotNull("cogxels", cogxels);
         
         this.cogxels = cogxels;
     }

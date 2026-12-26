@@ -23,6 +23,7 @@ import gov.sandia.cognition.framework.SemanticIdentifier;
 import gov.sandia.cognition.framework.SemanticIdentifierMap;
 import java.util.List;
 import java.util.Random;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -248,5 +249,15 @@ public class CognitiveModelLiteTest
         SemanticIdentifierMap result = instance.getSemanticIdentifierMap();
         assertNotNull(result);
         assertSame(result, instance.getSemanticIdentifierMap());
+    }
+
+    /**
+     * Tests setSemanticIdentifierMap with null.
+     */
+    public void testSetSemanticIdentifierMapNull()
+    {
+        final CognitiveModelLite instance = this.createTestInstance();
+        assertThrows(IllegalArgumentException.class, () ->
+            instance.setSemanticIdentifierMap(null));
     }
 }

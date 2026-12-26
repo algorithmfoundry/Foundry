@@ -86,12 +86,7 @@ abstract class PrimitiveArrayList
      */
     public void increaseTo(int size)
     {
-        checkNewSizePositive(size);
-        if (size < length())
-        {
-            throw new IllegalArgumentException(
-                "Can't increase size to size smaller than current size");
-        }
+        ArgumentChecker.assertIsAtLeast("size", size, length());
         resize(size);
     }
 
@@ -102,12 +97,7 @@ abstract class PrimitiveArrayList
      */
     public void decreaseTo(int size)
     {
-        checkNewSizePositive(size);
-        if (size > numElements)
-        {
-            throw new IllegalArgumentException(
-                "Can't decrease size to size larger than current size");
-        }
+        ArgumentChecker.assertIsInRangeInclusive("size", size, 0, numElements);
         numElements = size;
     }
 

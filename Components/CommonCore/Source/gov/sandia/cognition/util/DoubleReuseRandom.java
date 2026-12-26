@@ -57,9 +57,7 @@ public class DoubleReuseRandom extends Random
      */
     public DoubleReuseRandom(int arrayLen) {
         super();
-        if(arrayLen < 1) {
-            throw new RuntimeException("The array must have a length greater than zero");
-        }
+        ArgumentChecker.assertIsPositive("arrayLen", arrayLen);
 
         // Initialize the array
         randArray =  new double[arrayLen];
@@ -76,9 +74,7 @@ public class DoubleReuseRandom extends Random
      */
     public DoubleReuseRandom(int arrayLen, long seed) {
         super(seed);
-        if(arrayLen < 1) {
-            throw new RuntimeException("The array must have a length greater than zero");
-        }
+        ArgumentChecker.assertIsPositive("arrayLen", arrayLen);
 
         // Initialize the array
         randArray =  new double[arrayLen];
