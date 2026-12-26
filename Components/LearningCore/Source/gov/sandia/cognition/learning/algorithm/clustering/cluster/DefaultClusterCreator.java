@@ -15,6 +15,7 @@
 package gov.sandia.cognition.learning.algorithm.clustering.cluster;
 
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.Collection;
 
 /**
@@ -47,12 +48,8 @@ public class DefaultClusterCreator<DataType>
     public DefaultCluster<DataType> createCluster(
         final Collection<? extends DataType> members)
     {
-        if (members == null)
-        {
-            // Error: Members is null.
-            throw new NullPointerException("The members cannot be null.");
-        }
-        else if (members.size() <= 0)
+        ArgumentChecker.assertIsNotNull("members", members);
+        if (members.size() <= 0)
         {
             // No members to create the cluster from.
             return new DefaultCluster<DataType>();

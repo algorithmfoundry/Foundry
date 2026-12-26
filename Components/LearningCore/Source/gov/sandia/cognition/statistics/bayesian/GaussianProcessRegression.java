@@ -29,6 +29,7 @@ import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.statistics.distribution.MultivariateGaussian;
 import gov.sandia.cognition.statistics.distribution.UnivariateGaussian;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.ArrayList;
 import java.util.Collection;
 
@@ -165,11 +166,7 @@ public class GaussianProcessRegression<InputType>
     public void setOutputVariance(
         double outputVariance)
     {
-        if( outputVariance < 0.0 )
-        {
-            throw new IllegalArgumentException(
-                "Output variance must be >= 0.0" );
-        }
+        ArgumentChecker.assertIsNonNegative("outputVariance", outputVariance);
         this.outputVariance = outputVariance;
     }
 

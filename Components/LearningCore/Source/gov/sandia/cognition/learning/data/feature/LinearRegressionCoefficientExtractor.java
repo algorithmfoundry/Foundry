@@ -20,6 +20,7 @@ import gov.sandia.cognition.evaluator.AbstractStatefulEvaluator;
 import gov.sandia.cognition.collection.FiniteCapacityBuffer;
 import gov.sandia.cognition.math.MultivariateStatisticsUtil;
 import gov.sandia.cognition.math.RingAccumulator;
+import gov.sandia.cognition.util.ArgumentChecker;
 
 /**
  * Takes a sampled sequence of equal-dimension vectors as input and computes 
@@ -154,11 +155,7 @@ public class LinearRegressionCoefficientExtractor
     public void setMaxBufferSize(
         int maxBufferSize )
     {
-        if (maxBufferSize < 2)
-        {
-            throw new IllegalArgumentException(
-                "Must have at least 2 samples to fit two polynomials!!" );
-        }
+        ArgumentChecker.assertIsAtLeast("maxBufferSize", maxBufferSize, 2);
         this.maxBufferSize = maxBufferSize;
 
         this.setState(null);

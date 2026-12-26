@@ -21,6 +21,7 @@ import gov.sandia.cognition.statistics.CumulativeDistributionFunction;
 import gov.sandia.cognition.statistics.distribution.KolmogorovDistribution;
 import gov.sandia.cognition.statistics.distribution.UnivariateGaussian;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
@@ -381,11 +382,8 @@ public class KolmogorovSmirnovConfidence
         protected void setD(
             double D)
         {
-            if ((D < 0.0) ||
-                (D > 1.0))
-            {
-                throw new IllegalArgumentException("0.0 <= D <= 1.0");
-            }
+            ArgumentChecker.assertIsInRangeInclusive(
+            "D", D, 0.0, 1.0);
             this.D = D;
         }
 
@@ -409,10 +407,7 @@ public class KolmogorovSmirnovConfidence
         protected void setNe(
             double Ne)
         {
-            if (Ne <= 0.0)
-            {
-                throw new IllegalArgumentException("Ne > 0.0");
-            }
+            ArgumentChecker.assertIsPositive("Ne", Ne);
             this.Ne = Ne;
         }
 

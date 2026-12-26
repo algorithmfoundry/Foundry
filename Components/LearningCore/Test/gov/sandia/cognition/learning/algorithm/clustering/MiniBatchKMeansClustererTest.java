@@ -29,8 +29,10 @@ import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import gov.sandia.cognition.util.NamedValue;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -229,4 +231,12 @@ public class MiniBatchKMeansClustererTest
         }
     }
 
+    /**
+     * Tests constructor of class MiniBatchCentroidCluster with no points.
+     */
+    public void testMiniBatchCentroidClusterEmpty()
+    {
+        assertThrows(IllegalArgumentException.class, () ->
+            new MiniBatchCentroidCluster(Collections.<Vector>emptyList()));
+    }
 }

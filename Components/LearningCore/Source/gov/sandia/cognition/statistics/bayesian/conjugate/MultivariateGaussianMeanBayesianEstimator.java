@@ -262,8 +262,8 @@ public class MultivariateGaussianMeanBayesianEstimator
         public void setValue(
             Vector value)
         {
-            value.assertDimensionalityEquals(
-                this.conditionalDistribution.getInputDimensionality() );
+            ArgumentChecker.assertDimensionalityEquals("value", value,
+                this.conditionalDistribution.getInputDimensionality());
             this.conditionalDistribution.setMean(value);
         }
 

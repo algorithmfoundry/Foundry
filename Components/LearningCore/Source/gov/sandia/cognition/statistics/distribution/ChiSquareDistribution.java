@@ -115,11 +115,7 @@ public class ChiSquareDistribution
     public void setDegreesOfFreedom(
         final double degreesOfFreedom )
     {
-        if (degreesOfFreedom <= 0.0)
-        {
-            throw new IllegalArgumentException(
-                "Degrees of Freedom must be > 0.0" );
-        }
+        ArgumentChecker.assertIsPositive("degreesOfFreedom", degreesOfFreedom);
         this.degreesOfFreedom = degreesOfFreedom;
     }
 
@@ -422,11 +418,8 @@ public class ChiSquareDistribution
             final double input,
             final double degreesOfFreedom )
         {
-            if( degreesOfFreedom <= 0.0 )
-            {
-                throw new IllegalArgumentException(
-                    "Degrees of Freedom must be > 0.0" );
-            }
+            ArgumentChecker.assertIsPositive(
+                "degreesOfFreedom", degreesOfFreedom);
             return GammaDistribution.CDF.evaluate(
                 input, degreesOfFreedom / 2.0, 2.0 );
         }

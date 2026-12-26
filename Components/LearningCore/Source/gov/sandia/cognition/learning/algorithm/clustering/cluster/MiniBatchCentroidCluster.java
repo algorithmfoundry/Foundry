@@ -13,6 +13,7 @@ package gov.sandia.cognition.learning.algorithm.clustering.cluster;
 
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.DenseVectorFactoryMTJ;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.Collection;
 import java.util.Collections;
 
@@ -36,11 +37,7 @@ public class MiniBatchCentroidCluster
     public MiniBatchCentroidCluster(
         final Collection<? extends Vector> initialPoints)
     {
-        if (initialPoints.size() <= 0)
-        {
-            throw new IllegalArgumentException(
-                "You must provide at least one data point in order to create a cluster.");
-        }
+        ArgumentChecker.assertIsNotEmpty("initialPoints", initialPoints);
 
         // Create a centroid of the same type as input vectors
         this.centroid = initialPoints.stream().findAny().get().clone();

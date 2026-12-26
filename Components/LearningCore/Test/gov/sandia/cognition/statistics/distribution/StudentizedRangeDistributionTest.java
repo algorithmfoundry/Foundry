@@ -258,5 +258,15 @@ public class StudentizedRangeDistributionTest
         super.testDistributionGetMeanAsDouble();
     }
 
-    
+    /**
+     * Tests APStat.qtrng of class StudentizedRangeDistribution with bad values.
+     */
+    public void testQtrngBad()
+    {
+        for (final double bad : new double[] {0.89, 0.995, Double.NaN})
+        {
+            assertThrows(IllegalArgumentException.class, () ->
+                StudentizedRangeDistribution.APStat.qtrng(bad, 5.0, 3.0));
+        }
+    }
 }

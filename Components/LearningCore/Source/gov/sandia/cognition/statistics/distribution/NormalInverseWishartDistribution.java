@@ -213,11 +213,8 @@ public class NormalInverseWishartDistribution
     public void setCovarianceDivisor(
         double covarianceDivisor)
     {
-        if( covarianceDivisor <= 0.0 )
-        {
-            throw new IllegalArgumentException(
-                "covarianceDivisor must be > 0.0" );
-        }
+        ArgumentChecker.assertIsPositive(
+            "covarianceDivisor", covarianceDivisor);
         this.covarianceDivisor = covarianceDivisor;
     }
 

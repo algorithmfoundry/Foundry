@@ -23,6 +23,7 @@ import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.function.categorization.DiscriminantCategorizer;
 import gov.sandia.cognition.statistics.distribution.DefaultDataDistribution;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -242,11 +243,8 @@ public class DiscreteNaiveBayesCategorizer<InputType,CategoryType>
         final CategoryType category )
     {
 
-        if( inputs.size() != this.getInputDimensionality() )
-        {
-            throw new IllegalArgumentException(
-                "Input dimensionality doesn't match " + this.getInputDimensionality() );
-        }
+        ArgumentChecker.assertSizeEquals(
+            "inputs", inputs.size(), this.getInputDimensionality());
 
         Iterator<DefaultDataDistribution<InputType>> conditionalPMFIterator =
             this.conditionalProbabilities.get( category ).iterator();
@@ -292,11 +290,8 @@ public class DiscreteNaiveBayesCategorizer<InputType,CategoryType>
         }
 
 
-        if( inputs.size() != this.getInputDimensionality() )
-        {
-            throw new IllegalArgumentException(
-                "Input dimensionality doesn't match " + this.getInputDimensionality() );
-        }
+        ArgumentChecker.assertSizeEquals(
+            "inputs", inputs.size(), this.getInputDimensionality());
 
 
         // Need to make a new conditional probability table for this category

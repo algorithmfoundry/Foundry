@@ -219,10 +219,7 @@ public class PoissonDistribution
     public void setRate(
         final double rate)
     {
-        if( rate <= 0.0 )
-        {
-            throw new IllegalArgumentException( "Rate must be >0.0" );
-        }
+        ArgumentChecker.assertIsPositive("rate", rate);
         this.rate = rate;
     }
 

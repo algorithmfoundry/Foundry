@@ -183,7 +183,7 @@ public class MultivariateGaussianTest
             g.setMean( null );
             fail( "Cannot set null mean" );
         }
-        catch (Exception e)
+        catch (IllegalArgumentException e)
         {
             System.out.println( "Good: " + e );
         }

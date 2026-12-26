@@ -263,10 +263,7 @@ abstract public class IterativeMatrixSolver<Operator extends MatrixVectorMultipl
     @Override
     final public void setTolerance(double tolerance)
     {
-        if (tolerance < 0)
-        {
-            throw new IllegalArgumentException("Tolerance must be non-negative.");
-        }
+        ArgumentChecker.assertIsNonNegative("tolerance", tolerance);
         this.tolerance = tolerance;
     }
 

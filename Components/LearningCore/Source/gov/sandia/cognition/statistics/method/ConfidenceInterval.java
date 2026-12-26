@@ -188,11 +188,8 @@ public class ConfidenceInterval
     protected void setConfidence(
         double confidence)
     {
-        if( (confidence < 0.0) ||
-            (confidence > 1.0) )
-        {
-            throw new IllegalArgumentException( "0.0 <= confidence <= 1.0" );
-        }
+        ArgumentChecker.assertIsInRangeInclusive(
+            "confidence", confidence, 0.0, 1.0);
         this.confidence = confidence;
     }
 

@@ -31,6 +31,7 @@ import gov.sandia.cognition.statistics.AbstractSufficientStatistic;
 import gov.sandia.cognition.statistics.distribution.MultivariateGaussian;
 import gov.sandia.cognition.statistics.distribution.UnivariateGaussian;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 import java.util.Collection;
 
@@ -237,11 +238,7 @@ public class BayesianLinearRegression
     public void setOutputVariance(
         double outputVariance)
     {
-        if( outputVariance <= 0.0 )
-        {
-            throw new IllegalArgumentException(
-                "outputVariance must be > 0.0" );
-        }
+        ArgumentChecker.assertIsPositive("outputVariance", outputVariance);
         this.outputVariance = outputVariance;
     }
 

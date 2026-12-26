@@ -155,10 +155,7 @@ public class LaplaceDistribution
     public void setScale(
         final double scale)
     {
-        if( scale <= 0.0 )
-        {
-            throw new IllegalArgumentException( "scale must be > 0.0" );
-        }
+        ArgumentChecker.assertIsPositive("scale", scale);
         this.scale = scale;
     }
 

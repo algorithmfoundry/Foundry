@@ -241,10 +241,7 @@ public class ChineseRestaurantProcess
     public void setAlpha(
         final double alpha)
     {
-        if( alpha <= 0.0 )
-        {
-            throw new IllegalArgumentException( "Alpha must be > 0.0" );
-        }
+        ArgumentChecker.assertIsPositive("alpha", alpha);
         this.alpha = alpha;
     }
 

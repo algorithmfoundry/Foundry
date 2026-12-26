@@ -17,6 +17,7 @@ package gov.sandia.cognition.learning.data;
 
 import gov.sandia.cognition.math.Permutation;
 import gov.sandia.cognition.util.AbstractRandomized;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -154,10 +155,7 @@ public class RandomDataPartitioner<DataType>
     protected static final void checkTrainingPercent(
         final double trainingPercent)
     {
-        if ( trainingPercent <= 0.0 || trainingPercent >= 1.0 )
-        {
-            throw new IllegalArgumentException(
-                "trainingPercent must be greater than 0.0 and less than 1.0");
-        }
+        ArgumentChecker.assertIsInRangeExclusive(
+            "trainingPercent", trainingPercent, 0.0, 1.0);
     }
 }

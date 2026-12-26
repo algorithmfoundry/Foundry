@@ -26,6 +26,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import junit.framework.TestCase;
 import java.util.Random;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for DirichletProcessMixtureModelTest.
@@ -298,5 +299,23 @@ public class DirichletProcessMixtureModelTest
 
     }
 
-
+    /**
+     * Tests setIterationsPerSample and Sample.setAlpha of class
+     * DirichletProcessMixtureModel with bad values.
+     */
+    public void testSettersBad()
+    {
+        final DirichletProcessMixtureModel<Vector> instance =
+            this.createInstance();
+        assertThrows(IllegalArgumentException.class, () ->
+            instance.setIterationsPerSample(0));
+        final DirichletProcessMixtureModel.Sample<Vector> sample =
+            new DirichletProcessMixtureModel.Sample<Vector>(
+                1.0, new ArrayList<>());
+        for (final double bad : new double[] {0.0, Double.NaN})
+        {
+            assertThrows(IllegalArgumentException.class, () ->
+                sample.setAlpha(bad));
+        }
+    }
 }

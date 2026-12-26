@@ -22,6 +22,7 @@ import gov.sandia.cognition.statistics.method.ChiSquareConfidence;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Iterator;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for MultinomialDistributionTest.
@@ -137,6 +138,9 @@ public class MultinomialDistributionTest
             assertTrue( domain.contains(x) );
         }
 
+        assertThrows(IllegalArgumentException.class, () ->
+            instance.getProbabilityFunction().logEvaluate(
+                VectorFactory.getDefault().createVector(4)));
     }
 
     @Override

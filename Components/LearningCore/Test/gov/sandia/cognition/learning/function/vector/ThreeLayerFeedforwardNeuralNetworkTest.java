@@ -436,6 +436,9 @@ extends TestCase
         assertSame( ThreeLayerFeedforwardNeuralNetwork.DEFAULT_SQUASHING_FUNCTION, instance.getSquashingFunction() );
         instance.setSquashingFunction(squashingFunction);
         assertSame( squashingFunction, instance.getSquashingFunction() );
+
+        assertThrows(IllegalArgumentException.class, () ->
+            instance.setSquashingFunction(null));
     }
 
     /**

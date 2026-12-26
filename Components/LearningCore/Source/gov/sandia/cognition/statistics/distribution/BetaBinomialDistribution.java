@@ -148,10 +148,7 @@ public class BetaBinomialDistribution
     public void setShape(
         final double shape)
     {
-        if( shape <= 0.0 )
-        {
-            throw new IllegalArgumentException( "shape must be > 0.0" );
-        }
+        ArgumentChecker.assertIsPositive("shape", shape);
         this.shape = shape;
     }
 
@@ -173,10 +170,7 @@ public class BetaBinomialDistribution
     public void setScale(
         final double scale)
     {
-        if( scale <= 0.0 )
-        {
-            throw new IllegalArgumentException( "scale must be > 0.0" );
-        }
+        ArgumentChecker.assertIsPositive("scale", scale);
         this.scale = scale;
     }
 
@@ -200,10 +194,7 @@ public class BetaBinomialDistribution
     public void setN(
         final int n)
     {
-        if( n < 1 )
-        {
-            throw new IllegalArgumentException( "n must be > 0" );
-        }
+        ArgumentChecker.assertIsPositive("n", n);
         this.n = n;
     }
 

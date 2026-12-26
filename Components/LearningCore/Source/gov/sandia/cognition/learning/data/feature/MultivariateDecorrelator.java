@@ -29,6 +29,7 @@ import gov.sandia.cognition.math.matrix.mtj.DenseMatrixFactoryMTJ;
 import gov.sandia.cognition.math.matrix.mtj.decomposition.CholeskyDecompositionMTJ;
 import gov.sandia.cognition.statistics.distribution.MultivariateGaussian;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 import java.util.Collection;
 
@@ -260,18 +261,8 @@ public class MultivariateDecorrelator
         final Collection<? extends Vectorizable> values,
         final double defaultCovariance)
     {
-        if (values == null)
-        {
-            // Error: Bad values.
-            throw new IllegalArgumentException("values cannot be null.");
-        }
-
+        ArgumentChecker.assertIsNotEmpty("values", values);
         final int count = values.size();
-        if (count <= 0)
-        {
-            // Error: Not enough samples.
-            throw new IllegalArgumentException("values cannot be empty.");
-        }
 
         // Compute the mean.
         final RingAccumulator<Vector> meanAccumulator =
@@ -392,11 +383,8 @@ public class MultivariateDecorrelator
         public void setDefaultCovariance(
             final double defaultCovariance)
         {
-            if (defaultCovariance < 0.0)
-            {
-                throw new IllegalArgumentException(
-                    "defaultCovariance cannot be negative.");
-            }
+            ArgumentChecker.assertIsNonNegative(
+                "defaultCovariance", defaultCovariance);
 
             this.defaultCovariance = defaultCovariance;
         }
@@ -488,11 +476,8 @@ public class MultivariateDecorrelator
         public void setDefaultCovariance(
             final double defaultCovariance)
         {
-            if (defaultCovariance < 0.0)
-            {
-                throw new IllegalArgumentException(
-                    "defaultCovariance cannot be negative.");
-            }
+            ArgumentChecker.assertIsNonNegative(
+                "defaultCovariance", defaultCovariance);
 
             this.defaultCovariance = defaultCovariance;
         }

@@ -457,21 +457,12 @@ public class ThreeLayerFeedforwardNeuralNetwork
         int hiddenDimensionality,
         int outputDimensionality )
     {
-        if( inputDimensionality < 1 )
-        {
-            throw new IllegalArgumentException(
-                "inputDimensionality must be >= 1" );
-        }
-        if( hiddenDimensionality < 1 )
-        {
-            throw new IllegalArgumentException(
-                "hiddenDimensionality must be >= 1" );
-        }
-        if( outputDimensionality < 1 )
-        {
-            throw new IllegalArgumentException(
-                "outputDimensionality must be >= 1" );
-        }
+        ArgumentChecker.assertIsPositive(
+            "inputDimensionality", inputDimensionality);
+        ArgumentChecker.assertIsPositive(
+            "hiddenDimensionality", hiddenDimensionality);
+        ArgumentChecker.assertIsPositive(
+            "outputDimensionality", outputDimensionality);
 
         this.inputToHiddenWeights = MatrixFactory.getDefault().createUniformRandom(
             hiddenDimensionality, inputDimensionality,
@@ -570,11 +561,7 @@ public class ThreeLayerFeedforwardNeuralNetwork
     public void setSquashingFunction(
         DifferentiableUnivariateScalarFunction squashingFunction)
     {
-        if( squashingFunction == null )
-        {
-            throw new IllegalArgumentException(
-                "Squashing function cannot be null!" );
-        }
+        ArgumentChecker.assertIsNotNull("squashingFunction", squashingFunction);
         this.squashingFunction = squashingFunction;
     }
 
@@ -598,11 +585,8 @@ public class ThreeLayerFeedforwardNeuralNetwork
     public void setInitializationRange(
         double initializationRange)
     {
-        if( initializationRange < 0.0 )
-        {
-            throw new IllegalArgumentException(
-                "initializationRange must be >= 0.0" );
-        }
+        ArgumentChecker.assertIsNonNegative(
+            "initializationRange", initializationRange);
         this.initializationRange = initializationRange;
     }
     

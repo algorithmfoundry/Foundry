@@ -123,7 +123,8 @@ public class MultivariateDiscriminantWithBias
     public void setBias(
         Vector bias)
     {
-        bias.assertDimensionalityEquals( this.getOutputDimensionality() );
+        ArgumentChecker.assertDimensionalityEquals(
+            "bias", bias, this.getOutputDimensionality());
         this.bias = bias;
     }
 

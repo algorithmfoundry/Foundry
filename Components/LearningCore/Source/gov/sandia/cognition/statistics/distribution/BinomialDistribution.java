@@ -205,10 +205,7 @@ public class BinomialDistribution
     public void setN(
         final int N )
     {
-        if (N < 1)
-        {
-            throw new IllegalArgumentException( "N >= 1" );
-        }
+        ArgumentChecker.assertIsPositive("N", N);
         this.N = N;
     }
 

@@ -20,6 +20,7 @@ import gov.sandia.cognition.collection.CollectionUtil;
 import gov.sandia.cognition.statistics.AbstractDistribution;
 import gov.sandia.cognition.statistics.Distribution;
 import gov.sandia.cognition.statistics.ProbabilityMassFunctionUtil;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -91,11 +92,8 @@ public abstract class LinearMixtureModel<DataType, DistributionType extends Dist
             Arrays.fill(priorWeights, 1.0);
         }
 
-        if( distributions.size() != priorWeights.length )
-        {
-            throw new IllegalArgumentException(
-                "Distribution count must equal number of priors" );
-        }
+        ArgumentChecker.assertSameSize("distributions", distributions.size(),
+            "priorWeights", priorWeights.length);
         for( int i = 0; i < priorWeights.length; i++ )
         {
             if( priorWeights[i] < 0.0 )

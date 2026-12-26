@@ -23,6 +23,7 @@ import gov.sandia.cognition.learning.data.DefaultWeightedInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.data.WeightedInputOutputPair;
 import gov.sandia.cognition.learning.function.kernel.Kernel;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.ArrayList;
 
 /**
@@ -272,11 +273,7 @@ public class KernelWeightedRobustRegression<InputType, OutputType>
     public void setTolerance(
         double tolerance )
     {
-        if (tolerance <= 0.0)
-        {
-            throw new IllegalArgumentException(
-                "Tolerance must be > 0.0" );
-        }
+        ArgumentChecker.assertIsPositive("tolerance", tolerance);
         this.tolerance = tolerance;
     }
 

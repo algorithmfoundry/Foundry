@@ -204,7 +204,7 @@ public class FactorizationMachine
         final Vector input)
     {
         final int d = this.getInputDimensionality();
-        input.assertDimensionalityEquals(d);
+        ArgumentChecker.assertDimensionalityEquals("input", input, d);
         
         final Vector gradient = VectorFactory.getSparseDefault().createVector(
             this.getParameterCount());

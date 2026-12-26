@@ -94,13 +94,11 @@ public abstract class AbstractMinDistanceFixedClusterInitializer<ClusterType ext
      * @param   numClusters
      *      The number of clusters to create.
      * @param   elements
-     *      The elements to create the clusters from.
+     *      The elements to create the clusters from. Cannot be null.
      * @return
      *      The initial clusters to use.
      * @throws  IllegalArgumentException
      *      If numClusters is less than 0.
-     * @throws  NullPointerException
-     *      If elements is null.
      */
     public ArrayList<ClusterType> initializeClusters(
         int numClusters,

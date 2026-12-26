@@ -39,6 +39,7 @@ Changes since last release:
     * Added Matrix.assertIsSquare.
     * Matrix operations throw DimensionalityMismatchException for wrong sizes.
     * convertFromVector throws IllegalArgumentException for wrong sizes.
+    * Argument checks in LearningCore now reject NaN and name the argument.
     * Added cloneDense and cloneSparse to Vector and Matrix.
     * Added compact to the custom SparseVector and SparseMatrix.
     * Added VectorIntersectionIterator and VectorUtil.nextNonZeroOrNull.

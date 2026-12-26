@@ -25,6 +25,7 @@ import junit.framework.TestCase;
 import static junit.framework.TestCase.assertEquals;
 import static junit.framework.TestCase.assertNotNull;
 import static junit.framework.TestCase.assertSame;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -182,4 +183,16 @@ public class DBSCANClustererTest
         Collection<DefaultCluster<Vector>> result = instance.learn(data);
     }
 
+    /**
+     * Tests setNeighborhoodRadius of class DBSCANClusterer with bad values.
+     */
+    public void testSetNeighborhoodRadiusBad()
+    {
+        final DBSCANClusterer<?, ?> instance = this.createClusterer();
+        for (final double bad : new double[] {-0.1, 1.1, Double.NaN})
+        {
+            assertThrows(IllegalArgumentException.class, () ->
+                instance.setNeighborhoodRadius(bad));
+        }
+    }
 }

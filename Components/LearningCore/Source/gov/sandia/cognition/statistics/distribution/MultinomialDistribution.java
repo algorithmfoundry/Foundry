@@ -347,7 +347,7 @@ public class MultinomialDistribution
         {
 
             final int N = this.getInputDimensionality();
-            input.assertDimensionalityEquals( N );
+            ArgumentChecker.assertDimensionalityEquals("input", input, N);
 
             Vector p = this.getParameters();
             double psum = p.norm1();

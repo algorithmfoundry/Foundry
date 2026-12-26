@@ -19,6 +19,7 @@ import gov.sandia.cognition.annotation.PublicationReferences;
 import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 
 /**
@@ -283,11 +284,8 @@ public class WolfeConditions
     public void setSlopeCondition(
         double slopeCondition )
     {
-        if( (slopeCondition <= 0.0) || (slopeCondition >= 1.0) )
-        {
-            throw new IllegalArgumentException(
-                "slopeCondition must be on the interval (0,1)" );
-        }
+        ArgumentChecker.assertIsInRangeExclusive(
+            "slopeCondition", slopeCondition, 0.0, 1.0);
         this.slopeCondition = slopeCondition;
     }
 
@@ -311,11 +309,8 @@ public class WolfeConditions
     public void setCurvatureCondition(
         double curvatureCondition )
     {
-        if( (curvatureCondition <= 0.0) || (curvatureCondition >= 1.0) )
-        {
-            throw new IllegalArgumentException(
-                "curvatureCondition must be on the interval (0,1)" );
-        }
+        ArgumentChecker.assertIsInRangeExclusive(
+            "curvatureCondition", curvatureCondition, 0.0, 1.0);
         this.curvatureCondition = curvatureCondition;
     }
     

@@ -119,10 +119,8 @@ public abstract class AbstractMarkovChainMonteCarlo<ObservationType,ParameterTyp
     public void setIterationsPerSample(
         final int iterationsPerSample)
     {
-        if( iterationsPerSample < 1 )
-        {
-            throw new IllegalArgumentException( "iterationsPerSample must be >= 1" );
-        }
+        ArgumentChecker.assertIsPositive(
+            "iterationsPerSample", iterationsPerSample);
 
         this.iterationsPerSample = iterationsPerSample;
     }

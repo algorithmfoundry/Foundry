@@ -172,11 +172,7 @@ public class TournamentSelector<GenomeType>
     public void setPercent(
         double percent)
     {
-        if ( percent <= 0.0 )
-        {
-            throw new IllegalArgumentException(
-                "The percentage must be positive.");
-        }
+        ArgumentChecker.assertIsPositive("percent", percent);
         
         this.percent = percent;
     }

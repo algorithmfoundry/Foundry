@@ -706,10 +706,7 @@ public class StudentizedRangeDistribution
                         "Number of samples must be >= 2.");
             }
 
-            if (p < 0.9 || p > 0.99) {
-                throw new IllegalArgumentException(
-                        "P-value must be in range [0.9,0.99].");
-            }
+            ArgumentChecker.assertIsInRangeInclusive("p", p, 0.9, 0.99);
 
             // Obtain initial values
 

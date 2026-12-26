@@ -298,11 +298,7 @@ public class GeneralizedHebbianAlgorithm
     public void setMinChange(
         double minChange)
     {
-        if( minChange < 0.0 )
-        {
-            throw new IllegalArgumentException(
-                "minChange must be greater than or equal to zero" );
-        }
+        ArgumentChecker.assertIsNonNegative("minChange", minChange);
         this.minChange = minChange;
     }
 

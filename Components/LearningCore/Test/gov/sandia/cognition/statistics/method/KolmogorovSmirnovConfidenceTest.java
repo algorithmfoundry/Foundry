@@ -25,6 +25,7 @@ import java.util.Collection;
 import java.util.LinkedList;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  *
@@ -323,4 +324,16 @@ public class KolmogorovSmirnovConfidenceTest extends TestCase
 
     }
 
+    /**
+     * Tests Statistic constructor of class KolmogorovSmirnovConfidence with bad
+     * values.
+     */
+    public void testStatisticBad()
+    {
+        for (final double bad : new double[] {0.0, Double.NaN})
+        {
+            assertThrows(IllegalArgumentException.class, () ->
+                new KolmogorovSmirnovConfidence.Statistic(bad, 0.5));
+        }
+    }
 }

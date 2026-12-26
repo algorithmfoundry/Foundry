@@ -24,8 +24,10 @@ import gov.sandia.cognition.math.matrix.mtj.Vector3;
 import gov.sandia.cognition.math.matrix.mtj.decomposition.CholeskyDecompositionMTJ;
 import gov.sandia.cognition.statistics.distribution.MultivariateGaussian;
 import java.util.ArrayList;
+import java.util.Collections;
 import junit.framework.TestCase;
 import java.util.Random;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for MultivariateDecorrelatorTest.
@@ -317,4 +319,25 @@ public class MultivariateDecorrelatorTest
 
     }
 
+    /**
+     * Tests learnDiagonalCovariance and setDefaultCovariance of class
+     * MultivariateDecorrelator with bad values.
+     */
+    public void testBadArguments()
+    {
+        assertThrows(IllegalArgumentException.class, () ->
+            MultivariateDecorrelator.learnDiagonalCovariance(
+                Collections.<Vector>emptyList(), 0.0));
+        final MultivariateDecorrelator.FullCovarianceLearner full =
+            new MultivariateDecorrelator.FullCovarianceLearner();
+        final MultivariateDecorrelator.DiagonalCovarianceLearner diagonal =
+            new MultivariateDecorrelator.DiagonalCovarianceLearner();
+        for (final double bad : new double[] {-0.1, Double.NaN})
+        {
+            assertThrows(IllegalArgumentException.class, () ->
+                full.setDefaultCovariance(bad));
+            assertThrows(IllegalArgumentException.class, () ->
+                diagonal.setDefaultCovariance(bad));
+        }
+    }
 }

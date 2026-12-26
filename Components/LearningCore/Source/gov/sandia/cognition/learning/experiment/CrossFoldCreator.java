@@ -20,6 +20,7 @@ import gov.sandia.cognition.learning.data.DefaultPartitionedDataset;
 import gov.sandia.cognition.learning.data.PartitionedDataset;
 import gov.sandia.cognition.math.Permutation;
 import gov.sandia.cognition.util.AbstractRandomized;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -194,10 +195,6 @@ public class CrossFoldCreator<DataType>
     protected static void checkNumFolds(
         final int numFolds)
     {
-        if (numFolds <= 1)
-        {
-            throw new IllegalArgumentException(
-                "numFolds must be greater than 1.");
-        }
+        ArgumentChecker.assertIsAtLeast("numFolds", numFolds, 2);
     }
 }

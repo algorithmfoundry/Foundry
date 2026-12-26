@@ -23,6 +23,7 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import java.util.ArrayList;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Tests of SuccessiveOverrelaxation
@@ -146,5 +147,29 @@ public class SuccessiveOverrelaxationTest
         assertNull(result);
     }
 
-
+    /**
+     * Tests setMaxWeight, setOverrelaxation and setMinChange of class
+     * SuccessiveOverrelaxation with bad values.
+     */
+    public void testSettersBad()
+    {
+        final SuccessiveOverrelaxation<Vector> instance =
+            new SuccessiveOverrelaxation<Vector>();
+        for (final double bad : new double[] {-1.0, 0.0, Double.NaN})
+        {
+            assertThrows(IllegalArgumentException.class, () ->
+                instance.setMaxWeight(bad));
+        }
+        for (final double bad : new double[] {0.0, 2.0, Double.NaN})
+        {
+            assertThrows(IllegalArgumentException.class, () ->
+                instance.setOverrelaxation(bad));
+        }
+        instance.setMinChange(0.0);
+        for (final double bad : new double[] {-0.1, Double.NaN})
+        {
+            assertThrows(IllegalArgumentException.class, () ->
+                instance.setMinChange(bad));
+        }
+    }
 }

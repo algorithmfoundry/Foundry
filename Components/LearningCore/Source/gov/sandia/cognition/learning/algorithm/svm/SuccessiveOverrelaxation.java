@@ -22,6 +22,7 @@ import gov.sandia.cognition.learning.algorithm.AbstractAnytimeSupervisedBatchLea
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.function.categorization.KernelBinaryCategorizer;
 import gov.sandia.cognition.learning.function.kernel.Kernel;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.DefaultNamedValue;
 import gov.sandia.cognition.util.DefaultWeightedValue;
 import gov.sandia.cognition.util.NamedValue;
@@ -387,10 +388,7 @@ public class SuccessiveOverrelaxation<InputType>
     public void setMaxWeight(
         final double maxWeight)
     {
-        if (maxWeight <= 0.0)
-        {
-            throw new IllegalArgumentException("maxWeight must be positive");
-        }
+        ArgumentChecker.assertIsPositive("maxWeight", maxWeight);
         
         this.maxWeight = maxWeight;
     }
@@ -415,11 +413,8 @@ public class SuccessiveOverrelaxation<InputType>
     public void setOverrelaxation(
         final double overrelaxation)
     {
-        if (overrelaxation <= 0.0 || overrelaxation >= 2.0)
-        {
-            throw new IllegalArgumentException(
-                "overrelaxation must be in (0.0, 2.0), exclusive.");
-        }
+        ArgumentChecker.assertIsInRangeExclusive(
+            "overrelaxation", overrelaxation, 0.0, 2.0);
         
         this.overrelaxation = overrelaxation;
     }
@@ -446,10 +441,7 @@ public class SuccessiveOverrelaxation<InputType>
     public void setMinChange(
         final double minChange)
     {
-        if (minChange < 0.0)
-        {
-            throw new IllegalArgumentException("minChange must be positive");
-        }
+        ArgumentChecker.assertIsNonNegative("minChange", minChange);
         
         this.minChange = minChange;
     }

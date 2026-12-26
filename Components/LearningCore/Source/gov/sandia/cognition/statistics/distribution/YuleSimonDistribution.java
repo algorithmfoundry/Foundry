@@ -114,10 +114,7 @@ public class YuleSimonDistribution
     public void setShape(
         final double shape)
     {
-        if( shape <= 0.0 )
-        {
-            throw new IllegalArgumentException( "Shape must be > 0.0" );
-        }
+        ArgumentChecker.assertIsPositive("shape", shape);
         this.shape = shape;
     }
 

@@ -18,6 +18,7 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for class SubVectorEvaluator.
@@ -99,6 +100,10 @@ public class SubVectorEvaluatorTest
         assertEquals(input.getElement(3), result.getElement(2));
         assertEquals(input.getElement(3), result.getElement(3));
         assertEquals(input.getElement(6), result.getElement(4));
+
+        assertThrows(IllegalArgumentException.class, () ->
+            instance.evaluate(
+                VectorFactory.getDefault().createVector(9)));
     }
 
     /**
