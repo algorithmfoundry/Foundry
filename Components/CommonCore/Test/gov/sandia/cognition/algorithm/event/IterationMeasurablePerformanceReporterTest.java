@@ -87,24 +87,34 @@ public class IterationMeasurablePerformanceReporterTest
         instance.stepStarted(algorithm);
         assertEquals("", out.toString());
         instance.stepEnded(algorithm);
-        assertEquals("Iteration 1. n: 1.2\n", out.toString());
+        assertEquals(String.format("Iteration 1. n: 1.2%n"), out.toString());
 
         algorithm.setIteration(2);
         algorithm.setPerformance(DefaultNamedValue.create("q", -3.4));
         instance.stepStarted(algorithm);
-        assertEquals("Iteration 1. n: 1.2\n", out.toString());
+        assertEquals(String.format("Iteration 1. n: 1.2%n"), out.toString());
         instance.stepEnded(algorithm);
-        assertEquals("Iteration 1. n: 1.2\nIteration 2. q: -3.4\n", out.toString());
+        assertEquals(String.format(
+            "Iteration 1. n: 1.2%nIteration 2. q: -3.4%n"),
+            out.toString());
 
         algorithm.setIteration(104);
         instance.stepStarted(algorithm);
-        assertEquals("Iteration 1. n: 1.2\nIteration 2. q: -3.4\n", out.toString());
+        assertEquals(String.format(
+            "Iteration 1. n: 1.2%nIteration 2. q: -3.4%n"),
+            out.toString());
         algorithm.setPerformance(DefaultNamedValue.create("r", 7));
         instance.stepEnded(algorithm);
-        assertEquals("Iteration 1. n: 1.2\nIteration 2. q: -3.4\nIteration 104. r: 7\n", out.toString());
+        assertEquals(String.format(
+            "Iteration 1. n: 1.2%nIteration 2. q: -3.4%n"
+            + "Iteration 104. r: 7%n"),
+            out.toString());
 
         instance.algorithmEnded(algorithm);
-        assertEquals("Iteration 1. n: 1.2\nIteration 2. q: -3.4\nIteration 104. r: 7\n", out.toString());
+        assertEquals(String.format(
+            "Iteration 1. n: 1.2%nIteration 2. q: -3.4%n"
+            + "Iteration 104. r: 7%n"),
+            out.toString());
 
         out.reset();
         algorithm = new DummyAlgorithm();
@@ -114,23 +124,31 @@ public class IterationMeasurablePerformanceReporterTest
         instance.stepStarted(algorithm);
         assertEquals("", out.toString());
         instance.stepEnded(algorithm);
-        assertEquals("Iteration 0. : null\n", out.toString());
+        assertEquals(String.format("Iteration 0. : null%n"), out.toString());
 
         algorithm.setIteration(-1);
         algorithm.setPerformance(DefaultNamedValue.create("abc", (Integer) null));
         instance.stepStarted(algorithm);
         instance.stepEnded(algorithm);
-        assertEquals("Iteration 0. : null\nIteration -1. abc: null\n", out.toString());
+        assertEquals(String.format(
+            "Iteration 0. : null%nIteration -1. abc: null%n"),
+            out.toString());
 
 
         algorithm.setIteration(2);
         algorithm.setPerformance(DefaultNamedValue.create(null, 3));
         instance.stepStarted(algorithm);
         instance.stepEnded(algorithm);
-        assertEquals("Iteration 0. : null\nIteration -1. abc: null\nIteration 2. : 3\n", out.toString());
+        assertEquals(String.format(
+            "Iteration 0. : null%nIteration -1. abc: null%n"
+            + "Iteration 2. : 3%n"),
+            out.toString());
 
         instance.algorithmEnded(algorithm);
-        assertEquals("Iteration 0. : null\nIteration -1. abc: null\nIteration 2. : 3\n", out.toString());
+        assertEquals(String.format(
+            "Iteration 0. : null%nIteration -1. abc: null%n"
+            + "Iteration 2. : 3%n"),
+            out.toString());
 
         out.reset();
         instance = new IterationMeasurablePerformanceReporter(outPrintStream, "i=%d,%s=%d");
@@ -140,16 +158,18 @@ public class IterationMeasurablePerformanceReporterTest
         instance.algorithmStarted(algorithm);
         instance.stepStarted(algorithm);
         instance.stepEnded(algorithm);
-        assertEquals("i=321,q=3\n", out.toString());
+        assertEquals(String.format("i=321,q=3%n"), out.toString());
 
         algorithm.setIteration(322);
         algorithm.setPerformance(DefaultNamedValue.create("zzz", 777));
         instance.stepStarted(algorithm);
         instance.stepEnded(algorithm);
-        assertEquals("i=321,q=3\ni=322,zzz=777\n", out.toString());
+        assertEquals(String.format("i=321,q=3%ni=322,zzz=777%n"),
+            out.toString());
 
         instance.algorithmEnded(algorithm);
-        assertEquals("i=321,q=3\ni=322,zzz=777\n", out.toString());
+        assertEquals(String.format("i=321,q=3%ni=322,zzz=777%n"),
+            out.toString());
 
         out.reset();
         instance.algorithmStarted(algorithm);
