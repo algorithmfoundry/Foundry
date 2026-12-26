@@ -275,6 +275,7 @@ public class XStreamSerializationHandlerTest
         System.out.println( "File conversion" );
 
         File file = File.createTempFile("REMOVE.XStreamSerializationHandlerTest", "txt" );
+        file.deleteOnExit();
         Vector v = VectorFactory.getDefault().createUniformRandom(
             4, -1.0, 1.0, RANDOM);
 

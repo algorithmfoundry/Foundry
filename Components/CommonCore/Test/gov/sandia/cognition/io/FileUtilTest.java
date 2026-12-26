@@ -121,6 +121,7 @@ public class FileUtilTest
         System.out.println( "readFile" );
 
         File file = File.createTempFile("REMOVE.FileUtilTest", "txt" );
+        file.deleteOnExit();
         Writer writer = new FileWriter(file);
         String[] tokens = { "This", "is", "a", "test" };
 

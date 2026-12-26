@@ -13,9 +13,8 @@
 
 package gov.sandia.cognition.math.matrix;
 
-import java.io.File;
-import java.io.FileReader;
-import java.io.FileWriter;
+import java.io.StringReader;
+import java.io.StringWriter;
 import junit.framework.*;
 import java.io.Writer;
 import java.util.Random;
@@ -27,7 +26,6 @@ import java.util.Random;
 public class MatrixWriterTest extends TestCase
 {
     
-    static String FILENAME = "DenseMatrixWriterTest.txt";
     protected Random random = new Random(1);
     
     public MatrixWriterTest(String testName)
@@ -59,9 +57,8 @@ public class MatrixWriterTest extends TestCase
         
         try
         {
-            File tempFile = File.createTempFile( FILENAME, null );
-            Writer file = new FileWriter( tempFile );
-            MatrixWriter instance = new MatrixWriter( file );
+            Writer out = new StringWriter();
+            MatrixWriter instance = new MatrixWriter( out );
             int M = 5;
             int N = 3;
             double range = 10;
@@ -69,12 +66,10 @@ public class MatrixWriterTest extends TestCase
             instance.write( vector );
             instance = null;
             
-            FileReader fin = new FileReader( tempFile );
-            MatrixReader reader = new MatrixReader( fin );
+            MatrixReader reader = new MatrixReader(
+                new StringReader( out.toString() ) );
             Matrix result = reader.read();
             assertEquals( vector, result );
-            (new File( FILENAME )).delete();
-            
         }
         catch (Exception e)
         {
@@ -91,8 +86,7 @@ public class MatrixWriterTest extends TestCase
         
         try
         {
-            File tempFile = File.createTempFile( FILENAME, null );
-            Writer f1 = new FileWriter( tempFile );
+            Writer f1 = new StringWriter();
             MatrixWriter instance = new MatrixWriter( f1 );
             assertEquals( f1, instance.getWriter() );
         }
@@ -111,13 +105,11 @@ public class MatrixWriterTest extends TestCase
         
         try
         {
-            File tempFile = File.createTempFile( FILENAME, null );
-            Writer f1 = new FileWriter( tempFile );
+            Writer f1 = new StringWriter();
             MatrixWriter instance = new MatrixWriter( f1 );
             assertEquals( f1, instance.getWriter() );
             
-            File tempFile2 = File.createTempFile( FILENAME + "2", null );
-            Writer f2 = new FileWriter( tempFile2 );
+            Writer f2 = new StringWriter();
             instance.setWriter( f2 );
             assertTrue( f1 != instance.getWriter() );
             assertEquals( f2, instance.getWriter() );
