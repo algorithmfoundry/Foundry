@@ -219,7 +219,12 @@ public class LogNumber
     public int compareTo(
         final LogNumber other)
     {
-        if (this.negative)
+        if (this.isZero() && other.isZero())
+        {
+            // The sign of a zero does not matter, the same as for equals.
+            return 0;
+        }
+        else if (this.negative)
         {
             if (other.negative)
             {
@@ -247,7 +252,7 @@ public class LogNumber
     public int hashCode()
     {
         int hash = 7;
-        hash = 17 * hash + (this.negative ? 1 : 0);
+        hash = 17 * hash + (this.negative && !this.isZero() ? 1 : 0);
         hash =
             17 * hash +
             (int) (Double.doubleToLongBits(this.logValue)

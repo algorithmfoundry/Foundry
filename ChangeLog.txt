@@ -68,6 +68,9 @@ Changes since last release:
     * Fixed Quadtree ignoring its initial bounds and sharing its nodes with its clones.
     * Fixed Quadtree searches missing items on edges and failing on empty trees. They now include all edges.
     * Fixed Quadtree never finishing splitting points that are too close together.
+    * Fixed LogNumber compareTo and hashCode treating a negative zero differently from zero.
+    * Fixed AbstractLogNumberMap losing the signs of values and losing tiny values in changes, comparisons and clones.
+    * Added incrementLog, decrementLog and compact to AbstractLogNumberMap.
   * Learning:
     * Fixed normalized centroid creation modifying a zero first member.
     * Fixed OptimizedKMeansClusterer failing for empty clusters and in clone, and computing more distances than needed.
