@@ -392,6 +392,10 @@ on, passing the argument name. They throw `IllegalArgumentException` with a
 consistent message ("learningRate must be positive (was -1.0)."). Write
 checks as `!(value > 0.0)` so NaN fails. Use these rather than hand-written
 checks or Java `assert`.
+- Check for a null argument with `assertIsNotNull`. Don't throw
+  `NullPointerException` by hand: it should come from Java itself, unless there
+  is a really good reason. `DynamicArrayMap` has one, because `java.util.Map`
+  documents that exception for null keys.
 - When one vector or matrix argument has the wrong size, use an
   `ArgumentChecker` check, which says which argument is wrong. When two
   vectors or matrices don't match each other, throw
