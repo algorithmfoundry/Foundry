@@ -242,7 +242,7 @@ public class StandardDistributionNormalizerTest
         {
             instance = StandardDistributionNormalizer.learn(null);
         }
-        catch ( NullPointerException e )
+        catch ( IllegalArgumentException e )
         {
             exceptionThrown = true;
         }

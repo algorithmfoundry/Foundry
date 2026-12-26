@@ -259,6 +259,10 @@ public class FactorizationMachineTest
             assertEquals(0.0,
                 checker.computeParameterGradientError(instance, input), 1e-5);
         }
+
+        final FactorizationMachine wrongSize = new FactorizationMachine(3, 1);
+        assertThrows(IllegalArgumentException.class, () ->
+            wrongSize.computeParameterGradient(vf.createVector(4)));
     }
     
     /**

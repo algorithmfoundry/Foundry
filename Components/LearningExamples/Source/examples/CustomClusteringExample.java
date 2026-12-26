@@ -23,6 +23,7 @@ import gov.sandia.cognition.math.Metric;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
 import gov.sandia.cognition.statistics.distribution.UnivariateGaussian;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.Collection;
 import java.util.LinkedList;
 import java.util.Random;
@@ -242,12 +243,8 @@ public class CustomClusteringExample
         public CentroidCluster<ExampleData> createCluster(
             final Collection<? extends ExampleData> members)
         {        
-            if ( members == null )
-            {
-                // Error: Members is null.
-                throw new NullPointerException("The members cannot be null.");
-            }
-            else if ( members.size() <= 0 )
+            ArgumentChecker.assertIsNotNull("members", members);
+            if ( members.size() <= 0 )
             {
                 // No members to create the cluster from.
                 return null;

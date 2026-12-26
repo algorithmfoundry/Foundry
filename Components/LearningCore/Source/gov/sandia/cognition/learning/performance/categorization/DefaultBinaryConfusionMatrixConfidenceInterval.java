@@ -18,6 +18,7 @@ import gov.sandia.cognition.learning.performance.categorization.DefaultBinaryCon
 import gov.sandia.cognition.statistics.method.ConfidenceInterval;
 import gov.sandia.cognition.statistics.method.StudentTConfidence;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.Summarizer;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -224,11 +225,8 @@ public class DefaultBinaryConfusionMatrixConfidenceInterval
     protected static void checkConfidence(
         final double confidence)
     {
-        if ( confidence < 0.0 || confidence > 1.0 )
-        {
-            throw new IllegalArgumentException(
-                "confidence must be between 0.0 and 1.0");
-        }
+        ArgumentChecker.assertIsInRangeInclusive(
+            "confidence", confidence, 0.0, 1.0);
     }
         
     @Override

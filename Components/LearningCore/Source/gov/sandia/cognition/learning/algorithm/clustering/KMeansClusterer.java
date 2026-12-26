@@ -24,6 +24,7 @@ import gov.sandia.cognition.learning.algorithm.clustering.cluster.ClusterCreator
 import gov.sandia.cognition.learning.algorithm.clustering.divergence.ClusterDivergenceFunction;
 import gov.sandia.cognition.learning.algorithm.clustering.initializer.FixedClusterInitializer;
 import gov.sandia.cognition.learning.function.distance.DivergenceFunctionContainer;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.DefaultNamedValue;
 import gov.sandia.cognition.util.NamedValue;
 import gov.sandia.cognition.util.ObjectUtil;
@@ -475,12 +476,8 @@ public class KMeansClusterer<DataType, ClusterType extends Cluster<DataType>>
     public void setNumRequestedClusters(
         int numRequestedClusters)
     {
-        if (numRequestedClusters < 0)
-        {
-            // Error: Bad number of clusters requested.
-            throw new IllegalArgumentException(
-                "The number of clusters cannot be less than zero.");
-        }
+        ArgumentChecker.assertIsNonNegative(
+            "numRequestedClusters", numRequestedClusters);
 
         this.numRequestedClusters = numRequestedClusters;
     }

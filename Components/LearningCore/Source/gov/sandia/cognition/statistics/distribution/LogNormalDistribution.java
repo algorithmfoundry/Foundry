@@ -183,11 +183,8 @@ public class LogNormalDistribution
     public void setLogNormalVariance(
         final double logNormalVariance )
     {
-        if( logNormalVariance <= 0.0 )
-        {
-            throw new IllegalArgumentException(
-                "logNormalVariance must be > 0.0" );
-        }
+        ArgumentChecker.assertIsPositive(
+            "logNormalVariance", logNormalVariance);
         this.logNormalVariance = logNormalVariance;
     }
 

@@ -19,6 +19,7 @@ import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.statistics.MultivariateClosedFormComputableDiscreteDistributionTestHarness;
 import java.util.ArrayList;
 import java.util.Iterator;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for MultivariatePolyaDistributionTest.
@@ -304,6 +305,10 @@ public class MultivariatePolyaDistributionTest
         Vector expected = VectorFactory.getDefault().copyValues(
             1.0 / 3.0, 2.0 / 3.0, 1.0 );
         assertTrue( expected.equals( instance.getMean(), TOLERANCE ) );
+
+        assertThrows(IllegalArgumentException.class, () ->
+            instance.getProbabilityFunction().logEvaluate(
+                VectorFactory.getDefault().createVector(4)));
     }
     
     /**

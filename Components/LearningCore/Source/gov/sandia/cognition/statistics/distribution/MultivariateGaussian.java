@@ -34,6 +34,7 @@ import gov.sandia.cognition.statistics.DistributionWeightedEstimator;
 import gov.sandia.cognition.statistics.EstimableDistribution;
 import gov.sandia.cognition.statistics.ProbabilityDensityFunction;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 import gov.sandia.cognition.util.Pair;
 import gov.sandia.cognition.util.WeightedValue;
@@ -253,15 +254,12 @@ public class MultivariateGaussian
     /**
      * Sets the mean vector.
      *
-     * @param mean The new mean, throws NullPointerException if null
+     * @param mean The new mean. Cannot be null.
      */
     public void setMean(
         Vector mean)
     {
-        if (mean == null)
-        {
-            throw new NullPointerException("Mean cannot be null.");
-        }
+        ArgumentChecker.assertIsNotNull("mean", mean);
         this.mean = mean;
     }
 

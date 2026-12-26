@@ -304,10 +304,8 @@ public class StudentTConfidence
         protected void setDegreesOfFreedom(
             double degreesOfFreedom )
         {
-            if (degreesOfFreedom <= 0.0)
-            {
-                throw new IllegalArgumentException( "degreesOfFreedom > 0.0" );
-            }
+            ArgumentChecker.assertIsPositive(
+                "degreesOfFreedom", degreesOfFreedom);
             this.degreesOfFreedom = degreesOfFreedom;
         }
 

@@ -162,10 +162,7 @@ public class NegativeBinomialDistribution
     public void setR(
         final double r)
     {
-        if( r <= 0.0 )
-        {
-            throw new IllegalArgumentException( "R must be > 0" );
-        }
+        ArgumentChecker.assertIsPositive("r", r);
         this.r = r;
     }
 

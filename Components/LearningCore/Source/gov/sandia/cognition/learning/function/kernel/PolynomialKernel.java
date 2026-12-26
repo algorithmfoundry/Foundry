@@ -16,6 +16,7 @@ package gov.sandia.cognition.learning.function.kernel;
 
 import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 
 /**
  * The <code>PolynomialKernel</code> class implements a kernel for two given 
@@ -137,11 +138,7 @@ public class PolynomialKernel
     public void setDegree(
         final int degree)
     {
-        if ( degree <= 0 )
-        {
-            // Error: Bad value for the degree.
-            throw new IllegalArgumentException("degree must be positive");
-        }
+        ArgumentChecker.assertIsPositive("degree", degree);
             
         this.degree = degree;
     }
@@ -164,11 +161,7 @@ public class PolynomialKernel
     public void setConstant(
         final double constant)
     {
-        if ( constant < 0.0 )
-        {
-            // Error: Bad value for the constant.
-            throw new IllegalArgumentException("constant must be non-negative");
-        }
+        ArgumentChecker.assertIsNonNegative("constant", constant);
         
         this.constant = constant;
     }

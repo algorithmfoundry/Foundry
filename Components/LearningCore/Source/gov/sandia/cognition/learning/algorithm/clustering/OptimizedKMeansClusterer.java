@@ -21,6 +21,7 @@ import gov.sandia.cognition.learning.algorithm.clustering.cluster.ClusterCreator
 import gov.sandia.cognition.learning.algorithm.clustering.divergence.CentroidClusterDivergenceFunction;
 import gov.sandia.cognition.learning.algorithm.clustering.initializer.FixedClusterInitializer;
 import gov.sandia.cognition.math.Metric;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -387,12 +388,7 @@ public class OptimizedKMeansClusterer<DataType>
     private void setMetric(
         Metric<? super DataType> metric)
     {
-        if (metric == null)
-        {
-            // Error: Bad metric.
-            throw new NullPointerException("The metric cannot be null.");
-        }
-
+        ArgumentChecker.assertIsNotNull("metric", metric);
         this.metric = metric;
     }
 

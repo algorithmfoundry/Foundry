@@ -41,10 +41,10 @@ public interface FixedClusterInitializer<ClusterType extends Cluster<DataType>, 
      * Initializes a given number of clusters from the given elements.
      *
      * @param numClusters The number of clusters to create.
-     * @param elements The elements to create the clusters from.
+     * @param elements The elements to create the clusters from. Cannot be
+     *      null.
      * @return The initial clusters to use.
      * @throws IllegalArgumentException If numClusters is less than 0.
-     * @throws NullPointerException If elements is null.
      */
     public ArrayList<ClusterType> initializeClusters(
         int numClusters,

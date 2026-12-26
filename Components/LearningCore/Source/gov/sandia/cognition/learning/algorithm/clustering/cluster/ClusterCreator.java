@@ -33,9 +33,8 @@ public interface ClusterCreator<ClusterType extends Cluster<DataType>, DataType>
     /**
      * Create a new cluster from the given members of that cluster.
      *
-     * @param members The members of the cluster.
+     * @param members The members of the cluster. Cannot be null.
      * @return A new cluster created from the given members.
-     * @throws NullPointerException If members is null.
      */
     public ClusterType createCluster(
         Collection<? extends DataType> members);

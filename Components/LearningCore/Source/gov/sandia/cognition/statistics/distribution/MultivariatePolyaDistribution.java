@@ -342,7 +342,7 @@ public class MultivariatePolyaDistribution
             final Vector input)
         {
             final int dim = this.getInputDimensionality();
-            input.assertDimensionalityEquals(dim);
+            ArgumentChecker.assertDimensionalityEquals("input", input, dim);
             final int ni = (int) Math.round( input.norm1() );
             final int N = this.getNumTrials();
             final double A = this.parameters.norm1();

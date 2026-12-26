@@ -29,6 +29,7 @@ import gov.sandia.cognition.util.WeightedValue;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for ContinuousDensityHiddenMarkovModelTest.
@@ -565,4 +566,26 @@ public class HiddenMarkovModelTest
 
     }
 
+    /**
+     * Tests constructor and computeObservationLogLikelihood of class
+     * HiddenMarkovModel with sizes that do not match.
+     */
+    public void testWrongSizes()
+    {
+        final HiddenMarkovModel<Vector> hmm = this.createInstance();
+        final int k = hmm.getNumStates();
+        IllegalArgumentException error = assertThrows(
+            IllegalArgumentException.class, () ->
+            new HiddenMarkovModel<Vector>(hmm.getInitialProbability(),
+                hmm.getTransitionProbability(),
+                new ArrayList<>(hmm.getEmissionFunctions())
+                    .subList(0, k - 1)));
+        assertEquals("emissionFunctions must have size " + k + " (was "
+            + (k - 1) + ").", error.getMessage());
+        error = assertThrows(IllegalArgumentException.class, () ->
+            hmm.computeObservationLogLikelihood(
+                hmm.sample(RANDOM, 3), Arrays.asList(0, 0)));
+        assertEquals("observations and states must have the same size"
+            + " (3 != 2).", error.getMessage());
+    }
 }

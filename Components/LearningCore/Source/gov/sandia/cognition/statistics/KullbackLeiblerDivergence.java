@@ -16,6 +16,7 @@ package gov.sandia.cognition.statistics;
 
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.Collections;
 import java.util.Set;
 
@@ -48,12 +49,9 @@ public class KullbackLeiblerDivergence<DomainType>
     public KullbackLeiblerDivergence(DiscreteDistribution<DomainType> firstDistribution,
         DiscreteDistribution<DomainType> secondDistribution)
     {
-        if (firstDistribution == null) {
-            throw new IllegalArgumentException("First distribution is null.");
-        }
-        if (secondDistribution == null) {
-            throw new IllegalArgumentException("Second distribution is null.");
-        }
+        ArgumentChecker.assertIsNotNull("firstDistribution", firstDistribution);
+        ArgumentChecker.assertIsNotNull(
+            "secondDistribution", secondDistribution);
         for (DomainType term : firstDistribution.getDomain()) {
             double temp = firstDistribution.getProbabilityFunction().evaluate(term);
             if (temp != 0 && (!secondDistribution.getDomain().contains(term) ||

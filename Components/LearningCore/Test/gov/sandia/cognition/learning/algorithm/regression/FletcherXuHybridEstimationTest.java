@@ -23,6 +23,7 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import java.util.ArrayList;
 import java.util.Random;
+import static org.junit.Assert.assertThrows;
 
 /**
  * JUnit tests for class FletcherXuHybridEstimationTest
@@ -85,4 +86,18 @@ public class FletcherXuHybridEstimationTest
         assertTrue( cost.evaluate( result ) <= cost.evaluate( target ) );
     }
 
+    /**
+     * Tests setReductionTest of class FletcherXuHybridEstimation with bad
+     * values.
+     */
+    public void testSetReductionTestBad()
+    {
+        final FletcherXuHybridEstimation instance =
+            new FletcherXuHybridEstimation();
+        for (final double bad : new double[] {-0.1, 1.1, Double.NaN})
+        {
+            assertThrows(IllegalArgumentException.class, () ->
+                instance.setReductionTest(bad));
+        }
+    }
 }

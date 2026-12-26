@@ -16,6 +16,7 @@ package gov.sandia.cognition.learning.function.kernel;
 
 import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 
 /**
  * The <code>RadialBasisKernel</code> implements the standard radial basis 
@@ -121,11 +122,7 @@ public class RadialBasisKernel
     public void setSigma(
         final double sigma)
     {
-        if ( sigma <= 0.0 )
-        {
-            // Error: Bad value for sigma.
-            throw new IllegalArgumentException("sigma must be positive");
-        }
+        ArgumentChecker.assertIsPositive("sigma", sigma);
 
         this.sigma = sigma;
         this.negativeTwoSigmaSquared = -2.0 * sigma * sigma;

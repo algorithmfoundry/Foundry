@@ -22,6 +22,7 @@ import gov.sandia.cognition.learning.algorithm.AbstractAnytimeSupervisedBatchLea
 import gov.sandia.cognition.learning.function.kernel.Kernel;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.function.scalar.KernelScalarFunction;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.DefaultNamedValue;
 import gov.sandia.cognition.util.DefaultWeightedValue;
 import gov.sandia.cognition.util.NamedValue;
@@ -439,11 +440,7 @@ public class KernelBasedIterativeRegression<InputType>
     public void setMinSensitivity(
         final double minSensitivity )
     {
-        if (minSensitivity < 0.0)
-        {
-            throw new IllegalArgumentException(
-                "minSensitivity must be non-negative." );
-        }
+        ArgumentChecker.assertIsNonNegative("minSensitivity", minSensitivity);
 
         this.minSensitivity = minSensitivity;
     }

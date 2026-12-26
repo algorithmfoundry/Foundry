@@ -80,7 +80,7 @@ public class DefaultClusterCreatorTest
         {
             instance.createCluster(null);
         }
-        catch (NullPointerException e)
+        catch (IllegalArgumentException e)
         {
             exceptionThrown = true;
         }

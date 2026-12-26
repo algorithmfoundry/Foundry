@@ -27,6 +27,7 @@ import gov.sandia.cognition.learning.function.cost.SumSquaredErrorCostFunction;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 
 /**
@@ -354,11 +355,8 @@ public class FletcherXuHybridEstimation
     public void setReductionTest(
         double reductionTest )
     {
-        if( (reductionTest < 0.0) ||
-            (reductionTest > 1.0) )
-        {
-            throw new IllegalArgumentException( "reductionTest must be [0,1]" );
-        }
+        ArgumentChecker.assertIsInRangeInclusive(
+            "reductionTest", reductionTest, 0.0, 1.0);
         this.reductionTest = reductionTest;
     }
 

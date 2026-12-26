@@ -20,6 +20,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  *
@@ -152,7 +153,12 @@ public class NeighborhoodGaussianClusterInitializerTest
             instance.initializeClusters( numClusters, elements );
         
         assertEquals( numClusters, clusters.size() );
-        
+
+        assertThrows(IllegalArgumentException.class, () ->
+            instance.initializeClusters(-1, elements));
+
+        assertThrows(IllegalArgumentException.class, () ->
+            instance.initializeClusters(numClusters, null));
     }
     
 }

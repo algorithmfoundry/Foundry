@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.learning.function.kernel;
 
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 import gov.sandia.cognition.util.Weighted;
 
@@ -107,11 +108,7 @@ public class WeightedKernel<InputType>
     public void setWeight(
         final double weight)
     {
-        if ( weight < 0.0 )
-        {
-            // Error: Bad value for the weight.
-            throw new IllegalArgumentException("weight must be non-negative");
-        }
+        ArgumentChecker.assertIsNonNegative("weight", weight);
         this.weight = weight;
     }
 }

@@ -14,6 +14,7 @@
 package gov.sandia.cognition.learning.algorithm.minimization.line.interpolator;
 
 import gov.sandia.cognition.evaluator.Evaluator;
+import static org.junit.Assert.assertThrows;
 
 /**
  * JUnit tests for class LineBracketInterpolatorGoldenSectionTest
@@ -39,4 +40,18 @@ public class LineBracketInterpolatorGoldenSectionTest
         return new LineBracketInterpolatorGoldenSection();
     }
 
+    /**
+     * Tests setTolerance of class LineBracketInterpolatorGoldenSection with bad
+     * values.
+     */
+    public void testSetToleranceBad()
+    {
+        final LineBracketInterpolatorGoldenSection instance =
+            new LineBracketInterpolatorGoldenSection();
+        for (final double bad : new double[] {0.0, Double.NaN})
+        {
+            assertThrows(IllegalArgumentException.class, () ->
+                instance.setTolerance(bad));
+        }
+    }
 }

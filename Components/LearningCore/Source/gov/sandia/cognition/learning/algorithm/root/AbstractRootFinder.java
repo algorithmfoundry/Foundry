@@ -18,6 +18,7 @@ import gov.sandia.cognition.algorithm.MeasurablePerformanceAlgorithm;
 import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.learning.algorithm.AbstractAnytimeBatchLearner;
 import gov.sandia.cognition.learning.data.InputOutputPair;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.DefaultNamedValue;
 import gov.sandia.cognition.util.NamedValue;
 
@@ -77,10 +78,7 @@ public abstract class AbstractRootFinder
     public void setTolerance(
         double tolerance )
     {
-        if( tolerance < 0.0 )
-        {
-            throw new IllegalArgumentException( "Tolerance must be > 0.0" );
-        }
+        ArgumentChecker.assertIsNonNegative("tolerance", tolerance);
         this.tolerance = tolerance;
     }
 

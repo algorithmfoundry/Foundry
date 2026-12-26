@@ -27,6 +27,7 @@ import gov.sandia.cognition.learning.data.DatasetUtil;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.statistics.DataDistribution;
 import gov.sandia.cognition.statistics.distribution.DefaultDataDistribution;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 import gov.sandia.cognition.util.Randomized;
 import java.util.ArrayList;
@@ -590,11 +591,7 @@ public class IVotingCategorizerLearner<InputType, CategoryType>
     public void setPercentToSample(
         final double percentToSample)
     {
-        if (percentToSample <= 0.0)
-        {
-            throw new IllegalArgumentException(
-                "percentToSample must be greater than zero.");
-        }
+        ArgumentChecker.assertIsPositive("percentToSample", percentToSample);
 
         this.percentToSample = percentToSample;
     }
@@ -622,12 +619,9 @@ public class IVotingCategorizerLearner<InputType, CategoryType>
     public void setProportionIncorrectInSample(
         final double proportionIncorrectInSample)
     {
-        if (    proportionIncorrectInSample < 0.0
-             || proportionIncorrectInSample > 1.0)
-        {
-            throw new IllegalArgumentException(
-                "proportionIncorrectInSample must be between 0.0 and 1.0 (inclusive).");
-        }
+        ArgumentChecker.assertIsInRangeInclusive(
+            "proportionIncorrectInSample", proportionIncorrectInSample,
+            0.0, 1.0);
         this.proportionIncorrectInSample = proportionIncorrectInSample;
     }
 

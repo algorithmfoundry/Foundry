@@ -124,10 +124,7 @@ public class SnedecorFDistribution
     public void setV1(
         final double v1 )
     {
-        if( v1 <= 0.0 )
-        {
-            throw new IllegalArgumentException( "v1 must be > 0.0" );
-        }
+        ArgumentChecker.assertIsPositive("v1", v1);
         this.v1 = v1;
     }
 
@@ -149,10 +146,7 @@ public class SnedecorFDistribution
     public void setV2(
         final double v2 )
     {
-        if( v2 <= 0.0 )
-        {
-            throw new IllegalArgumentException( "v2 must be > 0.0" );
-        }
+        ArgumentChecker.assertIsPositive("v2", v2);
         this.v2 = v2;
     }
 

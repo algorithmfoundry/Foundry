@@ -21,6 +21,7 @@ import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.util.AbstractRandomized;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Random;
@@ -140,18 +141,9 @@ public class NeighborhoodGaussianClusterInitializer
         Collection<? extends Vector> elements)
     {
 
-        if (numClusters < 0)
-        {
-            // Error: Bad number of clusters.
-            throw new IllegalArgumentException(
-                "The number of clusters cannot be negative.");
-        }
-        else if (elements == null)
-        {
-            // Error: Bad elements.
-            throw new NullPointerException("The elements cannot be null.");
-        }
-        else if (numClusters == 0 || elements.size() == 0)
+        ArgumentChecker.assertIsNonNegative("numClusters", numClusters);
+        ArgumentChecker.assertIsNotNull("elements", elements);
+        if (numClusters == 0 || elements.size() == 0)
         {
             // No clusters to create.
             return new ArrayList<GaussianCluster>();

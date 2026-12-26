@@ -26,6 +26,7 @@ import gov.sandia.cognition.math.Metric;
 import gov.sandia.cognition.math.Semimetric;
 import gov.sandia.cognition.math.geometry.KDTree;
 import gov.sandia.cognition.math.matrix.Vectorizable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -375,11 +376,7 @@ public class DBSCANClusterer<DataType extends Vectorizable, ClusterType extends 
      */
     public void setNeighborhoodRadius(double eps)
     {
-        if (eps < 0.0 || eps > 1.0)
-        {
-            throw new IllegalArgumentException(
-                "The eps must be between 0.0 and 1.0.");
-        }
+        ArgumentChecker.assertIsInRangeInclusive("eps", eps, 0.0, 1.0);
         this.eps = eps;
     }
 

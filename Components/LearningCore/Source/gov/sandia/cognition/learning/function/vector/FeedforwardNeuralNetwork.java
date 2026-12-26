@@ -20,6 +20,7 @@ import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.VectorizableVectorFunction;
 import gov.sandia.cognition.math.UnivariateScalarFunction;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 import java.util.ArrayList;
 
@@ -58,11 +59,8 @@ public class FeedforwardNeuralNetwork
         ArrayList<? extends UnivariateScalarFunction> layerActivationFunctions )
     {
 
-        if (nodesPerLayer.size() != layerActivationFunctions.size() + 1)
-        {
-            throw new IllegalArgumentException(
-                "Number of layers must equal layerActivationFunction + 1" );
-        }
+        ArgumentChecker.assertSizeEquals("nodesPerLayer",
+            nodesPerLayer.size(), layerActivationFunctions.size() + 1);
         ArrayList<GeneralizedLinearModel> localLayers =
             new ArrayList<GeneralizedLinearModel>(
             layerActivationFunctions.size() );

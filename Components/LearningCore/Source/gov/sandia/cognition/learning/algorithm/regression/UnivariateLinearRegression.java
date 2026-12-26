@@ -73,12 +73,8 @@ public class UnivariateLinearRegression
     {
         ArgumentChecker.assertIsNotNull("inputs", inputs);
         ArgumentChecker.assertIsNotNull("outputs", outputs);
-        if (inputs.length != outputs.length)
-        {
-            throw new IllegalArgumentException(
-                "inputs and outputs must have the same length ("
-                + inputs.length + " != " + outputs.length + ").");
-        }
+        ArgumentChecker.assertSameSize(
+            "inputs", inputs.length, "outputs", outputs.length);
 
         final SufficientStatistic statistic = new SufficientStatistic();
         for (int i = 0; i < inputs.length; i++)

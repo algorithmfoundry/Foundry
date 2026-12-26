@@ -28,6 +28,7 @@ import gov.sandia.cognition.statistics.ComputableDistribution;
 import gov.sandia.cognition.statistics.Distribution;
 import gov.sandia.cognition.statistics.ProbabilityFunction;
 import gov.sandia.cognition.statistics.distribution.DirichletDistribution;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.DefaultPair;
 import gov.sandia.cognition.util.DefaultWeightedValue;
 import gov.sandia.cognition.util.ObjectUtil;
@@ -105,11 +106,8 @@ public class HiddenMarkovModel<ObservationType>
     {
         super( initialProbability, transitionProbability );
         final int k = this.getNumStates();
-        if( emissionFunctions.size() != k )
-        {
-            throw new IllegalArgumentException(
-                "Number of PDFs must be equal to number of states!" );
-        }
+        ArgumentChecker.assertSizeEquals(
+            "emissionFunctions", emissionFunctions.size(), k);
 
         this.setEmissionFunctions(emissionFunctions);
 
@@ -291,12 +289,8 @@ public class HiddenMarkovModel<ObservationType>
         Collection<Integer> states )
     {
 
-        final int N = observations.size();
-        if( N != states.size() )
-        {
-            throw new IllegalArgumentException(
-                "Observations and states must be the same size" );
-        }
+        ArgumentChecker.assertSameSize(
+            "observations", observations, "states", states);
 
         Iterator<Integer> stateIterator = states.iterator();
         double logLikelihood = 0.0;

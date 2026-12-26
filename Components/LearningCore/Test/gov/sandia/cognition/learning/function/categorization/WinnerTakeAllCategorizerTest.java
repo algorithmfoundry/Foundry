@@ -22,6 +22,7 @@ import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.function.vector.MultivariateDiscriminant;
 import gov.sandia.cognition.learning.function.vector.VectorizableVectorConverter;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
 import gov.sandia.cognition.util.WeightedValue;
@@ -31,6 +32,7 @@ import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.Set;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for class WinnerTakeAllCategorizer.
@@ -168,6 +170,10 @@ public class WinnerTakeAllCategorizerTest
         result = instance.findBestCategory(new Vector3(
             Double.NaN, Double.NEGATIVE_INFINITY, Double.NaN));
         assertEquals("b", result.getValue());
+
+        assertThrows(IllegalArgumentException.class, () ->
+            instance.findBestCategory(
+                VectorFactory.getDefault().createVector(2)));
     }
 
     /**

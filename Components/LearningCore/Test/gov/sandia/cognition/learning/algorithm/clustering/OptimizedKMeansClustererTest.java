@@ -25,6 +25,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -271,4 +272,14 @@ public class OptimizedKMeansClustererTest
         }
     }
 
+    /**
+     * Tests the constructor of class OptimizedKMeansClusterer with no metric.
+     */
+    public void testConstructorNullMetric()
+    {
+        final IllegalArgumentException error = assertThrows(
+            IllegalArgumentException.class, () ->
+            new OptimizedKMeansClusterer<Vector>(2, 10, null, null, null));
+        assertEquals("metric cannot be null.", error.getMessage());
+    }
 }

@@ -121,11 +121,7 @@ public class InverseGammaDistribution
     public void setShape(
         final double shape)
     {
-        if( shape <= 0.0 )
-        {
-            throw new IllegalArgumentException(
-                "Shape must be > 0.0" );
-        }
+        ArgumentChecker.assertIsPositive("shape", shape);
         this.shape = shape;
     }
 
@@ -147,11 +143,7 @@ public class InverseGammaDistribution
     public void setScale(
         final double scale)
     {
-        if( scale <= 0.0 )
-        {
-            throw new IllegalArgumentException(
-                "Scale must be > 0.0" );
-        }
+        ArgumentChecker.assertIsPositive("scale", scale);
         this.scale = scale;
     }
 

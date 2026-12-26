@@ -22,6 +22,7 @@ import gov.sandia.cognition.learning.algorithm.AbstractAnytimeBatchLearner;
 import gov.sandia.cognition.learning.algorithm.clustering.cluster.CentroidCluster;
 import gov.sandia.cognition.learning.function.distance.DivergenceFunctionContainer;
 import gov.sandia.cognition.math.DivergenceFunction;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.DefaultNamedValue;
 import gov.sandia.cognition.util.NamedValue;
 import gov.sandia.cognition.util.ObjectUtil;
@@ -541,11 +542,8 @@ public class AffinityPropagation<DataType>
     public void setDampingFactor(
         final double dampingFactor)
     {
-        if (dampingFactor < 0.0 || dampingFactor > 1.0)
-        {
-            throw new IllegalArgumentException(
-                "The damping factor must be between 0.0 and 1.0.");
-        }
+        ArgumentChecker.assertIsInRangeInclusive(
+            "dampingFactor", dampingFactor, 0.0, 1.0);
 
         this.dampingFactor = dampingFactor;
         this.oneMinusDampingFactor = 1.0 - this.dampingFactor;

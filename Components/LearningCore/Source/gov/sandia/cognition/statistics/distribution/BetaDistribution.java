@@ -196,10 +196,7 @@ public class BetaDistribution
     public void setAlpha(
         final double alpha )
     {
-        if (alpha <= 0.0)
-        {
-            throw new IllegalArgumentException( "Alpha must be > 0.0" );
-        }
+        ArgumentChecker.assertIsPositive("alpha", alpha);
         this.alpha = alpha;
     }
 
@@ -221,10 +218,7 @@ public class BetaDistribution
     public void setBeta(
         final double beta )
     {
-        if (beta <= 0.0)
-        {
-            throw new IllegalArgumentException( "Beta must be > 0.0" );
-        }
+        ArgumentChecker.assertIsPositive("beta", beta);
         this.beta = beta;
     }
 

@@ -20,6 +20,7 @@ import gov.sandia.cognition.math.matrix.DefaultVectorFactoryContainer;
 import gov.sandia.cognition.math.matrix.VectorInputEvaluator;
 import gov.sandia.cognition.math.matrix.VectorOutputEvaluator;
 import gov.sandia.cognition.math.matrix.Vectorizable;
+import gov.sandia.cognition.util.ArgumentChecker;
 
 /**
  * Extracts the given set of indices from an input vector to create a new
@@ -109,7 +110,8 @@ public class SubVectorEvaluator
         }
 
         // The input vector has to be of the proper dimensionality.
-        vector.assertDimensionalityEquals(this.inputDimensionality);
+        ArgumentChecker.assertDimensionalityEquals(
+            "input", vector, this.inputDimensionality);
 
         // Create the sub-vector to fill in.
         final int subDimensionality = this.subIndices.length;

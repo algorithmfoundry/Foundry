@@ -17,6 +17,7 @@ package gov.sandia.cognition.statistics.distribution;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.statistics.SmoothUnivariateDistributionTestHarness;
 import java.util.Random;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Tests ChiSquareDistribution
@@ -123,6 +124,11 @@ public class ChiSquareDistributionTest
         assertEquals( 0.1508549639, ChiSquareDistribution.CDF.evaluate( 2.0, 5.0 ), TOLERANCE );
         assertEquals( 0.5841198130, ChiSquareDistribution.CDF.evaluate( 5.0, 5.0 ), TOLERANCE );
 
+        for (final double bad : new double[] {0.0, Double.NaN})
+        {
+            assertThrows(IllegalArgumentException.class, () ->
+                ChiSquareDistribution.CDF.evaluate(1.0, bad));
+        }
     }
 
     @Override

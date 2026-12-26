@@ -24,6 +24,7 @@ import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.VectorFactoryContainer;
 import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.util.AbstractRandomized;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -327,11 +328,8 @@ public class RandomSubVectorThresholdLearner<OutputType>
 // be useful values for testing various configurations, I decided to allow them.
 // However, I'm not sure if that makes things more confusing or not.
 // --jdbasil (2009-12-06)
-        if (percentToSample < 0.0 || percentToSample > 1.0)
-        {
-            throw new IllegalArgumentException(
-                "percentToSample must be between 0.0 and 1.0");
-        }
+        ArgumentChecker.assertIsInRangeInclusive(
+            "percentToSample", percentToSample, 0.0, 1.0);
 
         this.percentToSample = percentToSample;
     }

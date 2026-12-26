@@ -25,6 +25,7 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.VectorFactoryContainer;
 import gov.sandia.cognition.math.matrix.Vectorizable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedHashMap;
@@ -101,7 +102,8 @@ public class WinnerTakeAllCategorizer<InputType, CategoryType>
     public DefaultWeightedValueDiscriminant<CategoryType> findBestCategory(
         final Vector output)
     {
-        output.assertDimensionalityEquals(this.categories.size());
+        ArgumentChecker.assertDimensionalityEquals(
+            "output", output, this.categories.size());
 
         // Loop througn and find the best category.
         CategoryType best = null;

@@ -25,6 +25,7 @@ import gov.sandia.cognition.statistics.bayesian.BayesianParameter;
 import gov.sandia.cognition.statistics.distribution.NormalInverseGammaDistribution;
 import gov.sandia.cognition.statistics.distribution.StudentTDistribution;
 import gov.sandia.cognition.statistics.distribution.UnivariateGaussian;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.ArrayList;
 import java.util.Arrays;
 
@@ -201,7 +202,7 @@ public class UnivariateGaussianMeanVarianceBayesianEstimator
         public void setValue(
             Vector value)
         {
-            value.assertDimensionalityEquals(2);
+            ArgumentChecker.assertDimensionalityEquals("value", value, 2);
             double mean = value.getElement(0);
             double variance = value.getElement(1);
             this.conditionalDistribution.setMean(mean);

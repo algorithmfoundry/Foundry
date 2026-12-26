@@ -244,10 +244,7 @@ public class NormalInverseGammaDistribution
     public void setPrecision(
         double precision)
     {
-        if( precision <= 0.0 )
-        {
-            throw new IllegalArgumentException( "Precision must be > 0.0" );
-        }
+        ArgumentChecker.assertIsPositive("precision", precision);
         this.precision = precision;
     }
 
@@ -269,10 +266,7 @@ public class NormalInverseGammaDistribution
     public void setShape(
         double shape)
     {
-        if( shape <= 0.0 )
-        {
-            throw new IllegalArgumentException( "Shape must be > 0.0" );
-        }
+        ArgumentChecker.assertIsPositive("shape", shape);
         this.shape = shape;
     }
 
@@ -294,10 +288,7 @@ public class NormalInverseGammaDistribution
     public void setScale(
         double scale)
     {
-        if( scale <= 0.0 )
-        {
-            throw new IllegalArgumentException( "Scale must be > 0.0" );
-        }
+        ArgumentChecker.assertIsPositive("scale", scale);
         this.scale = scale;
     }
 
@@ -366,7 +357,7 @@ public class NormalInverseGammaDistribution
         public double logEvaluate(
             Vector input)
         {
-            input.assertDimensionalityEquals(2);
+            ArgumentChecker.assertDimensionalityEquals("input", input, 2);
             double mean = input.getElement(0);
             double variance = input.getElement(1);
             InverseGammaDistribution.PDF inverseGamma =

@@ -19,6 +19,7 @@ import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.math.DifferentiableUnivariateScalarFunction;
 import gov.sandia.cognition.math.matrix.NumericalDifferentiator;
+import gov.sandia.cognition.util.ArgumentChecker;
 
 /**
  * Implementation of the backtracking line-minimization algorithm.  This
@@ -276,12 +277,8 @@ public class LineMinimizerBacktracking
     public void setSufficientDecrease(
         double sufficientDecrease )
     {
-        if( (sufficientDecrease <= 0.0) ||
-            (sufficientDecrease >= 1.0) )
-        {
-            throw new IllegalArgumentException(
-                "sufficientDecrease must be (0,1)" );
-        }
+        ArgumentChecker.assertIsInRangeExclusive(
+            "sufficientDecrease", sufficientDecrease, 0.0, 1.0);
         this.sufficientDecrease = sufficientDecrease;
     }
 
@@ -303,11 +300,8 @@ public class LineMinimizerBacktracking
     public void setGeometricDecrease(
         double geometricDecrease)
     {
-        if( (geometricDecrease <= 0.0) ||
-            (geometricDecrease >= 1.0) )
-        {
-            throw new IllegalArgumentException( "geometricDecrease must be (0,1)" );
-        }
+        ArgumentChecker.assertIsInRangeExclusive(
+            "geometricDecrease", geometricDecrease, 0.0, 1.0);
         this.geometricDecrease = geometricDecrease;
     }
 

@@ -32,6 +32,7 @@ import gov.sandia.cognition.statistics.distribution.MultivariateGaussian;
 import gov.sandia.cognition.statistics.distribution.MultivariateStudentTDistribution;
 import gov.sandia.cognition.statistics.distribution.NormalInverseWishartDistribution;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.CloneableSerializable;
 import gov.sandia.cognition.util.ObjectUtil;
 import java.util.ArrayList;
@@ -789,11 +790,7 @@ public class DirichletProcessMixtureModel<ObservationType>
         protected void setAlpha(
             double alpha)
         {
-            if( alpha <= 0.0 )
-            {
-                throw new IllegalArgumentException(
-                    "Alpha must be > 0.0 " );
-            }
+            ArgumentChecker.assertIsPositive("alpha", alpha);
             this.alpha = alpha;
         }
 

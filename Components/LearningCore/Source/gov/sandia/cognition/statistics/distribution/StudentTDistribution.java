@@ -181,10 +181,7 @@ public class StudentTDistribution
     public void setDegreesOfFreedom(
         final double degreesOfFreedom )
     {
-        if( degreesOfFreedom <= 0.0 )
-        {
-            throw new IllegalArgumentException( "DOF must be > 0.0" );
-        }
+        ArgumentChecker.assertIsPositive("degreesOfFreedom", degreesOfFreedom);
         this.degreesOfFreedom = degreesOfFreedom;
     }
 
@@ -285,11 +282,7 @@ public class StudentTDistribution
     public void setPrecision(
         final double precision)
     {
-        if( precision <= 0.0 )
-        {
-            throw new IllegalArgumentException(
-                "Precision must be > 0.0" );
-        }
+        ArgumentChecker.assertIsPositive("precision", precision);
         this.precision = precision;
     }
 

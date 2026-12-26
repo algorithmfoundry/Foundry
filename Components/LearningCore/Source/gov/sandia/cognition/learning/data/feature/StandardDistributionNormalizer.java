@@ -21,6 +21,7 @@ import gov.sandia.cognition.statistics.distribution.UnivariateGaussian;
 import gov.sandia.cognition.math.AbstractUnivariateScalarFunction;
 import gov.sandia.cognition.math.UnivariateStatisticsUtil;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.Pair;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -189,10 +190,7 @@ public class StandardDistributionNormalizer
     public void setVariance(
         double variance)
     {
-        if (variance <= 0.0)
-        {
-            throw new IllegalArgumentException("variance must be positive");
-        }
+        ArgumentChecker.assertIsPositive("variance", variance);
 
         this.variance = variance;
         this.standardDeviation = Math.sqrt(variance);
@@ -226,12 +224,8 @@ public class StandardDistributionNormalizer
         final Collection<? extends Number> values,
         double outlierPercent)
     {
-        if (values == null)
-        {
-            // Error: Bad values.
-            throw new NullPointerException("values cannot be null.");
-        }
-        else if (outlierPercent < 0.0 || outlierPercent >= 1.0)
+        ArgumentChecker.assertIsNotEmpty("values", values);
+        if (outlierPercent < 0.0 || outlierPercent >= 1.0)
         {
             // Error: Bad outlier percent.
             throw new IllegalArgumentException(
@@ -239,11 +233,6 @@ public class StandardDistributionNormalizer
         }
 
         int count = values.size();
-        if (count <= 0)
-        {
-            // Error: Not enough samples.
-            throw new IllegalArgumentException("values cannot be empty.");
-        }
 
         // Figure out the collection to compute the mean and variance on.
         Collection<? extends Number> included = values;

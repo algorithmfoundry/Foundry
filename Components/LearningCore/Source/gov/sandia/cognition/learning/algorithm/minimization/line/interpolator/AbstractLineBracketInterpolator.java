@@ -16,6 +16,7 @@ package gov.sandia.cognition.learning.algorithm.minimization.line.interpolator;
 
 import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 
 /**
  * Partial implementation of LinearBracketInterpolator
@@ -70,11 +71,7 @@ public abstract class AbstractLineBracketInterpolator<EvaluatorType extends Eval
     public void setTolerance(
         double tolerance )
     {
-        if( tolerance <= 0.0 )
-        {
-            throw new IllegalArgumentException(
-                "Tolerance must be > 0.0" );
-        }
+        ArgumentChecker.assertIsPositive("tolerance", tolerance);
         this.tolerance = tolerance;
     }
 

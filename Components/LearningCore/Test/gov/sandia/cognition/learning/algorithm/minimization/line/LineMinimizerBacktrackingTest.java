@@ -15,6 +15,7 @@
 package gov.sandia.cognition.learning.algorithm.minimization.line;
 
 import gov.sandia.cognition.evaluator.Evaluator;
+import static org.junit.Assert.assertThrows;
 
 /**
  * JUnit tests for class LineMinimizerBacktrackingTest
@@ -40,4 +41,19 @@ public class LineMinimizerBacktrackingTest
         return new LineMinimizerBacktracking();
     }
 
+    /**
+     * Tests setSufficientDecrease and setGeometricDecrease of class
+     * LineMinimizerBacktracking with bad values.
+     */
+    public void testSettersBad()
+    {
+        final LineMinimizerBacktracking instance = this.createInstance();
+        for (final double bad : new double[] {0.0, 1.0, Double.NaN})
+        {
+            assertThrows(IllegalArgumentException.class, () ->
+                instance.setSufficientDecrease(bad));
+            assertThrows(IllegalArgumentException.class, () ->
+                instance.setGeometricDecrease(bad));
+        }
+    }
 }
