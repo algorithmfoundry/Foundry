@@ -573,16 +573,19 @@ public class KDTree<VectorType extends Vectorizable, DataType, PairType extends 
 
         // Compute our distance to the key
         double distance = metric.evaluate(this.value.getFirst(), key);
-        if (distance <= radius)
+        final boolean withinRadius = distance <= radius;
+        if (withinRadius)
         {
-            // Add this node if the distance is less than the radius.
+            // Include points on the boundary.
             neighborhood.add(this.value, distance);
-            // Only investigate the further tree if this node was within radius.
-            if (further != null)
-            {
-                further.findNearestWithinRadius(key, radius, neighborhood,
-                    metric);
-            }
+        }
+
+        // Even if this node is outside the radius, the search ball may
+        // reach the splitting plane and include points on the far side.
+        if (further != null && (withinRadius
+            || this.computeMinimumDifference(key) <= radius))
+        {
+            further.findNearestWithinRadius(key, radius, neighborhood, metric);
         }
     }
 
