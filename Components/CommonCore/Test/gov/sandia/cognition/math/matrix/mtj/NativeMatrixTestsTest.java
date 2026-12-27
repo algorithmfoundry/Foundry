@@ -14,6 +14,8 @@
 
 package gov.sandia.cognition.math.matrix.mtj;
 
+import com.github.fommil.netlib.BLAS;
+import com.github.fommil.netlib.LAPACK;
 import junit.framework.TestCase;
 import java.util.Random;
 
@@ -63,7 +65,8 @@ public class NativeMatrixTestsTest
     public void testIsNativeLAPACK()
     {
         System.out.println("isNativeLAPACK");
-        assertFalse( NativeMatrixTests.isNativeLAPACK() );
+        checkIsNative( "com.github.fommil.netlib.LAPACK",
+            LAPACK.getInstance(), NativeMatrixTests.isNativeLAPACK() );
     }
 
     /**
@@ -72,7 +75,33 @@ public class NativeMatrixTestsTest
     public void testIsNativeBLAS()
     {
         System.out.println("isNativeBLAS");
-        assertFalse( NativeMatrixTests.isNativeBLAS() );
+        checkIsNative( "com.github.fommil.netlib.BLAS",
+            BLAS.getInstance(), NativeMatrixTests.isNativeBLAS() );
+    }
+
+    /**
+     * Checks a result against the implementation netlib-java loaded, which
+     * depends on the machine. When the build asks for one, as Maven does, it
+     * also checks that netlib-java loaded that one.
+     *
+     * @param property The system property that asks for an implementation.
+     * @param loaded The implementation netlib-java loaded.
+     * @param isNative The result to check.
+     */
+    private static void checkIsNative(
+        final String property,
+        final Object loaded,
+        final boolean isNative )
+    {
+        // The pure Java implementations are F2jBLAS and F2jLAPACK.
+        final String name = loaded.getClass().getSimpleName();
+        assertEquals( !name.startsWith( "F2j" ), isNative );
+
+        final String requested = System.getProperty( property );
+        if (requested != null)
+        {
+            assertEquals( requested, loaded.getClass().getName() );
+        }
     }
 
 }
