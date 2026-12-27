@@ -16,6 +16,7 @@ package gov.sandia.cognition.text.topic;
 
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
+import gov.sandia.cognition.math.matrix.MatrixFactoryContainer;
 import gov.sandia.cognition.math.matrix.SparseVectorFactory;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
@@ -243,6 +244,8 @@ public class ProbabilisticLatentSemanticAnalysisTest
         matrixFactory = new SparseMatrixFactoryMTJ();
         instance.setMatrixFactory(matrixFactory);
         assertSame(matrixFactory, instance.getMatrixFactory());
+        final MatrixFactoryContainer container = instance;
+        assertSame(matrixFactory, container.getMatrixFactory());
 
         matrixFactory = null;
         instance.setMatrixFactory(matrixFactory);

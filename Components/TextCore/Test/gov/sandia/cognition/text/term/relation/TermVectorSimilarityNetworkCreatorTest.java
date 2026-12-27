@@ -19,6 +19,7 @@ import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
+import gov.sandia.cognition.math.matrix.MatrixFactoryContainer;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.mtj.DenseMatrixFactoryMTJ;
@@ -261,6 +262,8 @@ public class TermVectorSimilarityNetworkCreatorTest
         matrixFactory = new SparseMatrixFactoryMTJ();
         instance.setMatrixFactory(matrixFactory);
         assertSame(matrixFactory, instance.getMatrixFactory());
+        final MatrixFactoryContainer container = instance;
+        assertSame(matrixFactory, container.getMatrixFactory());
 
         matrixFactory = new DenseMatrixFactoryMTJ();
         instance.setMatrixFactory(matrixFactory);
