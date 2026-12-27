@@ -24,6 +24,7 @@ import gov.sandia.cognition.learning.algorithm.AbstractAnytimeBatchLearner;
 import gov.sandia.cognition.learning.data.DatasetUtil;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
+import gov.sandia.cognition.math.matrix.MatrixFactoryContainer;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.VectorFactoryContainer;
@@ -80,7 +81,7 @@ import java.util.Random;
 )
 public class ProbabilisticLatentSemanticAnalysis
     extends AbstractAnytimeBatchLearner<Collection<? extends Vectorizable>, ProbabilisticLatentSemanticAnalysis.Result>
-    implements Randomized, VectorFactoryContainer
+    implements Randomized, VectorFactoryContainer, MatrixFactoryContainer
 {
     // TODO: Make use of sparseness.
 
@@ -392,6 +393,7 @@ public class ProbabilisticLatentSemanticAnalysis
      * @return
      *      The matrix factory to use.
      */
+    @Override
     public MatrixFactory<? extends Matrix> getMatrixFactory()
     {
         return this.matrixFactory;
