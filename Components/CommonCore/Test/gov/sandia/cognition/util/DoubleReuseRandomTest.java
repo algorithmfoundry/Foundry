@@ -59,30 +59,13 @@ public class DoubleReuseRandomTest
     @Test
     public void testArrayRanges()
     {
-        int exceptionsCaught = 0;
-
-        try
+        for (final int arrayLen : new int[] {0, -1})
         {
-            int arrayLen = 0;
-            DoubleReuseRandom rand = new DoubleReuseRandom(arrayLen);
+            assertThrows(IllegalArgumentException.class,
+                () -> new DoubleReuseRandom(arrayLen));
+            assertThrows(IllegalArgumentException.class,
+                () -> new DoubleReuseRandom(arrayLen, 1L));
         }
-        catch (Exception e)
-        {
-            exceptionsCaught++;
-        }
-        
-        try
-        {
-            int arrayLen = 0;
-            DoubleReuseRandom rand = new DoubleReuseRandom(arrayLen);
-        }
-        catch (Exception e)
-        {
-            exceptionsCaught++;
-        }
-        
-        // Verify that both threw exceptions
-        assertEquals(2, exceptionsCaught);
     }
 
     /**

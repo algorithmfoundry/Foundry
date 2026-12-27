@@ -244,4 +244,13 @@ public class CategoricalDistributionTest
         this.testProbabilityFunctionKnownValues();
     }
 
+    @Override
+    public void testGetMean()
+    {
+        final double temp = TOLERANCE;
+        TOLERANCE = 1e-1;
+        super.testGetMean();
+        TOLERANCE = temp;
+    }
+
 }

@@ -80,25 +80,10 @@ public class VectorReaderTest
             fail("Threw exception: " + ex);
         }
 
-        try
-        {
-            // Null reader.
-            this.getVectorReader(null);
-        } catch (final Exception e)
-        {
-            System.out.println("Good!  Threw exception: " + e);
-        }
-
+        // There is nothing to read from an empty file.
         final VectorReader reader3 = this.getVectorReader(
             this.getReader(EMPTY_FILENAME));
-        try
-        {
-            reader3.read();
-        } catch (final Exception e)
-        {
-            System.out.println("Good!  Threw exception: " + e);
-        }
-
+        assertNull(reader3.read());
     }
 
     /**

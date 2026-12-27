@@ -1354,38 +1354,14 @@ abstract public class MatrixTestHarness
         assertTrue( e1.equals( r1, 0.00001 ) );
 
         Matrix m2 = this.createCopy( MatrixFactory.getDefault().copyColumnVectors( column1, column1, column3 ) );
-        Matrix test;
-        try
-        {
-            test = m2.inverse();
-            System.out.println( "Uh-oh... Singular matrix inverse:\n" + test );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good! Threw exception: " + e );
-        }
+        // The inverse of a singular matrix is its pseudoinverse.
+        assertTrue( m2.pseudoInverse().equals( m2.inverse(), 0.00001 ) );
 
         Matrix m3 = this.createMatrix( 10, 6 );
-        try
-        {
-            test = m3.inverse();
-            System.out.println( "Uh-oh... Singular matrix inverse:\n" + test );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good! Threw exception: " + e );
-        }
+        assertThrows( DimensionalityMismatchException.class, () -> m3.inverse() );
 
         Matrix m4 = this.createMatrix( 4, 4 );
-        try
-        {
-            test = m4.inverse();
-            System.out.println( "Uh-oh... Singular matrix inverse:\n" + test );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good! Threw exception: " + e );
-        }
+        assertTrue( m4.pseudoInverse().equals( m4.inverse(), 0.00001 ) );
 
     }
 
@@ -1889,13 +1865,8 @@ abstract public class MatrixTestHarness
         }
 
         Matrix m4 = this.createMatrix( M - 1, N );
-        try
-        {
-            m3.setColumn( j1, c1 );
-        }
-        catch (Exception e)
-        {
-        }
+        assertThrows( DimensionalityMismatchException.class,
+            () -> m4.setColumn( j1, c1 ) );
 
         try
         {
@@ -1955,13 +1926,8 @@ abstract public class MatrixTestHarness
         }
 
         Matrix m4 = this.createMatrix( M, N - 1 );
-        try
-        {
-            m3.setRow( i1, r1 );
-        }
-        catch (Exception e)
-        {
-        }
+        assertThrows( DimensionalityMismatchException.class,
+            () -> m4.setRow( i1, r1 ) );
 
         try
         {

@@ -19,6 +19,7 @@ import gov.sandia.cognition.collection.IntegerSpan;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.statistics.ClosedFormIntegerDistributionTestHarness;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for NegativeBinomialDistributionTest.
@@ -259,15 +260,8 @@ public class NegativeBinomialDistributionTest
         Vector p2 = instance.convertToVector();
         assertEquals( parameters, p2 );
 
-        try
-        {
-            instance.convertFromVector(null);
-            System.out.println( "Cannot have null parameters" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.convertFromVector(null));
 
         try
         {

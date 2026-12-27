@@ -5714,20 +5714,10 @@ public class MatrixCorrectnessTest
         catch (UnsupportedOperationException e)
         {
         }
-        try
-        {
-            iter = s1.getNonZeroValueIterator(3);
-        }
-        catch (IllegalArgumentException e)
-        {
-        }
-        try
-        {
-            iter = s1.getNonZeroValueIterator(-1);
-        }
-        catch (IllegalArgumentException e)
-        {
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> s1.getNonZeroValueIterator(3));
+        assertThrows(IllegalArgumentException.class,
+            () -> s1.getNonZeroValueIterator(-1));
 
     }
 
