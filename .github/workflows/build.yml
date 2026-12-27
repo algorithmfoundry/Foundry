@@ -73,7 +73,7 @@ jobs:
         run: >
           mvn -B -ntp install -pl Components/CommonCore
           -Dnetlib.blas=com.github.fommil.netlib.NativeSystemBLAS
-          -Dtest='NativeBlasHandlerTest,MatrixCorrectnessTest,DenseVectorTest,DenseMatrix*Test'
+          -Dtest='NativeBlasHandlerTest,NativeMatrixTestsTest,MatrixCorrectnessTest,DenseVectorTest,DenseMatrix*Test'
           -Dsurefire.failIfNoSpecifiedTests=false
 
       - name: Check that the native BLAS test ran

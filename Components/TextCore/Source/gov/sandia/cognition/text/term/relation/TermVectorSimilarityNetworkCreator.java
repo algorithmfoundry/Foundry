@@ -16,6 +16,7 @@ package gov.sandia.cognition.text.term.relation;
 
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
+import gov.sandia.cognition.math.matrix.MatrixFactoryContainer;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.text.relation.SimilarityFunction;
@@ -34,6 +35,7 @@ import java.util.Collection;
  */
 public class TermVectorSimilarityNetworkCreator
     extends AbstractCloneableSerializable
+    implements MatrixFactoryContainer
 {
 // TODO: This should probably implement some kind of interface...
 
@@ -236,6 +238,7 @@ public class TermVectorSimilarityNetworkCreator
      * @return
      *      The matrix factory.
      */
+    @Override
     public MatrixFactory<? extends Matrix> getMatrixFactory()
     {
         return this.matrixFactory;

@@ -171,6 +171,54 @@ public class AbstractSparseMatrixTest extends MatrixTestHarness
     }
 
     /**
+     * Test that multiplying a sparse matrix by a diagonal one, in either
+     * order, stores only the nonzero entries of the result, also when the
+     * diagonal has a zero.
+     */
+    public void testTimesDiagonalStoresOnlyNonZeros()
+    {
+        System.out.println( "times diagonal stores only nonzeros" );
+
+        final Matrix m = this.createMatrix( 2, 2 );
+        m.setElement( 0, 0, 1.0 );
+        m.setElement( 0, 1, 3.0 );
+        m.setElement( 1, 1, 10.0 );
+        for (double last : new double[] { 0.1, 0.0 })
+        {
+            final Vector diagonal = new Vector2( 2.0, last );
+            final Matrix sparse =
+                SparseMatrixFactoryMTJ.INSTANCE.createDiagonal( diagonal );
+            final Matrix banded =
+                DiagonalMatrixFactoryMTJ.INSTANCE.createDiagonal( diagonal );
+
+            // The diagonal scales the columns, so a zero at the end clears
+            // both entries of the last column.
+            for (Matrix d : new Matrix[] { sparse, banded })
+            {
+                final Matrix product = m.times( d );
+                assertTrue( product instanceof AbstractSparseMatrix );
+                assertEquals( last == 0.0 ? 1 : 3, product.getEntryCount() );
+                assertEquals( 2.0, product.getElement( 0, 0 ), 1e-10 );
+                assertEquals( 3.0 * last, product.getElement( 0, 1 ), 1e-10 );
+                assertEquals( 0.0, product.getElement( 1, 0 ), 0.0 );
+                assertEquals( 10.0 * last, product.getElement( 1, 1 ), 1e-10 );
+            }
+
+            // The other way around it scales the rows, so a zero at the end
+            // clears the only entry of the last row.
+// TODO: Test this with the banded matrix once DiagonalMatrixMTJ times a sparse
+// matrix gives a sparse result. It gives a dense one now.
+            final Matrix product = sparse.times( m );
+            assertTrue( product instanceof AbstractSparseMatrix );
+            assertEquals( last == 0.0 ? 2 : 3, product.getEntryCount() );
+            assertEquals( 2.0, product.getElement( 0, 0 ), 1e-10 );
+            assertEquals( 6.0, product.getElement( 0, 1 ), 1e-10 );
+            assertEquals( 0.0, product.getElement( 1, 0 ), 0.0 );
+            assertEquals( 10.0 * last, product.getElement( 1, 1 ), 1e-10 );
+        }
+    }
+
+    /**
      * Test of times on empty dimensions, stored zeros, and a matrix times
      * itself, checking that the inputs are left alone.
      */

@@ -79,6 +79,7 @@ Changes since last release:
     * Fixed Quadtree ignoring its initial bounds and sharing its nodes with its clones.
     * Fixed Quadtree searches missing items on edges and failing on empty trees. They now include all edges.
     * Fixed Quadtree never finishing splitting points that are too close together.
+    * Fixed KDTree radius searches missing neighbors across a split.
     * Fixed LogNumber compareTo and hashCode treating a negative zero differently from zero.
     * Fixed AbstractLogNumberMap losing the signs of values and losing tiny values in changes, comparisons and clones.
     * Added incrementLog, decrementLog and compact to AbstractLogNumberMap.
@@ -148,6 +149,7 @@ Changes since last release:
     * Preserved small counts in logarithmic term weights.
     * Fixed ParallelLatentDirichletAllocationVectorGibbsSampler failing on counts that are not integers.
     * Argument checks in TextCore now name the argument and reject NaN.
+    * TermVectorSimilarityNetworkCreator and ProbabilisticLatentSemanticAnalysis now implement MatrixFactoryContainer.
     * Fixed ValenceSpreader failing on scores for documents that were never added.
   * Graph:
     * Louvain, Permanence and PersonalizedPageRank now implement Randomized. Deprecated setRandomSet in favor of setRandom.
