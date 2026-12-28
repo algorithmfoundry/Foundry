@@ -640,6 +640,25 @@ public class MathUtilTest
     }
 
     /**
+     * Test of sum method, of class MathUtil.
+     */
+    public void testSum()
+    {
+        assertEquals(0.0, MathUtil.sum(new double[0]));
+        assertEquals(-2.5, MathUtil.sum(new double[] {-2.5}));
+
+        final double[] values = {1.0, -2.0, 4.5};
+        assertEquals(3.5, MathUtil.sum(values));
+        assertTrue(Arrays.equals(new double[] {1.0, -2.0, 4.5}, values));
+
+        assertEquals(Double.POSITIVE_INFINITY,
+            MathUtil.sum(new double[] {1.0, Double.POSITIVE_INFINITY}));
+        assertEquals(Double.NaN, MathUtil.sum(new double[] {1.0, Double.NaN}));
+        assertEquals(Double.NaN, MathUtil.sum(new double[]
+            {Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY}));
+    }
+
+    /**
      * Test of divideOrZero method, of class MathUtil.
      */
     public void testDivideOrZero()

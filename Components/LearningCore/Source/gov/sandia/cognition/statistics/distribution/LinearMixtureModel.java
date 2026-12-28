@@ -17,6 +17,7 @@ package gov.sandia.cognition.statistics.distribution;
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.collection.CollectionUtil;
+import gov.sandia.cognition.math.MathUtil;
 import gov.sandia.cognition.statistics.AbstractDistribution;
 import gov.sandia.cognition.statistics.Distribution;
 import gov.sandia.cognition.statistics.ProbabilityMassFunctionUtil;
@@ -226,12 +227,7 @@ public abstract class LinearMixtureModel<DataType, DistributionType extends Dist
      */
     public double getPriorWeightSum()
     {
-        double sum = 0.0;
-        final int K = this.getPriorWeights().length;
-        for( int k = 0; k < K; k++ )
-        {
-            sum += this.getPriorWeights()[k];
-        }
+        final double sum = MathUtil.sum(this.getPriorWeights());
         return (sum <= 0.0) ? 1.0 : sum;
     }
 

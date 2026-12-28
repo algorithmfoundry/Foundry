@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.statistics;
 
+import gov.sandia.cognition.math.MathUtil;
 import gov.sandia.cognition.math.Permutation;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.util.ArgumentChecker;
@@ -114,13 +115,8 @@ public class DiscreteSamplingUtil
         final double[] proportions)
     {
         // To sample from the proportions we will need the sum.
-        double proportionSum = 0.0;
-        for (double value : proportions)
-        {
-            proportionSum += value;
-        }
-
-        return sampleIndexFromProportions(random, proportions, proportionSum);
+        return sampleIndexFromProportions(
+            random, proportions, MathUtil.sum(proportions));
     }
 
     /**
@@ -142,30 +138,22 @@ public class DiscreteSamplingUtil
         final double[] proportions,
         final int sampleSize)
     {
-        // To sample from the proportions we will need the sum.
-        final int length = proportions.length;
-        double proportionSum = 0.0;
         if (sampleSize == 1)
         {
-            // In the case of a single sample just do one sample using the
-            // sum.
-            for (double value : proportions)
+            // In the case of a single sample just sample one index.
+            return new int[]
             {
-                proportionSum += value;
-
-            }
-
-            // Sample one index.
-            final int randomIndex = sampleIndexFromProportions(
-                random, proportions, proportionSum);
-            return new int[] { randomIndex };
+                sampleIndexFromProportions(random, proportions)
+            };
         }
         else
         {
             // With multiple samples, create the array of cumulative proportions
             // to sample quickly from it.
+            final int length = proportions.length;
             final double[] cumulativeProportions = new double[length];
 
+            double proportionSum = 0.0;
             for (int i = 0; i < length; i++)
             {
                 proportionSum += proportions[i];

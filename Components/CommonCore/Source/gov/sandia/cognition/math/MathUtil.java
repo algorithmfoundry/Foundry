@@ -935,6 +935,27 @@ public class MathUtil
     }
 
     /**
+     * Computes the sum of the given values. See
+     * {@link UnivariateStatisticsUtil#computeSum(Iterable)} for collections.
+     *
+     * @param   values
+     *      The values. They are not modified.
+     * @return
+     *      The sum of the values, or 0.0 for an empty array.
+     * @since   4.1.0
+     */
+    public static double sum(
+        final double[] values)
+    {
+        double result = 0.0;
+        for (final double value : values)
+        {
+            result += value;
+        }
+        return result;
+    }
+
+    /**
      * Divides the numerator by the denominator, unless the denominator is zero,
      * in which case it returns zero. This is useful for averages, where there
      * may be nothing to average.

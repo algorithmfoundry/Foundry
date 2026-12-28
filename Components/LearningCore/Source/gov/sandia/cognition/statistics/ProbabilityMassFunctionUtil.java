@@ -19,6 +19,7 @@ import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.collection.CollectionUtil;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
+import gov.sandia.cognition.math.MathUtil;
 import gov.sandia.cognition.math.ProbabilityUtil;
 import gov.sandia.cognition.math.UnivariateStatisticsUtil;
 import gov.sandia.cognition.util.ArgumentChecker;
@@ -293,12 +294,7 @@ public class ProbabilityMassFunctionUtil
         final Random random )
     {
 
-        double sum = 0.0;
-        final int N = weights.length;
-        for( int n = 0; n < N; n++ )
-        {
-            sum += weights[n];
-        }
+        final double sum = MathUtil.sum(weights);
         ArgumentChecker.assertIsPositive( "weights", sum );
 
         double s = sum * random.nextDouble();
