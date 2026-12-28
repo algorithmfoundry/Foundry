@@ -256,19 +256,8 @@ public class OnlineBaggingCategorizerLearnerTest
         int[] badValues = {0, -1, -random.nextInt(1000)};
         for (int badValue : badValues)
         {
-            boolean exceptionThrown = false;
-            try
-            {
-                instance.setEnsembleSize(badValue);
-            }
-            catch (IllegalArgumentException e)
-            {
-                exceptionThrown = true;
-            }
-            finally
-            {
-                assertTrue(exceptionThrown);
-            }
+            assertThrows(IllegalArgumentException.class,
+                () -> instance.setEnsembleSize(badValue));
             assertEquals(ensembleSize, instance.getEnsembleSize());
         }
     }
@@ -304,19 +293,8 @@ public class OnlineBaggingCategorizerLearnerTest
         double[] badValues = {0.0, -0.1, -1.0, -10.0, -random.nextDouble()};
         for (double badValue : badValues)
         {
-            boolean exceptionThrown = false;
-            try
-            {
-                instance.setPercentToSample(badValue);
-            }
-            catch (IllegalArgumentException e)
-            {
-                exceptionThrown = true;
-            }
-            finally
-            {
-                assertTrue(exceptionThrown);
-            }
+            assertThrows(IllegalArgumentException.class,
+                () -> instance.setPercentToSample(badValue));
             assertEquals(percentToSample, instance.getPercentToSample(), 0.0);
         }
     }

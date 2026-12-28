@@ -18,6 +18,7 @@ import gov.sandia.cognition.util.ObjectUtil;
 import java.util.ArrayList;
 import junit.framework.TestCase;
 import java.util.Random;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for HashFunctionTestHarness.
@@ -238,15 +239,8 @@ public abstract class HashFunctionTestHarness
         }
 
         byte[] badSeed = new byte[ length+1 ];
-        try
-        {
-            instance.evaluateInto(input, new byte[length], badSeed );
-            fail( "Seed is the wrong length!" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> instance.evaluateInto(input, new byte[length], badSeed ) );
     }
 
     /**

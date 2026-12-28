@@ -23,6 +23,7 @@ import gov.sandia.cognition.statistics.MultivariateClosedFormComputableDistribut
 import gov.sandia.cognition.statistics.method.KolmogorovSmirnovConfidence;
 import gov.sandia.cognition.util.Pair;
 import java.util.ArrayList;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for MultivariateStudentTDistributionTest.
@@ -139,15 +140,8 @@ public class MultivariateStudentTDistributionTest
         double degreesOfFreedom = RANDOM.nextDouble() * 10.0;
         instance.setDegreesOfFreedom(degreesOfFreedom);
         assertEquals( degreesOfFreedom, instance.getDegreesOfFreedom() );
-        try
-        {
-            instance.setDegreesOfFreedom(0.0);
-            fail( "DOFs must be > 0.0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> instance.setDegreesOfFreedom(0.0) );
         
     }
 
@@ -187,15 +181,7 @@ public class MultivariateStudentTDistributionTest
         assertSame( p, instance.getPrecision() );
 
         p.setElement(0, 1, p.getElement(0,1)+1.0);
-        try
-        {
-            instance.setPrecision(p);
-            fail( "Precision must be symmetric" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setPrecision(p) );
 
     }
 

@@ -18,6 +18,7 @@ import gov.sandia.cognition.statistics.method.ConfidenceInterval;
 import gov.sandia.cognition.statistics.method.GaussianConfidence;
 import java.util.ArrayList;
 import java.util.Random;
+import static org.junit.Assert.assertThrows;
 
 /**
  * JUnit tests for class UnivariateRandomVariableTest
@@ -170,15 +171,7 @@ public class UnivariateRandomVariableTest
         instance.setNumSamples( n2 );
         assertEquals( n2, instance.getNumSamples() );
         
-        try
-        {
-            instance.setNumSamples( 0 );
-            fail( "Num samples must be >= 1" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setNumSamples( 0 ) );
         
     }
 

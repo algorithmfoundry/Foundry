@@ -432,35 +432,13 @@ public class LatentSemanticAnalysisTest
         instance.setRequestedRank(requestedRank);
         assertEquals(requestedRank, instance.getRequestedRank());
 
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.setRequestedRank(0);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setRequestedRank(0));
 
         assertEquals(requestedRank, instance.getRequestedRank());
 
-        exceptionThrown = false;
-        try
-        {
-            instance.setRequestedRank(-1);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setRequestedRank(-1));
 
         assertEquals(requestedRank, instance.getRequestedRank());
     }

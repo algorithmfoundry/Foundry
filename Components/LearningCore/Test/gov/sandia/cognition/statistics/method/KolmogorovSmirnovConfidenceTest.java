@@ -237,25 +237,9 @@ public class KolmogorovSmirnovConfidenceTest extends TestCase
 
         instance.setD(0.0);
         instance.setD(1.0);
-        try
-        {
-            instance.setD(-1.0);
-            fail("0.0 <= D <= 1.0");
-        }
-        catch (Exception e)
-        {
-            System.out.println("Good: " + e);
-        }
+        assertThrows(Exception.class, () -> instance.setD(-1.0));
 
-        try
-        {
-            instance.setD(1.1);
-            fail("0.0 <= D <= 1.0");
-        }
-        catch (Exception e)
-        {
-            System.out.println("Good: " + e);
-        }
+        assertThrows(Exception.class, () -> instance.setD(1.1));
 
     }
 

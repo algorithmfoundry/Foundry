@@ -17,6 +17,7 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * JUnit tests for class TargetEstimatePairTest
@@ -171,15 +172,9 @@ public class DefaultTargetEstimatePairTest
         }
         
         
-        try
-        {
-            DefaultTargetEstimatePair.mergeCollections(targets, new LinkedList<Integer>() );
-            fail( "Targets and Estimates must be same size!" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> DefaultTargetEstimatePair.mergeCollections(targets,
+                new LinkedList<Integer>() ) );
 
     }
 

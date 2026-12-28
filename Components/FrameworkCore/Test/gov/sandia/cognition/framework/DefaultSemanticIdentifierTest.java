@@ -16,6 +16,7 @@
 package gov.sandia.cognition.framework;
 
 import junit.framework.*;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -81,19 +82,8 @@ public class DefaultSemanticIdentifierTest
         assertFalse(a.equals(null));
         
         // Make sure that passing in null is handled properly.
-        boolean exceptionThrown = false;
-        try
-        {
-            SemanticIdentifier badIdentifier = new DefaultSemanticIdentifier(null, 0);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> new DefaultSemanticIdentifier(null, 0));
     }
 
 }

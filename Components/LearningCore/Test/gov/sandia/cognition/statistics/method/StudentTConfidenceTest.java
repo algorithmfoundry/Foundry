@@ -256,15 +256,7 @@ public class StudentTConfidenceTest
         instance.setDegreesOfFreedom(dof2);
         assertEquals(dof2, instance.getDegreesOfFreedom());
 
-        try
-        {
-            instance.setDegreesOfFreedom(0.0);
-            fail("degreesOfFreedom > 0.0");
-        }
-        catch (Exception e)
-        {
-            System.out.println("Good: " + e);
-        }
+        assertThrows(Exception.class, () -> instance.setDegreesOfFreedom(0.0));
     }
 
     /**

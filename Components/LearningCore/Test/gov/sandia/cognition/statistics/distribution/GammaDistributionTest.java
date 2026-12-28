@@ -19,6 +19,7 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.statistics.SmoothUnivariateDistributionTestHarness;
 import java.util.Collection;
 import java.util.Random;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit testsf or class {@link GammaDistribution}.
@@ -108,15 +109,7 @@ public class GammaDistributionTest
         instance.setShape( s2 );
         assertEquals( s2, instance.getShape() );
 
-        try
-        {
-            instance.setShape( 0.0 );
-            fail( "Shape must be > 0.0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setShape( 0.0 ) );
 
     }
 
@@ -147,15 +140,7 @@ public class GammaDistributionTest
         assertEquals( s2, instance.getScale() );
         assertEquals(1.0 / s2, instance.getRate(), TOLERANCE);
 
-        try
-        {
-            instance.setScale( 0.0 );
-            fail( "Scale must be > 0.0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setScale( 0.0 ) );
     }
     
     
@@ -187,19 +172,7 @@ public class GammaDistributionTest
         assertEquals(r2, instance.getRate(), TOLERANCE);
         assertEquals(1.0 / r2, instance.getScale(), TOLERANCE);
 
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.setRate(0.0);
-        }
-        catch (Exception e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows( Exception.class, () -> instance.setRate(0.0) );
     }
 
     @Override

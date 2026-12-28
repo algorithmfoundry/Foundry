@@ -24,6 +24,7 @@ import gov.sandia.cognition.util.WeightedValue;
 import java.util.ArrayList;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes: KernelScalarFunctionTest
@@ -139,33 +140,10 @@ public class KernelScalarFunctionTest
         output = 4.0;
         assertEquals(output, instance.evaluate(input));
 
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.evaluate(null);
-        }
-        catch ( NullPointerException e )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(NullPointerException.class, () -> instance.evaluate(null));
 
-        exceptionThrown = false;
-        try
-        {
-            instance.evaluate(new Vector2(1.0, 2.0));
-        }
-        catch ( DimensionalityMismatchException e )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> instance.evaluate(new Vector2(1.0, 2.0)));
     }
 
     /**

@@ -54,19 +54,8 @@ public class StringToIntegerConverterTest
         assertEquals(-74, (int) instance.evaluate("-74"));
         assertEquals(0, (int) instance.evaluate("0"));
         
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.evaluate("4.7");
-        }
-        catch (NumberFormatException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(NumberFormatException.class,
+            () -> instance.evaluate("4.7"));
     }
 
     /**

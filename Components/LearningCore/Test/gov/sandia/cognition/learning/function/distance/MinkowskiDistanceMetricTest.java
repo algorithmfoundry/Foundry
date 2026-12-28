@@ -12,6 +12,7 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for class MinkowskiDistanceMetric.
@@ -102,19 +103,8 @@ public class MinkowskiDistanceMetricTest
         double[] badValues = {0.0, -0.2, -1.0, -RANDOM.nextDouble()};
         for (double badValue : badValues)
         {
-            boolean exceptionThrown = false;
-            try
-            {
-                instance.setPower(badValue);
-            }
-            catch (IllegalArgumentException e)
-            {
-                exceptionThrown = true;
-            }
-            finally
-            {
-                assertTrue(exceptionThrown);
-            }
+            assertThrows(IllegalArgumentException.class,
+                () -> instance.setPower(badValue));
             assertEquals(power, instance.getPower(), 0.0);
         }
     }

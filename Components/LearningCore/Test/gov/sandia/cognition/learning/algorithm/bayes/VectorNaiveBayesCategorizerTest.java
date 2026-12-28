@@ -29,6 +29,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for class VectorNaiveBayesCategorizer.
@@ -401,19 +402,8 @@ public class VectorNaiveBayesCategorizerTest
 
         for (final double badValue : new double[] {-1.0, Double.NaN})
         {
-            boolean exceptionThrown = false;
-            try
-            {
-                learner.setDefaultVariance(badValue);
-            }
-            catch (IllegalArgumentException e)
-            {
-                exceptionThrown = true;
-            }
-            finally
-            {
-                assertTrue(exceptionThrown);
-            }
+            assertThrows(IllegalArgumentException.class,
+                () -> learner.setDefaultVariance(badValue));
             assertEquals(0.0, learner.getDefaultVariance());
         }
     }

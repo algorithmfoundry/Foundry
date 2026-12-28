@@ -26,6 +26,7 @@ import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import java.util.ArrayList;
 import java.util.Random;
+import static org.junit.Assert.assertThrows;
 
 /**
  *
@@ -128,15 +129,7 @@ public class CogxelMatrixConverterTest extends TestCase
         int M = instance.getColumnConverters().get(0).getDimensionality();
         int N = instance.getColumnConverters().size();
         
-        try
-        {
-            instance.fromCogxels( null );
-            fail( "Should have thrown IllegalArgumentException" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.fromCogxels( null ) );
         
         CogxelState cogxels = new CogxelStateLite();
         Matrix expected = MatrixFactory.getDefault().createMatrix( M, N );
@@ -168,28 +161,14 @@ public class CogxelMatrixConverterTest extends TestCase
         int N = instance.getColumnConverters().size();
         CogxelState cogxels = new CogxelStateLite();
         
-        try
-        {
-            instance.toCogxels( null, cogxels );
-            fail( "Should have thrown IllegalArgumentException" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> instance.toCogxels( null, cogxels ) );
 
 
         double r = 1.0;
         Matrix values = MatrixFactory.getDefault().createUniformRandom( M, N, -r, r, random );
-        try
-        {
-            instance.toCogxels( values, null );
-            fail( "Should have thrown IllegalArgumentException" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> instance.toCogxels( values, null ) );
 
         instance.toCogxels( values, cogxels );
         
@@ -235,15 +214,8 @@ public class CogxelMatrixConverterTest extends TestCase
         assertNotSame( c, instance.getColumnConverters() );
         
         
-        try
-        {
-            instance.setColumnConverters( null );
-            fail( "Should have thrown IllegalArgumentException" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> instance.setColumnConverters( null ) );
         
         
     }

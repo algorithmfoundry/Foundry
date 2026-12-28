@@ -171,19 +171,8 @@ public class ConfidenceWeightedDiagonalVarianceTest
         double[] badValues = { 1.1, -0.1, -1.0, -1.1, -random.nextDouble() };
         for (double badValue : badValues)
         {
-            boolean exceptionThrown = false;
-            try
-            {
-                instance.setConfidence(badValue);
-            }
-            catch (IllegalArgumentException e)
-            {
-                exceptionThrown = true;
-            }
-            finally
-            {
-                assertTrue(exceptionThrown);
-            }
+            assertThrows(IllegalArgumentException.class,
+                () -> instance.setConfidence(badValue));
             assertEquals(confidence, instance.getConfidence(), 0.0);
         }
     }
@@ -219,19 +208,8 @@ public class ConfidenceWeightedDiagonalVarianceTest
         double[] badValues = { 0.0, -0.1, -1.0, -1.1, -random.nextDouble() };
         for (double badValue : badValues)
         {
-            boolean exceptionThrown = false;
-            try
-            {
-                instance.setDefaultVariance(badValue);
-            }
-            catch (IllegalArgumentException e)
-            {
-                exceptionThrown = true;
-            }
-            finally
-            {
-                assertTrue(exceptionThrown);
-            }
+            assertThrows(IllegalArgumentException.class,
+                () -> instance.setDefaultVariance(badValue));
             assertEquals(defaultVariance, instance.getDefaultVariance(), 0.0);
         }
     }

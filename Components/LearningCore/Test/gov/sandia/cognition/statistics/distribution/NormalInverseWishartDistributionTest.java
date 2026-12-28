@@ -19,6 +19,7 @@ import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.statistics.MultivariateClosedFormComputableDistributionTestHarness;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for NormalInverseWishartDistributionTest.
@@ -176,15 +177,8 @@ public class NormalInverseWishartDistributionTest
         instance.setCovarianceDivisor(covarianceDivisor);
         assertEquals( covarianceDivisor, instance.getCovarianceDivisor() );
 
-        try
-        {
-            instance.setCovarianceDivisor(0.0);
-            fail( "covarianceDivisor must be > 0.0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> instance.setCovarianceDivisor(0.0) );
         
     }
 

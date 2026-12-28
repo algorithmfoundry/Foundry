@@ -23,6 +23,7 @@ import gov.sandia.cognition.math.matrix.mtj.Vector3;
 import java.util.Iterator;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for class VectorUtil.
@@ -524,15 +525,8 @@ public class VectorUtilTest
     public void testNextNonZeroOrNull()
     {
         // Null iterator throws IllegalArgumentException.
-        try
-        {
-            VectorUtil.nextNonZeroOrNull(null);
-            fail("Expected IllegalArgumentException");
-        }
-        catch (IllegalArgumentException expected)
-        {
-            // Expected.
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> VectorUtil.nextNonZeroOrNull(null));
 
         // All zeros returns null.
         assertNull(VectorUtil.nextNonZeroOrNull(new Vector3().iterator()));

@@ -28,6 +28,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Tests of CollectionUtil
@@ -433,50 +434,20 @@ public class CollectionUtilTest
         assertSame(i1.get(1), CollectionUtil.getElement(i1, 1));
         assertSame(i1.get(2), CollectionUtil.getElement(i1, 2));
 
-        try
-        {
-            CollectionUtil.getElement(i1, -1);
-            fail("Index must be >= 0");
-        }
-        catch (Exception e)
-        {
-            System.out.println("Good: " + e);
-        }
+        assertThrows(Exception.class, () -> CollectionUtil.getElement(i1, -1));
 
-        try
-        {
-            CollectionUtil.getElement(i1, i1.size());
-            fail("Index must be < size");
-        }
-        catch (Exception e)
-        {
-            System.out.println("Good: " + e);
-        }
+        assertThrows(Exception.class,
+            () -> CollectionUtil.getElement(i1, i1.size()));
 
         Iterable<Integer> i2 = new PureIterable();
         assertEquals(new Integer(0), CollectionUtil.getElement(i2, 0));
         assertEquals(new Integer(1), CollectionUtil.getElement(i2, 1));
         assertEquals(new Integer(5), CollectionUtil.getElement(i2, 5));
 
-        try
-        {
-            CollectionUtil.getElement(i2, -1);
-            fail("Index must be >= 0");
-        }
-        catch (Exception e)
-        {
-            System.out.println("Good: " + e);
-        }
+        assertThrows(Exception.class, () -> CollectionUtil.getElement(i2, -1));
 
-        try
-        {
-            CollectionUtil.getElement(i2, CollectionUtil.size(i2));
-            fail("Index must be < size");
-        }
-        catch (Exception e)
-        {
-            System.out.println("Good: " + e);
-        }
+        assertThrows(Exception.class,
+            () -> CollectionUtil.getElement(i2, CollectionUtil.size(i2)));
 
     }
 
@@ -494,25 +465,11 @@ public class CollectionUtilTest
 
         List<Double> i1Copy = new ArrayList<Double>(i1);
 
-        try
-        {
-            CollectionUtil.removeElement(i1, -1);
-            fail("Index must be >= 0");
-        }
-        catch (Exception e)
-        {
-            System.out.println("Good: " + e);
-        }
+        assertThrows(Exception.class,
+            () -> CollectionUtil.removeElement(i1, -1));
 
-        try
-        {
-            CollectionUtil.removeElement(i1, i1.size());
-            fail("Index must be < size");
-        }
-        catch (Exception e)
-        {
-            System.out.println("Good: " + e);
-        }
+        assertThrows(Exception.class,
+            () -> CollectionUtil.removeElement(i1, i1.size()));
 
         assertSame(i1Copy.get(0), CollectionUtil.removeElement(i1, 0));
         assertEquals(2, CollectionUtil.size(i1));
@@ -537,26 +494,12 @@ public class CollectionUtilTest
         assertEquals(new Integer(2), CollectionUtil.removeElement(i2, 0));
         assertEquals(6, CollectionUtil.size(i2));
 
-        try
-        {
-            CollectionUtil.removeElement(i2, -1);
-            fail("Index must be >= 0");
-        }
-        catch (Exception e)
-        {
-            System.out.println("Good: " + e);
-        }
+        assertThrows(Exception.class,
+            () -> CollectionUtil.removeElement(i2, -1));
         assertEquals(6, CollectionUtil.size(i2));
 
-        try
-        {
-            CollectionUtil.removeElement(i2, CollectionUtil.size(i2));
-            fail("Index must be < size");
-        }
-        catch (Exception e)
-        {
-            System.out.println("Good: " + e);
-        }
+        assertThrows(Exception.class,
+            () -> CollectionUtil.removeElement(i2, CollectionUtil.size(i2)));
         assertEquals(6, CollectionUtil.size(i2));
 
     }
@@ -697,19 +640,8 @@ public class CollectionUtilTest
                 Arrays.asList(3, null, 2, null, 1, 4, 5, 6), 3,
                 Comparator.nullsFirst(comparator)));
 
-        boolean exceptionThrown = false;
-        try
-        {
-            CollectionUtil.findFirstK(data, -1, comparator);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> CollectionUtil.findFirstK(data, -1, comparator));
     }
 
     /**

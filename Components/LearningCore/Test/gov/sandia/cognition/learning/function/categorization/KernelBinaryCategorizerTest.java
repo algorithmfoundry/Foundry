@@ -23,6 +23,7 @@ import gov.sandia.cognition.util.DefaultWeightedValue;
 import gov.sandia.cognition.util.WeightedValue;
 import java.util.ArrayList;
 import java.util.Random;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -107,33 +108,10 @@ public class KernelBinaryCategorizerTest
         output = true;
         assertEquals(output, instance.evaluate(input));
 
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.evaluate(null);
-        }
-        catch ( NullPointerException e )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(NullPointerException.class, () -> instance.evaluate(null));
 
-        exceptionThrown = false;
-        try
-        {
-            instance.evaluate(new Vector2(1.0, 2.0));
-        }
-        catch ( DimensionalityMismatchException e )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> instance.evaluate(new Vector2(1.0, 2.0)));
     }
 
     /**
@@ -164,33 +142,11 @@ public class KernelBinaryCategorizerTest
         output = 4.0;
         assertEquals(output, instance.evaluateAsDouble(input));
 
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.evaluateAsDouble(null);
-        }
-        catch ( NullPointerException e )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(NullPointerException.class,
+            () -> instance.evaluateAsDouble(null));
 
-        exceptionThrown = false;
-        try
-        {
-            instance.evaluateAsDouble(new Vector2(1.0, 2.0));
-        }
-        catch ( DimensionalityMismatchException e )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> instance.evaluateAsDouble(new Vector2(1.0, 2.0)));
     }
 
     /**

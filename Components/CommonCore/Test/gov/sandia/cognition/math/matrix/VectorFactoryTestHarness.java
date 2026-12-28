@@ -18,6 +18,7 @@ import gov.sandia.cognition.math.UnivariateStatisticsUtil;
 import java.util.Random;
 import junit.framework.TestCase;
 import static junit.framework.TestCase.assertEquals;
+import static org.junit.Assert.assertThrows;
 
 
 /**
@@ -89,15 +90,7 @@ public abstract class VectorFactoryTestHarness
         assertFalse( m.equals( r ) );
         assertEquals( m, mclone );
 
-        try
-        {
-            instance.copyVector(null);
-            fail( "Can't accept null Vector" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows(Exception.class, () -> instance.copyVector(null));
 
 
     }
@@ -145,15 +138,7 @@ public abstract class VectorFactoryTestHarness
         Vector v0 = f.copyArray( new double[0] );
         assertEquals( 0, v0.getDimensionality() );
 
-        try
-        {
-            f.copyArray(null);
-            fail( "Can't accept null array" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows(Exception.class, () -> f.copyArray(null));
 
 
     }
@@ -209,15 +194,7 @@ public abstract class VectorFactoryTestHarness
 
         Vector v0 = f.createVector(0);
         assertEquals( 0, v0.getDimensionality() );
-        try
-        {
-            f.createVector(-1);
-            fail( "Dimension must be >= 0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows(Exception.class, () -> f.createVector(-1));
 
     }
 
@@ -242,15 +219,8 @@ public abstract class VectorFactoryTestHarness
 
         Vector v0 = f.createVector(0, RANDOM.nextGaussian() );
         assertEquals( 0, v0.getDimensionality() );
-        try
-        {
-            f.createVector(-1, RANDOM.nextGaussian() );
-            fail( "Dimension must be >= 0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows(Exception.class,
+            () -> f.createVector(-1, RANDOM.nextGaussian() ));
 
     }
 
@@ -332,15 +302,9 @@ public abstract class VectorFactoryTestHarness
             assertEquals( values[i], v.getElement(indices[i]) );
         }
 
-        try
-        {
-            instance.copyArray(dimensionality, indices, new double[ indices.length+1 ] );
-            fail( "Length of values and indices must be equal!" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows(Exception.class,
+            () -> instance.copyArray(dimensionality, indices,
+                new double[ indices.length+1 ] ));
 
     }
 

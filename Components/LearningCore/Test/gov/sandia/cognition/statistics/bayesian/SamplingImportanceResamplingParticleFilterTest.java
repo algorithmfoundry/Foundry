@@ -30,6 +30,7 @@ import gov.sandia.cognition.util.WeightedValue;
 import java.util.ArrayList;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for SamplingImportanceResamplingParticleFilterTest.
@@ -127,20 +128,9 @@ public class SamplingImportanceResamplingParticleFilterTest
      */
     public void testUpdateEmptyParticles()
     {
-        boolean exceptionThrown = false;
-        try
-        {
-            this.createInstance().update(
-                new DefaultDataDistribution<Double>(), 1.0 );
-        }
-        catch( IllegalArgumentException e )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue( exceptionThrown );
-        }
+        assertThrows( IllegalArgumentException.class,
+            () -> this.createInstance().update(
+                new DefaultDataDistribution<Double>(), 1.0 ) );
     }
 
     /**

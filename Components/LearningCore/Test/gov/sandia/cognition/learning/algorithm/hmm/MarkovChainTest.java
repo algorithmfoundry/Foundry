@@ -22,6 +22,7 @@ import gov.sandia.cognition.math.matrix.mtj.DenseMatrix;
 import gov.sandia.cognition.math.matrix.mtj.decomposition.EigenDecompositionRightMTJ;
 import junit.framework.TestCase;
 import java.util.Random;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for MarkovChainTest.
@@ -103,15 +104,8 @@ public class MarkovChainTest
 
         Matrix A = MatrixFactory.getDefault().createUniformRandom(
             f.getNumStates(), 1, 0.0, 1.0, RANDOM);
-        try
-        {
-            MarkovChain f3 = new MarkovChain( f2.getInitialProbability(), A );
-            fail( "Transition matrix must be square" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> new MarkovChain( f2.getInitialProbability(), A ) );
 
     }
 
@@ -235,15 +229,8 @@ public class MarkovChainTest
 
         Matrix A3 = MatrixFactory.getDefault().createUniformRandom(
             4, 3, 0.0, 1.0, RANDOM);
-        try
-        {
-            instance.setTransitionProbability(A3);
-            fail( "Must be square" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> instance.setTransitionProbability(A3) );
 
     }
 

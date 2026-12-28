@@ -28,6 +28,7 @@ import gov.sandia.cognition.math.matrix.VectorFactory;
 import java.util.ArrayList;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * JUnit tests for class ParallelizedCostFunctionContainerTest
@@ -88,15 +89,7 @@ public class ParallelizedCostFunctionContainerTest
     {
         System.out.println( "createPartitions" );
         ParallelizedCostFunctionContainer instance = new ParallelizedCostFunctionContainer();
-        try
-        {
-            instance.createPartitions();
-            fail( "Should have thrown null-pointer exception since we have not set the cost function!" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.createPartitions() );
 
     }
 
@@ -275,19 +268,8 @@ public class ParallelizedCostFunctionContainerTest
 
         assertEquals( 0.0, instance.evaluate( f ), 0.0 );
 
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.computeParameterGradient( f );
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue( exceptionThrown );
-        }
+        assertThrows( IllegalArgumentException.class,
+            () -> instance.computeParameterGradient( f ) );
     }
 
     /**

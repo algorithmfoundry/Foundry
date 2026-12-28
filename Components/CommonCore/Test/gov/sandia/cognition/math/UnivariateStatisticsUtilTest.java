@@ -256,15 +256,9 @@ public class UnivariateStatisticsUtilTest
         assertEquals( 1.0, UnivariateStatisticsUtil.computeCorrelation( data1, data1 ) );
         assertEquals( -1.0, UnivariateStatisticsUtil.computeCorrelation( data1, datan1 ) );
 
-        try
-        {
-            UnivariateStatisticsUtil.computeCorrelation( data1, new LinkedList<Double>() );
-            fail( "Datsets must be same size" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows(Exception.class,
+            () -> UnivariateStatisticsUtil.computeCorrelation( data1,
+                new LinkedList<Double>() ));
 
         // These were collected from the octave corrcoef() function
         Collection<Double> d3 = Arrays.asList( 1.0, 2.0, 3.0, 4.0, 5.0 );
@@ -313,26 +307,12 @@ public class UnivariateStatisticsUtilTest
             UnivariateStatisticsUtil.computeMedian(data1) );
 
 
-        try
-        {
-            UnivariateStatisticsUtil.computePercentile(data1, -1.0);
-            fail( "Percentile must be [0.0,1.0]" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows(Exception.class,
+            () -> UnivariateStatisticsUtil.computePercentile(data1, -1.0));
 
 
-        try
-        {
-            UnivariateStatisticsUtil.computePercentile(data1, 1.1);
-            fail( "Percentile must be [0.0,1.0]" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows(Exception.class,
+            () -> UnivariateStatisticsUtil.computePercentile(data1, 1.1));
 
     }
     
@@ -360,19 +340,9 @@ public class UnivariateStatisticsUtilTest
         double[] badValues = {-1.0, -0.1, 1.1, 10.0 };
         for (double badValue : badValues)
         {
-            boolean exceptionThrown = false;
-            try
-            {
-                UnivariateStatisticsUtil.getPercentileFromSorted(data1, badValue);
-            }
-            catch (Exception e)
-            {
-                exceptionThrown = true;
-            }
-            finally
-            {
-                assertTrue(exceptionThrown);
-            }
+            assertThrows(Exception.class,
+                () -> UnivariateStatisticsUtil.getPercentileFromSorted(data1,
+                    badValue));
         }
 
     }
@@ -391,19 +361,9 @@ public class UnivariateStatisticsUtilTest
         double[] badValues = {-1.0, -0.1, 1.1, 10.0 };
         for (double badValue : badValues)
         {
-            boolean exceptionThrown = false;
-            try
-            {
-                UnivariateStatisticsUtil.computePercentiles(data1, badValue);
-            }
-            catch (Exception e)
-            {
-                exceptionThrown = true;
-            }
-            finally
-            {
-                assertTrue(exceptionThrown);
-            }
+            assertThrows(Exception.class,
+                () -> UnivariateStatisticsUtil.computePercentiles(data1,
+                    badValue));
         }
 
     }
@@ -441,15 +401,8 @@ public class UnivariateStatisticsUtilTest
         assertEquals( 0.0, UnivariateStatisticsUtil.computeCentralMoment(data, mean, 1 ) );
         assertEquals( 50.96, UnivariateStatisticsUtil.computeCentralMoment(data, mean, 2), EPS );
 
-        try
-        {
-            UnivariateStatisticsUtil.computeCentralMoment(data, mean, 0);
-            fail( "Moment must be > 0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows(Exception.class,
+            () -> UnivariateStatisticsUtil.computeCentralMoment(data, mean, 0));
 
     }
 

@@ -16,6 +16,7 @@ package gov.sandia.cognition.statistics.distribution;
 
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.statistics.ClosedFormUnivariateDistributionTestHarness;
+import static org.junit.Assert.assertThrows;
 
 /**
  *
@@ -93,15 +94,7 @@ public class SnedecorFDistributionTest
         instance.setV1( v1 );
         assertEquals( v1, instance.getV1() );
         
-        try
-        {
-            instance.setV1( 0.0 );
-            fail( "v1 must be > 0.0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setV1( 0.0 ) );
 
     }
 
@@ -134,15 +127,7 @@ public class SnedecorFDistributionTest
         instance.setV2( v2 );
         assertEquals( v2, instance.getV2() );
         
-        try
-        {
-            instance.setV2( 0.0 );
-            fail( "v2 must be > 0.0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setV2( 0.0 ) );
     }
 
     @Override

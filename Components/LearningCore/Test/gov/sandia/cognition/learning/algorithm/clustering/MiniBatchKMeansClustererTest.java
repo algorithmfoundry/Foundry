@@ -216,19 +216,8 @@ public class MiniBatchKMeansClustererTest
         System.out.println("Value: " + value.getName() + " = "
             + value.getValue());
 
-        boolean exceptionThrown = false;
-        try
-        {
-            kmeans.setNumRequestedClusters(-1);
-        }
-        catch (IllegalArgumentException iae)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> kmeans.setNumRequestedClusters(-1));
     }
 
     /**

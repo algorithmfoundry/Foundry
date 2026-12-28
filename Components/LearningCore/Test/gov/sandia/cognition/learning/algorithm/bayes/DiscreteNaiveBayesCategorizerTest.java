@@ -27,6 +27,7 @@ import java.util.List;
 import java.util.Map;
 import junit.framework.TestCase;
 import java.util.Random;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for DiscreteNaiveBayesCategorizerTest.
@@ -267,15 +268,8 @@ public class DiscreteNaiveBayesCategorizerTest
             this.createInstance();
         assertEquals( CLASS1, instance.evaluate( Arrays.asList( true, true, true ) ) );
 
-        try
-        {
-            instance.evaluate( Arrays.asList( true, true ) );
-            fail( "Input dimension doesn't match" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> instance.evaluate( Arrays.asList( true, true ) ) );
 
     }
 
@@ -384,15 +378,8 @@ public class DiscreteNaiveBayesCategorizerTest
         assertEquals( 0.6, instance.getPriorProbability(1) );
         assertEquals( 0.857142857, instance.computePosterior(i4, 1), TOLERANCE );
 
-        try
-        {
-            instance.update( Arrays.asList("fail",null), 1 );
-            fail( "Input dimensionality doesn't match");
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> instance.update( Arrays.asList("fail",null), 1 ) );
 
     }
 

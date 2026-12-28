@@ -17,6 +17,7 @@ package gov.sandia.cognition.learning.algorithm.clustering.cluster;
 import java.util.Collection;
 import java.util.LinkedList;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -75,19 +76,8 @@ public class DefaultClusterCreatorTest
         assertTrue(result.getMembers().contains("a"));
         assertTrue(result.getMembers().contains("b"));
         
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.createCluster(null);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.createCluster(null));
     }
 
 }

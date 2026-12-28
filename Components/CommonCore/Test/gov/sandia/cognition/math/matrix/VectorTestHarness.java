@@ -23,6 +23,7 @@ import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.Iterator;
 import java.util.List;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Test suite for implementations of Vector 
@@ -98,14 +99,7 @@ abstract public class VectorTestHarness
 
         this.createVector(0);
 
-        try
-        {
-            Vector v2 = this.createVector(-1);
-            fail("Should have thrown exception: negative dimension: " + v2.getClass());
-        }
-        catch (Exception e)
-        {
-        }
+        assertThrows(Exception.class, () -> this.createVector(-1));
     }
 
     /**
@@ -130,14 +124,8 @@ abstract public class VectorTestHarness
 
         this.createRandom(0, -RANGE, RANGE);
 
-        try
-        {
-            Vector v2 = this.createRandom(-1, -RANGE, RANGE);
-            fail("Should have thrown exception: negative dimension: " + v2.getClass());
-        }
-        catch (Exception e)
-        {
-        }
+        assertThrows(Exception.class,
+            () -> this.createRandom(-1, -RANGE, RANGE));
 
     }
 
@@ -172,23 +160,9 @@ abstract public class VectorTestHarness
         assertEquals(e2, v1.get(2));
         v1.getElement(M - 1);
 
-        try
-        {
-            v1.get(-1);
-            fail("Should have thrown exception: " + v1.getClass());
-        }
-        catch (Exception e)
-        {
-        }
+        assertThrows(Exception.class, () -> v1.get(-1));
 
-        try
-        {
-            v1.get(M);
-            fail("Should have thrown exception: " + v1.getClass());
-        }
-        catch (Exception e)
-        {
-        }
+        assertThrows(Exception.class, () -> v1.get(M));
 
     }
 
@@ -212,23 +186,9 @@ abstract public class VectorTestHarness
 
         v1.set(0, RANDOM.nextDouble());
 
-        try
-        {
-            v1.set(-1, RANDOM.nextDouble());
-            fail("Should have thrown exception: " + v1.getClass());
-        }
-        catch (Exception e)
-        {
-        }
+        assertThrows(Exception.class, () -> v1.set(-1, RANDOM.nextDouble()));
 
-        try
-        {
-            v1.set(M, RANDOM.nextDouble());
-            fail("Should have thrown exception: " + v1.getClass());
-        }
-        catch (Exception e)
-        {
-        }
+        assertThrows(Exception.class, () -> v1.set(M, RANDOM.nextDouble()));
 
     }
     
@@ -250,23 +210,9 @@ abstract public class VectorTestHarness
         assertEquals(e2, v1.getElement(2));
         v1.getElement(M - 1);
 
-        try
-        {
-            v1.getElement(-1);
-            fail("Should have thrown exception: " + v1.getClass());
-        }
-        catch (Exception e)
-        {
-        }
+        assertThrows(Exception.class, () -> v1.getElement(-1));
 
-        try
-        {
-            v1.getElement(M);
-            fail("Should have thrown exception: " + v1.getClass());
-        }
-        catch (Exception e)
-        {
-        }
+        assertThrows(Exception.class, () -> v1.getElement(M));
 
     }
 
@@ -290,23 +236,11 @@ abstract public class VectorTestHarness
 
         v1.setElement(0, RANDOM.nextDouble());
 
-        try
-        {
-            v1.setElement(-1, RANDOM.nextDouble());
-            fail("Should have thrown exception: " + v1.getClass());
-        }
-        catch (Exception e)
-        {
-        }
+        assertThrows(Exception.class,
+            () -> v1.setElement(-1, RANDOM.nextDouble()));
 
-        try
-        {
-            v1.setElement(M, RANDOM.nextDouble());
-            fail("Should have thrown exception: " + v1.getClass());
-        }
-        catch (Exception e)
-        {
-        }
+        assertThrows(Exception.class,
+            () -> v1.setElement(M, RANDOM.nextDouble()));
 
     }
 
@@ -382,14 +316,7 @@ abstract public class VectorTestHarness
 
         Vector v3 = this.createRandom(M + 1, -RANGE, RANGE);
 
-        try
-        {
-            v3.plusEquals(v1);
-            fail("Should have thrown exception: " + v3.getClass());
-        }
-        catch (Exception e)
-        {
-        }
+        assertThrows(Exception.class, () -> v3.plusEquals(v1));
 
     }
 
@@ -421,14 +348,7 @@ abstract public class VectorTestHarness
 
         Vector v4 = this.createRandom(M + 1, -RANGE, RANGE);
 
-        try
-        {
-            v4.dotTimesEquals(v2);
-            fail("Should have thrown exception: " + v4.getClass());
-        }
-        catch (Exception e)
-        {
-        }
+        assertThrows(Exception.class, () -> v4.dotTimesEquals(v2));
 
     }
 
@@ -464,14 +384,7 @@ abstract public class VectorTestHarness
 
         Vector v4 = this.createRandom(M + 1, -RANGE, RANGE);
 
-        try
-        {
-            v4.dotDivide(v2);
-            fail("Should have thrown exception: " + v4.getClass());
-        }
-        catch (Exception e)
-        {
-        }
+        assertThrows(Exception.class, () -> v4.dotDivide(v2));
 
     }
 
@@ -503,14 +416,7 @@ abstract public class VectorTestHarness
 
         Vector v4 = this.createRandom(M + 1, -RANGE, RANGE);
 
-        try
-        {
-            v4.dotDivideEquals(v2);
-            fail("Should have thrown exception: " + v4.getClass());
-        }
-        catch (Exception e)
-        {
-        }
+        assertThrows(Exception.class, () -> v4.dotDivideEquals(v2));
 
     }
 
@@ -937,19 +843,8 @@ abstract public class VectorTestHarness
         });
         assertEquals(zeros.getDimensionality(), expectedIndex.value);
 
-        boolean exceptionThrown = false;
-        try
-        {
-            this.createRandom().forEachElement(null);
-        }
-        catch (Exception e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(Exception.class,
+            () -> this.createRandom().forEachElement(null));
     }
     
     public void testForEachEntry()
@@ -1022,19 +917,8 @@ abstract public class VectorTestHarness
         }
         assertEquals(zerosClone, zeros);
 
-        boolean exceptionThrown = false;
-        try
-        {
-            this.createRandom().forEachEntry(null);
-        }
-        catch (Exception e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(Exception.class,
+            () -> this.createRandom().forEachEntry(null));
     }
 
     
@@ -1113,19 +997,8 @@ abstract public class VectorTestHarness
         }
         assertEquals(zerosClone, zeros);
 
-        boolean exceptionThrown = false;
-        try
-        {
-            this.createRandom().forEachNonZero(null);
-        }
-        catch (Exception e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(Exception.class,
+            () -> this.createRandom().forEachNonZero(null));
     }
 
     /**
@@ -1208,14 +1081,7 @@ abstract public class VectorTestHarness
 
         Vector v3 = this.createRandom(M + 1, -RANGE, RANGE);
 
-        try
-        {
-            v1.convertFromVector(v3);
-            fail("Should have thrown exception: " + v1.getClass());
-        }
-        catch (Exception e)
-        {
-        }
+        assertThrows(Exception.class, () -> v1.convertFromVector(v3));
 
     }
 
@@ -1287,29 +1153,14 @@ abstract public class VectorTestHarness
         }
 
         v1.subVector(min, min);
-        try
-        {
-            v1.subVector(max, min - 2);
-            fail("Should have thrown exception");
-        }
-        catch (Exception e)
-        {
-        }
+        assertThrows(Exception.class, () -> v1.subVector(max, min - 2));
 
         // The maximum index is inclusive, so the dimensionality is too large.
         final int[][] outOfBounds = {{0, M}, {M, M}, {-1, 0}};
         for (final int[] bounds : outOfBounds)
         {
-            boolean exceptionThrown = false;
-            try
-            {
-                v1.subVector(bounds[0], bounds[1]);
-            }
-            catch (IndexOutOfBoundsException e)
-            {
-                exceptionThrown = true;
-            }
-            assertTrue(exceptionThrown);
+            assertThrows(IndexOutOfBoundsException.class,
+                () -> v1.subVector(bounds[0], bounds[1]));
         }
     }
 
@@ -1458,33 +1309,10 @@ abstract public class VectorTestHarness
 
         for (int badIndex : new int[] {-1, M})
         {
-            boolean exceptionThrown = false;
-            try
-            {
-                v1.increment(badIndex);
-            }
-            catch (Exception e)
-            {
-                exceptionThrown = true;
-            }
-            finally
-            {
-                assertTrue(exceptionThrown);
-            }
+            assertThrows(Exception.class, () -> v1.increment(badIndex));
             
-            exceptionThrown = false;
-            try
-            {
-                v1.increment(badIndex, RANDOM.nextDouble());
-            }
-            catch (Exception e)
-            {
-                exceptionThrown = true;
-            }
-            finally
-            {
-                assertTrue(exceptionThrown);
-            }
+            assertThrows(Exception.class,
+                () -> v1.increment(badIndex, RANDOM.nextDouble()));
         }
     }
     
@@ -1508,33 +1336,10 @@ abstract public class VectorTestHarness
 
         for (int badIndex : new int[] {-1, M})
         {
-            boolean exceptionThrown = false;
-            try
-            {
-                v1.decrement(badIndex);
-            }
-            catch (Exception e)
-            {
-                exceptionThrown = true;
-            }
-            finally
-            {
-                assertTrue(exceptionThrown);
-            }
+            assertThrows(Exception.class, () -> v1.decrement(badIndex));
             
-            exceptionThrown = false;
-            try
-            {
-                v1.decrement(badIndex, RANDOM.nextDouble());
-            }
-            catch (Exception e)
-            {
-                exceptionThrown = true;
-            }
-            finally
-            {
-                assertTrue(exceptionThrown);
-            }
+            assertThrows(Exception.class,
+                () -> v1.decrement(badIndex, RANDOM.nextDouble()));
         }
     }
 }

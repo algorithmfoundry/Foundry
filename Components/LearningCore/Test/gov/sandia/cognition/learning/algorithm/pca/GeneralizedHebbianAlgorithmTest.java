@@ -15,6 +15,7 @@
 package gov.sandia.cognition.learning.algorithm.pca;
 
 import java.util.Collections;
+import static org.junit.Assert.assertThrows;
 
 /**
  *
@@ -94,25 +95,10 @@ public class GeneralizedHebbianAlgorithmTest
 
         instance.setLearningRate( 1.0 );
 
-        try
-        {
-            instance.setLearningRate( 0.0 );
-            fail( "Learning rate must be (0,1]" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setLearningRate( 0.0 ) );
 
-        try
-        {
-            instance.setLearningRate( 1.0 + random.nextDouble() );
-            fail( "Learning rate must be (0,1]" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> instance.setLearningRate( 1.0 + random.nextDouble() ) );
 
     }
 
@@ -146,15 +132,7 @@ public class GeneralizedHebbianAlgorithmTest
         instance.setNumComponents( M2 );
         assertEquals( M2, instance.getNumComponents() );
 
-        try
-        {
-            instance.setNumComponents( 0 );
-            fail( "Num components must be > 0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setNumComponents( 0 ) );
     }
 
     /**
@@ -192,15 +170,7 @@ public class GeneralizedHebbianAlgorithmTest
 
         instance.setMinChange( 0.0 );
 
-        try
-        {
-            instance.setMinChange( -1 );
-            fail( "minChange must be >= 0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setMinChange( -1 ) );
     }
 
     /** Without a dimensionality the learner cannot initialize. */

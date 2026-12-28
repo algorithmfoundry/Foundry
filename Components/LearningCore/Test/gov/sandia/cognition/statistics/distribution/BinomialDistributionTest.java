@@ -17,6 +17,7 @@ package gov.sandia.cognition.statistics.distribution;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.statistics.ClosedFormIntegerDistributionTestHarness;
+import static org.junit.Assert.assertThrows;
 
 /**
  *
@@ -126,15 +127,7 @@ public class BinomialDistributionTest
 
         instance.setN( 1 );
 
-        try
-        {
-            instance.setN( 0 );
-            fail( "N must be > 0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setN( 0 ) );
     }
 
     /**
@@ -172,25 +165,9 @@ public class BinomialDistributionTest
         instance.setP( 1.0 );
         instance.setP( 0.0 );
 
-        try
-        {
-            instance.setP( 1.1 );
-            fail( "P must be <= 1.0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setP( 1.1 ) );
 
-        try
-        {
-            instance.setP( -1.1 );
-            fail( "P must be >= 0.0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setP( -1.1 ) );
     }
 
     /**
@@ -252,15 +229,7 @@ public class BinomialDistributionTest
         assertNotSame( x1, x2 );
         assertEquals( x1, x2 );
         
-        try
-        {
-            cdf.convertFromVector( null );
-            fail( "Cannot convert from null Vector" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> cdf.convertFromVector( null ) );
         
         try
         {

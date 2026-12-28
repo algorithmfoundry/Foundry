@@ -14,6 +14,8 @@
 
 package gov.sandia.cognition.math;
 
+import static org.junit.Assert.assertThrows;
+
 /**
  * Unit tests for class {@link UnsignedLogNumber}.
  * 
@@ -342,14 +344,7 @@ public class UnsignedLogNumberTest
 
         assertTrue( r1.equals( r1clone.dotTimes( r2 ), TOLERANCE ) );
 
-        try
-        {
-            r1.dotTimes( null );
-            fail( "Should have thrown null-pointer exception: dotTimes() " + r1.getClass() );
-        }
-        catch (NullPointerException e)
-        {
-        }
+        assertThrows(NullPointerException.class, () -> r1.dotTimes( null ));
     }
 
     public void testTimes()

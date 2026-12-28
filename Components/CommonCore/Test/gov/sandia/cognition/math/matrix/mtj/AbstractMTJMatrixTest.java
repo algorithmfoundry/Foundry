@@ -138,35 +138,11 @@ public class AbstractMTJMatrixTest
         DenseMatrix m4 = DenseMatrixFactoryMTJ.INSTANCE.createMatrix( N, N );
         
         
-        try
-        {
-            m1.transposeInto( m2 );
-            fail( "Did not throw exception" );
-        }
-        catch( Exception e )
-        {
-            System.out.println( "Good! Threw exception: " + e );
-        }
+        assertThrows(Exception.class, () -> m1.transposeInto( m2 ));
             
-        try
-        {
-            m1.transposeInto( m3 );
-            fail( "Did not throw exception" );
-        }
-        catch( Exception e )
-        {
-            System.out.println( "Good! Threw exception: " + e );
-        }
+        assertThrows(Exception.class, () -> m1.transposeInto( m3 ));
         
-        try
-        {
-            m1.transposeInto( m4 );
-            fail( "Did not throw exception" );
-        }
-        catch( Exception e )
-        {
-            System.out.println( "Good! Threw exception: " + e );
-        }
+        assertThrows(Exception.class, () -> m1.transposeInto( m4 ));
                  
     }
 
@@ -235,48 +211,24 @@ public class AbstractMTJMatrixTest
         assertEquals( submatrix, r1 );
 
         AbstractMTJMatrix m1 = new DenseMatrix( M, N );
-        try
-        {
-            matrix.getSubMatrixInto( minRow, maxRow, minColumn, maxColumn, m1 );
-            fail( "Did not throw exception" );
-        }
-        catch( Exception e )
-        {
-            System.out.println( "Good! Threw exception: " + e );
-        }
+        assertThrows(Exception.class,
+            () -> matrix.getSubMatrixInto( minRow, maxRow, minColumn,
+                maxColumn, m1 ));
         
         AbstractMTJMatrix m2 = new DenseMatrix( numRows, numRows );
-        try
-        {
-            matrix.getSubMatrixInto( minRow, maxRow, minColumn, maxColumn, m2 );
-            fail( "Did not throw exception" );
-        }
-        catch( Exception e )
-        {
-            System.out.println( "Good! Threw exception: " + e );
-        }
+        assertThrows(Exception.class,
+            () -> matrix.getSubMatrixInto( minRow, maxRow, minColumn,
+                maxColumn, m2 ));
 
         AbstractMTJMatrix m3 = new DenseMatrix( numColumns, numColumns );
-        try
-        {
-            matrix.getSubMatrixInto( minRow, maxRow, minColumn, maxColumn, m3 );
-            fail( "Did not throw exception" );
-        }
-        catch( Exception e )
-        {
-            System.out.println( "Good! Threw exception: " + e );
-        }
+        assertThrows(Exception.class,
+            () -> matrix.getSubMatrixInto( minRow, maxRow, minColumn,
+                maxColumn, m3 ));
                 
         AbstractMTJMatrix m4 = new DenseMatrix( M+1, N-1 );
-        try
-        {
-            matrix.getSubMatrixInto( minRow, maxRow, minColumn, maxColumn, m4 );
-            fail( "Did not throw exception" );
-        }
-        catch( Exception e )
-        {
-            System.out.println( "Good! Threw exception: " + e );
-        }
+        assertThrows(Exception.class,
+            () -> matrix.getSubMatrixInto( minRow, maxRow, minColumn,
+                maxColumn, m4 ));
                 
     }
 
@@ -329,26 +281,10 @@ public class AbstractMTJMatrixTest
         
         assertEquals( m3, r1 );
         
-        try
-        {
-            m2.timesInto( m1, r1 );
-            fail( "Did not throw exception" );
-        }
-        catch( Exception e )
-        {
-            System.out.println( "Good! Threw exception: " + e );
-        }
+        assertThrows(Exception.class, () -> m2.timesInto( m1, r1 ));
 
         DenseMatrix m4 = new DenseMatrix( 10, 10 );
-        try
-        {
-            m4.timesInto( m1, r1 );
-            fail( "Did not throw exception" );
-        }
-        catch( Exception e )
-        {
-            System.out.println( "Good! Threw exception: " + e );
-        }
+        assertThrows(Exception.class, () -> m4.timesInto( m1, r1 ));
         
     }
 

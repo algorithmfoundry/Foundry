@@ -228,33 +228,12 @@ extends TestCase
         assertEquals( numHidden, instance.getHiddenDimensionality() );
         assertEquals( numOutput, instance.getOutputDimensionality() );
 
-        try
-        {
-            instance.initializeWeights(0, numHidden, numOutput );
-            fail( "numInputs must be >= 1" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
-        try
-        {
-            instance.initializeWeights(numInputs, 0, numOutput );
-            fail( "numHidden must be >= 1" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
-        try
-        {
-            instance.initializeWeights(numInputs, numHidden, 0 );
-            fail( "numOutput must be >= 1" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> instance.initializeWeights(0, numHidden, numOutput ) );
+        assertThrows( Exception.class,
+            () -> instance.initializeWeights(numInputs, 0, numOutput ) );
+        assertThrows( Exception.class,
+            () -> instance.initializeWeights(numInputs, numHidden, 0 ) );
 
     }
 
@@ -301,15 +280,8 @@ extends TestCase
         // Adding another output means an addition connection from each
         // of the hidden units PLUS the bias term
         assertEquals( p2.getDimensionality() + numHidden + 1, p3.getDimensionality() );
-        try
-        {
-            instance.setOutputDimensionality(0);
-            fail( "Dimensionality must be > 0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> instance.setOutputDimensionality(0) );
 
     }
 
@@ -352,15 +324,8 @@ extends TestCase
         assertEquals( n2, instance.getHiddenDimensionality() );
         Vector p3 = instance.convertToVector();
         assertEquals( p2.getDimensionality() + numInputs + 1 + numOutput, p3.getDimensionality() );
-        try
-        {
-            instance.setHiddenDimensionality(0);
-            fail( "Dimensionality must be > 0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> instance.setHiddenDimensionality(0) );
     }
 
     /**
@@ -403,15 +368,8 @@ extends TestCase
         Vector p3 = instance.convertToVector();
         assertEquals( p2.getDimensionality() + numHidden, p3.getDimensionality() );
 
-        try
-        {
-            instance.setInputDimensionality(0);
-            fail( "Dimensionality must be > 0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> instance.setInputDimensionality(0) );
     }
 
     /**
@@ -466,15 +424,8 @@ extends TestCase
         instance.setInitializationRange(0.0);
         assertEquals( 0.0, instance.getInitializationRange() );
 
-        try
-        {
-            instance.setInitializationRange(-1.0 );
-            fail( "Range must be >= 0.0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> instance.setInitializationRange(-1.0 ) );
     }
 
 }

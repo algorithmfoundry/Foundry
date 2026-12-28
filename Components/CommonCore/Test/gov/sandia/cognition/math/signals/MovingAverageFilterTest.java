@@ -19,6 +19,7 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for {@name}.
@@ -136,15 +137,9 @@ extends TestCase
         instance.convertFromVector( v );
         assertSame( v, instance.convertToVector() );
 
-        try
-        {
-            instance.convertFromVector( VectorFactory.getDefault().createVector( 10 ) );
-            fail( "Cannot convert from different sized Vector" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> instance.convertFromVector(
+                VectorFactory.getDefault().createVector( 10 ) ) );
 
     }
 

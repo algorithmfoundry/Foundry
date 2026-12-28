@@ -20,6 +20,7 @@ import java.util.Random;
 import junit.framework.Test;
 import junit.framework.TestCase;
 import junit.framework.TestSuite;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -137,19 +138,8 @@ public class WeightedKernelTest
         instance.setWeight(weight);
         assertEquals(weight, instance.getWeight());
         
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.setWeight(-1.0);
-        }
-        catch ( IllegalArgumentException ex )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setWeight(-1.0));
             
     }
 }

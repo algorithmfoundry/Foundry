@@ -112,19 +112,8 @@ public class DominanceGlobalTermWeighterTest
         assertNotNull(instance.getDominance());
         assertNotNull(instance.dominance);
 
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.add(new Vector3());
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> instance.add(new Vector3()));
 
         assertEquals(3, instance.getDocumentCount());
         assertNotNull(instance.dominance);

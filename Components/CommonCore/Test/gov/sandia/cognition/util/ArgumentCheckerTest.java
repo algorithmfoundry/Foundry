@@ -48,19 +48,8 @@ public class ArgumentCheckerTest
     {
         String argument = "x";
         ArgumentChecker.assertIsNotNull(argument, new Object());
-        boolean exceptionThrown = false;
-        try
-        {
-            ArgumentChecker.assertIsNotNull(argument, null);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-             assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> ArgumentChecker.assertIsNotNull(argument, null));
     }
 
     /**
@@ -103,33 +92,11 @@ public class ArgumentCheckerTest
         String argument = "x";
         ArgumentChecker.assertIsPositive(argument, 1L);
         ArgumentChecker.assertIsPositive(argument, 2L);
-        boolean exceptionThrown = false;
-        try
-        {
-            ArgumentChecker.assertIsPositive(argument, 0L);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-             assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> ArgumentChecker.assertIsPositive(argument, 0L));
 
-        exceptionThrown = false;
-        try
-        {
-            ArgumentChecker.assertIsPositive(argument, -1L);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-             assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> ArgumentChecker.assertIsPositive(argument, -1L));
     }
 
     /**
@@ -209,19 +176,8 @@ public class ArgumentCheckerTest
         ArgumentChecker.assertIsNonNegative(argument, 0L);
         ArgumentChecker.assertIsNonNegative(argument, 1L);
         ArgumentChecker.assertIsNonNegative(argument, 2L);
-        boolean exceptionThrown = false;
-        try
-        {
-            ArgumentChecker.assertIsNonNegative(argument, -1L);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-             assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> ArgumentChecker.assertIsNonNegative(argument, -1L));
     }
 
     /**
@@ -275,19 +231,9 @@ public class ArgumentCheckerTest
             Double.NEGATIVE_INFINITY, Double.POSITIVE_INFINITY, Double.NaN};
         for (double badValue : badValues)
         {
-            boolean exceptionThrown = false;
-            try
-            {
-                ArgumentChecker.assertIsInRangeInclusive(argument, badValue, 1.1, 3.4);
-            }
-            catch (IllegalArgumentException e)
-            {
-                exceptionThrown = true;
-            }
-            finally
-            {
-                 assertTrue(exceptionThrown);
-            }
+            assertThrows(IllegalArgumentException.class,
+                () -> ArgumentChecker.assertIsInRangeInclusive(argument,
+                    badValue, 1.1, 3.4));
         }
     }
 
@@ -305,19 +251,9 @@ public class ArgumentCheckerTest
             Double.NEGATIVE_INFINITY, Double.POSITIVE_INFINITY, Double.NaN};
         for (double badValue : badValues)
             {
-            boolean exceptionThrown = false;
-            try
-            {
-                ArgumentChecker.assertIsInRangeExclusive(argument, badValue, 1.1, 3.4);
-            }
-            catch (IllegalArgumentException e)
-            {
-                exceptionThrown = true;
-            }
-            finally
-            {
-                 assertTrue(exceptionThrown);
-            }
+            assertThrows(IllegalArgumentException.class,
+                () -> ArgumentChecker.assertIsInRangeExclusive(argument,
+                    badValue, 1.1, 3.4));
         }
     }
 

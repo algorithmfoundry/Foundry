@@ -16,6 +16,7 @@ package gov.sandia.cognition.math;
 import junit.framework.*;
 import java.util.ArrayList;
 import java.util.Random;
+import static org.junit.Assert.assertThrows;
 
 /**
  *
@@ -199,18 +200,7 @@ public class PermutationTest extends TestCase
             assertEquals(perm[i], perm2[i]);
         }
         
-        boolean exceptionThrown = false;
-        try
-        {
-            Permutation.createPartialPermutation(n, n + 1, random);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> Permutation.createPartialPermutation(n, n + 1, random));
     }
 }

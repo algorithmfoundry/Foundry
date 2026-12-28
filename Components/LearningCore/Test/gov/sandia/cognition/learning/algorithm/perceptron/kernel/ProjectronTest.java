@@ -143,19 +143,8 @@ public class ProjectronTest
         double[] badValues = {-0.1, -1.0, -1.0, -random.nextDouble() };
         for (double badValue : badValues)
         {
-            boolean exceptionThrown = false;
-            try
-            {
-                instance.setEta(badValue);
-            }
-            catch (IllegalArgumentException e)
-            {
-                exceptionThrown = true;
-            }
-            finally
-            {
-                assertTrue(exceptionThrown);
-            }
+            assertThrows(IllegalArgumentException.class,
+                () -> instance.setEta(badValue));
             assertEquals(eta, instance.getEta(), 0.0);
         }
     }

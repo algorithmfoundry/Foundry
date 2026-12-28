@@ -30,6 +30,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import junit.framework.TestCase;
 import java.util.Random;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for MaximumAPosterioriCategorizerTest.
@@ -269,19 +270,8 @@ public class MaximumAPosterioriCategorizerTest
             new MaximumAPosterioriCategorizer<String, String>();
         instance.addCategory("a", 1.0,
             new DefaultDataDistribution.PMF<String>(Arrays.asList("x", "y")));
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.getMean();
-        }
-        catch (UnsupportedOperationException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(UnsupportedOperationException.class,
+            () -> instance.getMean());
     }
 
     /**

@@ -24,6 +24,7 @@ import java.util.LinkedList;
 import java.util.HashMap;
 import java.util.Map;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -452,19 +453,8 @@ instance.setDeciderLearner(new VectorThresholdHellingerDistanceLearner<String>()
         instance.setLeafCountThreshold(leafCountThreshold);
         assertEquals(leafCountThreshold, instance.getLeafCountThreshold());
 
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.setLeafCountThreshold(-1);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setLeafCountThreshold(-1));
         assertEquals(leafCountThreshold, instance.getLeafCountThreshold());
     }
 

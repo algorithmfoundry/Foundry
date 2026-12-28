@@ -17,6 +17,7 @@ package gov.sandia.cognition.statistics;
 import gov.sandia.cognition.math.Ring;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Abstract class that rigorously tests the methods in Ring using RANDOM
@@ -148,14 +149,7 @@ abstract public class RingTestHarness<RingType extends Ring<RingType>> extends T
         // Self-addition should equal a scale of 2.0
         assertEquals( r1.plus( r1 ), r1.scale( 2.0 ) );
 
-        try
-        {
-            r1.plus( null );
-            fail( "Should have thrown null-pointer exception: plus() " + r1.getClass() );
-        }
-        catch (NullPointerException e)
-        {
-        }
+        assertThrows( NullPointerException.class, () -> r1.plus( null ) );
 
     }
 
@@ -192,14 +186,7 @@ abstract public class RingTestHarness<RingType extends Ring<RingType>> extends T
         r1.zero();
 //        assertEquals( r1, r2 );
 
-        try
-        {
-            r1.minus( null );
-            fail( "Should have thrown null-pointer exception: minus() " + r1.getClass() );
-        }
-        catch (NullPointerException e)
-        {
-        }
+        assertThrows( NullPointerException.class, () -> r1.minus( null ) );
 
     }
 
@@ -226,14 +213,8 @@ abstract public class RingTestHarness<RingType extends Ring<RingType>> extends T
 
         assertTrue( r1.equals( r1clone, TOLERANCE ) );
 
-        try
-        {
-            r1.minusEquals( null );
-            fail( "Should have thrown null-pointer exception: minusEquals() " + r1.getClass() );
-        }
-        catch (NullPointerException e)
-        {
-        }
+        assertThrows( NullPointerException.class,
+            () -> r1.minusEquals( null ) );
 
     }
 
@@ -262,14 +243,7 @@ abstract public class RingTestHarness<RingType extends Ring<RingType>> extends T
 
         assertTrue( r1.equals( r1clone.dotTimes( r2 ), TOLERANCE ) );
 
-        try
-        {
-            r1.dotTimes( null );
-            fail( "Should have thrown null-pointer exception: dotTimes() " + r1.getClass() );
-        }
-        catch (NullPointerException e)
-        {
-        }
+        assertThrows( NullPointerException.class, () -> r1.dotTimes( null ) );
     }
 
     /**

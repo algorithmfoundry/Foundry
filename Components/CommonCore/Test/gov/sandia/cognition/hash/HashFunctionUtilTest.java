@@ -17,6 +17,7 @@ import java.io.UnsupportedEncodingException;
 import java.util.Arrays;
 import junit.framework.TestCase;
 import java.util.Random;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for HashFunctionUtilTest.
@@ -221,27 +222,12 @@ public class HashFunctionUtilTest
         }
 
         byte[] badb = new byte[ 5 ];
-        try
-        {
-            HashFunctionUtil.toInteger(badb);
-            fail( "Wrong length!" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> HashFunctionUtil.toInteger(badb) );
 
         assertEquals( 0, HashFunctionUtil.toInteger(badb,0) );
         assertEquals( 0, HashFunctionUtil.toInteger(badb,1) );
-        try
-        {
-            HashFunctionUtil.toInteger(badb, 2);
-            fail( "Out of bounds" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> HashFunctionUtil.toInteger(badb, 2) );
 
     }
 
@@ -261,27 +247,11 @@ public class HashFunctionUtilTest
         }
 
         byte[] badb = new byte[ 9 ];
-        try
-        {
-            HashFunctionUtil.toLong(badb);
-            fail( "Wrong length!" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> HashFunctionUtil.toLong(badb) );
 
         assertEquals( 0, HashFunctionUtil.toLong(badb,0) );
         assertEquals( 0, HashFunctionUtil.toLong(badb,1) );
-        try
-        {
-            HashFunctionUtil.toLong(badb, 2);
-            fail( "Out of bounds" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> HashFunctionUtil.toLong(badb, 2) );
 
 
     }

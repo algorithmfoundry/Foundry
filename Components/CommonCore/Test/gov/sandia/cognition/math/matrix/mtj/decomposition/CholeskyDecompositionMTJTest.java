@@ -16,6 +16,7 @@ package gov.sandia.cognition.math.matrix.mtj.decomposition;
 import gov.sandia.cognition.math.matrix.mtj.DenseMatrix;
 import gov.sandia.cognition.math.matrix.mtj.DenseMatrixFactoryMTJ;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * JUnit tests for class CholeskyDecompositionMTJTest
@@ -61,27 +62,13 @@ public class CholeskyDecompositionMTJTest
         DenseMatrix Ahat = R.transpose().times( R );
         assertEquals( A, Ahat );
         
-        try
-        {
-            CholeskyDecompositionMTJ.create( R );
-            fail( "Should only accept symmetric matrices" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> CholeskyDecompositionMTJ.create( R ) );
         
         DenseMatrix An = (DenseMatrix) A.negative();
 
-        try
-        {
-            CholeskyDecompositionMTJ.create( An );
-            fail( "Can only factor symmetric positive definite matrices!" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> CholeskyDecompositionMTJ.create( An ) );
         
     }
 

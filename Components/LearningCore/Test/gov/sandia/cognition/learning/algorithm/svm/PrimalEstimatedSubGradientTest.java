@@ -25,6 +25,7 @@ import gov.sandia.cognition.math.matrix.Vectorizable;
 import java.util.ArrayList;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for class PrimalEstimatedSubGradient.
@@ -180,35 +181,13 @@ public class PrimalEstimatedSubGradientTest
         instance.setSampleSize(sampleSize);
         assertEquals(sampleSize, instance.getSampleSize());
 
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.setSampleSize(0);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setSampleSize(0));
         assertEquals(sampleSize, instance.getSampleSize());
 
 
-        exceptionThrown = false;
-        try
-        {
-            instance.setSampleSize(-1);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setSampleSize(-1));
         assertEquals(sampleSize, instance.getSampleSize());
     }
 
@@ -241,34 +220,12 @@ public class PrimalEstimatedSubGradientTest
         instance.setRegularizationWeight(regularizationWeight);
         assertEquals(regularizationWeight, instance.getRegularizationWeight(), 0.0);
 
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.setRegularizationWeight(0.0);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setRegularizationWeight(0.0));
         assertEquals(regularizationWeight, instance.getRegularizationWeight(), 0.0);
 
-        exceptionThrown = false;
-        try
-        {
-            instance.setRegularizationWeight(-0.1);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setRegularizationWeight(-0.1));
         assertEquals(regularizationWeight, instance.getRegularizationWeight(), 0.0);
     }
 

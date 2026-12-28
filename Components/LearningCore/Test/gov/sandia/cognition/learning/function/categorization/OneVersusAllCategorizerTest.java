@@ -223,19 +223,8 @@ public class OneVersusAllCategorizerTest
         instance.setBinaryCategorizers(binaryCategorizers);
         assertSame(binaryCategorizers, instance.getBinaryCategorizers());
 
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.setBinaryCategorizers(null);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setBinaryCategorizers(null));
         assertSame(binaryCategorizers, instance.getBinaryCategorizers());
     }
 

@@ -27,6 +27,7 @@ import java.util.ArrayList;
 import java.util.IdentityHashMap;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for class SequentialMinimalOptimization.
@@ -350,19 +351,8 @@ instance.setKernelCacheSize(0);
 
         data.add(DefaultInputOutputPair.create(
             (Vector) new Vector2(1.0, 0.0), true));
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.learn(data);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.learn(data));
     }
 
     /**
@@ -419,19 +409,8 @@ instance.setKernelCacheSize(0);
 
         for (double badValue : new double[] {0.0, -1.0, Double.NaN})
         {
-            boolean exceptionThrown = false;
-            try
-            {
-                instance.setMaxPenalty(badValue);
-            }
-            catch (IllegalArgumentException e)
-            {
-                exceptionThrown = true;
-            }
-            finally
-            {
-                assertTrue(exceptionThrown);
-            }
+            assertThrows(IllegalArgumentException.class,
+                () -> instance.setMaxPenalty(badValue));
             assertEquals(maxPenalty, instance.getMaxPenalty(), 0.0);
         }
     }
@@ -464,19 +443,8 @@ instance.setKernelCacheSize(0);
 
         for (double badValue : new double[] {-0.1, Double.NaN})
         {
-            boolean exceptionThrown = false;
-            try
-            {
-                instance.setErrorTolerance(badValue);
-            }
-            catch (IllegalArgumentException e)
-            {
-                exceptionThrown = true;
-            }
-            finally
-            {
-                assertTrue(exceptionThrown);
-            }
+            assertThrows(IllegalArgumentException.class,
+                () -> instance.setErrorTolerance(badValue));
             assertEquals(errorTolerance, instance.getErrorTolerance(), 0.0);
         }
     }
@@ -509,19 +477,8 @@ instance.setKernelCacheSize(0);
 
         for (double badValue : new double[] {-0.1, Double.NaN})
         {
-            boolean exceptionThrown = false;
-            try
-            {
-                instance.setEffectiveZero(badValue);
-            }
-            catch (IllegalArgumentException e)
-            {
-                exceptionThrown = true;
-            }
-            finally
-            {
-                assertTrue(exceptionThrown);
-            }
+            assertThrows(IllegalArgumentException.class,
+                () -> instance.setEffectiveZero(badValue));
             assertEquals(effectiveZero, instance.getEffectiveZero(), 0.0);
         }
     }
@@ -554,19 +511,8 @@ instance.setKernelCacheSize(0);
 
         for (int badValue : new int[] {-1})
         {
-            boolean exceptionThrown = false;
-            try
-            {
-                instance.setKernelCacheSize(badValue);
-            }
-            catch (IllegalArgumentException e)
-            {
-                exceptionThrown = true;
-            }
-            finally
-            {
-                assertTrue(exceptionThrown);
-            }
+            assertThrows(IllegalArgumentException.class,
+                () -> instance.setKernelCacheSize(badValue));
             assertEquals(kernelCacheSize, instance.getKernelCacheSize());
         }
     }

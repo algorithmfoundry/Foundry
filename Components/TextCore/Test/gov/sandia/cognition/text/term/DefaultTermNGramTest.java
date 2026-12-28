@@ -147,33 +147,9 @@ public class DefaultTermNGramTest
         assertSame(foo, instance.getTerm(1));
         assertNull(instance.getTerm(2));
 
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.getTerm(3);
-        }
-        catch (Exception e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(Exception.class, () -> instance.getTerm(3));
 
-        exceptionThrown = false;
-        try
-        {
-            instance.getTerm(-1);
-        }
-        catch (Exception e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(Exception.class, () -> instance.getTerm(-1));
     }
 
     /**

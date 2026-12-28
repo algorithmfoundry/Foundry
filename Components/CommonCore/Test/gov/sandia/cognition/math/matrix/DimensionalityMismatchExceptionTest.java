@@ -54,33 +54,13 @@ public class DimensionalityMismatchExceptionTest
     {
         System.out.println( "Constructors" );
 
-        try
-        {
-            throw new DimensionalityMismatchException();
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertNull( new DimensionalityMismatchException().getMessage() );
+        assertEquals( "Test, test, test",
+            new DimensionalityMismatchException("Test, test, test").getMessage() );
 
-        try
-        {
-            throw new DimensionalityMismatchException("Test, test, test");
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
-
-        try
-        {
-            throw new DimensionalityMismatchException(RANDOM.nextInt(), RANDOM.nextInt());
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
-
+        String message = new DimensionalityMismatchException(3, 4).getMessage();
+        assertTrue( message.contains("3") );
+        assertTrue( message.contains("4") );
     }
 
 

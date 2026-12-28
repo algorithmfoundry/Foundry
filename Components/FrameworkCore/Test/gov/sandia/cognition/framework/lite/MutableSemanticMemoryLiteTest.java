@@ -22,6 +22,7 @@ import junit.framework.*;
 import gov.sandia.cognition.framework.SemanticIdentifier;
 import gov.sandia.cognition.framework.SemanticIdentifierMap;
 import gov.sandia.cognition.framework.SemanticLabel;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -233,18 +234,7 @@ public class MutableSemanticMemoryLiteTest
         instance.assertArgumentIsNode(a);
         instance.assertArgumentIsNode(b);
         
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.assertArgumentIsNode(c);
-        }
-        catch ( IllegalArgumentException iae )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.assertArgumentIsNode(c));
     }
 }

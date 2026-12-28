@@ -268,19 +268,8 @@ public class UnivariateLinearRegressionTest
             {{1.0}, null}};
         for (final double[][] bad : badArguments)
         {
-            boolean exceptionThrown = false;
-            try
-            {
-                UnivariateLinearRegression.learn(bad[0], bad[1]);
-            }
-            catch (IllegalArgumentException e)
-            {
-                exceptionThrown = true;
-            }
-            finally
-            {
-                assertTrue(exceptionThrown);
-            }
+            assertThrows(IllegalArgumentException.class,
+                () -> UnivariateLinearRegression.learn(bad[0], bad[1]));
         }
     }
 

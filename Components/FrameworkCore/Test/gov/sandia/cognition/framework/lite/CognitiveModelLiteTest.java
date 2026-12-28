@@ -161,19 +161,8 @@ public class CognitiveModelLiteTest
         instance.setCognitiveState(state);
         assertTrue(state.isInitialized());
         
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.setCognitiveState(new CognitiveModelLiteState(47));
-        }
-        catch ( IllegalArgumentException iae )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setCognitiveState(new CognitiveModelLiteState(47)));
     }
 
     /**
@@ -191,19 +180,9 @@ public class CognitiveModelLiteTest
         assertEquals(2, state.getNumModuleStates());
         assertNotNull(state.getModuleStatesArray()[1]);
         
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.initializeCognitiveState(new CognitiveModelLiteState(47));
-        }
-        catch ( IllegalArgumentException iae )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.initializeCognitiveState(
+                new CognitiveModelLiteState(47)));
     }
 
     /**

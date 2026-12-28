@@ -27,6 +27,7 @@ import java.io.StringReader;
 import java.util.LinkedList;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for XMLSerializationHandlerTest
@@ -235,19 +236,8 @@ public class XStreamSerializationHandlerTest
                     closed[0] = true;
                 }
             };
-        boolean exceptionThrown = false;
-        try
-        {
-            XStreamSerializationHandler.read(stream);
-        }
-        catch (IOException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows( IOException.class,
+            () -> XStreamSerializationHandler.read(stream) );
         assertTrue(closed[0]);
     }
 
@@ -285,25 +275,11 @@ public class XStreamSerializationHandlerTest
         Vector vhat = (Vector) XStreamSerializationHandler.readFromFile( file.getAbsoluteFile() );
         assertEquals( v, vhat );
 
-        try
-        {
-            XStreamSerializationHandler.writeToFile( (File) null, v);
-            fail( "File cannot be null" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> XStreamSerializationHandler.writeToFile( (File) null, v) );
 
-        try
-        {
-            XStreamSerializationHandler.writeToFile(file, null);
-            fail( "Cannot write null object" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> XStreamSerializationHandler.writeToFile(file, null) );
 
     }
 

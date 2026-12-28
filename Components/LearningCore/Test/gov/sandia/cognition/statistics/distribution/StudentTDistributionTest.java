@@ -19,6 +19,7 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.statistics.SmoothUnivariateDistributionTestHarness;
 import gov.sandia.cognition.math.UnivariateStatisticsUtil;
 import java.util.ArrayList;
+import static org.junit.Assert.assertThrows;
 
 /**
  *
@@ -196,15 +197,7 @@ public class StudentTDistributionTest
         t.setDegreesOfFreedom(d2);
         assertEquals( d2, t.getDegreesOfFreedom() );
 
-        try
-        {
-            t.setDegreesOfFreedom(0.0);
-            fail( "DOFs must be > 0.0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> t.setDegreesOfFreedom(0.0) );
     }
 
     @Override
@@ -262,15 +255,7 @@ public class StudentTDistributionTest
         double precision = RANDOM.nextDouble();
         instance.setPrecision(precision);
         assertEquals( precision, instance.getPrecision() );
-        try
-        {
-            instance.setPrecision(0.0);
-            fail( "Precision must be > 0.0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setPrecision(0.0) );
     }
 
     /**

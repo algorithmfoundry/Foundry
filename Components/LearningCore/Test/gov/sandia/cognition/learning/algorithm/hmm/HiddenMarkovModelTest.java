@@ -317,25 +317,11 @@ public class HiddenMarkovModelTest
         assertEquals( p2, p2clone.scale(1.0/p2clone.norm1() ) );
 
         p.setElement(0, -1.0);
-        try
-        {
-            instance.setInitialProbability(p);
-            fail( "initial probability must be >= 0.0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> instance.setInitialProbability(p) );
 
-        try
-        {
-            instance.setInitialProbability(null);
-            fail( "Cannot be null" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> instance.setInitialProbability(null) );
 
     }
 
@@ -373,25 +359,11 @@ public class HiddenMarkovModelTest
         }
 
         A2.setElement(0, 0, -1.0);
-        try
-        {
-            instance.setTransitionProbability(A2);
-            fail( "Transition Probabilities must be >= 0.0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> instance.setTransitionProbability(A2) );
 
-        try
-        {
-            instance.setTransitionProbability(null);
-            fail( "Cannot be null" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> instance.setTransitionProbability(null) );
 
     }
 
@@ -501,15 +473,7 @@ public class HiddenMarkovModelTest
             sf.add( f );
         }
         hmm3.setEmissionFunctions(sf);
-        try
-        {
-            String sm = hmm3.getMean();
-            fail( "Mean not implemented for Strings" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> hmm3.getMean() );
 
     }
      */

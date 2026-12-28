@@ -59,19 +59,8 @@ public class WeightedAveragingEnsembleTest
         WeightedAveragingEnsemble<Double, Evaluator<Double, Double>> instance =
             new WeightedAveragingEnsemble<Double, Evaluator<Double, Double>>();
         
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.add(new LinearFunction(), -0.1);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.add(new LinearFunction(), -0.1));
         assertEquals(0, instance.getMembers().size());
     }
 

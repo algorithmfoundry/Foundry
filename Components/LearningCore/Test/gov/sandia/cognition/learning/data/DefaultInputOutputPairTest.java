@@ -20,6 +20,7 @@ import java.util.Random;
 import junit.framework.Test;
 import junit.framework.TestCase;
 import junit.framework.TestSuite;
+import static org.junit.Assert.assertThrows;
 
 /**
  *
@@ -165,15 +166,9 @@ public class DefaultInputOutputPairTest extends TestCase
             assertSame( result.get(n).getOutput(), outputs.get(n) );
         }
 
-        try
-        {
-            DefaultInputOutputPair.mergeCollections( inputs, new LinkedList<Integer>() );
-            fail( "Collections must be same size!" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows(Exception.class,
+            () -> DefaultInputOutputPair.mergeCollections( inputs,
+                new LinkedList<Integer>() ));
 
     }
 

@@ -82,15 +82,7 @@ public class DenseMemoryGraphTest
         {
             assertEquals(i, graph.getNodeId(graph.getNode(i)));
         }
-        try
-        {
-            nodes.add(-1);
-            assertTrue(false);
-        }
-        catch (UnsupportedOperationException uoe)
-        {
-            // The correct path
-        }
+        assertThrows(UnsupportedOperationException.class, () -> nodes.add(-1));
 
         for (int i = 0; i < graph.getNumEdges(); ++i)
         {

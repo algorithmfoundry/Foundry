@@ -24,6 +24,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  *
@@ -107,16 +108,8 @@ public class KMeansClustererWithRemovalTest
         assertFalse(removalThreshold == instance.getRemovalThreshold());
         assertEquals(change, instance.getRemovalThreshold());
         
-        try
-        {
-            instance.setRemovalThreshold( 1.0 );
-            fail( "removalThreshold must be < 1.0" );
-
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows(Exception.class,
+            () -> instance.setRemovalThreshold( 1.0 ));
 
     }
 

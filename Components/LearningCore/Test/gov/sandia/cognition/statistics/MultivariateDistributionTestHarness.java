@@ -16,7 +16,6 @@ package gov.sandia.cognition.statistics;
 
 import gov.sandia.cognition.math.Ring;
 import gov.sandia.cognition.math.RingAccumulator;
-import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -122,28 +121,19 @@ public abstract class MultivariateDistributionTestHarness<RingType extends Ring<
     {
         System.out.println("getMean");
         Distribution<RingType> instance = this.createInstance();
-        try
+        if (instance instanceof DistributionWithMean)
         {
-            Method getMean = instance.getClass().getDeclaredMethod("getName");
-
             RingAccumulator<RingType> f =
                 new RingAccumulator<RingType>( instance.sample(RANDOM, NUM_SAMPLES) );
-            System.out.println( "Instance: " + instance );
             RingType sampleMean = f.getMean();
             @SuppressWarnings("unchecked")
-            RingType statedMean = (RingType) getMean.invoke(instance);
-            System.out.println( "Sample Mean: " + sampleMean );
-            System.out.println( "Stated Mean: " + statedMean );
+            RingType statedMean =
+                ((DistributionWithMean<RingType>) instance).getMean();
             if( !sampleMean.equals( statedMean, TOLERANCE ) )
             {
-                assertEquals( sampleMean, statedMean );
+                assertEquals( statedMean, sampleMean );
             }
         }
-        catch (Exception ex)
-        {
-            System.out.println( "No getMean() method" );
-        }
-
     }
 
     /**

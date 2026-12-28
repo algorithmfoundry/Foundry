@@ -151,49 +151,14 @@ public class NGramFilterTest
         instance.setSize(size);
         assertEquals(size, instance.getSize());
 
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.setSize(1);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class, () -> instance.setSize(1));
         assertEquals(size, instance.getSize());
 
-        exceptionThrown = false;
-        try
-        {
-            instance.setSize(0);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class, () -> instance.setSize(0));
         assertEquals(size, instance.getSize());
 
-        exceptionThrown = false;
-        try
-        {
-            instance.setSize(-1);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setSize(-1));
         assertEquals(size, instance.getSize());
     }
 

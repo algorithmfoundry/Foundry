@@ -24,6 +24,7 @@ import gov.sandia.cognition.statistics.distribution.UnivariateGaussian;
 import java.util.ArrayList;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Tests of InverseTransformSampling
@@ -174,25 +175,11 @@ public class InverseTransformSamplingTest
         System.out.println("inverse");
         CumulativeDistributionFunction<Double> cdf =
             new StudentTDistribution.CDF( 10.0 );
-        try
-        {
-            InverseTransformSampling.inverse(cdf,-0.1);
-            fail( "p must be [0,1]" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> InverseTransformSampling.inverse(cdf,-0.1) );
 
-        try
-        {
-            InverseTransformSampling.inverse(cdf,1.0+1e-10);
-            fail( "p must be [0,1]" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> InverseTransformSampling.inverse(cdf,1.0+1e-10) );
     }
 
     /**

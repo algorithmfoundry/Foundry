@@ -17,6 +17,7 @@ package gov.sandia.cognition.statistics;
 import gov.sandia.cognition.math.Ring;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Tests MultivariateClosedFormDistribution
@@ -105,15 +106,7 @@ public abstract class MultivariateClosedFormDistributionTestHarness<RingType ext
         assertNotSame( x1, x4 );
         assertEquals( x1, x4 );
 
-        try
-        {
-            f.convertFromVector( null );
-            fail( "Cannot convert from null Vector" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> f.convertFromVector( null ) );
 
         final double r = 1.0;
         try

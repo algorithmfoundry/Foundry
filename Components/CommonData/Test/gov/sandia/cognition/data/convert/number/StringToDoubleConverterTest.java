@@ -54,19 +54,7 @@ public class StringToDoubleConverterTest
         assertEquals(-7.4, instance.evaluate("-7.4"), 0.0);
         assertEquals(0.0, instance.evaluate("0"), 0.0);
         
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.evaluate("a");
-        }
-        catch (NumberFormatException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(NumberFormatException.class, () -> instance.evaluate("a"));
     }
 
     /**

@@ -28,6 +28,7 @@ import java.util.Collections;
 import java.util.LinkedList;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  *
@@ -487,15 +488,8 @@ public class PolynomialFunctionTest extends TestCase
         
         System.out.println( "fhat: " + fhat );
         
-        try
-        {
-            PolynomialFunction.Linear.fit( p0, p0 );
-            fail( "Points are collinear and should have thrown exception" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> PolynomialFunction.Linear.fit( p0, p0 ) );
         
     }
 
@@ -596,15 +590,7 @@ public class PolynomialFunctionTest extends TestCase
         Double[] p = f1.stationaryPoints();
         assertEquals( 0, p.length );
         
-        try
-        {
-            f1.roots();
-            fail( "Cubic roots should not be implemented!" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> f1.roots() );
         
     }
     

@@ -18,6 +18,7 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.mtj.Vector1;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for class MutableDouble.
@@ -290,19 +291,8 @@ public class MutableDoubleTest
         instance.convertFromVector(vector);
         assertEquals(value, instance.getValue(), 0.0);
 
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.convertFromVector(new Vector2());
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.convertFromVector(new Vector2()));
 
     }
 

@@ -26,6 +26,7 @@ import gov.sandia.cognition.statistics.ClosedFormDistribution;
 import java.util.ArrayList;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for GaussianProcessRegressionTest.
@@ -165,15 +166,7 @@ public class GaussianProcessRegressionTest
         assertEquals( outputVariance, instance.getOutputVariance() );
         instance.setOutputVariance(0.0);
         assertEquals( 0.0, instance.getOutputVariance() );
-        try
-        {
-            instance.setOutputVariance(-1.0);
-            fail( "outputVariance must be >= 0.0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setOutputVariance(-1.0) );
 
     }
 

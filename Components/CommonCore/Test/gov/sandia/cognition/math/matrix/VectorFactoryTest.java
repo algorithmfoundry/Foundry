@@ -18,6 +18,7 @@ import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for VectorFactoryTest.
@@ -125,51 +126,16 @@ public class VectorFactoryTest
         for (int badIndex : badIndices)
         {
             map.put(badIndex, 1.0);
-            boolean exceptionThrown = false;
-            try
-            {
-                instance.copyMap(d, map);
-            }
-            catch (Exception e)
-            {
-                exceptionThrown = true;
-            }
-            finally
-            {
-                assertTrue(exceptionThrown);
-            }
+            assertThrows(Exception.class, () -> instance.copyMap(d, map));
             map.remove(badIndex);
         }
         
         // Negative dimensionalities not allowed.
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.copyMap(-1, new LinkedHashMap<Integer, Double>());
-        }
-        catch (Exception e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(Exception.class,
+            () -> instance.copyMap(-1, new LinkedHashMap<Integer, Double>()));
         
         // Empty maps not allowed.
-        exceptionThrown = false;
-        try
-        {
-            instance.copyMap(d, null);
-        }
-        catch (Exception e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(Exception.class, () -> instance.copyMap(d, null));
     }
 
 }

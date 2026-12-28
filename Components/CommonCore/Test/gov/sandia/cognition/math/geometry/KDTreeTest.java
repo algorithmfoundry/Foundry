@@ -33,6 +33,7 @@ import java.util.List;
 import junit.framework.TestCase;
 import java.util.Random;
 import java.util.Set;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for KDTreeTest.
@@ -577,15 +578,7 @@ public class KDTreeTest
         KDTree<?, ?, ?> tree = this.createInstance();
         Iterator<?> iterator = tree.iterator();
         assertTrue(iterator.hasNext());
-        try
-        {
-            iterator.remove();
-            fail("Remove isn't implemented");
-        }
-        catch (Exception e)
-        {
-            System.out.println("Good: " + e);
-        }
+        assertThrows(Exception.class, () -> iterator.remove());
 
     }
 

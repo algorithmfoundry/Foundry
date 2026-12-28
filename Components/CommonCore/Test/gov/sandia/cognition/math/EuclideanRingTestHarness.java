@@ -8,6 +8,8 @@
 
 package gov.sandia.cognition.math;
 
+import static org.junit.Assert.assertThrows;
+
 /**
  * Test harness for interface {@link Field}.
  *
@@ -57,19 +59,7 @@ public abstract class EuclideanRingTestHarness<RingType extends EuclideanRing<Ri
 
         assertTrue(r1.equals(r1clone.times(r2), TOLERANCE));
 
-        boolean exceptionThrown = false;
-        try
-        {
-            r1.times(null);
-        }
-        catch (NullPointerException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(NullPointerException.class, () -> r1.times(null));
 
     }
 
@@ -94,19 +84,7 @@ public abstract class EuclideanRingTestHarness<RingType extends EuclideanRing<Ri
 
         assertTrue(r1.equals(r1clone.divide(r2), TOLERANCE));
 
-        boolean exceptionThrown = false;
-        try
-        {
-            r1.divide(null);
-        }
-        catch (NullPointerException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(NullPointerException.class, () -> r1.divide(null));
 
     }
 

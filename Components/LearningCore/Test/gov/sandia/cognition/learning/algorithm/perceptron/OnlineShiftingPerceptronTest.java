@@ -94,19 +94,8 @@ public class OnlineShiftingPerceptronTest
         double[] badValues = {0.0, -0.01, -1.0, -2.3, -10.0, -random.nextDouble() };
         for (double badValue : badValues)
         {
-            boolean exceptionThrown = false;
-            try
-            {
-                instance.setLambda(badValue);
-            }
-            catch (IllegalArgumentException e)
-            {
-                exceptionThrown = true;
-            }
-            finally
-            {
-                assertTrue(exceptionThrown);
-            }
+            assertThrows(IllegalArgumentException.class,
+                () -> instance.setLambda(badValue));
             assertEquals(lambda, instance.getLambda(), 0.0);
         }
     }

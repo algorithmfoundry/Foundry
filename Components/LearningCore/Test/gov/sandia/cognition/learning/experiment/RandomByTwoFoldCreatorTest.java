@@ -19,6 +19,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for class RandomByTwoFoldCreator.
@@ -209,34 +210,12 @@ public class RandomByTwoFoldCreatorTest
         instance.setNumSplits(numSplits);
         assertEquals(numSplits, instance.getNumSplits());
         
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.setNumSplits(0);
-        }
-        catch ( IllegalArgumentException e )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setNumSplits(0));
         assertEquals(numSplits, instance.getNumSplits());
 
-        exceptionThrown = false;
-        try
-        {
-            instance.setNumSplits(-1);
-        }
-        catch ( IllegalArgumentException e )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setNumSplits(-1));
         assertEquals(numSplits, instance.getNumSplits());
     }
 

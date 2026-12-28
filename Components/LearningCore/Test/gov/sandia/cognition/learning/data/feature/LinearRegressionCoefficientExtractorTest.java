@@ -19,6 +19,7 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  *
@@ -79,15 +80,7 @@ public class LinearRegressionCoefficientExtractorTest extends TestCase
         instance.setMaxBufferSize( s2 );
         assertEquals( s2, instance.getMaxBufferSize() );
 
-        try
-        {
-            instance.setMaxBufferSize( 1 );
-            fail( "Should have thrown exception" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setMaxBufferSize( 1 ) );
         instance.setMaxBufferSize( 2 );
     }
 

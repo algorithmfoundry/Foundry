@@ -21,6 +21,7 @@ import gov.sandia.cognition.statistics.ClosedFormIntegerDistributionTestHarness;
 import gov.sandia.cognition.util.DefaultWeightedValue;
 import gov.sandia.cognition.util.WeightedValue;
 import java.util.ArrayList;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for PoissonDistributionTest.
@@ -148,15 +149,7 @@ public class PoissonDistributionTest
         instance.setRate(v);
         assertEquals( v, instance.getRate() );
 
-        try
-        {
-            instance.setRate(0.0);
-            fail( "Rate must be > 0.0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setRate(0.0) );
 
     }
 

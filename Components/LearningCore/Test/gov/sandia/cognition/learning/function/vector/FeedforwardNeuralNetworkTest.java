@@ -26,6 +26,7 @@ import gov.sandia.cognition.statistics.method.StudentTConfidence;
 import java.util.LinkedList;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for FeedforwardNeuralNetworkTest
@@ -99,16 +100,8 @@ public class FeedforwardNeuralNetworkTest
             squashingFunctions.add( new AtanFunction() );
         }
 
-        try
-        {
-            FeedforwardNeuralNetwork f =
-                new FeedforwardNeuralNetwork(nodes, squashingFunctions);
-            fail("Number of layers must equal layerActivationFunction + 1");
-        }
-        catch (Exception e)
-        {
-            System.out.println("Good: " + e);
-        }
+        assertThrows(Exception.class,
+            () -> new FeedforwardNeuralNetwork(nodes, squashingFunctions));
 
         squashingFunctions.remove(numLayers - 1);
         FeedforwardNeuralNetwork f =

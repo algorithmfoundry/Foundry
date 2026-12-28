@@ -18,6 +18,7 @@ import gov.sandia.cognition.collection.ScalarMap;
 import gov.sandia.cognition.collection.CollectionUtil;
 import java.util.Iterator;
 import java.util.Set;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Tests for class InfiniteVectorTestHarness.
@@ -310,19 +311,8 @@ System.out.println(v1clone);
         }
         
         
-        boolean exceptionThrown = false;
-        try
-        {
-            this.createRandom().forEachEntry(null);
-        }
-        catch (Exception e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(Exception.class,
+            () -> this.createRandom().forEachEntry(null));
     }
     
     public void testForEachNonZero()
@@ -372,19 +362,8 @@ System.out.println(v1clone);
         }
         
         
-        boolean exceptionThrown = false;
-        try
-        {
-            this.createRandom().forEachNonZero(null);
-        }
-        catch (Exception e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(Exception.class,
+            () -> this.createRandom().forEachNonZero(null));
     }
 
 

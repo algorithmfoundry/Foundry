@@ -184,19 +184,8 @@ public class BallseptronTest
         double[] badValues = {0.0, -0.1, -1.0};
         for (double badValue : badValues)
         {
-            boolean exceptionThrown = false;
-            try
-            {
-                instance.setRadius(badValue);
-            }
-            catch (IllegalArgumentException e)
-            {
-                exceptionThrown = true;
-            }
-            finally
-            {
-                assertTrue(exceptionThrown);
-            }
+            assertThrows(IllegalArgumentException.class,
+                () -> instance.setRadius(badValue));
             assertEquals(radius, instance.getRadius(), 0.0);
         }
     }

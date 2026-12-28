@@ -18,6 +18,7 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.statistics.distribution.DirichletDistribution;
 import gov.sandia.cognition.statistics.distribution.MultinomialDistribution;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for MultinomialBayesianEstimatorTest.
@@ -86,15 +87,7 @@ public class MultinomialBayesianEstimatorTest
         instance.setNumTrials(nt2);
         assertEquals( nt2, instance.getNumTrials() );
 
-        try
-        {
-            instance.setNumTrials(0);
-            fail( "numTrials must be > 0");
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setNumTrials(0) );
     }
 
     final int NUM_CLASSES = 3;

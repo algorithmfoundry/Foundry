@@ -26,6 +26,7 @@ import gov.sandia.cognition.util.WeightedValue;
 import java.util.ArrayList;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for class IVotingCategorizerLearner.
@@ -227,34 +228,12 @@ public class IVotingCategorizerLearnerTest
         assertEquals(percentToSample, instance.getPercentToSample(), 0.0);
 
         // Values <= 0.0 are not allowed.
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.setPercentToSample(0.0);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setPercentToSample(0.0));
         assertEquals(percentToSample, instance.getPercentToSample(), 0.0);
 
-        exceptionThrown = false;
-        try
-        {
-            instance.setPercentToSample(-0.1);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setPercentToSample(-0.1));
         assertEquals(percentToSample, instance.getPercentToSample(), 0.0);
     }
 
@@ -297,35 +276,13 @@ public class IVotingCategorizerLearnerTest
         assertEquals(proportionIncorrectInSample, instance.getProportionIncorrectInSample(), 0.0);
 
         // Values < 0.0 are not allowed.
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.setProportionIncorrectInSample(-0.1);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setProportionIncorrectInSample(-0.1));
         assertEquals(proportionIncorrectInSample, instance.getProportionIncorrectInSample(), 0.0);
 
         // Values > 1.0 are not allowed.
-        exceptionThrown = false;
-        try
-        {
-            instance.setProportionIncorrectInSample(1.1);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setProportionIncorrectInSample(1.1));
         assertEquals(proportionIncorrectInSample, instance.getProportionIncorrectInSample(), 0.0);
 
     }

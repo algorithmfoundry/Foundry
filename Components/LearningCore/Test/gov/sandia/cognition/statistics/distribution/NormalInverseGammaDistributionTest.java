@@ -21,6 +21,7 @@ import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.statistics.MultivariateClosedFormComputableDistributionTestHarness;
 import gov.sandia.cognition.util.Pair;
 import java.util.ArrayList;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for NormalInverseGammaDistributionTest.
@@ -157,15 +158,7 @@ public class NormalInverseGammaDistributionTest
         NormalInverseGammaDistribution instance = this.createInstance();
         instance.setPrecision(precision);
         assertEquals( precision, instance.getPrecision() );
-        try
-        {
-            instance.setPrecision(0.0);
-            fail( "Precision must be > 0.0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setPrecision(0.0) );
     }
 
     /**
@@ -190,15 +183,7 @@ public class NormalInverseGammaDistributionTest
         NormalInverseGammaDistribution instance = this.createInstance();
         instance.setShape(shape);
         assertEquals( shape, instance.getShape() );
-        try
-        {
-            instance.setShape(0.0);
-            fail( "Shape must be > 0.0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setShape(0.0) );
     }
 
     /**
@@ -223,15 +208,7 @@ public class NormalInverseGammaDistributionTest
         NormalInverseGammaDistribution instance = this.createInstance();
         instance.setScale(scale);
         assertEquals( scale, instance.getScale() );
-        try
-        {
-            instance.setScale(0.0);
-            fail( "Scale must be > 0.0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setScale(0.0) );
     }
 
     @Override
@@ -254,15 +231,7 @@ public class NormalInverseGammaDistributionTest
         }
 
         Vector bad = VectorFactory.getDefault().createVector(3);
-        try
-        {
-            pdf.evaluate(bad);
-            fail( "Wrong dimensionality!" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> pdf.evaluate(bad) );
 
     }
 

@@ -325,19 +325,8 @@ public class FactorizationMachineStochasticGradientTest
         double[] badValues = {0.0, -0.1, -2.2, Double.NaN };
         for (double badValue : badValues)
         {
-            boolean exceptionThrown = false;
-            try
-            {
-                instance.setLearningRate(badValue);
-            }
-            catch (IllegalArgumentException e)
-            {
-                exceptionThrown = true;
-            }
-            finally
-            {
-                assertTrue(exceptionThrown);
-            }
+            assertThrows(IllegalArgumentException.class,
+                () -> instance.setLearningRate(badValue));
             assertEquals(learningRate, instance.getLearningRate(), 0.0);
         }
     }

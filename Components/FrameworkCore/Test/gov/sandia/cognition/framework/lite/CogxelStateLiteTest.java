@@ -100,33 +100,12 @@ public class CogxelStateLiteTest
         assertSame(newCogxelA, instance.getCogxel(idA));
         assertEquals(47.0, instance.getCogxel(idA).getActivation());
         
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.addCogxel(null);
-        }
-        catch ( IllegalArgumentException e )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.addCogxel(null));
         
-        exceptionThrown = false;
-        try
-        {
-            instance.addCogxel(new DefaultCogxel((SemanticIdentifier) null));
-        }
-        catch ( IllegalArgumentException e )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.addCogxel(new DefaultCogxel((
+                SemanticIdentifier) null)));
     }
 
     /**
@@ -193,19 +172,9 @@ public class CogxelStateLiteTest
         Cogxel outA2 = instance.getOrCreateCogxel(a, DefaultCogxelFactory.INSTANCE);
         assertSame(outA1, outA2);
         
-        boolean exceptionThrown = false;
-        try
-        {
-            Cogxel badCogxel = instance.getOrCreateCogxel(null, DefaultCogxelFactory.INSTANCE);
-        }
-        catch ( IllegalArgumentException e )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.getOrCreateCogxel(null,
+                DefaultCogxelFactory.INSTANCE));
     }
 
     /**
@@ -233,33 +202,11 @@ public class CogxelStateLiteTest
         SemanticIdentifier b = map.addLabel(new DefaultSemanticLabel("b"));
         assertFalse(instance.removeCogxel(b));
         
-        boolean exceptionThrown = false;
-        try
-        {
-            boolean bad = instance.removeCogxel((SemanticIdentifier) null);
-        }
-        catch ( IllegalArgumentException e )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.removeCogxel((SemanticIdentifier) null));
         
-        exceptionThrown = false;
-        try
-        {
-            boolean bad = instance.removeCogxel((Cogxel) null);
-        }
-        catch ( IllegalArgumentException e )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.removeCogxel((Cogxel) null));
     }
 
     /**

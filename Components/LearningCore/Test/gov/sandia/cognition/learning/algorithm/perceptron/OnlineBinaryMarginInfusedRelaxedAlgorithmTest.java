@@ -148,19 +148,8 @@ public class OnlineBinaryMarginInfusedRelaxedAlgorithmTest
         double[] badValues = {-0.1, -1.0, -2.0};
         for (double badValue : badValues)
         {
-            boolean exceptionThrown = false;
-            try
-            {
-                instance.setMinMargin(badValue);
-            }
-            catch (IllegalArgumentException e)
-            {
-                exceptionThrown = true;
-            }
-            finally
-            {
-                assertTrue(exceptionThrown);
-            }
+            assertThrows(IllegalArgumentException.class,
+                () -> instance.setMinMargin(badValue));
             assertEquals(minMargin, instance.getMinMargin(), 0.0);
         }
     }

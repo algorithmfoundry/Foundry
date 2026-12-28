@@ -21,6 +21,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import junit.framework.TestCase;
 import java.util.Random;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for AdaptiveRejectionSamplingTest.
@@ -263,15 +264,7 @@ public class AdaptiveRejectionSamplingTest
         double x = RANDOM.nextDouble();
         assertEquals( ue.evaluate(x), Math.exp(ue.logEvaluate(x) ));
         assertSame( ue, ue.getProbabilityFunction() );
-        try
-        {
-            ue.getMean();
-            fail( "Can't get mean" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> ue.getMean() );
     }
 
     /**

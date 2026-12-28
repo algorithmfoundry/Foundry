@@ -19,6 +19,7 @@ import gov.sandia.cognition.statistics.distribution.BetaDistribution;
 import gov.sandia.cognition.statistics.distribution.BinomialDistribution;
 import java.util.Arrays;
 import java.util.List;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for BinomialBayesianEstimatorTest.
@@ -119,15 +120,7 @@ public class BinomialBayesianEstimatorTest
         instance.setN(n);
         assertEquals( n, instance.getN() );
 
-        try
-        {
-            instance.setN(0);
-            fail( "N must be > 0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setN(0) );
 
     }
 

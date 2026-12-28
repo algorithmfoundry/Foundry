@@ -20,6 +20,7 @@ import gov.sandia.cognition.math.matrix.VectorUtil;
 import java.util.Arrays;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 
 /**
@@ -126,15 +127,8 @@ public class MathUtilTest
 
         assertEquals( 1, MathUtil.binomialCoefficient( 1, 0 ) );
 
-        try
-        {
-            MathUtil.binomialCoefficient( 4, 5 );
-            fail( "k must be <= N" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows(Exception.class,
+            () -> MathUtil.binomialCoefficient( 4, 5 ));
 
     }
 
@@ -169,15 +163,7 @@ public class MathUtilTest
         assertEquals( 0.000000, MathUtil.logGammaFunction( 1.0 ), TOLERANCE );
         assertEquals( 12.801827, MathUtil.logGammaFunction( 10.0 ), TOLERANCE );
 
-        try
-        {
-            MathUtil.logGammaFunction( 0.0 );
-            fail( "x > 0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows(Exception.class, () -> MathUtil.logGammaFunction( 0.0 ));
 
     }
 
@@ -239,25 +225,13 @@ public class MathUtilTest
         assertEquals( 0.886719, MathUtil.regularizedIncompleteBetaFunction( 4.0, 8.0, 0.50 ), TOLERANCE );
         assertEquals( 0.999999, MathUtil.regularizedIncompleteBetaFunction( 4.0, 8.0, 0.90 ), TOLERANCE );
 
-        try
-        {
-            MathUtil.regularizedIncompleteBetaFunction( RANDOM.nextDouble(), RANDOM.nextDouble(), -1.0 );
-            fail( "x must be >= 0.0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows(Exception.class,
+            () -> MathUtil.regularizedIncompleteBetaFunction(
+                RANDOM.nextDouble(), RANDOM.nextDouble(), -1.0 ));
 
-        try
-        {
-            MathUtil.regularizedIncompleteBetaFunction( RANDOM.nextDouble(), RANDOM.nextDouble(), 1.01 );
-            fail( "x must be <= 1.0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows(Exception.class,
+            () -> MathUtil.regularizedIncompleteBetaFunction(
+                RANDOM.nextDouble(), RANDOM.nextDouble(), 1.01 ));
 
     }
 
@@ -730,27 +704,13 @@ public class MathUtilTest
      */
     public void testIncompleteGammaNotConverged()
     {
-        try
-        {
-            MathUtil.incompleteGammaContinuedFraction(2.5, -3.0);
-            fail("Should have thrown an exception.");
-        }
-        catch (OperationNotConvergedException e)
-        {
-            // Expected.
-        }
+        assertThrows(OperationNotConvergedException.class,
+            () -> MathUtil.incompleteGammaContinuedFraction(2.5, -3.0));
 
         // This is far larger than the values that lowerIncompleteGammaFunction
         // uses the series for.
-        try
-        {
-            MathUtil.incompleteGammaSeriesExpansion(1.0e13, 1.0e13);
-            fail("Should have thrown an exception.");
-        }
-        catch (OperationNotConvergedException e)
-        {
-            // Expected.
-        }
+        assertThrows(OperationNotConvergedException.class,
+            () -> MathUtil.incompleteGammaSeriesExpansion(1.0e13, 1.0e13));
     }
 
 }

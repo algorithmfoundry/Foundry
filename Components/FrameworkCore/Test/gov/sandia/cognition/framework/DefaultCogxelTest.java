@@ -16,6 +16,7 @@
 package gov.sandia.cognition.framework;
 
 import junit.framework.*;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -90,19 +91,8 @@ public class DefaultCogxelTest
         }
         
         // Test creating a cogxel with a bad identifier using two arguments.
-        exceptionThrown = false;
-        try
-        {
-            DefaultCogxel bad = new DefaultCogxel(null, 1.0);
-        }
-        catch (IllegalArgumentException npe)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> new DefaultCogxel(null, 1.0));
     }
 
 }

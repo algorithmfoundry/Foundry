@@ -403,34 +403,12 @@ public class ParallelLatentDirichletAllocationVectorGibbsSamplerTest
         assertEquals(topicCount, instance.getTopicCount());
 
 
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.setTopicCount(0);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setTopicCount(0));
         assertEquals(topicCount, instance.getTopicCount());
 
-        exceptionThrown = false;
-        try
-        {
-            instance.setTopicCount(-1);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setTopicCount(-1));
         assertEquals(topicCount, instance.getTopicCount());
     }
 
@@ -458,34 +436,12 @@ public class ParallelLatentDirichletAllocationVectorGibbsSamplerTest
         instance.setAlpha(alpha);
         assertEquals(alpha, instance.getAlpha(), 0.0);
 
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.setAlpha(0.0);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setAlpha(0.0));
         assertEquals(alpha, instance.getAlpha(), 0.0);
 
-        exceptionThrown = false;
-        try
-        {
-            instance.setAlpha(-0.1);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setAlpha(-0.1));
         assertEquals(alpha, instance.getAlpha(), 0.0);
     }
 
@@ -513,34 +469,12 @@ public class ParallelLatentDirichletAllocationVectorGibbsSamplerTest
         instance.setBeta(beta);
         assertEquals(beta, instance.getBeta(), 0.0);
         
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.setBeta(0.0);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setBeta(0.0));
         assertEquals(beta, instance.getBeta(), 0.0);
 
-        exceptionThrown = false;
-        try
-        {
-            instance.setBeta(-0.1);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setBeta(-0.1));
         assertEquals(beta, instance.getBeta(), 0.0);
     }
 
@@ -573,19 +507,8 @@ public class ParallelLatentDirichletAllocationVectorGibbsSamplerTest
         assertEquals(burnInIterations, instance.getBurnInIterations());
 
 
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.setBurnInIterations(-1);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setBurnInIterations(-1));
         assertEquals(burnInIterations, instance.getBurnInIterations());
     }
 
@@ -617,34 +540,12 @@ public class ParallelLatentDirichletAllocationVectorGibbsSamplerTest
         instance.setIterationsPerSample(iterationsPerSample);
         assertEquals(iterationsPerSample, instance.getIterationsPerSample());
 
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.setIterationsPerSample(0);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setIterationsPerSample(0));
         assertEquals(iterationsPerSample, instance.getIterationsPerSample());
 
-        exceptionThrown = false;
-        try
-        {
-            instance.setIterationsPerSample(-1);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setIterationsPerSample(-1));
         assertEquals(iterationsPerSample, instance.getIterationsPerSample());
     }
 

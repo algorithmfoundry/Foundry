@@ -19,6 +19,7 @@ import gov.sandia.cognition.collection.IntegerSpan;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.statistics.ClosedFormIntegerDistributionTestHarness;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for NegativeBinomialDistributionTest.
@@ -68,25 +69,9 @@ public class NegativeBinomialDistributionTest
         instance.setP(p);
         assertEquals( p, instance.getP() );
 
-        try
-        {
-            instance.setP(-1.0);
-            fail( "P must be [0,1]" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setP(-1.0) );
 
-        try
-        {
-            instance.setP(2.0);
-            fail( "P must be [0,1]" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setP(2.0) );
 
     }
 
@@ -110,15 +95,7 @@ public class NegativeBinomialDistributionTest
         double r = RANDOM.nextDouble() * 10.0 + 10.0;
         instance.setR(r);
         assertEquals( r, instance.getR() );
-        try
-        {
-            instance.setR(0);
-            fail( "R must be > 0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setR(0) );
     }
 
     @Override
@@ -259,15 +236,8 @@ public class NegativeBinomialDistributionTest
         Vector p2 = instance.convertToVector();
         assertEquals( parameters, p2 );
 
-        try
-        {
-            instance.convertFromVector(null);
-            System.out.println( "Cannot have null parameters" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.convertFromVector(null));
 
         try
         {

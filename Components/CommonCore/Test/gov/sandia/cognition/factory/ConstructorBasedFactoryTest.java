@@ -20,6 +20,7 @@ import gov.sandia.cognition.math.matrix.mtj.Vector3;
 import java.lang.reflect.Constructor;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  *
@@ -111,19 +112,8 @@ public class ConstructorBasedFactoryTest extends TestCase
         instance.setConstructor(constructor);
         assertSame(constructor, instance.getConstructor());
         
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.setConstructor(null);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setConstructor(null));
     }
 
     /**
@@ -176,15 +166,7 @@ public class ConstructorBasedFactoryTest extends TestCase
         Constructor<Barfer> constructor = Barfer.class.getConstructor();
         ConstructorBasedFactory<Barfer> instance =
             new ConstructorBasedFactory<ConstructorBasedFactoryTest.Barfer>( constructor );
-        try
-        {
-            instance.create();
-            fail( "Should have barfed" );
-        }
-        catch (RuntimeException e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows(RuntimeException.class, () -> instance.create());
 
     }
 

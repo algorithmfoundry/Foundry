@@ -19,6 +19,7 @@ import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.statistics.MultivariateClosedFormComputableDistributionTestHarness;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for InverseWishartDistributionTest.
@@ -140,15 +141,9 @@ public class InverseWishartDistributionTest
         instance.setDegreesOfFreedom(dof);
         assertEquals( dof, instance.getDegreesOfFreedom() );
 
-        try
-        {
-            instance.setDegreesOfFreedom(instance.getInputDimensionality()-1);
-            fail( "DOF must be > dim-1" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> instance.setDegreesOfFreedom(
+                instance.getInputDimensionality()-1) );
     }
 
     @Override
@@ -197,15 +192,7 @@ public class InverseWishartDistributionTest
         assertNotSame( x1, x4 );
         assertEquals( x1, x4 );
 
-        try
-        {
-            f.convertFromVector( null );
-            fail( "Cannot convert from null Vector" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> f.convertFromVector( null ) );
 
         final double r = 1.0;
         try

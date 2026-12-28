@@ -18,6 +18,7 @@ package gov.sandia.cognition.io;
 import java.io.InputStream;
 import java.io.OutputStream;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * JUnit tests for class ProcessLauncherTest
@@ -74,15 +75,7 @@ public class ProcessLauncherTest
         System.out.println( "run" );
         ProcessLauncher instance = this.createInstance();
         instance.setActualCommand( command );
-        try
-        {
-            instance.run();
-            fail( "Should have thrown \"NotFound\" Exception!" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.run() );
 
 
     }
