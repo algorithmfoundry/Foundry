@@ -13,6 +13,7 @@
 package gov.sandia.cognition.learning.algorithm.perceptron.kernel;
 
 import gov.sandia.cognition.learning.algorithm.SupervisedIncrementalLearner;
+import gov.sandia.cognition.learning.data.DatasetUtil;
 import gov.sandia.cognition.learning.function.kernel.Kernel;
 import java.util.Random;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
@@ -26,6 +27,9 @@ import gov.sandia.cognition.math.RingAccumulator;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
+import gov.sandia.cognition.statistics.Distribution;
+import gov.sandia.cognition.statistics.distribution.IndependentVectorDistribution;
+import gov.sandia.cognition.statistics.distribution.UniformDistribution;
 import gov.sandia.cognition.util.WeightedValue;
 import java.util.ArrayList;
 import org.junit.Test;
@@ -69,25 +73,15 @@ public abstract class OnlineKernelBinaryLearnerTestHarness<LearnedType extends K
         LinearBinaryCategorizer real = new LinearBinaryCategorizer(
             VectorFactory.getDenseDefault().createUniformRandom(d, -1, +1, random), 0.0);
 
+        final Distribution<Vector> inputs = new IndependentVectorDistribution(
+            d, new UniformDistribution(-1.0, 1.0));
         ArrayList<InputOutputPair<Vector, Boolean>> trainData =
-            new ArrayList<InputOutputPair<Vector, Boolean>>(trainCount);
-        for (int i = 0; i < trainCount; i++)
-        {
-            Vector input = VectorFactory.getDenseDefault().createUniformRandom(
-                d, -1, +1, random);
-            boolean output = real.evaluate(input);
-            trainData.add(DefaultInputOutputPair.create(input, output));
-        }
+            DatasetUtil.createInputOutputPairs(
+                inputs.sample(random, trainCount), real);
 
         ArrayList<InputOutputPair<Vector, Boolean>> testData =
-            new ArrayList<InputOutputPair<Vector, Boolean>>(testCount);
-        for (int i = 0; i < testCount; i++)
-        {
-            Vector input = VectorFactory.getDenseDefault().createUniformRandom(
-                d, -1, +1, random);
-            boolean actual = real.evaluate(input);
-            testData.add(DefaultInputOutputPair.create(input, actual));
-        }
+            DatasetUtil.createInputOutputPairs(
+                inputs.sample(random, testCount), real);
 
         SupervisedIncrementalLearner<Vector, Boolean, LearnedType> instance =
             this.createInstance(new LinearKernel());

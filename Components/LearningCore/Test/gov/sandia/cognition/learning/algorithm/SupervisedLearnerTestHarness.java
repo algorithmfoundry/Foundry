@@ -17,16 +17,18 @@ package gov.sandia.cognition.learning.algorithm;
 import gov.sandia.cognition.algorithm.IterativeAlgorithm;
 import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.learning.algorithm.gradient.GradientDescendable;
-import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
+import gov.sandia.cognition.learning.data.DatasetUtil;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.function.cost.MeanSquaredErrorCostFunction;
 import gov.sandia.cognition.learning.function.vector.ThreeLayerFeedforwardNeuralNetwork;
 import gov.sandia.cognition.math.RingAccumulator;
-import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.math.UnivariateStatisticsUtil;
+import gov.sandia.cognition.statistics.Distribution;
+import gov.sandia.cognition.statistics.distribution.IndependentVectorDistribution;
+import gov.sandia.cognition.statistics.distribution.UniformDistribution;
 import gov.sandia.cognition.statistics.method.StudentTConfidence;
 import gov.sandia.cognition.util.CloneableSerializable;
 import java.util.ArrayList;
@@ -100,15 +102,12 @@ public abstract class SupervisedLearnerTestHarness
         int numData,
         GradientDescendable f)
     {
-        ArrayList<InputOutputPair<Vector, Vector>> dataset =
-            new ArrayList<InputOutputPair<Vector, Vector>>(numData);
         double r = 2.0;
-        for (int n = 0; n < numData; n++)
-        {
-            Vector x = VectorFactory.getDefault().createUniformRandom(numInputs, -r, r, RNG);
-            Vector y = f.evaluate(x);
-            dataset.add(new DefaultInputOutputPair<Vector, Vector>(x, y));
-        }
+        final Distribution<Vector> inputs = new IndependentVectorDistribution(
+            numInputs, new UniformDistribution(-r, r));
+        ArrayList<InputOutputPair<Vector, Vector>> dataset =
+            DatasetUtil.createInputOutputPairs(
+                inputs.sample(RNG, numData), f);
         return dataset;
     }
 

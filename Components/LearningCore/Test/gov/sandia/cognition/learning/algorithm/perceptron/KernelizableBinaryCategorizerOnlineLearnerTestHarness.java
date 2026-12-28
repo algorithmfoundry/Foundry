@@ -23,8 +23,12 @@ import gov.sandia.cognition.learning.function.kernel.LinearKernel;
 import gov.sandia.cognition.learning.function.kernel.PolynomialKernel;
 import gov.sandia.cognition.learning.algorithm.perceptron.KernelizableBinaryCategorizerOnlineLearner;
 import gov.sandia.cognition.learning.algorithm.perceptron.kernel.KernelBinaryCategorizerOnlineLearnerAdapter;
+import gov.sandia.cognition.learning.data.DatasetUtil;
 import gov.sandia.cognition.math.RingAccumulator;
 import gov.sandia.cognition.math.matrix.VectorFactory;
+import gov.sandia.cognition.statistics.Distribution;
+import gov.sandia.cognition.statistics.distribution.IndependentVectorDistribution;
+import gov.sandia.cognition.statistics.distribution.UniformDistribution;
 import gov.sandia.cognition.util.WeightedValue;
 import java.util.ArrayList;
 import org.junit.Test;
@@ -61,25 +65,15 @@ public abstract class KernelizableBinaryCategorizerOnlineLearnerTestHarness
         LinearBinaryCategorizer real = new LinearBinaryCategorizer(
             VectorFactory.getDenseDefault().createUniformRandom(d, -1, +1, random), 0.0);
 
+        final Distribution<Vector> inputs = new IndependentVectorDistribution(
+            d, new UniformDistribution(-1.0, 1.0));
         ArrayList<InputOutputPair<Vector, Boolean>> trainData =
-            new ArrayList<InputOutputPair<Vector, Boolean>>(trainCount);
-        for (int i = 0; i < trainCount; i++)
-        {
-            Vector input = VectorFactory.getDenseDefault().createUniformRandom(
-                d, -1, +1, random);
-            boolean output = real.evaluate(input);
-            trainData.add(DefaultInputOutputPair.create(input, output));
-        }
+            DatasetUtil.createInputOutputPairs(
+                inputs.sample(random, trainCount), real);
 
         ArrayList<InputOutputPair<Vector, Boolean>> testData =
-            new ArrayList<InputOutputPair<Vector, Boolean>>(testCount);
-        for (int i = 0; i < testCount; i++)
-        {
-            Vector input = VectorFactory.getDenseDefault().createUniformRandom(
-                d, -1, +1, random);
-            boolean actual = real.evaluate(input);
-            testData.add(DefaultInputOutputPair.create(input, actual));
-        }
+            DatasetUtil.createInputOutputPairs(
+                inputs.sample(random, testCount), real);
 
         KernelizableBinaryCategorizerOnlineLearner instance = this.createLinearInstance();
         LinearBinaryCategorizer learned = instance.createInitialLearnedObject();
@@ -123,25 +117,15 @@ public abstract class KernelizableBinaryCategorizerOnlineLearnerTestHarness
         LinearBinaryCategorizer real = new LinearBinaryCategorizer(
             VectorFactory.getDenseDefault().createUniformRandom(d, -1, +1, random), 0.0);
 
+        final Distribution<Vector> inputs = new IndependentVectorDistribution(
+            d, new UniformDistribution(-1.0, 1.0));
         ArrayList<InputOutputPair<Vector, Boolean>> trainData =
-            new ArrayList<InputOutputPair<Vector, Boolean>>(trainCount);
-        for (int i = 0; i < trainCount; i++)
-        {
-            Vector input = VectorFactory.getDenseDefault().createUniformRandom(
-                d, -1, +1, random);
-            boolean output = real.evaluate(input);
-            trainData.add(DefaultInputOutputPair.create(input, output));
-        }
+            DatasetUtil.createInputOutputPairs(
+                inputs.sample(random, trainCount), real);
 
         ArrayList<InputOutputPair<Vector, Boolean>> testData =
-            new ArrayList<InputOutputPair<Vector, Boolean>>(testCount);
-        for (int i = 0; i < testCount; i++)
-        {
-            Vector input = VectorFactory.getDenseDefault().createUniformRandom(
-                d, -1, +1, random);
-            boolean actual = real.evaluate(input);
-            testData.add(DefaultInputOutputPair.create(input, actual));
-        }
+            DatasetUtil.createInputOutputPairs(
+                inputs.sample(random, testCount), real);
 
         KernelBinaryCategorizerOnlineLearnerAdapter<Vector> instance = new KernelBinaryCategorizerOnlineLearnerAdapter<Vector>(
             new LinearKernel(),

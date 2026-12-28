@@ -12,7 +12,7 @@
 
 package gov.sandia.cognition.learning.algorithm.perceptron;
 
-import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
+import gov.sandia.cognition.learning.data.DatasetUtil;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.function.categorization.LinearBinaryCategorizer;
 import gov.sandia.cognition.math.matrix.Vector;
@@ -23,6 +23,9 @@ import gov.sandia.cognition.math.matrix.mtj.SparseVectorFactoryMTJ;
 import gov.sandia.cognition.learning.function.categorization.LinearMultiCategorizer;
 import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.VectorFactory;
+import gov.sandia.cognition.statistics.Distribution;
+import gov.sandia.cognition.statistics.distribution.IndependentVectorDistribution;
+import gov.sandia.cognition.statistics.distribution.UniformDistribution;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
@@ -105,25 +108,15 @@ public class BatchMultiPerceptronTest
                     0.0));
         }
 
+        final Distribution<Vector> inputs = new IndependentVectorDistribution(
+            d, new UniformDistribution(-1.0, 1.0));
         ArrayList<InputOutputPair<Vector, String>> trainData =
-            new ArrayList<InputOutputPair<Vector, String>>(trainCount);
-        for (int i = 0; i < trainCount; i++)
-        {
-            Vector input = VectorFactory.getDenseDefault().createUniformRandom(
-                d, -1, +1, random);
-            String output = real.evaluate(input);
-            trainData.add(DefaultInputOutputPair.create(input, output));
-        }
+            DatasetUtil.createInputOutputPairs(
+                inputs.sample(random, trainCount), real);
 
         ArrayList<InputOutputPair<Vector, String>> testData =
-            new ArrayList<InputOutputPair<Vector, String>>(testCount);
-        for (int i = 0; i < testCount; i++)
-        {
-            Vector input = VectorFactory.getDenseDefault().createUniformRandom(
-                d, -1, +1, random);
-            String actual = real.evaluate(input);
-            testData.add(DefaultInputOutputPair.create(input, actual));
-        }
+            DatasetUtil.createInputOutputPairs(
+                inputs.sample(random, testCount), real);
 
         learned = instance.learn(trainData);
         int correctCount = 0;
@@ -155,25 +148,15 @@ public class BatchMultiPerceptronTest
         LinearBinaryCategorizer real = new LinearBinaryCategorizer(
             VectorFactory.getDenseDefault().createUniformRandom(d, -1, +1, random), 0.0);
 
+        final Distribution<Vector> inputs = new IndependentVectorDistribution(
+            d, new UniformDistribution(-1.0, 1.0));
         ArrayList<InputOutputPair<Vector, Boolean>> trainData =
-            new ArrayList<InputOutputPair<Vector, Boolean>>(trainCount);
-        for (int i = 0; i < trainCount; i++)
-        {
-            Vector input = VectorFactory.getDenseDefault().createUniformRandom(
-                d, -1, +1, random);
-            boolean output = real.evaluate(input);
-            trainData.add(DefaultInputOutputPair.create(input, output));
-        }
+            DatasetUtil.createInputOutputPairs(
+                inputs.sample(random, trainCount), real);
 
         ArrayList<InputOutputPair<Vector, Boolean>> testData =
-            new ArrayList<InputOutputPair<Vector, Boolean>>(testCount);
-        for (int i = 0; i < testCount; i++)
-        {
-            Vector input = VectorFactory.getDenseDefault().createUniformRandom(
-                d, -1, +1, random);
-            boolean actual = real.evaluate(input);
-            testData.add(DefaultInputOutputPair.create(input, actual));
-        }
+            DatasetUtil.createInputOutputPairs(
+                inputs.sample(random, testCount), real);
 
         BatchMultiPerceptron<Boolean> instance = new BatchMultiPerceptron<Boolean>();
         LinearMultiCategorizer<Boolean> learned = instance.learn(trainData);
