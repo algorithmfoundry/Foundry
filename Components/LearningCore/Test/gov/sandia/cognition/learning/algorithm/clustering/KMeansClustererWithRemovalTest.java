@@ -18,9 +18,10 @@ import gov.sandia.cognition.learning.algorithm.clustering.cluster.GaussianCluste
 import gov.sandia.cognition.learning.algorithm.clustering.cluster.GaussianClusterCreator;
 import gov.sandia.cognition.learning.algorithm.clustering.divergence.GaussianClusterDivergenceFunction;
 import gov.sandia.cognition.learning.algorithm.clustering.initializer.NeighborhoodGaussianClusterInitializer;
-import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Vector;
-import java.util.ArrayList;
+import gov.sandia.cognition.statistics.Distribution;
+import gov.sandia.cognition.statistics.distribution.IndependentVectorDistribution;
+import gov.sandia.cognition.statistics.distribution.UniformDistribution;
 import java.util.Collection;
 import java.util.Random;
 import junit.framework.TestCase;
@@ -123,13 +124,12 @@ public class KMeansClustererWithRemovalTest
         KMeansClustererWithRemoval<Vector, GaussianCluster> instance =
             this.createClusterer();
 
-        Collection<Vector> elements = new ArrayList<Vector>();
         int numData = 1000;
         double range = 0.1;
-        for (int i = 0; i < numData; i++)
-        {
-            elements.add(VectorFactory.getDefault().createUniformRandom(5, -range, range, random));
-        }
+        final Distribution<Vector> distribution =
+            new IndependentVectorDistribution(
+                5, new UniformDistribution(-range, range));
+        Collection<Vector> elements = distribution.sample(random, numData);
 
         Collection<GaussianCluster> clusters = instance.learn(elements);
         assertTrue(clusters.size() > 0);

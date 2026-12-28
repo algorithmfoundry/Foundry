@@ -19,6 +19,10 @@ import gov.sandia.cognition.learning.algorithm.clustering.divergence.ClusterDive
 import gov.sandia.cognition.learning.function.distance.EuclideanDistanceMetric;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
+import gov.sandia.cognition.statistics.Distribution;
+import gov.sandia.cognition.statistics.distribution.IndependentVectorDistribution;
+import gov.sandia.cognition.statistics.distribution.UniformDistribution;
+import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.Random;
 import junit.framework.TestCase;
@@ -57,11 +61,10 @@ public class ClusterDistortionMeasureTest
         Vector centroid = VectorFactory.getDefault().createUniformRandom( N, -r, r, random);
         
         int num = random.nextInt( 100 );
-        LinkedList<Vector> members = new LinkedList<Vector>();
-        for( int i = 0; i < num; i++ )
-        {
-            members.add( VectorFactory.getDefault().createUniformRandom( N, -r, r, random) );
-        }
+        final Distribution<Vector> distribution =
+            new IndependentVectorDistribution(
+                N, new UniformDistribution(-r, r));
+        ArrayList<Vector> members = distribution.sample(random, num);
         
         return new CentroidCluster<Vector>( centroid, members );
         

@@ -15,12 +15,14 @@
 package gov.sandia.cognition.learning.algorithm.pca;
 
 import gov.sandia.cognition.math.MultivariateStatisticsUtil;
-import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.decomposition.SingularValueDecomposition;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.DenseMatrix;
 import gov.sandia.cognition.math.matrix.mtj.DenseMatrixFactoryMTJ;
 import gov.sandia.cognition.math.matrix.mtj.decomposition.SingularValueDecompositionMTJ;
+import gov.sandia.cognition.statistics.Distribution;
+import gov.sandia.cognition.statistics.distribution.IndependentVectorDistribution;
+import gov.sandia.cognition.statistics.distribution.UniformDistribution;
 import gov.sandia.cognition.util.ObjectUtil;
 import java.util.ArrayList;
 import java.util.Random;
@@ -74,13 +76,12 @@ public abstract class PrincipalComponentsAnalysisTestHarness extends TestCase
         System.out.println( "PCA.learn" );
 
         int num = random.nextInt( 100 ) + 10;
-        ArrayList<Vector> data = new ArrayList<Vector>( num );
         final double r1 = random.nextDouble();
         final double r2 = r1 / random.nextDouble();
-        for (int i = 0; i < num; i++)
-        {
-            data.add( VectorFactory.getDefault().createUniformRandom( INPUT_DIM, r1, r2, random ) );
-        }
+        final Distribution<Vector> distribution =
+            new IndependentVectorDistribution(
+                INPUT_DIM, new UniformDistribution(r1, r2));
+        ArrayList<Vector> data = distribution.sample(random, num);
 
         Vector mean = MultivariateStatisticsUtil.computeMean( data );
 

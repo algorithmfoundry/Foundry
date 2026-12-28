@@ -30,6 +30,9 @@ import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
 import gov.sandia.cognition.statistics.DataDistribution;
+import gov.sandia.cognition.statistics.Distribution;
+import gov.sandia.cognition.statistics.distribution.IndependentVectorDistribution;
+import gov.sandia.cognition.statistics.distribution.UniformDistribution;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -67,11 +70,10 @@ public class DatasetUtilTest
         int M = (int) (random.nextDouble() * 5) + 2;
         int num = (int) (random.nextDouble() * 10000) + 1000;
 
-        ArrayList<Vector> dataset = new ArrayList<Vector>( num );
-        for (int n = 0; n < num; n++)
-        {
-            dataset.add( VectorFactory.getDefault().createUniformRandom( M, -1, 1, random ) );
-        }
+        final Distribution<Vector> distribution =
+            new IndependentVectorDistribution(
+                M, new UniformDistribution(-1.0, 1.0));
+        ArrayList<Vector> dataset = distribution.sample(random, num);
 
         ArrayList<Vector> result = DatasetUtil.appendBias( dataset );
         assertEquals( dataset.size(), result.size() );
@@ -139,11 +141,10 @@ public class DatasetUtilTest
         int M = (int) (random.nextDouble() * 5) + 2;
         int num = (int) (random.nextDouble() * 10000) + 1000;
 
-        ArrayList<Vector> dataset = new ArrayList<Vector>( num );
-        for (int n = 0; n < num; n++)
-        {
-            dataset.add( VectorFactory.getDefault().createUniformRandom( M, -1, 1, random ) );
-        }
+        final Distribution<Vector> distribution =
+            new IndependentVectorDistribution(
+                M, new UniformDistribution(-1.0, 1.0));
+        ArrayList<Vector> dataset = distribution.sample(random, num);
 
         ArrayList<ArrayList<Double>> result =
             DatasetUtil.decoupleVectorDataset( dataset );
