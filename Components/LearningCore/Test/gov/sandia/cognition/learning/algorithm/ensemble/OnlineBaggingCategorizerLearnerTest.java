@@ -18,12 +18,14 @@ import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import java.util.ArrayList;
+import java.util.Arrays;
 import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.learning.algorithm.perceptron.OnlinePerceptron;
 import gov.sandia.cognition.learning.algorithm.ensemble.BaggingCategorizerLearner;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.learning.algorithm.ensemble.VotingCategorizerEnsemble;
 import gov.sandia.cognition.learning.function.categorization.LinearBinaryCategorizer;
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import java.util.Random;
 import org.junit.Test;
 import static org.junit.Assert.*;
@@ -240,26 +242,13 @@ public class OnlineBaggingCategorizerLearnerTest
     @Test
     public void testSetEnsembleSize()
     {
-        int ensembleSize = OnlineBaggingCategorizerLearner.DEFAULT_ENSEMBLE_SIZE;
         OnlineBaggingCategorizerLearner<Vector, Boolean, ?> instance =
             new OnlineBaggingCategorizerLearner<Vector, Boolean, LinearBinaryCategorizer>();
-        assertEquals(ensembleSize, instance.getEnsembleSize());
-
-        int[] goodValues = {1, 2, 10, random.nextInt(1000) + 1};
-        for (int goodValue : goodValues)
-        {
-            ensembleSize = goodValue;
-            instance.setEnsembleSize(ensembleSize);
-            assertEquals(ensembleSize, instance.getEnsembleSize());
-        }
-
-        int[] badValues = {0, -1, -random.nextInt(1000)};
-        for (int badValue : badValues)
-        {
-            assertThrows(IllegalArgumentException.class,
-                () -> instance.setEnsembleSize(badValue));
-            assertEquals(ensembleSize, instance.getEnsembleSize());
-        }
+        PropertyChecker.checkGetSet(instance::getEnsembleSize,
+            instance::setEnsembleSize,
+            OnlineBaggingCategorizerLearner.DEFAULT_ENSEMBLE_SIZE,
+            Arrays.asList(1, 2, 10, random.nextInt(1000) + 1),
+            Arrays.asList(0, -1, -random.nextInt(1000)));
     }
 
     /**
@@ -277,26 +266,13 @@ public class OnlineBaggingCategorizerLearnerTest
     @Test
     public void testSetPercentToSample()
     {
-        double percentToSample = OnlineBaggingCategorizerLearner.DEFAULT_PERCENT_TO_SAMPLE;
         OnlineBaggingCategorizerLearner<Vector, Boolean, ?> instance =
             new OnlineBaggingCategorizerLearner<Vector, Boolean, LinearBinaryCategorizer>();
-        assertEquals(percentToSample, instance.getPercentToSample(), 0.0);
-
-        double[] goodValues = {0.1, 1.0, 0.5, 10.0, random.nextDouble()};
-        for (double goodValue : goodValues)
-        {
-            percentToSample = goodValue;
-            instance.setPercentToSample(percentToSample);
-            assertEquals(percentToSample, instance.getPercentToSample(), 0.0);
-        }
-
-        double[] badValues = {0.0, -0.1, -1.0, -10.0, -random.nextDouble()};
-        for (double badValue : badValues)
-        {
-            assertThrows(IllegalArgumentException.class,
-                () -> instance.setPercentToSample(badValue));
-            assertEquals(percentToSample, instance.getPercentToSample(), 0.0);
-        }
+        PropertyChecker.checkGetSet(instance::getPercentToSample,
+            instance::setPercentToSample,
+            OnlineBaggingCategorizerLearner.DEFAULT_PERCENT_TO_SAMPLE,
+            Arrays.asList(0.1, 1.0, 0.5, 10.0, random.nextDouble()),
+            Arrays.asList(0.0, -0.1, -1.0, -10.0, -random.nextDouble()));
     }
 
     /**

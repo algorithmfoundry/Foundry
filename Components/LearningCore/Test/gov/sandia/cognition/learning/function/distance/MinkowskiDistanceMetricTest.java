@@ -8,11 +8,12 @@
 
 package gov.sandia.cognition.learning.function.distance;
 
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
-import static org.junit.Assert.assertThrows;
+import java.util.Arrays;
 
 /**
  * Unit tests for class MinkowskiDistanceMetric.
@@ -88,25 +89,11 @@ public class MinkowskiDistanceMetricTest
      */
     public void testSetPower()
     {
-        double power = MinkowskiDistanceMetric.DEFAULT_POWER;
         MinkowskiDistanceMetric instance = new MinkowskiDistanceMetric();
-        assertEquals(power, instance.getPower(), 0.0);
-
-        double[] goodValues = {0.001, 0.2, 1.0, 10.0, 123.0, RANDOM.nextDouble()};
-        for (double goodValue : goodValues)
-        {
-            power = goodValue;
-            instance.setPower(power);
-            assertEquals(power, instance.getPower(), 0.0);
-        }
-
-        double[] badValues = {0.0, -0.2, -1.0, -RANDOM.nextDouble()};
-        for (double badValue : badValues)
-        {
-            assertThrows(IllegalArgumentException.class,
-                () -> instance.setPower(badValue));
-            assertEquals(power, instance.getPower(), 0.0);
-        }
+        PropertyChecker.checkGetSet(instance::getPower, instance::setPower,
+            MinkowskiDistanceMetric.DEFAULT_POWER,
+            Arrays.asList(0.001, 0.2, 1.0, 10.0, 123.0, RANDOM.nextDouble()),
+            Arrays.asList(0.0, -0.2, -1.0, -RANDOM.nextDouble()));
     }
 
     @Override

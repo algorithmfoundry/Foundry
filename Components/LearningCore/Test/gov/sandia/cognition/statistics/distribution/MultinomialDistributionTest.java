@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.statistics.distribution;
 
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.mtj.Vector1;
@@ -22,6 +23,7 @@ import gov.sandia.cognition.statistics.MultivariateClosedFormComputableDiscreteD
 import gov.sandia.cognition.statistics.ProbabilityMassFunction;
 import gov.sandia.cognition.statistics.method.ChiSquareConfidence;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.Iterator;
 import static org.junit.Assert.assertThrows;
@@ -211,13 +213,11 @@ public class MultinomialDistributionTest
         System.out.println("setNumTrials");
         MultinomialDistribution instance = this.createInstance();
         assertTrue( instance.getNumTrials() > 0 );
-
-        int numTrials = RANDOM.nextInt(10) + 10;
-        instance.setNumTrials(numTrials);
-        assertEquals( numTrials, instance.getNumTrials() );
-
-        assertThrows( Exception.class, () -> instance.setNumTrials(0) );
-
+        PropertyChecker.checkGetSet(instance::getNumTrials,
+            instance::setNumTrials,
+            instance.getNumTrials(),
+            Arrays.asList(RANDOM.nextInt(10) + 10),
+            Arrays.asList(0));
     }
 
     /**

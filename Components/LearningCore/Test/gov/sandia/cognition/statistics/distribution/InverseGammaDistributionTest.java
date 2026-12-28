@@ -14,10 +14,11 @@
 
 package gov.sandia.cognition.statistics.distribution;
 
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.statistics.SmoothUnivariateDistributionTestHarness;
 import java.util.ArrayList;
-import static org.junit.Assert.assertThrows;
+import java.util.Arrays;
 
 /**
  * Unit tests for InverseGammaDistributionTest.
@@ -80,13 +81,11 @@ public class InverseGammaDistributionTest
     public void testSetShape()
     {
         System.out.println("setShape");
-        double shape = RANDOM.nextDouble() + 1.0;
         InverseGammaDistribution instance = this.createInstance();
-        instance.setShape(shape);
-        assertEquals( shape, instance.getShape() );
-
-        assertThrows( Exception.class, () -> instance.setShape(0.0) );
-
+        PropertyChecker.checkGetSet(instance::getShape, instance::setShape,
+            instance.getShape(),
+            Arrays.asList(RANDOM.nextDouble() + 1.0),
+            Arrays.asList(0.0));
     }
 
     /**
@@ -108,12 +107,11 @@ public class InverseGammaDistributionTest
     public void testSetScale()
     {
         System.out.println("setScale");
-        double scale = RANDOM.nextDouble() + 1.0;
         InverseGammaDistribution instance = this.createInstance();
-        instance.setScale(scale);
-        assertEquals( scale, instance.getScale() );
-
-        assertThrows( Exception.class, () -> instance.setScale(0.0) );
+        PropertyChecker.checkGetSet(instance::getScale, instance::setScale,
+            instance.getScale(),
+            Arrays.asList(RANDOM.nextDouble() + 1.0),
+            Arrays.asList(0.0));
     }
 
     @Override

@@ -9,6 +9,7 @@
 package gov.sandia.cognition.learning.algorithm.factor.machine;
 
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.util.NamedValue;
 import java.util.Arrays;
@@ -234,20 +235,12 @@ public class AbstractFactorizationMachineLearnerTest
     @Test
     public void testSetFactorCount()
     {
-        int factorCount = FactorizationMachineStochasticGradient.DEFAULT_FACTOR_COUNT;
         AbstractFactorizationMachineLearner instance = this.createInstance();
-        assertEquals(factorCount, instance.getFactorCount());
-        
-        factorCount = 2;
-        instance.setFactorCount(factorCount);
-        assertEquals(factorCount, instance.getFactorCount());
-        
-        factorCount = 0;
-        instance.setFactorCount(factorCount);
-        assertEquals(factorCount, instance.getFactorCount());
-        
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setFactorCount(-1));
+        PropertyChecker.checkGetSet(instance::getFactorCount,
+            instance::setFactorCount,
+            FactorizationMachineStochasticGradient.DEFAULT_FACTOR_COUNT,
+            Arrays.asList(2, 0),
+            Arrays.asList(-1));
     }
 
     /**
@@ -340,24 +333,12 @@ public class AbstractFactorizationMachineLearnerTest
     @Test
     public void testSetBiasRegularization()
     {
-        double biasRegularization = AbstractFactorizationMachineLearner.DEFAULT_BIAS_REGULARIZATION;
         AbstractFactorizationMachineLearner instance = this.createInstance();
-        assertEquals(biasRegularization, instance.getBiasRegularization(), 0.0);
-        
-        double[] goodValues = {0.1, 0.2, 1.0, 12.1, 0.0, 111 };
-        for (double value : goodValues)
-        {
-            biasRegularization = value;
-            instance.setBiasRegularization(biasRegularization);
-            assertEquals(biasRegularization, instance.getBiasRegularization(), 0.0);
-        }
-        
-        double[] badValues = { -0.1, -1, -10};
-        for (double value : badValues)
-        {
-            assertThrows(IllegalArgumentException.class,
-                () -> instance.setBiasRegularization(value));
-        }
+        PropertyChecker.checkGetSet(instance::getBiasRegularization,
+            instance::setBiasRegularization,
+            AbstractFactorizationMachineLearner.DEFAULT_BIAS_REGULARIZATION,
+            Arrays.asList(0.1, 0.2, 1.0, 12.1, 0.0, 111.0),
+            Arrays.asList(-0.1, -1.0, -10.0));
     }
 
     /**
@@ -375,24 +356,12 @@ public class AbstractFactorizationMachineLearnerTest
     @Test
     public void testSetWeightRegularization()
     {
-        double weightRegularization = AbstractFactorizationMachineLearner.DEFAULT_WEIGHT_REGULARIZATION;
         AbstractFactorizationMachineLearner instance = this.createInstance();
-        assertEquals(weightRegularization, instance.getWeightRegularization(), 0.0);
-        
-        double[] goodValues = {0.1, 0.2, 1.0, 12.1, 0.0, 111 };
-        for (double value : goodValues)
-        {
-            weightRegularization = value;
-            instance.setWeightRegularization(weightRegularization);
-            assertEquals(weightRegularization, instance.getWeightRegularization(), 0.0);
-        }
-        
-        double[] badValues = { -0.1, -1, -10};
-        for (double value : badValues)
-        {
-            assertThrows(IllegalArgumentException.class,
-                () -> instance.setWeightRegularization(value));
-        }
+        PropertyChecker.checkGetSet(instance::getWeightRegularization,
+            instance::setWeightRegularization,
+            AbstractFactorizationMachineLearner.DEFAULT_WEIGHT_REGULARIZATION,
+            Arrays.asList(0.1, 0.2, 1.0, 12.1, 0.0, 111.0),
+            Arrays.asList(-0.1, -1.0, -10.0));
     }
 
     /**
@@ -410,24 +379,12 @@ public class AbstractFactorizationMachineLearnerTest
     @Test
     public void testSetFactorRegularization()
     {
-        double factorRegularization = AbstractFactorizationMachineLearner.DEFAULT_FACTOR_REGULARIZATION;
         AbstractFactorizationMachineLearner instance = this.createInstance();
-        assertEquals(factorRegularization, instance.getFactorRegularization(), 0.0);
-        
-        double[] goodValues = {0.1, 0.2, 1.0, 12.1, 0.0, 111 };
-        for (double value : goodValues)
-        {
-            factorRegularization = value;
-            instance.setFactorRegularization(factorRegularization);
-            assertEquals(factorRegularization, instance.getFactorRegularization(), 0.0);
-        }
-        
-        double[] badValues = { -0.1, -1, -10};
-        for (double value : badValues)
-        {
-            assertThrows(IllegalArgumentException.class,
-                () -> instance.setFactorRegularization(value));
-        }
+        PropertyChecker.checkGetSet(instance::getFactorRegularization,
+            instance::setFactorRegularization,
+            AbstractFactorizationMachineLearner.DEFAULT_FACTOR_REGULARIZATION,
+            Arrays.asList(0.1, 0.2, 1.0, 12.1, 0.0, 111.0),
+            Arrays.asList(-0.1, -1.0, -10.0));
     }
 
     /**
@@ -445,24 +402,12 @@ public class AbstractFactorizationMachineLearnerTest
     @Test
     public void testSetSeedScale()
     {
-        double seedScale = AbstractFactorizationMachineLearner.DEFAULT_SEED_SCALE;
         AbstractFactorizationMachineLearner instance = this.createInstance();
-        assertEquals(seedScale, instance.getSeedScale(), 0.0);
-        
-        double[] goodValues = {0.1, 0.2, 1.0, 12.1, 0.0, 111 };
-        for (double value : goodValues)
-        {
-            seedScale = value;
-            instance.setSeedScale(seedScale);
-            assertEquals(seedScale, instance.getSeedScale(), 0.0);
-        }
-        
-        double[] badValues = { -0.1, -1, -10};
-        for (double value : badValues)
-        {
-            assertThrows(IllegalArgumentException.class,
-                () -> instance.setSeedScale(value));
-        }
+        PropertyChecker.checkGetSet(instance::getSeedScale,
+            instance::setSeedScale,
+            AbstractFactorizationMachineLearner.DEFAULT_SEED_SCALE,
+            Arrays.asList(0.1, 0.2, 1.0, 12.1, 0.0, 111.0),
+            Arrays.asList(-0.1, -1.0, -10.0));
     }
 
     /**

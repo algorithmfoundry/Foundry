@@ -14,10 +14,11 @@ package gov.sandia.cognition.learning.algorithm.perceptron;
 
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
+import java.util.Arrays;
 import java.util.Random;
 import gov.sandia.cognition.learning.function.categorization.LinearBinaryCategorizer;
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.VectorFactory;import junit.framework.TestCase;
-import static org.junit.Assert.assertThrows;
 ;
 
 /**
@@ -133,37 +134,12 @@ public class WinnowTest
      */
     public void testSetWeightUpdate()
     {
-        double weightUpdate = Winnow.DEFAULT_WEIGHT_UPDATE;
         Winnow instance = new Winnow();
-        assertEquals(weightUpdate, instance.getWeightUpdate(), 0.0);
-
-        weightUpdate = 1.234;
-        instance.setWeightUpdate(weightUpdate);
-        assertEquals(weightUpdate, instance.getWeightUpdate(), 0.0);
-
-        weightUpdate = 2.345;
-        instance.setWeightUpdate(weightUpdate);
-        assertEquals(weightUpdate, instance.getWeightUpdate(), 0.0);
-
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setWeightUpdate(1.0));
-        assertEquals(weightUpdate, instance.getWeightUpdate(), 0.0);
-
-
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setWeightUpdate(0.5));
-        assertEquals(weightUpdate, instance.getWeightUpdate(), 0.0);
-
-
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setWeightUpdate(0.0));
-        assertEquals(weightUpdate, instance.getWeightUpdate(), 0.0);
-
-
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setWeightUpdate(-1.0));
-        assertEquals(weightUpdate, instance.getWeightUpdate(), 0.0);
-
+        PropertyChecker.checkGetSet(instance::getWeightUpdate,
+            instance::setWeightUpdate,
+            Winnow.DEFAULT_WEIGHT_UPDATE,
+            Arrays.asList(1.234, 2.345),
+            Arrays.asList(1.0, 0.5, 0.0, -1.0));
     }
 
     /**

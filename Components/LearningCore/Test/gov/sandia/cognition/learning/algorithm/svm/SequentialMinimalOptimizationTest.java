@@ -19,11 +19,13 @@ import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.function.categorization.KernelBinaryCategorizer;
 import gov.sandia.cognition.learning.function.kernel.LinearKernel;
 import gov.sandia.cognition.learning.function.kernel.RadialBasisKernel;
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import gov.sandia.cognition.util.DefaultWeightedValue;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.IdentityHashMap;
 import java.util.Random;
 import junit.framework.TestCase;
@@ -396,23 +398,11 @@ instance.setKernelCacheSize(0);
     {
         final SequentialMinimalOptimization<Vector> instance =
             new SequentialMinimalOptimization<Vector>();
-        assertEquals(SequentialMinimalOptimization.DEFAULT_MAX_PENALTY,
-            instance.getMaxPenalty(), 0.0);
-
-        double maxPenalty = 0.0;
-        for (double goodValue : new double[] {0.1, 100.0, Double.POSITIVE_INFINITY})
-        {
-            maxPenalty = goodValue;
-            instance.setMaxPenalty(maxPenalty);
-            assertEquals(maxPenalty, instance.getMaxPenalty(), 0.0);
-        }
-
-        for (double badValue : new double[] {0.0, -1.0, Double.NaN})
-        {
-            assertThrows(IllegalArgumentException.class,
-                () -> instance.setMaxPenalty(badValue));
-            assertEquals(maxPenalty, instance.getMaxPenalty(), 0.0);
-        }
+        PropertyChecker.checkGetSet(instance::getMaxPenalty,
+            instance::setMaxPenalty,
+            SequentialMinimalOptimization.DEFAULT_MAX_PENALTY,
+            Arrays.asList(0.1, 100.0, Double.POSITIVE_INFINITY),
+            Arrays.asList(0.0, -1.0, Double.NaN));
     }
 
     /**
@@ -430,23 +420,11 @@ instance.setKernelCacheSize(0);
     {
         final SequentialMinimalOptimization<Vector> instance =
             new SequentialMinimalOptimization<Vector>();
-        assertEquals(SequentialMinimalOptimization.DEFAULT_ERROR_TOLERANCE,
-            instance.getErrorTolerance(), 0.0);
-
-        double errorTolerance = 0.0;
-        for (double goodValue : new double[] {0.0, 0.1})
-        {
-            errorTolerance = goodValue;
-            instance.setErrorTolerance(errorTolerance);
-            assertEquals(errorTolerance, instance.getErrorTolerance(), 0.0);
-        }
-
-        for (double badValue : new double[] {-0.1, Double.NaN})
-        {
-            assertThrows(IllegalArgumentException.class,
-                () -> instance.setErrorTolerance(badValue));
-            assertEquals(errorTolerance, instance.getErrorTolerance(), 0.0);
-        }
+        PropertyChecker.checkGetSet(instance::getErrorTolerance,
+            instance::setErrorTolerance,
+            SequentialMinimalOptimization.DEFAULT_ERROR_TOLERANCE,
+            Arrays.asList(0.0, 0.1),
+            Arrays.asList(-0.1, Double.NaN));
     }
 
     /**
@@ -464,23 +442,11 @@ instance.setKernelCacheSize(0);
     {
         final SequentialMinimalOptimization<Vector> instance =
             new SequentialMinimalOptimization<Vector>();
-        assertEquals(SequentialMinimalOptimization.DEFAULT_EFFECTIVE_ZERO,
-            instance.getEffectiveZero(), 0.0);
-
-        double effectiveZero = 0.0;
-        for (double goodValue : new double[] {0.0, 0.1})
-        {
-            effectiveZero = goodValue;
-            instance.setEffectiveZero(effectiveZero);
-            assertEquals(effectiveZero, instance.getEffectiveZero(), 0.0);
-        }
-
-        for (double badValue : new double[] {-0.1, Double.NaN})
-        {
-            assertThrows(IllegalArgumentException.class,
-                () -> instance.setEffectiveZero(badValue));
-            assertEquals(effectiveZero, instance.getEffectiveZero(), 0.0);
-        }
+        PropertyChecker.checkGetSet(instance::getEffectiveZero,
+            instance::setEffectiveZero,
+            SequentialMinimalOptimization.DEFAULT_EFFECTIVE_ZERO,
+            Arrays.asList(0.0, 0.1),
+            Arrays.asList(-0.1, Double.NaN));
     }
 
     /**
@@ -498,23 +464,11 @@ instance.setKernelCacheSize(0);
     {
         final SequentialMinimalOptimization<Vector> instance =
             new SequentialMinimalOptimization<Vector>();
-        assertEquals(SequentialMinimalOptimization.DEFAULT_KERNEL_CACHE_SIZE,
-            instance.getKernelCacheSize());
-
-        int kernelCacheSize = 0;
-        for (int goodValue : new int[] {0, 10})
-        {
-            kernelCacheSize = goodValue;
-            instance.setKernelCacheSize(kernelCacheSize);
-            assertEquals(kernelCacheSize, instance.getKernelCacheSize());
-        }
-
-        for (int badValue : new int[] {-1})
-        {
-            assertThrows(IllegalArgumentException.class,
-                () -> instance.setKernelCacheSize(badValue));
-            assertEquals(kernelCacheSize, instance.getKernelCacheSize());
-        }
+        PropertyChecker.checkGetSet(instance::getKernelCacheSize,
+            instance::setKernelCacheSize,
+            SequentialMinimalOptimization.DEFAULT_KERNEL_CACHE_SIZE,
+            Arrays.asList(0, 10),
+            Arrays.asList(-1));
     }
 
 }

@@ -17,9 +17,11 @@ import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.function.categorization.LinearBinaryCategorizer;
 import gov.sandia.cognition.math.matrix.Vector;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Random;
 import gov.sandia.cognition.math.matrix.mtj.SparseVectorFactoryMTJ;
 import gov.sandia.cognition.learning.function.categorization.LinearMultiCategorizer;
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import org.junit.Test;
 import static org.junit.Assert.*;
@@ -228,25 +230,12 @@ public class BatchMultiPerceptronTest
     @Test
     public void testSetMinMargin()
     {
-        double minMargin = BatchMultiPerceptron.DEFAULT_MIN_MARGIN;
         BatchMultiPerceptron<String> instance = new BatchMultiPerceptron<String>();
-        assertEquals(minMargin, instance.getMinMargin(), 0.0);
-
-        double[] goodValues = { 0.0, 0.1, 1.0, 104.1 };
-        for (double goodValue : goodValues)
-        {
-            minMargin = goodValue;
-            instance.setMinMargin(minMargin);
-            assertEquals(minMargin, instance.getMinMargin(), 0.0);
-        }
-
-        double[] badValues = { -0.1, -0.5, -1.0, -2.0 };
-        for (double badValue : badValues)
-        {
-            assertThrows(IllegalArgumentException.class,
-                () -> instance.setMinMargin(badValue));
-            assertEquals(minMargin, instance.getMinMargin(), 0.0);
-        }
+        PropertyChecker.checkGetSet(instance::getMinMargin,
+            instance::setMinMargin,
+            BatchMultiPerceptron.DEFAULT_MIN_MARGIN,
+            Arrays.asList(0.0, 0.1, 1.0, 104.1),
+            Arrays.asList(-0.1, -0.5, -1.0, -2.0));
     }
 
     /**

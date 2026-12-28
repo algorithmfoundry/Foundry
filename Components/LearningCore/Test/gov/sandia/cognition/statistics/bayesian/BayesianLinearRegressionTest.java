@@ -14,8 +14,9 @@
 
 package gov.sandia.cognition.statistics.bayesian;
 
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.statistics.distribution.MultivariateGaussian;
-import static org.junit.Assert.assertThrows;
+import java.util.Arrays;
 
 /**
  * Unit tests for BayesianLinearRegressionTest.
@@ -100,11 +101,11 @@ public class BayesianLinearRegressionTest
     {
         System.out.println("setOutputVariance");
         BayesianLinearRegression instance = this.createInstance();
-        double variance = RANDOM.nextDouble() * 10.0;
-        instance.setOutputVariance(variance);
-        assertEquals( variance, instance.getOutputVariance() );
-        assertThrows( Exception.class, () -> instance.setOutputVariance(0.0) );
-
+        PropertyChecker.checkGetSet(instance::getOutputVariance,
+            instance::setOutputVariance,
+            instance.getOutputVariance(),
+            Arrays.asList(RANDOM.nextDouble() * 10.0),
+            Arrays.asList(0.0));
     }
 
     /**

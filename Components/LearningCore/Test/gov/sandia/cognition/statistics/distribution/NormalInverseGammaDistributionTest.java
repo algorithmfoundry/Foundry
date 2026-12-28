@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.statistics.distribution;
 
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.MultivariateStatisticsUtil;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.Vector;
@@ -21,6 +22,7 @@ import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.statistics.MultivariateClosedFormComputableDistributionTestHarness;
 import gov.sandia.cognition.util.Pair;
 import java.util.ArrayList;
+import java.util.Arrays;
 import static org.junit.Assert.assertThrows;
 
 /**
@@ -154,11 +156,12 @@ public class NormalInverseGammaDistributionTest
     public void testSetPrecision()
     {
         System.out.println("setPrecision");
-        double precision = RANDOM.nextDouble() * 10.0;
         NormalInverseGammaDistribution instance = this.createInstance();
-        instance.setPrecision(precision);
-        assertEquals( precision, instance.getPrecision() );
-        assertThrows( Exception.class, () -> instance.setPrecision(0.0) );
+        PropertyChecker.checkGetSet(instance::getPrecision,
+            instance::setPrecision,
+            instance.getPrecision(),
+            Arrays.asList(RANDOM.nextDouble() * 10.0),
+            Arrays.asList(0.0));
     }
 
     /**
@@ -179,11 +182,11 @@ public class NormalInverseGammaDistributionTest
     public void testSetShape()
     {
         System.out.println("setShape");
-        double shape = RANDOM.nextDouble()*10.0;
         NormalInverseGammaDistribution instance = this.createInstance();
-        instance.setShape(shape);
-        assertEquals( shape, instance.getShape() );
-        assertThrows( Exception.class, () -> instance.setShape(0.0) );
+        PropertyChecker.checkGetSet(instance::getShape, instance::setShape,
+            instance.getShape(),
+            Arrays.asList(RANDOM.nextDouble()*10.0),
+            Arrays.asList(0.0));
     }
 
     /**
@@ -204,11 +207,11 @@ public class NormalInverseGammaDistributionTest
     public void testSetScale()
     {
         System.out.println("setScale");
-        double scale = RANDOM.nextDouble() * 10.0;
         NormalInverseGammaDistribution instance = this.createInstance();
-        instance.setScale(scale);
-        assertEquals( scale, instance.getScale() );
-        assertThrows( Exception.class, () -> instance.setScale(0.0) );
+        PropertyChecker.checkGetSet(instance::getScale, instance::setScale,
+            instance.getScale(),
+            Arrays.asList(RANDOM.nextDouble() * 10.0),
+            Arrays.asList(0.0));
     }
 
     @Override

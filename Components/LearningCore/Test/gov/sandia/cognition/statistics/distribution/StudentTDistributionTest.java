@@ -15,11 +15,12 @@
 
 package gov.sandia.cognition.statistics.distribution;
 
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.statistics.SmoothUnivariateDistributionTestHarness;
 import gov.sandia.cognition.math.UnivariateStatisticsUtil;
 import java.util.ArrayList;
-import static org.junit.Assert.assertThrows;
+import java.util.Arrays;
 
 /**
  *
@@ -188,16 +189,13 @@ public class StudentTDistributionTest
     public void testSetDegreesOfFreedom()
     {
         System.out.println( "setDegreesOfFreedom" );
-
         double dof = RANDOM.nextDouble();
         StudentTDistribution t = new StudentTDistribution( dof );
-        assertEquals( dof, t.getDegreesOfFreedom() );
-
-        double d2 = dof + RANDOM.nextDouble();
-        t.setDegreesOfFreedom(d2);
-        assertEquals( d2, t.getDegreesOfFreedom() );
-
-        assertThrows( Exception.class, () -> t.setDegreesOfFreedom(0.0) );
+        PropertyChecker.checkGetSet(t::getDegreesOfFreedom,
+            t::setDegreesOfFreedom,
+            dof,
+            Arrays.asList(dof + RANDOM.nextDouble()),
+            Arrays.asList(0.0));
     }
 
     @Override
@@ -252,10 +250,11 @@ public class StudentTDistributionTest
     {
         System.out.println( "setPrecision" );
         StudentTDistribution instance = this.createInstance();
-        double precision = RANDOM.nextDouble();
-        instance.setPrecision(precision);
-        assertEquals( precision, instance.getPrecision() );
-        assertThrows( Exception.class, () -> instance.setPrecision(0.0) );
+        PropertyChecker.checkGetSet(instance::getPrecision,
+            instance::setPrecision,
+            instance.getPrecision(),
+            Arrays.asList(RANDOM.nextDouble()),
+            Arrays.asList(0.0));
     }
 
     /**

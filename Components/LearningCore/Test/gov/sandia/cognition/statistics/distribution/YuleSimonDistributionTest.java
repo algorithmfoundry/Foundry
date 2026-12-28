@@ -15,10 +15,11 @@
 package gov.sandia.cognition.statistics.distribution;
 
 import gov.sandia.cognition.collection.IntegerSpan;
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.statistics.ClosedFormIntegerDistributionTestHarness;
+import java.util.Arrays;
 import java.util.Random;
-import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for YuleSimonDistributionTest.
@@ -114,12 +115,10 @@ public class YuleSimonDistributionTest
     {
         System.out.println("setShape");
         YuleSimonDistribution instance = this.createInstance();
-        double shape = RANDOM.nextDouble();
-        instance.setShape(shape);
-        assertEquals( shape, instance.getShape() );
-
-        assertThrows( Exception.class, () -> instance.setShape(0.0) );
-        
+        PropertyChecker.checkGetSet(instance::getShape, instance::setShape,
+            instance.getShape(),
+            Arrays.asList(RANDOM.nextDouble()),
+            Arrays.asList(0.0));
     }
 
     @Override

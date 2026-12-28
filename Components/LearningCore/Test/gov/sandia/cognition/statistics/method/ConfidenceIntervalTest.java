@@ -14,9 +14,10 @@
 
 package gov.sandia.cognition.statistics.method;
 
+import gov.sandia.cognition.learning.test.PropertyChecker;
+import java.util.Arrays;
 import java.util.Random;
 import junit.framework.TestCase;
-import static org.junit.Assert.assertThrows;
 
 /**
  *
@@ -332,22 +333,17 @@ public class ConfidenceIntervalTest extends TestCase
     public void testSetNumSamples()
     {
         System.out.println("setNumSamples");
-
         double lowerBound = RANDOM.nextGaussian();
         double centralValue = lowerBound + RANDOM.nextDouble();
         double upperBound = centralValue + RANDOM.nextDouble();
         double confidence = RANDOM.nextDouble();
         int numSamples = RANDOM.nextInt(1000) + 10;
         ConfidenceInterval instance = new ConfidenceInterval(centralValue, lowerBound, upperBound, confidence, numSamples);
-
-        assertEquals(numSamples, instance.getNumSamples());
-        int n2 = numSamples + 1;
-        instance.setNumSamples(n2);
-        assertEquals(n2, instance.getNumSamples());
-
-        instance.setNumSamples(1);
-
-        assertThrows(Exception.class, () -> instance.setNumSamples(0));
+        PropertyChecker.checkGetSet(instance::getNumSamples,
+            instance::setNumSamples,
+            numSamples,
+            Arrays.asList(numSamples + 1, 1),
+            Arrays.asList(0));
     }
 
     /**

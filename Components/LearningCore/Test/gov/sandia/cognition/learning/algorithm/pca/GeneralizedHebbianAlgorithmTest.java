@@ -14,8 +14,9 @@
 
 package gov.sandia.cognition.learning.algorithm.pca;
 
+import gov.sandia.cognition.learning.test.PropertyChecker;
+import java.util.Arrays;
 import java.util.Collections;
-import static org.junit.Assert.assertThrows;
 
 /**
  *
@@ -83,23 +84,14 @@ public class GeneralizedHebbianAlgorithmTest
     public void testSetLearningRate()
     {
         System.out.println( "setLearningRate" );
-
         double a = random.nextDouble();
         GeneralizedHebbianAlgorithm instance =
             new GeneralizedHebbianAlgorithm( 10, a, 100, 1e-10 );
-        assertEquals( a, instance.getLearningRate() );
-
-        double a2 = 0.5 * a;
-        instance.setLearningRate( a2 );
-        assertEquals( a2, instance.getLearningRate() );
-
-        instance.setLearningRate( 1.0 );
-
-        assertThrows( Exception.class, () -> instance.setLearningRate( 0.0 ) );
-
-        assertThrows( Exception.class,
-            () -> instance.setLearningRate( 1.0 + random.nextDouble() ) );
-
+        PropertyChecker.checkGetSet(instance::getLearningRate,
+            instance::setLearningRate,
+            a,
+            Arrays.asList(0.5 * a, 1.0),
+            Arrays.asList(0.0, 1.0 + random.nextDouble()));
     }
 
     /**
@@ -122,17 +114,14 @@ public class GeneralizedHebbianAlgorithmTest
     public void testSetNumComponents()
     {
         System.out.println( "setNumComponents" );
-
         int M = random.nextInt( 100 ) + 1;
         GeneralizedHebbianAlgorithm instance =
             new GeneralizedHebbianAlgorithm( M, random.nextDouble(), 100, 1e-10 );
-        assertEquals( M, instance.getNumComponents() );
-
-        int M2 = instance.getNumComponents() + 1;
-        instance.setNumComponents( M2 );
-        assertEquals( M2, instance.getNumComponents() );
-
-        assertThrows( Exception.class, () -> instance.setNumComponents( 0 ) );
+        PropertyChecker.checkGetSet(instance::getNumComponents,
+            instance::setNumComponents,
+            M,
+            Arrays.asList(instance.getNumComponents() + 1),
+            Arrays.asList(0));
     }
 
     /**
@@ -156,21 +145,14 @@ public class GeneralizedHebbianAlgorithmTest
     public void testSetMinChange()
     {
         System.out.println( "setMinChange" );
-
         double minChange = random.nextDouble();
         GeneralizedHebbianAlgorithm instance =
             new GeneralizedHebbianAlgorithm( OUTPUT_DIM, random.nextDouble(), 1, minChange );
-
-        assertEquals( minChange, instance.getMinChange() );
-
-        double m2 = minChange * 2.0;
-
-        instance.setMinChange( m2 );
-        assertEquals( m2, instance.getMinChange() );
-
-        instance.setMinChange( 0.0 );
-
-        assertThrows( Exception.class, () -> instance.setMinChange( -1 ) );
+        PropertyChecker.checkGetSet(instance::getMinChange,
+            instance::setMinChange,
+            minChange,
+            Arrays.asList(minChange * 2.0, 0.0),
+            Arrays.asList(-1.0));
     }
 
     /** Without a dimensionality the learner cannot initialize. */

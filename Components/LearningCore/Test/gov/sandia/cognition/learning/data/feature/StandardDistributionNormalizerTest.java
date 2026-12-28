@@ -19,8 +19,10 @@ import gov.sandia.cognition.learning.algorithm.InputOutputTransformedBatchLearne
 import gov.sandia.cognition.learning.algorithm.baseline.MeanLearner;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.statistics.distribution.UnivariateGaussian;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
 import java.util.Random;
@@ -162,22 +164,12 @@ public class StandardDistributionNormalizerTest
     public void testSetVariance()
     {
         StandardDistributionNormalizer instance = new StandardDistributionNormalizer();
-        assertEquals(StandardDistributionNormalizer.DEFAULT_VARIANCE, 
-            instance.getVariance());
-        
         double variance = RANDOM.nextDouble();
-        instance.setVariance(variance);
-        assertEquals(variance, instance.getVariance());
-        
-        variance += RANDOM.nextDouble();
-        instance.setVariance(variance);
-        assertEquals(variance, instance.getVariance());
-        
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setVariance(0.0));
-        
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setVariance(-this.RANDOM.nextDouble()));
+        PropertyChecker.checkGetSet(instance::getVariance,
+            instance::setVariance,
+            StandardDistributionNormalizer.DEFAULT_VARIANCE,
+            Arrays.asList(variance, variance + RANDOM.nextDouble()),
+            Arrays.asList(0.0, -this.RANDOM.nextDouble()));
     }
 
     /**

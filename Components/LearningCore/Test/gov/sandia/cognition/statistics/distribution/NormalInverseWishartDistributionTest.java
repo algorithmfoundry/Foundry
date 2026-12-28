@@ -14,12 +14,13 @@
 
 package gov.sandia.cognition.statistics.distribution;
 
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.statistics.MultivariateClosedFormComputableDistributionTestHarness;
-import static org.junit.Assert.assertThrows;
+import java.util.Arrays;
 
 /**
  * Unit tests for NormalInverseWishartDistributionTest.
@@ -172,14 +173,12 @@ public class NormalInverseWishartDistributionTest
     public void testSetCovarianceDivisor()
     {
         System.out.println("setCovarianceDivisor");
-        double covarianceDivisor = RANDOM.nextDouble();
         NormalInverseWishartDistribution instance = this.createInstance();
-        instance.setCovarianceDivisor(covarianceDivisor);
-        assertEquals( covarianceDivisor, instance.getCovarianceDivisor() );
-
-        assertThrows( Exception.class,
-            () -> instance.setCovarianceDivisor(0.0) );
-        
+        PropertyChecker.checkGetSet(instance::getCovarianceDivisor,
+            instance::setCovarianceDivisor,
+            instance.getCovarianceDivisor(),
+            Arrays.asList(RANDOM.nextDouble()),
+            Arrays.asList(0.0));
     }
 
     /**

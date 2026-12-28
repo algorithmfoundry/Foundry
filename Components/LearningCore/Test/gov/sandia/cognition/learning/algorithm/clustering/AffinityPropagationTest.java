@@ -17,6 +17,7 @@ package gov.sandia.cognition.learning.algorithm.clustering;
 import gov.sandia.cognition.learning.algorithm.clustering.cluster.CentroidCluster;
 import gov.sandia.cognition.learning.function.distance.EuclideanDistanceMetric;
 import gov.sandia.cognition.learning.function.distance.EuclideanDistanceSquaredMetric;
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
@@ -26,7 +27,6 @@ import gov.sandia.cognition.math.DivergenceFunction;
 import java.util.Collection;
 import java.util.Random;
 import junit.framework.TestCase;
-import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -201,26 +201,11 @@ public class AffinityPropagationTest
     {
         AffinityPropagation<Vectorizable> instance =
             new AffinityPropagation<Vectorizable>();
-        assertEquals( AffinityPropagation.DEFAULT_DAMPING_FACTOR,
-            instance.getDampingFactor() );
-
-        double dampingFactor = this.random.nextDouble();
-        instance.setDampingFactor( dampingFactor );
-        assertEquals( dampingFactor, instance.getDampingFactor() );
-
-        dampingFactor = 0.0;
-        instance.setDampingFactor( dampingFactor );
-        assertEquals( dampingFactor, instance.getDampingFactor() );
-
-        dampingFactor = 1.0;
-        instance.setDampingFactor( dampingFactor );
-        assertEquals( dampingFactor, instance.getDampingFactor() );
-
-        assertThrows( IllegalArgumentException.class,
-            () -> instance.setDampingFactor( -1.0 ) );
-
-        assertThrows( IllegalArgumentException.class,
-            () -> instance.setDampingFactor( 2.0 ) );
+        PropertyChecker.checkGetSet(instance::getDampingFactor,
+            instance::setDampingFactor,
+            AffinityPropagation.DEFAULT_DAMPING_FACTOR,
+            Arrays.asList(this.random.nextDouble(), 0.0, 1.0),
+            Arrays.asList(-1.0, 2.0));
     }
 
     /**

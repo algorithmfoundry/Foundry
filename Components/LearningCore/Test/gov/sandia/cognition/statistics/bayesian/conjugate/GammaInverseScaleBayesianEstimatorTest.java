@@ -14,9 +14,10 @@
 
 package gov.sandia.cognition.statistics.bayesian.conjugate;
 
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.statistics.distribution.GammaDistribution;
+import java.util.Arrays;
 import java.util.Collection;
-import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for GammaInverseScaleBayesianEstimatorTest.
@@ -81,11 +82,10 @@ public class GammaInverseScaleBayesianEstimatorTest
         System.out.println("setShape");
         GammaInverseScaleBayesianEstimator instance =
             new GammaInverseScaleBayesianEstimator();
-        double shape = RANDOM.nextDouble();
-        instance.setShape(shape);
-        assertEquals( shape, instance.getShape() );
-        assertThrows( Exception.class, () -> instance.setShape(0.0) );
-
+        PropertyChecker.checkGetSet(instance::getShape, instance::setShape,
+            instance.getShape(),
+            Arrays.asList(RANDOM.nextDouble()),
+            Arrays.asList(0.0));
     }
 
     @Override

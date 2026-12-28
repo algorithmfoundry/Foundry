@@ -15,10 +15,11 @@
 package gov.sandia.cognition.statistics.distribution;
 
 import gov.sandia.cognition.collection.IntegerSpan;
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.statistics.ClosedFormIntegerDistributionTestHarness;
+import java.util.Arrays;
 import java.util.Random;
-import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for GeometricDistributionTest.
@@ -112,16 +113,11 @@ public class GeometricDistributionTest
     public void testSetP()
     {
         System.out.println("setP");
-        double p = RANDOM.nextDouble();
         GeometricDistribution instance = this.createInstance();
-        instance.setP(p);
-        assertEquals( p, instance.getP() );
-
-        instance.setP(0.0);
-        instance.setP(1.0);
-
-        assertThrows( Exception.class, () -> instance.setP(-1.0) );
-        assertThrows( Exception.class, () -> instance.setP(2.0) );
+        PropertyChecker.checkGetSet(instance::getP, instance::setP,
+            instance.getP(),
+            Arrays.asList(RANDOM.nextDouble(), 0.0, 1.0),
+            Arrays.asList(-1.0, 2.0));
     }
 
     @Override

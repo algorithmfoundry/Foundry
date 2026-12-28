@@ -15,9 +15,10 @@
 
 package gov.sandia.cognition.learning.algorithm.minimization;
 
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.DifferentiableEvaluator;
 import gov.sandia.cognition.math.matrix.Vector;
-import static org.junit.Assert.assertThrows;
+import java.util.Arrays;
 
 /**
  * JUnit tests for class FunctionMinimizerGradientDescentTest
@@ -58,17 +59,12 @@ public class FunctionMinimizerGradientDescentTest
     public void testSetLearningRate()
     {
         System.out.println("setLearningRate");
-
         FunctionMinimizerGradientDescent instance = this.createInstance();
-        double v = instance.getLearningRate() / 2.0;
-        instance.setLearningRate(v);
-        assertEquals(v, instance.getLearningRate());
-
-        instance.setLearningRate(1.0);
-
-        assertThrows(Exception.class, () -> instance.setLearningRate(0.0));
-
-        assertThrows(Exception.class, () -> instance.setLearningRate(2.0));
+        PropertyChecker.checkGetSet(instance::getLearningRate,
+            instance::setLearningRate,
+            instance.getLearningRate(),
+            Arrays.asList(instance.getLearningRate() / 2.0, 1.0),
+            Arrays.asList(0.0, 2.0));
     }
 
     /**
@@ -90,17 +86,12 @@ public class FunctionMinimizerGradientDescentTest
     public void testSetMomentum()
     {
         System.out.println("setMomentum");
-
         FunctionMinimizerGradientDescent instance = this.createInstance();
-        double v = instance.getMomentum() / 2.0;
-        instance.setMomentum(v);
-        assertEquals(v, instance.getMomentum());
-
-        instance.setMomentum(0.0);
-
-        assertThrows(Exception.class, () -> instance.setMomentum(1.0));
-
-        assertThrows(Exception.class, () -> instance.setMomentum(-1.0));
+        PropertyChecker.checkGetSet(instance::getMomentum,
+            instance::setMomentum,
+            instance.getMomentum(),
+            Arrays.asList(instance.getMomentum() / 2.0, 0.0),
+            Arrays.asList(1.0, -1.0));
     }
 
     @Override

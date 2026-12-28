@@ -14,10 +14,11 @@
 
 package gov.sandia.cognition.statistics.distribution;
 
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.statistics.SmoothUnivariateDistributionTestHarness;
+import java.util.Arrays;
 import java.util.Random;
-import static org.junit.Assert.assertThrows;
 
 /**
  *
@@ -121,19 +122,14 @@ public class LogNormalDistributionTest
     public void testSetLogNormalVariance()
     {
         System.out.println( "setLogNormalVariance" );
-
         double m = RANDOM.nextGaussian();
         double v = RANDOM.nextDouble();
         LogNormalDistribution.PDF instance = new LogNormalDistribution.PDF( m, v );
-        assertEquals( v, instance.getLogNormalVariance() );
-
-        double v2 = v + 1;
-        instance.setLogNormalVariance( v2 );
-        assertEquals( v2, instance.getLogNormalVariance() );
-
-        assertThrows( Exception.class,
-            () -> instance.setLogNormalVariance( 0.0 ) );
-
+        PropertyChecker.checkGetSet(instance::getLogNormalVariance,
+            instance::setLogNormalVariance,
+            v,
+            Arrays.asList(v + 1),
+            Arrays.asList(0.0));
     }
 
     @Override

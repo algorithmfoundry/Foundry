@@ -17,14 +17,15 @@ package gov.sandia.cognition.learning.algorithm.tree;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.function.categorization.VectorElementThresholdCategorizer;
 import gov.sandia.cognition.learning.data.InputOutputPair;
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
 import gov.sandia.cognition.statistics.distribution.DefaultDataDistribution;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.HashMap;
 import java.util.Map;
 import junit.framework.TestCase;
-import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -432,30 +433,13 @@ instance.setDeciderLearner(new VectorThresholdHellingerDistanceLearner<String>()
 
     public void testSetLeafCountThreshold()
     {
-        int leafCountThreshold = CategorizationTreeLearner.DEFAULT_LEAF_COUNT_THRESHOLD;
         CategorizationTreeLearner<Vector3, String> instance =
             new CategorizationTreeLearner<Vector3, String>();
-        assertEquals(leafCountThreshold, instance.getLeafCountThreshold());
-
-        leafCountThreshold = 1;
-        instance.setLeafCountThreshold(leafCountThreshold);
-        assertEquals(leafCountThreshold, instance.getLeafCountThreshold());
-
-        leafCountThreshold = 2;
-        instance.setLeafCountThreshold(leafCountThreshold);
-        assertEquals(leafCountThreshold, instance.getLeafCountThreshold());
-
-        leafCountThreshold = 0;
-        instance.setLeafCountThreshold(leafCountThreshold);
-        assertEquals(leafCountThreshold, instance.getLeafCountThreshold());
-
-        leafCountThreshold = 10;
-        instance.setLeafCountThreshold(leafCountThreshold);
-        assertEquals(leafCountThreshold, instance.getLeafCountThreshold());
-
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setLeafCountThreshold(-1));
-        assertEquals(leafCountThreshold, instance.getLeafCountThreshold());
+        PropertyChecker.checkGetSet(instance::getLeafCountThreshold,
+            instance::setLeafCountThreshold,
+            CategorizationTreeLearner.DEFAULT_LEAF_COUNT_THRESHOLD,
+            Arrays.asList(1, 2, 0, 10),
+            Arrays.asList(-1));
     }
 
     public void testSetMaxDepth()

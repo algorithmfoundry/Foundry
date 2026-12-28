@@ -15,12 +15,13 @@
 package gov.sandia.cognition.learning.experiment;
 
 import gov.sandia.cognition.learning.data.PartitionedDataset;
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
 import java.util.Random;
 import junit.framework.TestCase;
-import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes: CrossFoldCreator
@@ -177,23 +178,11 @@ public class CrossFoldCreatorTest
     public void testSetNumFolds()
     {
         CrossFoldCreator<Double> instance = new CrossFoldCreator<Double>();
-        assertEquals(CrossFoldCreator.DEFAULT_NUM_FOLDS, instance.getNumFolds());
-        
-        int numFolds = CrossFoldCreator.DEFAULT_NUM_FOLDS * 10;
-        instance.setNumFolds(numFolds);
-        assertEquals(numFolds, instance.getNumFolds());
-        
-        numFolds = numFolds + 1;
-        instance.setNumFolds(numFolds);
-        assertEquals(numFolds, instance.getNumFolds());
-        
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setNumFolds(1));
-        
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setNumFolds(0));
-        
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setNumFolds(-1));
+        PropertyChecker.checkGetSet(instance::getNumFolds,
+            instance::setNumFolds,
+            CrossFoldCreator.DEFAULT_NUM_FOLDS,
+            Arrays.asList(CrossFoldCreator.DEFAULT_NUM_FOLDS * 10,
+                (CrossFoldCreator.DEFAULT_NUM_FOLDS * 10) + 1),
+            Arrays.asList(1, 0, -1));
     }
 }

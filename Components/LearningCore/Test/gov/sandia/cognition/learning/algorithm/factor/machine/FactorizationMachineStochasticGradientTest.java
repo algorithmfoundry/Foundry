@@ -13,12 +13,14 @@ import gov.sandia.cognition.algorithm.event.AbstractIterativeAlgorithmListener;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.performance.MeanSquaredErrorEvaluator;
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 import org.junit.Test;
@@ -313,22 +315,13 @@ public class FactorizationMachineStochasticGradientTest
     @Test
     public void testSetLearningRate()
     {
-        double learningRate = FactorizationMachineStochasticGradient.DEFAULT_LEARNING_RATE;
         FactorizationMachineStochasticGradient instance =
             new FactorizationMachineStochasticGradient();
-        assertEquals(learningRate, instance.getLearningRate(), 0.0);
-        
-        learningRate = 0.2;
-        instance.setLearningRate(learningRate);
-        assertEquals(learningRate, instance.getLearningRate(), 0.0);
-        
-        double[] badValues = {0.0, -0.1, -2.2, Double.NaN };
-        for (double badValue : badValues)
-        {
-            assertThrows(IllegalArgumentException.class,
-                () -> instance.setLearningRate(badValue));
-            assertEquals(learningRate, instance.getLearningRate(), 0.0);
-        }
+        PropertyChecker.checkGetSet(instance::getLearningRate,
+            instance::setLearningRate,
+            FactorizationMachineStochasticGradient.DEFAULT_LEARNING_RATE,
+            Arrays.asList(0.2),
+            Arrays.asList(0.0, -0.1, -2.2, Double.NaN));
     }
     
 }
