@@ -577,6 +577,33 @@ public class DatasetUtilTest
             Collections.emptyList(), String::length).isEmpty());
     }
 
+    /** Tests pairing inputs with the outputs of a function. */
+    public void testCreateInputOutputPairs()
+    {
+        final List<String> inputs = Arrays.asList("b", null, "a", "b");
+        final StringBuilder history = new StringBuilder();
+        final Evaluator<Object, String> record = (
+            final Object value) -> history.append(value).toString();
+        final List<InputOutputPair<String, String>> pairs =
+            DatasetUtil.createInputOutputPairs(inputs, record);
+        assertEquals(4, pairs.size());
+        for (int i = 0; i < inputs.size(); i++)
+        {
+            assertSame(inputs.get(i), pairs.get(i).getInput());
+        }
+
+        // The inputs were evaluated once each, in order.
+        assertEquals(Arrays.asList("b", "bnull", "bnulla", "bnullab"),
+            DatasetUtil.outputsList(pairs));
+
+        assertTrue(DatasetUtil.createInputOutputPairs(
+            Collections.<String>emptyList(), record).isEmpty());
+        assertThrows(IllegalArgumentException.class, () ->
+            DatasetUtil.createInputOutputPairs(null, record));
+        assertThrows(IllegalArgumentException.class, () ->
+            DatasetUtil.createInputOutputPairs(inputs, null));
+    }
+
     /** Tests input conversion with an unchanged label. */
     public void testTransformInputs()
     {
