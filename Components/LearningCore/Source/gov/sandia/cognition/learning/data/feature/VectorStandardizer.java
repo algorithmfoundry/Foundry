@@ -12,9 +12,8 @@ import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.evaluator.ReversibleEvaluator;
 import gov.sandia.cognition.learning.algorithm.BatchLearner;
-import gov.sandia.cognition.learning.data.DatasetUtil;
+import gov.sandia.cognition.math.MultivariateStatisticsUtil;
 import gov.sandia.cognition.math.matrix.Vector;
-import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.VectorInputEvaluator;
 import gov.sandia.cognition.math.matrix.VectorOutputEvaluator;
 import gov.sandia.cognition.math.matrix.VectorUtil;
@@ -22,6 +21,7 @@ import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.ObjectUtil;
+import gov.sandia.cognition.util.Pair;
 import java.util.Collection;
 
 /**
@@ -247,33 +247,11 @@ public class VectorStandardizer
         {
             ArgumentChecker.assertIsNotEmpty("data", data);
 
-            final int dimensionality = DatasetUtil.getDimensionality(data);
-            final VectorFactory<?> vectorFactory =
-                VectorFactory.getDenseDefault();
-            final Vector mean = vectorFactory.createVector(dimensionality);
-            final Vector variance = vectorFactory.createVector(dimensionality);
-            final Vector difference =
-                vectorFactory.createVector(dimensionality);
-
-            // Update the mean and the sum of squared differences from it one
-            // example at a time. The difference is exactly zero for an element
-            // that is always the same, so there is no round-off in its
-            // variance.
-            long count = 0;
-            for (final Vectorizable example : data)
-            {
-                final Vector vector = example.convertToVector();
-                mean.assertSameDimensionality(vector);
-
-                count++;
-                difference.zero();
-                difference.plusEquals(vector);
-                difference.minusEquals(mean);
-                mean.scaledPlusEquals(1.0 / count, difference);
-                difference.dotTimesEquals(difference);
-                variance.scaledPlusEquals((count - 1.0) / count, difference);
-            }
-            variance.scaleEquals(1.0 / count);
+            final Pair<Vector, Vector> meanAndVariance =
+                MultivariateStatisticsUtil.computeMeanAndPopulationVariance(
+                    data);
+            final Vector mean = meanAndVariance.getFirst();
+            final Vector variance = meanAndVariance.getSecond();
 
             // Turn the variances into standard deviations, leaving the scale
             // of constant elements alone.

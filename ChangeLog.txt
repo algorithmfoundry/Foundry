@@ -60,6 +60,7 @@ Changes since last release:
     * Added MathUtil.log and logEquals for arrays.
     * Added MathUtil.divideOrZero.
     * Added MathUtil.sum for arrays.
+    * Added MultivariateStatisticsUtil.computeMeanAndPopulationVariance and computeMeanAndSampleVariance for the elements of vectors.
     * Fixed the incomplete gamma and beta functions throwing exceptions for NaN. They now give NaN.
     * Fixed the incomplete gamma and beta functions failing for large parameters.
     * Fixed MutableInteger and MutableLong scaledPlusEquals and scaledMinusEquals not matching scaledPlus and scaledMinus.

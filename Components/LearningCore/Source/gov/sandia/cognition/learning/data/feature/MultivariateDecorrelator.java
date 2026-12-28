@@ -17,7 +17,7 @@ package gov.sandia.cognition.learning.data.feature;
 import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.learning.algorithm.BatchLearner;
 import gov.sandia.cognition.learning.data.DatasetUtil;
-import gov.sandia.cognition.math.RingAccumulator;
+import gov.sandia.cognition.math.MultivariateStatisticsUtil;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
@@ -31,6 +31,7 @@ import gov.sandia.cognition.statistics.distribution.MultivariateGaussian;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.ObjectUtil;
+import gov.sandia.cognition.util.Pair;
 import java.util.Collection;
 
 /**
@@ -262,30 +263,10 @@ public class MultivariateDecorrelator
         final double defaultCovariance)
     {
         ArgumentChecker.assertIsNotEmpty("values", values);
-        final int count = values.size();
-
-        // Compute the mean.
-        final RingAccumulator<Vector> meanAccumulator =
-            new RingAccumulator<Vector>();
-        for (Vectorizable value : values)
-        {
-            meanAccumulator.accumulate(value.convertToVector());
-        }
-
-        final Vector mean = meanAccumulator.getMean();
-
-        // Compute the variance.
-        final Vector variance = 
-            VectorFactory.getDefault().createVector( mean.getDimensionality() );
-        for (Vectorizable value : values)
-        {
-            final Vector difference = value.convertToVector().minus(mean);
-            difference.dotTimesEquals(difference);
-            variance.plusEquals(difference);
-        }
-
-        // Compute the total variance.
-        variance.scaleEquals(1.0 / (double) count);
+        final Pair<Vector, Vector> meanAndVariance =
+            MultivariateStatisticsUtil.computeMeanAndPopulationVariance(values);
+        final Vector mean = meanAndVariance.getFirst();
+        final Vector variance = meanAndVariance.getSecond();
 
         // Add the default covariance to the variance.
         variance.plusEquals(VectorFactory.getDefault().createVector(

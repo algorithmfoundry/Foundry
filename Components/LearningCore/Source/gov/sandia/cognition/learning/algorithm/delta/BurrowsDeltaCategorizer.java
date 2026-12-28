@@ -16,15 +16,17 @@ package gov.sandia.cognition.learning.algorithm.delta;
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationReferences;
 import gov.sandia.cognition.annotation.PublicationType;
+import gov.sandia.cognition.learning.data.DatasetUtil;
 import gov.sandia.cognition.learning.data.DefaultWeightedValueDiscriminant;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.data.ValueDiscriminantPair;
-import gov.sandia.cognition.math.UnivariateStatisticsUtil;
+import gov.sandia.cognition.math.MultivariateStatisticsUtil;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.ObjectUtil;
+import gov.sandia.cognition.util.Pair;
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.List;
 
 /**
  * The regular Burrows' Delta algorithm implementation.
@@ -150,28 +152,24 @@ public class BurrowsDeltaCategorizer<CategoryType>
             // Map for storing stddev for each feature for fast lookup
             ArrayList<Double> featureStddev = new ArrayList<Double>();
 
-            // Get size of feature vectors (all feature vectors have the same size)
-            int vectorSize = 0;
-            for (InputOutputPair<? extends Vector, CategoryType> pair : trainingSet) 
-            {
-                    Vector vector = pair.getInput();
-                    vectorSize = vector.getDimensionality();
-                    break;
-            }
+            ArgumentChecker.assertIsNotNull("trainingSet", trainingSet);
 
             // Learn stats about the relative frequencies of each feature in the feature vector
-            for (int featureIndex = 0; featureIndex < vectorSize; featureIndex++)
+            final Pair<Vector, Vector> meanAndVariance =
+                MultivariateStatisticsUtil.computeMeanAndSampleVariance(
+                    DatasetUtil.inputsList(trainingSet));
+            if (meanAndVariance != null)
             {
-                List<Double> observations = new ArrayList<Double>();
-                for (InputOutputPair<? extends Vector, CategoryType> pair : trainingSet) 
+                final Vector variance = meanAndVariance.getSecond();
+                final int vectorSize = variance.getDimensionality();
+                for (int featureIndex = 0; featureIndex < vectorSize; featureIndex++)
                 {
-                    Vector vector = pair.getInput();
-                    observations.add(vector.get(featureIndex));
+                    final double stddev =
+                        Math.sqrt(variance.get(featureIndex));
+                    featureStddev.add(stddev == 0.0 ? 1E10 : stddev);
                 }
-                Double stddev = UnivariateStatisticsUtil.computeStandardDeviation(observations);
-                stddev = (stddev.equals(0.0)) ? 1E10 : stddev;
-                featureStddev.add(stddev);
             }
+            // else - There is no training data, so there are no features.
 
             // Return evaluator
             // The categorizer gets its own copy of the learner, so that learning
