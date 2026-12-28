@@ -1,20 +1,12 @@
 **/nbproject/private/
-**/Build/
-# Not **/Distribution/, which hides the statistics/distribution packages where
-# file names ignore case.
+# Build output. Not **/Build/ or **/Distribution/, which would hide packages with
+# those names, such as statistics/distribution, where file names ignore case.
+/Build/
+/Components/*/Build/
+/Tools/*/Build/
+/Distribution/
 /Components/*/Distribution/
 .DS_Store
-/Components/CommonData/Build/
-/Components/CommonExamples/Build/
-/Components/FrameworkCore/Build/
-/Components/LearningCore/Build/
-/Components/FrameworkExamples/Build/
-/Components/FrameworkLearning/Build/
-/Components/LearningExamples/Build/
-/Components/TextCore/Build/
-/Components/TextExamples/Build/
-/Build/
-/Distribution/
 /nbproject/private/
 /Components/LearningCore/nbproject/private/
 /Components/CommonData/nbproject/private/
