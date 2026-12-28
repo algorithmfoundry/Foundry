@@ -14,9 +14,10 @@
 
 package gov.sandia.cognition.statistics.distribution;
 
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.statistics.SmoothUnivariateDistributionTestHarness;
-import static org.junit.Assert.assertThrows;
+import java.util.Arrays;
 
 /**
  * Unit tests for LaplaceDistributionTest.
@@ -92,12 +93,10 @@ public class LaplaceDistributionTest
     {
         System.out.println("setScale");
         LaplaceDistribution instance = this.createInstance();
-
-        double scale = RANDOM.nextDouble() * 10.0;
-        instance.setScale(scale);
-        assertEquals( scale, instance.getScale() );
-
-        assertThrows( Exception.class, () -> instance.setScale(0.0) );
+        PropertyChecker.checkGetSet(instance::getScale, instance::setScale,
+            instance.getScale(),
+            Arrays.asList(RANDOM.nextDouble() * 10.0),
+            Arrays.asList(0.0));
     }
 
     @Override

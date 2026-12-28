@@ -20,8 +20,10 @@ import java.util.Random;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.function.categorization.LinearBinaryCategorizer;
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import java.util.ArrayList;
+import java.util.Arrays;
 import gov.sandia.cognition.math.matrix.Vector;
 import org.junit.Test;
 import static org.junit.Assert.*;
@@ -155,26 +157,13 @@ public class ConfidenceWeightedDiagonalVarianceTest
     @Test
     public void testSetConfidence()
     {
-        double confidence = ConfidenceWeightedDiagonalVariance.DEFAULT_CONFIDENCE;
         ConfidenceWeightedDiagonalVariance instance = new ConfidenceWeightedDiagonalVariance();
-        instance.setConfidence(confidence);
-        assertEquals(confidence, instance.getConfidence(), 0.0);
-
-        double[] goodValues = { 0.5, 0.9, 0.95, 0.99, 0.999, 0.0, 1.0, random.nextDouble() };
-        for (double goodValue : goodValues)
-        {
-            confidence = goodValue;
-            instance.setConfidence(confidence);
-            assertEquals(confidence, instance.getConfidence(), 0.0);
-        }
-
-        double[] badValues = { 1.1, -0.1, -1.0, -1.1, -random.nextDouble() };
-        for (double badValue : badValues)
-        {
-            assertThrows(IllegalArgumentException.class,
-                () -> instance.setConfidence(badValue));
-            assertEquals(confidence, instance.getConfidence(), 0.0);
-        }
+        PropertyChecker.checkGetSet(instance::getConfidence,
+            instance::setConfidence,
+            ConfidenceWeightedDiagonalVariance.DEFAULT_CONFIDENCE,
+            Arrays.asList(0.5, 0.9, 0.95, 0.99, 0.999, 0.0, 1.0,
+                random.nextDouble()),
+            Arrays.asList(1.1, -0.1, -1.0, -1.1, -random.nextDouble()));
     }
 
     /**
@@ -192,26 +181,12 @@ public class ConfidenceWeightedDiagonalVarianceTest
     @Test
     public void testSetDefaultVariance()
     {
-        double defaultVariance = ConfidenceWeightedDiagonalVariance.DEFAULT_DEFAULT_VARIANCE;
         ConfidenceWeightedDiagonalVariance instance = new ConfidenceWeightedDiagonalVariance();
-        instance.setDefaultVariance(defaultVariance);
-        assertEquals(defaultVariance, instance.getDefaultVariance(), 0.0);
-
-        double[] goodValues = { 1e-10, 0.1, 0.5, 1.0, 10.0, random.nextDouble() };
-        for (double goodValue : goodValues)
-        {
-            defaultVariance = goodValue;
-            instance.setDefaultVariance(defaultVariance);
-            assertEquals(defaultVariance, instance.getDefaultVariance(), 0.0);
-        }
-
-        double[] badValues = { 0.0, -0.1, -1.0, -1.1, -random.nextDouble() };
-        for (double badValue : badValues)
-        {
-            assertThrows(IllegalArgumentException.class,
-                () -> instance.setDefaultVariance(badValue));
-            assertEquals(defaultVariance, instance.getDefaultVariance(), 0.0);
-        }
+        PropertyChecker.checkGetSet(instance::getDefaultVariance,
+            instance::setDefaultVariance,
+            ConfidenceWeightedDiagonalVariance.DEFAULT_DEFAULT_VARIANCE,
+            Arrays.asList(1e-10, 0.1, 0.5, 1.0, 10.0, random.nextDouble()),
+            Arrays.asList(0.0, -0.1, -1.0, -1.1, -random.nextDouble()));
     }
 
 

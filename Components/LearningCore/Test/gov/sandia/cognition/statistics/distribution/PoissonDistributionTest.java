@@ -16,12 +16,13 @@ package gov.sandia.cognition.statistics.distribution;
 
 import gov.sandia.cognition.collection.CollectionUtil;
 import gov.sandia.cognition.collection.IntegerSpan;
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.statistics.ClosedFormIntegerDistributionTestHarness;
 import gov.sandia.cognition.util.DefaultWeightedValue;
 import gov.sandia.cognition.util.WeightedValue;
 import java.util.ArrayList;
-import static org.junit.Assert.assertThrows;
+import java.util.Arrays;
 
 /**
  * Unit tests for PoissonDistributionTest.
@@ -144,13 +145,10 @@ public class PoissonDistributionTest
         System.out.println("setRate");
         PoissonDistribution instance = this.createInstance();
         assertTrue( instance.getRate() > 0.0 );
-
-        double v = RANDOM.nextDouble() * 10.0;
-        instance.setRate(v);
-        assertEquals( v, instance.getRate() );
-
-        assertThrows( Exception.class, () -> instance.setRate(0.0) );
-
+        PropertyChecker.checkGetSet(instance::getRate, instance::setRate,
+            instance.getRate(),
+            Arrays.asList(RANDOM.nextDouble() * 10.0),
+            Arrays.asList(0.0));
     }
 
     @Override

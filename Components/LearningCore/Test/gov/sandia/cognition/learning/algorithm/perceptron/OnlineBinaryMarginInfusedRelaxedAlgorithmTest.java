@@ -19,7 +19,9 @@ import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.learning.function.categorization.LinearBinaryCategorizer;
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import org.junit.Test;
+import java.util.Arrays;
 import static org.junit.Assert.*;
 
 /**
@@ -132,26 +134,13 @@ public class OnlineBinaryMarginInfusedRelaxedAlgorithmTest
     @Test
     public void testSetMinMargin()
     {
-        double minMargin = OnlineBinaryMarginInfusedRelaxedAlgorithm.DEFAULT_MIN_MARGIN;
         OnlineBinaryMarginInfusedRelaxedAlgorithm instance =
             new OnlineBinaryMarginInfusedRelaxedAlgorithm();
-        assertEquals(minMargin, instance.getMinMargin(), 0.0);
-
-        double[] goodValues = { 0.0, 0.1, 1.0, 2.0 };
-        for (double goodValue : goodValues)
-        {
-            minMargin = goodValue;
-            instance.setMinMargin(minMargin);
-            assertEquals(minMargin, instance.getMinMargin(), 0.0);
-        }
-
-        double[] badValues = {-0.1, -1.0, -2.0};
-        for (double badValue : badValues)
-        {
-            assertThrows(IllegalArgumentException.class,
-                () -> instance.setMinMargin(badValue));
-            assertEquals(minMargin, instance.getMinMargin(), 0.0);
-        }
+        PropertyChecker.checkGetSet(instance::getMinMargin,
+            instance::setMinMargin,
+            OnlineBinaryMarginInfusedRelaxedAlgorithm.DEFAULT_MIN_MARGIN,
+            Arrays.asList(0.0, 0.1, 1.0, 2.0),
+            Arrays.asList(-0.1, -1.0, -2.0));
     }
 
 }

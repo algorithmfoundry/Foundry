@@ -9,10 +9,11 @@
 package gov.sandia.cognition.learning.algorithm.ensemble;
 
 import gov.sandia.cognition.learning.algorithm.perceptron.Perceptron;
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.Vector;
+import java.util.Arrays;
 import java.util.Random;
 import junit.framework.TestCase;
-import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for class AbstractBaggingLearner.
@@ -125,32 +126,13 @@ public class AbstractBaggingLearnerTest
      */
     public void testSetPercentToSample()
     {
-        double percentToSample = BaggingCategorizerLearner.DEFAULT_PERCENT_TO_SAMPLE;
         AbstractBaggingLearner<Vector, Boolean, ?, ?> instance =
             new BaggingCategorizerLearner<Vector, Boolean>();
-        assertEquals(percentToSample, instance.getPercentToSample(), 0.0);
-
-        percentToSample = 0.99;
-        instance.setPercentToSample(percentToSample);
-        assertEquals(percentToSample, instance.getPercentToSample(), 0.0);
-
-        percentToSample = 0.5;
-        instance.setPercentToSample(percentToSample);
-        assertEquals(percentToSample, instance.getPercentToSample(), 0.0);
-
-        percentToSample = 0.0001;
-        instance.setPercentToSample(percentToSample);
-        assertEquals(percentToSample, instance.getPercentToSample(), 0.0);
-
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setPercentToSample(0.0));
-        assertEquals(percentToSample, instance.getPercentToSample(), 0.0);
-
-
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setPercentToSample(-0.1));
-        assertEquals(percentToSample, instance.getPercentToSample(), 0.0);
-
+        PropertyChecker.checkGetSet(instance::getPercentToSample,
+            instance::setPercentToSample,
+            BaggingCategorizerLearner.DEFAULT_PERCENT_TO_SAMPLE,
+            Arrays.asList(0.99, 0.5, 0.0001),
+            Arrays.asList(0.0, -0.1));
     }
 
     /**

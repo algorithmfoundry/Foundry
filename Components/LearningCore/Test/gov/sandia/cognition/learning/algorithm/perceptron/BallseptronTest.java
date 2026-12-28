@@ -16,11 +16,13 @@ import gov.sandia.cognition.learning.algorithm.perceptron.KernelizableBinaryCate
 import gov.sandia.cognition.learning.algorithm.perceptron.Ballseptron;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.function.categorization.LinearBinaryCategorizer;
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import gov.sandia.cognition.statistics.distribution.MultivariateGaussian;
 import gov.sandia.cognition.util.ObjectUtil;
 import org.junit.Test;
+import java.util.Arrays;
 import static org.junit.Assert.*;
 
 /**
@@ -165,29 +167,11 @@ public class BallseptronTest
     @Test
     public void testSetRadius()
     {
-        double radius = Ballseptron.DEFAULT_RADIUS;
         Ballseptron instance = new Ballseptron();
-        assertEquals(radius, instance.getRadius(), 0.0);
-
-        radius = 2.0 * radius;
-        instance.setRadius(radius);
-        assertEquals(radius, instance.getRadius(), 0.0);
-
-        radius = 1.0;
-        instance.setRadius(radius);
-        assertEquals(radius, instance.getRadius(), 0.0);
-
-        radius = 0.00000001;
-        instance.setRadius(radius);
-        assertEquals(radius, instance.getRadius(), 0.0);
-
-        double[] badValues = {0.0, -0.1, -1.0};
-        for (double badValue : badValues)
-        {
-            assertThrows(IllegalArgumentException.class,
-                () -> instance.setRadius(badValue));
-            assertEquals(radius, instance.getRadius(), 0.0);
-        }
+        PropertyChecker.checkGetSet(instance::getRadius, instance::setRadius,
+            Ballseptron.DEFAULT_RADIUS,
+            Arrays.asList(2.0 * Ballseptron.DEFAULT_RADIUS, 1.0, 0.00000001),
+            Arrays.asList(0.0, -0.1, -1.0));
     }
 
 }

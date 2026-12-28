@@ -19,13 +19,14 @@ import gov.sandia.cognition.algorithm.event.AbstractIterativeAlgorithmListener;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.function.categorization.LinearBinaryCategorizer;
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Vectorizable;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Random;
 import junit.framework.TestCase;
-import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for class PrimalEstimatedSubGradient.
@@ -165,30 +166,13 @@ public class PrimalEstimatedSubGradientTest
      */
     public void testSetSampleSize()
     {
-        int sampleSize = PrimalEstimatedSubGradient.DEFAULT_SAMPLE_SIZE;
         PrimalEstimatedSubGradient instance = new PrimalEstimatedSubGradient();
-        assertEquals(sampleSize, instance.getSampleSize());
-
-        sampleSize /= 3;
-        instance.setSampleSize(sampleSize);
-        assertEquals(sampleSize, instance.getSampleSize());
-
-        sampleSize = Integer.MAX_VALUE;
-        instance.setSampleSize(sampleSize);
-        assertEquals(sampleSize, instance.getSampleSize());
-
-        sampleSize = 1;
-        instance.setSampleSize(sampleSize);
-        assertEquals(sampleSize, instance.getSampleSize());
-
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setSampleSize(0));
-        assertEquals(sampleSize, instance.getSampleSize());
-
-
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setSampleSize(-1));
-        assertEquals(sampleSize, instance.getSampleSize());
+        PropertyChecker.checkGetSet(instance::getSampleSize,
+            instance::setSampleSize,
+            PrimalEstimatedSubGradient.DEFAULT_SAMPLE_SIZE,
+            Arrays.asList(PrimalEstimatedSubGradient.DEFAULT_SAMPLE_SIZE / 3,
+                Integer.MAX_VALUE, 1),
+            Arrays.asList(0, -1));
     }
 
     /**
@@ -204,29 +188,14 @@ public class PrimalEstimatedSubGradientTest
      */
     public void testSetRegularizationWeight()
     {
-        double regularizationWeight = PrimalEstimatedSubGradient.DEFAULT_REGULARIZATION_WEIGHT;
         PrimalEstimatedSubGradient instance = new PrimalEstimatedSubGradient();
-        assertEquals(regularizationWeight, instance.getRegularizationWeight(), 0.0);
-
-        regularizationWeight *= this.random.nextDouble();
-        instance.setRegularizationWeight(regularizationWeight);
-        assertEquals(regularizationWeight, instance.getRegularizationWeight(), 0.0);
-
-        regularizationWeight = 1.0;
-        instance.setRegularizationWeight(regularizationWeight);
-        assertEquals(regularizationWeight, instance.getRegularizationWeight(), 0.0);
-
-        regularizationWeight = this.random.nextDouble();
-        instance.setRegularizationWeight(regularizationWeight);
-        assertEquals(regularizationWeight, instance.getRegularizationWeight(), 0.0);
-
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setRegularizationWeight(0.0));
-        assertEquals(regularizationWeight, instance.getRegularizationWeight(), 0.0);
-
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setRegularizationWeight(-0.1));
-        assertEquals(regularizationWeight, instance.getRegularizationWeight(), 0.0);
+        PropertyChecker.checkGetSet(instance::getRegularizationWeight,
+            instance::setRegularizationWeight,
+            PrimalEstimatedSubGradient.DEFAULT_REGULARIZATION_WEIGHT,
+            Arrays.asList(PrimalEstimatedSubGradient.DEFAULT_REGULARIZATION_WEIGHT
+                    * this.random.nextDouble(),
+                1.0, this.random.nextDouble()),
+            Arrays.asList(0.0, -0.1));
     }
 
     /**

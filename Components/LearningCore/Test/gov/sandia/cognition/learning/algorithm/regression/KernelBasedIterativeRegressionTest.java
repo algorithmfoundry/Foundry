@@ -20,14 +20,15 @@ import gov.sandia.cognition.learning.function.kernel.Kernel;
 import gov.sandia.cognition.learning.function.kernel.LinearKernel;
 import gov.sandia.cognition.learning.function.kernel.PolynomialKernel;
 import gov.sandia.cognition.learning.data.InputOutputPair;
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import gov.sandia.cognition.util.NamedValue;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Random;
 import junit.framework.TestCase;
-import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes: KernelBasedIterativeRegression
@@ -212,23 +213,11 @@ public class KernelBasedIterativeRegressionTest
     public void testSetMinSensitivity()
     {
         KernelBasedIterativeRegression<Vector> instance = new KernelBasedIterativeRegression<Vector>();
-        assertEquals( KernelBasedIterativeRegression.DEFAULT_MIN_SENSITIVITY, instance.getMinSensitivity() );
-
-        double minSensitivity = 0.5;
-        instance.setMinSensitivity( minSensitivity );
-        assertEquals( minSensitivity, instance.getMinSensitivity() );
-
-        minSensitivity = 100000.0;
-        instance.setMinSensitivity( minSensitivity );
-        assertEquals( minSensitivity, instance.getMinSensitivity() );
-
-
-        minSensitivity = 0.0;
-        instance.setMinSensitivity( minSensitivity );
-        assertEquals( minSensitivity, instance.getMinSensitivity() );
-
-        assertThrows( IllegalArgumentException.class,
-            () -> instance.setMinSensitivity( -1.0 ) );
+        PropertyChecker.checkGetSet(instance::getMinSensitivity,
+            instance::setMinSensitivity,
+            KernelBasedIterativeRegression.DEFAULT_MIN_SENSITIVITY,
+            Arrays.asList(0.5, 100000.0, 0.0),
+            Arrays.asList(-1.0));
     }
 
     /**

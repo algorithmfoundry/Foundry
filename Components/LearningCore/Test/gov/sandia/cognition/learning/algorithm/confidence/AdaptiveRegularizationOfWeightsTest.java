@@ -20,8 +20,10 @@ import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.function.categorization.LinearBinaryCategorizer;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Random;
 import gov.sandia.cognition.learning.function.categorization.DefaultConfidenceWeightedBinaryCategorizer;
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
@@ -199,27 +201,11 @@ public class AdaptiveRegularizationOfWeightsTest
     @Test
     public void testSetR()
     {
-        double r = AdaptiveRegularizationOfWeights.DEFAULT_R;
         AdaptiveRegularizationOfWeights instance = new AdaptiveRegularizationOfWeights();
-        assertEquals(r, instance.getR(), 0.0);
-
-        double[] goodValues = {0.001, 0.1, 0.5, 0.9, 1.0, 1.1, random.nextDouble() };
-
-        for (double goodValue : goodValues)
-        {
-            r = goodValue;
-            instance.setR(r);
-            assertEquals(r, instance.getR(), 0.0);
-        }
-
-
-        double[] badValues = {0.0, -0.1, -1.0, -1.1, -random.nextDouble() };
-        for (double badValue : badValues)
-        {
-            assertThrows(IllegalArgumentException.class,
-                () -> instance.setR(badValue));
-            assertEquals(r, instance.getR(), 0.0);
-        }
+        PropertyChecker.checkGetSet(instance::getR, instance::setR,
+            AdaptiveRegularizationOfWeights.DEFAULT_R,
+            Arrays.asList(0.001, 0.1, 0.5, 0.9, 1.0, 1.1, random.nextDouble()),
+            Arrays.asList(0.0, -0.1, -1.0, -1.1, -random.nextDouble()));
     }
 
 }

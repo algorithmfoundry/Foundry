@@ -14,9 +14,10 @@
 
 package gov.sandia.cognition.statistics.distribution;
 
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.statistics.SmoothUnivariateDistributionTestHarness;
-import static org.junit.Assert.assertThrows;
+import java.util.Arrays;
 
 /**
  *
@@ -84,16 +85,12 @@ public class BetaDistributionTest
     public void testSetAlpha()
     {
         System.out.println( "setAlpha" );
-
         BetaDistribution.PDF instance = this.createInstance().getProbabilityFunction();
         assertTrue( instance.getAlpha() > 0.0 );
-
-        double v = instance.getAlpha() + 1.0;
-        instance.setAlpha( v );
-        assertEquals( v, instance.getAlpha() );
-
-        assertThrows( Exception.class, () -> instance.setAlpha( 0.0 ) );
-
+        PropertyChecker.checkGetSet(instance::getAlpha, instance::setAlpha,
+            instance.getAlpha(),
+            Arrays.asList(instance.getAlpha() + 1.0),
+            Arrays.asList(0.0));
     }
 
     /**
@@ -116,15 +113,12 @@ public class BetaDistributionTest
     public void testSetBeta()
     {
         System.out.println( "setBeta" );
-
         BetaDistribution.PDF instance = this.createInstance().getProbabilityFunction();
         assertTrue( instance.getBeta() > 0.0 );
-
-        double v = instance.getBeta() + 1.0;
-        instance.setBeta( v );
-        assertEquals( v, instance.getBeta() );
-
-        assertThrows( Exception.class, () -> instance.setBeta( 0.0 ) );
+        PropertyChecker.checkGetSet(instance::getBeta, instance::setBeta,
+            instance.getBeta(),
+            Arrays.asList(instance.getBeta() + 1.0),
+            Arrays.asList(0.0));
     }
 
     @Override

@@ -1,5 +1,5 @@
 /*
- * File:            DefaultSummaryStatisticsTest.java
+ * File:            PropertyChecker.java
  * Authors:         Justin Basilico
  * Project:         Cognitive Foundry
  * 
@@ -8,8 +8,9 @@
 
 package gov.sandia.cognition.learning.test;
 
-import java.util.function.ObjDoubleConsumer;
-import java.util.function.ToDoubleFunction;
+import java.util.List;
+import java.util.function.Consumer;
+import java.util.function.Supplier;
 import static org.junit.Assert.*;
 
 /**
@@ -28,86 +29,61 @@ public class PropertyChecker
     {
         super();
     }
-    
+
     /**
-     * Checks that the getter/setter of a double property works as expected.
+     * Checks that the getter and setter of a property work as expected. For
+     * example:
+     * <pre>
+     * PropertyChecker.checkGetSet(kernel::getSigma, kernel::setSigma,
+     *     RadialBasisKernel.DEFAULT_SIGMA,
+     *     Arrays.asList(0.1, 2.0),
+     *     Arrays.asList(0.0, -1.0));
+     * </pre>
      *
      * @param   <T>
-     *      The type of the instance.
-     * @param   instance
-     *      The instance to check the getter/setter on.
-     * @param   name
-     *      The name of the property to check.
+     *      The type of the property. Its values are compared using equals.
      * @param   getter
      *      The getter for the property.
      * @param   setter
      *      The setter for the property.
      * @param   expectedInitialValue
-     *      The expected initial value from the setter.
+     *      The value the getter should return before the setter is called. The
+     *      setter must also accept it.
      * @param   goodValues
-     *      The array of good values to check. They should work when calling
-     *      the getter/setter.
+     *      The values that the setter should accept, in the order to set them.
+     *      The getter should return each one after it is set.
      * @param   badValues
-     *      The array of bad values to check. They should thrown an
-     *      {@link IllegalArgumentException} in the setter and the value should
-     *      remain unchanged.
+     *      The values that the setter should reject by throwing an
+     *      {@link IllegalArgumentException}, without changing the property.
      */
-    public static <T> void checkGetSetDouble(
-        final T instance,
-        final String name,
-        final ToDoubleFunction<T> getter,
-        final ObjDoubleConsumer<T> setter,
-        final double expectedInitialValue,
-        final double[] goodValues,
-        final double[] badValues)
+    public static <T> void checkGetSet(
+        final Supplier<? extends T> getter,
+        final Consumer<? super T> setter,
+        final T expectedInitialValue,
+        final List<? extends T> goodValues,
+        final List<? extends T> badValues)
     {
-        try
+        T expected = expectedInitialValue;
+        assertEquals("initial value", expected, getter.get());
+
+        setter.accept(expected);
+        assertEquals("after setting the initial value again",
+            expected, getter.get());
+
+        for (final T goodValue : goodValues)
         {
-            // Make sure the getter works.
-            double value = expectedInitialValue;
-            assertEquals(value, getter.applyAsDouble(instance), 0.0);
-
-            // Now make sure the setter works by setting the initial value
-            // again.
-            setter.accept(instance, expectedInitialValue);
-            assertEquals(value, getter.applyAsDouble(instance), 0.0);
-
-            for (final double goodValue : goodValues)
-            {
-                value = goodValue;
-                setter.accept(instance, value);
-                assertEquals(value, getter.applyAsDouble(instance), 0.0);
-            }
-
-            if (badValues != null)
-            {
-                for (final double badValue : badValues)
-                {
-                    boolean exceptionThrown = false;
-                    try
-                    {
-                        setter.accept(instance, badValue);
-                    }
-                    catch (Exception e)
-                    {
-                        exceptionThrown = e instanceof IllegalArgumentException
-                            || e.getCause() instanceof IllegalArgumentException;
-                    }
-                    finally
-                    {
-                        assertTrue("Expected an IllegalArgumentException when "
-                            + "calling setter for" + name + " with value " 
-                            + badValue + " but got none.",
-                            exceptionThrown);
-                    }
-
-                    assertEquals(value, getter.applyAsDouble(instance), 0.0);
-                }
-            }
+            setter.accept(goodValue);
+            expected = goodValue;
+            assertEquals("after setting a good value", expected, getter.get());
         }
-        catch (Exception e)
+
+        for (final T badValue : badValues)
         {
-            throw new RuntimeException(e);
+            assertThrows("setting the bad value " + badValue,
+                IllegalArgumentException.class, () -> setter.accept(badValue));
+            assertEquals("after rejecting the bad value " + badValue,
+                expected, getter.get());
         }
     }
+
 }

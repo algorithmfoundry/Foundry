@@ -24,16 +24,17 @@ import gov.sandia.cognition.learning.function.scalar.LinearDiscriminant;
 import gov.sandia.cognition.learning.function.scalar.PolynomialFunction;
 import gov.sandia.cognition.learning.function.scalar.VectorFunctionLinearDiscriminant;
 import gov.sandia.cognition.learning.function.vector.ScalarBasisSet;
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.VectorFunction;
 import gov.sandia.cognition.util.ObjectUtil;
 
+import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.Random;
 
 import junit.framework.TestCase;
-import static org.junit.Assert.assertThrows;
 
 /**
  * JUnit tests for class KernelWeightedRobustRegressionTest
@@ -147,15 +148,13 @@ public class KernelWeightedRobustRegressionTest
     public void testSetTolerance()
     {
         System.out.println( "setTolerance" );
-        double tolerance = this.random.nextDouble();
         KernelWeightedRobustRegression<Vector, Vector> instance = this.createInstance();
         assertTrue( instance.getTolerance() > 0.0 );
-
-        instance.setTolerance( tolerance );
-        assertEquals( tolerance, instance.getTolerance() );
-
-        assertThrows( Exception.class, () -> instance.setTolerance( 0.0 ) );
-
+        PropertyChecker.checkGetSet(instance::getTolerance,
+            instance::setTolerance,
+            instance.getTolerance(),
+            Arrays.asList(this.random.nextDouble()),
+            Arrays.asList(0.0));
     }
 
     /**

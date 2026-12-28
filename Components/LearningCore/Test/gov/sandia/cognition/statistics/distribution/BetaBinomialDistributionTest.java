@@ -14,9 +14,11 @@
 
 package gov.sandia.cognition.statistics.distribution;
 
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.statistics.ClosedFormIntegerDistributionTestHarness;
+import java.util.Arrays;
 import java.util.Collection;
 import static org.junit.Assert.assertThrows;
 
@@ -160,10 +162,10 @@ public class BetaBinomialDistributionTest
     {
         System.out.println("setScale");
         BetaBinomialDistribution instance = this.createInstance();
-        double scale = RANDOM.nextDouble();
-        instance.setScale(scale);
-        assertEquals( scale, instance.getScale() );
-        assertThrows( Exception.class, () -> instance.setScale(0.0) );
+        PropertyChecker.checkGetSet(instance::getScale, instance::setScale,
+            instance.getScale(),
+            Arrays.asList(RANDOM.nextDouble()),
+            Arrays.asList(0.0));
     }
 
     /**
@@ -183,11 +185,10 @@ public class BetaBinomialDistributionTest
     {
         System.out.println("setN");
         BetaBinomialDistribution instance = this.createInstance();
-        int n = RANDOM.nextInt(11);
-        instance.setN(n);
-        assertEquals( n, instance.getN() );
-
-        assertThrows( Exception.class, () -> instance.setN(0) );
+        PropertyChecker.checkGetSet(instance::getN, instance::setN,
+            instance.getN(),
+            Arrays.asList(RANDOM.nextInt(11)),
+            Arrays.asList(0));
     }
 
     @Override

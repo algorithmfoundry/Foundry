@@ -20,13 +20,14 @@ import gov.sandia.cognition.learning.algorithm.regression.LinearRegression;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.function.kernel.RadialBasisKernel;
 import gov.sandia.cognition.learning.function.scalar.LinearDiscriminantWithBias;
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.statistics.ClosedFormDistribution;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Random;
 import junit.framework.TestCase;
-import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for GaussianProcessRegressionTest.
@@ -161,13 +162,11 @@ public class GaussianProcessRegressionTest
     {
         System.out.println("setOutputVariance");
         GaussianProcessRegression<Vectorizable> instance = this.createInstance();
-        double outputVariance = RANDOM.nextDouble();
-        instance.setOutputVariance(outputVariance);
-        assertEquals( outputVariance, instance.getOutputVariance() );
-        instance.setOutputVariance(0.0);
-        assertEquals( 0.0, instance.getOutputVariance() );
-        assertThrows( Exception.class, () -> instance.setOutputVariance(-1.0) );
-
+        PropertyChecker.checkGetSet(instance::getOutputVariance,
+            instance::setOutputVariance,
+            instance.getOutputVariance(),
+            Arrays.asList(RANDOM.nextDouble(), 0.0),
+            Arrays.asList(-1.0));
     }
 
     /**

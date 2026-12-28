@@ -14,12 +14,13 @@
 package gov.sandia.cognition.learning.experiment;
 
 import gov.sandia.cognition.learning.data.PartitionedDataset;
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
 import java.util.Random;
 import junit.framework.TestCase;
-import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for class RandomByTwoFoldCreator.
@@ -196,27 +197,11 @@ public class RandomByTwoFoldCreatorTest
     {
         int numSplits = RandomByTwoFoldCreator.DEFAULT_NUM_SPLITS;
         RandomByTwoFoldCreator<Double> instance = new RandomByTwoFoldCreator<Double>();
-        assertEquals(numSplits, instance.getNumSplits());
-
-        numSplits = numSplits * 10;
-        instance.setNumSplits(numSplits);
-        assertEquals(numSplits, instance.getNumSplits());
-
-        numSplits = 1;
-        instance.setNumSplits(numSplits);
-        assertEquals(numSplits, instance.getNumSplits());
-
-        numSplits = this.random.nextInt(147);
-        instance.setNumSplits(numSplits);
-        assertEquals(numSplits, instance.getNumSplits());
-        
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setNumSplits(0));
-        assertEquals(numSplits, instance.getNumSplits());
-
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setNumSplits(-1));
-        assertEquals(numSplits, instance.getNumSplits());
+        PropertyChecker.checkGetSet(instance::getNumSplits,
+            instance::setNumSplits,
+            numSplits,
+            Arrays.asList(numSplits * 10, 1, this.random.nextInt(147)),
+            Arrays.asList(0, -1));
     }
 
 }

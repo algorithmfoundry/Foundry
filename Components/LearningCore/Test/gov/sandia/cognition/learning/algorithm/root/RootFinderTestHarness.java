@@ -16,13 +16,14 @@ package gov.sandia.cognition.learning.algorithm.root;
 import gov.sandia.cognition.learning.algorithm.minimization.line.interpolator.LineBracketInterpolatorTestHarness.CosineFunction;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.function.scalar.AtanFunction;
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.AbstractUnivariateScalarFunction;
 import gov.sandia.cognition.math.DifferentiableEvaluator;
 import gov.sandia.cognition.statistics.method.StudentTConfidence;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Random;
 import junit.framework.TestCase;
-import static org.junit.Assert.assertThrows;
 
 /**
  * JUnit tests for class RootFinderTestHarness
@@ -233,14 +234,11 @@ public abstract class RootFinderTestHarness
         System.out.println( "setTolerance" );
         double tolerance = random.nextDouble();
         RootFinder instance = this.createInstance();
-        instance.setTolerance( tolerance );
-        assertEquals( tolerance, instance.getTolerance() );
-        
-        instance.setTolerance( 0.0 );
-        assertEquals( 0.0, instance.getTolerance() );
-        
-        assertThrows( Exception.class,
-            () -> instance.setTolerance( -tolerance ) );
+        PropertyChecker.checkGetSet(instance::getTolerance,
+            instance::setTolerance,
+            instance.getTolerance(),
+            Arrays.asList(tolerance, 0.0),
+            Arrays.asList(-tolerance));
     }
 
     /**

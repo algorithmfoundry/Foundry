@@ -14,13 +14,14 @@
 
 package gov.sandia.cognition.learning.function.kernel;
 
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import java.util.Arrays;
 import java.util.Random;
 import junit.framework.Test;
 import junit.framework.TestCase;
 import junit.framework.TestSuite;
-import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -124,22 +125,9 @@ public class WeightedKernelTest
     public void testSetWeight()
     {
         WeightedKernel<Vector> instance = new WeightedKernel<Vector>();
-        assertEquals(WeightedKernel.DEFAULT_WEIGHT, instance.getWeight());
-        
-        double weight = RANDOM.nextDouble();
-        instance.setWeight(weight);
-        assertEquals(weight, instance.getWeight());
-        
-        weight = 0.0;
-        instance.setWeight(weight);
-        assertEquals(weight, instance.getWeight());
-        
-        weight = 4.7;
-        instance.setWeight(weight);
-        assertEquals(weight, instance.getWeight());
-        
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setWeight(-1.0));
-            
+        PropertyChecker.checkGetSet(instance::getWeight, instance::setWeight,
+            WeightedKernel.DEFAULT_WEIGHT,
+            Arrays.asList(RANDOM.nextDouble(), 0.0, 4.7),
+            Arrays.asList(-1.0));
     }
 }

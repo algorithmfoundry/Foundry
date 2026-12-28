@@ -18,12 +18,13 @@ import gov.sandia.cognition.learning.algorithm.regression.KernelBasedIterativeRe
 import gov.sandia.cognition.learning.algorithm.regression.LinearRegression;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
 import gov.sandia.cognition.util.CloneableSerializable;
 import java.util.ArrayList;
+import java.util.Arrays;
 import junit.framework.TestCase;
-import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes: RegressionTreeLearner
@@ -226,23 +227,11 @@ public class RegressionTreeLearnerTest
     {
         RegressionTreeLearner<Vector3> instance = 
             new RegressionTreeLearner<Vector3>();
-        assertEquals(RegressionTreeLearner.DEFAULT_LEAF_COUNT_THRESHOLD, 
-            instance.getLeafCountThreshold());
-        
-        int leafCountThreshold = 
-            RegressionTreeLearner.DEFAULT_LEAF_COUNT_THRESHOLD + 1;
-        instance.setLeafCountThreshold(leafCountThreshold);
-        assertEquals(leafCountThreshold, instance.getLeafCountThreshold());
-        
-        leafCountThreshold = 1;
-        instance.setLeafCountThreshold(leafCountThreshold);
-        assertEquals(leafCountThreshold, instance.getLeafCountThreshold());
-        
-        leafCountThreshold = 0;
-        instance.setLeafCountThreshold(leafCountThreshold);
-        assertEquals(leafCountThreshold, instance.getLeafCountThreshold());
-        
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setLeafCountThreshold(-1));
+        PropertyChecker.checkGetSet(instance::getLeafCountThreshold,
+            instance::setLeafCountThreshold,
+            RegressionTreeLearner.DEFAULT_LEAF_COUNT_THRESHOLD,
+            Arrays.asList(RegressionTreeLearner.DEFAULT_LEAF_COUNT_THRESHOLD + 1,
+                1, 0),
+            Arrays.asList(-1));
     }
 }

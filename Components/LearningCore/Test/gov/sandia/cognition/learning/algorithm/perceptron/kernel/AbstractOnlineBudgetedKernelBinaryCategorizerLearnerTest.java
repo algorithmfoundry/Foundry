@@ -14,9 +14,11 @@ package gov.sandia.cognition.learning.algorithm.perceptron.kernel;
 
 import gov.sandia.cognition.learning.function.kernel.Kernel;
 import gov.sandia.cognition.math.matrix.Vector;
+import java.util.Arrays;
 import java.util.Random;
 import gov.sandia.cognition.learning.function.categorization.DefaultKernelBinaryCategorizer;
 import gov.sandia.cognition.learning.function.kernel.PolynomialKernel;
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
@@ -75,26 +77,12 @@ public class AbstractOnlineBudgetedKernelBinaryCategorizerLearnerTest
     @Test
     public void testSetBudget()
     {
-        int budget = RemoveOldestKernelPerceptron.DEFAULT_BUDGET;
         AbstractOnlineBudgetedKernelBinaryCategorizerLearner<Vector> instance =
             new DummyOnlineBudgetedKernelBinaryCategorizerLearner<Vector>();
-        assertEquals(budget, instance.getBudget());
-
-        int[] goodValues = {1, 2, 3, 7, 10, 20, 30, 1 + random.nextInt(1000) };
-        for (int goodValue : goodValues)
-        {
-            budget = goodValue;
-            instance.setBudget(budget);
-            assertEquals(budget, instance.getBudget());
-        }
-
-        int[] badValues = {0, -1, -2, -10, -random.nextInt(1000) };
-        for (int badValue : badValues)
-        {
-            assertThrows(IllegalArgumentException.class,
-                () -> instance.setBudget(badValue));
-            assertEquals(budget, instance.getBudget());
-        }
+        PropertyChecker.checkGetSet(instance::getBudget, instance::setBudget,
+            RemoveOldestKernelPerceptron.DEFAULT_BUDGET,
+            Arrays.asList(1, 2, 3, 7, 10, 20, 30, 1 + random.nextInt(1000)),
+            Arrays.asList(0, -1, -2, -10, -random.nextInt(1000)));
     }
 
     public class DummyOnlineBudgetedKernelBinaryCategorizerLearner<InputType>

@@ -14,9 +14,11 @@ package gov.sandia.cognition.learning.algorithm.perceptron;
 
 import gov.sandia.cognition.learning.algorithm.perceptron.KernelizableBinaryCategorizerOnlineLearner;
 import gov.sandia.cognition.learning.algorithm.perceptron.OnlineShiftingPerceptron;
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.mtj.SparseVectorFactoryMTJ;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import org.junit.Test;
+import java.util.Arrays;
 import static org.junit.Assert.*;
 
 /**
@@ -79,25 +81,11 @@ public class OnlineShiftingPerceptronTest
     @Test
     public void testSetLambda()
     {
-        double lambda = OnlineShiftingPerceptron.DEFAULT_LAMBDA;
         OnlineShiftingPerceptron instance = new OnlineShiftingPerceptron();
-        assertEquals(lambda, instance.getLambda(), 0.0);
-
-        double[] goodValues = { 0.01, 0.1, 1.0, 2.3, 10.0, random.nextDouble() };
-        for (double goodValue : goodValues)
-        {
-            lambda = goodValue;
-            instance.setLambda(lambda);
-            assertEquals(lambda, instance.getLambda(), 0.0);
-        }
-
-        double[] badValues = {0.0, -0.01, -1.0, -2.3, -10.0, -random.nextDouble() };
-        for (double badValue : badValues)
-        {
-            assertThrows(IllegalArgumentException.class,
-                () -> instance.setLambda(badValue));
-            assertEquals(lambda, instance.getLambda(), 0.0);
-        }
+        PropertyChecker.checkGetSet(instance::getLambda, instance::setLambda,
+            OnlineShiftingPerceptron.DEFAULT_LAMBDA,
+            Arrays.asList(0.01, 0.1, 1.0, 2.3, 10.0, random.nextDouble()),
+            Arrays.asList(0.0, -0.01, -1.0, -2.3, -10.0, -random.nextDouble()));
     }
 
 }

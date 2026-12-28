@@ -14,9 +14,10 @@
 
 package gov.sandia.cognition.statistics.distribution;
 
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.statistics.SmoothUnivariateDistributionTestHarness;
-import static org.junit.Assert.assertThrows;
+import java.util.Arrays;
 
 /**
  * Unit tests for ExponentialDistributionTest.
@@ -113,12 +114,10 @@ public class ExponentialDistributionTest
     {
         System.out.println("setRate");
         ExponentialDistribution instance = this.createInstance();
-        double rate = instance.getRate();
-        rate *= 2.0;
-        instance.setRate(rate);
-        assertEquals( rate, instance.getRate() );
-
-        assertThrows( Exception.class, () -> instance.setRate(0.0) );
+        PropertyChecker.checkGetSet(instance::getRate, instance::setRate,
+            instance.getRate(),
+            Arrays.asList(instance.getRate() * 2.0),
+            Arrays.asList(0.0));
     }
 
 

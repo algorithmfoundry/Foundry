@@ -14,9 +14,10 @@
 
 package gov.sandia.cognition.statistics.bayesian.conjugate;
 
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.statistics.distribution.UnivariateGaussian;
 import java.util.ArrayList;
-import static org.junit.Assert.assertThrows;
+import java.util.Arrays;
 
 /**
  * Unit tests for UnivariateGaussianMeanBayesianEstimatorTest.
@@ -86,12 +87,11 @@ public class UnivariateGaussianMeanBayesianEstimatorTest
         double knownVariance = RANDOM.nextDouble();
         UnivariateGaussianMeanBayesianEstimator instance =
             new UnivariateGaussianMeanBayesianEstimator( knownVariance );
-        assertEquals( knownVariance, instance.getKnownVariance() );
-        double v2 = knownVariance + 1.0;
-        instance.setKnownVariance(v2);
-        assertEquals( v2, instance.getKnownVariance() );
-
-        assertThrows( Exception.class, () -> instance.setKnownVariance(0.0) );
+        PropertyChecker.checkGetSet(instance::getKnownVariance,
+            instance::setKnownVariance,
+            knownVariance,
+            Arrays.asList(knownVariance + 1.0),
+            Arrays.asList(0.0));
     }
 
 

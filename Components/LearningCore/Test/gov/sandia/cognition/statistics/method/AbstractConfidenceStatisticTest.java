@@ -15,9 +15,10 @@
 
 package gov.sandia.cognition.statistics.method;
 
+import gov.sandia.cognition.learning.test.PropertyChecker;
+import java.util.Arrays;
 import java.util.Random;
 import junit.framework.TestCase;
-import static org.junit.Assert.assertThrows;
 
 /**
  * JUnit tests for class AbstractConfidenceStatisticTest
@@ -100,22 +101,11 @@ public class AbstractConfidenceStatisticTest
         System.out.println( "setNullHypothesisProbability" );
         double prob = this.random.nextDouble();
         ACS instance = new ACS( prob );
-        assertEquals( prob, instance.getNullHypothesisProbability() );
-
-        prob *= 0.5;
-        instance.setNullHypothesisProbability( prob );
-        assertEquals( prob, instance.getNullHypothesisProbability() );
-
-        instance.setNullHypothesisProbability( 0.0 );
-        instance.setNullHypothesisProbability( 1.0 );
-
-        assertThrows( Exception.class,
-            () -> instance.setNullHypothesisProbability( -1.0 ) );
-
-        assertThrows( Exception.class,
-            () -> instance.setNullHypothesisProbability( 2.0 ) );
-
-
+        PropertyChecker.checkGetSet(instance::getNullHypothesisProbability,
+            instance::setNullHypothesisProbability,
+            prob,
+            Arrays.asList(prob * 0.5, 0.0, 1.0),
+            Arrays.asList(-1.0, 2.0));
     }
 
 }

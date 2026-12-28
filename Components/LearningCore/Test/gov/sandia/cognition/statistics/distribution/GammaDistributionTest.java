@@ -14,9 +14,11 @@
 
 package gov.sandia.cognition.statistics.distribution;
 
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.UnivariateStatisticsUtil;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.statistics.SmoothUnivariateDistributionTestHarness;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.Random;
 import static org.junit.Assert.assertThrows;
@@ -102,15 +104,12 @@ public class GammaDistributionTest
     public void testSetShape()
     {
         System.out.println( "setShape" );
-
         GammaDistribution.PDF instance = this.createInstance().getProbabilityFunction();
         assertTrue( instance.getShape() > 0.0 );
-        double s2 = instance.getShape() + 1.0;
-        instance.setShape( s2 );
-        assertEquals( s2, instance.getShape() );
-
-        assertThrows( Exception.class, () -> instance.setShape( 0.0 ) );
-
+        PropertyChecker.checkGetSet(instance::getShape, instance::setShape,
+            instance.getShape(),
+            Arrays.asList(instance.getShape() + 1.0),
+            Arrays.asList(0.0));
     }
 
     /**

@@ -18,8 +18,10 @@ import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import gov.sandia.cognition.learning.function.categorization.DefaultKernelBinaryCategorizer;
 import gov.sandia.cognition.learning.function.kernel.Kernel;
 import gov.sandia.cognition.learning.function.kernel.PolynomialKernel;
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.Vector;
 import org.junit.Test;
+import java.util.Arrays;
 import static org.junit.Assert.*;
 
 /**
@@ -128,25 +130,11 @@ public class ProjectronTest
     @Test
     public void testSetEta()
     {
-        double eta = Projectron.DEFAULT_ETA;
         Projectron<Vector> instance = this.createInstance(null);
-        assertEquals(eta, instance.getEta(), 0.0);
-
-        double[] goodValues = {0.0, 0.1, 0.001, 1.0, 2.0, random.nextDouble()};
-        for (double goodValue : goodValues)
-        {
-            eta = goodValue;
-            instance.setEta(eta);
-            assertEquals(eta, instance.getEta(), 0.0);
-        }
-
-        double[] badValues = {-0.1, -1.0, -1.0, -random.nextDouble() };
-        for (double badValue : badValues)
-        {
-            assertThrows(IllegalArgumentException.class,
-                () -> instance.setEta(badValue));
-            assertEquals(eta, instance.getEta(), 0.0);
-        }
+        PropertyChecker.checkGetSet(instance::getEta, instance::setEta,
+            Projectron.DEFAULT_ETA,
+            Arrays.asList(0.0, 0.1, 0.001, 1.0, 2.0, random.nextDouble()),
+            Arrays.asList(-0.1, -1.0, -1.0, -random.nextDouble()));
     }
 
 }

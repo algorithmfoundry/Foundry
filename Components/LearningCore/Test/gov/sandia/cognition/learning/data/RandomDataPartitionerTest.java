@@ -14,7 +14,9 @@
 
 package gov.sandia.cognition.learning.data;
 
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.Random;
 import junit.framework.TestCase;
@@ -127,21 +129,10 @@ public class RandomDataPartitionerTest
     {
         RandomDataPartitioner<Double> instance = 
             new RandomDataPartitioner<Double>();
-        assertEquals(RandomDataPartitioner.DEFAULT_TRAINING_PERCENT, 
-            instance.getTrainingPercent());
-        
-        double trainingPercent = this.random.nextDouble();
-        instance.setTrainingPercent(trainingPercent);
-        assertEquals(trainingPercent, instance.getTrainingPercent());
-        
-        trainingPercent = this.random.nextDouble();
-        instance.setTrainingPercent(trainingPercent);
-        assertEquals(trainingPercent, instance.getTrainingPercent());
-        
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setTrainingPercent(0.0));
-        
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setTrainingPercent(1.0));
+        PropertyChecker.checkGetSet(instance::getTrainingPercent,
+            instance::setTrainingPercent,
+            RandomDataPartitioner.DEFAULT_TRAINING_PERCENT,
+            Arrays.asList(this.random.nextDouble(), this.random.nextDouble()),
+            Arrays.asList(0.0, 1.0));
     }
 }

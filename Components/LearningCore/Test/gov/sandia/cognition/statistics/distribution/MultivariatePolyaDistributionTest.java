@@ -14,10 +14,12 @@
 
 package gov.sandia.cognition.statistics.distribution;
 
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.statistics.MultivariateClosedFormComputableDiscreteDistributionTestHarness;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Iterator;
 import static org.junit.Assert.assertThrows;
 
@@ -148,12 +150,12 @@ public class MultivariatePolyaDistributionTest
     public void testSetNumTrials()
     {
         System.out.println("setNumTrials");
-        int numTrials = RANDOM.nextInt(100) + 1;
         MultivariatePolyaDistribution instance = this.createInstance();
-        instance.setNumTrials(numTrials);
-        assertEquals( numTrials, instance.getNumTrials() );
-        assertThrows( Exception.class, () -> instance.setNumTrials(0) );
-
+        PropertyChecker.checkGetSet(instance::getNumTrials,
+            instance::setNumTrials,
+            instance.getNumTrials(),
+            Arrays.asList(RANDOM.nextInt(100) + 1),
+            Arrays.asList(0));
     }
 
     /**

@@ -14,9 +14,10 @@
 
 package gov.sandia.cognition.statistics.distribution;
 
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.statistics.SmoothUnivariateDistributionTestHarness;
-import static org.junit.Assert.assertThrows;
+import java.util.Arrays;
 
 /**
  * Tests for class LogisticDistributionTest.
@@ -127,12 +128,10 @@ public class LogisticDistributionTest
     {
         System.out.println("setScale");
         LogisticDistribution instance = this.createInstance();
-        double scale = RANDOM.nextDouble();
-        instance.setScale(scale);
-        assertEquals( scale, instance.getScale() );
-
-        assertThrows( Exception.class, () -> instance.setScale(0.0) );
-
+        PropertyChecker.checkGetSet(instance::getScale, instance::setScale,
+            instance.getScale(),
+            Arrays.asList(RANDOM.nextDouble()),
+            Arrays.asList(0.0));
     }
 
 

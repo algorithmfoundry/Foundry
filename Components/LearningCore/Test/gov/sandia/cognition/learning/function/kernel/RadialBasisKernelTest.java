@@ -14,11 +14,12 @@
 
 package gov.sandia.cognition.learning.function.kernel;
 
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import java.util.Arrays;
 import java.util.Random;
 import junit.framework.TestCase;
-import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -115,13 +116,9 @@ public class RadialBasisKernelTest
     public void testSetSigma()
     {
         RadialBasisKernel instance = new RadialBasisKernel();
-        assertEquals(RadialBasisKernel.DEFAULT_SIGMA, instance.getSigma());
-        
-        double sigma = RANDOM.nextDouble();
-        instance.setSigma(sigma);
-        assertEquals(sigma, instance.getSigma());
-        
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setSigma(0.0));
+        PropertyChecker.checkGetSet(instance::getSigma, instance::setSigma,
+            RadialBasisKernel.DEFAULT_SIGMA,
+            Arrays.asList(RANDOM.nextDouble()),
+            Arrays.asList(0.0));
     }
 }

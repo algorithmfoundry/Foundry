@@ -15,6 +15,7 @@ package gov.sandia.cognition.learning.algorithm.pca;
 import gov.sandia.cognition.learning.function.kernel.Kernel;
 import gov.sandia.cognition.learning.function.kernel.LinearKernel;
 import gov.sandia.cognition.learning.function.kernel.PolynomialKernel;
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.MultivariateStatisticsUtil;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
@@ -24,9 +25,9 @@ import gov.sandia.cognition.math.matrix.mtj.DenseMatrixFactoryMTJ;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import gov.sandia.cognition.math.matrix.mtj.decomposition.SingularValueDecompositionMTJ;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Random;
 import junit.framework.TestCase;
-import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for class KernelPrincipalComponentsAnalysis.
@@ -322,30 +323,13 @@ public class KernelPrincipalComponentsAnalysisTest
      */
     public void testSetComponentCount()
     {
-        int componentCount =
-            KernelPrincipalComponentsAnalysis.DEFAULT_COMPONENT_COUNT;
         KernelPrincipalComponentsAnalysis<String> instance =
             new KernelPrincipalComponentsAnalysis<String>();
-        assertEquals(componentCount, instance.getComponentCount());
-
-
-        componentCount = 1;
-        instance.setComponentCount(componentCount);
-        assertEquals(componentCount, instance.getComponentCount());
-
-
-        componentCount = 5;
-        instance.setComponentCount(componentCount);
-        assertEquals(componentCount, instance.getComponentCount());
-
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setComponentCount(0));
-        assertEquals(componentCount, instance.getComponentCount());
-
-
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setComponentCount(-1));
-        assertEquals(componentCount, instance.getComponentCount());
+        PropertyChecker.checkGetSet(instance::getComponentCount,
+            instance::setComponentCount,
+            KernelPrincipalComponentsAnalysis.DEFAULT_COMPONENT_COUNT,
+            Arrays.asList(1, 5),
+            Arrays.asList(0, -1));
     }
 
     /**

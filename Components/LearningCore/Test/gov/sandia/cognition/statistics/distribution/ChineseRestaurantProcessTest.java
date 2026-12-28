@@ -14,10 +14,12 @@
 
 package gov.sandia.cognition.statistics.distribution;
 
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.statistics.MultivariateClosedFormComputableDiscreteDistributionTestHarness;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Set;
 import static org.junit.Assert.assertThrows;
 
@@ -175,11 +177,10 @@ public class ChineseRestaurantProcessTest
     {
         System.out.println("setAlpha");
         ChineseRestaurantProcess instance = this.createInstance();
-        double alpha = RANDOM.nextDouble() * 10.0;
-        instance.setAlpha(alpha);
-        assertEquals( alpha, instance.getAlpha() );
-
-        assertThrows( Exception.class, () -> instance.setAlpha(0.0) );
+        PropertyChecker.checkGetSet(instance::getAlpha, instance::setAlpha,
+            instance.getAlpha(),
+            Arrays.asList(RANDOM.nextDouble() * 10.0),
+            Arrays.asList(0.0));
     }
 
     /**
@@ -199,10 +200,11 @@ public class ChineseRestaurantProcessTest
     {
         System.out.println("setNumCustomers");
         ChineseRestaurantProcess instance = this.createInstance();
-        int numCustomers = instance.getNumCustomers() + 1;
-        instance.setNumCustomers(numCustomers);
-        assertEquals( numCustomers, instance.getNumCustomers() );
-        assertThrows( Exception.class, () -> instance.setNumCustomers(0) );
+        PropertyChecker.checkGetSet(instance::getNumCustomers,
+            instance::setNumCustomers,
+            instance.getNumCustomers(),
+            Arrays.asList(instance.getNumCustomers() + 1),
+            Arrays.asList(0));
     }
 
     @Override

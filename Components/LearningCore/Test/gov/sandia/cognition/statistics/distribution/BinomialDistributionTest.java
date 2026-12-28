@@ -14,9 +14,11 @@
 
 package gov.sandia.cognition.statistics.distribution;
 
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.statistics.ClosedFormIntegerDistributionTestHarness;
+import java.util.Arrays;
 import static org.junit.Assert.assertThrows;
 
 /**
@@ -114,20 +116,13 @@ public class BinomialDistributionTest
     public void testSetN()
     {
         System.out.println( "setN" );
-
         int N = 10;
         double p = RANDOM.nextDouble();
         BinomialDistribution.PMF instance = new BinomialDistribution.PMF( N, p );
-
-        assertEquals( N, instance.getN() );
-
-        int N2 = N + 1;
-        instance.setN( N2 );
-        assertEquals( N2, instance.getN() );
-
-        instance.setN( 1 );
-
-        assertThrows( Exception.class, () -> instance.setN( 0 ) );
+        PropertyChecker.checkGetSet(instance::getN, instance::setN,
+            N,
+            Arrays.asList(N + 1, 1),
+            Arrays.asList(0));
     }
 
     /**
@@ -150,24 +145,13 @@ public class BinomialDistributionTest
     public void testSetP()
     {
         System.out.println( "setP" );
-
         int N = 10;
         double p = RANDOM.nextDouble();
         BinomialDistribution.CDF instance = new BinomialDistribution.CDF( N, p );
-
-        assertEquals( p, instance.getP() );
-
-        double p2 = p / 2.0;
-        instance.setP( p2 );
-        assertEquals( p2, instance.getP() );
-
-
-        instance.setP( 1.0 );
-        instance.setP( 0.0 );
-
-        assertThrows( Exception.class, () -> instance.setP( 1.1 ) );
-
-        assertThrows( Exception.class, () -> instance.setP( -1.1 ) );
+        PropertyChecker.checkGetSet(instance::getP, instance::setP,
+            p,
+            Arrays.asList(p / 2.0, 1.0, 0.0),
+            Arrays.asList(1.1, -1.1));
     }
 
     /**

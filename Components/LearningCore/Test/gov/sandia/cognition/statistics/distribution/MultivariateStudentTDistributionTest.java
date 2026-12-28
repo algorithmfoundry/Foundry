@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.statistics.distribution;
 
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.MultivariateStatisticsUtil;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
@@ -23,6 +24,7 @@ import gov.sandia.cognition.statistics.MultivariateClosedFormComputableDistribut
 import gov.sandia.cognition.statistics.method.KolmogorovSmirnovConfidence;
 import gov.sandia.cognition.util.Pair;
 import java.util.ArrayList;
+import java.util.Arrays;
 import static org.junit.Assert.assertThrows;
 
 /**
@@ -137,12 +139,11 @@ public class MultivariateStudentTDistributionTest
     {
         System.out.println("setDegreesOfFreedom");
         MultivariateStudentTDistribution instance = this.createInstance();
-        double degreesOfFreedom = RANDOM.nextDouble() * 10.0;
-        instance.setDegreesOfFreedom(degreesOfFreedom);
-        assertEquals( degreesOfFreedom, instance.getDegreesOfFreedom() );
-        assertThrows( Exception.class,
-            () -> instance.setDegreesOfFreedom(0.0) );
-        
+        PropertyChecker.checkGetSet(instance::getDegreesOfFreedom,
+            instance::setDegreesOfFreedom,
+            instance.getDegreesOfFreedom(),
+            Arrays.asList(RANDOM.nextDouble() * 10.0),
+            Arrays.asList(0.0));
     }
 
     /**

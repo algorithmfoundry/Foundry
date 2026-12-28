@@ -14,12 +14,12 @@
 
 package gov.sandia.cognition.statistics.bayesian.conjugate;
 
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.statistics.distribution.BetaBinomialDistribution;
 import gov.sandia.cognition.statistics.distribution.BetaDistribution;
 import gov.sandia.cognition.statistics.distribution.BinomialDistribution;
 import java.util.Arrays;
 import java.util.List;
-import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for BinomialBayesianEstimatorTest.
@@ -116,12 +116,10 @@ public class BinomialBayesianEstimatorTest
     {
         System.out.println("setN");
         BinomialBayesianEstimator instance = this.createInstance();
-        int n = RANDOM.nextInt(10) + 10;
-        instance.setN(n);
-        assertEquals( n, instance.getN() );
-
-        assertThrows( Exception.class, () -> instance.setN(0) );
-
+        PropertyChecker.checkGetSet(instance::getN, instance::setN,
+            instance.getN(),
+            Arrays.asList(RANDOM.nextInt(10) + 10),
+            Arrays.asList(0));
     }
 
 }

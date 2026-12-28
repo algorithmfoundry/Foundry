@@ -16,9 +16,11 @@ package gov.sandia.cognition.statistics.distribution;
 
 import gov.sandia.cognition.collection.CollectionUtil;
 import gov.sandia.cognition.collection.IntegerSpan;
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.statistics.ClosedFormIntegerDistributionTestHarness;
+import java.util.Arrays;
 import static org.junit.Assert.assertThrows;
 
 /**
@@ -58,21 +60,10 @@ public class NegativeBinomialDistributionTest
     {
         System.out.println("setP");
         NegativeBinomialDistribution instance = this.createInstance();
-        double p = RANDOM.nextDouble();
-        instance.setP(p);
-        assertEquals( p, instance.getP() );
-
-        p = 1.0;
-        instance.setP(p);
-        assertEquals( p, instance.getP() );
-        p = 0.0;
-        instance.setP(p);
-        assertEquals( p, instance.getP() );
-
-        assertThrows( Exception.class, () -> instance.setP(-1.0) );
-
-        assertThrows( Exception.class, () -> instance.setP(2.0) );
-
+        PropertyChecker.checkGetSet(instance::getP, instance::setP,
+            instance.getP(),
+            Arrays.asList(RANDOM.nextDouble(), 1.0, 0.0),
+            Arrays.asList(-1.0, 2.0));
     }
 
     /**
@@ -92,10 +83,10 @@ public class NegativeBinomialDistributionTest
     {
         System.out.println("setR");
         NegativeBinomialDistribution instance = this.createInstance();
-        double r = RANDOM.nextDouble() * 10.0 + 10.0;
-        instance.setR(r);
-        assertEquals( r, instance.getR() );
-        assertThrows( Exception.class, () -> instance.setR(0) );
+        PropertyChecker.checkGetSet(instance::getR, instance::setR,
+            instance.getR(),
+            Arrays.asList(RANDOM.nextDouble() * 10.0 + 10.0),
+            Arrays.asList(0.0));
     }
 
     @Override

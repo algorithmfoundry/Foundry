@@ -13,6 +13,7 @@ import gov.sandia.cognition.algorithm.event.AbstractIterativeAlgorithmListener;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.performance.MeanSquaredErrorEvaluator;
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
@@ -20,6 +21,7 @@ import gov.sandia.cognition.util.NamedValue;
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 import org.junit.Test;
@@ -368,22 +370,13 @@ public class FactorizationMachineAlternatingLeastSquaresTest
     @Test
     public void testSetMinChange()
     {
-        double minChange = FactorizationMachineAlternatingLeastSquares.DEFAULT_MIN_CHANGE;
         FactorizationMachineAlternatingLeastSquares instance =
             new FactorizationMachineAlternatingLeastSquares();
-        assertEquals(minChange, instance.getMinChange(), 0.0);
-        
-        minChange = 0.1;
-        instance.setMinChange(minChange);
-        assertEquals(minChange, instance.getMinChange(), 0.0);
-        
-        double[] badValues = {-0.1, -2.2, Double.NaN};
-        for (double badValue : badValues)
-        {
-            assertThrows(IllegalArgumentException.class,
-                () -> instance.setMinChange(badValue));
-            assertEquals(minChange, instance.getMinChange(), 0.0);
-        }
+        PropertyChecker.checkGetSet(instance::getMinChange,
+            instance::setMinChange,
+            FactorizationMachineAlternatingLeastSquares.DEFAULT_MIN_CHANGE,
+            Arrays.asList(0.1),
+            Arrays.asList(-0.1, -2.2, Double.NaN));
     }
     
 }

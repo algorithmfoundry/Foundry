@@ -14,9 +14,10 @@
 
 package gov.sandia.cognition.statistics.distribution;
 
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.statistics.ClosedFormUnivariateDistributionTestHarness;
-import static org.junit.Assert.assertThrows;
+import java.util.Arrays;
 
 /**
  *
@@ -84,18 +85,13 @@ public class SnedecorFDistributionTest
     public void testSetV1()
     {
         System.out.println( "setV1" );
-
         double v1 = RANDOM.nextDouble() * 10.0;
         double v2 = RANDOM.nextDouble() * 10.0;
         SnedecorFDistribution.CDF instance = new SnedecorFDistribution.CDF( v1, v2 );
-        assertEquals( v1, instance.getV1() );
-        
-        v1 += RANDOM.nextDouble();
-        instance.setV1( v1 );
-        assertEquals( v1, instance.getV1() );
-        
-        assertThrows( Exception.class, () -> instance.setV1( 0.0 ) );
-
+        PropertyChecker.checkGetSet(instance::getV1, instance::setV1,
+            v1,
+            Arrays.asList(v1 + RANDOM.nextDouble()),
+            Arrays.asList(0.0));
     }
 
     /**
@@ -117,17 +113,13 @@ public class SnedecorFDistributionTest
     public void testSetV2()
     {
         System.out.println( "setV2" );
-
         double v1 = RANDOM.nextDouble() * 10.0;
         double v2 = RANDOM.nextDouble() * 10.0;
         SnedecorFDistribution.CDF instance = new SnedecorFDistribution.CDF( v1, v2 );
-        assertEquals( v2, instance.getV2() );
-        
-        v2 += RANDOM.nextDouble();
-        instance.setV2( v2 );
-        assertEquals( v2, instance.getV2() );
-        
-        assertThrows( Exception.class, () -> instance.setV2( 0.0 ) );
+        PropertyChecker.checkGetSet(instance::getV2, instance::setV2,
+            v2,
+            Arrays.asList(v2 + RANDOM.nextDouble()),
+            Arrays.asList(0.0));
     }
 
     @Override

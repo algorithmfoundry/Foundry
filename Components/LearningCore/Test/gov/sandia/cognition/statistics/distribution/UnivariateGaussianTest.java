@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.statistics.distribution;
 
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.UnivariateStatisticsUtil;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.statistics.SmoothUnivariateDistributionTestHarness;
@@ -22,7 +23,6 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.LinkedList;
 import java.util.List;
-import static org.junit.Assert.assertThrows;
 
 /**
  *
@@ -202,20 +202,14 @@ public class UnivariateGaussianTest
     public void testSetVariance()
     {
         System.out.println( "setVariance" );
-
         double mean = RANDOM.nextGaussian();
         double variance = RANDOM.nextDouble();
         UnivariateGaussian.PDF instance = new UnivariateGaussian.PDF( mean, variance );
-        assertEquals( variance, instance.getVariance() );
-
-        double v2 = variance + RANDOM.nextDouble();
-        instance.setVariance( v2 );
-        assertEquals( v2, instance.getVariance() );
-
-        assertThrows( Exception.class, () -> instance.setVariance( 0.0 ) );
-
-        assertThrows( Exception.class,
-            () -> instance.setVariance( -RANDOM.nextDouble() ) );
+        PropertyChecker.checkGetSet(instance::getVariance,
+            instance::setVariance,
+            variance,
+            Arrays.asList(variance + RANDOM.nextDouble()),
+            Arrays.asList(0.0, -RANDOM.nextDouble()));
     }
 
     @Override

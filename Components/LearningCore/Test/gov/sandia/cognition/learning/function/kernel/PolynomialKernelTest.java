@@ -14,13 +14,14 @@
 
 package gov.sandia.cognition.learning.function.kernel;
 
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import java.util.Arrays;
 import java.util.Random;
 import junit.framework.Test;
 import junit.framework.TestCase;
 import junit.framework.TestSuite;
-import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -116,22 +117,10 @@ public class PolynomialKernelTest
     public void testSetDegree()
     {
         PolynomialKernel instance = new PolynomialKernel();
-        assertEquals(PolynomialKernel.DEFAULT_DEGREE, instance.getDegree());
-        
-        int degree = 47;
-        instance.setDegree(degree);
-        assertEquals(degree, instance.getDegree());
-        
-        degree = 1;
-        instance.setDegree(degree);
-        assertEquals(degree, instance.getDegree());
-        
-        degree = 2;
-        instance.setDegree(degree);
-        assertEquals(degree, instance.getDegree());
-        
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setDegree(0));
+        PropertyChecker.checkGetSet(instance::getDegree, instance::setDegree,
+            PolynomialKernel.DEFAULT_DEGREE,
+            Arrays.asList(47, 1, 2),
+            Arrays.asList(0));
     }
 
     /**
@@ -148,25 +137,10 @@ public class PolynomialKernelTest
     public void testSetConstant()
     {
         PolynomialKernel instance = new PolynomialKernel();
-        assertEquals(PolynomialKernel.DEFAULT_CONSTANT, instance.getConstant());
-        
-        double constant = RANDOM.nextDouble();
-        instance.setConstant(constant);
-        assertEquals(constant, instance.getConstant());
-        
-        constant = 0.0;
-        instance.setConstant(constant);
-        assertEquals(constant, instance.getConstant());
-        
-        constant = 1.0;
-        instance.setConstant(constant);
-        assertEquals(constant, instance.getConstant());
-        
-        constant = 10.0;
-        instance.setConstant(constant);
-        assertEquals(constant, instance.getConstant());
-        
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setConstant(-0.5));
+        PropertyChecker.checkGetSet(instance::getConstant,
+            instance::setConstant,
+            PolynomialKernel.DEFAULT_CONSTANT,
+            Arrays.asList(RANDOM.nextDouble(), 0.0, 1.0, 10.0),
+            Arrays.asList(-0.5));
     }
 }

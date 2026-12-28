@@ -17,10 +17,12 @@ package gov.sandia.cognition.learning.function.vector;
 import gov.sandia.cognition.learning.algorithm.gradient.GradientDescendableApproximator;
 import gov.sandia.cognition.learning.function.scalar.AtanFunction;
 import gov.sandia.cognition.learning.function.scalar.SigmoidFunction;
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.DifferentiableUnivariateScalarFunction;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
+import java.util.Arrays;
 import java.util.Random;
 import junit.framework.TestCase;
 import static org.junit.Assert.assertThrows;
@@ -415,17 +417,12 @@ extends TestCase
     public void testSetInitializationRange()
     {
         System.out.println("setInitializationRange");
-        double initializationRange = random.nextDouble();
         ThreeLayerFeedforwardNeuralNetwork instance = new ThreeLayerFeedforwardNeuralNetwork();
-        assertEquals( ThreeLayerFeedforwardNeuralNetwork.DEFAULT_INITIALIZATION_RANGE, instance.getInitializationRange() );
-        instance.setInitializationRange(initializationRange);
-        assertEquals( initializationRange, instance.getInitializationRange() );
-
-        instance.setInitializationRange(0.0);
-        assertEquals( 0.0, instance.getInitializationRange() );
-
-        assertThrows( Exception.class,
-            () -> instance.setInitializationRange(-1.0 ) );
+        PropertyChecker.checkGetSet(instance::getInitializationRange,
+            instance::setInitializationRange,
+            ThreeLayerFeedforwardNeuralNetwork.DEFAULT_INITIALIZATION_RANGE,
+            Arrays.asList(random.nextDouble(), 0.0),
+            Arrays.asList(-1.0));
     }
 
 }
