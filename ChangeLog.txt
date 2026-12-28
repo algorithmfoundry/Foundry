@@ -128,6 +128,7 @@ Changes since last release:
     * Fixed OnlineMultiPerceptron.ProportionalUpdate giving NaN weights when the margin is met exactly.
     * Added GradientChecker for testing gradient computations (#51).
     * Added IndependentVectorDistribution for vectors whose elements are independent.
+    * Added KernelUtil.createLinearCategorizer for categorizers with a linear kernel.
     * DiscreteSamplingUtil now throws IllegalArgumentException for empty proportions or ones without a positive sum.
     * Fixed ProbabilityMassFunctionUtil.sampleSingle ignoring all but the first weight (#87).
     * Fixed data distributions sampling keys with a value of zero, or null because of rounding.

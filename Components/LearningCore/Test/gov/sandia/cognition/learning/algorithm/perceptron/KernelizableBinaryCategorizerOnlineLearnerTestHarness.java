@@ -19,17 +19,16 @@ import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.function.categorization.DefaultKernelBinaryCategorizer;
 import gov.sandia.cognition.learning.function.categorization.LinearBinaryCategorizer;
+import gov.sandia.cognition.learning.function.kernel.KernelUtil;
 import gov.sandia.cognition.learning.function.kernel.LinearKernel;
 import gov.sandia.cognition.learning.function.kernel.PolynomialKernel;
 import gov.sandia.cognition.learning.algorithm.perceptron.KernelizableBinaryCategorizerOnlineLearner;
 import gov.sandia.cognition.learning.algorithm.perceptron.kernel.KernelBinaryCategorizerOnlineLearnerAdapter;
 import gov.sandia.cognition.learning.data.DatasetUtil;
-import gov.sandia.cognition.math.RingAccumulator;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.statistics.Distribution;
 import gov.sandia.cognition.statistics.distribution.IndependentVectorDistribution;
 import gov.sandia.cognition.statistics.distribution.UniformDistribution;
-import gov.sandia.cognition.util.WeightedValue;
 import java.util.ArrayList;
 import org.junit.Test;
 import static org.junit.Assert.*;
@@ -153,12 +152,10 @@ public abstract class KernelizableBinaryCategorizerOnlineLearnerTestHarness
         System.out.println("Accuracy: " + accuracy);
         assertTrue(accuracy >= 0.95);
 
-        RingAccumulator<Vector> accumulator = new RingAccumulator<Vector>();
-        for (WeightedValue<? extends Vector> example : learned.getExamples())
-        {
-            accumulator.accumulate(example.getValue().scale(example.getWeight()));
-        }
-        double cosine = accumulator.getSum().unitVector().cosine(real.getWeights().unitVector());
+        final Vector weights =
+            KernelUtil.createLinearCategorizer(learned).getWeights();
+        double cosine =
+            weights.unitVector().cosine(real.getWeights().unitVector());
         System.out.println("Cosine: " + cosine);
         assertTrue(cosine >= 0.95);
     }
