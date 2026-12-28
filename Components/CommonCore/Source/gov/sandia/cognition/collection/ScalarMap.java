@@ -76,7 +76,8 @@ public interface ScalarMap<KeyType>
         final double value);
 
     /**
-     * Sets all the given keys to the given value.
+     * Sets all the keys in the other map to their values in it. Other keys
+     * in this map are not changed.
      *
      * @param   other
      *      The other map.

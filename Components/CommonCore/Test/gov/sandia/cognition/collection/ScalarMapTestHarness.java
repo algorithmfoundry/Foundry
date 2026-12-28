@@ -160,6 +160,32 @@ public abstract class ScalarMapTestHarness
     }
 
     /**
+     * Test of setAll method, of class ScalarMap.
+     */
+    public void testSetAll_ScalarMap()
+    {
+        System.out.println("setAll");
+        ScalarMap<Integer> instance = this.createInstance();
+        ScalarMap<Integer> other = this.createInstance();
+        instance.clear();
+        other.clear();
+        instance.set(1, 5.0);
+        instance.set(2, 7.0);
+        other.set(2, 3.0);
+        other.set(3, 4.0);
+
+        instance.setAll(other);
+        assertEquals( 3, instance.size() );
+        assertEquals( 5.0, instance.get(1) );
+        assertEquals( 3.0, instance.get(2) );
+        assertEquals( 4.0, instance.get(3) );
+
+        assertEquals( 2, other.size() );
+        assertEquals( 3.0, other.get(2) );
+        assertEquals( 4.0, other.get(3) );
+    }
+
+    /**
      * Test of increment method, of class ScalarMap.
      */
     public void testIncrement_GenericType()
@@ -226,6 +252,32 @@ public abstract class ScalarMapTestHarness
         {
             assertEquals( key+base+1.0, instance.get(key) );
         }
+    }
+
+    /**
+     * Test of incrementAll method, of class ScalarMap.
+     */
+    public void testIncrementAll_ScalarMap()
+    {
+        System.out.println("incrementAll");
+        ScalarMap<Integer> instance = this.createInstance();
+        ScalarMap<Integer> other = this.createInstance();
+        instance.clear();
+        other.clear();
+        instance.set(1, 5.0);
+        instance.set(2, 7.0);
+        other.set(2, 3.0);
+        other.set(3, 4.0);
+
+        instance.incrementAll(other);
+        assertEquals( 3, instance.size() );
+        assertEquals( 5.0, instance.get(1) );
+        assertEquals( 10.0, instance.get(2) );
+        assertEquals( 4.0, instance.get(3) );
+
+        assertEquals( 2, other.size() );
+        assertEquals( 3.0, other.get(2) );
+        assertEquals( 4.0, other.get(3) );
     }
 
     /**
