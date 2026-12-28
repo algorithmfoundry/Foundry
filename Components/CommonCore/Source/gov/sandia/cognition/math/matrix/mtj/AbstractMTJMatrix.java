@@ -727,8 +727,6 @@ public abstract class AbstractMTJMatrix
 
         this.assertIsSquare();
 // TODO: Make this support sparse better.
-        double difference;
-
         // Loop over each row, but start the column one to the right of the
         // diagonal, which is row+1
         for (int i = 0; i < this.getNumRows(); i++)
@@ -738,8 +736,8 @@ public abstract class AbstractMTJMatrix
                 // If we find any transposed entry which has an absolute
                 // difference greater than the effectiveZero, then we
                 // know that the matrix isn't symmetric
-                difference = this.getElement(i, j) - this.getElement(j, i);
-                if (Math.abs(difference) > effectiveZero)
+                if (!MathUtil.equals(this.getElement(i, j),
+                    this.getElement(j, i), effectiveZero))
                 {
                     return false;
                 }

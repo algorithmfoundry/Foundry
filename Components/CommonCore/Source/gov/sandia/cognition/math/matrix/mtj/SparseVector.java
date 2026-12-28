@@ -501,6 +501,29 @@ public class SparseVector
     }
 
     @Override
+    public void scaleEquals(
+        final double scaleFactor)
+    {
+        if (scaleFactor != 0.0)
+        {
+            super.scaleEquals(scaleFactor);
+            return;
+        }
+
+        // MTJ would clear every element, but NaN and infinities times zero are
+        // NaN. Multiply them all, then remove the zeros.
+        final no.uib.cipr.matrix.sparse.SparseVector internal =
+            this.getInternalVector();
+        final double[] values = internal.getRawData();
+        final int used = internal.getUsed();
+        for (int i = 0; i < used; i++)
+        {
+            values[i] *= scaleFactor;
+        }
+        internal.compact();
+    }
+
+    @Override
     public void scaledPlusEquals(
         final double scaleFactor,
         final AbstractMTJVector other)

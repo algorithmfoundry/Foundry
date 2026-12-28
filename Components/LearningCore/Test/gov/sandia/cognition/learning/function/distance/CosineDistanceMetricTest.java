@@ -18,6 +18,7 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import java.util.Arrays;
 
 /**
  *
@@ -69,6 +70,23 @@ public class CosineDistanceMetricTest
     public Vector generateRandomFirstType()
     {
         return Vector3.createRandom(RANDOM);
+    }
+
+    /**
+     * Tests that the distance to a vector with a NaN is NaN.
+     */
+    public void testEvaluateNaN()
+    {
+        final CosineDistanceMetric instance = CosineDistanceMetric.INSTANCE;
+        for (final VectorFactory<?> factory : Arrays.asList(
+            VectorFactory.getDenseDefault(), VectorFactory.getSparseDefault()))
+        {
+            final Vector x = factory.copyValues(Double.NaN, 0.0);
+            final Vector y = factory.copyValues(0.0, 1.0);
+            assertEquals(Double.NaN, instance.evaluate(x, y));
+            assertEquals(Double.NaN, instance.evaluate(y, x));
+            assertEquals(Double.NaN, instance.evaluate(x, x));
+        }
     }
 
 }

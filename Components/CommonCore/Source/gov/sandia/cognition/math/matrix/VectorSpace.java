@@ -53,7 +53,8 @@ public interface VectorSpace<VectorType extends VectorSpace<VectorType,?>,EntryT
      *
      * @return
      *      The maximum value associated with any key in the vector. 
-     *      If the vector is empty, then Double.NEGATIVE_INFINITY is returned.
+     *      NaN values are ignored. If there are no other values, then
+     *      Double.NEGATIVE_INFINITY is returned.
      */
     public double getMaxValue();
 
@@ -62,7 +63,8 @@ public interface VectorSpace<VectorType extends VectorSpace<VectorType,?>,EntryT
      *
      * @return
      *      The minimum value associated with any key in the vector.
-     *      If the vector is empty, then Double.POSITIVE_INFINITY is returned.
+     *      NaN values are ignored. If there are no other values, then
+     *      Double.POSITIVE_INFINITY is returned.
      */
     public double getMinValue();
 
@@ -91,7 +93,8 @@ public interface VectorSpace<VectorType extends VectorSpace<VectorType,?>,EntryT
      * Returns the infinity norm of the Vector, which is the maximum
      * absolute value of an element in the Vector.
      * @return
-     * Maximum absolute value of any element in the Vector.
+     * Maximum absolute value of any element in the Vector, or NaN if any
+     * element is NaN.
      */
     public double normInfinity();
 

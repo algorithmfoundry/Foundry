@@ -701,8 +701,8 @@ public class DiagonalMatrix
         DiagonalMatrix result = new DiagonalMatrix(diagonal.length, true);
         for (int i = 0; i < diagonal.length; ++i)
         {
-            result.diagonal[i] = (Math.abs(diagonal[i]) > effectiveZero) ? 1.0 / diagonal[i]
-                : 0;
+            result.diagonal[i] = (Math.abs(diagonal[i]) <= effectiveZero)
+                ? 0.0 : 1.0 / diagonal[i];
         }
 
         return result;

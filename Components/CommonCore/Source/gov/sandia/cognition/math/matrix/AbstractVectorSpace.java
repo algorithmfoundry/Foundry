@@ -109,8 +109,13 @@ public abstract class AbstractVectorSpace<VectorType extends VectorSpace<VectorT
         for( VectorSpace.Entry entry : this )
         {
             final double value = Math.abs(entry.getValue());
-            if( max < value )
+            if( !(value <= max) )
             {
+                // The value is larger or NaN.
+                if( Double.isNaN(value) )
+                {
+                    return value;
+                }
                 max = value;
             }
         }
@@ -178,6 +183,8 @@ public abstract class AbstractVectorSpace<VectorType extends VectorSpace<VectorT
         double dotproduct = this.dotProduct( other );
         if (dotproduct == 0.0)
         {
+            // Stop here for speed, though this misses a NaN that only meets
+            // elements the other vector doesn't store.
             return 0.0;
         }
         else
@@ -247,7 +254,7 @@ public abstract class AbstractVectorSpace<VectorType extends VectorSpace<VectorT
     {
         for( Entry e: this )
         {
-            if( Math.abs(e.getValue()) > effectiveZero )
+            if( !(Math.abs(e.getValue()) <= effectiveZero) )
             {
                 return false;
             }

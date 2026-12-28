@@ -18,6 +18,7 @@ import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationReferences;
 import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.math.ComplexNumber;
+import gov.sandia.cognition.math.MathUtil;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
@@ -855,8 +856,8 @@ public class DenseMatrix
         {
             for (int j = i + 1; j < numColumns; ++j)
             {
-                if (Math.abs(this.rows[i].values[j] - rows[j].values[i])
-                    > effectiveZero)
+                if (!MathUtil.equals(this.rows[i].values[j],
+                    rows[j].values[i], effectiveZero))
                 {
                     return false;
                 }
