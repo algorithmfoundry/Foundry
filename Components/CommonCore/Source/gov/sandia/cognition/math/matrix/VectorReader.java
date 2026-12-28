@@ -15,6 +15,7 @@
 package gov.sandia.cognition.math.matrix;
 
 import gov.sandia.cognition.io.ReaderTokenizer;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.io.IOException;
 import java.io.Reader;
 import java.util.ArrayList;
@@ -46,12 +47,17 @@ public class VectorReader
     /**
      * Creates a new instance of VectorReader
      * 
-     * @param reader Java-based reader from which to pull the Vector
+     * @param reader Java-based reader from which to pull the Vector. Cannot be
+     * null.
      */
     public VectorReader(
         Reader reader )
     {
-        this( new ReaderTokenizer( reader ) );
+        super();
+
+        // The tokenizer accepts a null reader, but can't read from it.
+        ArgumentChecker.assertIsNotNull( "reader", reader );
+        this.setTokenizer( new ReaderTokenizer( reader ) );
     }
 
 
@@ -60,11 +66,13 @@ public class VectorReader
      * 
      * 
      * @param tokenizer 
-     * Parses the input stream and pulls out tokens
+     * Parses the input stream and pulls out tokens. Cannot be null.
      */
     public VectorReader(
         ReaderTokenizer tokenizer )
     {
+        super();
+
         this.setTokenizer( tokenizer );
     }
     
@@ -213,11 +221,12 @@ public class VectorReader
     /**
      * Setter for tokenizer
      * @param tokenizer 
-     * Parses the input stream and pulls out tokens
+     * Parses the input stream and pulls out tokens. Cannot be null.
      */
     protected void setTokenizer(
         ReaderTokenizer tokenizer)
     {
+        ArgumentChecker.assertIsNotNull( "tokenizer", tokenizer );
         this.tokenizer = tokenizer;
     }
     

@@ -25,6 +25,7 @@ import java.util.Arrays;
 import java.util.List;
 
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * 
@@ -57,6 +58,22 @@ public class VectorReaderTest
     protected void tearDown() throws Exception
     {
         this.vReader = null;
+    }
+
+    /**
+     * Test of constructors of class VectorReader.
+     */
+    public void testConstructors()
+    {
+        System.out.println("Constructors");
+
+        final ReaderTokenizer tokenizer = new ReaderTokenizer(this.fileReader);
+        assertSame(tokenizer, new VectorReader(tokenizer).getTokenizer());
+
+        assertThrows(IllegalArgumentException.class,
+            () -> new VectorReader((Reader) null));
+        assertThrows(IllegalArgumentException.class,
+            () -> new VectorReader((ReaderTokenizer) null));
     }
 
     /**
@@ -148,6 +165,10 @@ public class VectorReaderTest
         this.vReader.setTokenizer(tokenizer2);
         assertSame("The tokenizers are not the same.", this.vReader
                 .getTokenizer(), tokenizer2);
+
+        assertThrows(IllegalArgumentException.class,
+            () -> this.vReader.setTokenizer(null));
+        assertSame(tokenizer2, this.vReader.getTokenizer());
     }
 
     private Reader getReader(final String fileName)

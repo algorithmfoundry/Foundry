@@ -88,6 +88,7 @@ Changes since last release:
     * Fixed LogNumber compareTo and hashCode treating a negative zero differently from zero.
     * Fixed AbstractLogNumberMap losing the signs of values and losing tiny values in changes, comparisons and clones.
     * Added incrementLog, decrementLog and compact to AbstractLogNumberMap.
+    * VectorReader and MatrixReader now refuse a null reader when created, not when reading.
   * Learning:
     * Fixed normalized centroid creation modifying a zero first member.
     * Fixed OptimizedKMeansClusterer failing for empty clusters and in clone, and computing more distances than needed.
