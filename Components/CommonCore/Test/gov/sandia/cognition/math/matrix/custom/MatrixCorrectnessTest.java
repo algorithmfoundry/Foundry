@@ -163,33 +163,12 @@ public class MatrixCorrectnessTest
         m1.assertSameDimensions(m2);
         m1.assertSameDimensions(ds2);
         m1.assertSameDimensions(s);
-        try
-        {
-            m1.assertSameDimensions(new DiagonalMatrix(2));
-            assertTrue(false);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            // This is the correct path, that assert should throw something
-        }
-        try
-        {
-            m1.assertSameDimensions(new SparseMatrix(2, 4));
-            assertTrue(false);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            // This is the correct path, that assert should throw something
-        }
-        try
-        {
-            m1.assertSameDimensions(new DenseMatrix(4, 3));
-            assertTrue(false);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            // This is the correct path, that assert should throw something
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> m1.assertSameDimensions(new DiagonalMatrix(2)));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> m1.assertSameDimensions(new SparseMatrix(2, 4)));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> m1.assertSameDimensions(new DenseMatrix(4, 3)));
 
         // m1.checkMultiplicationDimensions(ans)
         assertTrue(m1.checkMultiplicationDimensions(m1));
@@ -709,22 +688,10 @@ public class MatrixCorrectnessTest
             DiagonalMatrix.class, 4, 4, 4, 0, 0, 0, 0, 3,
             0, 0,
             0, 0, 3, 0, 0, 0, 0, 3);
-        try
-        {
-            m1.setElement(0, 1, 2);
-            assertFalse(true);
-        }
-        catch (IllegalArgumentException e)
-        {
-        }
-        try
-        {
-            m1.setElement(2, 1, 2);
-            assertFalse(true);
-        }
-        catch (IllegalArgumentException e)
-        {
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> m1.setElement(0, 1, 2));
+        assertThrows(IllegalArgumentException.class,
+            () -> m1.setElement(2, 1, 2));
 
         // m1.setRow(rowIndex, v);
         v = ds2.getRow(3);
@@ -775,16 +742,8 @@ public class MatrixCorrectnessTest
         MatrixUtil.testMatrixEquals(ans,
             DenseMatrix.class, 4, 4, .25, 0, .25, 0,
             .333333333, .333333333, .33333333, 0, 0, .5, 0, .5, 0, 0, 0, 1);
-        try
-        {
-            // m2 doesn't span all 4 columns
-            m2.solve(s);
-            assertTrue(false);
-        }
-        catch (UnsupportedOperationException e)
-        {
-            // correct path
-        }
+        // m2 doesn't span all 4 columns
+        assertThrows(UnsupportedOperationException.class, () -> m2.solve(s));
 
         // m1.solve(vector)
         v = m1.solve(v1);
@@ -793,16 +752,8 @@ public class MatrixCorrectnessTest
         v = m1.solve(v2);
         MatrixUtil.testVectorEquals(v,
             SparseVector.class, 4, 0, 0, 1.5, 3);
-        try
-        {
-            // m2 doesn't span all 4 columns
-            m2.solve(v2);
-            assertTrue(false);
-        }
-        catch (UnsupportedOperationException e)
-        {
-            // correct path
-        }
+        // m2 doesn't span all 4 columns
+        assertThrows(UnsupportedOperationException.class, () -> m2.solve(v2));
 
         // m1.sumOfColumns()
         v = m1.sumOfColumns();
@@ -982,33 +933,12 @@ public class MatrixCorrectnessTest
         m1.assertSameDimensions(new SparseMatrix(3, 4));
         m1.assertSameDimensions(new DenseMatrix(3, 4));
         m3.assertSameDimensions(diag);
-        try
-        {
-            m1.assertSameDimensions(m2);
-            assertTrue(false);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            // Correct path
-        }
-        try
-        {
-            m1.assertSameDimensions(diag);
-            assertTrue(false);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            // Correct path
-        }
-        try
-        {
-            m1.assertSameDimensions(ds1);
-            assertTrue(false);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            // Correct path
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> m1.assertSameDimensions(m2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> m1.assertSameDimensions(diag));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> m1.assertSameDimensions(ds1));
 
         // m1.checkMultiplicationDimensions(ans)
         assertTrue(m1.checkMultiplicationDimensions(m2));
@@ -1750,26 +1680,10 @@ public class MatrixCorrectnessTest
         MatrixUtil.testVectorEquals(v, SparseVector.class, 2, 6, 9);
 
         // m1.trace()
-        try
-        {
-            // Trace only defined for square matrices
-            m1.trace();
-            assertTrue(false);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            // This is the correct path
-        }
-        try
-        {
-            // Trace only defined for square matrices
-            m2.trace();
-            assertTrue(false);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            // This is the correct path
-        }
+        // Trace only defined for square matrices
+        assertThrows(DimensionalityMismatchException.class, () -> m1.trace());
+        // Trace only defined for square matrices
+        assertThrows(DimensionalityMismatchException.class, () -> m2.trace());
         assertEquals(0, m3.trace(), 1e-6);
 
         // m1.transpose()
@@ -1984,51 +1898,16 @@ public class MatrixCorrectnessTest
         // m1.assertSameDimensions(ans)
         ans = m1.clone();
         m1.assertSameDimensions(ans);
-        try
-        {
-            m1.assertSameDimensions(m2);
-            assertTrue(false);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            // Correct path -- the above should throw some kind of exception
-        }
-        try
-        {
-            m1.assertSameDimensions(m3);
-            assertTrue(false);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            // Correct path -- the above should throw some kind of exception
-        }
-        try
-        {
-            m1.assertSameDimensions(diag);
-            assertTrue(false);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            // Correct path -- the above should throw some kind of exception
-        }
-        try
-        {
-            m1.assertSameDimensions(s1);
-            assertTrue(false);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            // Correct path -- the above should throw some kind of exception
-        }
-        try
-        {
-            m1.assertSameDimensions(s2);
-            assertTrue(false);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            // Correct path -- the above should throw some kind of exception
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> m1.assertSameDimensions(m2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> m1.assertSameDimensions(m3));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> m1.assertSameDimensions(diag));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> m1.assertSameDimensions(s1));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> m1.assertSameDimensions(s2));
         ans = m2.clone();
         m2.assertSameDimensions(ans);
         m3.assertSameDimensions(diag);
@@ -2249,15 +2128,7 @@ public class MatrixCorrectnessTest
         // test the non-standard methods.
         ans = m1.clone();
         Iterator<MatrixEntry> iter = ans.iterator();
-        try
-        {
-            iter.remove();
-            assertFalse(true);
-        }
-        catch (UnsupportedOperationException e)
-        {
-            // This is the correct path
-        }
+        assertThrows(UnsupportedOperationException.class, () -> iter.remove());
         MatrixEntry me = iter.next();
         me.setValue(2);
         MatrixUtil.testMatrixEquals(ans,
@@ -2790,24 +2661,8 @@ public class MatrixCorrectnessTest
         AssertUtil.equalToNumDigits(v.getElement(1), 15, 6);
 
         // m1.trace()
-        try
-        {
-            m1.trace();
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            // Correct path
-        }
-        try
-        {
-            m2.trace();
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            // Correct path
-        }
+        assertThrows(DimensionalityMismatchException.class, () -> m1.trace());
+        assertThrows(DimensionalityMismatchException.class, () -> m2.trace());
         assertEquals(2, m3.trace(), 1e-6);
 
         // m1.transpose()
@@ -2908,33 +2763,12 @@ public class MatrixCorrectnessTest
         m1.assertSameDimensions(new SparseMatrix(3, 4));
         m1.assertSameDimensions(new DenseMatrix(3, 4));
         m3.assertSameDimensions(diag);
-        try
-        {
-            m1.assertSameDimensions(m2);
-            assertTrue(false);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            // Correct path
-        }
-        try
-        {
-            m1.assertSameDimensions(diag);
-            assertTrue(false);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            // Correct path
-        }
-        try
-        {
-            m1.assertSameDimensions(ds1);
-            assertTrue(false);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            // Correct path
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> m1.assertSameDimensions(m2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> m1.assertSameDimensions(diag));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> m1.assertSameDimensions(ds1));
 
         // m1.checkMultiplicationDimensions(ans)
         assertTrue(m1.checkMultiplicationDimensions(m2));
@@ -3676,26 +3510,10 @@ public class MatrixCorrectnessTest
         MatrixUtil.testVectorEquals(v, SparseVector.class, 2, 6, 9);
 
         // m1.trace()
-        try
-        {
-            // Trace only defined for square matrices
-            m1.trace();
-            assertTrue(false);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            // This is the correct path
-        }
-        try
-        {
-            // Trace only defined for square matrices
-            m2.trace();
-            assertTrue(false);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            // This is the correct path
-        }
+        // Trace only defined for square matrices
+        assertThrows(DimensionalityMismatchException.class, () -> m1.trace());
+        // Trace only defined for square matrices
+        assertThrows(DimensionalityMismatchException.class, () -> m2.trace());
         assertEquals(0, m3.trace(), 1e-6);
 
         // m1.transpose()
@@ -3806,864 +3624,242 @@ public class MatrixCorrectnessTest
         // m1.clone()
         // No way to cause an exception
         // m1.convertFromVector(v);
-        try
-        {
-            m1.convertFromVector(v1);
-            assertFalse(true);
-        }
-        catch (IllegalArgumentException e)
-        {
-        }
-        try
-        {
-            m1.convertFromVector(v2);
-            assertFalse(true);
-        }
-        catch (IllegalArgumentException e)
-        {
-        }
-        try
-        {
-            diag1.convertFromVector(v1);
-            assertFalse(true);
-        }
-        catch (IllegalArgumentException e)
-        {
-        }
-        try
-        {
-            diag1.convertFromVector(v2);
-            assertFalse(true);
-        }
-        catch (IllegalArgumentException e)
-        {
-        }
-        try
-        {
-            diag2.convertFromVector(v1.subVector(0, 3));
-            assertFalse(true);
-        }
-        catch (IllegalArgumentException e)
-        {
-        }
-        try
-        {
-            s1.convertFromVector(v1);
-            assertFalse(true);
-        }
-        catch (IllegalArgumentException e)
-        {
-        }
-        try
-        {
-            s1.convertFromVector(v2);
-            assertFalse(true);
-        }
-        catch (IllegalArgumentException e)
-        {
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> m1.convertFromVector(v1));
+        assertThrows(IllegalArgumentException.class,
+            () -> m1.convertFromVector(v2));
+        assertThrows(IllegalArgumentException.class,
+            () -> diag1.convertFromVector(v1));
+        assertThrows(IllegalArgumentException.class,
+            () -> diag1.convertFromVector(v2));
+        assertThrows(IllegalArgumentException.class,
+            () -> diag2.convertFromVector(v1.subVector(0, 3)));
+        assertThrows(IllegalArgumentException.class,
+            () -> s1.convertFromVector(v1));
+        assertThrows(IllegalArgumentException.class,
+            () -> s1.convertFromVector(v2));
 
         // m1.convertToVector()
         // No way to cause an exception
         // m1.dotTimes(ans)
-        try
-        {
-            m1.dotTimes(m2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            m1.dotTimes(diag2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            m1.dotTimes(s2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            diag1.dotTimes(m2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            diag1.dotTimes(diag2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            diag1.dotTimes(s2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            s1.dotTimes(m2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            s1.dotTimes(diag2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            s1.dotTimes(s2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> m1.dotTimes(m2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> m1.dotTimes(diag2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> m1.dotTimes(s2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> diag1.dotTimes(m2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> diag1.dotTimes(diag2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> diag1.dotTimes(s2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> s1.dotTimes(m2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> s1.dotTimes(diag2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> s1.dotTimes(s2));
 
         // m1.dotTimesEquals(ans);
-        try
-        {
-            m1.dotTimesEquals(m2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            m1.dotTimesEquals(diag2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            m1.dotTimesEquals(s2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            diag1.dotTimesEquals(m2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            diag1.dotTimesEquals(diag2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            diag1.dotTimesEquals(s2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            s1.dotTimesEquals(m2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            s1.dotTimesEquals(diag2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            s1.dotTimesEquals(s2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> m1.dotTimesEquals(m2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> m1.dotTimesEquals(diag2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> m1.dotTimesEquals(s2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> diag1.dotTimesEquals(m2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> diag1.dotTimesEquals(diag2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> diag1.dotTimesEquals(s2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> s1.dotTimesEquals(m2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> s1.dotTimesEquals(diag2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> s1.dotTimesEquals(s2));
 
         // m1.equals(this)
         // No way to cause an exception
         // m1.equals(ans, effectiveZero)
         // No way to cause an exception
         // m1.getColumn(columnIndex)
-        try
-        {
-            m1.getColumn(-1);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            m1.getColumn(5);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            diag1.getColumn(-1);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            diag1.getColumn(4);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            s1.getColumn(-1);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            s1.getColumn(4);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> m1.getColumn(-1));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> m1.getColumn(5));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> diag1.getColumn(-1));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> diag1.getColumn(4));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> s1.getColumn(-1));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> s1.getColumn(4));
 
         // m1.getElement(rowIndex, columnIndex)
-        try
-        {
-            m1.getElement(-1, 2);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            m1.getElement(2, -1);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            m1.getElement(3, 2);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            m1.getElement(2, 5);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            diag1.getElement(-1, 2);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            diag1.getElement(2, -1);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            diag1.getElement(4, 2);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            diag1.getElement(2, 4);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            s1.getElement(-1, 2);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            s1.getElement(2, -1);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            s1.getElement(2, 2);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            s1.getElement(2, 4);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> m1.getElement(-1, 2));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> m1.getElement(2, -1));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> m1.getElement(3, 2));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> m1.getElement(2, 5));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> diag1.getElement(-1, 2));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> diag1.getElement(2, -1));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> diag1.getElement(4, 2));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> diag1.getElement(2, 4));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> s1.getElement(-1, 2));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> s1.getElement(2, -1));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> s1.getElement(2, 2));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> s1.getElement(2, 4));
 
         // m1.getNumColumns();
         // No way to cause an exception
         // m1.getNumRows();
         // No way to cause an exception
         // m1.getRow(rowIndex)
-        try
-        {
-            m1.getRow(-1);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            m1.getRow(3);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            diag1.getRow(-1);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            diag1.getRow(4);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            s1.getRow(-1);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            s1.getRow(2);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
+        assertThrows(ArrayIndexOutOfBoundsException.class, () -> m1.getRow(-1));
+        assertThrows(ArrayIndexOutOfBoundsException.class, () -> m1.getRow(3));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> diag1.getRow(-1));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> diag1.getRow(4));
+        assertThrows(ArrayIndexOutOfBoundsException.class, () -> s1.getRow(-1));
+        assertThrows(ArrayIndexOutOfBoundsException.class, () -> s1.getRow(2));
 
         // m1.getSubMatrix(minRow, maxRow, minColumn, maxColumn)
-        try
-        {
-            m1.getSubMatrix(-1, 2, 1, 2);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            m1.getSubMatrix(1, 2, -1, 2);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            m1.getSubMatrix(1, 4, 1, 2);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            m1.getSubMatrix(1, 2, 1, 6);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            m1.getSubMatrix(2, 1, 1, 2);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            m1.getSubMatrix(1, 2, 2, 1);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            diag1.getSubMatrix(-1, 2, 1, 2);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            diag1.getSubMatrix(1, 2, -1, 2);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            diag1.getSubMatrix(1, 5, 1, 2);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            diag1.getSubMatrix(1, 2, 1, 5);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            diag1.getSubMatrix(2, 1, 1, 2);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            diag1.getSubMatrix(1, 2, 2, 1);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            s2.getSubMatrix(-1, 2, 1, 2);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            s2.getSubMatrix(1, 2, -1, 2);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            s2.getSubMatrix(1, 7, 1, 2);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            s2.getSubMatrix(1, 2, 1, 8);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            s2.getSubMatrix(2, 1, 1, 2);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            s2.getSubMatrix(1, 2, 2, 1);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> m1.getSubMatrix(-1, 2, 1, 2));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> m1.getSubMatrix(1, 2, -1, 2));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> m1.getSubMatrix(1, 4, 1, 2));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> m1.getSubMatrix(1, 2, 1, 6));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> m1.getSubMatrix(2, 1, 1, 2));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> m1.getSubMatrix(1, 2, 2, 1));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> diag1.getSubMatrix(-1, 2, 1, 2));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> diag1.getSubMatrix(1, 2, -1, 2));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> diag1.getSubMatrix(1, 5, 1, 2));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> diag1.getSubMatrix(1, 2, 1, 5));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> diag1.getSubMatrix(2, 1, 1, 2));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> diag1.getSubMatrix(1, 2, 2, 1));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> s2.getSubMatrix(-1, 2, 1, 2));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> s2.getSubMatrix(1, 2, -1, 2));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> s2.getSubMatrix(1, 7, 1, 2));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> s2.getSubMatrix(1, 2, 1, 8));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> s2.getSubMatrix(2, 1, 1, 2));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> s2.getSubMatrix(1, 2, 2, 1));
 
         // m1.identity()
         // No way to cause an exception
         // m1.inverse()
         // First test that rectangular matrices throw exceptions
-        try
-        {
-            m1.inverse();
-            assertTrue(false);
-        }
-        catch (DimensionalityMismatchException e)
-        { // correct path 
-        }
-        try
-        {
-            m1.getSubMatrix(0, 2, 3, 4).inverse();
-            assertTrue(false);
-        }
-        catch (DimensionalityMismatchException e)
-        { // correct path 
-        }
-        try
-        {
-            s1.inverse();
-            assertTrue(false);
-        }
-        catch (DimensionalityMismatchException e)
-        { // correct path 
-        }
-        try
-        {
-            s1.getSubMatrix(0, 0, 0, 1).inverse();
-            assertTrue(false);
-        }
-        catch (DimensionalityMismatchException e)
-        { // correct path 
-        }
+        assertThrows(DimensionalityMismatchException.class, () -> m1.inverse());
+        assertThrows(DimensionalityMismatchException.class,
+            () -> m1.getSubMatrix(0, 2, 3, 4).inverse());
+        assertThrows(DimensionalityMismatchException.class, () -> s1.inverse());
+        assertThrows(DimensionalityMismatchException.class,
+            () -> s1.getSubMatrix(0, 0, 0, 1).inverse());
         // diag can't be non-square
         // Test that non-invertable matrices don't invert
-        try
-        {
-            m1.getSubMatrix(1, 2, 3, 4).inverse();
-            assertTrue(false);
-        }
-        catch (UnsupportedOperationException e)
-        { // correct path 
-        }
-        try
-        {
-            s1.getSubMatrix(0, 1, 0, 1).inverse();
-            assertTrue(false);
-        }
-        catch (UnsupportedOperationException e)
-        { // correct path 
-        }
-        try
-        {
-            diag1.inverse();
-            assertTrue(false);
-        }
-        catch (UnsupportedOperationException e)
-        { // correct path 
-        }
+        assertThrows(UnsupportedOperationException.class,
+            () -> m1.getSubMatrix(1, 2, 3, 4).inverse());
+        assertThrows(UnsupportedOperationException.class,
+            () -> s1.getSubMatrix(0, 1, 0, 1).inverse());
+        assertThrows(UnsupportedOperationException.class,
+            () -> diag1.inverse());
 
         // m1.isSquare()
         // No way to cause an exception
         // m1.isSymmetric()
         // No way to cause an exception
         // m1.isSymmetric(effectiveZero)
-        try
-        {
-            m1.isSymmetric(-1);
-            assertFalse(true);
-        }
-        catch (IllegalArgumentException e)
-        {
-        }
+        assertThrows(IllegalArgumentException.class, () -> m1.isSymmetric(-1));
         // m1.isZero()
         // No way to cause an exception
         // m1.isZero(effectiveZero);
-        try
-        {
-            m1.isSymmetric(-1);
-            assertFalse(true);
-        }
-        catch (IllegalArgumentException e)
-        {
-        }
+        assertThrows(IllegalArgumentException.class, () -> m1.isSymmetric(-1));
 
         // m1.iterator()
-        try
-        {
-            m1.iterator().remove();
-            assertTrue(false);
-        }
-        catch (UnsupportedOperationException e)
-        { // correct path
-        }
-        try
-        {
-            s1.iterator().remove();
-            assertTrue(false);
-        }
-        catch (UnsupportedOperationException e)
-        { // correct path
-        }
-        try
-        {
-            diag1.iterator().remove();
-            assertTrue(false);
-        }
-        catch (UnsupportedOperationException e)
-        { // correct path
-        }
+        assertThrows(UnsupportedOperationException.class,
+            () -> m1.iterator().remove());
+        assertThrows(UnsupportedOperationException.class,
+            () -> s1.iterator().remove());
+        assertThrows(UnsupportedOperationException.class,
+            () -> diag1.iterator().remove());
 
         // m1.logDeterminant()
-        try
-        {
-            m1.logDeterminant();
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            // correct path
-        }
-        try
-        {
-            m2.logDeterminant();
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            // correct path
-        }
-        try
-        {
-            s1.logDeterminant();
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            // correct path
-        }
-        try
-        {
-            s2.logDeterminant();
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            // correct path
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> m1.logDeterminant());
+        assertThrows(DimensionalityMismatchException.class,
+            () -> m2.logDeterminant());
+        assertThrows(DimensionalityMismatchException.class,
+            () -> s1.logDeterminant());
+        assertThrows(DimensionalityMismatchException.class,
+            () -> s2.logDeterminant());
 
         // m1.minus(ans)
-        try
-        {
-            m1.minus(m2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            m1.minus(diag2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            m1.minus(s2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            diag1.minus(m2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            diag1.minus(diag2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            diag1.minus(s2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            s1.minus(m2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            s1.minus(diag2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            s1.minus(s2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class, () -> m1.minus(m2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> m1.minus(diag2));
+        assertThrows(DimensionalityMismatchException.class, () -> m1.minus(s2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> diag1.minus(m2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> diag1.minus(diag2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> diag1.minus(s2));
+        assertThrows(DimensionalityMismatchException.class, () -> s1.minus(m2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> s1.minus(diag2));
+        assertThrows(DimensionalityMismatchException.class, () -> s1.minus(s2));
 
         // m1.minusEquals(ans);
-        try
-        {
-            m1.minusEquals(m2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            m1.minusEquals(diag2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            m1.minusEquals(s2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            diag1.minusEquals(m2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            diag1.minusEquals(diag2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            diag1.minusEquals(s2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            s1.minusEquals(m2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            s1.minusEquals(diag2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            s1.minusEquals(s2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> m1.minusEquals(m2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> m1.minusEquals(diag2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> m1.minusEquals(s2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> diag1.minusEquals(m2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> diag1.minusEquals(diag2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> diag1.minusEquals(s2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> s1.minusEquals(m2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> s1.minusEquals(diag2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> s1.minusEquals(s2));
 
         // m1.negative()
         // No way to cause an exception
@@ -4672,1002 +3868,262 @@ public class MatrixCorrectnessTest
         // m1.normFrobenius()
         // No way to cause an exception
         // m1.plus(ans)
-        try
-        {
-            m1.plus(m2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            m1.plus(diag2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            m1.plus(s2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            diag1.plus(m2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            diag1.plus(diag2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            diag1.plus(s2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            s1.plus(m2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            s1.plus(diag2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            s1.plus(s2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class, () -> m1.plus(m2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> m1.plus(diag2));
+        assertThrows(DimensionalityMismatchException.class, () -> m1.plus(s2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> diag1.plus(m2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> diag1.plus(diag2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> diag1.plus(s2));
+        assertThrows(DimensionalityMismatchException.class, () -> s1.plus(m2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> s1.plus(diag2));
+        assertThrows(DimensionalityMismatchException.class, () -> s1.plus(s2));
 
         // m1.plusEquals(ans)
-        try
-        {
-            m1.plusEquals(m2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            m1.plusEquals(diag2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            m1.plusEquals(s2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            diag1.plusEquals(m2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            diag1.plusEquals(diag2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            diag1.plusEquals(s2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            s1.plusEquals(m2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            s1.plusEquals(diag2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            s1.plusEquals(s2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> m1.plusEquals(m2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> m1.plusEquals(diag2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> m1.plusEquals(s2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> diag1.plusEquals(m2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> diag1.plusEquals(diag2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> diag1.plusEquals(s2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> s1.plusEquals(m2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> s1.plusEquals(diag2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> s1.plusEquals(s2));
 
         // m1.pseudoInverse()
         // No way to cause an exception
         // m1.pseudoInverse(effectiveZero)
-        try
-        {
-            m1.pseudoInverse(-1);
-            assertFalse(true);
-        }
-        catch (IllegalArgumentException e)
-        {
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> m1.pseudoInverse(-1));
         // m1.rank()
         // No way to cause an exception
         // m1.rank(effectiveZero);
-        try
-        {
-            m1.rank(-1);
-            assertFalse(true);
-        }
-        catch (IllegalArgumentException e)
-        {
-        }
+        assertThrows(IllegalArgumentException.class, () -> m1.rank(-1));
         // m1.scale(scaleFactor)
         // No way to cause an exception
         // m1.scaleEquals(scaleFactor);
         // No way to cause an exception
 
         // m1.setColumn(columnIndex, v)
-        try
-        {
-            m1.setColumn(-1, v1.subVector(0, 2));
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            m1.setColumn(5, v1.subVector(0, 2));
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            diag1.setColumn(-1, v1.subVector(0, 3));
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            diag1.setColumn(4, v1.subVector(0, 3));
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            s1.setColumn(-1, v1.subVector(0, 1));
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            s1.setColumn(4, v1.subVector(0, 1));
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> m1.setColumn(-1, v1.subVector(0, 2)));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> m1.setColumn(5, v1.subVector(0, 2)));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> diag1.setColumn(-1, v1.subVector(0, 3)));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> diag1.setColumn(4, v1.subVector(0, 3)));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> s1.setColumn(-1, v1.subVector(0, 1)));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> s1.setColumn(4, v1.subVector(0, 1)));
         // Within bounds, wrong size
-        try
-        {
-            m1.setColumn(0, v1.subVector(0, 0));
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            diag1.setColumn(0, v1.subVector(0, 0));
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            s1.setColumn(0, v1.subVector(0, 0));
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            m1.setColumn(0, v1);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            diag1.setColumn(0, v1);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            s1.setColumn(0, v1);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> m1.setColumn(0, v1.subVector(0, 0)));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> diag1.setColumn(0, v1.subVector(0, 0)));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> s1.setColumn(0, v1.subVector(0, 0)));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> m1.setColumn(0, v1));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> diag1.setColumn(0, v1));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> s1.setColumn(0, v1));
 
         // m1.setElement(rowIndex, columnIndex, value);
-        try
-        {
-            m1.setElement(-1, 2, 8);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            m1.setElement(2, -1, 8);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            m1.setElement(3, 2, 8);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            m1.setElement(2, 5, 8);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            diag1.setElement(-1, 2, 8);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            diag1.setElement(2, -1, 8);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            diag1.setElement(4, 2, 8);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            diag1.setElement(2, 4, 8);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            s1.setElement(-1, 2, 8);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            s1.setElement(2, -1, 8);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            s1.setElement(2, 2, 8);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            s1.setElement(2, 4, 8);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> m1.setElement(-1, 2, 8));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> m1.setElement(2, -1, 8));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> m1.setElement(3, 2, 8));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> m1.setElement(2, 5, 8));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> diag1.setElement(-1, 2, 8));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> diag1.setElement(2, -1, 8));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> diag1.setElement(4, 2, 8));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> diag1.setElement(2, 4, 8));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> s1.setElement(-1, 2, 8));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> s1.setElement(2, -1, 8));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> s1.setElement(2, 2, 8));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> s1.setElement(2, 4, 8));
 
         // m1.setRow(rowIndex, v);
-        try
-        {
-            m1.setRow(-1, v2.subVector(0, 4));
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            m1.setRow(3, v2.subVector(0, 4));
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            diag1.setRow(-1, v2.subVector(0, 3));
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            diag1.setRow(4, v2.subVector(0, 3));
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            s1.setRow(-1, v2.subVector(0, 3));
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            s1.setRow(2, v2.subVector(0, 3));
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> m1.setRow(-1, v2.subVector(0, 4)));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> m1.setRow(3, v2.subVector(0, 4)));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> diag1.setRow(-1, v2.subVector(0, 3)));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> diag1.setRow(4, v2.subVector(0, 3)));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> s1.setRow(-1, v2.subVector(0, 3)));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> s1.setRow(2, v2.subVector(0, 3)));
         // Within bounds, wrong size
-        try
-        {
-            m1.setRow(0, v1.subVector(0, 0));
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            diag1.setRow(0, v1.subVector(0, 0));
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            s1.setRow(0, v1.subVector(0, 0));
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            m1.setRow(0, v2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            diag1.setRow(0, v2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            s1.setRow(0, v2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> m1.setRow(0, v1.subVector(0, 0)));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> diag1.setRow(0, v1.subVector(0, 0)));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> s1.setRow(0, v1.subVector(0, 0)));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> m1.setRow(0, v2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> diag1.setRow(0, v2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> s1.setRow(0, v2));
 
         // m1.setSubMatrix(minRow, minColumn, ans);
-        try
-        {
-            m1.setSubMatrix(0, 0, diag1);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            m1.setSubMatrix(2, 0, diag2);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            m1.setSubMatrix(0, 4, diag2);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            m1.setSubMatrix(-1, 0, diag2);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            m1.setSubMatrix(0, -1, diag2);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            m1.setSubMatrix(0, 1, s2);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            m2.setSubMatrix(0, 0, s1);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            s1.setSubMatrix(0, 0, diag1);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            s1.setSubMatrix(1, 0, diag2);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            s1.setSubMatrix(0, 3, diag2);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            s1.setSubMatrix(-1, 0, diag2);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            s1.setSubMatrix(0, -1, diag2);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            s1.setSubMatrix(0, 1, s2);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            diag1.setSubMatrix(1, 1, diag1);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            diag1.setSubMatrix(3, 3, diag2);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            diag1.setSubMatrix(0, 3, diag2);
-            assertFalse(true);
-        }
-        catch (IllegalArgumentException e)
-        {
-        }
-        try
-        {
-            diag1.setSubMatrix(-1, 0, diag2);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            diag1.setSubMatrix(0, -1, diag2);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
-        try
-        {
-            diag1.setSubMatrix(0, 1, s2);
-            assertFalse(true);
-        }
-        catch (IllegalArgumentException e)
-        {
-        }
-        try
-        {
-            diag1.setSubMatrix(0, 0, s1);
-            assertFalse(true);
-        }
-        catch (IllegalArgumentException e)
-        {
-        }
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> m1.setSubMatrix(0, 0, diag1));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> m1.setSubMatrix(2, 0, diag2));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> m1.setSubMatrix(0, 4, diag2));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> m1.setSubMatrix(-1, 0, diag2));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> m1.setSubMatrix(0, -1, diag2));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> m1.setSubMatrix(0, 1, s2));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> m2.setSubMatrix(0, 0, s1));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> s1.setSubMatrix(0, 0, diag1));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> s1.setSubMatrix(1, 0, diag2));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> s1.setSubMatrix(0, 3, diag2));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> s1.setSubMatrix(-1, 0, diag2));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> s1.setSubMatrix(0, -1, diag2));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> s1.setSubMatrix(0, 1, s2));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> diag1.setSubMatrix(1, 1, diag1));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> diag1.setSubMatrix(3, 3, diag2));
+        assertThrows(IllegalArgumentException.class,
+            () -> diag1.setSubMatrix(0, 3, diag2));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> diag1.setSubMatrix(-1, 0, diag2));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> diag1.setSubMatrix(0, -1, diag2));
+        assertThrows(IllegalArgumentException.class,
+            () -> diag1.setSubMatrix(0, 1, s2));
+        assertThrows(IllegalArgumentException.class,
+            () -> diag1.setSubMatrix(0, 0, s1));
 
         // m1.solve(matrix)
         // First, the non-square matrix exception
-        try
-        {
-            m1.solve(m2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            // Correct path
-        }
-        try
-        {
-            m2.solve(m1);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            // Correct path
-        }
-        try
-        {
-            s1.solve(m2.getSubMatrix(0, 1, 0, 1));
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            // Correct path
-        }
-        try
-        {
-            s2.getSubMatrix(0, 2, 0, 1).solve(m2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            // Correct path
-        }
+        assertThrows(DimensionalityMismatchException.class, () -> m1.solve(m2));
+        assertThrows(DimensionalityMismatchException.class, () -> m2.solve(m1));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> s1.solve(m2.getSubMatrix(0, 1, 0, 1)));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> s2.getSubMatrix(0, 2, 0, 1).solve(m2));
         // Now the RHS doesn't match the LHS dims
-        try
-        {
-            m1.getSubMatrix(0, 1, 0, 1).solve(m2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            // correct path
-        }
-        try
-        {
-            m1.getSubMatrix(0, 2, 0, 2).solve(m2.getSubMatrix(0, 1, 0, 1));
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            // correct path
-        }
-        try
-        {
-            s1.getSubMatrix(0, 1, 0, 1).solve(m2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            // correct path
-        }
-        try
-        {
-            s2.getSubMatrix(0, 5, 0, 5).solve(m2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            // correct path
-        }
-        try
-        {
-            diag1.solve(m2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            // correct path
-        }
-        try
-        {
-            diag2.solve(s2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            // correct path
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> m1.getSubMatrix(0, 1, 0, 1).solve(m2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> m1.getSubMatrix(0, 2, 0, 2).solve(
+                m2.getSubMatrix(0, 1, 0, 1)));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> s1.getSubMatrix(0, 1, 0, 1).solve(m2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> s2.getSubMatrix(0, 5, 0, 5).solve(m2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> diag1.solve(m2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> diag2.solve(s2));
 
         // m1.solve(vector)
         // First, the non-square matrix exception
-        try
-        {
-            m1.solve(v1.subVector(0, 2));
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            // Correct path
-        }
-        try
-        {
-            m2.solve(v1.subVector(0, 2));
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            // Correct path
-        }
-        try
-        {
-            s1.solve(v1.subVector(0, 1));
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            // Correct path
-        }
-        try
-        {
-            s2.solve(v1.subVector(0, 5));
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            // Correct path
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> m1.solve(v1.subVector(0, 2)));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> m2.solve(v1.subVector(0, 2)));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> s1.solve(v1.subVector(0, 1)));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> s2.solve(v1.subVector(0, 5)));
         // Now the RHS doesn't match the LHS dims
-        try
-        {
-            m1.getSubMatrix(0, 1, 0, 1).solve(v1);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            // correct path
-        }
-        try
-        {
-            m1.getSubMatrix(0, 2, 0, 2).solve(v1.subVector(0, 1));
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            // correct path
-        }
-        try
-        {
-            s1.getSubMatrix(0, 1, 0, 1).solve(v1);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            // correct path
-        }
-        try
-        {
-            s2.getSubMatrix(0, 5, 0, 5).solve(v1.subVector(0, 4));
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            // correct path
-        }
-        try
-        {
-            diag1.solve(v1.subVector(0, 2));
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            // correct path
-        }
-        try
-        {
-            diag2.solve(v1.subVector(0, 2));
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            // correct path
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> m1.getSubMatrix(0, 1, 0, 1).solve(v1));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> m1.getSubMatrix(0, 2, 0, 2).solve(v1.subVector(0, 1)));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> s1.getSubMatrix(0, 1, 0, 1).solve(v1));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> s2.getSubMatrix(0, 5, 0, 5).solve(v1.subVector(0, 4)));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> diag1.solve(v1.subVector(0, 2)));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> diag2.solve(v1.subVector(0, 2)));
 
         // m1.sumOfColumns()
         // No way to cause an exception
         // m1.sumOfRows()
         // No way to cause an exception
         // m1.times(matrix)
-        try
-        {
-            m1.times(m2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            m1.times(diag2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            m1.times(s2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            diag1.times(m2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            diag1.times(diag2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            diag1.times(s2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            s1.times(m2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            s1.times(diag2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            s1.times(s2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class, () -> m1.times(m2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> m1.times(diag2));
+        assertThrows(DimensionalityMismatchException.class, () -> m1.times(s2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> diag1.times(m2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> diag1.times(diag2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> diag1.times(s2));
+        assertThrows(DimensionalityMismatchException.class, () -> s1.times(m2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> s1.times(diag2));
+        assertThrows(DimensionalityMismatchException.class, () -> s1.times(s2));
 
         // m1.times(vector)
-        try
-        {
-            m1.times(v1);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            m1.times(v2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            diag1.times(v1);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            diag1.times(v2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            s1.times(v1);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            s1.times(v2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class, () -> m1.times(v1));
+        assertThrows(DimensionalityMismatchException.class, () -> m1.times(v2));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> diag1.times(v1));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> diag1.times(v2));
+        assertThrows(DimensionalityMismatchException.class, () -> s1.times(v1));
+        assertThrows(DimensionalityMismatchException.class, () -> s1.times(v2));
         // Pre-mult with vectors of all types but the wrong sizes
-        try
-        {
-            v1.times(m1);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            v2.times(m1);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            v1.times(diag1);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            v2.times(diag1);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            v1.times(s1);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
-        try
-        {
-            v2.times(s1);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class, () -> v1.times(m1));
+        assertThrows(DimensionalityMismatchException.class, () -> v2.times(m1));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> v1.times(diag1));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> v2.times(diag1));
+        assertThrows(DimensionalityMismatchException.class, () -> v1.times(s1));
+        assertThrows(DimensionalityMismatchException.class, () -> v2.times(s1));
 
         // m1.trace()
         // No way to cause an exception
@@ -5690,22 +4146,10 @@ public class MatrixCorrectnessTest
         }
         iter = s1.iterator();
         MatrixEntry me = iter.next();
-        try
-        {
-            me.setColumnIndex(1);
-            assertFalse(true);
-        }
-        catch (UnsupportedOperationException e)
-        {
-        }
-        try
-        {
-            me.setRowIndex(1);
-            assertFalse(true);
-        }
-        catch (UnsupportedOperationException e)
-        {
-        }
+        assertThrows(UnsupportedOperationException.class,
+            () -> me.setColumnIndex(1));
+        assertThrows(UnsupportedOperationException.class,
+            () -> me.setRowIndex(1));
         try
         {
             iter.remove();
@@ -5917,17 +4361,9 @@ public class MatrixCorrectnessTest
             assertEquals(matrix, matrix.getSubMatrix(0, 1, 0, 1));
             for (final int[] bounds : outOfBounds)
             {
-                boolean exceptionThrown = false;
-                try
-                {
-                    matrix.getSubMatrix(
-                        bounds[0], bounds[1], bounds[2], bounds[3]);
-                }
-                catch (ArrayIndexOutOfBoundsException e)
-                {
-                    exceptionThrown = true;
-                }
-                assertTrue(exceptionThrown);
+                assertThrows(ArrayIndexOutOfBoundsException.class,
+                    () -> matrix.getSubMatrix(
+                        bounds[0], bounds[1], bounds[2], bounds[3]));
             }
         }
     }

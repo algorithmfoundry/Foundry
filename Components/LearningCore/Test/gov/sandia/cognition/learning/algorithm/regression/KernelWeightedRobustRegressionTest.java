@@ -33,6 +33,7 @@ import java.util.LinkedList;
 import java.util.Random;
 
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * JUnit tests for class KernelWeightedRobustRegressionTest
@@ -153,16 +154,7 @@ public class KernelWeightedRobustRegressionTest
         instance.setTolerance( tolerance );
         assertEquals( tolerance, instance.getTolerance() );
 
-        try
-        {
-            instance.setTolerance( 0.0 );
-            fail( "Tolerance must be > 0.0" );
-
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setTolerance( 0.0 ) );
 
     }
 

@@ -18,6 +18,7 @@ import gov.sandia.cognition.io.serialization.XStreamSerializationHandler;
 import gov.sandia.cognition.math.LentzMethod;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for AnytimeAlgorithmWrapper
@@ -206,15 +207,7 @@ extends TestCase
         instance.setMaxIterations(i2);
         assertEquals( i2, instance.getMaxIterations() );
 
-        try
-        {
-            instance.setMaxIterations( 0 );
-            fail( "Max iterations must be > 0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setMaxIterations( 0 ) );
     }
 
     /**
@@ -257,15 +250,9 @@ extends TestCase
         instance.getAlgorithm().iterate( random.nextDouble(), random.nextDouble() );
         instance.stop();
 
-        try
-        {
-            instance.getAlgorithm().iterate( random.nextDouble(), random.nextDouble() );
-            fail( "Cannot iterate after stopping!" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> instance.getAlgorithm().iterate( random.nextDouble(),
+                random.nextDouble() ) );
 
         instance.setAlgorithm(null);
         instance.stop();

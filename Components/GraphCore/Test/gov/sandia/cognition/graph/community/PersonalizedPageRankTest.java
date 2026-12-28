@@ -379,15 +379,8 @@ public class PersonalizedPageRankTest
         instance.setRandom(random);
         assertSame(random, instance.getRandom());
 
-        try
-        {
-            instance.setRandom(null);
-            fail("Should have thrown an exception for a null random.");
-        }
-        catch (IllegalArgumentException e)
-        {
-            // This is the correct path.
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setRandom(null));
         assertSame(random, instance.getRandom());
 
         // The algorithm draws from the given random.

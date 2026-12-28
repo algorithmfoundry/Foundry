@@ -22,6 +22,7 @@ import gov.sandia.cognition.statistics.distribution.UniformIntegerDistribution;
 import java.util.ArrayList;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * JUnit tests for class ProbabilityMassFunctionUtilTest
@@ -176,16 +177,9 @@ public class ProbabilityMassFunctionUtilTest
         assertEquals( 0.7, counts[2] / (double) numSamples, 0.02 );
 
         // With no positive weight there is nothing to sample.
-        try
-        {
-            ProbabilityMassFunctionUtil.sampleSingle(
-                new double[] { 0.0, 0.0, 0.0 }, domain, r );
-            fail( "Expected IllegalArgumentException for all-zero weights" );
-        }
-        catch( IllegalArgumentException e )
-        {
-            // Good.
-        }
+        assertThrows( IllegalArgumentException.class,
+            () -> ProbabilityMassFunctionUtil.sampleSingle(
+                new double[] { 0.0, 0.0, 0.0 }, domain, r ) );
     }
 
     /**

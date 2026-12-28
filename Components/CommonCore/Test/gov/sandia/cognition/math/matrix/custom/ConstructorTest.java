@@ -141,27 +141,12 @@ public class ConstructorTest
         di4.setElement(3, 3, 1);
         di4.setElement(4, 4, 1);
         assertTrue(di4.equals(di1));
-        try
-        {
-            // Creating a non-square diagonal matrix fails
-            DiagonalMatrix di5 = new DiagonalMatrix(sm1);
-            assertTrue(false);
-        }
-        catch (IllegalArgumentException e)
-        {
-            // correct path
-        }
-        try
-        {
-            // Creating a square, non-diagonal diagonal matrix fails
-            DiagonalMatrix di10 =
-                new DiagonalMatrix(sm1.getSubMatrix(0, 2, 0, 2));
-            assertTrue(false);
-        }
-        catch (IllegalArgumentException e)
-        {
-            // correct path
-        }
+        // Creating a non-square diagonal matrix fails
+        assertThrows(IllegalArgumentException.class,
+            () -> new DiagonalMatrix(sm1));
+        // Creating a square, non-diagonal diagonal matrix fails
+        assertThrows(IllegalArgumentException.class,
+            () -> new DiagonalMatrix(sm1.getSubMatrix(0, 2, 0, 2)));
         CustomDenseMatrixFactory df = new CustomDenseMatrixFactory();
         DenseMatrix dm7 = df.createMatrix(data.length, data[0].length);
         MatrixUtil.testMatrixEquals(dm7, DenseMatrix.class, data.length,
@@ -214,15 +199,8 @@ public class ConstructorTest
             0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
         di6.convertFromVector(di4.convertToVector());
         assertTrue(di6.equals(di1));
-        try
-        {
-            dif.createMatrix(2, 3);
-            assertTrue(false);
-        }
-        catch (IllegalArgumentException e)
-        {
-            // this is the correct path
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> dif.createMatrix(2, 3));
         DiagonalMatrix di7 = dif.copyMatrix(dm10);
         assertTrue(di7.equals(di1));
         DiagonalMatrix di8 = dif.copyMatrix(sm8);

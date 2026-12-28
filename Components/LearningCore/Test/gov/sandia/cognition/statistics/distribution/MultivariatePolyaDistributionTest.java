@@ -152,15 +152,7 @@ public class MultivariatePolyaDistributionTest
         MultivariatePolyaDistribution instance = this.createInstance();
         instance.setNumTrials(numTrials);
         assertEquals( numTrials, instance.getNumTrials() );
-        try
-        {
-            instance.setNumTrials(0);
-            fail( "numTrials must be > 0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setNumTrials(0) );
 
     }
 
@@ -199,35 +191,13 @@ public class MultivariatePolyaDistributionTest
         assertEquals( p, instance.getParameters() );
 
         p.setElement(0, 0.0);
-        try
-        {
-            instance.setParameters(p);
-            fail( "Parameters must be > 0.0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setParameters(p) );
 
-        try
-        {
-            instance.setParameters(null);
-            fail( "Cannot have null parameters" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setParameters(null) );
 
-        try
-        {
-            instance.setParameters(VectorFactory.getDefault().copyValues(1.0));
-            fail( "Must have dimensionality >= 2" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> instance.setParameters(VectorFactory.getDefault().copyValues(
+                1.0)) );
 
     }
 

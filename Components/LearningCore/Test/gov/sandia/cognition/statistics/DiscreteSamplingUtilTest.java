@@ -20,6 +20,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for class {@code DiscreteSamplingUtil}.
@@ -137,94 +138,45 @@ public class DiscreteSamplingUtilTest
         final double[] zeros = {0.0, 0.0, 0.0};
         final double[] empty = {};
 
-        try
-        {
-            DiscreteSamplingUtil.sampleIndexFromProportions(random, zeros);
-            fail("Expected IllegalArgumentException for all-zero proportions");
-        }
-        catch (IllegalArgumentException e)
-        {
-            // Good.
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> DiscreteSamplingUtil.sampleIndexFromProportions(random,
+                zeros));
 
-        try
-        {
-            DiscreteSamplingUtil.sampleIndexFromProportions(random, zeros, 0.0);
-            fail("Expected IllegalArgumentException for a zero sum");
-        }
-        catch (IllegalArgumentException e)
-        {
-            // Good.
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> DiscreteSamplingUtil.sampleIndexFromProportions(random,
+                zeros, 0.0));
 
-        try
-        {
-            DiscreteSamplingUtil.sampleIndexFromProportions(random, zeros,
-                Double.NaN);
-            fail("Expected IllegalArgumentException for a NaN sum");
-        }
-        catch (IllegalArgumentException e)
-        {
-            // Good.
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> DiscreteSamplingUtil.sampleIndexFromProportions(random, zeros,
+                Double.NaN));
 
-        try
-        {
-            DiscreteSamplingUtil.sampleIndexFromProportions(random, empty);
-            fail("Expected IllegalArgumentException for empty proportions");
-        }
-        catch (IllegalArgumentException e)
-        {
-            // Good.
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> DiscreteSamplingUtil.sampleIndexFromProportions(random,
+                empty));
 
         for (int sampleSize : new int[] {1, 5})
         {
-            try
-            {
-                DiscreteSamplingUtil.sampleIndicesFromProportions(random, zeros,
-                    sampleSize);
-                fail("Expected IllegalArgumentException for all-zero proportions");
-            }
-            catch (IllegalArgumentException e)
-            {
-                // Good.
-            }
+            assertThrows(IllegalArgumentException.class,
+                () -> DiscreteSamplingUtil.sampleIndicesFromProportions(random,
+                    zeros,
+                    sampleSize));
         }
 
         // The cumulative version of all zeros is also all zeros.
-        try
-        {
-            DiscreteSamplingUtil.sampleIndexFromCumulativeProportions(random,
-                zeros);
-            fail("Expected IllegalArgumentException for all-zero cumulative proportions");
-        }
-        catch (IllegalArgumentException e)
-        {
-            // Good.
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> DiscreteSamplingUtil.sampleIndexFromCumulativeProportions(
+                random,
+                zeros));
 
-        try
-        {
-            DiscreteSamplingUtil.sampleIndexFromCumulativeProportions(random,
-                empty);
-            fail("Expected IllegalArgumentException for empty cumulative proportions");
-        }
-        catch (IllegalArgumentException e)
-        {
-            // Good.
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> DiscreteSamplingUtil.sampleIndexFromCumulativeProportions(
+                random,
+                empty));
 
-        try
-        {
-            DiscreteSamplingUtil.sampleIndicesFromCumulativeProportions(random,
-                zeros, 5);
-            fail("Expected IllegalArgumentException for all-zero cumulative proportions");
-        }
-        catch (IllegalArgumentException e)
-        {
-            // Good.
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> DiscreteSamplingUtil.sampleIndicesFromCumulativeProportions(
+                random,
+                zeros, 5));
     }
 
     /**
@@ -481,47 +433,17 @@ public class DiscreteSamplingUtilTest
         assertEquals(3, result.size());
         assertTrue(result.contains("a") && result.contains("b") && result.contains("c"));
 
-        boolean exceptionThrown = false;
-        try
-        {
-            DiscreteSamplingUtil.sampleWithoutReplacement(random, data, 4);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> DiscreteSamplingUtil.sampleWithoutReplacement(random, data,
+                4));
 
-        exceptionThrown = false;
-        try
-        {
-            DiscreteSamplingUtil.sampleWithoutReplacement(random, data, 0);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> DiscreteSamplingUtil.sampleWithoutReplacement(random, data,
+                0));
 
-        exceptionThrown = false;
-        try
-        {
-            DiscreteSamplingUtil.sampleWithoutReplacement(random, data, -1);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> DiscreteSamplingUtil.sampleWithoutReplacement(random, data,
+                -1));
     }
 
 }

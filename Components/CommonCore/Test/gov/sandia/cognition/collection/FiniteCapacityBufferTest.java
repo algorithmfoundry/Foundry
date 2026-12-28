@@ -19,6 +19,7 @@ import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  *
@@ -84,25 +85,9 @@ public class FiniteCapacityBufferTest
 
         FiniteCapacityBuffer<Double> buffer = new FiniteCapacityBuffer<Double>(1000);
 
-        try
-        {
-            buffer.getFirst();
-            fail( "Should have throw exception" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> buffer.getFirst() );
 
-        try
-        {
-            buffer.getLast();
-            fail( "Should have throw exception" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> buffer.getLast() );
 
         FiniteCapacityBuffer<Double> clone = buffer.clone();
         assertNotNull( clone );
@@ -469,15 +454,7 @@ public class FiniteCapacityBufferTest
         assertEquals( N+1, instance.getCapacity() );
         assertTrue( instance.isEmpty() );
         
-        try
-        {
-            instance.setCapacity(0);
-            fail( "Cannot have capacity <= 0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setCapacity(0) );
     }
 
     /**

@@ -21,6 +21,7 @@ import java.util.Arrays;
 import junit.framework.*;
 import java.util.Collection;
 import java.util.Random;
+import static org.junit.Assert.assertThrows;
 
 /**
  *
@@ -85,25 +86,12 @@ public class MarkovInequalityTest extends TestCase
         assertEquals( Double.POSITIVE_INFINITY, ci3.getUpperBound() );
         
         
-        try
-        {
-            instance.computeConfidenceInterval( d2, 0.0 );
-            fail( "Confidence must be (0,1]" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> instance.computeConfidenceInterval( d2, 0.0 ) );
         
-        try
-        {
-            instance.computeConfidenceInterval( d2, 1.0 + this.random.nextDouble() );
-            fail( "Confidence must be (0,1]" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> instance.computeConfidenceInterval( d2,
+                1.0 + this.random.nextDouble() ) );
         
     }
     

@@ -17,6 +17,7 @@ package gov.sandia.cognition.learning.algorithm.minimization;
 
 import gov.sandia.cognition.math.DifferentiableEvaluator;
 import gov.sandia.cognition.math.matrix.Vector;
+import static org.junit.Assert.assertThrows;
 
 /**
  * JUnit tests for class FunctionMinimizerGradientDescentTest
@@ -65,25 +66,9 @@ public class FunctionMinimizerGradientDescentTest
 
         instance.setLearningRate(1.0);
 
-        try
-        {
-            instance.setLearningRate(0.0);
-            fail("Learning Rate must be (0,1]");
-        }
-        catch (Exception e)
-        {
-            System.out.println("Good: " + e);
-        }
+        assertThrows(Exception.class, () -> instance.setLearningRate(0.0));
 
-        try
-        {
-            instance.setLearningRate(2.0);
-            fail("Learning Rate must be (0,1]");
-        }
-        catch (Exception e)
-        {
-            System.out.println("Good: " + e);
-        }
+        assertThrows(Exception.class, () -> instance.setLearningRate(2.0));
     }
 
     /**
@@ -113,25 +98,9 @@ public class FunctionMinimizerGradientDescentTest
 
         instance.setMomentum(0.0);
 
-        try
-        {
-            instance.setMomentum(1.0);
-            fail("Learning Rate must be [0,1)");
-        }
-        catch (Exception e)
-        {
-            System.out.println("Good: " + e);
-        }
+        assertThrows(Exception.class, () -> instance.setMomentum(1.0));
 
-        try
-        {
-            instance.setMomentum(-1.0);
-            fail("Learning Rate must be (0,1]");
-        }
-        catch (Exception e)
-        {
-            System.out.println("Good: " + e);
-        }
+        assertThrows(Exception.class, () -> instance.setMomentum(-1.0));
     }
 
     @Override

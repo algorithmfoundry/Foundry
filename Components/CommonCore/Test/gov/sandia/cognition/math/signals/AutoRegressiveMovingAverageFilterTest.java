@@ -20,6 +20,7 @@ import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.util.Pair;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for AutoRegressiveMovingAverageFilter.
@@ -182,15 +183,8 @@ extends TestCase
         assertNotSame( r2, r2hat );
         assertEquals( r2, r2hat );
 
-        try
-        {
-            instance.convertFromVector( a.stack( a ) );
-            fail( "Wrong dimension!" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> instance.convertFromVector( a.stack( a ) ) );
 
     }
 

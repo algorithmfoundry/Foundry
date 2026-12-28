@@ -432,15 +432,8 @@ public class VectorStandardizerTest
             new VectorStandardizer.Learner();
         for (final Collection<Vector> data : badData)
         {
-            try
-            {
-                instance.learn(data);
-                fail("Exception should have been thrown for " + data);
-            }
-            catch (IllegalArgumentException e)
-            {
-                // The data was rejected, as expected.
-            }
+            assertThrows(IllegalArgumentException.class,
+                () -> instance.learn(data));
         }
     }
 

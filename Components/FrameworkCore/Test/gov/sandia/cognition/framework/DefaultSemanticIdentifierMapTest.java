@@ -101,19 +101,7 @@ public class DefaultSemanticIdentifierMapTest
         assertNull(map.findIdentifier(null));
         
         // See if it responds properly to attempting to add null.
-        boolean exceptionThrown = false;
-        try
-        {
-            map.addLabel(null);
-        }
-        catch (IllegalArgumentException iae)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class, () -> map.addLabel(null));
     }
 
     /**

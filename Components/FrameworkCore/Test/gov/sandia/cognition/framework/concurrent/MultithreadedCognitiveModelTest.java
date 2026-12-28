@@ -37,6 +37,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import junit.framework.Test;
 import junit.framework.TestCase;
 import junit.framework.TestSuite;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Tests of MultithreadedCognitiveModel
@@ -241,19 +242,8 @@ public class MultithreadedCognitiveModelTest extends TestCase {
         instance.setCognitiveState(state);
         assertTrue(state.isInitialized());
         
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.setCognitiveState(new CognitiveModelLiteState(47));
-        }
-        catch ( IllegalArgumentException iae )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setCognitiveState(new CognitiveModelLiteState(47)));
     }
 
     /**
@@ -270,19 +260,9 @@ public class MultithreadedCognitiveModelTest extends TestCase {
         assertTrue(state.isInitialized());
         assertEquals(9, state.getNumModuleStates());        
         
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.initializeCognitiveState(new CognitiveModelLiteState(47));
-        }
-        catch ( IllegalArgumentException iae )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.initializeCognitiveState(
+                new CognitiveModelLiteState(47)));
     }
 
     /**

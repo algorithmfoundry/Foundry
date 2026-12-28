@@ -97,15 +97,7 @@ public class IntArrayListTest
             assertEquals(i + 1, v.get(i), 1e-12);
         }
         // decreaseTo has to be less than the current size
-        try
-        {
-            v.decreaseTo(4);
-            assertTrue(false);
-        }
-        catch (IllegalArgumentException iae)
-        {
-            // This is the correct path
-        }
+        assertThrows(IllegalArgumentException.class, () -> v.decreaseTo(4));
 
         v.increaseTo(15);
         // Just increases the backing-store size, not the visible size
@@ -114,15 +106,7 @@ public class IntArrayListTest
         {
             assertEquals(i + 1, v.get(i), 1e-12);
         }
-        try
-        {
-            v.increaseTo(4);
-            assertTrue(false);
-        }
-        catch (IllegalArgumentException iae)
-        {
-            // This is the correct path
-        }
+        assertThrows(IllegalArgumentException.class, () -> v.increaseTo(4));
 
         IntArrayList d = new IntArrayList(10);
         d.add(1);
@@ -133,88 +117,26 @@ public class IntArrayListTest
         assertTrue(v.equals(v));
         assertEquals(v.hashCode(), d.hashCode());
 
-        try
-        {
-            v.get(4);
-            assertTrue(false);
-        }
-        catch (ArrayIndexOutOfBoundsException aioobe)
-        {
-            // The correct path
-        }
+        assertThrows(ArrayIndexOutOfBoundsException.class, () -> v.get(4));
 
-        try
-        {
-            v.get(-1);
-            assertTrue(false);
-        }
-        catch (ArrayIndexOutOfBoundsException aioobe)
-        {
-            // The correct path
-        }
+        assertThrows(ArrayIndexOutOfBoundsException.class, () -> v.get(-1));
 
         v.plusEquals(1, 3);
         v.set(0, 2);
         assertEquals(2, v.get(0), 1e-12);
         assertEquals(5, v.get(1), 1e-12);
-        try
-        {
-            v.set(-1, 1);
-            assertTrue(false);
-        }
-        catch (ArrayIndexOutOfBoundsException aioobe)
-        {
-            // The correct path
-        }
-        try
-        {
-            v.set(5, 1);
-            assertTrue(false);
-        }
-        catch (ArrayIndexOutOfBoundsException aioobe)
-        {
-            // The correct path
-        }
-        try
-        {
-            v.plusEquals(-1, 1);
-            assertTrue(false);
-        }
-        catch (ArrayIndexOutOfBoundsException aioobe)
-        {
-            // The correct path
-        }
-        try
-        {
-            v.plusEquals(5, 1);
-            assertTrue(false);
-        }
-        catch (ArrayIndexOutOfBoundsException aioobe)
-        {
-            // The correct path
-        }
+        assertThrows(ArrayIndexOutOfBoundsException.class, () -> v.set(-1, 1));
+        assertThrows(ArrayIndexOutOfBoundsException.class, () -> v.set(5, 1));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> v.plusEquals(-1, 1));
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> v.plusEquals(5, 1));
 
         v.swap(0, 1);
         assertEquals(5, v.get(0), 1e-12);
         assertEquals(2, v.get(1), 1e-12);
-        try
-        {
-            v.swap(5, 1);
-            assertTrue(false);
-        }
-        catch (ArrayIndexOutOfBoundsException aioobe)
-        {
-            // The correct path
-        }
-        try
-        {
-            v.swap(-1, 1);
-            assertTrue(false);
-        }
-        catch (ArrayIndexOutOfBoundsException aioobe)
-        {
-            // The correct path
-        }
+        assertThrows(ArrayIndexOutOfBoundsException.class, () -> v.swap(5, 1));
+        assertThrows(ArrayIndexOutOfBoundsException.class, () -> v.swap(-1, 1));
 
         v.clear();
         assertEquals(0, v.size());

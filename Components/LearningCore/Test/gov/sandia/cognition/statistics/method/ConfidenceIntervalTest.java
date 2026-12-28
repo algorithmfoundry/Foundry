@@ -16,6 +16,7 @@ package gov.sandia.cognition.statistics.method;
 
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  *
@@ -346,15 +347,7 @@ public class ConfidenceIntervalTest extends TestCase
 
         instance.setNumSamples(1);
 
-        try
-        {
-            instance.setNumSamples(0);
-            fail("numSamples must be > 0");
-        }
-        catch (Exception e)
-        {
-            System.out.println("Good: " + e);
-        }
+        assertThrows(Exception.class, () -> instance.setNumSamples(0));
     }
 
     /**

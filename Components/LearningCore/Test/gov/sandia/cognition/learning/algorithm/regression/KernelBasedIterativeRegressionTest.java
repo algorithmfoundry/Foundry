@@ -27,6 +27,7 @@ import gov.sandia.cognition.util.NamedValue;
 import java.util.ArrayList;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes: KernelBasedIterativeRegression
@@ -226,19 +227,8 @@ public class KernelBasedIterativeRegressionTest
         instance.setMinSensitivity( minSensitivity );
         assertEquals( minSensitivity, instance.getMinSensitivity() );
 
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.setMinSensitivity( -1.0 );
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue( exceptionThrown );
-        }
+        assertThrows( IllegalArgumentException.class,
+            () -> instance.setMinSensitivity( -1.0 ) );
     }
 
     /**

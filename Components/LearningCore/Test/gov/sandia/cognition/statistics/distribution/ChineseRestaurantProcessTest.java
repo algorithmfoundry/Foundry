@@ -19,6 +19,7 @@ import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.statistics.MultivariateClosedFormComputableDiscreteDistributionTestHarness;
 import java.util.ArrayList;
 import java.util.Set;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for ChineseRestaurantProcessTest.
@@ -130,15 +131,7 @@ public class ChineseRestaurantProcessTest
     {
         System.out.println("getMean");
         ChineseRestaurantProcess instance = this.createInstance();
-        try
-        {
-            instance.getMean();
-            fail( "Mean throws Exception" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.getMean() );
     }
 
     /**
@@ -186,15 +179,7 @@ public class ChineseRestaurantProcessTest
         instance.setAlpha(alpha);
         assertEquals( alpha, instance.getAlpha() );
 
-        try
-        {
-            instance.setAlpha(0.0);
-            fail( "Alpha must be > 0.0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setAlpha(0.0) );
     }
 
     /**
@@ -217,15 +202,7 @@ public class ChineseRestaurantProcessTest
         int numCustomers = instance.getNumCustomers() + 1;
         instance.setNumCustomers(numCustomers);
         assertEquals( numCustomers, instance.getNumCustomers() );
-        try
-        {
-            instance.setNumCustomers(0);
-            fail( "numCustomers must be > 0 " );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setNumCustomers(0) );
     }
 
     @Override

@@ -17,6 +17,7 @@ import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.math.DifferentiableEvaluator;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * JUnit tests for class NumericalDifferentiatorTestHarness
@@ -107,15 +108,7 @@ public abstract class NumericalDifferentiatorTestHarness<InputType,OutputType,De
         instance.setDelta( d2 );
         assertEquals( d2, instance.getDelta() );
         
-        try
-        {
-            instance.setDelta( 0.0 );
-            fail( "Delta must be > 0.0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setDelta( 0.0 ) );
     }
     
     public abstract InputType createRandomInput();

@@ -90,19 +90,7 @@ public class AbstractUnweightedEnsembleTest
         assertEquals(2, instance.getMembers().size());
         assertSame(member, instance.getMembers().get(1));
 
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.add(null);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class, () -> instance.add(null));
         assertEquals(2, instance.getMembers().size());
     }
 

@@ -18,6 +18,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -82,34 +83,12 @@ public class RandomDataPartitionerTest
         
         data.clear();
         
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.createPartition(data);
-        }
-        catch ( IllegalArgumentException e )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.createPartition(data));
         
         data.add(this.random.nextDouble());
-        exceptionThrown = false;
-        try
-        {
-            instance.createPartition(data);
-        }
-        catch ( IllegalArgumentException e )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.createPartition(data));
     }
     
     public void checkPartition(
@@ -159,32 +138,10 @@ public class RandomDataPartitionerTest
         instance.setTrainingPercent(trainingPercent);
         assertEquals(trainingPercent, instance.getTrainingPercent());
         
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.setTrainingPercent(0.0);
-        }
-        catch ( IllegalArgumentException e )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setTrainingPercent(0.0));
         
-        exceptionThrown = false;
-        try
-        {
-            instance.setTrainingPercent(1.0);
-        }
-        catch ( IllegalArgumentException e )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setTrainingPercent(1.0));
     }
 }

@@ -359,15 +359,7 @@ public class VectorIntersectionIteratorTest
             new VectorIntersectionIterator(
                 new Vector3(1.0, 0.0, 0.0), new Vector3(1.0, 0.0, 0.0));
         instance.next();
-        try
-        {
-            instance.next();
-            fail("Expected NoSuchElementException");
-        }
-        catch (NoSuchElementException expected)
-        {
-            // Expected.
-        }
+        assertThrows(NoSuchElementException.class, () -> instance.next());
         instance.remove();
     }
 

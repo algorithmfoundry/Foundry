@@ -78,19 +78,8 @@ public class AbstractOccurrenceInTextTest
         instance.setStart(start);
         assertEquals(start, instance.getStart());
 
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.setStart(-1);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setStart(-1));
         assertEquals(start, instance.getStart());
     }
 
@@ -125,19 +114,8 @@ public class AbstractOccurrenceInTextTest
         instance.setLength(length);
         assertEquals(length, instance.getLength());
 
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.setLength(-1);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setLength(-1));
         assertEquals(length, instance.getLength());
     }
 

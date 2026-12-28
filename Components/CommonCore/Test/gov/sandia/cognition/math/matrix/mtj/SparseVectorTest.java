@@ -21,6 +21,7 @@ import gov.sandia.cognition.math.matrix.VectorTestHarness;
 import gov.sandia.cognition.math.matrix.custom.CustomDenseVectorFactory;
 import gov.sandia.cognition.math.matrix.custom.CustomSparseVectorFactory;
 import java.util.Random;
+import static org.junit.Assert.assertThrows;
 
 /**
  * JUnit tests for class SparseVector
@@ -415,15 +416,9 @@ public class SparseVectorTest extends VectorTestHarness
         // The dimensionalities must match, even when adding zero times one.
         for (final double scaleFactor : new double[] {0.0, 1.0})
         {
-            try
-            {
-                vector.scaledPlusEquals(scaleFactor, new SparseVector(5));
-                fail("Expected DimensionalityMismatchException");
-            }
-            catch (DimensionalityMismatchException e)
-            {
-                // Good.
-            }
+            assertThrows(DimensionalityMismatchException.class,
+                () -> vector.scaledPlusEquals(scaleFactor,
+                    new SparseVector(5)));
         }
     }
 
@@ -477,15 +472,8 @@ public class SparseVectorTest extends VectorTestHarness
             for (final Vector second : new Vector[]
                 {new SparseVector(6), new DenseVector(6)})
             {
-                try
-                {
-                    first.dotTimesEquals(second);
-                    fail("Expected DimensionalityMismatchException");
-                }
-                catch (DimensionalityMismatchException e)
-                {
-                    // Good.
-                }
+                assertThrows(DimensionalityMismatchException.class,
+                    () -> first.dotTimesEquals(second));
             }
         }
     }
@@ -595,15 +583,8 @@ public class SparseVectorTest extends VectorTestHarness
         for (final Vector[] pair : new Vector[][]
             {{first, longer}, {longer, first}})
         {
-            try
-            {
-                pair[0].euclideanDistanceSquared(pair[1]);
-                fail("Expected DimensionalityMismatchException");
-            }
-            catch (DimensionalityMismatchException e)
-            {
-                // Good.
-            }
+            assertThrows(DimensionalityMismatchException.class,
+                () -> pair[0].euclideanDistanceSquared(pair[1]));
         }
     }
 

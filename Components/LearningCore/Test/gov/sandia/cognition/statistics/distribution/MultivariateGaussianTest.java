@@ -180,15 +180,7 @@ public class MultivariateGaussianTest
         g.setMean( m1.clone() );
         assertNotSame( m1, g.getMean() );
 
-        try
-        {
-            g.setMean( null );
-            fail( "Cannot set null mean" );
-        }
-        catch (IllegalArgumentException e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( IllegalArgumentException.class, () -> g.setMean( null ) );
 
     }
 
@@ -236,25 +228,9 @@ public class MultivariateGaussianTest
 
         MultivariateGaussian g3 = new MultivariateGaussian( mean, covariance );
 
-        try
-        {
-            g1.plus( g3 );
-            fail( "Should have thrown exception" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> g1.plus( g3 ) );
 
-        try
-        {
-            g1.plus( null );
-            fail( "Should have thrown exception" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> g1.plus( null ) );
 
     }
 
@@ -318,15 +294,7 @@ public class MultivariateGaussianTest
 
         MultivariateGaussian instance = this.createInstance();
 
-        try
-        {
-            instance.setCovariance( null );
-            fail( "Should have thrown NullPointerException" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Properly thrown NullPointerException: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setCovariance( null ) );
 
         int N = instance.getInputDimensionality();
         Matrix c2 = MatrixFactory.getDefault().createIdentity( N, N );

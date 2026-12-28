@@ -18,6 +18,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -142,15 +143,8 @@ public class DefaultPairTest
         }
 
         List<Boolean> barf = Arrays.asList( false );
-        try
-        {
-            DefaultPair.mergeCollections(firsts, barf);
-            fail( "Lists must be same size!" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows(Exception.class,
+            () -> DefaultPair.mergeCollections(firsts, barf));
 
     }
 

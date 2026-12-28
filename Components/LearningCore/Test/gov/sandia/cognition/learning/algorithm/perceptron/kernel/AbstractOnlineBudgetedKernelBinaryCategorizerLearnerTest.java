@@ -91,19 +91,8 @@ public class AbstractOnlineBudgetedKernelBinaryCategorizerLearnerTest
         int[] badValues = {0, -1, -2, -10, -random.nextInt(1000) };
         for (int badValue : badValues)
         {
-            boolean exceptionThrown = false;
-            try
-            {
-                instance.setBudget(badValue);
-            }
-            catch (IllegalArgumentException e)
-            {
-                exceptionThrown = true;
-            }
-            finally
-            {
-                assertTrue(exceptionThrown);
-            }
+            assertThrows(IllegalArgumentException.class,
+                () -> instance.setBudget(badValue));
             assertEquals(budget, instance.getBudget());
         }
     }

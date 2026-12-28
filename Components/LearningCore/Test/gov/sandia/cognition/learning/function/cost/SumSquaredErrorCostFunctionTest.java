@@ -32,6 +32,7 @@ import gov.sandia.cognition.math.signals.LinearDynamicalSystem;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedList;
+import static org.junit.Assert.assertThrows;
 
 /**
  * JUnit tests for class SumSquaredErrorCostFunctionTest
@@ -139,15 +140,8 @@ public class SumSquaredErrorCostFunctionTest
 
         SumSquaredErrorCostFunction dummy = new SumSquaredErrorCostFunction(
             new LinkedList<InputOutputPair<Vector,Vector>>());
-        try
-        {
-            dummy.computeParameterGradient(fhat);
-            fail( "Should fail without data!" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> dummy.computeParameterGradient(fhat) );
 
     }
     

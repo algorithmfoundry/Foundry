@@ -19,6 +19,7 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import java.util.ArrayList;
 import junit.framework.*;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -83,19 +84,8 @@ public class VectorMeanCentroidClusterCreatorTest
         
         
         // Test to make sure exceptions are thrown properly.
-        boolean exceptionThrown = false;
-        try
-        {
-            creator.createCluster(null);
-        }
-        catch ( NullPointerException npe )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(NullPointerException.class,
+            () -> creator.createCluster(null));
     }
 
     public void testCreateCluster()

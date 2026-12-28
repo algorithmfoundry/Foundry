@@ -16,6 +16,7 @@
 package gov.sandia.cognition.framework;
 
 import junit.framework.*;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -73,19 +74,8 @@ public class DefaultSemanticLabelTest
         assertTrue(label3.compareTo(label1) == 0);
         
         // Make sure the label deals with passing in null properly.
-        boolean exceptionThrown = false;
-        try
-        {
-            DefaultSemanticLabel badLabel = new DefaultSemanticLabel(null);
-        }
-        catch (IllegalArgumentException npe)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> new DefaultSemanticLabel(null));
     }
 
 }

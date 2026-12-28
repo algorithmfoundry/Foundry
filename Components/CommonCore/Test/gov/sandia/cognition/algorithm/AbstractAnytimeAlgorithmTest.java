@@ -14,6 +14,7 @@
 package gov.sandia.cognition.algorithm;
 
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * JUnit tests for class AbstractAnytimeAlgorithmTest
@@ -103,15 +104,7 @@ public class AbstractAnytimeAlgorithmTest
         instance.setMaxIterations(maxIterations);
         assertEquals( maxIterations, instance.getMaxIterations() );
         
-        try
-        {
-            instance.setMaxIterations(0);
-            fail( "Maxiterations must be > 0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setMaxIterations(0) );
 
     }
     

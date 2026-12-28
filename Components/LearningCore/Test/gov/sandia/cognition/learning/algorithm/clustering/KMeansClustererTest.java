@@ -28,6 +28,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -208,19 +209,8 @@ public class KMeansClustererTest
         System.out.println( "Value: " + value.getName() + " = " + value.getValue() );
 
 
-        boolean exceptionThrown = false;
-        try
-        {
-            kmeans.setNumRequestedClusters(-1);
-        }
-        catch (IllegalArgumentException iae)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> kmeans.setNumRequestedClusters(-1));
     }
     
     public void testClusteringAvoidNulls()

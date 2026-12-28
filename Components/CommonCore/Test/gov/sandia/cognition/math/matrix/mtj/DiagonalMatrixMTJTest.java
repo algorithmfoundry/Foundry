@@ -129,15 +129,7 @@ public class DiagonalMatrixMTJTest
             }
         }
         
-        try
-        {
-            m1.plusEquals( mbad );
-            fail( "Can't add off-diagonal elements to a diagonal matrix" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> m1.plusEquals( mbad ) );
         
         // This should be fine
         mbad.plusEquals( m1 );
@@ -221,15 +213,8 @@ public class DiagonalMatrixMTJTest
         DiagonalMatrixMTJ instance = this.createRandom();
         instance.getInternalMatrix();
         
-        try
-        {
-            instance.setInternalMatrix( null );
-            fail( "Cannot set null internal matrix" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> instance.setInternalMatrix( null ) );
         
         DiagonalMatrixMTJ m2 = this.createRandom();
         assertNotSame( m2.getInternalMatrix(), instance.getInternalMatrix() );
@@ -274,15 +259,7 @@ public class DiagonalMatrixMTJTest
         assertEquals( e2, r2 );
         assertEquals( m2.transpose().times( m ).transpose(), r2 );
 
-        try
-        {
-            m.times( m2.transpose() );
-            fail( "Dimensions do not match!" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> m.times( m2.transpose() ) );
         
     }
 
@@ -652,25 +629,10 @@ public class DiagonalMatrixMTJTest
             assertEquals( instance.getElement( i, i ), instance.getElement( i ) );
         }
         
-        try
-        {
-            instance.getElement( -1 );
-            fail( "Cannot index < 0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.getElement( -1 ) );
         
-        try
-        {
-            instance.getElement( instance.getDimensionality() );
-            fail( "Cannot index >= dimensionality" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> instance.getElement( instance.getDimensionality() ) );
         
     }
 
@@ -689,25 +651,10 @@ public class DiagonalMatrixMTJTest
             assertEquals( m.getElement( i ), v );
         }
         
-        try
-        {
-            m.setElement( -1, 0.0 );
-            fail( "Cannot set < 0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> m.setElement( -1, 0.0 ) );
         
-        try
-        {
-            m.setElement( m.getDimensionality(), 0.0 );
-            fail( "Cannot set >= dimensionality" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> m.setElement( m.getDimensionality(), 0.0 ) );
         
     }
 

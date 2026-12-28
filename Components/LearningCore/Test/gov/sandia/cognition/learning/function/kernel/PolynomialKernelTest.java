@@ -20,6 +20,7 @@ import java.util.Random;
 import junit.framework.Test;
 import junit.framework.TestCase;
 import junit.framework.TestSuite;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -129,19 +130,8 @@ public class PolynomialKernelTest
         instance.setDegree(degree);
         assertEquals(degree, instance.getDegree());
         
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.setDegree(0);
-        }
-        catch ( IllegalArgumentException e )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setDegree(0));
     }
 
     /**
@@ -176,18 +166,7 @@ public class PolynomialKernelTest
         instance.setConstant(constant);
         assertEquals(constant, instance.getConstant());
         
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.setConstant(-0.5);
-        }
-        catch ( IllegalArgumentException e )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setConstant(-0.5));
     }
 }

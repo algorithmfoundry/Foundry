@@ -19,6 +19,7 @@ import java.util.Map;
 import java.util.Random;
 import java.util.Set;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Tests for implementations of the {@link ScalarMap} interface.
@@ -613,19 +614,8 @@ public abstract class ScalarMapTestHarness
         instance.getTopValueKeys(5).clear();
         assertEquals(5, instance.size());
 
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.getTopValueKeys(-1);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.getTopValueKeys(-1));
     }
 
     /**
@@ -661,19 +651,8 @@ public abstract class ScalarMapTestHarness
         instance.getBottomValueKeys(5).clear();
         assertEquals(5, instance.size());
 
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.getBottomValueKeys(-1);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.getBottomValueKeys(-1));
     }
 
     /**

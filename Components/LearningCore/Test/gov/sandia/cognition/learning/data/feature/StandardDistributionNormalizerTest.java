@@ -25,6 +25,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes: StandardDistributionNormalizer
@@ -172,33 +173,11 @@ public class StandardDistributionNormalizerTest
         instance.setVariance(variance);
         assertEquals(variance, instance.getVariance());
         
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.setVariance(0.0);
-        }
-        catch ( IllegalArgumentException e )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setVariance(0.0));
         
-        exceptionThrown = false;
-        try
-        {
-            instance.setVariance(-this.RANDOM.nextDouble());
-        }
-        catch ( IllegalArgumentException e )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setVariance(-this.RANDOM.nextDouble()));
     }
 
     /**
@@ -381,33 +360,11 @@ public class StandardDistributionNormalizerTest
         instance.setOutlierPercent(outlierPercent);
         assertEquals(outlierPercent, instance.getOutlierPercent());
 
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.setOutlierPercent(1.0);
-        }
-        catch ( IllegalArgumentException e )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setOutlierPercent(1.0));
 
-        exceptionThrown = false;
-        try
-        {
-            instance.setOutlierPercent(-RANDOM.nextDouble());
-        }
-        catch ( IllegalArgumentException e )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setOutlierPercent(-RANDOM.nextDouble()));
     }
 
     /**

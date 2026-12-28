@@ -15,6 +15,7 @@
 package gov.sandia.cognition.statistics.bayesian;
 
 import gov.sandia.cognition.statistics.distribution.MultivariateGaussian;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for BayesianLinearRegressionTest.
@@ -102,15 +103,7 @@ public class BayesianLinearRegressionTest
         double variance = RANDOM.nextDouble() * 10.0;
         instance.setOutputVariance(variance);
         assertEquals( variance, instance.getOutputVariance() );
-        try
-        {
-            instance.setOutputVariance(0.0);
-            fail( "Outputvariance must be > 0.0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setOutputVariance(0.0) );
 
     }
 

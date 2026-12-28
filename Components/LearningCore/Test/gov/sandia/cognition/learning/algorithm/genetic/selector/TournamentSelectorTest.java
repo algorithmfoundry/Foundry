@@ -20,6 +20,7 @@ import junit.framework.*;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Random;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -162,15 +163,7 @@ public class TournamentSelectorTest extends TestCase
         assertEquals( pct2, selector.getPercent() );
         
         double pct0 = 0.0;
-        try
-        {
-            selector.setPercent( pct0 );
-            fail( "Should have thrown exception" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good! Properly threw exception" );
-        }
+        assertThrows( Exception.class, () -> selector.setPercent( pct0 ) );
         
         double pctn = -1.0 * this.random.nextDouble();
         try
@@ -201,26 +194,10 @@ public class TournamentSelectorTest extends TestCase
         assertEquals( t2, selector.getTournamentSize() );
         
         int t3 = 0;
-        try
-        {
-            selector.setTournamentSize( t3 );
-            fail( "Should have thrown exception" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good! Properly threw exception" );
-        }
+        assertThrows( Exception.class, () -> selector.setTournamentSize( t3 ) );
 
         int t4 = -tournieSize;
-        try
-        {
-            selector.setTournamentSize( t4 );
-            fail( "Should have thrown exception" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good! Properly threw exception" );
-        }
+        assertThrows( Exception.class, () -> selector.setTournamentSize( t4 ) );
                 
         
         

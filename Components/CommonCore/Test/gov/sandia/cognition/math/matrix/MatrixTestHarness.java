@@ -114,32 +114,11 @@ abstract public class MatrixTestHarness
         this.createMatrix( 10, 1 );
         this.createMatrix( 1, 10 );
 
-        try
-        {
-            Matrix m1 = this.createMatrix( -1, 10 );
-            fail( "Should have thrown exception " + m1.getClass() );
-        }
-        catch (Exception e)
-        {
-        }
+        assertThrows( Exception.class, () -> this.createMatrix( -1, 10 ) );
 
-        try
-        {
-            Matrix m1 = this.createMatrix( 10, -1 );
-            fail( "Should have thrown exception " + m1.getClass() );
-        }
-        catch (Exception e)
-        {
-        }
+        assertThrows( Exception.class, () -> this.createMatrix( 10, -1 ) );
 
-        try
-        {
-            Matrix m1 = this.createMatrix( -1, -1 );
-            fail( "Should have thrown exception " + m1.getClass() );
-        }
-        catch (Exception e)
-        {
-        }
+        assertThrows( Exception.class, () -> this.createMatrix( -1, -1 ) );
 
     }
 
@@ -772,41 +751,17 @@ abstract public class MatrixTestHarness
         assertTrue( instance.isSymmetric() );
         assertTrue( this.createMatrix( M, N ).isSymmetric() );
 
-        try
-        {
-            this.createMatrix( M + 1, N ).isSymmetric();
-            fail( "Matrices of unequal dimension should throw exception" );
-        }
-        catch (Exception e)
-        {
-        }
+        assertThrows( Exception.class,
+            () -> this.createMatrix( M + 1, N ).isSymmetric() );
 
-        try
-        {
-            this.createMatrix( M - 1, N ).isSymmetric();
-            fail( "Matrices of unequal dimension should throw exception" );
-        }
-        catch (Exception e)
-        {
-        }
+        assertThrows( Exception.class,
+            () -> this.createMatrix( M - 1, N ).isSymmetric() );
 
-        try
-        {
-            this.createMatrix( M, N - 1 ).isSymmetric();
-            fail( "Matrices of unequal dimension should throw exception" );
-        }
-        catch (Exception e)
-        {
-        }
+        assertThrows( Exception.class,
+            () -> this.createMatrix( M, N - 1 ).isSymmetric() );
 
-        try
-        {
-            this.createMatrix( M, N + 1 ).isSymmetric();
-            fail( "Matrices of unequal dimension should throw exception" );
-        }
-        catch (Exception e)
-        {
-        }
+        assertThrows( Exception.class,
+            () -> this.createMatrix( M, N + 1 ).isSymmetric() );
 
     }
 
@@ -835,14 +790,7 @@ abstract public class MatrixTestHarness
         assertFalse( m21.checkSameDimensions( m11 ) );
         assertFalse( m12.checkSameDimensions( m21 ) );
 
-        try
-        {
-            m11.checkSameDimensions( null );
-            fail( "Should have thrown null-pointer exception" );
-        }
-        catch (Exception e)
-        {
-        }
+        assertThrows( Exception.class, () -> m11.checkSameDimensions( null ) );
 
 
     }
@@ -876,23 +824,9 @@ abstract public class MatrixTestHarness
             fail( "Inproper thrown assertion" );
         }
 
-        try
-        {
-            m11.assertSameDimensions( m12 );
-            fail( "Should have thrown assertion" );
-        }
-        catch (Exception e)
-        {
-        }
+        assertThrows( Exception.class, () -> m11.assertSameDimensions( m12 ) );
 
-        try
-        {
-            m11.assertSameDimensions( null );
-            fail( "Should have thrown null-pointer exception" );
-        }
-        catch (Exception e)
-        {
-        }
+        assertThrows( Exception.class, () -> m11.assertSameDimensions( null ) );
 
     }
 
@@ -968,25 +902,11 @@ abstract public class MatrixTestHarness
 
         N = RANDOM.nextInt( DEFAULT_DIM ) + 1 + m1.getNumColumns();
         Matrix m3 = this.createMatrix( m1.getNumRows(), N );
-        try
-        {
-            m3.plusEquals( m1 );
-            fail( "Did not throw exception" );
-        }
-        catch (Exception e)
-        {
-        }
+        assertThrows( Exception.class, () -> m3.plusEquals( m1 ) );
 
         M = RANDOM.nextInt( DEFAULT_DIM ) + 1 + m1.getNumRows();
         Matrix m4 = MatrixFactory.getDefault().createMatrix( M, m1.getNumColumns() );
-        try
-        {
-            m4.plusEquals( m1 );
-            fail( "Did not throw exception" );
-        }
-        catch (Exception e)
-        {
-        }
+        assertThrows( Exception.class, () -> m4.plusEquals( m1 ) );
 
     }
 
@@ -1022,34 +942,13 @@ abstract public class MatrixTestHarness
         int N2 = N - 1;
 
         Matrix m3 = this.createRandom( M2, N, -RANGE, RANGE );
-        try
-        {
-            r1.dotTimesEquals( m3 );
-            fail( "Should have thrown exception" );
-        }
-        catch (Exception e)
-        {
-        }
+        assertThrows( Exception.class, () -> r1.dotTimesEquals( m3 ) );
 
         Matrix m4 = this.createRandom( M, N2, -RANGE, RANGE );
-        try
-        {
-            r1.dotTimesEquals( m4 );
-            fail( "Should have thrown exception" );
-        }
-        catch (Exception e)
-        {
-        }
+        assertThrows( Exception.class, () -> r1.dotTimesEquals( m4 ) );
 
         Matrix m5 = this.createRandom( M2, N2, -RANGE, RANGE );
-        try
-        {
-            r1.dotTimesEquals( m5 );
-            fail( "Should have thrown exception" );
-        }
-        catch (Exception e)
-        {
-        }
+        assertThrows( Exception.class, () -> r1.dotTimesEquals( m5 ) );
 
     }
 
@@ -1088,34 +987,13 @@ abstract public class MatrixTestHarness
         int N2 = N - 1;
 
         Matrix m3 = this.createRandom(M2, N, -RANGE, RANGE);
-        try
-        {
-            r1.dotDivide(m3);
-            fail("Should have thrown exception");
-        }
-        catch (Exception e)
-        {
-        }
+        assertThrows( Exception.class, () -> r1.dotDivide(m3) );
 
         Matrix m4 = this.createRandom(M, N2, -RANGE, RANGE);
-        try
-        {
-            r1.dotDivide(m4);
-            fail("Should have thrown exception");
-        }
-        catch (Exception e)
-        {
-        }
+        assertThrows( Exception.class, () -> r1.dotDivide(m4) );
 
         Matrix m5 = this.createRandom(M2, N2, -RANGE, RANGE);
-        try
-        {
-            r1.dotDivide(m5);
-            fail("Should have thrown exception");
-        }
-        catch (Exception e)
-        {
-        }
+        assertThrows( Exception.class, () -> r1.dotDivide(m5) );
 
     }
 
@@ -1147,34 +1025,13 @@ abstract public class MatrixTestHarness
         int N2 = N - 1;
 
         Matrix m3 = this.createRandom(M2, N, -RANGE, RANGE);
-        try
-        {
-            r1.dotDivideEquals(m3);
-            fail("Should have thrown exception");
-        }
-        catch (Exception e)
-        {
-        }
+        assertThrows( Exception.class, () -> r1.dotDivideEquals(m3) );
 
         Matrix m4 = this.createRandom(M, N2, -RANGE, RANGE);
-        try
-        {
-            r1.dotDivideEquals(m4);
-            fail("Should have thrown exception");
-        }
-        catch (Exception e)
-        {
-        }
+        assertThrows( Exception.class, () -> r1.dotDivideEquals(m4) );
 
         Matrix m5 = this.createRandom(M2, N2, -RANGE, RANGE);
-        try
-        {
-            r1.dotDivideEquals(m5);
-            fail("Should have thrown exception");
-        }
-        catch (Exception e)
-        {
-        }
+        assertThrows( Exception.class, () -> r1.dotDivideEquals(m5) );
 
     }
 
@@ -1251,26 +1108,10 @@ abstract public class MatrixTestHarness
 
         assertEquals( m3, r1 );
 
-        try
-        {
-            m2.times( m1 );
-            fail( "Did not throw exception" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good! Threw exception: " + e );
-        }
+        assertThrows( Exception.class, () -> m2.times( m1 ) );
 
         Matrix m4 = this.createMatrix( 10, 10 );
-        try
-        {
-            m4.times( m1 );
-            fail( "Did not throw exception" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good! Threw exception: " + e );
-        }
+        assertThrows( Exception.class, () -> m4.times( m1 ) );
 
     }
 
@@ -1296,15 +1137,7 @@ abstract public class MatrixTestHarness
         assertTrue( e1.equals( r1, 0.001 ) );
 
         Vector v2 = VectorFactory.getDefault().createVector( 10 );
-        try
-        {
-            m1.times( v2 );
-            fail( "Did not throw exception" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good! Threw exception: " + e );
-        }
+        assertThrows( Exception.class, () -> m1.times( v2 ) );
     }
 
     /**
@@ -1439,15 +1272,7 @@ abstract public class MatrixTestHarness
         assertTrue( e3.equals( r3, 0.0001 ) );
 
         Matrix m4 = this.createMatrix( 4, 3 );
-        try
-        {
-            m4.logDeterminant();
-            fail( "Did not throw exception" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good! Threw exception: " + e );
-        }
+        assertThrows( Exception.class, () -> m4.logDeterminant() );
     }
 
     /**
@@ -1474,14 +1299,7 @@ abstract public class MatrixTestHarness
         assertEquals( sum, m2.trace() );
 
         Matrix m3 = this.createMatrix( M, M + 1 );
-        try
-        {
-            m3.trace();
-            fail( "Can only take the trace of square matrices" );
-        }
-        catch (Exception e)
-        {
-        }
+        assertThrows( Exception.class, () -> m3.trace() );
 
     }
 
@@ -1810,23 +1628,9 @@ abstract public class MatrixTestHarness
             assertEquals( row.getElement( j ), m1.getElement( i, j ) );
         }
 
-        try
-        {
-            m1.getColumn( N );
-            fail( "Should have thrown exception" );
-        }
-        catch (Exception e)
-        {
-        }
+        assertThrows( Exception.class, () -> m1.getColumn( N ) );
 
-        try
-        {
-            m1.getColumn( -1 );
-            fail( "Should have thrown exception" );
-        }
-        catch (Exception e)
-        {
-        }
+        assertThrows( Exception.class, () -> m1.getColumn( -1 ) );
 
     }
 
@@ -1855,36 +1659,15 @@ abstract public class MatrixTestHarness
         assertEquals( m2.getColumn( j1 ), c1 );
 
         Matrix m3 = this.createMatrix( M + 1, N );
-        try
-        {
-            m3.setColumn( j1, c1 );
-            fail( "Should have thrown exception" );
-        }
-        catch (Exception e)
-        {
-        }
+        assertThrows( Exception.class, () -> m3.setColumn( j1, c1 ) );
 
         Matrix m4 = this.createMatrix( M - 1, N );
         assertThrows( DimensionalityMismatchException.class,
             () -> m4.setColumn( j1, c1 ) );
 
-        try
-        {
-            m1.setColumn( -1, c1 );
-            fail( "Should have thrown exception" );
-        }
-        catch (Exception e)
-        {
-        }
+        assertThrows( Exception.class, () -> m1.setColumn( -1, c1 ) );
 
-        try
-        {
-            m1.setColumn( N, c1 );
-            fail( "Should have thrown exception" );
-        }
-        catch (Exception e)
-        {
-        }
+        assertThrows( Exception.class, () -> m1.setColumn( N, c1 ) );
 
         Matrix m5 = this.createMatrix( M, N + 1 );
         m5.setColumn( j1, c1 );
@@ -1916,36 +1699,15 @@ abstract public class MatrixTestHarness
         assertEquals( m2.getRow( i1 ), r1 );
 
         Matrix m3 = this.createMatrix( M, N + 1 );
-        try
-        {
-            m3.setRow( i1, r1 );
-            fail( "Should have thrown exception" );
-        }
-        catch (Exception e)
-        {
-        }
+        assertThrows( Exception.class, () -> m3.setRow( i1, r1 ) );
 
         Matrix m4 = this.createMatrix( M, N - 1 );
         assertThrows( DimensionalityMismatchException.class,
             () -> m4.setRow( i1, r1 ) );
 
-        try
-        {
-            m1.setRow( -1, r1 );
-            fail( "Should have thrown exception" );
-        }
-        catch (Exception e)
-        {
-        }
+        assertThrows( Exception.class, () -> m1.setRow( -1, r1 ) );
 
-        try
-        {
-            m1.setRow( M, r1 );
-            fail( "Should have thrown exception" );
-        }
-        catch (Exception e)
-        {
-        }
+        assertThrows( Exception.class, () -> m1.setRow( M, r1 ) );
 
         Matrix m5 = this.createMatrix( M + 1, N );
         m5.setRow( i1, r1 );
@@ -2035,24 +1797,10 @@ abstract public class MatrixTestHarness
         assertEquals( m1, m2 );
 
         Matrix m3 = this.createRandom( M + 1, N, -RANGE, RANGE );
-        try
-        {
-            m3.convertFromVector( v1 );
-            fail( "Should have thrown exception" );
-        }
-        catch (Exception e)
-        {
-        }
+        assertThrows( Exception.class, () -> m3.convertFromVector( v1 ) );
 
         Matrix m4 = this.createRandom( M, N + 1, -RANGE, RANGE );
-        try
-        {
-            m4.convertFromVector( v1 );
-            fail( "Should have thrown exception" );
-        }
-        catch (Exception e)
-        {
-        }
+        assertThrows( Exception.class, () -> m4.convertFromVector( v1 ) );
 
     }
 

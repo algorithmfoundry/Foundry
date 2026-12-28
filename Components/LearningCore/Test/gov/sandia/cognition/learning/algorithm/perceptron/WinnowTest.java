@@ -17,6 +17,7 @@ import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import java.util.Random;
 import gov.sandia.cognition.learning.function.categorization.LinearBinaryCategorizer;
 import gov.sandia.cognition.math.matrix.VectorFactory;import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 ;
 
 /**
@@ -144,67 +145,23 @@ public class WinnowTest
         instance.setWeightUpdate(weightUpdate);
         assertEquals(weightUpdate, instance.getWeightUpdate(), 0.0);
 
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.setWeightUpdate(1.0);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setWeightUpdate(1.0));
         assertEquals(weightUpdate, instance.getWeightUpdate(), 0.0);
 
 
-        exceptionThrown = false;
-        try
-        {
-            instance.setWeightUpdate(0.5);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setWeightUpdate(0.5));
         assertEquals(weightUpdate, instance.getWeightUpdate(), 0.0);
 
 
-        exceptionThrown = false;
-        try
-        {
-            instance.setWeightUpdate(0.0);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setWeightUpdate(0.0));
         assertEquals(weightUpdate, instance.getWeightUpdate(), 0.0);
 
 
-        exceptionThrown = false;
-        try
-        {
-            instance.setWeightUpdate(-1.0);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setWeightUpdate(-1.0));
         assertEquals(weightUpdate, instance.getWeightUpdate(), 0.0);
 
     }

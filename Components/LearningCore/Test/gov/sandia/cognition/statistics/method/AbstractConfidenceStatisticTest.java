@@ -17,6 +17,7 @@ package gov.sandia.cognition.statistics.method;
 
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * JUnit tests for class AbstractConfidenceStatisticTest
@@ -108,25 +109,11 @@ public class AbstractConfidenceStatisticTest
         instance.setNullHypothesisProbability( 0.0 );
         instance.setNullHypothesisProbability( 1.0 );
 
-        try
-        {
-            instance.setNullHypothesisProbability( -1.0 );
-            fail( "Prob must be [0,1]" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> instance.setNullHypothesisProbability( -1.0 ) );
 
-        try
-        {
-            instance.setNullHypothesisProbability( 2.0 );
-            fail( "Prob must be [0,1]" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> instance.setNullHypothesisProbability( 2.0 ) );
 
 
     }

@@ -65,19 +65,8 @@ public class ParallelSparseMatrixTest
         final SparseMatrix matrix,
         final Vector vector)
     {
-        boolean exceptionThrown = false;
-        try
-        {
-            matrix.times(vector);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> matrix.times(vector));
     }
 
 }

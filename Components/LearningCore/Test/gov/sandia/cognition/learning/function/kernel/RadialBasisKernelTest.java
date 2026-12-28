@@ -18,6 +18,7 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -120,18 +121,7 @@ public class RadialBasisKernelTest
         instance.setSigma(sigma);
         assertEquals(sigma, instance.getSigma());
         
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.setSigma(0.0);
-        }
-        catch ( IllegalArgumentException e )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setSigma(0.0));
     }
 }

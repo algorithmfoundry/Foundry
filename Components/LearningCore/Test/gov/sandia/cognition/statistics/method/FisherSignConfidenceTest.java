@@ -19,6 +19,7 @@ import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  *
@@ -69,15 +70,8 @@ public class FisherSignConfidenceTest
         assertEquals(0.625, stat.getNullHypothesisProbability(), EPS);
 
         data1.add(6.0);
-        try
-        {
-            st.evaluateNullHypothesis(data1, data2);
-            fail("Datasets must be the same size");
-        }
-        catch (Exception e)
-        {
-            System.out.println("Good: " + e);
-        }
+        assertThrows(Exception.class,
+            () -> st.evaluateNullHypothesis(data1, data2));
 
         data2.add(0.0);
         stat = st.evaluateNullHypothesis(data1, data2);

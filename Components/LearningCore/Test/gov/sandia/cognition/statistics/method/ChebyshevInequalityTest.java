@@ -23,6 +23,7 @@ import gov.sandia.cognition.statistics.method.ConfidenceInterval;
 import java.util.Arrays;
 import junit.framework.*;
 import java.util.Collection;
+import static org.junit.Assert.assertThrows;
 
 /**
  *
@@ -94,15 +95,8 @@ public class ChebyshevInequalityTest extends TestCase
         ConfidenceInterval ci1 = cheby.computeConfidenceInterval( d1, c1 );
         System.out.println( "CI1: " + ci1 );
         
-        try
-        {
-            ConfidenceInterval ci2 = cheby.computeConfidenceInterval( d1, 2.0 );
-            fail( "Confidence must be (0,1]" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> cheby.computeConfidenceInterval( d1, 2.0 ) );
 
         try
         {

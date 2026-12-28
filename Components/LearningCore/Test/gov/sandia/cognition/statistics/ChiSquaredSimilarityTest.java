@@ -46,16 +46,8 @@ public class ChiSquaredSimilarityTest
         assertEquals(4.55, v13.compute(), 0.0000001);
         assertEquals(6., v15.compute(), 0.0000001);
         assertEquals(0., v11.compute(), 0.0000001);
-        try {
-            v14.compute();
-            assertTrue(false);
-        } catch(RuntimeException e) {
-        }
-        try {
-            v16.compute();
-            assertTrue(false);
-        } catch(RuntimeException e) {
-        }
+        assertThrows(RuntimeException.class, () -> v14.compute());
+        assertThrows(RuntimeException.class, () -> v16.compute());
     }
 
     /**

@@ -18,6 +18,7 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import junit.framework.TestCase;
 import java.util.Random;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for LinearCombinationFunctionTestHarness.
@@ -113,27 +114,11 @@ public abstract class LinearCombinationFunctionTestHarness<InputType,OutputType>
         instance.setCoefficients( cs );
         assertSame( cs, instance.getCoefficients() );
 
-        try
-        {
-            instance.setCoefficients( null );
-            fail( "Cannot have null coefficients" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setCoefficients( null ) );
 
         Vector c2 = VectorFactory.getDefault().createUniformRandom(
             c.getDimensionality()+1, -1, 1, RANDOM );
-        try
-        {
-            instance.setCoefficients(c2);
-            fail( "Wrong number of coefficients" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setCoefficients(c2) );
         
     }
 
@@ -185,15 +170,7 @@ public abstract class LinearCombinationFunctionTestHarness<InputType,OutputType>
 
         Vector p3 = VectorFactory.getDefault().createUniformRandom(
             p2.getDimensionality()+1, -1, 1, RANDOM );
-        try
-        {
-            instance.convertFromVector(p3);
-            fail( "Wrong number of parameters" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.convertFromVector(p3) );
     }
 
     /**

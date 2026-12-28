@@ -21,6 +21,7 @@ import java.util.Collection;
 import java.util.LinkedList;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  *
@@ -202,15 +203,8 @@ public class DefaultBinaryConfusionMatrixConfidenceIntervalTest
         instance.setConfidence( 0.0 );
         instance.setConfidence( 1.0 );
         
-        try
-        {
-            instance.setConfidence( c2 - 1.0 );
-            fail( "0.0 <= confidence <= 1.0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> instance.setConfidence( c2 - 1.0 ) );
         
         try
         {

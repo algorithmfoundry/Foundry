@@ -17,6 +17,7 @@ package gov.sandia.cognition.statistics.distribution;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.statistics.SmoothUnivariateDistributionTestHarness;
 import java.util.Random;
+import static org.junit.Assert.assertThrows;
 
 /**
  *
@@ -130,15 +131,8 @@ public class LogNormalDistributionTest
         instance.setLogNormalVariance( v2 );
         assertEquals( v2, instance.getLogNormalVariance() );
 
-        try
-        {
-            instance.setLogNormalVariance( 0.0 );
-            fail( "logNormalVariance must be > 0.0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> instance.setLogNormalVariance( 0.0 ) );
 
     }
 

@@ -146,19 +146,8 @@ public class RandomSubspaceTest
         int[] badValues = {0, -1, -2, -45, -random.nextInt(100)};
         for (int badValue : badValues)
         {
-            boolean exceptionThrown = false;
-            try
-            {
-                instance.setSize(badValue);
-            }
-            catch (IllegalArgumentException e)
-            {
-                exceptionThrown = true;
-            }
-            finally
-            {
-                assertTrue(exceptionThrown);
-            }
+            assertThrows(IllegalArgumentException.class,
+                () -> instance.setSize(badValue));
             assertEquals(size, instance.getSize());
         }
     }

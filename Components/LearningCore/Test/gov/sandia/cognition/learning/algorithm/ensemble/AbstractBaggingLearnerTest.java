@@ -12,6 +12,7 @@ import gov.sandia.cognition.learning.algorithm.perceptron.Perceptron;
 import gov.sandia.cognition.math.matrix.Vector;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for class AbstractBaggingLearner.
@@ -141,35 +142,13 @@ public class AbstractBaggingLearnerTest
         instance.setPercentToSample(percentToSample);
         assertEquals(percentToSample, instance.getPercentToSample(), 0.0);
 
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.setPercentToSample(0.0);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setPercentToSample(0.0));
         assertEquals(percentToSample, instance.getPercentToSample(), 0.0);
 
 
-        exceptionThrown = false;
-        try
-        {
-            instance.setPercentToSample(-0.1);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setPercentToSample(-0.1));
         assertEquals(percentToSample, instance.getPercentToSample(), 0.0);
 
     }

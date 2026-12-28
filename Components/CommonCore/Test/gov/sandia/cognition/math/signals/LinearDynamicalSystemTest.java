@@ -186,15 +186,7 @@ public class LinearDynamicalSystemTest
         assertEquals( p2, instance.convertToVector() );
 
         Vector pbad = VectorFactory.getDefault().createVector(p.getDimensionality()-1);
-        try
-        {
-            instance.convertFromVector(pbad);
-            fail( "Wrong dimensions" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.convertFromVector(pbad) );
 
     }
 

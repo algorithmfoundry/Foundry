@@ -246,19 +246,8 @@ public class AbstractFactorizationMachineLearnerTest
         instance.setFactorCount(factorCount);
         assertEquals(factorCount, instance.getFactorCount());
         
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.setFactorCount(-1);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setFactorCount(-1));
     }
 
     /**
@@ -366,19 +355,8 @@ public class AbstractFactorizationMachineLearnerTest
         double[] badValues = { -0.1, -1, -10};
         for (double value : badValues)
         {
-            boolean exceptionThrown = false;
-            try
-            {
-                instance.setBiasRegularization(value);
-            }
-            catch (IllegalArgumentException e)
-            {
-                exceptionThrown = true;
-            }
-            finally
-            {
-                assertTrue(exceptionThrown);
-            }
+            assertThrows(IllegalArgumentException.class,
+                () -> instance.setBiasRegularization(value));
         }
     }
 
@@ -412,19 +390,8 @@ public class AbstractFactorizationMachineLearnerTest
         double[] badValues = { -0.1, -1, -10};
         for (double value : badValues)
         {
-            boolean exceptionThrown = false;
-            try
-            {
-                instance.setWeightRegularization(value);
-            }
-            catch (IllegalArgumentException e)
-            {
-                exceptionThrown = true;
-            }
-            finally
-            {
-                assertTrue(exceptionThrown);
-            }
+            assertThrows(IllegalArgumentException.class,
+                () -> instance.setWeightRegularization(value));
         }
     }
 
@@ -458,19 +425,8 @@ public class AbstractFactorizationMachineLearnerTest
         double[] badValues = { -0.1, -1, -10};
         for (double value : badValues)
         {
-            boolean exceptionThrown = false;
-            try
-            {
-                instance.setFactorRegularization(value);
-            }
-            catch (IllegalArgumentException e)
-            {
-                exceptionThrown = true;
-            }
-            finally
-            {
-                assertTrue(exceptionThrown);
-            }
+            assertThrows(IllegalArgumentException.class,
+                () -> instance.setFactorRegularization(value));
         }
     }
 
@@ -504,19 +460,8 @@ public class AbstractFactorizationMachineLearnerTest
         double[] badValues = { -0.1, -1, -10};
         for (double value : badValues)
         {
-            boolean exceptionThrown = false;
-            try
-            {
-                instance.setSeedScale(value);
-            }
-            catch (IllegalArgumentException e)
-            {
-                exceptionThrown = true;
-            }
-            finally
-            {
-                assertTrue(exceptionThrown);
-            }
+            assertThrows(IllegalArgumentException.class,
+                () -> instance.setSeedScale(value));
         }
     }
 

@@ -20,6 +20,7 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -222,19 +223,7 @@ public class DynamicArrayMapTest
         instance.put(4, null);
         assertNull(instance.get(4));
         
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.get(null);
-        }
-        catch ( NullPointerException npe )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(NullPointerException.class, () -> instance.get(null));
     }
 
     /**
@@ -313,19 +302,8 @@ public class DynamicArrayMapTest
 
         assertNull( instance.put( Integer.MAX_VALUE, null ) );
 
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.put(null, "bad");
-        }
-        catch ( NullPointerException npe )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(NullPointerException.class,
+            () -> instance.put(null, "bad"));
     }
 
     /**
@@ -356,19 +334,7 @@ public class DynamicArrayMapTest
         assertFalse(instance.containsKey(4));
         assertFalse(instance.containsValue(o1));
         
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.remove(null);
-        }
-        catch ( NullPointerException npe )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(NullPointerException.class, () -> instance.remove(null));
     }
 
     /**

@@ -380,19 +380,8 @@ public class FactorizationMachineAlternatingLeastSquaresTest
         double[] badValues = {-0.1, -2.2, Double.NaN};
         for (double badValue : badValues)
         {
-            boolean exceptionThrown = false;
-            try
-            {
-                instance.setMinChange(badValue);
-            }
-            catch (IllegalArgumentException e)
-            {
-                exceptionThrown = true;
-            }
-            finally
-            {
-                assertTrue(exceptionThrown);
-            }
+            assertThrows(IllegalArgumentException.class,
+                () -> instance.setMinChange(badValue));
             assertEquals(minChange, instance.getMinChange(), 0.0);
         }
     }

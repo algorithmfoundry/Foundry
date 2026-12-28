@@ -26,6 +26,7 @@ import java.util.Random;
 import junit.framework.Test;
 import junit.framework.TestCase;
 import junit.framework.TestSuite;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -395,33 +396,11 @@ public class SimulatedAnnealerTest
         this.simulatedAnnealer.setCoolingFactor(1.0);
         assertEquals(1.0, this.simulatedAnnealer.getCoolingFactor());
         
-        boolean exceptionThrown = false;
-        try
-        {
-            this.simulatedAnnealer.setCoolingFactor(0.0);
-        }
-        catch ( IllegalArgumentException e )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> this.simulatedAnnealer.setCoolingFactor(0.0));
         
-        exceptionThrown = false;
-        try
-        {
-            this.simulatedAnnealer.setCoolingFactor(1.1);
-        }
-        catch ( IllegalArgumentException e )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> this.simulatedAnnealer.setCoolingFactor(1.1));
     }
 
     /**

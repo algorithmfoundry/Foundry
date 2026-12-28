@@ -348,123 +348,37 @@ public class IterativeMatrixSolversTest
         // No exceptions possible
 
         // steepDesc.setInitialGuess(b);
-        try
-        {
-            steepDesc.setInitialGuess(null);
-            assertFalse(true);
-        }
-        catch (NullPointerException e)
-        {
-            // correct path
-        }
-        try
-        {
-            conjGrad.setInitialGuess(null);
-            assertFalse(true);
-        }
-        catch (NullPointerException e)
-        {
-            // correct path
-        }
+        assertThrows(NullPointerException.class,
+            () -> steepDesc.setInitialGuess(null));
+        assertThrows(NullPointerException.class,
+            () -> conjGrad.setInitialGuess(null));
 
         // steepDesc.setTolerance(tolerance);
-        try
-        {
-            steepDesc.setTolerance(-1e12);
-            assertFalse(true);
-        }
-        catch (IllegalArgumentException e)
-        {
-            // correct path
-        }
-        try
-        {
-            conjGrad.setTolerance(-1e12);
-            assertFalse(true);
-        }
-        catch (IllegalArgumentException e)
-        {
-            // correct path
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> steepDesc.setTolerance(-1e12));
+        assertThrows(IllegalArgumentException.class,
+            () -> conjGrad.setTolerance(-1e12));
         // This is fine
         steepDesc.setTolerance(0);
         conjGrad.setTolerance(0);
 
         // steepDesc.setMaxIterations(maxIterations);
-        try
-        {
-            steepDesc.setMaxIterations(-1);
-            assertFalse(true);
-        }
-        catch (IllegalArgumentException e)
-        {
-            // correct path
-        }
-        try
-        {
-            conjGrad.setMaxIterations(-1);
-            assertFalse(true);
-        }
-        catch (IllegalArgumentException e)
-        {
-            // correct path
-        }
-        try
-        {
-            steepDesc.setMaxIterations(0);
-            assertFalse(true);
-        }
-        catch (IllegalArgumentException e)
-        {
-            // correct path
-        }
-        try
-        {
-            conjGrad.setMaxIterations(0);
-            assertFalse(true);
-        }
-        catch (IllegalArgumentException e)
-        {
-            // correct path
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> steepDesc.setMaxIterations(-1));
+        assertThrows(IllegalArgumentException.class,
+            () -> conjGrad.setMaxIterations(-1));
+        assertThrows(IllegalArgumentException.class,
+            () -> steepDesc.setMaxIterations(0));
+        assertThrows(IllegalArgumentException.class,
+            () -> conjGrad.setMaxIterations(0));
 
         // steepDesc.learn(null);
-        try
-        {
-            steepDesc.learn(mvm);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            // Correct path
-        }
-        try
-        {
-            conjGrad.learn(mvm);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            // Correct path
-        }
-        try
-        {
-            steepDesc.learn(null);
-            assertFalse(true);
-        }
-        catch (NullPointerException e)
-        {
-            // Correct path
-        }
-        try
-        {
-            conjGrad.learn(null);
-            assertFalse(true);
-        }
-        catch (NullPointerException e)
-        {
-            // Correct path
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> steepDesc.learn(mvm));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> conjGrad.learn(mvm));
+        assertThrows(NullPointerException.class, () -> steepDesc.learn(null));
+        assertThrows(NullPointerException.class, () -> conjGrad.learn(null));
     }
 
     @Test

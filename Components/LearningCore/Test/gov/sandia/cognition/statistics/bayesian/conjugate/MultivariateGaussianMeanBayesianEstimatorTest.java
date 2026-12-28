@@ -20,6 +20,7 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.statistics.distribution.MultivariateGaussian;
 import java.util.ArrayList;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for MultivariateGaussianMeanBayesianEstimatorTest.
@@ -94,26 +95,12 @@ public class MultivariateGaussianMeanBayesianEstimatorTest
             assertEquals( C2, instance.getKnownCovarianceInverse() );
         }
 
-        try
-        {
-            instance.setKnownCovarianceInverse(D);
-            fail( "D is not symmetric" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> instance.setKnownCovarianceInverse(D) );
 
         Matrix Z = MatrixFactory.getDefault().createMatrix(DEFAULT_DIM,DEFAULT_DIM);
-        try
-        {
-            instance.setKnownCovarianceInverse(Z);
-            fail( "Z is not invertible" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> instance.setKnownCovarianceInverse(Z) );
 
 
     }

@@ -22,6 +22,7 @@ import java.util.Random;
 import junit.framework.Test;
 import junit.framework.TestCase;
 import junit.framework.TestSuite;
+import static org.junit.Assert.assertThrows;
 
 /**
  *
@@ -154,16 +155,8 @@ public class EigenDecompositionRightMTJTest
     public void testSquareException()
     {
         DenseMatrix matrix = DenseMatrixFactoryMTJ.INSTANCE.createUniformRandom( 10, 15, 10, 100, random );
-        try
-        {
-            EigenDecompositionRightMTJ evd =
-                EigenDecompositionRightMTJ.create( matrix );
-            fail( "Must throw exception for nonsquare matrices." );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good! Threw exception: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> EigenDecompositionRightMTJ.create( matrix ) );
     }
 
 }

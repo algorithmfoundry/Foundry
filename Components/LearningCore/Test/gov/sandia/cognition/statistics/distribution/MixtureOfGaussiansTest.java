@@ -28,6 +28,7 @@ import gov.sandia.cognition.util.NamedValue;
 import java.util.Random;
 import java.util.ArrayList;
 import java.util.Arrays;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Test for class MixtureOfGaussians
@@ -114,15 +115,7 @@ public class MixtureOfGaussiansTest
         System.out.println( "Value: " + value.getName() + " = " + value.getValue() );
 
         MixtureOfGaussians.Learner l2 = new MixtureOfGaussians.Learner(null);
-        try
-        {
-            l2.getResult();
-            fail( "Null pointer exception" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> l2.getResult() );
 
     }
 

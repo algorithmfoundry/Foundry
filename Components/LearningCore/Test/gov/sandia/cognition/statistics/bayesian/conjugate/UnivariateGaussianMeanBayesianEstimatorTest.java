@@ -16,6 +16,7 @@ package gov.sandia.cognition.statistics.bayesian.conjugate;
 
 import gov.sandia.cognition.statistics.distribution.UnivariateGaussian;
 import java.util.ArrayList;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for UnivariateGaussianMeanBayesianEstimatorTest.
@@ -90,15 +91,7 @@ public class UnivariateGaussianMeanBayesianEstimatorTest
         instance.setKnownVariance(v2);
         assertEquals( v2, instance.getKnownVariance() );
 
-        try
-        {
-            instance.setKnownVariance(0.0);
-            fail( "Known variance must be > 0.0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setKnownVariance(0.0) );
     }
 
 

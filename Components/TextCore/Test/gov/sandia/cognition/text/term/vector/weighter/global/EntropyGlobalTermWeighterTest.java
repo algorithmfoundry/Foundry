@@ -118,19 +118,8 @@ public class EntropyGlobalTermWeighterTest
         assertEquals(f.copyValues(1.0, 1.0, 2.0, 1.0), instance.getTermDocumentFrequencies());
         assertEquals(f.copyValues(3.0, 1.0, 2.0, 2.0), instance.getTermGlobalFrequencies());
 
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.add(new Vector3());
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> instance.add(new Vector3()));
 
         assertEquals(4, instance.getDocumentCount());
     }

@@ -1042,115 +1042,39 @@ public class VectorTest
             mtjf.createVector(4);
 
         // v1.angle(v3);
-        try
-        {
-            v1.angle(v2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class, () -> v1.angle(v2));
 
-        try
-        {
-            v1.angle(v3);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class, () -> v1.angle(v3));
 
-        try
-        {
-            v3.angle(v2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class, () -> v3.angle(v2));
 
-        try
-        {
-            v3.angle(v4);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class, () -> v3.angle(v4));
 
         // v1.assertDimensionalityEquals(otherDimensionality);
-        try
-        {
-            v1.assertDimensionalityEquals(v2.getDimensionality());
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> v1.assertDimensionalityEquals(v2.getDimensionality()));
 
-        try
-        {
-            v1.assertDimensionalityEquals(v3.getDimensionality());
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> v1.assertDimensionalityEquals(v3.getDimensionality()));
 
-        try
-        {
-            v3.assertDimensionalityEquals(v2.getDimensionality());
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> v3.assertDimensionalityEquals(v2.getDimensionality()));
 
-        try
-        {
-            v3.assertDimensionalityEquals(v4.getDimensionality());
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> v3.assertDimensionalityEquals(v4.getDimensionality()));
 
         // v1.assertSameDimensionality(v3);
-        try
-        {
-            v1.assertSameDimensionality(v2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> v1.assertSameDimensionality(v2));
 
-        try
-        {
-            v1.assertSameDimensionality(v3);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> v1.assertSameDimensionality(v3));
 
-        try
-        {
-            v3.assertSameDimensionality(v2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> v3.assertSameDimensionality(v2));
 
-        try
-        {
-            v3.assertSameDimensionality(v4);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> v3.assertSameDimensionality(v4));
 
         // v1.checkSameDimensionality(v3);
         // No exceptions thrown
@@ -1159,190 +1083,70 @@ public class VectorTest
         // No exceptions thrown
 
         // v1.convertFromVector(v3);
-        try
-        {
-            v1.convertFromVector(v2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> v1.convertFromVector(v2));
 
-        try
-        {
-            v1.convertFromVector(v3);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> v1.convertFromVector(v3));
 
-        try
-        {
-            v3.convertFromVector(v2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> v3.convertFromVector(v2));
 
-        try
-        {
-            v3.convertFromVector(v4);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> v3.convertFromVector(v4));
 
         // v1.convertToVector();
         // No exceptions thrown
 
         // v1.cosine(v3);
-        try
-        {
-            v1.cosine(v2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> v1.cosine(v2));
 
-        try
-        {
-            v1.cosine(v3);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> v1.cosine(v3));
 
-        try
-        {
-            v3.cosine(v2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> v3.cosine(v2));
 
-        try
-        {
-            v3.cosine(v4);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> v3.cosine(v4));
 
         // v1.dotProduct(v3);
-        try
-        {
-            v1.dotProduct(v2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> v1.dotProduct(v2));
 
-        try
-        {
-            v1.dotProduct(v3);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> v1.dotProduct(v3));
 
-        try
-        {
-            v3.dotProduct(v2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> v3.dotProduct(v2));
 
-        try
-        {
-            v3.dotProduct(v4);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> v3.dotProduct(v4));
         // v1.dotTimes(v3);
-        try
-        {
-            v1.dotTimes(v2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> v1.dotTimes(v2));
 
-        try
-        {
-            v1.dotTimes(v3);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> v1.dotTimes(v3));
 
-        try
-        {
-            v3.dotTimes(v2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> v3.dotTimes(v2));
 
-        try
-        {
-            v3.dotTimes(v4);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> v3.dotTimes(v4));
         // v1.dotTimesEquals(v3);
-        try
-        {
-            v1.dotTimesEquals(v2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> v1.dotTimesEquals(v2));
 
-        try
-        {
-            v1.dotTimesEquals(v3);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> v1.dotTimesEquals(v3));
 
-        try
-        {
-            v3.dotTimesEquals(v2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> v3.dotTimesEquals(v2));
 
-        try
-        {
-            v3.dotTimesEquals(v4);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> v3.dotTimesEquals(v4));
 
         // v1.equals(this);
         // No exceptions thrown
@@ -1351,118 +1155,46 @@ public class VectorTest
         // No exceptions thrown
 
         // v1.euclideanDistance(v3);
-        try
-        {
-            v1.euclideanDistance(v2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> v1.euclideanDistance(v2));
 
-        try
-        {
-            v1.euclideanDistance(v3);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> v1.euclideanDistance(v3));
 
-        try
-        {
-            v3.euclideanDistance(v2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> v3.euclideanDistance(v2));
 
-        try
-        {
-            v3.euclideanDistance(v4);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> v3.euclideanDistance(v4));
 
         // v1.euclideanDistanceSquared(v3);
-        try
-        {
-            v1.euclideanDistanceSquared(v2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> v1.euclideanDistanceSquared(v2));
 
-        try
-        {
-            v1.euclideanDistanceSquared(v3);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> v1.euclideanDistanceSquared(v3));
 
-        try
-        {
-            v3.euclideanDistanceSquared(v2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> v3.euclideanDistanceSquared(v2));
 
-        try
-        {
-            v3.euclideanDistanceSquared(v4);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> v3.euclideanDistanceSquared(v4));
 
         // v1.getDimensionality();
         // No exceptions thrown
 
         // v1.getElement(index);
-        try
-        {
-            v3.getElement(-1);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> v3.getElement(-1));
 
-        try
-        {
-            v3.getElement(9);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> v3.getElement(9));
 
-        try
-        {
-            v1.getElement(-1);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> v1.getElement(-1));
 
-        try
-        {
-            v1.getElement(14);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> v1.getElement(14));
 
         // v1.isUnitVector();
         // No exceptions thrown
@@ -1477,98 +1209,32 @@ public class VectorTest
         // No exceptions thrown
 
         // v1.iterator();
-        try
-        {
-            v1.iterator().remove();
-            assertTrue(false);
-        }
-        catch (UnsupportedOperationException e)
-        {
-            // correct path
-        }
-        try
-        {
-            v3.iterator().remove();
-            assertTrue(false);
-        }
-        catch (UnsupportedOperationException e)
-        {
-            // correct path
-        }
+        assertThrows(UnsupportedOperationException.class,
+            () -> v1.iterator().remove());
+        assertThrows(UnsupportedOperationException.class,
+            () -> v3.iterator().remove());
 
         // v1.minus(v3);
-        try
-        {
-            v1.minus(v2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class, () -> v1.minus(v2));
 
-        try
-        {
-            v1.minus(v3);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class, () -> v1.minus(v3));
 
-        try
-        {
-            v3.minus(v2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class, () -> v3.minus(v2));
 
-        try
-        {
-            v3.minus(v4);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class, () -> v3.minus(v4));
 
         // v1.minusEquals(v3);
-        try
-        {
-            v1.minusEquals(v2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> v1.minusEquals(v2));
 
-        try
-        {
-            v1.minusEquals(v3);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> v1.minusEquals(v3));
 
-        try
-        {
-            v3.minusEquals(v2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> v3.minusEquals(v2));
 
-        try
-        {
-            v3.minusEquals(v4);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> v3.minusEquals(v4));
         // v1.negative();
         // No exceptions thrown
 
@@ -1593,78 +1259,26 @@ public class VectorTest
         // v1.outerProduct(v3);
 
         // v1.plus(v3);
-        try
-        {
-            v1.plus(v2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class, () -> v1.plus(v2));
 
-        try
-        {
-            v1.plus(v3);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class, () -> v1.plus(v3));
 
-        try
-        {
-            v3.plus(v2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class, () -> v3.plus(v2));
 
-        try
-        {
-            v3.plus(v4);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class, () -> v3.plus(v4));
 
         // v1.plusEquals(v3);
-        try
-        {
-            v1.plusEquals(v2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> v1.plusEquals(v2));
 
-        try
-        {
-            v1.plusEquals(v3);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> v1.plusEquals(v3));
 
-        try
-        {
-            v3.plusEquals(v2);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> v3.plusEquals(v2));
 
-        try
-        {
-            v3.plusEquals(v4);
-            assertFalse(true);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> v3.plusEquals(v4));
 
         // v1.scale(scaleFactor);
         // No exceptions thrown
@@ -1673,96 +1287,36 @@ public class VectorTest
         // No exceptions thrown
 
         // v1.setElement(index, value);
-        try
-        {
-            v3.setElement(-1, 3);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> v3.setElement(-1, 3));
 
-        try
-        {
-            v3.setElement(9, 3);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> v3.setElement(9, 3));
 
-        try
-        {
-            v1.setElement(-1, 3);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> v1.setElement(-1, 3));
 
-        try
-        {
-            v1.setElement(14, 3);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> v1.setElement(14, 3));
 
         // v1.subVector(minIndex, maxIndex);
-        try
-        {
-            v3.subVector(-1, 3);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> v3.subVector(-1, 3));
 
-        try
-        {
-            v3.subVector(9, 3);
-            assertFalse(true);
-        }
-        catch (NegativeArraySizeException e)
-        {
-        }
+        assertThrows(NegativeArraySizeException.class,
+            () -> v3.subVector(9, 3));
 
-        try
-        {
-            v3.subVector(3, 12);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> v3.subVector(3, 12));
 
-        try
-        {
-            v1.subVector(-1, 3);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> v1.subVector(-1, 3));
 
-        try
-        {
-            v1.subVector(14, 3);
-            assertFalse(true);
-        }
-        catch (NegativeArraySizeException e)
-        {
-        }
+        assertThrows(NegativeArraySizeException.class,
+            () -> v1.subVector(14, 3));
 
-        try
-        {
-            v1.subVector(3, 20);
-            assertFalse(true);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-        }
+        assertThrows(ArrayIndexOutOfBoundsException.class,
+            () -> v1.subVector(3, 20));
 
         // v1.sum();
         // No exceptions thrown

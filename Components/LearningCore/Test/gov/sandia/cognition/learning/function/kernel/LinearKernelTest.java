@@ -20,6 +20,7 @@ import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -76,32 +77,10 @@ public class LinearKernelTest
         assertEquals(0.0, instance.evaluate(y, zero));
         assertEquals(0.0, instance.evaluate(zero, zero));
         
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.evaluate(x, null);
-        }
-        catch ( NullPointerException e )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(NullPointerException.class,
+            () -> instance.evaluate(x, null));
 
-        exceptionThrown = false;
-        try
-        {
-            instance.evaluate(x, new Vector2(1.0, 2.0));
-        }
-        catch ( DimensionalityMismatchException e )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> instance.evaluate(x, new Vector2(1.0, 2.0)));
     }
 }

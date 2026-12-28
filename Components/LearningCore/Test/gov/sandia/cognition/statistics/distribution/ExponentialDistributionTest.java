@@ -16,6 +16,7 @@ package gov.sandia.cognition.statistics.distribution;
 
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.statistics.SmoothUnivariateDistributionTestHarness;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for ExponentialDistributionTest.
@@ -117,15 +118,7 @@ public class ExponentialDistributionTest
         instance.setRate(rate);
         assertEquals( rate, instance.getRate() );
 
-        try
-        {
-            instance.setRate(0.0);
-            fail( "Rate must be > 0.0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setRate(0.0) );
     }
 
 

@@ -16,6 +16,7 @@ package gov.sandia.cognition.statistics.distribution;
 
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.statistics.SmoothUnivariateDistributionTestHarness;
+import static org.junit.Assert.assertThrows;
 
 /**
  *
@@ -91,15 +92,7 @@ public class BetaDistributionTest
         instance.setAlpha( v );
         assertEquals( v, instance.getAlpha() );
 
-        try
-        {
-            instance.setAlpha( 0.0 );
-            fail( "Alpha must be > 0.0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setAlpha( 0.0 ) );
 
     }
 
@@ -131,15 +124,7 @@ public class BetaDistributionTest
         instance.setBeta( v );
         assertEquals( v, instance.getBeta() );
 
-        try
-        {
-            instance.setBeta( 0.0 );
-            fail( "Beta must be > 0.0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setBeta( 0.0 ) );
     }
 
     @Override

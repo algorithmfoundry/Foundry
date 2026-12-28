@@ -37,6 +37,7 @@ import gov.sandia.cognition.statistics.method.KolmogorovSmirnovConfidence;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for ConjugatePriorBayesianEstimatorTestHarness.
@@ -180,15 +181,9 @@ public abstract class ConjugatePriorBayesianEstimatorTestHarness<ObservationType
             Vector parameters = (Vector) meanObject;
             int num = parameters.getDimensionality();
             Vector p2 = VectorFactory.getDefault().createVector(num+1);
-            try
-            {
-                estimator.createConditionalDistribution( (ParameterType) p2 );
-                fail( "Wrong number of parameters!");
-            }
-            catch (Exception e)
-            {
-                System.out.println( "Good: " + e );
-            }
+            assertThrows( Exception.class,
+                () -> estimator.createConditionalDistribution( (
+                    ParameterType) p2 ) );
         }
 
     }
@@ -323,30 +318,16 @@ public abstract class ConjugatePriorBayesianEstimatorTestHarness<ObservationType
         {
             Vector p2 = VectorFactory.getDefault().createVector(
                 ((Vector) mean).getDimensionality() + 1 );
-            try
-            {
-                parameter.setValue( (ParameterType) p2);
-                fail( "Value wrong dimension" );
-            }
-            catch (Exception e)
-            {
-                System.out.println( "Good: " + e );
-            }
+            assertThrows( Exception.class,
+                () -> parameter.setValue( (ParameterType) p2) );
         }
         else if( mean instanceof Matrix )
         {
             int M = ((Matrix) mean).getNumRows();
             int N = ((Matrix) mean).getNumColumns();
             Matrix p2 = MatrixFactory.getDefault().createMatrix(M+1, N+1);
-            try
-            {
-                parameter.setValue( (ParameterType) p2);
-                fail( "Value wrong dimension" );
-            }
-            catch (Exception e)
-            {
-                System.out.println( "Good: " + e );
-            }
+            assertThrows( Exception.class,
+                () -> parameter.setValue( (ParameterType) p2) );
 
         }
 

@@ -147,19 +147,8 @@ public class TermLengthFilterTest
         instance.setMinimumLength(minimumLength);
         assertEquals(minimumLength, instance.getMinimumLength());
 
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.setMinimumLength(-1);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setMinimumLength(-1));
         assertEquals(minimumLength, instance.getMinimumLength());
     }
 
@@ -194,34 +183,12 @@ public class TermLengthFilterTest
         instance.setMaximumLength(maximumLength);
         assertEquals(maximumLength, instance.getMaximumLength());
 
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.setMaximumLength(0);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setMaximumLength(0));
         assertEquals(maximumLength, instance.getMaximumLength());
 
-        exceptionThrown = false;
-        try
-        {
-            instance.setMaximumLength(-1);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setMaximumLength(-1));
         assertEquals(maximumLength, instance.getMaximumLength());
     }
 

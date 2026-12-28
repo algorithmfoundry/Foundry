@@ -17,6 +17,7 @@ package gov.sandia.cognition.statistics.distribution;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.statistics.MultivariateClosedFormComputableDistributionTestHarness;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for DirichletDistributionTest.
@@ -124,35 +125,13 @@ public class DirichletDistributionTest
         assertSame( a2, instance.getParameters() );
 
         Vector a3 = VectorFactory.getDefault().copyValues( RANDOM.nextDouble(), RANDOM.nextDouble(), 0.0 );
-        try
-        {
-            instance.setParameters(a3);
-            fail( "Parameters must be >0.0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setParameters(a3) );
 
-        try
-        {
-            instance.setParameters(null);
-            fail( "Cannot have null parameters" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setParameters(null) );
 
-        try
-        {
-            instance.setParameters(VectorFactory.getDefault().copyValues(1.0));
-            fail( "Must have dimensionality >= 2" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> instance.setParameters(VectorFactory.getDefault().copyValues(
+                1.0)) );
 
     }
 

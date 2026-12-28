@@ -18,6 +18,7 @@ import gov.sandia.cognition.collection.IntegerSpan;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.statistics.ClosedFormIntegerDistributionTestHarness;
 import java.util.Random;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for YuleSimonDistributionTest.
@@ -117,15 +118,7 @@ public class YuleSimonDistributionTest
         instance.setShape(shape);
         assertEquals( shape, instance.getShape() );
 
-        try
-        {
-            instance.setShape(0.0);
-            fail( "Shape must be > 0.0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setShape(0.0) );
         
     }
 

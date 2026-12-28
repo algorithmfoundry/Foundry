@@ -27,6 +27,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for class RandomSubVectorThresholdLearner.
@@ -259,34 +260,12 @@ public class RandomSubVectorThresholdLearnerTest
         instance.setPercentToSample(percentToSample);
         assertEquals(percentToSample, instance.getPercentToSample());
 
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.setPercentToSample(-0.1);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setPercentToSample(-0.1));
         assertEquals(percentToSample, instance.getPercentToSample());
 
-        exceptionThrown = false;
-        try
-        {
-            instance.setPercentToSample(1.1);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setPercentToSample(1.1));
         assertEquals(percentToSample, instance.getPercentToSample());
     }
     

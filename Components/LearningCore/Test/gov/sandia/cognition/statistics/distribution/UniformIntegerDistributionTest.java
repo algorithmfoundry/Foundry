@@ -13,6 +13,7 @@ import gov.sandia.cognition.math.matrix.mtj.Vector1;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
 import gov.sandia.cognition.statistics.ClosedFormIntegerDistributionTestHarness;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for class {@link UniformIntegerDistribution}.
@@ -341,47 +342,13 @@ public class UniformIntegerDistributionTest
         assertNotSame(x1, x2);
         assertEquals(x1, x2);
         
-        boolean exceptionThrown = false;
-        try
-        {
-            cdf.convertFromVector(null);
-        }
-        catch (Exception e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(Exception.class, () -> cdf.convertFromVector(null));
         
-        exceptionThrown = false;
-        try
-        {
-            cdf.convertFromVector(new Vector3());
-        }
-        catch (Exception e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(Exception.class,
+            () -> cdf.convertFromVector(new Vector3()));
         
-        exceptionThrown = false;
-        try
-        {
-            cdf.convertFromVector(new Vector1());
-        }
-        catch (Exception e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(Exception.class,
+            () -> cdf.convertFromVector(new Vector1()));
     }
     
     public void testMaximumLikelihoodEstimator()

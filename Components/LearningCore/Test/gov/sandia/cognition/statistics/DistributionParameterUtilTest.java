@@ -21,6 +21,7 @@ import gov.sandia.cognition.statistics.distribution.UnivariateGaussian;
 import java.util.Collection;
 import junit.framework.TestCase;
 import java.util.Random;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for DistributionParameterUtilTest.
@@ -90,15 +91,8 @@ public class DistributionParameterUtilTest
         assertEquals( "beta", CollectionUtil.getElement(result2, 1).getName() );
         assertEquals( beta.getBeta(), CollectionUtil.getElement(result2, 1).getValue() );
 
-        try
-        {
-            DistributionParameterUtil.findAll(null);
-            fail( "Can't do null" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> DistributionParameterUtil.findAll(null) );
 
     }
 

@@ -250,20 +250,9 @@ public class GradientCheckerTest
             }
         };
 
-        boolean exceptionThrown = false;
-        try
-        {
-            new GradientChecker().computeParameterGradientError(
-                function, VectorFactory.getDefault().copyValues(3.0));
-        }
-        catch (IllegalStateException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalStateException.class,
+            () -> new GradientChecker().computeParameterGradientError(
+                function, VectorFactory.getDefault().copyValues(3.0)));
         assertEquals(2.0, function.convertToVector().getElement(0), 0.0);
     }
 
@@ -420,19 +409,8 @@ public class GradientCheckerTest
 
         for (final double bad : new double[] {0.0, -1.0, Double.NaN})
         {
-            boolean exceptionThrown = false;
-            try
-            {
-                instance.setDelta(bad);
-            }
-            catch (IllegalArgumentException e)
-            {
-                exceptionThrown = true;
-            }
-            finally
-            {
-                assertTrue(exceptionThrown);
-            }
+            assertThrows(IllegalArgumentException.class,
+                () -> instance.setDelta(bad));
             assertEquals(1e-3, instance.getDelta(), 0.0);
         }
     }

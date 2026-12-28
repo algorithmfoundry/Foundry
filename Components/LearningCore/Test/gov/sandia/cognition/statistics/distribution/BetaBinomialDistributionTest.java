@@ -18,6 +18,7 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.statistics.ClosedFormIntegerDistributionTestHarness;
 import java.util.Collection;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for BetaBinomialDistributionTest.
@@ -138,15 +139,7 @@ public class BetaBinomialDistributionTest
         instance.setShape(shape);
         assertEquals( shape, instance.getShape() );
 
-        try
-        {
-            instance.setShape(0.0);
-            fail( "Shape must be > 0.0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setShape(0.0) );
 
     }
 
@@ -170,15 +163,7 @@ public class BetaBinomialDistributionTest
         double scale = RANDOM.nextDouble();
         instance.setScale(scale);
         assertEquals( scale, instance.getScale() );
-        try
-        {
-            instance.setScale(0.0);
-            fail( "scale must be > 0.0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setScale(0.0) );
     }
 
     /**
@@ -202,15 +187,7 @@ public class BetaBinomialDistributionTest
         instance.setN(n);
         assertEquals( n, instance.getN() );
 
-        try
-        {
-            instance.setN(0);
-            fail( "n must be > 0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setN(0) );
     }
 
     @Override

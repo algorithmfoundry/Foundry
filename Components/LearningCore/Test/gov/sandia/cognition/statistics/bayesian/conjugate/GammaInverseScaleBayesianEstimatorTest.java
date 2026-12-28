@@ -16,6 +16,7 @@ package gov.sandia.cognition.statistics.bayesian.conjugate;
 
 import gov.sandia.cognition.statistics.distribution.GammaDistribution;
 import java.util.Collection;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for GammaInverseScaleBayesianEstimatorTest.
@@ -83,15 +84,7 @@ public class GammaInverseScaleBayesianEstimatorTest
         double shape = RANDOM.nextDouble();
         instance.setShape(shape);
         assertEquals( shape, instance.getShape() );
-        try
-        {
-            instance.setShape(0.0);
-            fail( "Shape must be > 0.0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setShape(0.0) );
 
     }
 

@@ -93,15 +93,8 @@ public class DiagonalMatrixFactoryMTJTest
         int M = random.nextInt(10) + 1;
         int N = M+1;
         DiagonalMatrixFactoryMTJ factory = this.createFactory();
-        try
-        {
-            factory.createUniformRandom(M, N, -RANGE, RANGE, random);
-            fail( "Cannot create non-suare matrix" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows(Exception.class,
+            () -> factory.createUniformRandom(M, N, -RANGE, RANGE, random));
 
         DiagonalMatrixMTJ m = factory.createUniformRandom(M, M, -RANGE, RANGE, random);
         assertNotNull( m );

@@ -15,6 +15,7 @@ package gov.sandia.cognition.learning.algorithm.minimization.line;
 
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * JUnit tests for class WolfeConditionsTest
@@ -100,15 +101,7 @@ public class WolfeConditionsTest
         assertTrue( instance.evaluate( trialPoint ) );
         
         instance.getOriginalPoint().setSlope( 0.0 );
-        try
-        {
-            instance.evaluate( trialPoint );
-            fail( "Original slope must be < 0.0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.evaluate( trialPoint ) );
         
     }
 
@@ -219,15 +212,7 @@ public class WolfeConditionsTest
         wolfe.setSlopeCondition( s2 );
         assertEquals( s2, wolfe.getSlopeCondition() );
         
-        try
-        {
-            wolfe.setSlopeCondition( 0.0 );
-            fail( "slopeCondition must be (0,1)" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> wolfe.setSlopeCondition( 0.0 ) );
         
         try
         {
@@ -280,15 +265,8 @@ public class WolfeConditionsTest
         wolfe.setCurvatureCondition( c2 );
         assertEquals( c2, wolfe.getCurvatureCondition() );
         
-        try
-        {
-            wolfe.setCurvatureCondition( 0.0 );
-            fail( "curvatureCondition must be (0,1)" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> wolfe.setCurvatureCondition( 0.0 ) );
         
         try
         {

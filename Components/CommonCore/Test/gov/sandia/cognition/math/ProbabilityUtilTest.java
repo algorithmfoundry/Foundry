@@ -47,33 +47,11 @@ public class ProbabilityUtilTest
         ProbabilityUtil.assertIsProbability(0.0);
         ProbabilityUtil.assertIsProbability(1.0);
 
-        boolean exceptionThrown = false;
-        try
-        {
-            ProbabilityUtil.assertIsProbability(-1.0);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> ProbabilityUtil.assertIsProbability(-1.0));
 
-        exceptionThrown = false;
-        try
-        {
-            ProbabilityUtil.assertIsProbability(1.1);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> ProbabilityUtil.assertIsProbability(1.1));
 
     }
 

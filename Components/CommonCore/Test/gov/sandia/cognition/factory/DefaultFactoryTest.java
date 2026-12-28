@@ -22,6 +22,7 @@ import gov.sandia.cognition.math.matrix.mtj.Vector3;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import java.util.ArrayList;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  *
@@ -83,61 +84,17 @@ public class DefaultFactoryTest
         assertSame(createdClass, instance.getCreatedClass());
         
         
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.setCreatedClass(null);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setCreatedClass(null));
         
-        exceptionThrown = false;
-        try
-        {
-            instance.setCreatedClass(Vector.class);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setCreatedClass(Vector.class));
         
-        exceptionThrown = false;
-        try
-        {
-            instance.setCreatedClass(AbstractVector.class);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setCreatedClass(AbstractVector.class));
         
-        exceptionThrown = false;
-        try
-        {
-            instance.setCreatedClass(DenseVector.class);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setCreatedClass(DenseVector.class));
     }
 
     /**
@@ -148,61 +105,17 @@ public class DefaultFactoryTest
         assertNotNull(DefaultFactory.get(String.class));
         assertNotNull(DefaultFactory.get(Vector3.class));
         
-        boolean exceptionThrown = false;
-        try
-        {
-            DefaultFactory.get(null);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> DefaultFactory.get(null));
             
-        exceptionThrown = false;
-        try
-        {
-            DefaultFactory.get(Vector.class);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> DefaultFactory.get(Vector.class));
         
-        exceptionThrown = false;
-        try
-        {
-            DefaultFactory.get(AbstractCloneableSerializable.class);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> DefaultFactory.get(AbstractCloneableSerializable.class));
         
-        exceptionThrown = false;
-        try
-        {
-            DefaultFactory.get(DenseVector.class);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> DefaultFactory.get(DenseVector.class));
         
     }
 

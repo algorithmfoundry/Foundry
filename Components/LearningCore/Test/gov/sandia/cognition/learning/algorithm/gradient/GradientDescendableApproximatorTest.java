@@ -28,6 +28,7 @@ import gov.sandia.cognition.math.signals.LinearDynamicalSystem;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  *
@@ -463,20 +464,9 @@ public class GradientDescendableApproximatorTest extends TestCase
         for (int evaluations = 0; evaluations < 3; evaluations++)
         {
             function.evaluationsLeft = evaluations;
-            boolean exceptionThrown = false;
-            try
-            {
-                GradientDescendableApproximator.computeParameterGradient(
-                    function, input, DELTA_SIZE);
-            }
-            catch (IllegalStateException e)
-            {
-                exceptionThrown = true;
-            }
-            finally
-            {
-                assertTrue(exceptionThrown);
-            }
+            assertThrows(IllegalStateException.class,
+                () -> GradientDescendableApproximator.computeParameterGradient(
+                    function, input, DELTA_SIZE));
             assertEquals(expected, function.convertToVector());
         }
     }
@@ -546,20 +536,9 @@ public class GradientDescendableApproximatorTest extends TestCase
         for (int evaluations = 0; evaluations < 3; evaluations++)
         {
             function.evaluationsLeft = evaluations;
-            boolean exceptionThrown = false;
-            try
-            {
-                GradientDescendableApproximator.computeParameterGradient(
-                    function, input, DELTA_SIZE);
-            }
-            catch (IllegalStateException e)
-            {
-                exceptionThrown = true;
-            }
-            finally
-            {
-                assertTrue(exceptionThrown);
-            }
+            assertThrows(IllegalStateException.class,
+                () -> GradientDescendableApproximator.computeParameterGradient(
+                    function, input, DELTA_SIZE));
             assertSame(state, function.getState());
             assertEquals(expected, state);
             assertEquals(parameters, function.convertToVector());

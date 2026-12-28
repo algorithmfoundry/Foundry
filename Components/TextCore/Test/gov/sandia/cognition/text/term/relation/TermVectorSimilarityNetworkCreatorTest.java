@@ -222,19 +222,8 @@ public class TermVectorSimilarityNetworkCreatorTest
         instance.setEffectiveZero(effectiveZero);
         assertEquals(effectiveZero, instance.getEffectiveZero(), 0.0);
 
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.setEffectiveZero(-0.1);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setEffectiveZero(-0.1));
 
         assertEquals(effectiveZero, instance.getEffectiveZero(), 0.0);
     }

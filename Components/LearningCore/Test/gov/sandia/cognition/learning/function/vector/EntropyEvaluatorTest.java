@@ -18,6 +18,7 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import junit.framework.TestCase;
 import java.util.Random;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for EntropyEvaluatorTest.
@@ -71,15 +72,7 @@ public class EntropyEvaluatorTest
 
 
         input.setElement(0, 1.0);
-        try
-        {
-            f.evaluate(input);
-            fail( "Values must add to 1.0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> f.evaluate(input) );
 
     }
 

@@ -26,6 +26,7 @@ import gov.sandia.cognition.math.matrix.mtj.decomposition.SingularValueDecomposi
 import java.util.ArrayList;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for class KernelPrincipalComponentsAnalysis.
@@ -337,35 +338,13 @@ public class KernelPrincipalComponentsAnalysisTest
         instance.setComponentCount(componentCount);
         assertEquals(componentCount, instance.getComponentCount());
 
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.setComponentCount(0);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setComponentCount(0));
         assertEquals(componentCount, instance.getComponentCount());
 
 
-        exceptionThrown = false;
-        try
-        {
-            instance.setComponentCount(-1);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setComponentCount(-1));
         assertEquals(componentCount, instance.getComponentCount());
     }
 

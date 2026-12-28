@@ -17,6 +17,7 @@ package gov.sandia.cognition.collection;
 
 import java.util.Iterator;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * JUnit tests for class IntegerSpanTest
@@ -139,15 +140,7 @@ public class IntegerSpanTest
 
         assertEquals( index, i.getMaxValue() + 1 );
 
-        try
-        {
-            iter.remove();
-            fail( "Cannot remove" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> iter.remove() );
 
     }
 

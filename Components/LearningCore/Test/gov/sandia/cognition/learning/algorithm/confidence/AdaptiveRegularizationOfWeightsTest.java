@@ -216,19 +216,8 @@ public class AdaptiveRegularizationOfWeightsTest
         double[] badValues = {0.0, -0.1, -1.0, -1.1, -random.nextDouble() };
         for (double badValue : badValues)
         {
-            boolean exceptionThrown = false;
-            try
-            {
-                instance.setR(badValue);
-            }
-            catch (IllegalArgumentException e)
-            {
-                exceptionThrown = true;
-            }
-            finally
-            {
-                assertTrue(exceptionThrown);
-            }
+            assertThrows(IllegalArgumentException.class,
+                () -> instance.setR(badValue));
             assertEquals(r, instance.getR(), 0.0);
         }
     }

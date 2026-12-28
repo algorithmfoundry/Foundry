@@ -23,6 +23,7 @@ import gov.sandia.cognition.learning.data.InputOutputPair;
 import java.util.ArrayList;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for class SequencePredictionLearner.
@@ -162,34 +163,12 @@ public class SequencePredictionLearnerTest
         assertEquals(predictionHorizon, instance.getPredictionHorizion());
 
         // Ensure that bad prediction horizons don't work:
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.setPredictionHorizon(0);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setPredictionHorizon(0));
         assertEquals(predictionHorizon, instance.getPredictionHorizion());
 
-        exceptionThrown = false;
-        try
-        {
-            instance.setPredictionHorizon(-1);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setPredictionHorizon(-1));
         assertEquals(predictionHorizon, instance.getPredictionHorizion());
     }
 

@@ -25,6 +25,7 @@ import java.util.ArrayList;
 import java.util.Random;
 
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for ReaderTokenizerTest
@@ -112,17 +113,8 @@ public class ReaderTokenizerTest extends TestCase
                 0);
         assertEquals(tokens.toString(), tokens4.toString());
 
-        try
-        {
-            ReaderTokenizer.tokenizeString(data, -1);
-            fail("Should have thrown exception");
-        } catch (final IllegalArgumentException e)
-        {
-
-            System.out.println(e.getClass() + e.getMessage());
-
-            System.out.println("Good! Threw exception");
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> ReaderTokenizer.tokenizeString(data, -1));
 
         final String data2 = "";
         final ArrayList<String> tokens6 = ReaderTokenizer.tokenizeString(data2);

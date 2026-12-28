@@ -33,6 +33,7 @@ import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Random;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for class PartitionalClusterer.
@@ -356,19 +357,8 @@ public class PartitionalClustererTest
         assertSame(this.clusterDivergenceFunction,
             instance.getDivergenceFunction());
 
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.setDivergenceFunction(null);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setDivergenceFunction(null));
     }
 
     /**
@@ -388,19 +378,8 @@ public class PartitionalClustererTest
         assertSame(this.withinClusterDivergenceFunction,
             instance.getWithinClusterDivergenceFunction());
 
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.setWithinClusterDivergenceFunction(null);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setWithinClusterDivergenceFunction(null));
     }
 
     /**
@@ -420,19 +399,8 @@ public class PartitionalClustererTest
         assertNotSame(this.creator, instance.getCreator());
         assertSame(creator2, instance.getCreator());
 
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.setCreator(null);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setCreator(null));
 
         PartitionalClusterer<Vectorizable, NormalizedCentroidCluster<Vectorizable>> norm_instance
             = new PartitionalClusterer<>(5, this.withinClusterDivergenceFunction,
@@ -445,19 +413,8 @@ public class PartitionalClustererTest
         assertNotSame(this.norm_creator, norm_instance.getCreator());
         assertSame(norm_creator2, norm_instance.getCreator());
 
-        exceptionThrown = false;
-        try
-        {
-            instance.setCreator(null);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setCreator(null));
     }
 
     /**
@@ -483,19 +440,8 @@ public class PartitionalClustererTest
         instance.setMinClusterSize(minClusterSize);
         assertEquals(minClusterSize, instance.getMinClusterSize());
 
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.setMinClusterSize(-3);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setMinClusterSize(-3));
         assertEquals(minClusterSize, instance.getMinClusterSize());
 
         PartitionalClusterer<Vectorizable, NormalizedCentroidCluster<Vectorizable>> norm_instance
@@ -507,18 +453,8 @@ public class PartitionalClustererTest
         norm_instance.setMinClusterSize(minClusterSize);
         assertEquals(minClusterSize, norm_instance.getMinClusterSize());
 
-        try
-        {
-            norm_instance.setMinClusterSize(-3);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> norm_instance.setMinClusterSize(-3));
         assertEquals(minClusterSize, norm_instance.getMinClusterSize());
     }
 
@@ -545,19 +481,8 @@ public class PartitionalClustererTest
         instance.setMaxCriterionDecrease(maxCriterionDecrease);
         assertEquals(maxCriterionDecrease, instance.getMaxCriterionDecrease());
 
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.setMaxCriterionDecrease(-this.random.nextDouble());
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setMaxCriterionDecrease(-this.random.nextDouble()));
         assertEquals(maxCriterionDecrease, instance.getMaxCriterionDecrease());
 
         PartitionalClusterer<Vectorizable, NormalizedCentroidCluster<Vectorizable>> norm_instance
@@ -570,18 +495,9 @@ public class PartitionalClustererTest
         assertEquals(maxCriterionDecrease,
             norm_instance.getMaxCriterionDecrease());
 
-        try
-        {
-            norm_instance.setMaxCriterionDecrease(-this.random.nextDouble());
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> norm_instance.setMaxCriterionDecrease(
+                -this.random.nextDouble()));
         assertEquals(maxCriterionDecrease,
             norm_instance.getMaxCriterionDecrease());
     }

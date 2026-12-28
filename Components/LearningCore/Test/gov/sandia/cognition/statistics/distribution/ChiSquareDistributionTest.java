@@ -56,15 +56,9 @@ public class ChiSquareDistributionTest
         assertEquals( 0.0040001298, ChiSquareDistribution.PDF.evaluate( 0.1, 5.0 ), TOLERANCE );
         assertEquals( 0.0668009429, ChiSquareDistribution.PDF.evaluate( 5.0, 10.0 ), TOLERANCE );
 
-        try
-        {
-            ChiSquareDistribution.PDF.evaluate( RANDOM.nextDouble(), 0.0 );
-            fail( "DOF must be > 0.0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> ChiSquareDistribution.PDF.evaluate( RANDOM.nextDouble(),
+                0.0 ) );
 
     }
 
@@ -95,15 +89,8 @@ public class ChiSquareDistributionTest
         instance.setDegreesOfFreedom( dof );
         assertEquals( dof, instance.getDegreesOfFreedom() );
 
-        try
-        {
-            instance.setDegreesOfFreedom( 0.0 );
-            fail( "DOF must be > 0.0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> instance.setDegreesOfFreedom( 0.0 ) );
     }
 
     @Override

@@ -26,6 +26,7 @@ import gov.sandia.cognition.math.DivergenceFunction;
 import java.util.Collection;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -215,33 +216,11 @@ public class AffinityPropagationTest
         instance.setDampingFactor( dampingFactor );
         assertEquals( dampingFactor, instance.getDampingFactor() );
 
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.setDampingFactor( -1.0 );
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue( exceptionThrown );
-        }
+        assertThrows( IllegalArgumentException.class,
+            () -> instance.setDampingFactor( -1.0 ) );
 
-        exceptionThrown = false;
-        try
-        {
-            instance.setDampingFactor( 2.0 );
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue( exceptionThrown );
-        }
+        assertThrows( IllegalArgumentException.class,
+            () -> instance.setDampingFactor( 2.0 ) );
     }
 
     /**

@@ -22,6 +22,7 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.LinkedList;
 import java.util.List;
+import static org.junit.Assert.assertThrows;
 
 /**
  *
@@ -211,25 +212,10 @@ public class UnivariateGaussianTest
         instance.setVariance( v2 );
         assertEquals( v2, instance.getVariance() );
 
-        try
-        {
-            instance.setVariance( 0.0 );
-            fail( "Variance must be > 0.0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setVariance( 0.0 ) );
 
-        try
-        {
-            instance.setVariance( -RANDOM.nextDouble() );
-            fail( "Variance must be > 0.0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> instance.setVariance( -RANDOM.nextDouble() ) );
     }
 
     @Override

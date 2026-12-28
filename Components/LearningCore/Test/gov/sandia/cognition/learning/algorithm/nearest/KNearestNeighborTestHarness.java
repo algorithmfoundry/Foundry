@@ -31,6 +31,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for KNearestNeighborTestHarness
@@ -177,15 +178,7 @@ public abstract class KNearestNeighborTestHarness
             assertEquals( pair.getSecond(), knn.evaluate( pair.getFirst() ) );
         }
 
-        try
-        {
-            knn.evaluate( null );
-            fail( "Should have thrown null-pointer exception" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good!  Properly thrown exception: " + e );
-        }
+        assertThrows( Exception.class, () -> knn.evaluate( null ) );
 
         final double r = TOLERANCE;
         for (Pair<? extends Vector, ? extends Double> pair : knn.getData())
@@ -371,15 +364,7 @@ public abstract class KNearestNeighborTestHarness
         knn.setK( k );
         assertEquals( k, knn.getK() );
 
-        try
-        {
-            knn.setK( 0 );
-            fail( "Number of neighbors must be > 0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> knn.setK( 0 ) );
 
     }
 

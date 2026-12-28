@@ -210,16 +210,10 @@ public class DefaultTripleTest
             assertSame(thirds[i], triple.getThird());
         }
 
-        try
-        {
-            DefaultTriple.mergeCollections(
-                Arrays.asList(firsts), Arrays.asList(seconds), new LinkedList<Object>() );
-            fail( "Collections are different sizes!" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows(Exception.class,
+            () -> DefaultTriple.mergeCollections(
+                Arrays.asList(firsts), Arrays.asList(seconds),
+                new LinkedList<Object>() ));
 
     }
 

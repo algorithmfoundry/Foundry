@@ -20,6 +20,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes: CrossFoldCreator
@@ -186,46 +187,13 @@ public class CrossFoldCreatorTest
         instance.setNumFolds(numFolds);
         assertEquals(numFolds, instance.getNumFolds());
         
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.setNumFolds(1);
-        }
-        catch ( IllegalArgumentException e )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setNumFolds(1));
         
-        exceptionThrown = false;
-        try
-        {
-            instance.setNumFolds(0);
-        }
-        catch ( IllegalArgumentException e )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setNumFolds(0));
         
-        exceptionThrown = false;
-        try
-        {
-            instance.setNumFolds(-1);
-        }
-        catch ( IllegalArgumentException e )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setNumFolds(-1));
     }
 }

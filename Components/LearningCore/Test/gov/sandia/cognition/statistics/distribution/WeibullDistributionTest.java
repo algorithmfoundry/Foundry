@@ -16,6 +16,7 @@ package gov.sandia.cognition.statistics.distribution;
 
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.statistics.SmoothUnivariateDistributionTestHarness;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for WeibullDistributionTest.
@@ -133,15 +134,7 @@ public class WeibullDistributionTest
         instance.setShape(shape);
         assertEquals( shape, instance.getShape() );
 
-        try
-        {
-            instance.setShape(0.0);
-            fail( "Shape must be > 0.0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setShape(0.0) );
 
     }
 
@@ -166,15 +159,7 @@ public class WeibullDistributionTest
         instance.setScale(scale);
         assertEquals( scale, instance.getScale() );
 
-        try
-        {
-            instance.setScale(0.0);
-            fail( "Scale must be > 0.0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setScale(0.0) );
     }
 
     @Override

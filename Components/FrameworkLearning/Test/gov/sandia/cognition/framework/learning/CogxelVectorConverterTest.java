@@ -323,19 +323,8 @@ public class CogxelVectorConverterTest
         
         
         instance.addLabel(a);
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.toCogxels(v, cogxels);
-        }
-        catch ( DimensionalityMismatchException e )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> instance.toCogxels(v, cogxels));
     }
 
     /**

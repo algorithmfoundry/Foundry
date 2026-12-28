@@ -22,6 +22,7 @@ import gov.sandia.cognition.math.matrix.MatrixUnionIterator;
 import gov.sandia.cognition.math.matrix.TwoMatrixEntry;
 import java.util.NoSuchElementException;
 import java.util.Random;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -94,19 +95,7 @@ public class MatrixUnionIteratorMTJTest
                 assertEquals(second.getElement(i, j), entry.getSecondValue());
             }
         }
-        boolean exceptionThrown = false;
-        try
-        {
-            TwoMatrixEntry bad = instance.next();
-        }
-        catch ( NoSuchElementException e )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(NoSuchElementException.class, () -> instance.next());
     }
 
     /**

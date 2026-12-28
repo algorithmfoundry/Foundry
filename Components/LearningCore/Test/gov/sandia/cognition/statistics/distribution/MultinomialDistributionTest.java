@@ -187,25 +187,9 @@ public class MultinomialDistributionTest
 
         Vector p4 = p3.clone();
         p4.setElement(0, -1.0);
-        try
-        {
-            instance.setParameters(p4);
-            fail( "Each element must be > 0.0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setParameters(p4) );
 
-        try
-        {
-            instance.setParameters(null);
-            fail( "Cannot be null" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setParameters(null) );
 
     }
 
@@ -232,15 +216,7 @@ public class MultinomialDistributionTest
         instance.setNumTrials(numTrials);
         assertEquals( numTrials, instance.getNumTrials() );
 
-        try
-        {
-            instance.setNumTrials(0);
-            fail( "numTrials must be > 0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setNumTrials(0) );
 
     }
 

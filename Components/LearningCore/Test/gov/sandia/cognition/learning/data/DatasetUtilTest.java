@@ -520,19 +520,8 @@ public class DatasetUtilTest
 
         data.add(new DefaultInputOutputPair<Vector, Object>(new Vector2(), null));
 
-        boolean exceptionThrown = false;
-        try
-        {
-            DatasetUtil.assertInputDimensionalitiesAllEqual(data);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> DatasetUtil.assertInputDimensionalitiesAllEqual(data));
 
         data.clear();
         data.add(new DefaultInputOutputPair<Vector, Object>(new Vector2(), null));
@@ -542,19 +531,8 @@ public class DatasetUtilTest
         DatasetUtil.assertInputDimensionalitiesAllEqual(data);
         DatasetUtil.assertInputDimensionalitiesAllEqual(data, 2);
 
-        exceptionThrown = false;
-        try
-        {
-            DatasetUtil.assertInputDimensionalitiesAllEqual(data, 3);
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> DatasetUtil.assertInputDimensionalitiesAllEqual(data, 3));
 
     }
 

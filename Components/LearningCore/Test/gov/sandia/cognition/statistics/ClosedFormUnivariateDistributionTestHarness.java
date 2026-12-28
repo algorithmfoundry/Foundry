@@ -15,6 +15,7 @@ package gov.sandia.cognition.statistics;
 
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for ClosedFormUnivariateDistribution.
@@ -138,15 +139,8 @@ public abstract class ClosedFormUnivariateDistributionTestHarness<NumberType ext
         assertNotSame( x1, x2 );
         assertEquals( x1, x2 );
 
-        try
-        {
-            instance.convertFromVector( null );
-            fail( "Cannot convert from null Vector" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class,
+            () -> instance.convertFromVector( null ) );
 
         try
         {
@@ -208,15 +202,7 @@ public abstract class ClosedFormUnivariateDistributionTestHarness<NumberType ext
         assertNotSame( x1, x2 );
         assertEquals( x1, x2 );
 
-        try
-        {
-            cdf.convertFromVector( null );
-            fail( "Cannot convert from null Vector" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> cdf.convertFromVector( null ) );
 
         try
         {

@@ -99,20 +99,9 @@ public class XStreamSerializationHandlerTest
             XStreamSerializationHandler.DEFAULT_ALLOWED_TYPE_WILDCARDS);
 
         // The wildcards cannot be changed.
-        boolean exceptionThrown = false;
-        try
-        {
-            XStreamSerializationHandler.DEFAULT_ALLOWED_TYPE_WILDCARDS.set(
-                0, "**");
-        }
-        catch (UnsupportedOperationException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(UnsupportedOperationException.class,
+            () -> XStreamSerializationHandler.DEFAULT_ALLOWED_TYPE_WILDCARDS.set(
+                0, "**"));
     }
 
     /**
@@ -266,19 +255,7 @@ public class XStreamSerializationHandlerTest
         final XStream xstream,
         final String xml)
     {
-        boolean exceptionThrown = false;
-        try
-        {
-            xstream.fromXML(xml);
-        }
-        catch (ForbiddenClassException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(ForbiddenClassException.class, () -> xstream.fromXML(xml));
     }
 
     /**

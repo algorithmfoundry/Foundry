@@ -22,6 +22,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for class WeightedVotingCategorizerEnsemble.
@@ -88,37 +89,14 @@ public class WeightedVotingCategorizerEnsembleTest
         assertEquals(1234.6, instance.getMembers().get(1).getWeight());
         assertSame(member, instance.getMembers().get(1).getValue());
 
+        assertThrows(IllegalArgumentException.class, () -> instance.add(null));
+        assertEquals(2, instance.getMembers().size());
+
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.add(null, 1.0));
+        assertEquals(2, instance.getMembers().size());
+
         boolean exceptionThrown = false;
-        try
-        {
-            instance.add(null);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
-        assertEquals(2, instance.getMembers().size());
-
-        exceptionThrown = false;
-        try
-        {
-            instance.add(null, 1.0);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
-        assertEquals(2, instance.getMembers().size());
-
-        exceptionThrown = false;
         try
         {
             instance.add(member, -0.1);

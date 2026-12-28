@@ -276,19 +276,8 @@ public class ProbabilisticLatentSemanticAnalysisTest
         instance.setRequestedRank(requestedRank);
         assertEquals(requestedRank, instance.getRequestedRank());
 
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.setRequestedRank(0);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setRequestedRank(0));
         assertEquals(requestedRank, instance.getRequestedRank());
     }
 
@@ -321,19 +310,8 @@ public class ProbabilisticLatentSemanticAnalysisTest
         instance.setMinimumChange(minimumChange);
         assertEquals(minimumChange, instance.getMinimumChange(), 0.0);
 
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.setMinimumChange(-0.1);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setMinimumChange(-0.1));
         assertEquals(minimumChange, instance.getMinimumChange(), 0.0);
     }
 }

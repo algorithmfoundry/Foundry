@@ -23,7 +23,7 @@ import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
+import static org.junit.Assert.assertThrows;
 
 /**
  *
@@ -76,15 +76,8 @@ public class PermanenceTest
         instance.setRandom(this.random);
         assertSame(this.random, instance.getRandom());
 
-        try
-        {
-            instance.setRandom(null);
-            fail("Should have thrown an exception for a null random.");
-        }
-        catch (IllegalArgumentException e)
-        {
-            // This is the correct path.
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setRandom(null));
         assertSame(this.random, instance.getRandom());
 
         // Solving draws from the given random, in the same way for the same

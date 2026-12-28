@@ -18,6 +18,7 @@ import gov.sandia.cognition.collection.IntegerSpan;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.statistics.ClosedFormIntegerDistributionTestHarness;
 import java.util.Random;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for GeometricDistributionTest.
@@ -119,24 +120,8 @@ public class GeometricDistributionTest
         instance.setP(0.0);
         instance.setP(1.0);
 
-        try
-        {
-            instance.setP(-1.0);
-            fail( "p must be [0,1] " );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
-        try
-        {
-            instance.setP(2.0);
-            fail( "p must be [0,1] " );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows( Exception.class, () -> instance.setP(-1.0) );
+        assertThrows( Exception.class, () -> instance.setP(2.0) );
     }
 
     @Override

@@ -18,6 +18,7 @@ package gov.sandia.cognition.collection;
 import java.util.NoSuchElementException;
 import junit.framework.*;
 import java.util.ArrayList;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -154,18 +155,6 @@ public class MultiIteratorTest
         
         it.next();
         
-        boolean exceptionThrown = false;
-        try
-        {
-            it.remove();
-        }
-        catch ( UnsupportedOperationException uoe )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(UnsupportedOperationException.class, () -> it.remove());
     }
 }

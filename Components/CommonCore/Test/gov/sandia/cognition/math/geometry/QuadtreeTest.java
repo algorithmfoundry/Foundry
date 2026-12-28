@@ -29,6 +29,7 @@ import java.util.List;
 import java.util.Random;
 import java.util.Set;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  *
@@ -137,19 +138,8 @@ public class QuadtreeTest extends TestCase
         Vector2 result = instance.convertTo2D(item);
         assertEquals(item, result);
         
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.convertTo2D(new Vector3());
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.convertTo2D(new Vector3()));
     }
 
     /**
@@ -282,19 +272,8 @@ public class QuadtreeTest extends TestCase
         instance.setSplitThreshold(splitThreshold);
         assertEquals(splitThreshold, instance.getSplitThreshold());
         
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.setSplitThreshold(0);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setSplitThreshold(0));
     }
     
     /**
@@ -622,16 +601,8 @@ public class QuadtreeTest extends TestCase
         assertFalse(instance.getRoot().isLeaf());
         instance.split(null);
 
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.split(instance.getRoot());
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        assertTrue(exceptionThrown);
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.split(instance.getRoot()));
         assertNull(instance.find(instance.getRoot().getBounds().getMinX(),
             instance.getRoot().getBounds().getMinY()).findChild(0.0, 0.0));
     }

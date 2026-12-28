@@ -76,41 +76,21 @@ public class KullbackLeiblerDivergenceTest
     @Test
     public void testFailures()
     {
-        try 
-        {
-            KullbackLeiblerDivergence<Integer> evilKL = new KullbackLeiblerDivergence<Integer>(null, secondDistribution);
-            assertFalse(true);
-        }
-        catch (IllegalArgumentException e)
-        {
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> new KullbackLeiblerDivergence<Integer>(null,
+                secondDistribution));
         
-        try 
-        {
-            KullbackLeiblerDivergence<Integer> evilKL = new KullbackLeiblerDivergence<Integer>(firstDistribution, null);
-            assertFalse(true);
-        }
-        catch (IllegalArgumentException e)
-        {
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> new KullbackLeiblerDivergence<Integer>(firstDistribution,
+                null));
         
-        try 
-        {
-            KullbackLeiblerDivergence<Integer> evilKL = new KullbackLeiblerDivergence<Integer>(firstDistribution, thirdDistribution);
-            assertFalse(true);
-        }
-        catch (IllegalArgumentException e)
-        {
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> new KullbackLeiblerDivergence<Integer>(firstDistribution,
+                thirdDistribution));
         
-        try
-        {
-            KullbackLeiblerDivergence<Integer> evilKL = new KullbackLeiblerDivergence<Integer>(firstDistribution, fourthDistribution);
-            assertFalse(true);
-        }
-        catch (IllegalArgumentException e)
-        {
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> new KullbackLeiblerDivergence<Integer>(firstDistribution,
+                fourthDistribution));
         
         assertTrue(true);
     }
