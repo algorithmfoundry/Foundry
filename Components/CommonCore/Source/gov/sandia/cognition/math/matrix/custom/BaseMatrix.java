@@ -88,8 +88,9 @@ abstract class BaseMatrix
         }
         else
         {
-            result = this.clone();
-            result.plusEquals(other);
+            // This is diagonal and can't hold the sum.
+            result = other.clone();
+            result.plusEquals(this);
         }
         return result;
     }
@@ -126,8 +127,9 @@ abstract class BaseMatrix
         }
         else
         {
-            result = this.clone();
-            result.minusEquals(other);
+            // This is diagonal and can't hold the difference.
+            result = other.negative();
+            result.plusEquals(this);
         }
         return result;
     }

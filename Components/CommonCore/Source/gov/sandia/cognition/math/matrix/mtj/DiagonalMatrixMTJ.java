@@ -203,6 +203,48 @@ public class DiagonalMatrixMTJ
     }
 
     @Override
+    public Matrix plus(
+        final Matrix other)
+    {
+        // A diagonal matrix can't hold the sum, so add this to a copy of the
+        // other matrix.
+        final Matrix result = other.clone();
+        result.plusEquals(this);
+        return result;
+    }
+
+    @Override
+    public Matrix minus(
+        final Matrix other)
+    {
+        // A diagonal matrix can't hold the sum, so add this to a copy of the
+        // negated other matrix.
+        final Matrix result = other.negative();
+        result.plusEquals(this);
+        return result;
+    }
+
+    @Override
+    public Matrix scaledPlus(
+        final double scaleFactor,
+        final Matrix other)
+    {
+        // A diagonal matrix can't hold the sum, so add this to a copy of the
+        // other matrix.
+        final Matrix result = other.scale(scaleFactor);
+        result.plusEquals(this);
+        return result;
+    }
+
+    @Override
+    public Matrix scaledMinus(
+        final double scaleFactor,
+        final Matrix other)
+    {
+        return this.scaledPlus(-scaleFactor, other);
+    }
+
+    @Override
     public DiagonalMatrixMTJ dotTimes(
         Matrix matrix )
     {

@@ -29,6 +29,7 @@ import java.util.List;
 import java.util.Random;
 import junit.framework.TestCase;
 import static junit.framework.TestCase.assertTrue;
+import static org.junit.Assert.assertThrows;
 import org.junit.Before;
 import org.junit.Test;
 
@@ -724,6 +725,79 @@ public class MatrixInteroperabilityTest
             matrix.increment(0, 1, -2.0);
             TestCase.assertEquals(3.0, matrix.get(1, 0));
             TestCase.assertEquals(0.0, matrix.get(0, 1));
+        }
+    }
+
+    /**
+     * Tests sums and differences of every type of diagonal matrix with every
+     * other type of matrix, which a diagonal matrix can't hold.
+     */
+    @Test
+    public void testPlusAndMinusDiagonal()
+    {
+        final Double[][] values =
+        {
+            {1.0, 3.0, null}, {null, -10.0, 5.0}, {-4.0, null, null}
+        };
+        final double[] diagonal = {2.0, 10.0, 0.0};
+        for (final Matrix d : createDiagonals(diagonal))
+        {
+            final Matrix original = d.clone();
+            final List<Matrix> matrices = createMatrices(values);
+            matrices.addAll(createDiagonals(4.0, -10.0, 0.0));
+            for (final Matrix matrix : matrices)
+            {
+                final Matrix other = matrix.clone();
+                checkSum(d.plus(matrix), d, 1.0, matrix);
+                checkSum(d.minus(matrix), d, -1.0, matrix);
+                checkSum(d.scaledPlus(2.5, matrix), d, 2.5, matrix);
+                checkSum(d.scaledMinus(2.5, matrix), d, -2.5, matrix);
+                TestCase.assertEquals(original, d);
+                TestCase.assertEquals(other, matrix);
+            }
+
+            for (final MatrixFactory<?> factory : getFactories())
+            {
+                // MTJ checks some sizes itself, with its own exceptions.
+                final Matrix wide = factory.createMatrix(3, 4);
+                assertThrows(RuntimeException.class,
+                    () -> d.plus(wide));
+                assertThrows(RuntimeException.class,
+                    () -> d.minus(wide));
+            }
+        }
+    }
+
+    /**
+     * Checks a scaled sum with a diagonal matrix. A sum with a dense matrix is
+     * dense, and any other is sparse.
+     *
+     * @param   actual
+     *      The sum to check.
+     * @param   diagonal
+     *      The diagonal matrix.
+     * @param   scale
+     *      The scale of the other matrix.
+     * @param   other
+     *      The other matrix.
+     */
+    private static void checkSum(
+        final Matrix actual,
+        final Matrix diagonal,
+        final double scale,
+        final Matrix other)
+    {
+        final String message = diagonal.getClass() + " and "
+            + other.getClass() + " gave " + actual.getClass();
+        TestCase.assertEquals(message, other.isSparse(), actual.isSparse());
+        for (int i = 0; i < actual.getNumRows(); i++)
+        {
+            for (int j = 0; j < actual.getNumColumns(); j++)
+            {
+                TestCase.assertEquals(message,
+                    diagonal.get(i, j) + scale * other.get(i, j),
+                    actual.get(i, j), 0.0);
+            }
         }
     }
 

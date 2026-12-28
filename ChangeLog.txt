@@ -30,6 +30,7 @@ Changes since last release:
     * Fixed custom DiagonalMatrix times an MTJ matrix failing. Its getMatrixFactory now returns a sparse factory.
     * Fixed custom sparse times diagonal products and MTJ sparse increment storing zeros.
     * Fixed MTJ sparse matrix set storing zeros and DiagonalMatrixMTJ set failing for zeros off the diagonal.
+    * Fixed a diagonal matrix plus or minus another type of matrix failing.
     * An MTJ SparseVector plus or minus a dense vector now returns a dense vector.
     * Fixed MTJ SparseVector.set and transformEquals storing zeros.
     * Fixed Vector.isZero being true for vectors with only negative values.

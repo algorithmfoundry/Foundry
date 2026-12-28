@@ -144,6 +144,26 @@ public class DiagonalMatrix
         return new DiagonalMatrix(this);
     }
 
+    @Override
+    public Matrix scaledPlus(
+        final double scaleFactor,
+        final Matrix other)
+    {
+        // A diagonal matrix can't hold the sum, so add this to a copy of the
+        // other matrix.
+        final Matrix result = other.scale(scaleFactor);
+        result.plusEquals(this);
+        return result;
+    }
+
+    @Override
+    public Matrix scaledMinus(
+        final double scaleFactor,
+        final Matrix other)
+    {
+        return this.scaledPlus(-scaleFactor, other);
+    }
+
     /**
      * {@inheritDoc}
      * 
