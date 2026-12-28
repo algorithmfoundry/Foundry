@@ -247,7 +247,7 @@ public abstract class AbstractVectorSpace<VectorType extends VectorSpace<VectorT
     {
         for( Entry e: this )
         {
-            if( e.getValue() > effectiveZero )
+            if( Math.abs(e.getValue()) > effectiveZero )
             {
                 return false;
             }

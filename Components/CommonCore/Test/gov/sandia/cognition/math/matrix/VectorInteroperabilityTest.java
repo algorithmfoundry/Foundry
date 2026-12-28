@@ -19,6 +19,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Random;
 import junit.framework.TestCase;
+import static junit.framework.TestCase.assertFalse;
 import static junit.framework.TestCase.assertTrue;
 import static junit.framework.TestCase.fail;
 import org.junit.Before;
@@ -410,6 +411,31 @@ public class VectorInteroperabilityTest
             }
             assertTrue(original.equals(vector, 0.0));
             TestCase.assertEquals(entryCount, vector.getEntryCount());
+        }
+    }
+
+    /**
+     * Tests that isZero looks at the size of each element, whatever its sign.
+     */
+    @Test
+    public void testIsZero()
+    {
+        for (final VectorFactory<?> factory : getFactories())
+        {
+            final Vector vector = factory.createVector(3);
+            assertTrue(vector.isZero());
+            assertTrue(vector.isZero(0.0));
+
+            for (final double value : new double[] {2.0, -2.0})
+            {
+                vector.set(1, value);
+                assertFalse(vector.isZero());
+                assertFalse(vector.isZero(1.9));
+                assertTrue(vector.isZero(2.0));
+            }
+
+            vector.set(1, 0.0);
+            assertTrue(vector.isZero());
         }
     }
 
