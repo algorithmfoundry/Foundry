@@ -800,6 +800,38 @@ public class DatasetUtil
     }
 
     /**
+     * Evaluates each input in order and pairs it with the output. For example,
+     * this can label data using a known function or an existing model.
+     * Inputs and outputs are retained by reference.
+     *
+     * @param   <InputType> The input type.
+     * @param   <OutputType> The output type.
+     * @param   inputs
+     *      Inputs to evaluate. Must not be null.
+     * @param   evaluator
+     *      Function to apply to each input. Must not be null.
+     * @return
+     *      New pairs of each input and its output, in the same order.
+     * @since   4.1.0
+     */
+    public static <InputType, OutputType>
+        ArrayList<InputOutputPair<InputType, OutputType>> createInputOutputPairs(
+            final Collection<? extends InputType> inputs,
+            final Evaluator<? super InputType, ? extends OutputType> evaluator)
+    {
+        ArgumentChecker.assertIsNotNull("inputs", inputs);
+        ArgumentChecker.assertIsNotNull("evaluator", evaluator);
+        final ArrayList<InputOutputPair<InputType, OutputType>> result =
+            new ArrayList<>(inputs.size());
+        for (final InputType input : inputs)
+        {
+            result.add(DefaultInputOutputPair.create(
+                input, evaluator.evaluate(input)));
+        }
+        return result;
+    }
+
+    /**
      * Evaluates each example in order and pairs its target with the estimate.
      * Targets and estimates are retained by reference.
      *
