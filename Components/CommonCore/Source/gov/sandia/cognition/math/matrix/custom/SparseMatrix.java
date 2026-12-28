@@ -1428,6 +1428,8 @@ public class SparseMatrix
             result.values[i] = values[i] * other.get(columnIndices[i], columnIndices[i]);
         }
 
+        // A zero on the diagonal leaves zeros.
+        result.compact();
         return result;
     }
 
@@ -1465,6 +1467,8 @@ public class SparseMatrix
             result.values[i] = values[i] * other.get(curRow, curRow);
         }
 
+        // A zero on the diagonal leaves zeros.
+        result.compact();
         return result;
     }
 

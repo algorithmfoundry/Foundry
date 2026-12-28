@@ -26,6 +26,7 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.text.NumberFormat;
+import java.util.Arrays;
 
 /**
  * A diagonal matrix that wraps MTJ's BandMatrix class.
@@ -102,6 +103,18 @@ public class DiagonalMatrixMTJ
         AbstractMTJMatrix matrix )
     {
         this.assertMultiplicationDimensions(matrix);
+
+        if (matrix instanceof AbstractSparseMatrix)
+        {
+            final AbstractSparseMatrix result =
+                (AbstractSparseMatrix) matrix.clone();
+            result.scaleRowsEquals( this.getDiagonal() );
+            return result;
+        }
+        else if (matrix instanceof DiagonalMatrixMTJ)
+        {
+            return this.times( (DiagonalMatrix) matrix );
+        }
         
         final int M = this.getNumRows();
         final int N = matrix.getNumColumns();
@@ -110,20 +123,14 @@ public class DiagonalMatrixMTJ
         
         double[] diagonal = this.getDiagonal();
         
-        // The diagonal elements scale each row
+        // The diagonal elements scale each row. Zeros take part too, since
+        // zero times NaN is NaN.
         for( int i = 0; i < M; i++ )
         {
             final double di = diagonal[i];
-            if( di != 0.0 )
+            for( int j = 0; j < N; j++ )
             {
-                for( int j = 0; j < N; j++ )
-                {
-                    double vij = matrix.getElement( i, j );
-                    if( vij != 0.0 )
-                    {
-                        retval.setElement( i, j, di*vij );
-                    }
-                }
+                retval.setElement( i, j, di * matrix.getElement( i, j ) );
             }
         }
         
@@ -168,18 +175,27 @@ public class DiagonalMatrixMTJ
         final int M = this.getDimensionality();
         vector.assertDimensionalityEquals(M);
         double[] diagonal = this.getDiagonal();
+        if (vector instanceof SparseVector)
+        {
+            // Visit only the stored elements.
+            final no.uib.cipr.matrix.sparse.SparseVector sparse =
+                ((SparseVector) vector).getInternalVector();
+            final int[] indices = Arrays.copyOf(
+                sparse.getRawIndex(), sparse.getUsed() );
+            final double[] values = Arrays.copyOf(
+                sparse.getRawData(), sparse.getUsed() );
+            for (int p = 0; p < indices.length; p++)
+            {
+                values[p] *= diagonal[indices[p]];
+            }
+            return new SparseVector(
+                SparseVector.wrapAndCompact( M, indices, values ) );
+        }
+
         double[] retval = new double[ diagonal.length ];
         for( int i = 0; i < M; i++ )
         {
-            final double v2 = diagonal[i];
-            if( v2 != 0.0 )
-            {
-                final double v1 = vector.getElement( i );
-                if( v1 != 0.0 )
-                {
-                    retval[i] = v1*v2;
-                }
-            }
+            retval[i] = vector.getElement( i ) * diagonal[i];
         }
   
         return DenseVectorFactoryMTJ.INSTANCE.copyArray( retval );

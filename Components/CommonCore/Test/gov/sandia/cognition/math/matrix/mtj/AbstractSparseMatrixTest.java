@@ -206,15 +206,16 @@ public class AbstractSparseMatrixTest extends MatrixTestHarness
 
             // The other way around it scales the rows, so a zero at the end
             // clears the only entry of the last row.
-// TODO: Test this with the banded matrix once DiagonalMatrixMTJ times a sparse
-// matrix gives a sparse result. It gives a dense one now.
-            final Matrix product = sparse.times( m );
-            assertTrue( product instanceof AbstractSparseMatrix );
-            assertEquals( last == 0.0 ? 2 : 3, product.getEntryCount() );
-            assertEquals( 2.0, product.getElement( 0, 0 ), 1e-10 );
-            assertEquals( 6.0, product.getElement( 0, 1 ), 1e-10 );
-            assertEquals( 0.0, product.getElement( 1, 0 ), 0.0 );
-            assertEquals( 10.0 * last, product.getElement( 1, 1 ), 1e-10 );
+            for (Matrix d : new Matrix[] { sparse, banded })
+            {
+                final Matrix product = d.times( m );
+                assertTrue( product instanceof AbstractSparseMatrix );
+                assertEquals( last == 0.0 ? 2 : 3, product.getEntryCount() );
+                assertEquals( 2.0, product.getElement( 0, 0 ), 1e-10 );
+                assertEquals( 6.0, product.getElement( 0, 1 ), 1e-10 );
+                assertEquals( 0.0, product.getElement( 1, 0 ), 0.0 );
+                assertEquals( 10.0 * last, product.getElement( 1, 1 ), 1e-10 );
+            }
         }
     }
 

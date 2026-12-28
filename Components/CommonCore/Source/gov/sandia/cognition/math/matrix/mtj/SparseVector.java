@@ -142,6 +142,18 @@ public class SparseVector
             super.setElement(index, value);
         }
     }
+
+    @Override
+    public void increment(
+        final int index,
+        final double value)
+    {
+        // Do not store a zero for an element that is not already stored.
+        if (value != 0.0 || this.getElement(index) != 0.0)
+        {
+            super.increment(index, value);
+        }
+    }
     
     @Override
     public Vector plus(
@@ -223,6 +235,11 @@ public class SparseVector
                 }
             }
             return result;
+        }
+        else if (matrix instanceof DiagonalMatrixMTJ)
+        {
+            // A diagonal matrix gives the same product from either side.
+            return ((DiagonalMatrixMTJ) matrix).times(this);
         }
         else
         {

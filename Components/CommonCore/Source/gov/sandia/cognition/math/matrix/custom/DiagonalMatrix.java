@@ -937,7 +937,9 @@ public class DiagonalMatrix
     @Override
     public MatrixFactory<?> getMatrixFactory()
     {
-        return CustomDiagonalMatrixFactory.INSTANCE;
+        // The general multiply creates its result with this factory, and a
+        // diagonal matrix could not hold most products.
+        return CustomSparseMatrixFactory.INSTANCE;
     }
 
     @Override
