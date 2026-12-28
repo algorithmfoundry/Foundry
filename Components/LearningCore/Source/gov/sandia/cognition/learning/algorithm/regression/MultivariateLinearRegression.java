@@ -26,6 +26,7 @@ import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
+import gov.sandia.cognition.math.matrix.mtj.decomposition.SingularValueDecompositionMTJ;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.Collection;
@@ -146,7 +147,9 @@ public class MultivariateLinearRegression
         Matrix coefficients;
         if( this.getUsePseudoInverse() )
         {
-            Matrix pseudoInverse = Xt.pseudoInverse(DEFAULT_PSEUDO_INVERSE_TOLERANCE);
+            Matrix pseudoInverse =
+                SingularValueDecompositionMTJ.create(Xt).pseudoInverse(
+                    DEFAULT_PSEUDO_INVERSE_TOLERANCE, this.regularization);
             coefficients = pseudoInverse.times( Yt ).transpose();
         }
         else

@@ -43,6 +43,7 @@ Changes since last release:
     * Added CollectionUtil.countNonNull and findFirstK.
     * Added ArrayUtil.countNonZeros, gallopingSearch and createRange.
     * Added Matrix.incrementDiagonal.
+    * Added a regularized pseudoInverse to AbstractSingularValueDecomposition.
     * Added Matrix.assertIsSquare.
     * Matrix operations throw DimensionalityMismatchException for wrong sizes.
     * Argument checks in CommonCore now name the argument, and null arguments throw IllegalArgumentException.
@@ -94,6 +95,7 @@ Changes since last release:
     * Fixed ParallelizedCostFunctionContainer gradients failing with fewer examples than threads.
     * Parallel cost functions, genetic algorithm and validation experiment no longer hide exceptions.
     * Fixed linear regression regularizing the wrong number of coefficients.
+    * Fixed linear regression ignoring regularization when using the pseudoinverse, which is the default.
     * Added CountDistribution and DefaultCountDistribution for distributions of long counts (#36).
     * Added LogDataDistribution, a DataDistribution that stores the logarithms of its values (#57).
     * Added DatasetUtil.transformInputs, transformOutputs, transformInputsAndOutputs and weighted versions.

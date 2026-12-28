@@ -16,12 +16,15 @@
 package gov.sandia.cognition.math.matrix.decomposition;
 
 
+import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.mtj.DenseMatrix;
 import gov.sandia.cognition.math.matrix.mtj.DenseMatrixFactoryMTJ;
 import gov.sandia.cognition.math.matrix.mtj.decomposition.SingularValueDecompositionMTJ;
+import java.util.Random;
 import junit.framework.Test;
 import junit.framework.TestCase;
 import junit.framework.TestSuite;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -33,6 +36,8 @@ import junit.framework.TestSuite;
  */
 public class AbstractSingularValueDecompositionTest extends TestCase
 {
+    /** The random number generator for the tests. */
+    protected Random random = new Random(1);
 
     /**
      * 
@@ -249,6 +254,66 @@ public class AbstractSingularValueDecompositionTest extends TestCase
         e2.setElement(3, 2, -5.9472e-02);
 
         assertTrue(e2.equals(instance.pseudoInverse(0.5), 0.0001));
+    }
+
+    /**
+     * Tests that the regularized pseudoinverse of A is
+     * (A' * A + regularization * I)^-1 * A', for tall, wide and rank-deficient
+     * matrices.
+     */
+    public void testPseudoInverseRegularized()
+    {
+        final int[][] sizes = {{6, 3}, {3, 6}, {4, 4}, {1, 3}, {3, 1}};
+        for (final int[] size : sizes)
+        {
+            final DenseMatrix full = DenseMatrixFactoryMTJ.INSTANCE
+                .createUniformRandom(size[0], size[1], -2.0, 2.0, this.random);
+            final DenseMatrix deficient = full.clone();
+            deficient.setRow(size[0] - 1, deficient.getRow(0).scale(2.0));
+            deficient.setColumn(size[1] - 1, deficient.getColumn(0));
+            for (final DenseMatrix matrix
+                : new DenseMatrix[] {full, deficient})
+            {
+                final AbstractSingularValueDecomposition instance =
+                    SingularValueDecompositionMTJ.create(matrix);
+                final Matrix transpose = matrix.transpose();
+                for (final double regularization : new double[] {0.1, 1, 50})
+                {
+                    final Matrix gram = transpose.times(matrix);
+                    gram.incrementDiagonal(regularization);
+                    assertTrue(gram.inverse().times(transpose).equals(
+                        instance.pseudoInverse(1e-10, regularization), 1e-10));
+                }
+                assertEquals(instance.pseudoInverse(1e-10),
+                    instance.pseudoInverse(1e-10, 0.0));
+            }
+        }
+    }
+
+    /**
+     * Tests that the regularized pseudoinverse still clips small singular
+     * values, and checks its regularization.
+     */
+    public void testPseudoInverseRegularizedClipping()
+    {
+        final DenseMatrix matrix =
+            DenseMatrixFactoryMTJ.INSTANCE.createMatrix(3, 3);
+        matrix.setElement(0, 0, 2.0);
+        matrix.setElement(1, 1, 0.25);
+        final AbstractSingularValueDecomposition instance =
+            SingularValueDecompositionMTJ.create(matrix);
+
+        final DenseMatrix expected =
+            DenseMatrixFactoryMTJ.INSTANCE.createMatrix(3, 3);
+        expected.setElement(0, 0, 0.4);
+        assertTrue(expected.equals(instance.pseudoInverse(0.5, 1.0), 1e-14));
+        expected.setElement(1, 1, 0.25 / 1.0625);
+        assertTrue(expected.equals(instance.pseudoInverse(0.0, 1.0), 1e-14));
+
+        assertThrows(IllegalArgumentException.class, () ->
+            instance.pseudoInverse(0.0, -1.0));
+        assertThrows(IllegalArgumentException.class, () ->
+            instance.pseudoInverse(0.0, Double.NaN));
     }
 
 }

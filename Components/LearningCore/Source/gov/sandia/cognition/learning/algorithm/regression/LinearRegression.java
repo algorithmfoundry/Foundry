@@ -28,6 +28,7 @@ import gov.sandia.cognition.learning.data.DatasetUtil;
 import gov.sandia.cognition.learning.function.scalar.LinearDiscriminantWithBias;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vectorizable;
+import gov.sandia.cognition.math.matrix.mtj.decomposition.SingularValueDecompositionMTJ;
 import gov.sandia.cognition.statistics.method.AbstractConfidenceStatistic;
 import gov.sandia.cognition.statistics.distribution.ChiSquareDistribution;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
@@ -183,7 +184,9 @@ public class LinearRegression
         Vector coefficients;
         if( this.getUsePseudoInverse() )
         {
-            Matrix pseudoInverse = X.pseudoInverse(DEFAULT_PSEUDO_INVERSE_TOLERANCE);
+            Matrix pseudoInverse =
+                SingularValueDecompositionMTJ.create(X).pseudoInverse(
+                    DEFAULT_PSEUDO_INVERSE_TOLERANCE, this.regularization);
             coefficients = y.times( pseudoInverse );
         }
         else

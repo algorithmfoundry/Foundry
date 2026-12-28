@@ -15,6 +15,7 @@
 package gov.sandia.cognition.math.matrix.decomposition;
 
 import gov.sandia.cognition.math.matrix.Matrix;
+import gov.sandia.cognition.util.ArgumentChecker;
 
 /**
  * Abstract container class that stores the matrices for a Singular Value
@@ -167,6 +168,30 @@ public abstract class AbstractSingularValueDecomposition
     public Matrix pseudoInverse(
         double effectiveZero )
     {
+        return this.pseudoInverse( effectiveZero, 0.0 );
+    }
+
+    /**
+     * Computes the regularized least squares pseudoinverse of the underlying
+     * matrix A, while clipping the singular values at effectiveZero. Its
+     * product with a vector b is the x that minimizes
+     * ||A * x - b||^2 + regularization * ||x||^2, which is ridge regression.
+     *
+     * @param effectiveZero
+     *      Value at or below which to consider the singular values zero.
+     * @param regularization
+     *      L2 regularization term. Must be nonnegative. Zero gives the
+     *      ordinary pseudoinverse.
+     * @return
+     *      Regularized pseudoinverse of the underlying matrix, which has each
+     *      singular value s of A replaced by s / (s^2 + regularization).
+     * @since 4.1.0
+     */
+    public Matrix pseudoInverse(
+        final double effectiveZero,
+        final double regularization )
+    {
+        ArgumentChecker.assertIsNonNegative("regularization", regularization);
 
         Matrix V = this.getVtranspose().transpose();
         Matrix Utranspose = this.getU().transpose();
@@ -183,7 +208,9 @@ public abstract class AbstractSingularValueDecomposition
             }
             else
             {
-                svinv = 1.0 / singularValue;
+                // This is s / (s^2 + regularization), but exactly 1 / s when
+                // there is no regularization.
+                svinv = 1.0 / (singularValue + regularization / singularValue);
             }
             Spinv.setElement( i, i, svinv );
         }
