@@ -10,17 +10,19 @@ package gov.sandia.cognition.learning.algorithm.factor.machine;
 
 import gov.sandia.cognition.algorithm.IterativeAlgorithm;
 import gov.sandia.cognition.algorithm.event.AbstractIterativeAlgorithmListener;
-import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
+import gov.sandia.cognition.learning.data.DatasetUtil;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.performance.MeanSquaredErrorEvaluator;
 import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
+import gov.sandia.cognition.statistics.Distribution;
+import gov.sandia.cognition.statistics.distribution.IndependentVectorDistribution;
+import gov.sandia.cognition.statistics.distribution.UniformDistribution;
 import gov.sandia.cognition.util.NamedValue;
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
@@ -237,24 +239,15 @@ public class FactorizationMachineAlternatingLeastSquaresTest
         int trainSize = n;
         int testSize = n;
         int totalSize = trainSize + testSize;
-        List<InputOutputPair<Vector, Double>> trainData = new ArrayList<InputOutputPair<Vector, Double>>();
-        final List<InputOutputPair<Vector, Double>> testData = new ArrayList<InputOutputPair<Vector, Double>>();
-        
-        for (int i = 0; i < totalSize; i++)
-        {
-            Vector input = VectorFactory.getDenseDefault().createUniformRandom(
-                d, -10.0, 10.0, this.random);
-            final DefaultInputOutputPair<Vector, Double> example =
-                DefaultInputOutputPair.create(input, actual.evaluateAsDouble(input));
-            if (i < trainSize)
-            {
-                trainData.add(example);
-            }
-            else
-            {
-                testData.add(example);
-            }
-        }
+        final Distribution<Vector> inputs = new IndependentVectorDistribution(
+            d, new UniformDistribution(-10.0, 10.0));
+        final List<InputOutputPair<Vector, Double>> data =
+            DatasetUtil.createInputOutputPairs(
+                inputs.sample(this.random, totalSize), actual);
+        final List<InputOutputPair<Vector, Double>> trainData =
+            data.subList(0, trainSize);
+        final List<InputOutputPair<Vector, Double>> testData =
+            data.subList(trainSize, totalSize);
         
         FactorizationMachineAlternatingLeastSquares instance =
             new FactorizationMachineAlternatingLeastSquares();

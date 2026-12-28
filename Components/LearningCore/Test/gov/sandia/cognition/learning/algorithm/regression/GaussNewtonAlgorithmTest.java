@@ -15,11 +15,14 @@ package gov.sandia.cognition.learning.algorithm.regression;
 
 import gov.sandia.cognition.learning.algorithm.SupervisedLearnerTestHarness;
 import gov.sandia.cognition.learning.algorithm.gradient.GradientDescendable;
-import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
+import gov.sandia.cognition.learning.data.DatasetUtil;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.function.vector.MultivariateDiscriminant;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
+import gov.sandia.cognition.statistics.Distribution;
+import gov.sandia.cognition.statistics.distribution.IndependentVectorDistribution;
+import gov.sandia.cognition.statistics.distribution.UniformDistribution;
 import java.util.ArrayList;
 import java.util.Random;
 
@@ -60,14 +63,11 @@ public class GaussNewtonAlgorithmTest
         MultivariateDiscriminant target = new MultivariateDiscriminant( 3, 1 );
         target.convertFromVector( factory.copyValues( 1.0, -2.0, 0.5 ) );
 
+        final Distribution<Vector> inputs = new IndependentVectorDistribution(
+            3, new UniformDistribution(-1.0, 1.0));
         ArrayList<InputOutputPair<Vector, Vector>> data =
-            new ArrayList<InputOutputPair<Vector, Vector>>();
-        for( int i = 0; i < 20; i++ )
-        {
-            Vector input = factory.createUniformRandom( 3, -1.0, 1.0, random );
-            data.add( new DefaultInputOutputPair<Vector, Vector>(
-                input, target.evaluate( input ) ) );
-        }
+            DatasetUtil.createInputOutputPairs(
+                inputs.sample(random, 20), target);
 
         GaussNewtonAlgorithm instance =
             this.createInstance( new MultivariateDiscriminant( 3, 1 ) );

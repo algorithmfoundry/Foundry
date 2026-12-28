@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.learning.algorithm.regression;
 
+import gov.sandia.cognition.learning.data.DatasetUtil;
 import gov.sandia.cognition.learning.data.DefaultWeightedInputOutputPair;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.math.matrix.Matrix;
@@ -25,6 +26,9 @@ import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.function.vector.MultivariateDiscriminant;
 import gov.sandia.cognition.learning.function.vector.MultivariateDiscriminantWithBias;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.statistics.Distribution;
+import gov.sandia.cognition.statistics.distribution.IndependentVectorDistribution;
+import gov.sandia.cognition.statistics.distribution.UniformDistribution;
 import java.util.Collection;
 import java.util.List;
 import java.util.Random;
@@ -102,14 +106,11 @@ public class MultivariateLinearRegressionTest
         MultivariateDiscriminantWithBias f = new MultivariateDiscriminantWithBias( A, bias );
 
         int num = RANDOM.nextInt( 100 ) + (M*N);
-        Collection<InputOutputPair<Vector,Vector>> dataset =
-            new LinkedList<InputOutputPair<Vector,Vector>>();
-        for( int i = 0; i < num; i++ )
-        {
-            Vector input = VectorFactory.getDefault().createUniformRandom( N, -r, r, RANDOM );
-            Vector output = f.evaluate( input );
-            dataset.add( new DefaultInputOutputPair<Vector,Vector>( input, output ) );
-        }
+        final Distribution<Vector> inputs = new IndependentVectorDistribution(
+            N, new UniformDistribution(-r, r));
+        Collection<InputOutputPair<Vector, Vector>> dataset =
+            DatasetUtil.createInputOutputPairs(
+                inputs.sample(RANDOM, num), f);
 
         MultivariateLinearRegression learner =
             new MultivariateLinearRegression();

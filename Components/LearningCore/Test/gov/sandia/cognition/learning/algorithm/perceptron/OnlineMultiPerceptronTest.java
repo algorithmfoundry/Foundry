@@ -8,6 +8,7 @@
 
 package gov.sandia.cognition.learning.algorithm.perceptron;
 
+import gov.sandia.cognition.learning.data.DatasetUtil;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.function.categorization.LinearBinaryCategorizer;
@@ -16,6 +17,9 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.mtj.SparseVectorFactoryMTJ;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
+import gov.sandia.cognition.statistics.Distribution;
+import gov.sandia.cognition.statistics.distribution.IndependentVectorDistribution;
+import gov.sandia.cognition.statistics.distribution.UniformDistribution;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -257,16 +261,11 @@ public class OnlineMultiPerceptronTest
                     dimensionality, -1.0, 1.0, this.random), 0.0));
         }
 
+        final Distribution<Vector> inputs = new IndependentVectorDistribution(
+            dimensionality, new UniformDistribution(-1.0, 1.0));
         final ArrayList<InputOutputPair<Vector, String>> data =
-            new ArrayList<>();
-        for (int i = 0; i < 5000; i++)
-        {
-            final Vector input =
-                VectorFactory.getDenseDefault().createUniformRandom(
-                    dimensionality, -1.0, 1.0, this.random);
-            data.add(DefaultInputOutputPair.create(
-                input, real.evaluate(input)));
-        }
+            DatasetUtil.createInputOutputPairs(
+                inputs.sample(this.random, 5000), real);
 
         final int trainCount = 4000;
         for (final OnlineMultiPerceptron<String> instance
