@@ -203,21 +203,56 @@ public class LinearRegressionTest
     /** Regularize both coefficients regardless of the number of samples. */
     public void testRegularizedSolve()
     {
-        final LinearRegression learner = new LinearRegression();
-        learner.setUsePseudoInverse(false);
-        learner.setRegularization(1.0);
         final VectorFactory<?> factory = VectorFactory.getDefault();
-        final LinearDiscriminantWithBias model = learner.learn(Arrays.asList(
-            DefaultInputOutputPair.create(factory.copyValues(-1.0), 0.0),
-            DefaultInputOutputPair.create(factory.copyValues(0.0), 1.0),
-            DefaultInputOutputPair.create(factory.copyValues(1.0), 2.0)));
-        assertEquals(2.0 / 3.0, model.getWeightVector().get(0), 1e-12);
-        assertEquals(0.75, model.getBias(), 1e-12);
+        for (final boolean usePseudoInverse : new boolean[] {true, false})
+        {
+            final LinearRegression learner =
+                new LinearRegression(1.0, usePseudoInverse);
+            final LinearDiscriminantWithBias model =
+                learner.learn(Arrays.asList(
+                    DefaultInputOutputPair.create(
+                        factory.copyValues(-1.0), 0.0),
+                    DefaultInputOutputPair.create(
+                        factory.copyValues(0.0), 1.0),
+                    DefaultInputOutputPair.create(
+                        factory.copyValues(1.0), 2.0)));
+            assertEquals(2.0 / 3.0, model.getWeightVector().get(0), 1e-12);
+            assertEquals(0.75, model.getBias(), 1e-12);
 
-        // One sample still requires regularization on the bias.
-        final LinearDiscriminantWithBias single = learner.learn(Arrays.asList(
-            DefaultInputOutputPair.create(factory.copyValues(0.0), 2.0)));
-        assertEquals(1.0, single.getBias(), 1e-12);
+            // One sample still requires regularization on the bias.
+            final LinearDiscriminantWithBias single =
+                learner.learn(Arrays.asList(
+                    DefaultInputOutputPair.create(
+                        factory.copyValues(0.0), 2.0)));
+            assertEquals(1.0, single.getBias(), 1e-12);
+        }
+    }
+
+    /**
+     * Tests that both ways to solve give the same regularized answer when the
+     * inputs repeat a column, and when there are fewer samples than inputs.
+     */
+    public void testRegularizedSolveRankDeficient()
+    {
+        final VectorFactory<?> factory = VectorFactory.getDefault();
+        final List<InputOutputPair<Vector, Double>> data = new ArrayList<>();
+        data.add(new DefaultInputOutputPair<Vector, Double>(
+            factory.copyValues(1.0, 1.0, 3.0), 1.0));
+        data.add(new DefaultInputOutputPair<Vector, Double>(
+            factory.copyValues(2.0, 2.0, -1.0), 2.0));
+        for (int i = 0; i < 4; i++)
+        {
+            final Vector expected =
+                new LinearRegression(0.5, false).learn(data).convertToVector();
+            final Vector actual =
+                new LinearRegression(0.5, true).learn(data).convertToVector();
+            assertTrue(expected.equals(actual, 1e-10));
+
+            final double value = random.nextGaussian();
+            data.add(new DefaultInputOutputPair<Vector, Double>(
+                factory.copyValues(value, value, random.nextGaussian()),
+                random.nextGaussian()));
+        }
     }
 
     /**

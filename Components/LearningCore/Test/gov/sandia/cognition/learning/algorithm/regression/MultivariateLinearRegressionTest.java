@@ -141,6 +141,36 @@ public class MultivariateLinearRegressionTest
     }
 
     /**
+     * Tests that both ways to solve regularize every coefficient, including
+     * the bias, for each output.
+     */
+    @Test
+    public void testRegularizedSolve()
+    {
+        final VectorFactory<?> factory = VectorFactory.getDefault();
+        final List<InputOutputPair<Vector, Vector>> data = new ArrayList<>();
+        data.add(new DefaultInputOutputPair<Vector, Vector>(
+            factory.copyValues(-1.0), factory.copyValues(0.0, 0.0)));
+        data.add(new DefaultInputOutputPair<Vector, Vector>(
+            factory.copyValues(0.0), factory.copyValues(1.0, -2.0)));
+        data.add(new DefaultInputOutputPair<Vector, Vector>(
+            factory.copyValues(1.0), factory.copyValues(2.0, -4.0)));
+
+        final MultivariateLinearRegression learner =
+            new MultivariateLinearRegression();
+        learner.setRegularization(1.0);
+        for (final boolean usePseudoInverse : new boolean[] {true, false})
+        {
+            learner.setUsePseudoInverse(usePseudoInverse);
+            final MultivariateDiscriminantWithBias model = learner.learn(data);
+            assertTrue(factory.copyValues(2.0 / 3.0, -4.0 / 3.0).equals(
+                model.getDiscriminant().getColumn(0), 1e-12));
+            assertTrue(factory.copyValues(0.75, -1.5).equals(
+                model.getBias(), 1e-12));
+        }
+    }
+
+    /**
      * weighted learn
      */
     @Test
