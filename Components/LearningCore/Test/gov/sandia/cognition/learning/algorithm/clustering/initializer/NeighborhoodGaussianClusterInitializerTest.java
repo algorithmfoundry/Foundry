@@ -14,8 +14,10 @@
 package gov.sandia.cognition.learning.algorithm.clustering.initializer;
 
 import gov.sandia.cognition.learning.algorithm.clustering.cluster.GaussianCluster;
-import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.statistics.Distribution;
+import gov.sandia.cognition.statistics.distribution.IndependentVectorDistribution;
+import gov.sandia.cognition.statistics.distribution.UniformDistribution;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Random;
@@ -141,13 +143,12 @@ public class NeighborhoodGaussianClusterInitializerTest
             new NeighborhoodGaussianClusterInitializer( random );
         
         int numClusters = 10;
-        Collection<Vector> elements = new ArrayList<Vector>();
         int numData = 1000;
         double range = 10;
-        for( int i = 0; i < numData; i++ )
-        {
-            elements.add( VectorFactory.getDefault().createUniformRandom(5, -range, range, random ) );
-        }
+        final Distribution<Vector> distribution =
+            new IndependentVectorDistribution(
+                5, new UniformDistribution(-range, range));
+        Collection<Vector> elements = distribution.sample(random, numData);
         
         ArrayList<GaussianCluster> clusters = 
             instance.initializeClusters( numClusters, elements );

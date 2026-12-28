@@ -29,6 +29,9 @@ import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.statistics.Distribution;
+import gov.sandia.cognition.statistics.distribution.IndependentVectorDistribution;
+import gov.sandia.cognition.statistics.distribution.UniformDistribution;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedList;
@@ -148,14 +151,10 @@ public class GeneticAlgorithmTest extends TestCase
     
     protected ArrayList<Vectorizable> createPopulation( int size, double range )
     {
-        ArrayList<Vectorizable> population = new ArrayList<Vectorizable>(size);
-        for(int i = 0; i < size; i++)
-        {
-            Vector initialVector = VectorFactory.getDefault().createUniformRandom(this.getVectorSize(), -range, range, random);
-            Vector initial = initialVector.clone();
-            population.add(initial);
-        }
-        return population;
+        final Distribution<Vector> distribution =
+            new IndependentVectorDistribution(
+                this.getVectorSize(), new UniformDistribution(-range, range));
+        return new ArrayList<Vectorizable>(distribution.sample(random, size));
     }
 
     /**

@@ -24,6 +24,9 @@ import gov.sandia.cognition.math.matrix.mtj.DenseMatrix;
 import gov.sandia.cognition.math.matrix.mtj.DenseMatrixFactoryMTJ;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import gov.sandia.cognition.math.matrix.mtj.decomposition.SingularValueDecompositionMTJ;
+import gov.sandia.cognition.statistics.Distribution;
+import gov.sandia.cognition.statistics.distribution.IndependentVectorDistribution;
+import gov.sandia.cognition.statistics.distribution.UniformDistribution;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Random;
@@ -96,14 +99,12 @@ public class KernelPrincipalComponentsAnalysisTest
         System.out.println("PCA.learn");
 
         int num = random.nextInt(100) + 10;
-        ArrayList<Vector> data = new ArrayList<Vector>(num);
         final double r1 = random.nextDouble();
         final double r2 = r1 / random.nextDouble();
-        for (int i = 0; i < num; i++)
-        {
-            data.add(VectorFactory.getDefault().createUniformRandom(INPUT_DIM,
-                r1, r2, random));
-        }
+        final Distribution<Vector> distribution =
+            new IndependentVectorDistribution(
+                INPUT_DIM, new UniformDistribution(r1, r2));
+        ArrayList<Vector> data = distribution.sample(random, num);
 
         System.out.println("Data:");
         for (Vector item : data)

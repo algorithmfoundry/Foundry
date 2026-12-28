@@ -21,6 +21,9 @@ import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.statistics.Distribution;
+import gov.sandia.cognition.statistics.distribution.IndependentVectorDistribution;
+import gov.sandia.cognition.statistics.distribution.UniformDistribution;
 import java.util.ArrayList;
 import java.util.Random;
 import junit.framework.TestCase;
@@ -115,14 +118,13 @@ public class GaussianContextRecognizerTest extends TestCase
         int K = random.nextInt(10) + 2;
         double r = 1.0;
         ArrayList<GaussianCluster> clusters = new ArrayList<GaussianCluster>(K);
+        final Distribution<Vector> distribution =
+            new IndependentVectorDistribution(
+                M, new UniformDistribution(-r, r));
         for (int k = 0; k < K; k++)
         {
             int N = random.nextInt( 100 ) + 2 * M;
-            ArrayList<Vector> members = new ArrayList<Vector>(N);
-            for (int n = 0; n < N; n++)
-            {
-                members.add(VectorFactory.getDefault().createUniformRandom(M, -r, r, random));
-            }
+            ArrayList<Vector> members = distribution.sample(random, N);
 
             clusters.add(new GaussianCluster(members,
                 MultivariateGaussian.MaximumLikelihoodEstimator.learn(members, 0.0)));

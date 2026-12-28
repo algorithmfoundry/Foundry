@@ -23,6 +23,7 @@ import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.statistics.Distribution;
 import gov.sandia.cognition.statistics.method.KolmogorovSmirnovConfidence;
 import gov.sandia.cognition.util.NamedValue;
 import java.util.Random;
@@ -287,12 +288,10 @@ public class MixtureOfGaussiansTest
     public void testEMLearnerDensityUnderflow()
     {
         final int numPoints = 200;
-        ArrayList<Vector> data = new ArrayList<Vector>(numPoints);
-        for (int i = 0; i < numPoints; i++)
-        {
-            data.add(VectorFactory.getDefault().createUniformRandom(
-                50, -1e8, 1e8, RANDOM));
-        }
+        final Distribution<Vector> distribution =
+            new IndependentVectorDistribution(
+                50, new UniformDistribution(-1e8, 1e8));
+        ArrayList<Vector> data = distribution.sample(RANDOM, numPoints);
         MixtureOfGaussians.EMLearner learner =
             new MixtureOfGaussians.EMLearner(1, RANDOM);
         MixtureOfGaussians.PDF result = learner.learn(data);
