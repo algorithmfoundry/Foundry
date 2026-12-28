@@ -20,6 +20,7 @@ import gov.sandia.cognition.math.MathUtil;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.VectorInputEvaluator;
+import gov.sandia.cognition.math.matrix.VectorUtil;
 import gov.sandia.cognition.statistics.AbstractDistribution;
 import gov.sandia.cognition.statistics.ClosedFormComputableDistribution;
 import gov.sandia.cognition.statistics.ProbabilityDensityFunction;
@@ -111,7 +112,7 @@ public class DirichletDistribution
     @Override
     public Vector getMean()
     {
-        return this.parameters.scale(1.0 / this.parameters.norm1());
+        return VectorUtil.divideByNorm1(this.parameters);
     }
 
     @Override
@@ -274,7 +275,7 @@ public class DirichletDistribution
         public Double evaluate(
             final Vector input)
         {
-            Vector xn = input.scale( 1.0 / input.norm1() );
+            Vector xn = VectorUtil.divideByNorm1( input );
 
             Vector a = this.getParameters();
             input.assertSameDimensionality( a );
@@ -301,7 +302,7 @@ public class DirichletDistribution
         public double logEvaluate(
             final Vector input)
         {
-            Vector xn = input.scale( 1.0 / input.norm1() );
+            Vector xn = VectorUtil.divideByNorm1( input );
 
             Vector a = this.getParameters();
             input.assertSameDimensionality( a );

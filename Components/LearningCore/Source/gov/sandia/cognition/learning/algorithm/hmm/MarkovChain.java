@@ -325,14 +325,9 @@ public class MarkovChain
             this.initialProbability, this.transitionProbability,
             tolerance, maxIterations );
 
-        // We do the manual sum (instead of norm1) in case the EVD found
+        // We divide by the sum (instead of norm1) in case the EVD found
         // the negative of the eigenvector.
-        double sum = 0.0;
-        for( int i = 0; i < p.getDimensionality(); i++ )
-        {
-            sum += p.getElement(i);
-        }
-        p.scaleEquals( 1.0/sum );
+        VectorUtil.divideBySumEquals(p);
         return p;
     }
     

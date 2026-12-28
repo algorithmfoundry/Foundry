@@ -18,6 +18,7 @@ import gov.sandia.cognition.algorithm.ParallelAlgorithm;
 import gov.sandia.cognition.algorithm.ParallelUtil;
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
+import gov.sandia.cognition.math.UnivariateStatisticsUtil;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
@@ -163,12 +164,7 @@ public class ParallelHiddenMarkovModel<ObservationType>
             throw new RuntimeException(e);
         }
 
-        double logSum = 0.0;
-        for( int i = 0; i < results.size(); i++ )
-        {
-            logSum += results.get(i);
-        }
-        return logSum;
+        return UnivariateStatisticsUtil.computeSum(results);
     }
 
 

@@ -18,6 +18,7 @@ import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.learning.algorithm.BatchLearner;
 import gov.sandia.cognition.learning.algorithm.SupervisedBatchLearner;
+import gov.sandia.cognition.learning.data.DatasetUtil;
 import gov.sandia.cognition.learning.data.DefaultWeightedValueDiscriminant;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.math.Ring;
@@ -33,9 +34,8 @@ import gov.sandia.cognition.util.ObjectUtil;
 import gov.sandia.cognition.util.WeightedValue;
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.HashMap;
 import java.util.LinkedHashMap;
-import java.util.LinkedList;
+import java.util.List;
 import java.util.Map;
 import java.util.Random;
 import java.util.Set;
@@ -379,37 +379,23 @@ public class MaximumAPosterioriCategorizer<ObservationType,CategoryType>
         public MaximumAPosterioriCategorizer<ObservationType, CategoryType> learn(
             final Collection<? extends InputOutputPair<? extends ObservationType, CategoryType>> data)
         {
-            DataDistribution.PMF<CategoryType> categoryPrior =
-                new DefaultDataDistribution.PMF<CategoryType>();
-            Map<CategoryType,LinkedList<ObservationType>> categoryData =
-                new HashMap<CategoryType, LinkedList<ObservationType>>();
-            for( InputOutputPair<? extends ObservationType,CategoryType> pair : data )
-            {
-                categoryPrior.increment( pair.getOutput() );
-                LinkedList<ObservationType> categoryValues = categoryData.get( pair.getOutput() );
-                if( categoryValues == null )
-                {
-                    categoryValues = new LinkedList<ObservationType>();
-                    categoryData.put( pair.getOutput(), categoryValues );
-                }
-                categoryValues.add( pair.getInput() );
-            }
-
+            final Map<CategoryType, List<ObservationType>> categoryData =
+                DatasetUtil.splitOnOutput(data);
 
             MaximumAPosterioriCategorizer<ObservationType,CategoryType> categorizer =
                 new MaximumAPosterioriCategorizer<ObservationType, CategoryType>();
 
-            for( CategoryType category : categoryPrior.getDomain() )
+            for( Map.Entry<CategoryType, List<ObservationType>> entry
+                : categoryData.entrySet() )
             {
-                LinkedList<ObservationType> categoryValues =
-                    categoryData.get(category);
+                final List<ObservationType> categoryValues = entry.getValue();
                 ComputableDistribution<ObservationType> distribution =
                     this.conditionalLearner.learn(categoryValues);
                 ProbabilityFunction<ObservationType> conditional =
                     distribution.getProbabilityFunction();
 
                 categorizer.addCategory(
-                    category, categoryPrior.get(category), conditional );
+                    entry.getKey(), categoryValues.size(), conditional );
             }
 
             return categorizer;

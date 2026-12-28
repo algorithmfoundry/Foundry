@@ -18,7 +18,6 @@ import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.learning.algorithm.SupervisedBatchLearner;
 import gov.sandia.cognition.learning.data.DatasetUtil;
-import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.function.scalar.LinearDiscriminant;
 import gov.sandia.cognition.math.MultivariateStatisticsUtil;
@@ -177,13 +176,7 @@ public class FisherLinearDiscriminantBinaryCategorizer
             LinearDiscriminant discriminant =
                 new LinearDiscriminant(weightVector);
             ArrayList<InputOutputPair<Double, Boolean>> doubleData =
-                new ArrayList<InputOutputPair<Double, Boolean>>(data.size());
-            for (InputOutputPair<? extends Vector, Boolean> sample : data)
-            {
-                Double value = discriminant.evaluate(sample.getInput());
-                doubleData.add(new DefaultInputOutputPair<Double, Boolean>(
-                    value, sample.getOutput()));
-            }
+                DatasetUtil.transformInputs(data, discriminant);
 
 
             ReceiverOperatingCharacteristic roc =

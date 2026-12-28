@@ -17,6 +17,7 @@ import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationReferences;
 import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.learning.algorithm.SupervisedBatchLearner;
+import gov.sandia.cognition.learning.data.DatasetUtil;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.data.ValueDiscriminantPair;
 import gov.sandia.cognition.learning.function.categorization.DiscriminantCategorizer;
@@ -25,7 +26,6 @@ import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -114,15 +114,7 @@ public abstract class AbstractDeltaCategorizer<CategoryType>
     @Override
     public Set<? extends CategoryType> getCategories()
     {
-        Set<CategoryType> cats = new HashSet<CategoryType>();
-        
-        for (InputOutputPair<? extends Vector, CategoryType> pair :
-            learner.trainingSet) 
-        {
-            cats.add(pair.getOutput());
-        }
-        
-        return cats;
+        return DatasetUtil.findUniqueOutputs(learner.trainingSet);
     }
     
     /**

@@ -76,11 +76,8 @@ public class NormalizedCentroidClusterCreator
             else
             {
                 data.plusEquals(memberVector);
-                if (memberVector.norm2() != 0.0)
-                {
-                    normalizedData.plusEquals(memberVector.scale(1.0
-                        / memberVector.norm2()));
-                }
+                normalizedData.plusEquals(
+                    VectorUtil.divideByNorm2(memberVector));
             }
         }
 
@@ -132,12 +129,8 @@ public class NormalizedCentroidClusterCreator
             Vectorizable normalizedCentroid = cluster.getNormalizedCentroid();
             Vector normalizedData = normalizedCentroid.convertToVector();
             normalizedData.scaleEquals(oldSize);
-            Vector normalizedMember = member.convertToVector().scale(1.0
-                / member.convertToVector().norm2());
-            if (member.convertToVector().norm2() != 0.0)
-            {
-                normalizedData.plusEquals(normalizedMember);
-            }
+            normalizedData.plusEquals(
+                VectorUtil.divideByNorm2(member.convertToVector()));
             normalizedData.scaleEquals(1.0 / newSize);
             normalizedCentroid.convertFromVector(normalizedData);
             cluster.setNormalizedCentroid(normalizedCentroid);
@@ -176,11 +169,8 @@ public class NormalizedCentroidClusterCreator
             Vectorizable normalizedCentroid = cluster.getNormalizedCentroid();
             Vector normalizedData = normalizedCentroid.convertToVector();
             normalizedData.scaleEquals(oldSize);
-            if (member.convertToVector().norm2() != 0.0)
-            {
-                normalizedData.minusEquals(member.convertToVector().scale(1.0
-                    / member.convertToVector().norm2()));
-            }
+            normalizedData.minusEquals(
+                VectorUtil.divideByNorm2(member.convertToVector()));
             normalizedData.scaleEquals(1.0 / newSize);
             normalizedCentroid.convertFromVector(normalizedData);
             cluster.setNormalizedCentroid(normalizedCentroid);

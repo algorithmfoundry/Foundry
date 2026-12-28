@@ -18,6 +18,7 @@ import gov.sandia.cognition.algorithm.ParallelAlgorithm;
 import gov.sandia.cognition.algorithm.ParallelUtil;
 import gov.sandia.cognition.learning.algorithm.clustering.cluster.Cluster;
 import gov.sandia.cognition.learning.algorithm.clustering.divergence.ClusterDivergenceFunction;
+import gov.sandia.cognition.math.UnivariateStatisticsUtil;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.concurrent.Callable;
@@ -70,8 +71,6 @@ public class ParallelClusterDistortionMeasure<DataType,ClusterType extends Clust
     public Double evaluate(
         Collection<? extends ClusterType> target )
     {
-        
-        double sum = 0.0;
         try
         {
             this.tasks = new ArrayList<Callable<Double>>( target.size() );
@@ -81,19 +80,12 @@ public class ParallelClusterDistortionMeasure<DataType,ClusterType extends Clust
             }
             Collection<Double> results =ParallelUtil.executeInParallel(
                 this.tasks, this.getThreadPool() );
-            for( Double result : results )
-            {
-                sum += result;
-            }
-            
+            return UnivariateStatisticsUtil.computeSum(results);
         }
         catch (Exception ex)
         {
             throw new RuntimeException( ex );
         }
-        
-        return sum;
-        
     }
 
     public ThreadPoolExecutor getThreadPool()
