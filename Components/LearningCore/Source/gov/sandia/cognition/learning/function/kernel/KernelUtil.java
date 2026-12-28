@@ -13,7 +13,12 @@
 package gov.sandia.cognition.learning.function.kernel;
 
 import gov.sandia.cognition.learning.function.categorization.DefaultKernelBinaryCategorizer;
+import gov.sandia.cognition.learning.function.categorization.KernelBinaryCategorizer;
+import gov.sandia.cognition.learning.function.categorization.LinearBinaryCategorizer;
+import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.util.DefaultWeightedValue;
+import gov.sandia.cognition.util.WeightedValue;
 
 /**
  * A utility class for dealing with kernels.
@@ -125,5 +130,54 @@ public class KernelUtil
             final double newWeight = scale * oldWeight;
             example.setWeight(newWeight);
         }
+    }
+
+    /**
+     * Creates a linear categorizer that is equivalent to the given kernel
+     * categorizer, which must use a linear kernel. It sums the weighted
+     * examples into one weight vector, so evaluating it takes one dot product
+     * rather than one for each example.
+     *
+     * @param   target
+     *      The kernel binary categorizer to convert. Its kernel must be a
+     *      {@code LinearKernel}. It is not changed.
+     * @return
+     *      A new linear categorizer with the same bias. Its weights are null
+     *      if there are no examples with a nonzero weight.
+     * @since   4.1.0
+     */
+    public static LinearBinaryCategorizer createLinearCategorizer(
+        final KernelBinaryCategorizer<? extends Vectorizable,
+            ? extends WeightedValue<? extends Vectorizable>> target)
+    {
+        if (!(target.getKernel() instanceof LinearKernel))
+        {
+            throw new IllegalArgumentException(
+                "target must use a LinearKernel (was "
+                + target.getKernel() + ").");
+        }
+
+        Vector weights = null;
+        for (WeightedValue<? extends Vectorizable> example
+            : target.getExamples())
+        {
+            final double weight = example.getWeight();
+            if (weight == 0.0)
+            {
+                // The kernel categorizer ignores these too.
+                continue;
+            }
+
+            final Vector value = example.getValue().convertToVector();
+            if (weights == null)
+            {
+                weights = value.scale(weight);
+            }
+            else
+            {
+                weights.scaledPlusEquals(weight, value);
+            }
+        }
+        return new LinearBinaryCategorizer(weights, target.getBias());
     }
 }
