@@ -25,6 +25,10 @@ Changes since last release:
     * An MTJ SparseVector times a sparse matrix now returns a SparseVector.
     * SparseVectorFactoryMTJ.copyArray now stores only nonzero values.
     * Faster MTJ dot products between dense and sparse vectors (#18).
+    * Products of an MTJ diagonal matrix with a sparse or diagonal one are now sparse, and much faster.
+    * Fixed MTJ products with a diagonal matrix giving NaN for elements off the diagonal.
+    * Fixed custom DiagonalMatrix times an MTJ matrix failing. Its getMatrixFactory now returns a sparse factory.
+    * Fixed custom sparse times diagonal products and MTJ sparse increment storing zeros.
     * Fixed MTJ sparse matrix set storing zeros and DiagonalMatrixMTJ set failing for zeros off the diagonal.
     * An MTJ SparseVector plus or minus a dense vector now returns a dense vector.
     * Fixed MTJ SparseVector.set and transformEquals storing zeros.

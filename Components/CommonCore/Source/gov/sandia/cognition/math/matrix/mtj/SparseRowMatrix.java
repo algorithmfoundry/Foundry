@@ -115,6 +115,15 @@ public class SparseRowMatrix
         final AbstractMTJMatrix matrix )
     {
         this.assertMultiplicationDimensions( matrix );
+        if (matrix instanceof DiagonalMatrixMTJ)
+        {
+            // MTJ's general multiply also uses the zeros off the diagonal.
+            final SparseRowMatrix scaled = (SparseRowMatrix) this.clone();
+            scaled.scaleColumnsEquals(
+                ((DiagonalMatrixMTJ) matrix).getDiagonal() );
+            return scaled;
+        }
+
         final SparseRowMatrix result = new SparseRowMatrix(
             this.getNumRows(), matrix.getNumColumns() );
         if (matrix instanceof AbstractSparseMatrix)

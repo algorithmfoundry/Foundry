@@ -12,11 +12,15 @@ import gov.sandia.cognition.collection.ArrayUtil;
 import gov.sandia.cognition.collection.CollectionUtil;
 import static gov.sandia.cognition.math.matrix.MatrixInteroperabilityTest.assertEquals;
 import gov.sandia.cognition.math.matrix.mtj.DenseMatrixFactoryMTJ;
+import gov.sandia.cognition.math.matrix.mtj.DenseVectorFactoryMTJ;
 import gov.sandia.cognition.math.matrix.mtj.DiagonalMatrixFactoryMTJ;
 import gov.sandia.cognition.math.matrix.mtj.SparseMatrixFactoryMTJ;
+import gov.sandia.cognition.math.matrix.mtj.SparseVectorFactoryMTJ;
 import gov.sandia.cognition.math.matrix.custom.CustomDenseMatrixFactory;
+import gov.sandia.cognition.math.matrix.custom.CustomDenseVectorFactory;
 import gov.sandia.cognition.math.matrix.custom.CustomDiagonalMatrixFactory;
 import gov.sandia.cognition.math.matrix.custom.CustomSparseMatrixFactory;
+import gov.sandia.cognition.math.matrix.custom.CustomSparseVectorFactory;
 import gov.sandia.cognition.math.matrix.custom.ParallelSparseMatrix;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -37,6 +41,13 @@ import org.junit.Test;
  */
 public class MatrixInteroperabilityTest
 {
+    /** The diagonals to test products with. */
+    private static final double[][] DIAGONALS =
+    {
+        {2.0, 4.0, 0.5}, {2.0, 0.0, 0.5}, {Double.NaN, 1.0, 0.0},
+        {0.0, 0.0, 0.0}
+    };
+
     protected List<List<List<Matrix>>> groups;
     protected List<MatrixFactory<?>> factories;
     protected Random random = new Random(22233);
@@ -694,4 +705,416 @@ public class MatrixInteroperabilityTest
     {
         TestCase.assertEquals(0.0, expected.minus(actual).normFrobenius(), epsilon);
     }
+
+    /**
+     * Tests that adding zero to an element that is not stored does not store
+     * it in a sparse matrix, and that a stored element can cancel to zero.
+     */
+    @Test
+    public void testIncrementZeroNotStored()
+    {
+        final Double[][] values = {{null, 2.0}, {null, null}};
+        for (final Matrix matrix : createMatrices(values))
+        {
+            matrix.increment(0, 0, 0.0);
+            matrix.decrement(1, 1, 0.0);
+            TestCase.assertEquals(
+                matrix.isSparse() ? 1 : 4, matrix.getEntryCount());
+            matrix.increment(1, 0, 3.0);
+            matrix.increment(0, 1, -2.0);
+            TestCase.assertEquals(3.0, matrix.get(1, 0));
+            TestCase.assertEquals(0.0, matrix.get(0, 1));
+        }
+    }
+
+    /**
+     * Tests products of every type of matrix with a diagonal matrix from the
+     * same package, in both orders, against {@link #multiplyStored}.
+     */
+    @Test
+    public void testTimesDiagonal()
+    {
+        // The null entries are ones that a sparse matrix doesn't store. It
+        // does store the zero.
+        final Double[][] square =
+        {
+            {1.0, 3.0, null},
+            {null, 10.0, 5.0},
+            {0.0, null, Double.NaN}
+        };
+        final Double[][] wide =
+        {
+            {null, 3.0, null, 2.0},
+            {null, null, null, null},
+            {4.0, null, -5.0, 0.0}
+        };
+
+        for (final double[] diagonal : DIAGONALS)
+        {
+            final Double[][] diagonalValues = toDiagonalValues(diagonal);
+            for (final Matrix d : createDiagonals(diagonal))
+            {
+                final Matrix originalD = d.clone();
+                for (final Double[][] values : Arrays.asList(square, wide))
+                {
+                    for (final Matrix matrix : createMatrices(values))
+                    {
+                        if (!isSamePackage(d, matrix))
+                        {
+                            continue;
+                        }
+                        final Matrix original = matrix.clone();
+                        checkProduct(multiplyStored(diagonalValues,
+                            matrix.isSparse() ? values : fillWithZeros(values)),
+                            d, matrix);
+                        assertTrue(original.equals(matrix, 0.0));
+                    }
+
+                    final Double[][] transposed = transpose(values);
+                    for (final Matrix matrix : createMatrices(transposed))
+                    {
+                        if (!isSamePackage(d, matrix))
+                        {
+                            continue;
+                        }
+                        final Matrix original = matrix.clone();
+                        checkProduct(multiplyStored(matrix.isSparse()
+                            ? transposed : fillWithZeros(transposed),
+                            diagonalValues), matrix, d);
+                        assertTrue(original.equals(matrix, 0.0));
+                    }
+                }
+
+                for (final Matrix other : createDiagonals(4.0, 0.0, -1.0))
+                {
+                    if (isSamePackage(d, other))
+                    {
+                        checkProduct(multiplyStored(diagonalValues,
+                            toDiagonalValues(4.0, 0.0, -1.0)), d, other);
+                    }
+                }
+                assertTrue(originalD.equals(d, 0.0));
+
+                try
+                {
+                    d.times(SparseMatrixFactoryMTJ.INSTANCE.createMatrix(4, 3));
+                    TestCase.fail("Should have thrown an exception.");
+                }
+                catch (final DimensionalityMismatchException e)
+                {
+                    // Good.
+                }
+            }
+        }
+    }
+
+    /**
+     * Tests that diagonal matrices can be multiplied by any other matrix or
+     * vector, in both orders, also from another package. The packages aren't
+     * meant to be mixed, so this only checks the values.
+     */
+    @Test
+    public void testTimesDiagonalMixed()
+    {
+        final Double[][] values =
+        {
+            {1.0, 3.0, null}, {null, 10.0, 5.0}, {-4.0, null, 2.0}
+        };
+        final double[] diagonal = {2.0, 0.0, 0.5};
+        final Matrix expectedDiagonal =
+            MatrixFactory.getDenseDefault().createDiagonal(
+                VectorFactory.getDenseDefault().copyArray(diagonal));
+        for (final Matrix d : createDiagonals(diagonal))
+        {
+            final List<Matrix> matrices = createMatrices(values);
+            matrices.addAll(createDiagonals(4.0, 0.0, -1.0));
+            for (final Matrix matrix : matrices)
+            {
+                final Matrix dense =
+                    MatrixFactory.getDenseDefault().copyMatrix(matrix);
+                assertTrue(expectedDiagonal.times(dense).equals(
+                    d.times(matrix), this.epsilon));
+                assertTrue(dense.times(expectedDiagonal).equals(
+                    matrix.times(d), this.epsilon));
+            }
+            for (final VectorFactory<?> factory
+                : VectorInteroperabilityTest.getFactories())
+            {
+                final Vector vector = factory.copyValues(0.0, 3.0, -2.0);
+                final Vector product = factory.copyValues(0.0, 0.0, -1.0);
+                assertTrue(product.equals(d.times(vector), this.epsilon));
+                assertTrue(product.equals(vector.times(d), this.epsilon));
+            }
+        }
+    }
+
+    /**
+     * Tests products of every type of vector with a diagonal matrix from the
+     * same package, in both orders, against {@link #multiplyStored}.
+     */
+    @Test
+    public void testTimesDiagonalAndVector()
+    {
+        final Double[][] row = {{null, 3.0, Double.NaN}};
+        final List<VectorFactory<?>> vectorFactories = Arrays.asList(
+            new DenseVectorFactoryMTJ(), new SparseVectorFactoryMTJ(),
+            new CustomDenseVectorFactory(), new CustomSparseVectorFactory());
+        for (final double[] diagonal : DIAGONALS)
+        {
+            final Double[][] diagonalValues = toDiagonalValues(diagonal);
+            for (final Matrix d : createDiagonals(diagonal))
+            {
+                for (final VectorFactory<?> factory : vectorFactories)
+                {
+                    final Vector vector = factory.createVector(3);
+                    vector.set(1, row[0][1]);
+                    vector.set(2, row[0][2]);
+                    final Vector original = vector.clone();
+                    if (!isSamePackage(d, vector))
+                    {
+                        continue;
+                    }
+
+                    // A diagonal matrix gives the same product either way.
+                    final double[] expected = multiplyStored(
+                        vector.isSparse() ? row : fillWithZeros(row),
+                        diagonalValues)[0];
+                    for (final Vector product : Arrays.asList(
+                        d.times(vector), vector.times(d)))
+                    {
+                        final String message = vector.getClass() + " and "
+                            + d.getClass() + " gave " + product.getClass();
+                        TestCase.assertEquals(message, vector.isSparse(),
+                            product.isSparse());
+                        assertTrue(message, VectorFactory.getDenseDefault()
+                            .copyArray(expected).equals(product, 0.0));
+                        if (product.isSparse())
+                        {
+                            TestCase.assertEquals(message,
+                                ArrayUtil.countNonZeros(expected),
+                                product.getEntryCount());
+                        }
+                        product.set(1, 100.0);
+                    }
+                    assertTrue(original.equals(vector, 0.0));
+                }
+            }
+        }
+    }
+
+    /**
+     * Determines whether two objects come from the same matrix package.
+     *
+     * @param   first
+     *      The first object.
+     * @param   second
+     *      The second object.
+     * @return
+     *      True if their classes are in the same package.
+     */
+    private static boolean isSamePackage(
+        final Object first,
+        final Object second)
+    {
+        return first.getClass().getPackage().equals(
+            second.getClass().getPackage());
+    }
+
+    /**
+     * Checks a product with a diagonal matrix. It should be sparse when both
+     * matrices are, and then store only the nonzero values. This changes the
+     * product, to help show whether it shares data with the other matrices.
+     *
+     * @param   expected
+     *      The expected values.
+     * @param   left
+     *      The matrix on the left.
+     * @param   right
+     *      The matrix on the right.
+     */
+    private static void checkProduct(
+        final double[][] expected,
+        final Matrix left,
+        final Matrix right)
+    {
+        final Matrix product = left.times(right);
+        final String message = left.getClass() + " times " + right.getClass()
+            + " gave " + product.getClass() + " " + product;
+        assertTrue(message, MatrixFactory.getDenseDefault().copyArray(expected)
+            .equals(product, 0.0));
+        if (left.isSparse() && right.isSparse())
+        {
+            assertTrue(message, product.isSparse());
+        }
+
+        // Diagonal matrices store their whole diagonal.
+        final boolean isDiagonal = product instanceof DiagonalMatrix
+            || product instanceof
+                gov.sandia.cognition.math.matrix.custom.DiagonalMatrix;
+        if (product.isSparse() && !isDiagonal)
+        {
+            int nonZeros = 0;
+            for (final double[] row : expected)
+            {
+                nonZeros += ArrayUtil.countNonZeros(row);
+            }
+            TestCase.assertEquals(message, nonZeros, product.getEntryCount());
+        }
+        product.set(0, 0, 100.0);
+    }
+
+    /**
+     * Multiplies two matrices straight from the definition, using only the
+     * entries that both store.
+     *
+     * @param   left
+     *      The values on the left, with null for entries that aren't stored.
+     * @param   right
+     *      The values on the right, with null for entries that aren't stored.
+     * @return
+     *      The product.
+     */
+    private static double[][] multiplyStored(
+        final Double[][] left,
+        final Double[][] right)
+    {
+        final double[][] result = new double[left.length][right[0].length];
+        for (int i = 0; i < left.length; i++)
+        {
+            for (int j = 0; j < right[0].length; j++)
+            {
+                for (int k = 0; k < right.length; k++)
+                {
+                    if (left[i][k] != null && right[k][j] != null)
+                    {
+                        result[i][j] += left[i][k] * right[k][j];
+                    }
+                }
+            }
+        }
+        return result;
+    }
+
+    /**
+     * Creates a matrix of each general type with the given values.
+     *
+     * @param   values
+     *      The values, with null for entries that a sparse matrix should not
+     *      store.
+     * @return
+     *      The new matrices.
+     */
+    private static List<Matrix> createMatrices(
+        final Double[][] values)
+    {
+        final List<Matrix> result = new ArrayList<>();
+        for (final MatrixFactory<?> factory : getFactories())
+        {
+            result.add(factory.createMatrix(values.length, values[0].length));
+        }
+        result.add(SparseMatrixFactoryMTJ.INSTANCE.createWrapper(
+            new no.uib.cipr.matrix.sparse.FlexCompColMatrix(
+                values.length, values[0].length)));
+
+        for (final Matrix matrix : result)
+        {
+            for (int i = 0; i < values.length; i++)
+            {
+                for (int j = 0; j < values[i].length; j++)
+                {
+                    if (values[i][j] != null)
+                    {
+                        // Setting an entry and then clearing it stores a zero.
+                        matrix.set(i, j, 1.0);
+                        matrix.set(i, j, values[i][j]);
+                    }
+                }
+            }
+        }
+        return result;
+    }
+
+    /**
+     * Creates each type of diagonal matrix.
+     *
+     * @param   diagonal
+     *      The values on the diagonal.
+     * @return
+     *      The new matrices.
+     */
+    private static List<Matrix> createDiagonals(
+        final double... diagonal)
+    {
+        final Vector vector = VectorFactory.getDenseDefault().copyArray(
+            diagonal);
+        return Arrays.<Matrix>asList(
+            new DiagonalMatrixFactoryMTJ().createDiagonal(vector),
+            new CustomDiagonalMatrixFactory().createDiagonal(vector));
+    }
+
+    /**
+     * Creates the values of a diagonal matrix, which stores its whole diagonal
+     * and nothing else.
+     *
+     * @param   diagonal
+     *      The values on the diagonal.
+     * @return
+     *      The values, with null for entries that aren't stored.
+     */
+    private static Double[][] toDiagonalValues(
+        final double... diagonal)
+    {
+        final Double[][] result = new Double[diagonal.length][diagonal.length];
+        for (int i = 0; i < diagonal.length; i++)
+        {
+            result[i][i] = diagonal[i];
+        }
+        return result;
+    }
+
+    /**
+     * Copies values with zeros in place of nulls, as a dense matrix stores
+     * them.
+     *
+     * @param   values
+     *      The values, with null for entries that aren't stored.
+     * @return
+     *      The new values.
+     */
+    private static Double[][] fillWithZeros(
+        final Double[][] values)
+    {
+        final Double[][] result = new Double[values.length][values[0].length];
+        for (int i = 0; i < values.length; i++)
+        {
+            for (int j = 0; j < values[i].length; j++)
+            {
+                result[i][j] = values[i][j] == null ? 0.0 : values[i][j];
+            }
+        }
+        return result;
+    }
+
+    /**
+     * Transposes values.
+     *
+     * @param   values
+     *      The values.
+     * @return
+     *      The new values.
+     */
+    private static Double[][] transpose(
+        final Double[][] values)
+    {
+        final Double[][] result = new Double[values[0].length][values.length];
+        for (int i = 0; i < values.length; i++)
+        {
+            for (int j = 0; j < values[i].length; j++)
+            {
+                result[j][i] = values[i][j];
+            }
+        }
+        return result;
+    }
+
 }

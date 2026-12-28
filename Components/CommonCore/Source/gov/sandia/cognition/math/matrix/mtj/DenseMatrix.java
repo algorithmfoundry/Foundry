@@ -174,6 +174,27 @@ public class DenseMatrix
                 }
             }
         }
+        else if (matrix instanceof DiagonalMatrixMTJ)
+        {
+            // MTJ's general multiply also uses the zeros off the diagonal.
+            // Instead, scale each column. Dense matrices store their columns
+            // one after another.
+            this.assertMultiplicationDimensions( matrix );
+            final double[] diagonal =
+                ((DiagonalMatrixMTJ) matrix).getDiagonal();
+            final double[] data = this.getInternalMatrix().getData();
+            final double[] resultData = result.getInternalMatrix().getData();
+            int index = 0;
+            for (int j = 0; j < returnColumns; j++)
+            {
+                final double scale = diagonal[j];
+                for (int i = 0; i < returnRows; i++)
+                {
+                    resultData[index] = data[index] * scale;
+                    index++;
+                }
+            }
+        }
         else
         {
             this.timesInto( matrix, result );

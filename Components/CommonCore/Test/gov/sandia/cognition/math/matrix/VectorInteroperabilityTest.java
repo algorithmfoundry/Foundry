@@ -414,8 +414,8 @@ public class VectorInteroperabilityTest
     }
 
     /**
-     * Tests that setting elements that are not stored to zero does not store
-     * them in a sparse vector.
+     * Tests that setting elements that are not stored to zero, or adding zero
+     * to them, does not store them in a sparse vector.
      */
     @Test
     public void testSetZeroNotStored()
@@ -425,6 +425,9 @@ public class VectorInteroperabilityTest
             final Vector vector = factory.copyValues(0.0, 2.0, 0.0, 0.0);
             final int entryCount = vector.isSparse() ? 1 : 4;
             vector.set(0, 0.0);
+            org.junit.Assert.assertEquals(
+                entryCount, vector.getEntryCount());
+            vector.increment(0, 0.0);
             org.junit.Assert.assertEquals(
                 entryCount, vector.getEntryCount());
 

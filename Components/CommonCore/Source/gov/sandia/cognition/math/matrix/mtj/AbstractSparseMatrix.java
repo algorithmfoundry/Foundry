@@ -285,6 +285,47 @@ public abstract class AbstractSparseMatrix
     }
 
     /**
+     * Multiplies each row of this matrix by its own scale, visiting only the
+     * stored entries, and then removes any stored zeros. This is what
+     * multiplying by a diagonal matrix on the left does.
+     *
+     * @param   scales
+     *      The scale for each row. Its length must be the number of rows.
+     * @since   4.1.0
+     */
+    protected void scaleRowsEquals(
+        final double[] scales)
+    {
+        for (final no.uib.cipr.matrix.MatrixEntry entry
+            : this.getInternalMatrix())
+        {
+            entry.set(entry.get() * scales[entry.row()]);
+        }
+        this.compact();
+    }
+
+    /**
+     * Multiplies each column of this matrix by its own scale, visiting only
+     * the stored entries, and then removes any stored zeros. This is what
+     * multiplying by a diagonal matrix on the right does.
+     *
+     * @param   scales
+     *      The scale for each column. Its length must be the number of
+     *      columns.
+     * @since   4.1.0
+     */
+    protected void scaleColumnsEquals(
+        final double[] scales)
+    {
+        for (final no.uib.cipr.matrix.MatrixEntry entry
+            : this.getInternalMatrix())
+        {
+            entry.set(entry.get() * scales[entry.column()]);
+        }
+        this.compact();
+    }
+
+    /**
      * Copies every stored entry of one MTJ matrix into another, including
      * stored zeros, which MTJ's own copying leaves out.
      *
@@ -335,6 +376,19 @@ public abstract class AbstractSparseMatrix
         if (value != 0.0 || this.getElement( rowIndex, columnIndex ) != 0.0)
         {
             super.setElement( rowIndex, columnIndex, value );
+        }
+    }
+
+    @Override
+    public void increment(
+        final int row,
+        final int column,
+        final double value )
+    {
+        // Do not store a zero for an element that is not already stored.
+        if (value != 0.0 || this.getElement( row, column ) != 0.0)
+        {
+            super.increment( row, column, value );
         }
     }
 
