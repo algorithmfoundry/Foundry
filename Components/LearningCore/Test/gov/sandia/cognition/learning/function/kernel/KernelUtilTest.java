@@ -118,17 +118,27 @@ public class KernelUtilTest
 
         DefaultKernelBinaryCategorizer<Vectorizable> f =
             new DefaultKernelBinaryCategorizer<Vectorizable>(new LinearKernel());
-        f.setBias(this.random.nextGaussian());
+        final double bias = this.random.nextGaussian();
+        f.setBias(bias);
 
         int count = this.random.nextInt(5) + 1;
         for (int i = 0; i < count; i++)
         {
             Vector x = vf.createUniformRandom(d, -10, +10, random);
             double a = random.nextGaussian();
+            w.plusEquals(x.scale(a));
+            f.add(x, a);
         }
 
         double scale = random.nextGaussian();
+        KernelUtil.scaleEquals(f, scale);
+        w.scaleEquals(scale);
 
+        // The weights are scaled, but not the bias.
+        assertEquals(bias, f.getBias(), 0.0);
+        final Vector input = vf.createUniformRandom(d, -10, +10, random);
+        assertEquals(w.dotProduct(input) + bias, f.evaluateAsDouble(input),
+            1e-10);
         assertEquals(w.norm2Squared(), KernelUtil.norm2Squared(f), 1e-10);
     }
 
