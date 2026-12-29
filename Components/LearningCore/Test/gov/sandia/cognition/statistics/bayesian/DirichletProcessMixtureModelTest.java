@@ -23,6 +23,7 @@ import gov.sandia.cognition.statistics.bayesian.conjugate.MultivariateGaussianMe
 import gov.sandia.cognition.statistics.distribution.MultivariateGaussian;
 import gov.sandia.cognition.statistics.distribution.ScalarDataDistribution;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Iterator;
 import junit.framework.TestCase;
 import java.util.Random;
@@ -317,5 +318,48 @@ public class DirichletProcessMixtureModelTest
             assertThrows(IllegalArgumentException.class, () ->
                 sample.setAlpha(bad));
         }
+    }
+
+    /**
+     * Tests assignObservationToCluster with the smallest random number, which
+     * must not pick a cluster with a weight of zero, and with an observation
+     * that every cluster gives a likelihood of zero.
+     */
+    public void testAssignObservationToClusterZeroWeight()
+    {
+        final Vector center = VectorFactory.getDefault().createVector(DIM);
+        final MultivariateGaussian.PDF pdf = new MultivariateGaussian.PDF(
+            center, MatrixFactory.getDefault().createIdentity(DIM, DIM));
+
+        // A cluster with one member has a weight of zero.
+        final ArrayList<DirichletProcessMixtureModel.DPMMCluster<Vector>>
+            clusters = new ArrayList<>();
+        clusters.add(new DirichletProcessMixtureModel.DPMMCluster<Vector>(
+            Collections.singletonList(center), pdf));
+
+        final DirichletProcessMixtureModel<Vector> instance =
+            this.createInstance();
+        instance.conditionalPriorPredictive = pdf;
+        instance.currentParameter =
+            new DirichletProcessMixtureModel.Sample<>(1.0, clusters);
+        instance.setRandom(new Random(1)
+        {
+            @Override
+            public double nextDouble()
+            {
+                return 0.0;
+            }
+        });
+
+        // Index 1 is for a new cluster.
+        assertEquals(1, instance.assignObservationToCluster(center,
+            new double[2],
+            new DirichletProcessMixtureModel.DPMMLogConditional()));
+
+        // Every weight is zero, so the first cluster is used.
+        assertEquals(0, instance.assignObservationToCluster(
+            center.plus(VectorFactory.getDefault().createVector(DIM, 1e10)),
+            new double[2],
+            new DirichletProcessMixtureModel.DPMMLogConditional()));
     }
 }

@@ -48,21 +48,7 @@ public class DiscreteSamplingUtil
         final Random random,
         final double[] probabilities)
     {
-        // Randomly pick a number between 0.0 and 1.0.
-        double value = random.nextDouble();
-
-        final int lastIndex = probabilities.length - 1;
-        for (int i = 0; i < lastIndex; i++)
-        {
-            value -= probabilities[i];
-            if (value <= 0.0)
-            {
-                // This index was selected.
-                return i;
-            }
-        }
-
-        return lastIndex;
+        return sampleIndexFromProportions(random, probabilities, 1.0);
     }
 
     /**
@@ -79,21 +65,7 @@ public class DiscreteSamplingUtil
         final Random random,
         final Vector probabilities)
     {
-        // Randomly pick a number between 0.0 and 1.0.
-        double value = random.nextDouble();
-
-        final int lastIndex = probabilities.getDimensionality() - 1;
-        for (int i = 0; i < lastIndex; i++)
-        {
-            value -= probabilities.getElement(i);
-            if (value <= 0.0)
-            {
-                // This index was selected.
-                return i;
-            }
-        }
-
-        return lastIndex;
+        return sampleIndexFromProbabilities(random, probabilities.toArray());
     }
 
     /**
@@ -191,17 +163,25 @@ public class DiscreteSamplingUtil
 
         // Generate a random number between 0.0 and the proportion sum.
         double value = random.nextDouble() * proportionSum;
-        final int lastIndex = proportions.length - 1;
-        for (int i = 0; i < lastIndex; i++)
+        for (int i = 0; i < proportions.length; i++)
         {
             value -= proportions[i];
-            if (value <= 0.0)
+            if (value < 0.0)
             {
+                // This can't be an index with a proportion of zero, since it
+                // doesn't change the value.
                 return i;
             }
         }
 
-        return lastIndex;
+        // Rounding can leave the value at or above zero after the last index.
+        // Return the last index that has a positive proportion.
+        int result = proportions.length - 1;
+        while (result > 0 && proportions[result] <= 0.0)
+        {
+            result--;
+        }
+        return result;
     }
 
     /**

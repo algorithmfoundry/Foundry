@@ -134,6 +134,7 @@ Changes since last release:
     * DiscreteSamplingUtil now throws IllegalArgumentException for empty proportions or ones without a positive sum.
     * Fixed ProbabilityMassFunctionUtil.sampleSingle ignoring all but the first weight (#87).
     * Fixed data distributions sampling keys with a value of zero, or null because of rounding.
+    * Fixed rare sampling of indices, values and hidden Markov model states with zero probability, and failures because of rounding.
     * DefaultDataDistribution.asMap and keySet are now read-only, and asMap returns copies of the values.
     * Setting the value of a DefaultDataDistribution entry now updates the total.
     * Added DefaultDataDistribution.remove.
@@ -171,6 +172,7 @@ Changes since last release:
     * DenseMemoryGraph and WeightedDenseMemoryGraph now sort edges in a repeatable order.
     * Argument checks in Louvain and CommunityComparisons now name the argument.
     * Fixed Louvain exceptions for levels past the end and for nodes that are not in the graph.
+    * GraphWalker.probablisticSelect no longer selects weights of zero and refuses weights without a positive sum.
   * Framework:
     * Fixed ModelFileHandler throwing ClassCastException for files without a model factory.
     * Fixed files being left open after reading CSV models.

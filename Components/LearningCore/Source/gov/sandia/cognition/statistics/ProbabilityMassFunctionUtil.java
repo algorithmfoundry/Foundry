@@ -19,10 +19,8 @@ import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.collection.CollectionUtil;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
-import gov.sandia.cognition.math.MathUtil;
 import gov.sandia.cognition.math.ProbabilityUtil;
 import gov.sandia.cognition.math.UnivariateStatisticsUtil;
-import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
@@ -122,15 +120,25 @@ public class ProbabilityMassFunctionUtil
         final Random random )
     {
         double p = random.nextDouble();
+        DataType last = null;
         for( DataType x : pmf.getDomain() )
         {
-            p -= pmf.evaluate(x);
-            if( p <= 0.0 )
+            final double probability = pmf.evaluate(x);
+            if( probability > 0.0 )
             {
-                return x;
+                last = x;
+                p -= probability;
+                if( p < 0.0 )
+                {
+                    return x;
+                }
             }
+            // else - A value with a probability of zero is never sampled.
         }
-        return null;
+
+        // Rounding can leave p at or above zero after the last value. Return
+        // the last one with a positive probability, or null if there is none.
+        return last;
     }
 
     /**
@@ -293,31 +301,9 @@ public class ProbabilityMassFunctionUtil
         final Collection<? extends DataType> domain,
         final Random random )
     {
-
-        final double sum = MathUtil.sum(weights);
-        ArgumentChecker.assertIsPositive( "weights", sum );
-
-        double s = sum * random.nextDouble();
-        int n = 0;
-        DataType last = null;
-        for( DataType value : domain )
-        {
-            final double weight = weights[n];
-            n++;
-            s -= weight;
-            if( s <= 0.0 )
-            {
-                return value;
-            }
-            else if( weight > 0.0 )
-            {
-                last = value;
-            }
-        }
-
-        // Rounding can leave s a tiny bit above zero after the last weight.
-        // Return the last value with a positive weight, rather than null.
-        return last;
+        final int index =
+            DiscreteSamplingUtil.sampleIndexFromProportions( random, weights );
+        return CollectionUtil.getElement( domain, index );
     }
 
     /**

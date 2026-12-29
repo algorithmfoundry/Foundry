@@ -29,6 +29,7 @@ import gov.sandia.cognition.util.WeightedValue;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.Random;
 import static org.junit.Assert.assertThrows;
 
 /**
@@ -551,5 +552,76 @@ public class HiddenMarkovModelTest
                 hmm.sample(RANDOM, 3), Arrays.asList(0, 0)));
         assertEquals("observations and states must have the same size"
             + " (3 != 2).", error.getMessage());
+    }
+
+    /**
+     * Tests that sampling works for the smallest and largest random numbers,
+     * and never picks a state with a probability of zero.
+     */
+    public void testSampleExtremeRandom()
+    {
+        // The first state is impossible.
+        final HiddenMarkovModel<String> zeroFirst = createStringModel(
+            VectorFactory.getDefault().copyValues(0.0, 1.0),
+            MatrixFactory.getDefault().copyArray(
+                new double[][] {{0.0, 0.0}, {1.0, 1.0}}));
+        assertEquals(Arrays.asList("1", "1", "1"),
+            zeroFirst.sample(createConstantRandom(0.0), 3));
+
+        // Subtracting the probabilities of nine equally likely states from the
+        // largest random number leaves a tiny bit more than zero because of
+        // rounding.
+        final int k = 9;
+        final HiddenMarkovModel<String> uniform = createStringModel(
+            VectorFactory.getDefault().createVector(k, 1.0 / k),
+            MatrixFactory.getDefault().createMatrix(k, k, 1.0 / k));
+        assertEquals(Arrays.asList("8", "8", "8"),
+            uniform.sample(createConstantRandom(Math.nextDown(1.0)), 3));
+    }
+
+    /**
+     * Creates a model where each state only emits its own index.
+     *
+     * @param   initialProbability
+     *      The initial probability of each state.
+     * @param   transitionProbability
+     *      The transition probabilities.
+     * @return
+     *      The model.
+     */
+    private static HiddenMarkovModel<String> createStringModel(
+        final Vector initialProbability,
+        final Matrix transitionProbability)
+    {
+        final ArrayList<DefaultDataDistribution<String>> emissions =
+            new ArrayList<>();
+        for (int i = 0; i < initialProbability.getDimensionality(); i++)
+        {
+            emissions.add(new DefaultDataDistribution<>(
+                Arrays.asList(String.valueOf(i))));
+        }
+        return new HiddenMarkovModel<>(
+            initialProbability, transitionProbability, emissions);
+    }
+
+    /**
+     * Creates a random number generator that always gives the same value.
+     *
+     * @param   value
+     *      The value for nextDouble to give.
+     * @return
+     *      The random number generator.
+     */
+    private static Random createConstantRandom(
+        final double value)
+    {
+        return new Random(1)
+        {
+            @Override
+            public double nextDouble()
+            {
+                return value;
+            }
+        };
     }
 }
