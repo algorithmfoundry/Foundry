@@ -75,20 +75,9 @@ public class DefaultCogxelTest
         assertEquals(2.0, cogxelB.getActivation());
         
         // Test creating a cogxel with a bad identifier as the only argument.
-        boolean exceptionThrown = false;
-        try
-        {
-            SemanticIdentifier badID = null;
-            DefaultCogxel bad = new DefaultCogxel(badID);
-        }
-        catch (IllegalArgumentException npe)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        final SemanticIdentifier badID = null;
+        assertThrows(IllegalArgumentException.class,
+            () -> new DefaultCogxel(badID));
         
         // Test creating a cogxel with a bad identifier using two arguments.
         assertThrows(IllegalArgumentException.class,

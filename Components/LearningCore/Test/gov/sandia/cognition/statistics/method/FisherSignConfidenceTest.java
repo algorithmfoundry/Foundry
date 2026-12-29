@@ -147,15 +147,8 @@ public class FisherSignConfidenceTest
 
         instance = new FisherSignConfidence.Statistic(N, N);
 
-        try
-        {
-            instance = new FisherSignConfidence.Statistic(N, N - 1);
-            fail("NumDifferent must be >= numPositiveSign");
-        }
-        catch (Exception e)
-        {
-            System.out.println("Good: " + e);
-        }
+        assertThrows(Exception.class,
+            () -> new FisherSignConfidence.Statistic(N, N - 1));
     }
 
     /**
@@ -192,15 +185,8 @@ public class FisherSignConfidenceTest
 
         instance = new FisherSignConfidence.Statistic(b, b);
 
-        try
-        {
-            instance = new FisherSignConfidence.Statistic(b + 1, b);
-            fail("NumDifferent must be >= numPositiveSign");
-        }
-        catch (Exception e)
-        {
-            System.out.println("Good: " + e);
-        }
+        assertThrows(Exception.class,
+            () -> new FisherSignConfidence.Statistic(b + 1, b));
     }
 
 }

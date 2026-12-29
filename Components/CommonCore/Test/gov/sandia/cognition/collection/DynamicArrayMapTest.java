@@ -59,15 +59,7 @@ public class DynamicArrayMapTest
         assertSame( instance.get(4), copy.get(4) );
         assertSame( instance.get(7), copy.get(7) );
 
-        try
-        {
-            instance = new DynamicArrayMap<Object>(0);
-            fail( "Initial capacity must be > 0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows(Exception.class, () -> new DynamicArrayMap<Object>(0));
 
     }
 

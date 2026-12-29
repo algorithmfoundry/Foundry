@@ -22,6 +22,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes: MedoidClusterCreator
@@ -104,19 +105,8 @@ public class MedoidClusterCreatorTest
         assertEquals(medoid1, result.getCentroid());
         assertEquals(members.size(), result.getMembers().size());
         
-        boolean exceptionThrown = false;
-        try
-        {
-            result = instance.createCluster(null);
-        }
-        catch ( NullPointerException e )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(NullPointerException.class,
+            () -> instance.createCluster(null));
     }
 
     /**

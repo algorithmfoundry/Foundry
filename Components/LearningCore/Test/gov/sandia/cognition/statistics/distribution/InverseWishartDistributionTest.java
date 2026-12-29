@@ -195,27 +195,14 @@ public class InverseWishartDistributionTest
         assertThrows( Exception.class, () -> f.convertFromVector( null ) );
 
         final double r = 1.0;
-        try
-        {
-            Vector z1 = VectorFactory.getDefault().createUniformRandom( N-1, r, r, RANDOM );
-            f.convertFromVector( z1 );
-            fail( "Cannot convert from a N-1 dimension Vector!" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        final Vector tooShort =
+            VectorFactory.getDefault().createUniformRandom( N-1, r, r, RANDOM );
+        assertThrows(Exception.class, () -> f.convertFromVector( tooShort ));
 
-        try
-        {
-            Vector z1 = VectorFactory.getDefault().createUniformRandom( N+1, r, r, RANDOM );
-            f.convertFromVector( z1 );
-            fail( "Cannot convert from a N+1 dimension Vector!" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        final Vector tooLong =
+            VectorFactory.getDefault().createUniformRandom( N+1, r, r, RANDOM );
+        assertThrows(Exception.class,
+            () -> f.convertFromVector( tooLong ));
     }
 
     @Override

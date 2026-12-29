@@ -25,6 +25,7 @@ import java.util.Arrays;
 import java.util.List;
 import junit.framework.TestCase;
 import java.util.Random;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for TimeSeriesPredictionLearnerTest.
@@ -155,15 +156,9 @@ public class TimeSeriesPredictionLearnerTest
             assertSame( data.get(i+predictionHorizon).getOutput(), result.get(i).getOutput() );
         }
 
-        try
-        {
-            result = TimeSeriesPredictionLearner.createPredictionDataset( -1, data );
-            fail( "Prediction horizon must be >= 0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows(Exception.class,
+            () -> TimeSeriesPredictionLearner.createPredictionDataset(
+                -1, data ));
 
 
         result = TimeSeriesPredictionLearner.createPredictionDataset( data.size(), data );

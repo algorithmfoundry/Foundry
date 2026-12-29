@@ -23,6 +23,7 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.LinkedList;
 import java.util.List;
+import static org.junit.Assert.assertThrows;
 
 /**
  *
@@ -478,16 +479,10 @@ public class UnivariateGaussianTest
                 instance.getSumSquaredDifferences(), epsilon);
         }
 
-        try
-        {
-            instance.updateRepeated(1.0, -1);
-            fail("Should have thrown an exception.");
-        }
-        catch (IllegalArgumentException e)
-        {
-            // Expected, and nothing changed.
-            assertEquals(expected.getCount(), instance.getCount());
-        }
+        // A rejected count changes nothing.
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.updateRepeated(1.0, -1));
+        assertEquals(expected.getCount(), instance.getCount());
     }
 
     /**

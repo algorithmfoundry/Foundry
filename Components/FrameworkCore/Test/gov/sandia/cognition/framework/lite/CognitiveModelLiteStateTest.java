@@ -232,19 +232,8 @@ public class CognitiveModelLiteStateTest
         
         assertSame(cogxels, instance.getCogxels());
         
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.setCogxels(null);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally 
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setCogxels(null));
     }
 
     /**

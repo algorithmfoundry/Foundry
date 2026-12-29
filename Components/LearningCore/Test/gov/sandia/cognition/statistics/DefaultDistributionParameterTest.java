@@ -17,6 +17,7 @@ package gov.sandia.cognition.statistics;
 import gov.sandia.cognition.statistics.distribution.UnivariateGaussian;
 import junit.framework.TestCase;
 import java.util.Random;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for DefaultDistributionParameterTest.
@@ -170,16 +171,8 @@ public class DefaultDistributionParameterTest
                 gaussian, "variance" );
         assertSame( gaussian, parameter.getConditionalDistribution() );
 
-        try
-        {
-            parameter.setConditionalDistribution(null);
-            parameter.getValue();
-            fail( "Can't be null" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        parameter.setConditionalDistribution(null);
+        assertThrows(Exception.class, () -> parameter.getValue());
 
         UnivariateGaussian.PDF g2 = new UnivariateGaussian.PDF(
             RANDOM.nextGaussian(), RANDOM.nextDouble() );

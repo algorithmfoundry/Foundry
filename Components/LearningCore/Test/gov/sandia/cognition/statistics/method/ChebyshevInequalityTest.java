@@ -98,15 +98,8 @@ public class ChebyshevInequalityTest extends TestCase
         assertThrows( Exception.class,
             () -> cheby.computeConfidenceInterval( d1, 2.0 ) );
 
-        try
-        {
-            ConfidenceInterval ci2 = cheby.computeConfidenceInterval( d1, 0.0 );
-            fail( "Confidence must be (0,1]" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }        
+        assertThrows(Exception.class,
+            () -> cheby.computeConfidenceInterval( d1, 0.0 ));
         
     }
 

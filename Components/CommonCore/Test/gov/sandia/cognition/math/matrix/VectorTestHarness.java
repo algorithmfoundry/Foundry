@@ -542,27 +542,13 @@ abstract public class VectorTestHarness
         Vector y3 = x.times( A3 );
         assertEquals( y3, A3.transpose().times( x ), EPS );
         
-        try
-        {
-            Matrix A4 = MatrixFactory.getDefault().createUniformRandom( M+1, N, -r, r, RANDOM  );
-            Vector y4 = x.times( A4 );
-            fail( "Should have thrown dimension exception" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        final Matrix A4 =
+            MatrixFactory.getDefault().createUniformRandom( M+1, N, -r, r, RANDOM );
+        assertThrows(Exception.class, () -> x.times( A4 ));
         
-        try
-        {
-            Matrix A4 = MatrixFactory.getDefault().createUniformRandom( M-1, N, -r, r, RANDOM  );
-            Vector y4 = x.times( A4 );
-            fail( "Should have thrown dimension exception" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        final Matrix A5 =
+            MatrixFactory.getDefault().createUniformRandom( M-1, N, -r, r, RANDOM );
+        assertThrows(Exception.class, () -> x.times( A5 ));
         
         
     }

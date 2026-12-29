@@ -21,6 +21,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for class RandomByTwoFoldCreator.
@@ -90,34 +91,12 @@ public class RandomByTwoFoldCreatorTest
 
         data.clear();
 
-        boolean exceptionThrown = false;
-        try
-        {
-            folds = instance.createFolds(data);
-        }
-        catch ( IllegalArgumentException e )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.createFolds(data));
 
         data.add(this.random.nextDouble());
-        exceptionThrown = false;
-        try
-        {
-            folds = instance.createFolds(data);
-        }
-        catch ( IllegalArgumentException e )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.createFolds(data));
     }
 
     /**

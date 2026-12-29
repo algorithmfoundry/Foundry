@@ -18,6 +18,7 @@ import gov.sandia.cognition.learning.test.PropertyChecker;
 import java.util.Arrays;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  *
@@ -63,65 +64,31 @@ public class ConfidenceIntervalTest extends TestCase
         instance = new ConfidenceInterval(centralValue, lowerBound, upperBound, 1.0, numSamples);
         instance = new ConfidenceInterval(centralValue, lowerBound, upperBound, confidence, 1);
 
-        try
-        {
-            instance = new ConfidenceInterval(centralValue, lowerBound, upperBound, confidence + 1.0, numSamples);
-            fail("Should have failed: " + instance);
-        }
-        catch (Exception e)
-        {
-            System.out.println("Good: " + e);
-        }
+        assertThrows(Exception.class,
+            () -> new ConfidenceInterval(
+                centralValue, lowerBound, upperBound, confidence + 1.0,
+                numSamples));
 
-        try
-        {
-            instance = new ConfidenceInterval(centralValue, lowerBound, upperBound, confidence - 1.0, numSamples);
-            fail("Should have failed: " + instance);
-        }
-        catch (Exception e)
-        {
-            System.out.println("Good: " + e);
-        }
+        assertThrows(Exception.class,
+            () -> new ConfidenceInterval(
+                centralValue, lowerBound, upperBound, confidence - 1.0,
+                numSamples));
 
-        try
-        {
-            instance = new ConfidenceInterval(centralValue, upperBound, lowerBound, confidence, numSamples);
-            fail("Should have failed: " + instance);
-        }
-        catch (Exception e)
-        {
-            System.out.println("Good: " + e);
-        }
+        assertThrows(Exception.class,
+            () -> new ConfidenceInterval(
+                centralValue, upperBound, lowerBound, confidence, numSamples));
 
-        try
-        {
-            instance = new ConfidenceInterval(lowerBound, centralValue, upperBound, confidence, numSamples);
-            fail("Should have failed: " + instance);
-        }
-        catch (Exception e)
-        {
-            System.out.println("Good: " + e);
-        }
+        assertThrows(Exception.class,
+            () -> new ConfidenceInterval(
+                lowerBound, centralValue, upperBound, confidence, numSamples));
 
-        try
-        {
-            instance = new ConfidenceInterval(upperBound, lowerBound, centralValue, confidence, numSamples);
-            fail("Should have failed: " + instance);
-        }
-        catch (Exception e)
-        {
-            System.out.println("Good: " + e);
-        }
+        assertThrows(Exception.class,
+            () -> new ConfidenceInterval(
+                upperBound, lowerBound, centralValue, confidence, numSamples));
 
-        try
-        {
-            instance = new ConfidenceInterval(centralValue, lowerBound, upperBound, confidence, 0);
-            fail("Should have failed: " + instance);
-        }
-        catch (Exception e)
-        {
-            System.out.println("Good: " + e);
-        }
+        assertThrows(Exception.class,
+            () -> new ConfidenceInterval(
+                centralValue, lowerBound, upperBound, confidence, 0));
 
     }
 

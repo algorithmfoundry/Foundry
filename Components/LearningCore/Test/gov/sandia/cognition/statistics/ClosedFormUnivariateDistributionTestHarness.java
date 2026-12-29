@@ -142,31 +142,21 @@ public abstract class ClosedFormUnivariateDistributionTestHarness<NumberType ext
         assertThrows( Exception.class,
             () -> instance.convertFromVector( null ) );
 
-        try
-        {
-            Vector z1 = VectorFactory.getDefault().createUniformRandom( N-1, r, r, RANDOM );
-            instance.convertFromVector( z1 );
-            fail( "Cannot convert from a N-1 dimension Vector!" );
-        }
-        catch (IllegalArgumentException e)
-        {
-            assertTrue(e.getMessage().startsWith(
+        final Vector tooShort =
+            VectorFactory.getDefault().createUniformRandom( N-1, r, r, RANDOM );
+        final IllegalArgumentException e = assertThrows(
+            IllegalArgumentException.class,
+            () -> instance.convertFromVector( tooShort ));
+        assertTrue(e.getMessage().startsWith(
                 "parameters must have dimensionality"));
-            System.out.println( "Good: " + e );
-        }
 
-        try
-        {
-            Vector z1 = VectorFactory.getDefault().createUniformRandom( N+1, r, r, RANDOM );
-            instance.convertFromVector( z1 );
-            fail( "Cannot convert from a N+1 dimension Vector!" );
-        }
-        catch (IllegalArgumentException e)
-        {
-            assertTrue(e.getMessage().startsWith(
+        final Vector tooLong =
+            VectorFactory.getDefault().createUniformRandom( N+1, r, r, RANDOM );
+        final IllegalArgumentException e2 = assertThrows(
+            IllegalArgumentException.class,
+            () -> instance.convertFromVector( tooLong ));
+        assertTrue(e2.getMessage().startsWith(
                 "parameters must have dimensionality"));
-            System.out.println( "Good: " + e );
-        }
 
     }
 
@@ -204,31 +194,21 @@ public abstract class ClosedFormUnivariateDistributionTestHarness<NumberType ext
 
         assertThrows( Exception.class, () -> cdf.convertFromVector( null ) );
 
-        try
-        {
-            Vector z1 = VectorFactory.getDefault().createUniformRandom( N-1, r, r, RANDOM );
-            cdf.convertFromVector( z1 );
-            fail( "Cannot convert from a N-1 dimension Vector!" );
-        }
-        catch (IllegalArgumentException e)
-        {
-            assertTrue(e.getMessage().startsWith(
+        final Vector tooShort =
+            VectorFactory.getDefault().createUniformRandom( N-1, r, r, RANDOM );
+        final IllegalArgumentException e = assertThrows(
+            IllegalArgumentException.class,
+            () -> cdf.convertFromVector( tooShort ));
+        assertTrue(e.getMessage().startsWith(
                 "parameters must have dimensionality"));
-            System.out.println( "Good: " + e );
-        }
 
-        try
-        {
-            Vector z1 = VectorFactory.getDefault().createUniformRandom( N+1, r, r, RANDOM );
-            cdf.convertFromVector( z1 );
-            fail( "Cannot convert from a N+1 dimension Vector!" );
-        }
-        catch (IllegalArgumentException e)
-        {
-            assertTrue(e.getMessage().startsWith(
+        final Vector tooLong =
+            VectorFactory.getDefault().createUniformRandom( N+1, r, r, RANDOM );
+        final IllegalArgumentException e2 = assertThrows(
+            IllegalArgumentException.class,
+            () -> cdf.convertFromVector( tooLong ));
+        assertTrue(e2.getMessage().startsWith(
                 "parameters must have dimensionality"));
-            System.out.println( "Good: " + e );
-        }
 
     }
 

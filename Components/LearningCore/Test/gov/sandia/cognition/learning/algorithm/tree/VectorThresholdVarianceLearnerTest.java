@@ -23,6 +23,7 @@ import gov.sandia.cognition.learning.function.categorization.VectorElementThresh
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
 import gov.sandia.cognition.util.DefaultPair;
 import java.util.LinkedList;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -252,18 +253,7 @@ public class VectorThresholdVarianceLearnerTest
         assertNull(result);
 
         // Setting childLeafCount to zero should be overridden inside so it becomes 1.
-        boolean exceptionThrown = false;
-        try
-        {
-            instance = new VectorThresholdVarianceLearner(0);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> new VectorThresholdVarianceLearner(0));
     }
 }

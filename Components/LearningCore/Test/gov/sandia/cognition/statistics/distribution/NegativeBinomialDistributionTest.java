@@ -230,16 +230,8 @@ public class NegativeBinomialDistributionTest
         assertThrows(IllegalArgumentException.class,
             () -> instance.convertFromVector(null));
 
-        try
-        {
-            Vector p3 = VectorFactory.getDefault().copyValues(1.0, 0.5, 1.0 );
-            instance.convertFromVector(p3);
-            fail( "Wrong dimensions!" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        final Vector p3 = VectorFactory.getDefault().copyValues(1.0, 0.5, 1.0 );
+        assertThrows(Exception.class, () -> instance.convertFromVector(p3));
 
     }
     

@@ -474,19 +474,12 @@ public class LinearRegressionTest
 
         LinearRegression.Statistic stat;
 
-        try
-        {
-            stat = new LinearRegression.Statistic(
+        assertThrows(Exception.class,
+            () -> new LinearRegression.Statistic(
                 Arrays.asList( random.nextGaussian() ),
                 Arrays.asList( random.nextGaussian(), random.nextGaussian() ),
                 Arrays.asList( random.nextDouble() ),
-                random.nextInt(10) + 1 );
-            fail( "Collections do not match!" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+                random.nextInt(10) + 1 ));
 
         stat = new LinearRegression.Statistic(
             Arrays.asList( random.nextGaussian() ),

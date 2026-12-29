@@ -185,15 +185,7 @@ public class WolfeConditionsTest
         WolfeConditions wolfe = new WolfeConditions( o, s, c );
         assertEquals( s, wolfe.getSlopeCondition() );
         
-        try
-        {
-            wolfe = new WolfeConditions( o, s, s );
-            fail( "Slope condition must be < curvature condition" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows(Exception.class, () -> new WolfeConditions( o, s, s ));
     }
 
     /**
@@ -214,15 +206,7 @@ public class WolfeConditionsTest
         
         assertThrows( Exception.class, () -> wolfe.setSlopeCondition( 0.0 ) );
         
-        try
-        {
-            wolfe.setSlopeCondition( 1.0 );
-            fail( "slopeCondition must be (0,1)" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }        
+        assertThrows(Exception.class, () -> wolfe.setSlopeCondition( 1.0 ));
 
     }
 
@@ -238,15 +222,7 @@ public class WolfeConditionsTest
         WolfeConditions wolfe = new WolfeConditions( o, s, c );
         assertEquals( c, wolfe.getCurvatureCondition() );
         
-        try
-        {
-            wolfe = new WolfeConditions( o, s, s );
-            fail( "Slope condition must be < curvature condition" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows(Exception.class, () -> new WolfeConditions( o, s, s ));
     }
 
     /**
@@ -268,15 +244,7 @@ public class WolfeConditionsTest
         assertThrows( Exception.class,
             () -> wolfe.setCurvatureCondition( 0.0 ) );
         
-        try
-        {
-            wolfe.setCurvatureCondition( 1.0 );
-            fail( "curvatureCondition must be (0,1)" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }  
+        assertThrows(Exception.class, () -> wolfe.setCurvatureCondition( 1.0 ));
     }
 
 }

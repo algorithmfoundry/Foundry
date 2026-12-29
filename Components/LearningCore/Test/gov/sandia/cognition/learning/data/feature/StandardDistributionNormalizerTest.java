@@ -208,63 +208,20 @@ public class StandardDistributionNormalizerTest
         assertEquals(4.7, instance.getMean());
         assertEquals(1.0, instance.getVariance());
         
-        boolean exceptionThrown = false;
-        try
-        {
-            instance = StandardDistributionNormalizer.learn(null);
-        }
-        catch ( IllegalArgumentException e )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> StandardDistributionNormalizer.learn(null));
         
         
-        exceptionThrown = false;
-        try
-        {
-            instance = StandardDistributionNormalizer.learn(values, 1.0);
-        }
-        catch ( IllegalArgumentException e )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> StandardDistributionNormalizer.learn(values, 1.0));
         
-        exceptionThrown = false;
-        try
-        {
-            instance = StandardDistributionNormalizer.learn(values, -RANDOM.nextDouble());
-        }
-        catch ( IllegalArgumentException e )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> StandardDistributionNormalizer.learn(
+                values, -RANDOM.nextDouble()));
         
         values.clear();
-        exceptionThrown = false;
-        try
-        {
-            instance = StandardDistributionNormalizer.learn(values);
-        }
-        catch ( IllegalArgumentException e )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> StandardDistributionNormalizer.learn(values));
     }
     
 

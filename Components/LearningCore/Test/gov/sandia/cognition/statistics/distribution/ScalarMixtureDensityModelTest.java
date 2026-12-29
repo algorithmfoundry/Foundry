@@ -21,6 +21,7 @@ import gov.sandia.cognition.statistics.method.KolmogorovSmirnovConfidence;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Random;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Tests for class ScalarMixtureDensityModelTest.
@@ -196,15 +197,9 @@ System.out.println("Mean: " + UnivariateStatisticsUtil.computeMean(samples));
         assertTrue( Arrays.equals(i2.getPriorWeights(), instance.getPriorWeights() ) );
         
 
-        try
-        {
-            instance = new ScalarMixtureDensityModel( Arrays.asList( g1 ), new double[]{ 1.0, 2.0 } );
-            fail( "Must be same size!" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows(Exception.class,
+            () -> new ScalarMixtureDensityModel(
+                Arrays.asList( g1 ), new double[]{ 1.0, 2.0 } ));
 
     }
 
@@ -232,16 +227,9 @@ System.out.println("Mean: " + UnivariateStatisticsUtil.computeMean(samples));
         assertTrue( Arrays.equals(i2.getPriorWeights(), instance.getPriorWeights() ) );
 
 
-        try
-        {
-            instance = new ScalarMixtureDensityModel.CDF(
-                Arrays.asList( g1 ), new double[]{ 1.0, 2.0 } );
-            fail( "Must be same size!" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows(Exception.class,
+            () -> new ScalarMixtureDensityModel.CDF(
+                Arrays.asList( g1 ), new double[]{ 1.0, 2.0 } ));
     }
 
 
@@ -269,16 +257,9 @@ System.out.println("Mean: " + UnivariateStatisticsUtil.computeMean(samples));
         assertNotSame( i2.getPriorWeights(), instance.getPriorWeights() );
         assertTrue( Arrays.equals(i2.getPriorWeights(), instance.getPriorWeights() ) );
 
-        try
-        {
-            instance = new ScalarMixtureDensityModel.PDF(
-                Arrays.asList( g1 ), new double[]{ 1.0, 2.0 } );
-            fail( "Must be same size!" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows(Exception.class,
+            () -> new ScalarMixtureDensityModel.PDF(
+                Arrays.asList( g1 ), new double[]{ 1.0, 2.0 } ));
         
     }
 

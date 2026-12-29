@@ -109,31 +109,21 @@ public abstract class MultivariateClosedFormDistributionTestHarness<RingType ext
         assertThrows( Exception.class, () -> f.convertFromVector( null ) );
 
         final double r = 1.0;
-        try
-        {
-            Vector z1 = VectorFactory.getDefault().createUniformRandom( N-1, r, r, RANDOM );
-            f.convertFromVector( z1 );
-            fail( "Cannot convert from a N-1 dimension Vector!" );
-        }
-        catch (IllegalArgumentException e)
-        {
-            assertTrue(e.getMessage().startsWith(
+        final Vector tooShort =
+            VectorFactory.getDefault().createUniformRandom( N-1, r, r, RANDOM );
+        final IllegalArgumentException e = assertThrows(
+            IllegalArgumentException.class,
+            () -> f.convertFromVector( tooShort ));
+        assertTrue(e.getMessage().startsWith(
                 "parameters must have dimensionality"));
-            System.out.println( "Good: " + e );
-        }
 
-        try
-        {
-            Vector z1 = VectorFactory.getDefault().createUniformRandom( N+1, r, r, RANDOM );
-            f.convertFromVector( z1 );
-            fail( "Cannot convert from a N+1 dimension Vector!" );
-        }
-        catch (IllegalArgumentException e)
-        {
-            assertTrue(e.getMessage().startsWith(
+        final Vector tooLong =
+            VectorFactory.getDefault().createUniformRandom( N+1, r, r, RANDOM );
+        final IllegalArgumentException e2 = assertThrows(
+            IllegalArgumentException.class,
+            () -> f.convertFromVector( tooLong ));
+        assertTrue(e2.getMessage().startsWith(
                 "parameters must have dimensionality"));
-            System.out.println( "Good: " + e );
-        }
 
     }
 

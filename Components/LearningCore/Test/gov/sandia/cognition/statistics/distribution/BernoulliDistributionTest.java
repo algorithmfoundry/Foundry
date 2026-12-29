@@ -17,6 +17,7 @@ import gov.sandia.cognition.collection.CollectionUtil;
 import gov.sandia.cognition.collection.IntegerSpan;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.statistics.ClosedFormIntegerDistributionTestHarness;
+import static org.junit.Assert.assertThrows;
 
 /**
  * JUnit tests for class BernoulliDistributionTest
@@ -110,27 +111,11 @@ public class BernoulliDistributionTest
         instance.setP( p4 );
         assertEquals( p4, instance.getP() );
         
-        try
-        {
-            double p5 = -1.0;
-            instance.setP( p5 );
-            fail( "p must be >= 0.0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        final double p5 = -1.0;
+        assertThrows(Exception.class, () -> instance.setP( p5 ));
         
-        try
-        {
-            double p6 = 2.0;
-            instance.setP( p6 );
-            fail( "p must be <= 1.0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        final double p6 = 2.0;
+        assertThrows(Exception.class, () -> instance.setP( p6 ));
         
     }
 
