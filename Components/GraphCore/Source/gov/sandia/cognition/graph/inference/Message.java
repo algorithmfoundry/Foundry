@@ -14,6 +14,8 @@
 
 package gov.sandia.cognition.graph.inference;
 
+import gov.sandia.cognition.math.MathUtil;
+
 /**
  * Package-private class used for BP message passing. Stores the message passed
  * from a source node to the destination node. The destination node stores this
@@ -82,11 +84,7 @@ class Message
     public void normalizeTempValuesForSumProductAlgorithm()
     {
         // Normalize the messages so that we don't converge to zero.
-        double total = 0;
-        for (int label = 0; label < tempValues.length; label++)
-        {
-            total += tempValues[label];
-        }
+        final double total = MathUtil.sum(tempValues);
         for (int label = 0; label < tempValues.length; label++)
         {
             tempValues[label] /= total;

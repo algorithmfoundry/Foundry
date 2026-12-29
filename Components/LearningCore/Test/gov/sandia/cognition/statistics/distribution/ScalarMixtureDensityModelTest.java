@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.statistics.distribution;
 
+import gov.sandia.cognition.math.MathUtil;
 import gov.sandia.cognition.math.UnivariateStatisticsUtil;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.statistics.SmoothUnivariateDistributionTestHarness;
@@ -74,12 +75,7 @@ public class ScalarMixtureDensityModelTest
         // With two clusters, at least one of the points is far from both.
         ScalarMixtureDensityModel result = learner.learn(
             Arrays.asList(-10000.0, 0.0, 10000.0));
-        double sum = 0.0;
-        for (double weight : result.getPriorWeights())
-        {
-            sum += weight;
-        }
-        assertEquals(3.0, sum, 1e-10);
+        assertEquals(3.0, MathUtil.sum(result.getPriorWeights()), 1e-10);
     }
 
     /**

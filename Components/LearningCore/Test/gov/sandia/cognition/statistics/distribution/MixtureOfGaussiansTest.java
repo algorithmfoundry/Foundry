@@ -19,6 +19,7 @@ import gov.sandia.cognition.learning.algorithm.clustering.cluster.GaussianCluste
 import gov.sandia.cognition.learning.algorithm.clustering.cluster.GaussianClusterCreator;
 import gov.sandia.cognition.learning.algorithm.clustering.divergence.GaussianClusterDivergenceFunction;
 import gov.sandia.cognition.learning.algorithm.clustering.initializer.NeighborhoodGaussianClusterInitializer;
+import gov.sandia.cognition.math.MathUtil;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
@@ -251,12 +252,7 @@ public class MixtureOfGaussiansTest
             factory.copyValues(-10000.0, 0.0),
             factory.copyValues(0.0, 0.0),
             factory.copyValues(10000.0, 0.0)));
-        double sum = 0.0;
-        for (double weight : result.getPriorWeights())
-        {
-            sum += weight;
-        }
-        assertEquals(3.0, sum, 1e-10);
+        assertEquals(3.0, MathUtil.sum(result.getPriorWeights()), 1e-10);
     }
 
     /**
