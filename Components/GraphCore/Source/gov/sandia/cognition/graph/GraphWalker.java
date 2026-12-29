@@ -363,9 +363,10 @@ public class GraphWalker<NodeNameType>
         sum = 0;
         for (int i = 0; i < weights.size(); ++i)
         {
-            sum += weights.get(i);
+            final double weight = weights.get(i);
+            sum += weight;
             // A weight of zero is never selected, even if random is zero.
-            if (random <= sum && weights.get(i) > 0.0)
+            if (random <= sum && weight > 0.0)
             {
                 return i;
             }
