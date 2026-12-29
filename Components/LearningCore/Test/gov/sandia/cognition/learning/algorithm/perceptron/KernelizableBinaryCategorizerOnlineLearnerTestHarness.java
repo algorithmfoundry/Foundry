@@ -25,6 +25,7 @@ import gov.sandia.cognition.learning.function.kernel.PolynomialKernel;
 import gov.sandia.cognition.learning.algorithm.perceptron.KernelizableBinaryCategorizerOnlineLearner;
 import gov.sandia.cognition.learning.algorithm.perceptron.kernel.KernelBinaryCategorizerOnlineLearnerAdapter;
 import gov.sandia.cognition.learning.data.DatasetUtil;
+import gov.sandia.cognition.learning.performance.MeanZeroOneErrorEvaluator;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.statistics.Distribution;
 import gov.sandia.cognition.statistics.distribution.IndependentVectorDistribution;
@@ -82,18 +83,8 @@ public abstract class KernelizableBinaryCategorizerOnlineLearnerTestHarness
             this.applyUpdate(instance, learned, example);
         }
 
-        int correctCount = 0;
-        for (InputOutputPair<Vector, Boolean> example : testData)
-        {
-            boolean actual = example.getOutput();
-            boolean predicted = learned.evaluate(example.getInput());
-
-            if (actual == predicted)
-            {
-                correctCount++;
-            }
-        }
-        double accuracy = (double) correctCount / testData.size();
+        double accuracy = 1.0 - MeanZeroOneErrorEvaluator.compute(
+            DatasetUtil.createTargetEstimatePairs(testData, learned));
         System.out.println("Accuracy: " + accuracy);
         assertTrue(accuracy >= 0.95);
 
@@ -136,19 +127,8 @@ public abstract class KernelizableBinaryCategorizerOnlineLearnerTestHarness
             this.applyUpdate(instance, learned, example);
         }
 
-        int correctCount = 0;
-        for (InputOutputPair<Vector, Boolean> example : testData)
-        {
-            boolean actual = example.getOutput();
-            boolean predicted = learned.evaluate(example.getInput());
-
-            if (actual == predicted)
-            {
-                correctCount++;
-            }
-        }
-
-        double accuracy = (double) correctCount / testData.size();
+        double accuracy = 1.0 - MeanZeroOneErrorEvaluator.compute(
+            DatasetUtil.createTargetEstimatePairs(testData, learned));
         System.out.println("Accuracy: " + accuracy);
         assertTrue(accuracy >= 0.95);
 
@@ -203,18 +183,8 @@ public abstract class KernelizableBinaryCategorizerOnlineLearnerTestHarness
             this.applyUpdate(instance, learned, example);
         }
 
-        int correctCount = 0;
-        for (InputOutputPair<Vector, Boolean> example : testData)
-        {
-            boolean actual = example.getOutput();
-            boolean predicted = learned.evaluate(example.getInput());
-
-            if (actual == predicted)
-            {
-                correctCount++;
-            }
-        }
-        double accuracy = (double) correctCount / testData.size();
+        double accuracy = 1.0 - MeanZeroOneErrorEvaluator.compute(
+            DatasetUtil.createTargetEstimatePairs(testData, learned));
         System.out.println("Accuracy: " + accuracy);
         assertTrue(accuracy >= 0.90);
     }

@@ -24,6 +24,7 @@ import gov.sandia.cognition.learning.function.categorization.LinearBinaryCategor
 import gov.sandia.cognition.learning.function.kernel.KernelUtil;
 import gov.sandia.cognition.learning.function.kernel.LinearKernel;
 import gov.sandia.cognition.learning.function.kernel.PolynomialKernel;
+import gov.sandia.cognition.learning.performance.MeanZeroOneErrorEvaluator;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
@@ -92,19 +93,8 @@ public abstract class OnlineKernelBinaryLearnerTestHarness<LearnedType extends K
             instance.update(learned, example);
         }
 
-        int correctCount = 0;
-        for (InputOutputPair<Vector, Boolean> example : testData)
-        {
-            boolean actual = example.getOutput();
-            boolean predicted = learned.evaluate(example.getInput());
-
-            if (actual == predicted)
-            {
-                correctCount++;
-            }
-        }
-
-        double accuracy = (double) correctCount / testData.size();
+        double accuracy = 1.0 - MeanZeroOneErrorEvaluator.compute(
+            DatasetUtil.createTargetEstimatePairs(testData, learned));
         System.out.println("Accuracy: " + accuracy);
         assertTrue(accuracy >= 0.95);
 
@@ -159,18 +149,8 @@ public abstract class OnlineKernelBinaryLearnerTestHarness<LearnedType extends K
             instance.update(learned, example);
         }
 
-        int correctCount = 0;
-        for (InputOutputPair<Vector, Boolean> example : testData)
-        {
-            boolean actual = example.getOutput();
-            boolean predicted = learned.evaluate(example.getInput());
-
-            if (actual == predicted)
-            {
-                correctCount++;
-            }
-        }
-        double accuracy = (double) correctCount / testData.size();
+        double accuracy = 1.0 - MeanZeroOneErrorEvaluator.compute(
+            DatasetUtil.createTargetEstimatePairs(testData, learned));
         System.out.println("Accuracy: " + accuracy);
         assertTrue(accuracy >= 0.90);
     }
