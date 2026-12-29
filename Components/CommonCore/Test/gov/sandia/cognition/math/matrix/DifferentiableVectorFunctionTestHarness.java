@@ -14,6 +14,7 @@
  */
 package gov.sandia.cognition.math.matrix;
 
+import gov.sandia.cognition.testutil.AssertUtil;
 import java.util.Random;
 import junit.framework.*;
 
@@ -71,7 +72,7 @@ public class DifferentiableVectorFunctionTestHarness extends TestCase
         
         System.out.println( "Error norm2: " + y2.minus( y2hat ).norm2() );
         
-        assertTrue( y2.equals( y2hat, small ) );
+        AssertUtil.assertEquals( y2, y2hat, small );
         
     }
     

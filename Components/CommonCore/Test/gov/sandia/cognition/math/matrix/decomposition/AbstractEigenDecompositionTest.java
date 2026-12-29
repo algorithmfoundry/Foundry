@@ -19,6 +19,7 @@ import gov.sandia.cognition.math.matrix.mtj.DenseMatrix;
 import gov.sandia.cognition.math.matrix.mtj.DenseMatrixFactoryMTJ;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
 import gov.sandia.cognition.math.matrix.mtj.decomposition.EigenDecompositionRightMTJ;
+import gov.sandia.cognition.testutil.AssertUtil;
 import junit.framework.Test;
 import junit.framework.TestCase;
 import junit.framework.TestSuite;
@@ -74,7 +75,7 @@ public class AbstractEigenDecompositionTest
         ComplexNumber r1 = evd.getLogDeterminant();
 
         ComplexNumber e1 = new ComplexNumber( 3.9890, 3.1416 );
-        assertTrue( e1.equals( r1, 0.0001 ) );
+        AssertUtil.assertEquals( e1, r1, 0.0001 );
 
     }
 

@@ -140,7 +140,7 @@ public class AbstractSparseMatrixTest extends MatrixTestHarness
                 for (Matrix right : rights)
                 {
                     final Matrix mixed = left.times( right );
-                    assertTrue( expected.equals( mixed, 1e-10 ) );
+                    assertEquals( expected, mixed, 1e-10 );
                     if (mixed instanceof AbstractSparseMatrix)
                     {
                         assertEquals( expectedEntries, mixed.getEntryCount() );
@@ -156,17 +156,15 @@ public class AbstractSparseMatrixTest extends MatrixTestHarness
             final Vector y = a.times( x );
             final Vector expectedY = new DenseMatrix( a ).times(
                 DenseVectorFactoryMTJ.INSTANCE.copyVector( x ) );
-            assertTrue( expectedY.equals( y, 1e-10 ) );
+            assertEquals( expectedY, y, 1e-10 );
             assertEquals( expectedY.countNonZeros(), y.getEntryCount() );
 
             // A dense matrix times a sparse vector should match too.
-            assertTrue( expectedY.equals(
-                new DenseMatrix( a ).times( x ), 1e-10 ) );
+            assertEquals( expectedY, new DenseMatrix( a ).times( x ), 1e-10 );
 
             // So should a sparse vector times a dense matrix.
-            assertTrue( DenseVectorFactoryMTJ.INSTANCE.copyVector( x ).times(
-                new DenseMatrix( b ) ).equals(
-                x.times( new DenseMatrix( b ) ), 1e-10 ) );
+            assertEquals( DenseVectorFactoryMTJ.INSTANCE.copyVector( x ).times(
+                new DenseMatrix( b ) ), x.times( new DenseMatrix( b ) ), 1e-10 );
         }
     }
 
@@ -259,7 +257,7 @@ public class AbstractSparseMatrixTest extends MatrixTestHarness
                     final Matrix product = left.times( right );
                     assertEquals( shape[0], product.getNumRows() );
                     assertEquals( shape[2], product.getNumColumns() );
-                    assertTrue( expected.equals( product, 1e-10 ) );
+                    assertEquals( expected, product, 1e-10 );
                     if (product instanceof AbstractSparseMatrix)
                     {
                         assertEquals( expectedEntries,
@@ -274,8 +272,8 @@ public class AbstractSparseMatrixTest extends MatrixTestHarness
                     }
                 }
             }
-            assertTrue( aCopy.equals( a, 0.0 ) );
-            assertTrue( bCopy.equals( b, 0.0 ) );
+            assertEquals( aCopy, a, 0.0 );
+            assertEquals( bCopy, b, 0.0 );
 
             // A sparse matrix times a sparse or dense vector should store
             // only the nonzero elements of the product.
@@ -291,14 +289,13 @@ public class AbstractSparseMatrixTest extends MatrixTestHarness
                 DenseVectorFactoryMTJ.INSTANCE.copyArray( values ) })
             {
                 final Vector y = a.times( x );
-                assertTrue( expectedY.equals( y, 1e-10 ) );
+                assertEquals( expectedY, y, 1e-10 );
                 assertEquals( expectedY.countNonZeros(), y.getEntryCount() );
             }
 
             if (shape[0] == shape[1])
             {
-                assertTrue( aCopy.times( aCopy ).equals( a.times( a ),
-                    1e-10 ) );
+                assertEquals( aCopy.times( aCopy ), a.times( a ), 1e-10 );
             }
         }
     }
@@ -413,11 +410,9 @@ public class AbstractSparseMatrixTest extends MatrixTestHarness
                     }
                 }
 
-                assertTrue( a.transpose().times( x ).equals(
-                    x.times( a ), 1e-10 ) );
+                assertEquals( a.transpose().times( x ), x.times( a ), 1e-10 );
                 final Vector product = a.times( y );
-                assertTrue( product.equals(
-                    y.times( a.transpose() ), 1e-10 ) );
+                assertEquals( product, y.times( a.transpose() ), 1e-10 );
 
                 // Against a dot product of each row over the stored
                 // elements of both. The matrix stores no zeros, so its zeros
@@ -463,7 +458,7 @@ public class AbstractSparseMatrixTest extends MatrixTestHarness
             final Vector expected = DenseVectorFactoryMTJ.INSTANCE
                 .copyVector( x ).times( new DenseMatrix( a ) );
             assertTrue( product instanceof SparseVector );
-            assertTrue( expected.equals( product, 1e-10 ) );
+            assertEquals( expected, product, 1e-10 );
             assertEquals( expected.countNonZeros(), product.getEntryCount() );
 
         }
@@ -510,7 +505,7 @@ public class AbstractSparseMatrixTest extends MatrixTestHarness
             final Matrix product = a.times( b );
             final Matrix expected =
                 new DenseMatrix( a ).times( new DenseMatrix( b ) );
-            assertTrue( expected.equals( product, 1e-10 ) );
+            assertEquals( expected, product, 1e-10 );
             assertEquals( new SparseMatrix( expected ).getEntryCount(),
                 product.getEntryCount() );
         }
@@ -623,7 +618,7 @@ public class AbstractSparseMatrixTest extends MatrixTestHarness
             final Matrix product = a.times( b );
             final Matrix expected =
                 new DenseMatrix( a ).times( new DenseMatrix( b ) );
-            assertTrue( expected.equals( product, 1e-10 ) );
+            assertEquals( expected, product, 1e-10 );
             assertEquals( new SparseMatrix( expected ).getEntryCount(),
                 product.getEntryCount() );
             final Vector cancelled =
@@ -741,7 +736,7 @@ public class AbstractSparseMatrixTest extends MatrixTestHarness
         
 
         
-        assertTrue( b.equals( bhat, 1e-5 ) );
+        assertEquals( b, bhat, 1e-5 );
         
         
     }

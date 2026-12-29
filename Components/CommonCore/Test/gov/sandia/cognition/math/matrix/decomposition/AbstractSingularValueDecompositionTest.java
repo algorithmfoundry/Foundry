@@ -20,6 +20,7 @@ import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.mtj.DenseMatrix;
 import gov.sandia.cognition.math.matrix.mtj.DenseMatrixFactoryMTJ;
 import gov.sandia.cognition.math.matrix.mtj.decomposition.SingularValueDecompositionMTJ;
+import gov.sandia.cognition.testutil.AssertUtil;
 import java.util.Random;
 import junit.framework.Test;
 import junit.framework.TestCase;
@@ -234,7 +235,7 @@ public class AbstractSingularValueDecompositionTest extends TestCase
         e1.setElement(3, 1, 0.018519);
         e1.setElement(3, 2, 0.333333);
 
-        assertTrue(e1.equals(instance.pseudoInverse(0.0), 0.00001));
+        AssertUtil.assertEquals(e1, instance.pseudoInverse(0.0), 0.00001);
 
         DenseMatrix e2 = DenseMatrixFactoryMTJ.INSTANCE.createMatrix(4, 3);
         e2.setElement(0, 0, 9.8276e-04);
@@ -253,7 +254,7 @@ public class AbstractSingularValueDecompositionTest extends TestCase
         e2.setElement(3, 1, -5.4120e-02);
         e2.setElement(3, 2, -5.9472e-02);
 
-        assertTrue(e2.equals(instance.pseudoInverse(0.5), 0.0001));
+        AssertUtil.assertEquals(e2, instance.pseudoInverse(0.5), 0.0001);
     }
 
     /**
@@ -281,8 +282,9 @@ public class AbstractSingularValueDecompositionTest extends TestCase
                 {
                     final Matrix gram = transpose.times(matrix);
                     gram.incrementDiagonal(regularization);
-                    assertTrue(gram.inverse().times(transpose).equals(
-                        instance.pseudoInverse(1e-10, regularization), 1e-10));
+                    AssertUtil.assertEquals(
+                        gram.inverse().times(transpose),
+                        instance.pseudoInverse(1e-10, regularization), 1e-10);
                 }
                 assertEquals(instance.pseudoInverse(1e-10),
                     instance.pseudoInverse(1e-10, 0.0));
@@ -306,9 +308,11 @@ public class AbstractSingularValueDecompositionTest extends TestCase
         final DenseMatrix expected =
             DenseMatrixFactoryMTJ.INSTANCE.createMatrix(3, 3);
         expected.setElement(0, 0, 0.4);
-        assertTrue(expected.equals(instance.pseudoInverse(0.5, 1.0), 1e-14));
+        AssertUtil.assertEquals(
+            expected, instance.pseudoInverse(0.5, 1.0), 1e-14);
         expected.setElement(1, 1, 0.25 / 1.0625);
-        assertTrue(expected.equals(instance.pseudoInverse(0.0, 1.0), 1e-14));
+        AssertUtil.assertEquals(
+            expected, instance.pseudoInverse(0.0, 1.0), 1e-14);
 
         assertThrows(IllegalArgumentException.class, () ->
             instance.pseudoInverse(0.0, -1.0));

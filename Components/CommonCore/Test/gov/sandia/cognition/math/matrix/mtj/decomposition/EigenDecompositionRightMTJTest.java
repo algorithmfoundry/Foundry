@@ -18,6 +18,7 @@ import gov.sandia.cognition.math.ComplexNumber;
 import gov.sandia.cognition.math.matrix.mtj.DenseMatrix;
 import gov.sandia.cognition.math.matrix.mtj.DenseMatrixFactoryMTJ;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import gov.sandia.cognition.testutil.AssertUtil;
 import java.util.Random;
 import junit.framework.Test;
 import junit.framework.TestCase;
@@ -102,7 +103,7 @@ public class EigenDecompositionRightMTJTest
             "Real EigenVectors: " + evd.getEigenVectorsRealPart() );
         System.out.println( "Real Expected: " + e2 );
 
-        assertTrue( e2.equals( evd.getEigenVectorsRealPart(), 0.0001 ) );
+        AssertUtil.assertEquals( e2, evd.getEigenVectorsRealPart(), 0.0001 );
 
         DenseMatrix e2i = matrixFactory.createMatrix( 3, 3 );
         assertEquals( e2i, evd.getEigenVectorsImaginaryPart() );
@@ -134,7 +135,7 @@ public class EigenDecompositionRightMTJTest
             "Real EigenVectors: " + evd.getEigenVectorsRealPart() );
         System.out.println( "Real Expected: " + e3 );
 
-        assertTrue( e3.equals( evd.getEigenVectorsRealPart(), 0.0001 ) );
+        AssertUtil.assertEquals( e3, evd.getEigenVectorsRealPart(), 0.0001 );
 
         column1 = new Vector3( 0, -0.40825, 0.00000 );
         column2 = new Vector3( 0, 0.40825, 0.00000 );
@@ -145,7 +146,8 @@ public class EigenDecompositionRightMTJTest
             "Imag EigenVectors: " + evd.getEigenVectorsImaginaryPart() );
         System.out.println( "Imag Expected: " + e3i );
 
-        assertTrue( e3i.equals( evd.getEigenVectorsImaginaryPart(), 0.0001 ) );
+        AssertUtil.assertEquals(
+            e3i, evd.getEigenVectorsImaginaryPart(), 0.0001 );
 
     }
 

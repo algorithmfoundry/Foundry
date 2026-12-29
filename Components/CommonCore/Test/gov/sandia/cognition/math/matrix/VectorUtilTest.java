@@ -20,6 +20,7 @@ import gov.sandia.cognition.math.matrix.mtj.DenseVectorFactoryMTJ;
 import gov.sandia.cognition.math.matrix.mtj.SparseVectorFactoryMTJ;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import gov.sandia.cognition.testutil.AssertUtil;
 import java.util.Iterator;
 import java.util.Random;
 import junit.framework.TestCase;
@@ -204,8 +205,9 @@ public class VectorUtilTest
         double x = random.nextGaussian();
         double y0 = 1.0 / (1.0 + Math.exp(-x));
         double y1 = 1.0 - y0;
-        assertTrue(vf.copyValues(y0, y1).equals(
-            VectorUtil.softmax(vf.copyValues(x, 0)), 1e-10));
+        AssertUtil.assertEquals(
+            vf.copyValues(y0, y1),
+            VectorUtil.softmax(vf.copyValues(x, 0)), 1e-10);
 
         Vector input = vf.createUniformRandom(10, random);
         Vector inputCopy = input.clone();
@@ -225,7 +227,7 @@ public class VectorUtilTest
             sum += value;
         }
         expected.scaleEquals(1.0 / sum);
-        assertTrue(expected.equals(result, 1e-10));
+        AssertUtil.assertEquals(expected, result, 1e-10);
 
         // Adding a constant to every element does not change the output.
         Vector shifted = input.clone();
@@ -234,7 +236,7 @@ public class VectorUtilTest
         {
             return value + 1000.0;
         });
-        assertTrue(result.equals(VectorUtil.softmax(shifted), 1e-10));
+        AssertUtil.assertEquals(result, VectorUtil.softmax(shifted), 1e-10);
 
         // Single input is always 1.
         assertEquals(vf.copyValues(1.0),
@@ -266,8 +268,8 @@ public class VectorUtilTest
             1.0, 2.0, 3.0);
         result = VectorUtil.softmax(customDense);
         assertSame(customDense.getClass(), result.getClass());
-        assertTrue(VectorUtil.softmax(vf.copyValues(1.0, 2.0, 3.0))
-            .equals(result, 1e-10));
+        AssertUtil.assertEquals(
+            VectorUtil.softmax(vf.copyValues(1.0, 2.0, 3.0)), result, 1e-10);
     }
 
     /**
@@ -289,7 +291,7 @@ public class VectorUtilTest
             Vector inputCopy = input.clone();
             Vector result = VectorUtil.softmax(input);
             assertFalse(result.isSparse());
-            assertTrue(expected.equals(result, 1e-10));
+            AssertUtil.assertEquals(expected, result, 1e-10);
             assertEquals(inputCopy, input);
             assertEquals(2, input.getEntryCount());
 
@@ -301,8 +303,9 @@ public class VectorUtilTest
             // Negative values with unstored zeros.
             input = vf.createVector(3);
             input.set(0, -3.0);
-            assertTrue(VectorUtil.softmax(dense.copyValues(-3.0, 0.0, 0.0))
-                .equals(VectorUtil.softmax(input), 1e-10));
+            AssertUtil.assertEquals(
+                VectorUtil.softmax(dense.copyValues(-3.0, 0.0, 0.0)),
+                VectorUtil.softmax(input), 1e-10);
         }
     }
 
@@ -334,8 +337,8 @@ public class VectorUtilTest
             VectorUtil.softmaxEquals(v);
             assertTrue(v.isSparse());
             assertEquals(5, v.getEntryCount());
-            assertTrue(VectorUtil.softmax(
-                vf.copyValues(0.0, -1.0, 0.0, 2.0, 0.0)).equals(v, 1e-10));
+            AssertUtil.assertEquals(VectorUtil.softmax(
+                vf.copyValues(0.0, -1.0, 0.0, 2.0, 0.0)), v, 1e-10);
         }
     }
 
@@ -452,49 +455,49 @@ public class VectorUtilTest
         alpha = 0.0;
         expected = first.clone();
         result = VectorUtil.interpolateLinear(first, second, alpha);
-        assertTrue(expected.equals(result, epsilon));
+        AssertUtil.assertEquals(expected, result, epsilon);
 
         alpha = 0.1;
         expected = new Vector3(3.0, 1.1, -0.4);
         result = VectorUtil.interpolateLinear(first, second, alpha);
-        assertTrue(expected.equals(result, epsilon));
+        AssertUtil.assertEquals(expected, result, epsilon);
 
         alpha = 0.2;
         expected = new Vector3(3.0, 1.2, -0.8);
         result = VectorUtil.interpolateLinear(first, second, alpha);
-        assertTrue(expected.equals(result, epsilon));
+        AssertUtil.assertEquals(expected, result, epsilon);
 
         alpha = 0.5;
         expected = new Vector3(3.0, 1.5, -2.0);
         result = VectorUtil.interpolateLinear(first, second, alpha);
-        assertTrue(expected.equals(result, epsilon));
+        AssertUtil.assertEquals(expected, result, epsilon);
 
         alpha = 0.8;
         expected = new Vector3(3.0, 1.8, -3.2);
         result = VectorUtil.interpolateLinear(first, second, alpha);
-        assertTrue(expected.equals(result, epsilon));
+        AssertUtil.assertEquals(expected, result, epsilon);
 
         alpha = 0.9;
         expected = new Vector3(3.0, 1.9, -3.6);
         result = VectorUtil.interpolateLinear(first, second, alpha);
-        assertTrue(expected.equals(result, epsilon));
+        AssertUtil.assertEquals(expected, result, epsilon);
 
         alpha = 1.0;
         expected = new Vector3(3.0, 2.0, -4.0);
         result = VectorUtil.interpolateLinear(first, second, alpha);
-        assertTrue(expected.equals(result, epsilon));
+        AssertUtil.assertEquals(expected, result, epsilon);
 
 
         // Boundry cases.
         alpha = -0.1;
         expected = new Vector3(3.0, 1.0, 0.0);
         result = VectorUtil.interpolateLinear(first, second, alpha);
-        assertTrue(expected.equals(result, epsilon));
+        AssertUtil.assertEquals(expected, result, epsilon);
 
         alpha = 1.1;
         expected = new Vector3(3.0, 2.0, -4.0);
         result = VectorUtil.interpolateLinear(first, second, alpha);
-        assertTrue(expected.equals(result, epsilon));
+        AssertUtil.assertEquals(expected, result, epsilon);
     }
 
     /**

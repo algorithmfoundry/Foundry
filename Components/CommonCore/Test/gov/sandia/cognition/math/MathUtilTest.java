@@ -17,6 +17,7 @@ package gov.sandia.cognition.math;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.VectorUtil;
+import gov.sandia.cognition.testutil.AssertUtil;
 import java.util.Arrays;
 import java.util.Random;
 import junit.framework.TestCase;
@@ -559,8 +560,9 @@ public class MathUtilTest
             10, -5.0, 5.0, RANDOM);
         double[] values = vector.toArray();
         MathUtil.softmaxEquals(values);
-        assertTrue(VectorUtil.softmax(vector).equals(
-            VectorFactory.getDenseDefault().copyArray(values), 1e-10));
+        AssertUtil.assertEquals(
+            VectorUtil.softmax(vector),
+            VectorFactory.getDenseDefault().copyArray(values), 1e-10);
     }
 
     /**

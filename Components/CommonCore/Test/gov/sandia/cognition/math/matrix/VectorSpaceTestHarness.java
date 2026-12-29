@@ -360,7 +360,8 @@ public abstract class VectorSpaceTestHarness<VectorType extends VectorSpace<Vect
         {
             VectorType instance = this.createRandom();
             VectorType unit = instance.unitVector();
-            assertTrue( instance.scale( 1.0 / instance.norm2() ).equals( unit, TOLERANCE ) );
+            assertEquals(
+                instance.scale( 1.0 / instance.norm2() ), unit, TOLERANCE );
         }
     }
 

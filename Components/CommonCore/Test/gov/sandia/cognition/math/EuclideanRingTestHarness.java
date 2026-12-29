@@ -57,7 +57,7 @@ public abstract class EuclideanRingTestHarness<RingType extends EuclideanRing<Ri
         assertFalse(r1.equals(r1clone));
         assertEquals(r2, r2clone);
 
-        assertTrue(r1.equals(r1clone.times(r2), TOLERANCE));
+        assertEquals(r1, r1clone.times(r2), TOLERANCE);
 
         assertThrows(NullPointerException.class, () -> r1.times(null));
 
@@ -82,7 +82,7 @@ public abstract class EuclideanRingTestHarness<RingType extends EuclideanRing<Ri
         assertFalse(r1.equals(r1clone));
         assertEquals(r2, r2clone);
 
-        assertTrue(r1.equals(r1clone.divide(r2), TOLERANCE));
+        assertEquals(r1, r1clone.divide(r2), TOLERANCE);
 
         assertThrows(NullPointerException.class, () -> r1.divide(null));
 

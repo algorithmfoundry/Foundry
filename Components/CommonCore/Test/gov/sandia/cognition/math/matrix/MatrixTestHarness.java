@@ -1134,7 +1134,7 @@ abstract public class MatrixTestHarness
 
         Vector r1 = m1.times( v1 );
 
-        assertTrue( e1.equals( r1, 0.001 ) );
+        assertEquals( e1, r1, 0.001 );
 
         Vector v2 = VectorFactory.getDefault().createVector( 10 );
         assertThrows( Exception.class, () -> m1.times( v2 ) );
@@ -1184,17 +1184,17 @@ abstract public class MatrixTestHarness
         Vector3 rc3 = new Vector3( 0.697917, -0.229167, 0.031250 );
         Matrix e1 = this.createCopy( MatrixFactory.getDefault().copyColumnVectors( rc1, rc2, rc3 ) );
 
-        assertTrue( e1.equals( r1, 0.00001 ) );
+        assertEquals( e1, r1, 0.00001 );
 
         Matrix m2 = this.createCopy( MatrixFactory.getDefault().copyColumnVectors( column1, column1, column3 ) );
         // The inverse of a singular matrix is its pseudoinverse.
-        assertTrue( m2.pseudoInverse().equals( m2.inverse(), 0.00001 ) );
+        assertEquals( m2.pseudoInverse(), m2.inverse(), 0.00001 );
 
         Matrix m3 = this.createMatrix( 10, 6 );
         assertThrows( DimensionalityMismatchException.class, () -> m3.inverse() );
 
         Matrix m4 = this.createMatrix( 4, 4 );
-        assertTrue( m4.pseudoInverse().equals( m4.inverse(), 0.00001 ) );
+        assertEquals( m4.pseudoInverse(), m4.inverse(), 0.00001 );
 
     }
 
@@ -1241,7 +1241,7 @@ abstract public class MatrixTestHarness
         e1.setElement( 3, 1, 0.018519 );
         e1.setElement( 3, 2, 0.333333 );
 
-        assertTrue( e1.equals( r1, 0.00001 ) );
+        assertEquals( e1, r1, 0.00001 );
 
     }
 
@@ -1259,17 +1259,17 @@ abstract public class MatrixTestHarness
         Matrix m1 = this.createCopy( MatrixFactory.getDefault().copyColumnVectors( column1, column2, column3 ) );
         ComplexNumber e1 = new ComplexNumber( 4.5643, 3.1416 );
         ComplexNumber r1 = m1.logDeterminant();
-        assertTrue( e1.equals( r1, 0.0001 ) );
+        assertEquals( e1, r1, 0.0001 );
 
         Matrix m2 = this.createCopy( MatrixFactory.getDefault().copyColumnVectors( column1, column2, column2 ) );
         ComplexNumber r2 = m2.logDeterminant().computeExponent();
         ComplexNumber e2 = new ComplexNumber( 0.0, 0.0 );
-        assertTrue( e2.equals( r2, 0.0001 ) );
+        assertEquals( e2, r2, 0.0001 );
 
         Matrix m3 = this.createMatrix( 5, 5 );
         ComplexNumber r3 = m3.logDeterminant().computeExponent();
         ComplexNumber e3 = new ComplexNumber( 0.0, 0.0 );
-        assertTrue( e3.equals( r3, 0.0001 ) );
+        assertEquals( e3, r3, 0.0001 );
 
         Matrix m4 = this.createMatrix( 4, 3 );
         assertThrows( Exception.class, () -> m4.logDeterminant() );
@@ -1458,7 +1458,7 @@ abstract public class MatrixTestHarness
         e1.setElement( 2, 2, 0.0 );
         e1.setElement( 2, 3, 0.06250 );
 
-        assertTrue( e1.equals( r1, 1e-3 ) );
+        assertEquals( e1, r1, 1e-3 );
 
         for (int i = 0; i < 100; i++)
         {
@@ -1515,7 +1515,7 @@ abstract public class MatrixTestHarness
         e2.setElement( 2, -0.61111 );
         e2.setElement( 3, 0.38889 );
 
-        assertTrue( m2.times( r2 ).equals( v1, 1e-2 ) );
+        assertEquals( m2.times( r2 ), v1, 1e-2 );
 
         for (int i = 0; i < 100; i++)
         {

@@ -1,8 +1,10 @@
 
 package gov.sandia.cognition.testutil;
 
+import gov.sandia.cognition.math.Ring;
 import gov.sandia.cognition.math.matrix.Vector;
 import java.util.Collection;
+import org.junit.Assert;
 
 import static org.junit.Assert.*;
 
@@ -71,7 +73,7 @@ public class AssertUtil
         double d2,
         int numDigits)
     {
-        assertEquals(roundToNumDigits(d1, numDigits), roundToNumDigits(d2,
+        Assert.assertEquals(roundToNumDigits(d1, numDigits), roundToNumDigits(d2,
             numDigits), 1e-15);
     }
 
@@ -93,8 +95,37 @@ public class AssertUtil
         double d2,
         int numDigits)
     {
-        assertEquals(errString, roundToNumDigits(d1, numDigits),
+        Assert.assertEquals(errString, roundToNumDigits(d1, numDigits),
             roundToNumDigits(d2, numDigits), 1e-15);
+    }
+
+    /**
+     * Asserts that two values are equal within a tolerance, using their own
+     * equals method. If they are not, the failure shows both of them.
+     *
+     * @param   <RingType>
+     *      The type of the values, such as a vector or matrix.
+     * @param   expected
+     *      The expected value. May be null.
+     * @param   actual
+     *      The actual value.
+     * @param   tolerance
+     *      The tolerance to pass to the equals method.
+     */
+    public static <RingType extends Ring<RingType>> void assertEquals(
+        final RingType expected,
+        final RingType actual,
+        final double tolerance)
+    {
+        if (expected == null)
+        {
+            assertNull(actual);
+        }
+        else if (actual == null || !expected.equals(actual, tolerance))
+        {
+            fail("Expected " + expected + " but was " + actual
+                + " which is not within tolerance of " + tolerance);
+        }
     }
 
     /**
@@ -113,7 +144,7 @@ public class AssertUtil
     {
         if (sameSize)
         {
-            assertEquals(c1.size(), c2.size());
+            Assert.assertEquals(c1.size(), c2.size());
         }
         for (Type t : c1)
         {

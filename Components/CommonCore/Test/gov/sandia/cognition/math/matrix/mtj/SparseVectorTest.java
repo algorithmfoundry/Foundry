@@ -302,19 +302,19 @@ public class SparseVectorTest extends VectorTestHarness
         {
             final Vector plus = vector.plus(other);
             assertFalse(plus.isSparse());
-            assertTrue(new DenseVector(sum).equals(plus, 0.0));
+            assertEquals(new DenseVector(sum), plus, 0.0);
 
             final Vector minus = vector.minus(other);
             assertFalse(minus.isSparse());
-            assertTrue(new DenseVector(difference).equals(minus, 0.0));
+            assertEquals(new DenseVector(difference), minus, 0.0);
 
             // Zero minus zero is not negative zero.
             assertEquals(0, Double.compare(0.0, minus.get(0)));
 
             // The arguments are not changed.
-            assertTrue(new DenseVector(values).equals(vector, 0.0));
+            assertEquals(new DenseVector(values), vector, 0.0);
             assertEquals(3, vector.getEntryCount());
-            assertTrue(new DenseVector(otherValues).equals(other, 0.0));
+            assertEquals(new DenseVector(otherValues), other, 0.0);
         }
 
         final Vector[] sparseOthers =
@@ -325,10 +325,9 @@ public class SparseVectorTest extends VectorTestHarness
         for (final Vector other : sparseOthers)
         {
             assertTrue(vector.plus(other).isSparse());
-            assertTrue(new DenseVector(sum).equals(vector.plus(other), 0.0));
+            assertEquals(new DenseVector(sum), vector.plus(other), 0.0);
             assertTrue(vector.minus(other).isSparse());
-            assertTrue(new DenseVector(difference).equals(
-                vector.minus(other), 0.0));
+            assertEquals(new DenseVector(difference), vector.minus(other), 0.0);
         }
     }
 
@@ -366,8 +365,8 @@ public class SparseVectorTest extends VectorTestHarness
         SparseVector result = (SparseVector) vector.clone();
         result.scaledPlusEquals(2.0, createStoring(6,
             new int[] {0, 2}, new double[] {1.0, 3.0}));
-        assertTrue(new DenseVector(3.0, 0.0, 8.0, 0.0, 0.0, 0.0).equals(
-            result, 0.0));
+        assertEquals(
+            new DenseVector(3.0, 0.0, 8.0, 0.0, 0.0, 0.0), result, 0.0);
         assertEquals(3, result.getEntryCount());
 
         // In place with a sum that cancels.
@@ -400,7 +399,7 @@ public class SparseVectorTest extends VectorTestHarness
         // Adding zero times a vector changes nothing, even with a NaN.
         result = (SparseVector) vector.clone();
         result.scaledPlusEquals(0.0, other);
-        assertTrue(vector.equals(result, 0.0));
+        assertEquals(vector, result, 0.0);
         assertEquals(3, result.getEntryCount());
 
         // Empty vectors.
@@ -438,8 +437,8 @@ public class SparseVectorTest extends VectorTestHarness
         final DenseVector dense = new DenseVector(
             Double.NaN, 2.0, Double.NaN, infinity, 5.0);
         dense.dotTimesEquals(vector);
-        assertTrue(new DenseVector(0.0, 8.0, Double.NaN, 0.0, 5.0).equals(
-            dense, 0.0));
+        assertEquals(
+            new DenseVector(0.0, 8.0, Double.NaN, 0.0, 5.0), dense, 0.0);
 
         // The same between two sparse vectors, in both orders. The last
         // element of the first vector meets an unstored one.
@@ -455,12 +454,12 @@ public class SparseVectorTest extends VectorTestHarness
         // A dense vector stores its zeros, so they are used.
         result = (SparseVector) other.clone();
         result.dotTimesEquals(new DenseVector(vector));
-        assertTrue(new DenseVector(Double.NaN, 8.0, Double.NaN, Double.NaN,
-            0.0).equals(result, 0.0));
+        assertEquals(new DenseVector(Double.NaN, 8.0, Double.NaN, Double.NaN,
+            0.0), result, 0.0);
 
         // Empty vectors.
         dense.dotTimesEquals(new SparseVector(5));
-        assertTrue(new DenseVector(5).equals(dense, 0.0));
+        assertEquals(new DenseVector(5), dense, 0.0);
         result.dotTimesEquals(new SparseVector(5));
         assertEquals(0, result.getEntryCount());
         result.dotTimesEquals(vector);
@@ -493,8 +492,8 @@ public class SparseVectorTest extends VectorTestHarness
         assertEquals(5.0, matrix.getElement(0, 2), 0.0);
         row.plusEquals(createStoring(4,
             new int[] {0, 3}, new double[] {2.0, 3.0}));
-        assertTrue(new DenseVector(2.0, 0.0, 5.0, 3.0).equals(
-            matrix.getRow(0), 0.0));
+        assertEquals(
+            new DenseVector(2.0, 0.0, 5.0, 3.0), matrix.getRow(0), 0.0);
 
         // Multiplied, which removes two elements.
         row.dotTimesEquals(createStoring(4,
@@ -540,7 +539,7 @@ public class SparseVectorTest extends VectorTestHarness
             assertStoresOnlyNonZeros(result, sum);
             result = (SparseVector) first.clone();
             result.scaledPlusEquals(scaleFactor, second);
-            assertTrue(new DenseVector(sum).equals(result, 0.0));
+            assertEquals(new DenseVector(sum), result, 0.0);
 
             assertEuclideanDistanceSquared(distance, first, second);
             assertEuclideanDistanceSquared(distance, first,
@@ -551,7 +550,7 @@ public class SparseVectorTest extends VectorTestHarness
             assertStoresOnlyNonZeros(result, product);
             final DenseVector dense = new DenseVector(first);
             dense.dotTimesEquals(second);
-            assertTrue(new DenseVector(product).equals(dense, 0.0));
+            assertEquals(new DenseVector(product), dense, 0.0);
         }
     }
 
@@ -657,7 +656,7 @@ public class SparseVectorTest extends VectorTestHarness
         final SparseVector actual,
         final double... expected)
     {
-        assertTrue(new DenseVector(expected).equals(actual, 0.0));
+        assertEquals(new DenseVector(expected), actual, 0.0);
         assertEquals(ArrayUtil.countNonZeros(expected),
             actual.getEntryCount());
     }

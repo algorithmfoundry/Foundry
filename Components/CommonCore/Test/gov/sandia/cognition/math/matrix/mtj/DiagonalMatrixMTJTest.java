@@ -246,7 +246,7 @@ public class DiagonalMatrixMTJTest
         System.out.println( "E1:\n" + e1 );
         System.out.println( "Result:\n" + r1 );
         assertEquals( e1, r1 );
-        assertTrue( e1.equals( r1, TOLERANCE )  );
+        assertEquals( e1, r1, TOLERANCE );
         assertEquals( m1.transpose().times( m ).transpose(), r1 );
         
         double[][] v2 = {{1.0, 2.0},{3.0, 4.0},{5.0, 6.0}};

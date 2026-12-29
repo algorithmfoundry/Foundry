@@ -135,7 +135,7 @@ public class UnsignedLogNumberTest
 
         assertEquals( r1, r1clone );
         r1.scaleEquals( scaleFactor );
-        assertTrue( r1.equals( r1clone.scale( scaleFactor ), epsilon ) );
+        assertEquals( r1, r1clone.scale( scaleFactor ), epsilon );
         assertFalse( r1.equals( r1clone ) );
 
         assertEquals( r1.scale( 2.0 ), r1.plus( r1 ) );
@@ -342,7 +342,7 @@ public class UnsignedLogNumberTest
         assertFalse( r1.equals( r1clone ) );
         assertEquals( r2, r2clone );
 
-        assertTrue( r1.equals( r1clone.dotTimes( r2 ), TOLERANCE ) );
+        assertEquals( r1, r1clone.dotTimes( r2 ), TOLERANCE );
 
         assertThrows(NullPointerException.class, () -> r1.dotTimes( null ));
     }
