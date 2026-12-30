@@ -27,6 +27,7 @@ import gov.sandia.cognition.math.signals.LinearDynamicalSystem;
 import java.util.Collections;
 import java.util.Random;
 import org.junit.Test;
+import static gov.sandia.cognition.testutil.AssertUtil.*;
 import static org.junit.Assert.*;
 
 /**
@@ -270,7 +271,7 @@ public class GradientCheckerTest
         machine.convertFromVector(parameters);
         assertEquals(0.0, instance.computeParameterGradientError(
             machine, this.createRandomVector(3)), this.epsilon);
-        assertTrue(parameters.equals(machine.convertToVector(), 0.0));
+        assertEquals(parameters, machine.convertToVector(), 0.0);
 
         // The input does not have to be a vector.
         final PolynomialFunction polynomial = new PolynomialFunction(3.0);

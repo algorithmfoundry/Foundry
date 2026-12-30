@@ -14,6 +14,8 @@
 
 package gov.sandia.cognition.text.relation;
 
+import gov.sandia.cognition.testutil.PropertyChecker;
+import java.util.Arrays;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
@@ -66,21 +68,11 @@ public class AbstractRelationTest
     @Test
     public void testSetSource()
     {
-        String source = null;
         AbstractRelation<String, Integer> instance = new DummyRelation();
-        assertSame(source, instance.getSource());
-
-        source = "test";
-        instance.setSource(source);
-        assertSame(source, instance.getSource());
-
-        source = "test2";
-        instance.setSource(source);
-        assertSame(source, instance.getSource());
-
-        source = null;
-        instance.setSource(source);
-        assertSame(source, instance.getSource());
+        PropertyChecker.checkGetSetSame(instance::getSource,
+            instance::setSource,
+            null,
+            Arrays.asList("test", "test2", null));
     }
 
     /**
@@ -99,21 +91,10 @@ public class AbstractRelationTest
     @Test
     public void testSetTarget()
     {
-        Integer target = null;
         AbstractRelation<String, Integer> instance = new DummyRelation();
-        assertSame(target, instance.getTarget());
-
-        target = 4;
-        instance.setTarget(target);
-        assertSame(target, instance.getTarget());
-        
-        target = 6;
-        instance.setTarget(target);
-        assertSame(target, instance.getTarget());
-
-        target = null;
-        instance.setTarget(target);
-        assertSame(target, instance.getTarget());
+        PropertyChecker.checkGetSet(instance::getTarget, instance::setTarget,
+            null,
+            Arrays.asList(4, 6, null));
     }
 
     public class DummyRelation

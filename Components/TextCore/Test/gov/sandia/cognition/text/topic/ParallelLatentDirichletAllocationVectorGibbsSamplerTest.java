@@ -16,11 +16,13 @@ package gov.sandia.cognition.text.topic;
 
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.testutil.PropertyChecker;
 import static gov.sandia.cognition.math.ProbabilityUtil.*;
 import java.io.IOException;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Random;
 import org.junit.Test;
 import static org.junit.Assert.*;
@@ -359,23 +361,12 @@ public class ParallelLatentDirichletAllocationVectorGibbsSamplerTest
     {
         ParallelLatentDirichletAllocationVectorGibbsSampler instance =
             new ParallelLatentDirichletAllocationVectorGibbsSampler();
-        assertNotNull(instance.getRandom());
-
         Random random = new Random(1);
-        instance.setRandom(random);
-        assertSame(random, instance.getRandom());
-
-        random = new Random(1);
-        instance.setRandom(random);
-        assertSame(random, instance.getRandom());
-
-        random = null;
-        instance.setRandom(random);
-        assertSame(random, instance.getRandom());
-        
-        random = new Random(1);
-        instance.setRandom(random);
-        assertSame(random, instance.getRandom());
+        assertNotNull(instance.getRandom());
+        PropertyChecker.checkGetSetSame(instance::getRandom,
+            instance::setRandom,
+            instance.getRandom(),
+            Arrays.asList(random, new Random(1), null, new Random(1)));
     }
 
     /**
@@ -393,23 +384,13 @@ public class ParallelLatentDirichletAllocationVectorGibbsSamplerTest
     @Test
     public void testSetTopicCount()
     {
-        int topicCount = ParallelLatentDirichletAllocationVectorGibbsSampler.DEFAULT_TOPIC_COUNT;
         ParallelLatentDirichletAllocationVectorGibbsSampler instance =
             new ParallelLatentDirichletAllocationVectorGibbsSampler();
-        assertEquals(topicCount, instance.getTopicCount());
-
-        topicCount = 77;
-        instance.setTopicCount(topicCount);
-        assertEquals(topicCount, instance.getTopicCount());
-
-
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setTopicCount(0));
-        assertEquals(topicCount, instance.getTopicCount());
-
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setTopicCount(-1));
-        assertEquals(topicCount, instance.getTopicCount());
+        PropertyChecker.checkGetSet(instance::getTopicCount,
+            instance::setTopicCount,
+            ParallelLatentDirichletAllocationVectorGibbsSampler.DEFAULT_TOPIC_COUNT,
+            Arrays.asList(77),
+            Arrays.asList(0, -1));
     }
 
     /**
@@ -427,22 +408,12 @@ public class ParallelLatentDirichletAllocationVectorGibbsSamplerTest
     @Test
     public void testSetAlpha()
     {
-        double alpha = ParallelLatentDirichletAllocationVectorGibbsSampler.DEFAULT_ALPHA;
         ParallelLatentDirichletAllocationVectorGibbsSampler instance =
             new ParallelLatentDirichletAllocationVectorGibbsSampler();
-        assertEquals(alpha, instance.getAlpha(), 0.0);
-
-        alpha = 1.1;
-        instance.setAlpha(alpha);
-        assertEquals(alpha, instance.getAlpha(), 0.0);
-
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setAlpha(0.0));
-        assertEquals(alpha, instance.getAlpha(), 0.0);
-
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setAlpha(-0.1));
-        assertEquals(alpha, instance.getAlpha(), 0.0);
+        PropertyChecker.checkGetSet(instance::getAlpha, instance::setAlpha,
+            ParallelLatentDirichletAllocationVectorGibbsSampler.DEFAULT_ALPHA,
+            Arrays.asList(1.1),
+            Arrays.asList(0.0, -0.1));
     }
 
     /**
@@ -460,22 +431,12 @@ public class ParallelLatentDirichletAllocationVectorGibbsSamplerTest
     @Test
     public void testSetBeta()
     {
-        double beta = ParallelLatentDirichletAllocationVectorGibbsSampler.DEFAULT_BETA;
         ParallelLatentDirichletAllocationVectorGibbsSampler instance =
             new ParallelLatentDirichletAllocationVectorGibbsSampler();
-        assertEquals(beta, instance.getBeta(), 0.0);
-
-        beta = 1.1;
-        instance.setBeta(beta);
-        assertEquals(beta, instance.getBeta(), 0.0);
-        
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setBeta(0.0));
-        assertEquals(beta, instance.getBeta(), 0.0);
-
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setBeta(-0.1));
-        assertEquals(beta, instance.getBeta(), 0.0);
+        PropertyChecker.checkGetSet(instance::getBeta, instance::setBeta,
+            ParallelLatentDirichletAllocationVectorGibbsSampler.DEFAULT_BETA,
+            Arrays.asList(1.1),
+            Arrays.asList(0.0, -0.1));
     }
 
     /**
@@ -493,23 +454,13 @@ public class ParallelLatentDirichletAllocationVectorGibbsSamplerTest
     @Test
     public void testSetBurnInIterations()
     {
-        int burnInIterations = ParallelLatentDirichletAllocationVectorGibbsSampler.DEFAULT_BURN_IN_ITERATIONS;
         ParallelLatentDirichletAllocationVectorGibbsSampler instance =
             new ParallelLatentDirichletAllocationVectorGibbsSampler();
-        assertEquals(burnInIterations, instance.getBurnInIterations());
-
-        burnInIterations = 0;
-        instance.setBurnInIterations(burnInIterations);
-        assertEquals(burnInIterations, instance.getBurnInIterations());
-
-        burnInIterations = 101;
-        instance.setBurnInIterations(burnInIterations);
-        assertEquals(burnInIterations, instance.getBurnInIterations());
-
-
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setBurnInIterations(-1));
-        assertEquals(burnInIterations, instance.getBurnInIterations());
+        PropertyChecker.checkGetSet(instance::getBurnInIterations,
+            instance::setBurnInIterations,
+            ParallelLatentDirichletAllocationVectorGibbsSampler.DEFAULT_BURN_IN_ITERATIONS,
+            Arrays.asList(0, 101),
+            Arrays.asList(-1));
     }
 
     /**
@@ -527,26 +478,13 @@ public class ParallelLatentDirichletAllocationVectorGibbsSamplerTest
     @Test
     public void testSetIterationsPerSample()
     {
-        int iterationsPerSample = ParallelLatentDirichletAllocationVectorGibbsSampler.DEFAULT_ITERATIONS_PER_SAMPLE;
         ParallelLatentDirichletAllocationVectorGibbsSampler instance =
             new ParallelLatentDirichletAllocationVectorGibbsSampler();
-        assertEquals(iterationsPerSample, instance.getIterationsPerSample());
-
-        iterationsPerSample = 1;
-        instance.setIterationsPerSample(iterationsPerSample);
-        assertEquals(iterationsPerSample, instance.getIterationsPerSample());
-
-        iterationsPerSample = 12;
-        instance.setIterationsPerSample(iterationsPerSample);
-        assertEquals(iterationsPerSample, instance.getIterationsPerSample());
-
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setIterationsPerSample(0));
-        assertEquals(iterationsPerSample, instance.getIterationsPerSample());
-
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setIterationsPerSample(-1));
-        assertEquals(iterationsPerSample, instance.getIterationsPerSample());
+        PropertyChecker.checkGetSet(instance::getIterationsPerSample,
+            instance::setIterationsPerSample,
+            ParallelLatentDirichletAllocationVectorGibbsSampler.DEFAULT_ITERATIONS_PER_SAMPLE,
+            Arrays.asList(1, 12),
+            Arrays.asList(0, -1));
     }
 
 }

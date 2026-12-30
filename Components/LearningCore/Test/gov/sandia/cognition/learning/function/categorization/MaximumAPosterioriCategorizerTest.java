@@ -25,6 +25,7 @@ import gov.sandia.cognition.statistics.ProbabilityFunction;
 import gov.sandia.cognition.statistics.distribution.DefaultDataDistribution;
 import gov.sandia.cognition.statistics.distribution.MultivariateGaussian;
 import gov.sandia.cognition.statistics.distribution.UnivariateGaussian;
+import gov.sandia.cognition.testutil.AssertUtil;
 import gov.sandia.cognition.util.WeightedValue;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -252,8 +253,8 @@ public class MaximumAPosterioriCategorizerTest
             "a", 1.0, new MultivariateGaussian.PDF(meanA, covariance));
         instance.addCategory(
             "b", 3.0, new MultivariateGaussian.PDF(meanB, covariance));
-        assertTrue(new Vector2(-2.5, 0.75).equals(
-            instance.getMean(), TOLERANCE));
+        AssertUtil.assertEquals(
+            new Vector2(-2.5, 0.75), instance.getMean(), TOLERANCE);
 
         // The means of the conditionals have to stay the same.
         assertEquals(new Vector2(2.0, 0.0), meanA);

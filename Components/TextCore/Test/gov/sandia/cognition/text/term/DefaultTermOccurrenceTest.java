@@ -14,6 +14,8 @@
 
 package gov.sandia.cognition.text.term;
 
+import gov.sandia.cognition.testutil.PropertyChecker;
+import java.util.Arrays;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
@@ -92,17 +94,10 @@ public class DefaultTermOccurrenceTest
     @Test
     public void testSetTerm()
     {
-        DefaultTerm term = null;
         DefaultTermOccurrence instance = new DefaultTermOccurrence();
-        assertSame(term, instance.getTerm());
-
-        term = new DefaultTerm();
-        instance.setTerm(term);
-        assertSame(term, instance.getTerm());
-
-        term = null;
-        instance.setTerm(term);
-        assertSame(term, instance.getTerm());
+        PropertyChecker.checkGetSetSame(instance::getTerm, instance::setTerm,
+            null,
+            Arrays.asList(new DefaultTerm(), null));
     }
 
 

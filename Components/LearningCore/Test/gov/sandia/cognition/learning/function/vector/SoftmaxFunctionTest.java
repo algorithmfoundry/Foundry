@@ -13,6 +13,7 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import java.util.Random;
 import org.junit.Test;
+import static gov.sandia.cognition.testutil.AssertUtil.*;
 import static org.junit.Assert.*;
 
 /**
@@ -77,8 +78,9 @@ public class SoftmaxFunctionTest
         double x = random.nextGaussian();
         double y0 = SigmoidFunction.logistic(x);
         double y1 = 1.0 - y0;
-        assertTrue(vf.copyValues(y0, y1).equals(
-            instance.evaluate(vf.copyValues(x, 0)), 1e-10));
+        assertEquals(
+            vf.copyValues(y0, y1),
+            instance.evaluate(vf.copyValues(x, 0)), 1e-10);
 
         Vector input = vf.createUniformRandom(10, random);
         Vector inputCopy = input.clone();

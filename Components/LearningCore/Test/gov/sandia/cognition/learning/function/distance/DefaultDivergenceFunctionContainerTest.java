@@ -14,8 +14,8 @@
 
 package gov.sandia.cognition.learning.function.distance;
 
-import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.Arrays;
 import junit.framework.TestCase;
 

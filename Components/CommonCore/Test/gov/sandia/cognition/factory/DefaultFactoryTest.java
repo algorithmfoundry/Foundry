@@ -19,8 +19,10 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.DenseVector;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import gov.sandia.cognition.testutil.PropertyChecker;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import java.util.ArrayList;
+import java.util.Arrays;
 import junit.framework.TestCase;
 import static org.junit.Assert.assertThrows;
 
@@ -77,24 +79,12 @@ public class DefaultFactoryTest
     {
         Class<? extends Vector> createdClass = Vector3.class;
         DefaultFactory<Vector> instance = new DefaultFactory<Vector>(createdClass);
-        assertSame(createdClass, instance.getCreatedClass());
-        
-        createdClass = Vector2.class;
-        instance.setCreatedClass(createdClass);
-        assertSame(createdClass, instance.getCreatedClass());
-        
-        
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setCreatedClass(null));
-        
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setCreatedClass(Vector.class));
-        
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setCreatedClass(AbstractVector.class));
-        
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setCreatedClass(DenseVector.class));
+        PropertyChecker.checkGetSet(instance::getCreatedClass,
+            instance::setCreatedClass,
+            createdClass,
+            Arrays.asList(Vector2.class),
+            Arrays.asList(
+                null, Vector.class, AbstractVector.class, DenseVector.class));
     }
 
     /**

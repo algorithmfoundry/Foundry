@@ -14,9 +14,9 @@ package gov.sandia.cognition.learning.algorithm.perceptron;
 
 import gov.sandia.cognition.learning.algorithm.perceptron.KernelizableBinaryCategorizerOnlineLearner;
 import gov.sandia.cognition.learning.algorithm.perceptron.OnlineShiftingPerceptron;
-import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.mtj.SparseVectorFactoryMTJ;
 import gov.sandia.cognition.math.matrix.VectorFactory;
+import gov.sandia.cognition.testutil.PropertyChecker;
 import org.junit.Test;
 import java.util.Arrays;
 import static org.junit.Assert.*;

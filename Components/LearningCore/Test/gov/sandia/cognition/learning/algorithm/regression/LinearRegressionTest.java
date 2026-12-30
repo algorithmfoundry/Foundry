@@ -26,6 +26,7 @@ import gov.sandia.cognition.learning.function.vector.ScalarBasisSet;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.statistics.distribution.MultivariateGaussian;
+import gov.sandia.cognition.testutil.AssertUtil;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
@@ -246,7 +247,7 @@ public class LinearRegressionTest
                 new LinearRegression(0.5, false).learn(data).convertToVector();
             final Vector actual =
                 new LinearRegression(0.5, true).learn(data).convertToVector();
-            assertTrue(expected.equals(actual, 1e-10));
+            AssertUtil.assertEquals(expected, actual, 1e-10);
 
             final double value = random.nextGaussian();
             data.add(new DefaultInputOutputPair<Vector, Double>(
@@ -637,15 +638,17 @@ public class LinearRegressionTest
         }
 
         final LinearRegression instance = new LinearRegression();
-        assertTrue(instance.learn(repeated).convertToVector().equals(
-            instance.learn(weighted).convertToVector(), 1e-10));
+        AssertUtil.assertEquals(
+            instance.learn(repeated).convertToVector(),
+            instance.learn(weighted).convertToVector(), 1e-10);
 
         instance.setUsePseudoInverse(false);
         for (final double regularization : new double[] {0.0, 2.0})
         {
             instance.setRegularization(regularization);
-            assertTrue(instance.learn(repeated).convertToVector().equals(
-                instance.learn(weighted).convertToVector(), 1e-10));
+            AssertUtil.assertEquals(
+                instance.learn(repeated).convertToVector(),
+                instance.learn(weighted).convertToVector(), 1e-10);
         }
     }
 

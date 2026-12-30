@@ -16,6 +16,7 @@ package gov.sandia.cognition.statistics;
 
 import gov.sandia.cognition.math.Ring;
 import gov.sandia.cognition.math.RingAccumulator;
+import gov.sandia.cognition.testutil.AssertUtil;
 import java.util.ArrayList;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -109,7 +110,7 @@ public abstract class MultivariateDistributionTestHarness<RingType extends Ring<
             assertNotNull( y1 );
             assertNotNull( y2 );
             assertNotSame( y1, y2 );
-            assertTrue( y1.equals(y2, TOLERANCE ) );
+            AssertUtil.assertEquals( y1, y2, TOLERANCE );
         }
 
     }
@@ -154,7 +155,7 @@ public abstract class MultivariateDistributionTestHarness<RingType extends Ring<
         assertNotNull( x1 );
         assertNotNull( x2 );
         assertNotSame( x1, x2 );
-        assertTrue( x1.equals( x2, TOLERANCE ) );
+        AssertUtil.assertEquals( x1, x2, TOLERANCE );
 
     }
 
@@ -182,7 +183,7 @@ public abstract class MultivariateDistributionTestHarness<RingType extends Ring<
             assertNotNull( y1 );
             assertNotNull( y2 );
             assertNotSame( y1, y2 );
-            assertTrue( y1.equals(y2, TOLERANCE ) );
+            AssertUtil.assertEquals( y1, y2, TOLERANCE );
         }
 
     }
@@ -214,7 +215,7 @@ public abstract class MultivariateDistributionTestHarness<RingType extends Ring<
             assertNotNull(y1);
             assertNotNull(y2);
             assertNotSame(y1, y2);
-            assertTrue(y1.equals(y2, TOLERANCE));
+            AssertUtil.assertEquals(y1, y2, TOLERANCE);
         }
     }
 

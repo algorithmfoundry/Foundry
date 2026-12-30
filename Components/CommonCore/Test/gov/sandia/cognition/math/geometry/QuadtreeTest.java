@@ -17,6 +17,7 @@ package gov.sandia.cognition.math.geometry;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import gov.sandia.cognition.testutil.PropertyChecker;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.util.ArrayList;
@@ -260,20 +261,12 @@ public class QuadtreeTest extends TestCase
      */
     public void testSetSplitThreshold()
     {
-        int splitThreshold = Quadtree.DEFAULT_SPLIT_THRESHOLD;
         Quadtree<Vector2> instance = new Quadtree<Vector2>();
-        assertEquals(splitThreshold, instance.getSplitThreshold());
-        
-        splitThreshold = 1;
-        instance.setSplitThreshold(splitThreshold);
-        assertEquals(splitThreshold, instance.getSplitThreshold());
-        
-        splitThreshold = 100;
-        instance.setSplitThreshold(splitThreshold);
-        assertEquals(splitThreshold, instance.getSplitThreshold());
-        
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setSplitThreshold(0));
+        PropertyChecker.checkGetSet(instance::getSplitThreshold,
+            instance::setSplitThreshold,
+            Quadtree.DEFAULT_SPLIT_THRESHOLD,
+            Arrays.asList(1, 100),
+            Arrays.asList(0));
     }
     
     /**

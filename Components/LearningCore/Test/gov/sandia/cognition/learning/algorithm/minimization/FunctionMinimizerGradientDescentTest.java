@@ -15,9 +15,9 @@
 
 package gov.sandia.cognition.learning.algorithm.minimization;
 
-import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.DifferentiableEvaluator;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.Arrays;
 
 /**

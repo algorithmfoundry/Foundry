@@ -13,7 +13,9 @@
 package gov.sandia.cognition.text.convert;
 
 import gov.sandia.cognition.collection.CollectionUtil;
+import gov.sandia.cognition.testutil.PropertyChecker;
 import gov.sandia.cognition.text.Textual;
+import java.util.Arrays;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
@@ -82,26 +84,15 @@ public class SingleToMultiTextualConverterAdapterTest
     @Test
     public void testSetConverter()
     {
-        SingleTextualConverter<Object, ?> converter = null;
         SingleToMultiTextualConverterAdapter<Object, Textual> instance =
             new SingleToMultiTextualConverterAdapter<Object, Textual>();
-        assertEquals(converter, instance.getConverter());
-
-        converter = new ObjectToStringTextualConverter();
-        instance.setConverter(converter);
-        assertEquals(converter, instance.getConverter());
-
-        converter = new ObjectToStringTextualConverter();
-        instance.setConverter(converter);
-        assertEquals(converter, instance.getConverter());
-
-        converter = null;
-        instance.setConverter(converter);
-        assertEquals(converter, instance.getConverter());
-
-        converter = new ObjectToStringTextualConverter();
-        instance.setConverter(converter);
-        assertEquals(converter, instance.getConverter());
+        PropertyChecker.checkGetSet(instance::getConverter,
+            instance::setConverter,
+            null,
+            Arrays.asList(
+                new ObjectToStringTextualConverter(),
+                new ObjectToStringTextualConverter(), null,
+                new ObjectToStringTextualConverter()));
     }
 
 }

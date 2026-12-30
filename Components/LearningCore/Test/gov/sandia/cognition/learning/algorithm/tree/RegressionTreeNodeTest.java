@@ -19,9 +19,9 @@ import gov.sandia.cognition.learning.function.categorization.VectorElementThresh
 import gov.sandia.cognition.learning.function.kernel.LinearKernel;
 import junit.framework.*;
 import gov.sandia.cognition.learning.function.scalar.KernelScalarFunction;
-import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import gov.sandia.cognition.testutil.PropertyChecker;
 import gov.sandia.cognition.util.DefaultWeightedValue;
 import java.util.Arrays;
 import java.util.Collections;

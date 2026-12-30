@@ -19,6 +19,7 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
 import org.junit.Test;
+import static gov.sandia.cognition.testutil.AssertUtil.*;
 import static org.junit.Assert.*;
 
 /**
@@ -64,8 +65,8 @@ public class NormalizedLogLocalTermWeighterTest
         Vector inputClone = input.clone();
         double normalizer = Math.log(1.0 + 4.0 / 3.0);
         Vector expected = new Vector3(Math.log(4.0) / normalizer, 0.0, Math.log(2.0) / normalizer);
-        assertTrue(expected.equals(instance.computeLocalWeights(
-            input), EPSILON));
+        assertEquals(
+            expected, instance.computeLocalWeights(input), EPSILON);
         assertEquals(inputClone, input);
 
         input = new Vector3();
@@ -80,8 +81,8 @@ public class NormalizedLogLocalTermWeighterTest
         inputClone = input.clone();
         normalizer = Math.log(1.0 + 3.3 / 3.0);
         expected = new Vector3(0.0, 0.0, Math.log(3.3) / normalizer);
-        assertTrue(expected.equals(instance.computeLocalWeights(
-            input), EPSILON));
+        assertEquals(
+            expected, instance.computeLocalWeights(input), EPSILON);
         assertEquals(inputClone, input);
     }
 

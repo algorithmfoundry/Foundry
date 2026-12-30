@@ -14,6 +14,8 @@
 
 package gov.sandia.cognition.algorithm;
 
+import gov.sandia.cognition.testutil.PropertyChecker;
+import java.util.Arrays;
 import java.util.LinkedList;
 import junit.framework.TestCase;
 
@@ -164,20 +166,13 @@ public class AbstractIterativeAlgorithmTest
     public void testSetListeners()
     {
         DummyIterativeAlgorithm instance = new DummyIterativeAlgorithm();
-        assertNull(instance.getListeners());
-        
         LinkedList<IterativeAlgorithmListener> listeners = 
             new LinkedList<IterativeAlgorithmListener>();
-        instance.setListeners(listeners);
-        assertSame(listeners, instance.getListeners());
-        
-        listeners = 
-            new LinkedList<IterativeAlgorithmListener>();
-        instance.setListeners(listeners);
-        assertSame(listeners, instance.getListeners());
-        
-        instance.setListeners(null);
-        assertNull(instance.getListeners());
+        PropertyChecker.checkGetSetSame(instance::getListeners,
+            instance::setListeners,
+            null,
+            Arrays.asList(
+                listeners, new LinkedList<IterativeAlgorithmListener>(), null));
     }
     
     public static class DummyIterativeAlgorithm

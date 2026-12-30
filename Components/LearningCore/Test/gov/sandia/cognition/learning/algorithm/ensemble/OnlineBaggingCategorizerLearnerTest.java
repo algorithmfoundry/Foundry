@@ -25,7 +25,7 @@ import gov.sandia.cognition.learning.algorithm.ensemble.BaggingCategorizerLearne
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.learning.algorithm.ensemble.VotingCategorizerEnsemble;
 import gov.sandia.cognition.learning.function.categorization.LinearBinaryCategorizer;
-import gov.sandia.cognition.learning.test.PropertyChecker;
+import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.Random;
 import org.junit.Test;
 import static org.junit.Assert.*;

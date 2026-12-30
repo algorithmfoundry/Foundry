@@ -23,6 +23,7 @@ import gov.sandia.cognition.text.term.vector.weighter.local.LogLocalTermWeighter
 import gov.sandia.cognition.text.term.vector.weighter.local.TermFrequencyLocalTermWeighter;
 import gov.sandia.cognition.text.term.vector.weighter.normalize.UnitTermWeightNormalizer;
 import org.junit.Test;
+import static gov.sandia.cognition.testutil.AssertUtil.*;
 import static org.junit.Assert.*;
 
 /**
@@ -59,24 +60,24 @@ public class CommonTermWeighterFactoryTest
         Vector input = new Vector3(7.0, 0.0, 1.0);
         Vector expected = new Vector3(7.0 / 8.0, 0.0, 1.0 / 8.0);
         Vector actual = result.evaluate(input);
-        assertTrue(expected.equals(actual, epsilon));
+        assertEquals(expected, actual, epsilon);
 
 
         input = new Vector3(1.0, 0.0, 0.0);
         expected = new Vector3(1.0, 0.0, 0.0);
         actual = result.evaluate(input);
-        assertTrue(expected.equals(actual, epsilon));
+        assertEquals(expected, actual, epsilon);
 
         
         input = new Vector3(0.25, 0.0, 0.75);
         expected = new Vector3(0.25, 0.0, 0.75);
         actual = result.evaluate(input);
-        assertTrue(expected.equals(actual, epsilon));
+        assertEquals(expected, actual, epsilon);
 
         input = new Vector3();
         expected = new Vector3();
         actual = result.evaluate(input);
-        assertTrue(expected.equals(actual, epsilon));
+        assertEquals(expected, actual, epsilon);
     }
 
     /**
@@ -104,18 +105,18 @@ public class CommonTermWeighterFactoryTest
         Vector input = new Vector3(7.0, 0.0, 1.0);
         Vector expected = new Vector3(0.0, 0.0, 0.0359);
         Vector actual = result.evaluate(input);
-        assertTrue(expected.equals(actual, epsilon));
+        assertEquals(expected, actual, epsilon);
 
 
         result.getGlobalWeighter().add(new Vector3(0.0, 1.0, 0.0));
         expected = new Vector3(0.1952, 0.0, 0.0638);
         actual = result.evaluate(input);
-        assertTrue(expected.equals(actual, epsilon));
+        assertEquals(expected, actual, epsilon);
 
         result.getGlobalWeighter().remove(new Vector3(0.0, 1.0, 0.0));
         expected = new Vector3(0.0, 0.0, 0.0359);
         actual = result.evaluate(input);
-        assertTrue(expected.equals(actual, epsilon));
+        assertEquals(expected, actual, epsilon);
     }
 
 /**
@@ -143,18 +144,18 @@ public class CommonTermWeighterFactoryTest
         Vector input = new Vector3(7.0, 0.0, 1.0);
         Vector expected = new Vector3(0.0, 0.0, 0.0359).unitVector();
         Vector actual = result.evaluate(input);
-        assertTrue(expected.equals(actual, epsilon));
+        assertEquals(expected, actual, epsilon);
 
 
         result.getGlobalWeighter().add(new Vector3(0.0, 1.0, 0.0));
         expected = new Vector3(0.1952, 0.0, 0.0638).unitVector();
         actual = result.evaluate(input);
-        assertTrue(expected.equals(actual, epsilon));
+        assertEquals(expected, actual, epsilon);
 
         result.getGlobalWeighter().remove(new Vector3(0.0, 1.0, 0.0));
         expected = new Vector3(0.0, 0.0, 0.0359).unitVector();
         actual = result.evaluate(input);
-        assertTrue(expected.equals(actual, epsilon));
+        assertEquals(expected, actual, epsilon);
     }
 
     /**
@@ -182,17 +183,17 @@ public class CommonTermWeighterFactoryTest
         Vector input = new Vector3(7.0, 0.0, 1.0);
         Vector expected = new Vector3(0.1821, 0.0, 0.1732);
         Vector actual = result.evaluate(input);
-        assertTrue(expected.equals(actual, epsilon));
+        assertEquals(expected, actual, epsilon);
 
         result.getGlobalWeighter().add(new Vector3(0.0, 1.0, 0.0));
         expected = new Vector3(0.4452, 0.0, 0.2453);
         actual = result.evaluate(input);
-        assertTrue(expected.equals(actual, epsilon));
+        assertEquals(expected, actual, epsilon);
 
         result.getGlobalWeighter().remove(new Vector3(0.0, 1.0, 0.0));
         expected = new Vector3(0.1821, 0.0, 0.1732);
         actual = result.evaluate(input);
-        assertTrue(expected.equals(actual, epsilon));
+        assertEquals(expected, actual, epsilon);
     }
 
     /**
@@ -220,17 +221,17 @@ public class CommonTermWeighterFactoryTest
         Vector input = new Vector3(7.0, 0.0, 1.0);
         Vector expected = new Vector3(1.8417, 0.0, 0.4901);
         Vector actual = result.evaluate(input);
-        assertTrue(expected.equals(actual, epsilon));
+        assertEquals(expected, actual, epsilon);
 
         result.getGlobalWeighter().add(new Vector3(0.0, 1.0, 0.0));
         expected = new Vector3(1.4733, 0.0, 0.3921);
         actual = result.evaluate(input);
-        assertTrue(expected.equals(actual, epsilon));
+        assertEquals(expected, actual, epsilon);
 
         result.getGlobalWeighter().remove(new Vector3(0.0, 1.0, 0.0));
         expected = new Vector3(1.8417, 0.0, 0.4901);
         actual = result.evaluate(input);
-        assertTrue(expected.equals(actual, epsilon));
+        assertEquals(expected, actual, epsilon);
     }
 
 }

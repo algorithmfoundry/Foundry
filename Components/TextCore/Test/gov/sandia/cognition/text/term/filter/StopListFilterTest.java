@@ -14,8 +14,10 @@
 
 package gov.sandia.cognition.text.term.filter;
 
+import gov.sandia.cognition.testutil.PropertyChecker;
 import gov.sandia.cognition.text.term.TermOccurrence;
 import gov.sandia.cognition.text.token.DefaultToken;
+import java.util.Arrays;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.Test;
@@ -87,21 +89,11 @@ public class StopListFilterTest
     @Test
     public void testSetStopList()
     {
-        StopList stopList = null;
         StopListFilter instance = new StopListFilter();
-        assertSame(stopList, instance.getStopList());
-
-        stopList = new DefaultStopList();
-        instance.setStopList(stopList);
-        assertSame(stopList, instance.getStopList());
-
-        stopList = new DefaultStopList();
-        instance.setStopList(stopList);
-        assertSame(stopList, instance.getStopList());
-
-        stopList = null;
-        instance.setStopList(stopList);
-        assertSame(stopList, instance.getStopList());
+        PropertyChecker.checkGetSetSame(instance::getStopList,
+            instance::setStopList,
+            null,
+            Arrays.asList(new DefaultStopList(), new DefaultStopList(), null));
     }
 
 }

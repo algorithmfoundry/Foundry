@@ -23,6 +23,7 @@ import gov.sandia.cognition.math.matrix.mtj.DenseMatrixFactoryMTJ;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
 import gov.sandia.cognition.math.matrix.mtj.decomposition.CholeskyDecompositionMTJ;
 import gov.sandia.cognition.statistics.distribution.MultivariateGaussian;
+import gov.sandia.cognition.testutil.AssertUtil;
 import java.util.ArrayList;
 import java.util.Collections;
 import junit.framework.TestCase;
@@ -285,7 +286,7 @@ public class MultivariateDecorrelatorTest
         MultivariateDecorrelator instance = learner.learn(data);
 
         Vector mean = MultivariateStatisticsUtil.computeMean(data);
-        assertTrue( mean.equals( instance.getMean(), TOLERANCE ) );
+        AssertUtil.assertEquals( mean, instance.getMean(), TOLERANCE );
 
         Matrix Chat = instance.getCovariance();
         final int M = mean.getDimensionality();

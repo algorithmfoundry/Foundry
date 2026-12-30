@@ -14,6 +14,8 @@
 
 package gov.sandia.cognition.util;
 
+import gov.sandia.cognition.testutil.PropertyChecker;
+import java.util.Arrays;
 import java.util.Date;
 import junit.framework.TestCase;
 
@@ -58,28 +60,10 @@ public class DefaultTemporalValueTest extends TestCase {
      */
     public void testSetTime()
     {
-        Date time = null;
-        
         DefaultTemporalValue<String> instance = new DefaultTemporalValue<String>();
-        assertSame(time, instance.getTime());
-        
-        time = new Date();
-        instance.setTime(time);
-        assertSame(time, instance.getTime());
-        
-        time = new Date();
-        instance.setTime(time);
-        assertSame(time, instance.getTime());
-        
-        
-        time = new Date(0);
-        instance.setTime(time);
-        assertSame(time, instance.getTime());
-        
-        
-        time = null;
-        instance.setTime(time);
-        assertSame(time, instance.getTime());
+        PropertyChecker.checkGetSetSame(instance::getTime, instance::setTime,
+            null,
+            Arrays.asList(new Date(), new Date(), new Date(0), null));
     }
 
     /**

@@ -22,6 +22,7 @@ import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.data.feature.VectorStandardizer;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.testutil.AssertUtil;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedList;
@@ -253,8 +254,8 @@ public class LogisticRegressionTest
         assertEquals(parameters, instance.convertToVector());
 
         // The reverse gives back the function of standardized vectors.
-        assertTrue(parameters.equals(result.unstandardize(
-            standardizer.reverse()).convertToVector(), 1e-10));
+        AssertUtil.assertEquals(parameters, result.unstandardize(
+            standardizer.reverse()).convertToVector(), 1e-10);
     }
 
 }

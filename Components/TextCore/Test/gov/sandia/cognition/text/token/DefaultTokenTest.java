@@ -14,7 +14,9 @@
 
 package gov.sandia.cognition.text.token;
 
+import gov.sandia.cognition.testutil.PropertyChecker;
 import gov.sandia.cognition.text.term.DefaultTerm;
+import java.util.Arrays;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
@@ -133,17 +135,10 @@ public class DefaultTokenTest
     @Test
     public void testSetText()
     {
-        String text = null;
         DefaultToken instance = new DefaultToken();
-        assertSame(text, instance.getText());
-
-        text = "test";
-        instance.setText(text);
-        assertSame(text, instance.getText());
-
-        text = null;
-        instance.setText(text);
-        assertSame(text, instance.getText());
+        PropertyChecker.checkGetSetSame(instance::getText, instance::setText,
+            null,
+            Arrays.asList("test", null));
     }
 
     /**

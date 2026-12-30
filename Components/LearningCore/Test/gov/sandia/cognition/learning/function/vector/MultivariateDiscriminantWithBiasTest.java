@@ -25,6 +25,7 @@ import gov.sandia.cognition.math.matrix.custom.CustomSparseVectorFactory;
 import gov.sandia.cognition.math.matrix.mtj.DenseVectorFactoryMTJ;
 import gov.sandia.cognition.math.matrix.mtj.SparseVectorFactoryMTJ;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
+import gov.sandia.cognition.testutil.AssertUtil;
 import static org.junit.Assert.assertThrows;
 
 /**
@@ -205,9 +206,9 @@ public class MultivariateDiscriminantWithBiasTest
             {
                 final Vector input = VectorFactory.getDefault()
                     .createUniformRandom(3, -1000.0, 1000.0, random);
-                assertTrue(
-                    instance.evaluate(standardizer.evaluate(input)).equals(
-                        result.evaluate(input), 1e-8));
+                AssertUtil.assertEquals(
+                    instance.evaluate(standardizer.evaluate(input)),
+                    result.evaluate(input), 1e-8);
             }
 
             // The original function is not changed.

@@ -12,10 +12,12 @@
 
 package gov.sandia.cognition.text.convert;
 
+import gov.sandia.cognition.testutil.PropertyChecker;
 import gov.sandia.cognition.text.document.DefaultDocument;
 import gov.sandia.cognition.text.document.DefaultTextField;
 import gov.sandia.cognition.text.document.AbstractDocument;
 import gov.sandia.cognition.text.document.Field;
+import java.util.Arrays;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
@@ -92,30 +94,12 @@ public class DocumentSingleFieldConverterTest
     @Test
     public void testSetFieldName()
     {
-        String fieldName = AbstractDocument.BODY_FIELD_NAME;
         DocumentSingleFieldConverter instance =
             new DocumentSingleFieldConverter();
-        assertSame(fieldName, instance.getFieldName());
-
-        fieldName = "a field";
-        instance.setFieldName(fieldName);
-        assertSame(fieldName, instance.getFieldName());
-
-        fieldName = "another field";
-        instance.setFieldName(fieldName);
-        assertSame(fieldName, instance.getFieldName());
-
-        fieldName = "";
-        instance.setFieldName(fieldName);
-        assertSame(fieldName, instance.getFieldName());
-
-        fieldName = null;
-        instance.setFieldName(fieldName);
-        assertSame(fieldName, instance.getFieldName());
-        
-        fieldName = "title";
-        instance.setFieldName(fieldName);
-        assertSame(fieldName, instance.getFieldName());
+        PropertyChecker.checkGetSetSame(instance::getFieldName,
+            instance::setFieldName,
+            AbstractDocument.BODY_FIELD_NAME,
+            Arrays.asList("a field", "another field", "", null, "title"));
     }
 
 }

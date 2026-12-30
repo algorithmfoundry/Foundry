@@ -14,8 +14,8 @@
 
 package gov.sandia.cognition.statistics.bayesian;
 
-import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.statistics.distribution.MultivariateGaussian;
+import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.Arrays;
 
 /**

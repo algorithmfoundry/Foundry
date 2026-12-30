@@ -25,6 +25,7 @@ import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.VectorizableVectorFunction;
 import gov.sandia.cognition.math.signals.LinearDynamicalSystem;
+import gov.sandia.cognition.testutil.AssertUtil;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import java.util.Random;
 import junit.framework.TestCase;
@@ -455,8 +456,8 @@ public class GradientDescendableApproximatorTest extends TestCase
         final Matrix gradient =
             GradientDescendableApproximator.computeParameterGradient(
                 function, input, DELTA_SIZE);
-        assertTrue(gradient.equals(
-            MatrixFactory.getDefault().createDiagonal(input), 1e-5));
+        AssertUtil.assertEquals(
+            MatrixFactory.getDefault().createDiagonal(input), gradient, 1e-5);
         assertEquals(0, function.evaluationsLeft);
         assertEquals(expected, function.convertToVector());
 
@@ -491,7 +492,7 @@ public class GradientDescendableApproximatorTest extends TestCase
         final Matrix expected = MatrixFactory.getDefault().copyArray(
             new double[][] {{2.0, 3.0}});
         final Matrix first = instance.computeParameterGradient(input);
-        assertTrue(expected.equals(first, 1e-5));
+        AssertUtil.assertEquals(expected, first, 1e-5);
         assertSame(state, function.getState());
         assertEquals(factory.copyValues(2.0), state);
 
@@ -500,9 +501,9 @@ public class GradientDescendableApproximatorTest extends TestCase
 
         // It also works from the default state, when none has been set.
         function.setState(null);
-        assertTrue(MatrixFactory.getDefault().copyArray(
-            new double[][] {{0.0, 3.0}}).equals(
-                instance.computeParameterGradient(input), 1e-5));
+        AssertUtil.assertEquals(MatrixFactory.getDefault().copyArray(
+            new double[][] {{0.0, 3.0}}),
+            instance.computeParameterGradient(input), 1e-5);
         assertEquals(function.createDefaultState(), function.getState());
     }
 
@@ -526,8 +527,8 @@ public class GradientDescendableApproximatorTest extends TestCase
         final Matrix gradient =
             GradientDescendableApproximator.computeParameterGradient(
                 function, input, DELTA_SIZE);
-        assertTrue(gradient.equals(
-            MatrixFactory.getDefault().createDiagonal(input), 1e-5));
+        AssertUtil.assertEquals(
+            MatrixFactory.getDefault().createDiagonal(input), gradient, 1e-5);
         assertEquals(0, function.evaluationsLeft);
         assertSame(state, function.getState());
         assertEquals(expected, state);

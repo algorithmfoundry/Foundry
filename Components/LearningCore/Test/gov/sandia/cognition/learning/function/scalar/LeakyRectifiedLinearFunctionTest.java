@@ -8,8 +8,8 @@
 
 package gov.sandia.cognition.learning.function.scalar;
 
-import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.DifferentiableUnivariateScalarFunction;
+import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.Arrays;
 import org.junit.Test;
 import static org.junit.Assert.*;

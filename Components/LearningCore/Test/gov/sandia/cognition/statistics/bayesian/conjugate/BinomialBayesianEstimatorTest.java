@@ -14,10 +14,10 @@
 
 package gov.sandia.cognition.statistics.bayesian.conjugate;
 
-import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.statistics.distribution.BetaBinomialDistribution;
 import gov.sandia.cognition.statistics.distribution.BetaDistribution;
 import gov.sandia.cognition.statistics.distribution.BinomialDistribution;
+import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.Arrays;
 import java.util.List;
 

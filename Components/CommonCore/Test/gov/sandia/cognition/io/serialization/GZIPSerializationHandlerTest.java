@@ -14,7 +14,9 @@
 
 package gov.sandia.cognition.io.serialization;
 
+import gov.sandia.cognition.testutil.PropertyChecker;
 import java.io.Serializable;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 
@@ -84,22 +86,14 @@ public class GZIPSerializationHandlerTest
      */
     public void testSetBaseHandler()
     {
-        StreamSerializationHandler<Serializable> baseHandler = null;
         GZIPSerializationHandler<Serializable> instance =
             new GZIPSerializationHandler<Serializable>();
-        assertSame(baseHandler, instance.getBaseHandler());
-
-        baseHandler = new JavaDefaultBinarySerializationHandler();
-        instance.setBaseHandler(baseHandler);
-        assertSame(baseHandler, instance.getBaseHandler());
-
-        baseHandler = null;
-        instance.setBaseHandler(baseHandler);
-        assertSame(baseHandler, instance.getBaseHandler());
-
-        baseHandler = new XStreamSerializationHandler();
-        instance.setBaseHandler(baseHandler);
-        assertSame(baseHandler, instance.getBaseHandler());
+        PropertyChecker.checkGetSetSame(instance::getBaseHandler,
+            instance::setBaseHandler,
+            null,
+            Arrays.asList(
+                new JavaDefaultBinarySerializationHandler(), null,
+                new XStreamSerializationHandler()));
     }
 
 }

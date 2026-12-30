@@ -20,6 +20,7 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
 import org.junit.Test;
+import static gov.sandia.cognition.testutil.AssertUtil.*;
 import static org.junit.Assert.*;
 
 /**
@@ -201,21 +202,21 @@ public class InverseDocumentFrequencyGlobalTermWeighterTest
         double epsilon = 0.001;
         Vector expected = new Vector3(0.0, 0.0, 0.287);
         Vector actual = instance.getInverseDocumentFrequency();
-        assertTrue(expected.equals(actual, epsilon));
-        assertTrue(expected.equals(instance.getGlobalWeights(), epsilon));
+        assertEquals(expected, actual, epsilon);
+        assertEquals(expected, instance.getGlobalWeights(), epsilon);
 
         instance.add(new Vector3(0.0, 1.0, 0.0));
         expected = new Vector3(0.223, 1.609, 0.510);
         actual = instance.getInverseDocumentFrequency();
-        assertTrue(expected.equals(actual, epsilon));
-        assertTrue(expected.equals(instance.getGlobalWeights(), epsilon));
+        assertEquals(expected, actual, epsilon);
+        assertEquals(expected, instance.getGlobalWeights(), epsilon);
 
         // Test handling of dense.
         instance.setVectorFactory(VectorFactory.getDefault());
         instance.setInverseDocumentFrequency(null);
         actual = instance.getInverseDocumentFrequency();
-        assertTrue(expected.equals(actual, epsilon));
-        assertTrue(expected.equals(instance.getGlobalWeights(), epsilon));
+        assertEquals(expected, actual, epsilon);
+        assertEquals(expected, instance.getGlobalWeights(), epsilon);
     }
 
 }

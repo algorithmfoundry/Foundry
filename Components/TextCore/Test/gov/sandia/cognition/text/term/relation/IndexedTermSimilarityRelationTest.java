@@ -14,9 +14,11 @@
 
 package gov.sandia.cognition.text.term.relation;
 
+import gov.sandia.cognition.testutil.PropertyChecker;
 import gov.sandia.cognition.text.term.DefaultIndexedTerm;
 import gov.sandia.cognition.text.term.DefaultTerm;
 import gov.sandia.cognition.text.term.IndexedTerm;
+import java.util.Arrays;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
@@ -119,14 +121,9 @@ public class IndexedTermSimilarityRelationTest
         double similarity = 0.0;
         IndexedTermSimilarityRelation instance =
             new IndexedTermSimilarityRelation(null, null, similarity);
-        assertEquals(similarity, instance.getSimilarity(), 0.0);
-
-        similarity = 3.4;
-        instance.setSimilarity(similarity);
-        assertEquals(similarity, instance.getSimilarity(), 0.0);
-
-        similarity = -4.3;
-        instance.setSimilarity(similarity);
-        assertEquals(similarity, instance.getSimilarity(), 0.0);
+        PropertyChecker.checkGetSet(instance::getSimilarity,
+            instance::setSimilarity,
+            similarity,
+            Arrays.asList(3.4, -4.3));
     }
 }

@@ -14,6 +14,8 @@
 
 package gov.sandia.cognition.util;
 
+import gov.sandia.cognition.testutil.PropertyChecker;
+import java.util.Arrays;
 import java.util.Date;
 import junit.framework.TestCase;
 
@@ -161,22 +163,11 @@ public class DefaultKeyValuePairTest
      */
     public void testSetKey()
     {
-        String key = null;
         DefaultKeyValuePair<String, Date> instance =
             new DefaultKeyValuePair<String, Date>();
-        assertSame(key, instance.getKey());
-
-        key = "abc";
-        instance.setKey(key);
-        assertSame(key, instance.getKey());
-
-        key = null;
-        instance.setKey(key);
-        assertSame(key, instance.getKey());
-
-        key = "other";
-        instance.setKey(key);
-        assertSame(key, instance.getKey());
+        PropertyChecker.checkGetSetSame(instance::getKey, instance::setKey,
+            null,
+            Arrays.asList("abc", null, "other"));
     }
 
     /**
@@ -192,22 +183,11 @@ public class DefaultKeyValuePairTest
      */
     public void testSetValue()
     {
-        Date value = null;
         DefaultKeyValuePair<String, Date> instance =
             new DefaultKeyValuePair<String, Date>();
-        assertSame(value, instance.getValue());
-
-        value = new Date();
-        instance.setValue(value);
-        assertSame(value, instance.getValue());
-
-        value = null;
-        instance.setValue(value);
-        assertSame(value, instance.getValue());
-
-        value = new Date(54321);
-        instance.setValue(value);
-        assertSame(value, instance.getValue());
+        PropertyChecker.checkGetSetSame(instance::getValue, instance::setValue,
+            null,
+            Arrays.asList(new Date(), null, new Date(54321)));
     }
 
     /**

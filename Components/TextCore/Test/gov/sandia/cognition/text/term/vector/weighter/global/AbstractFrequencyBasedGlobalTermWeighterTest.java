@@ -20,6 +20,8 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import gov.sandia.cognition.testutil.PropertyChecker;
+import java.util.Arrays;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
@@ -189,21 +191,11 @@ public class AbstractFrequencyBasedGlobalTermWeighterTest
     @Test
     public void testSetTermDocumentFrequencies()
     {
-        Vector termDocumentFrequencies = null;
         AbstractFrequencyBasedGlobalTermWeighter instance = new DummyFrequencyBasedGlobalTermWeighter();
-        assertSame(termDocumentFrequencies, instance.getTermDocumentFrequencies());
-
-        termDocumentFrequencies = new Vector2();
-        instance.setTermDocumentFrequencies(termDocumentFrequencies);
-        assertSame(termDocumentFrequencies, instance.getTermDocumentFrequencies());
-        
-        termDocumentFrequencies = new Vector3();
-        instance.setTermDocumentFrequencies(termDocumentFrequencies);
-        assertSame(termDocumentFrequencies, instance.getTermDocumentFrequencies());
-
-        termDocumentFrequencies = null;
-        instance.setTermDocumentFrequencies(termDocumentFrequencies);
-        assertSame(termDocumentFrequencies, instance.getTermDocumentFrequencies());
+        PropertyChecker.checkGetSetSame(instance::getTermDocumentFrequencies,
+            instance::setTermDocumentFrequencies,
+            null,
+            Arrays.asList(new Vector2(), new Vector3(), null));
     }
 
     /**
@@ -221,21 +213,11 @@ public class AbstractFrequencyBasedGlobalTermWeighterTest
     @Test
     public void testSetTermGlobalFrequencies()
     {
-        Vector termGlobalFrequencies = null;
         AbstractFrequencyBasedGlobalTermWeighter instance = new DummyFrequencyBasedGlobalTermWeighter();
-        assertSame(termGlobalFrequencies, instance.getTermGlobalFrequencies());
-
-        termGlobalFrequencies = new Vector2();
-        instance.setTermGlobalFrequencies(termGlobalFrequencies);
-        assertSame(termGlobalFrequencies, instance.getTermGlobalFrequencies());
-
-        termGlobalFrequencies = new Vector3();
-        instance.setTermGlobalFrequencies(termGlobalFrequencies);
-        assertSame(termGlobalFrequencies, instance.getTermGlobalFrequencies());
-
-        termGlobalFrequencies = null;
-        instance.setTermGlobalFrequencies(termGlobalFrequencies);
-        assertSame(termGlobalFrequencies, instance.getTermGlobalFrequencies());
+        PropertyChecker.checkGetSetSame(instance::getTermGlobalFrequencies,
+            instance::setTermGlobalFrequencies,
+            null,
+            Arrays.asList(new Vector2(), new Vector3(), null));
     }
 
     public static class DummyFrequencyBasedGlobalTermWeighter

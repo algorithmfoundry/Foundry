@@ -14,6 +14,8 @@
 
 package gov.sandia.cognition.evaluator;
 
+import gov.sandia.cognition.testutil.PropertyChecker;
+import java.util.Arrays;
 import junit.framework.TestCase;
 
 /**
@@ -111,21 +113,10 @@ public class ValueClamperTest
      */
     public void testSetMinimum()
     {
-        Double minimum = null;
         ValueClamper<Double> instance = new ValueClamper<Double>();
-        assertSame(minimum, instance.getMinimum());
-        
-        minimum = 20.08;
-        instance.setMinimum(minimum);
-        assertSame(minimum, instance.getMinimum());
-        
-        minimum = 10.03;
-        instance.setMinimum(minimum);
-        assertSame(minimum, instance.getMinimum());
-        
-        minimum = null;
-        instance.setMinimum(minimum);
-        assertSame(minimum, instance.getMinimum());
+        PropertyChecker.checkGetSet(instance::getMinimum, instance::setMinimum,
+            null,
+            Arrays.asList(20.08, 10.03, null));
     }
 
     /**
@@ -141,21 +132,10 @@ public class ValueClamperTest
      */
     public void testSetMaximum()
     {
-        Double maximum = null;
         ValueClamper<Double> instance = new ValueClamper<Double>();
-        assertSame(maximum, instance.getMaximum());
-        
-        maximum = 20.08;
-        instance.setMaximum(maximum);
-        assertSame(maximum, instance.getMaximum());
-        
-        maximum = 10.03;
-        instance.setMaximum(maximum);
-        assertSame(maximum, instance.getMaximum());
-        
-        maximum = null;
-        instance.setMaximum(maximum);
-        assertSame(maximum, instance.getMaximum());
+        PropertyChecker.checkGetSet(instance::getMaximum, instance::setMaximum,
+            null,
+            Arrays.asList(20.08, 10.03, null));
     }
 
 }

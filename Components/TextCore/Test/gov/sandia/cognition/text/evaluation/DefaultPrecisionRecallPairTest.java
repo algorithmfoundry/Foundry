@@ -14,6 +14,8 @@
 
 package gov.sandia.cognition.text.evaluation;
 
+import gov.sandia.cognition.testutil.PropertyChecker;
+import java.util.Arrays;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
@@ -64,43 +66,12 @@ public class DefaultPrecisionRecallPairTest
     @Test
     public void testSetPrecision()
     {
-        double precision = DefaultPrecisionRecallPair.DEFAULT_PRECISION;
         DefaultPrecisionRecallPair instance = new DefaultPrecisionRecallPair();
-        assertEquals(precision, instance.getPrecision(), 0.0);
-
-        precision = 0.1;
-        instance.setPrecision(precision);
-        assertEquals(precision, instance.getPrecision(), 0.0);
-
-        boolean exceptionThrown = false;
-        try
-        {
-            precision = -0.1;
-            instance.setPrecision(precision);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
-
-        exceptionThrown = false;
-        try
-        {
-            precision = 1.1;
-            instance.setPrecision(precision);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        PropertyChecker.checkGetSet(instance::getPrecision,
+            instance::setPrecision,
+            DefaultPrecisionRecallPair.DEFAULT_PRECISION,
+            Arrays.asList(0.1),
+            Arrays.asList(-0.1, 1.1));
     }
 
     /**
@@ -118,43 +89,11 @@ public class DefaultPrecisionRecallPairTest
     @Test
     public void testSetRecall()
     {
-        double recall = DefaultPrecisionRecallPair.DEFAULT_RECALL;
         DefaultPrecisionRecallPair instance = new DefaultPrecisionRecallPair();
-        assertEquals(recall, instance.getRecall(), 0.0);
-
-        recall = 0.2;
-        instance.setRecall(recall);
-        assertEquals(recall, instance.getRecall(), 0.0);
-
-        boolean exceptionThrown = false;
-        try
-        {
-            recall = -0.1;
-            instance.setRecall(recall);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
-
-        exceptionThrown = false;
-        try
-        {
-            recall = 1.1;
-            instance.setRecall(recall);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        PropertyChecker.checkGetSet(instance::getRecall, instance::setRecall,
+            DefaultPrecisionRecallPair.DEFAULT_RECALL,
+            Arrays.asList(0.2),
+            Arrays.asList(-0.1, 1.1));
     }
 
     /**

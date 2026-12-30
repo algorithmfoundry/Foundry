@@ -26,6 +26,7 @@ import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.statistics.Distribution;
 import gov.sandia.cognition.statistics.method.KolmogorovSmirnovConfidence;
+import gov.sandia.cognition.testutil.AssertUtil;
 import gov.sandia.cognition.util.NamedValue;
 import java.util.Random;
 import java.util.ArrayList;
@@ -171,12 +172,14 @@ public class MixtureOfGaussiansTest
         double EPSILON = 1e-5;
         System.out.println( "Tolerance = " + tolerance );
         System.out.println( "Mean: Mixture: " + mixture.getMean() + " Result: " + result.getMean() + " Sample: " + sample.getMean() );
-        assertTrue( mixture.getMean().equals( result.getMean(), EPSILON ) );
-        assertTrue( sample.getMean().equals( result.getMean(), tolerance ) );
+        AssertUtil.assertEquals( mixture.getMean(), result.getMean(), EPSILON );
+        AssertUtil.assertEquals(
+            sample.getMean(), result.getMean(), tolerance );
 
         System.out.println( "Covariance:\nResult:\n" + result.getCovariance() + "\nSample:\n" + sample.getCovariance() );
         System.out.println( "Tolerance: " + tolerance + " Residual:\n" + result.getCovariance().minus( sample.getCovariance() ) );
-        assertTrue( sample.getCovariance().equals( result.getCovariance(), tolerance ) );
+        AssertUtil.assertEquals(
+            sample.getCovariance(), result.getCovariance(), tolerance );
 
     }
 

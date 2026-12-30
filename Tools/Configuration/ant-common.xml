@@ -47,6 +47,14 @@
         <fail if="foundry.libs.missing">Dependencies/nblibraries.properties names libraries that don't exist: ${foundry.libs.missing}. Its versions must match ivy.xml.</fail>
     </target>
 
+    <!-- Compiles CommonCore's test classes first for the components whose tests
+         use them: the ones that set this property in project.properties. -->
+    <target name="-common-core-tests" if="common-core.test.classes">
+        <ant dir="${foundry.dir}/Components/CommonCore" target="compile-test" inheritAll="false"/>
+    </target>
+    <target name="-pre-compile-test" depends="-common-core-tests"/>
+    <target name="-pre-compile-test-single" depends="-common-core-tests"/>
+
     <!-- Some Ants, such as the one in NetBeans, don't include Ivy. -->
     <property name="ivy.version" value="2.5.3"/>
     <property name="ivy.sha256" value="9502aa5aabf0b1484924a13ef4b5d24f121f7f91aab6768f11cc9d0906c0803b"/>

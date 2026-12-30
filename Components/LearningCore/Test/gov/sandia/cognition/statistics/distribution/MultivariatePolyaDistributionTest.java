@@ -14,10 +14,11 @@
 
 package gov.sandia.cognition.statistics.distribution;
 
-import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.statistics.MultivariateClosedFormComputableDiscreteDistributionTestHarness;
+import gov.sandia.cognition.testutil.AssertUtil;
+import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Iterator;
@@ -254,7 +255,7 @@ public class MultivariatePolyaDistributionTest
                 VectorFactory.getDefault().copyValues( 1.0, 2.0, 3.0 ), 2 );
         Vector expected = VectorFactory.getDefault().copyValues(
             1.0 / 3.0, 2.0 / 3.0, 1.0 );
-        assertTrue( expected.equals( instance.getMean(), TOLERANCE ) );
+        AssertUtil.assertEquals( expected, instance.getMean(), TOLERANCE );
 
         assertThrows(IllegalArgumentException.class, () ->
             instance.getProbabilityFunction().logEvaluate(

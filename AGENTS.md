@@ -30,6 +30,11 @@ Maven layout (`src/main/java` and so on).
 
 - `Components/<Name>/Source`: the code of each component.
 - `Components/<Name>/Test`: its tests, in the same packages as the code.
+- `gov.sandia.cognition.testutil`, in CommonCore's tests: assertions and checks
+  for any component's tests. LearningCore and TextCore can use CommonCore's test
+  classes. To let another component, copy the `test-jar` dependency in their
+  `pom.xml` and the `common-core.test.classes` lines in their
+  `nbproject/project.properties`.
 - `Components/<Name>/Build`: build output. Never commit it.
 - `Tools/PackageAll`: builds one combined jar of everything.
 - `Tools/Configuration`: settings for Checkstyle and the other Ant build tools.

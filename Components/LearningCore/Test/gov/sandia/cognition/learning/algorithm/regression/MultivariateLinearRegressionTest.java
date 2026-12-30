@@ -33,6 +33,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Random;
 import org.junit.Test;
+import static gov.sandia.cognition.testutil.AssertUtil.*;
 import static org.junit.Assert.*;
 
 /**
@@ -164,10 +165,11 @@ public class MultivariateLinearRegressionTest
         {
             learner.setUsePseudoInverse(usePseudoInverse);
             final MultivariateDiscriminantWithBias model = learner.learn(data);
-            assertTrue(factory.copyValues(2.0 / 3.0, -4.0 / 3.0).equals(
-                model.getDiscriminant().getColumn(0), 1e-12));
-            assertTrue(factory.copyValues(0.75, -1.5).equals(
-                model.getBias(), 1e-12));
+            assertEquals(
+                factory.copyValues(2.0 / 3.0, -4.0 / 3.0),
+                model.getDiscriminant().getColumn(0), 1e-12);
+            assertEquals(
+                factory.copyValues(0.75, -1.5), model.getBias(), 1e-12);
         }
     }
 
@@ -228,15 +230,17 @@ public class MultivariateLinearRegressionTest
 
         final MultivariateLinearRegression instance =
             new MultivariateLinearRegression();
-        assertTrue(instance.learn(repeated).convertToVector().equals(
-            instance.learn(weighted).convertToVector(), 1e-10));
+        assertEquals(
+            instance.learn(repeated).convertToVector(),
+            instance.learn(weighted).convertToVector(), 1e-10);
 
         instance.setUsePseudoInverse(false);
         for (final double regularization : new double[] {0.0, 2.0})
         {
             instance.setRegularization(regularization);
-            assertTrue(instance.learn(repeated).convertToVector().equals(
-                instance.learn(weighted).convertToVector(), 1e-10));
+            assertEquals(
+                instance.learn(repeated).convertToVector(),
+                instance.learn(weighted).convertToVector(), 1e-10);
         }
     }
 

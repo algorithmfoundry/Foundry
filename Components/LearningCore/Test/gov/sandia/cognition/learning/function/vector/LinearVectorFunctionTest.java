@@ -19,6 +19,7 @@ import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import gov.sandia.cognition.testutil.AssertUtil;
 import java.util.Random;
 import junit.framework.Test;
 import junit.framework.TestCase;
@@ -83,7 +84,7 @@ public class LinearVectorFunctionTest
         Vector x2 = VectorFactory.getDefault().createUniformRandom( 10, -10.0, 10.0, random );
         LinearVectorFunction f2 = new LinearVectorFunction( random.nextGaussian() );
         Vector y2 = f2.evaluate( x2 );
-        assertTrue( y2.equals( x2.scale( f2.getScaleFactor() ), EPS ) );
+        AssertUtil.assertEquals( y2, x2.scale( f2.getScaleFactor() ), EPS );
         
     }
 
@@ -133,7 +134,7 @@ public class LinearVectorFunctionTest
             LinearVectorFunction f = new LinearVectorFunction( random.nextGaussian() );
             Matrix dfdx = f.differentiate( x );
             Matrix expected = MatrixFactory.getDefault().createIdentity( N, N ).scale( f.getScaleFactor() );
-            assertTrue( expected.equals( dfdx, EPS ) );
+            AssertUtil.assertEquals( expected, dfdx, EPS );
         }
 
     }

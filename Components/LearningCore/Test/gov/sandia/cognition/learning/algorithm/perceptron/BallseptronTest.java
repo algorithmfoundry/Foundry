@@ -16,10 +16,10 @@ import gov.sandia.cognition.learning.algorithm.perceptron.KernelizableBinaryCate
 import gov.sandia.cognition.learning.algorithm.perceptron.Ballseptron;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.function.categorization.LinearBinaryCategorizer;
-import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import gov.sandia.cognition.statistics.distribution.MultivariateGaussian;
+import gov.sandia.cognition.testutil.PropertyChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 import org.junit.Test;
 import java.util.Arrays;
