@@ -409,28 +409,23 @@ public abstract class AbstractMTJMatrix
         // make sure the matrices are the same dimension
         this.assertSameDimensions(matrix);
 
-        // Iterators loop over all values, or all nonzero, values in "this".
-        // The resulting matrix doesn't need to element-wise multiply the
-        // zero values, since the result would be zero anyway.
-        for (MatrixEntry e : this)
-        {
-            double otherValue = matrix.getElement(
-                e.getRowIndex(), e.getColumnIndex());
-
-            e.setValue(e.getValue() * otherValue);
-        }
+        // Elements that are not stored are zero, and stay zero.
+        this.transformEntriesEquals((
+            final int rowIndex,
+            final int columnIndex,
+            final double value) ->
+            value * matrix.getElement(rowIndex, columnIndex));
     }
 
     public void scaleEquals(
         double scaleFactor)
     {
-        // Iterators loop over all values, or all nonzero, values in "this".
-        // The resulting matrix doesn't need to element-wise multiply the
-        // zero values, since the result would be zero anyway.
-        for (MatrixEntry e : this)
-        {
-            e.setValue(e.getValue() * scaleFactor);
-        }
+        // Elements that are not stored are zero, and stay zero.
+        this.transformEntriesEquals((
+            final int rowIndex,
+            final int columnIndex,
+            final double value) ->
+            value * scaleFactor);
     }
 
     @Override

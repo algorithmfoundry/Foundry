@@ -212,11 +212,11 @@ public abstract class AbstractMatrix
         // Sub-classes should make custom ones for performance.
         this.assertSameDimensions(other);
         
-        for (final MatrixEntry entry : this)
-        {
-            entry.setValue(entry.getValue() * other.get(entry.getRowIndex(), 
-                entry.getColumnIndex()));
-        }
+        this.transformEntriesEquals((
+            final int rowIndex,
+            final int columnIndex,
+            final double value) ->
+            value * other.get(rowIndex, columnIndex));
     }
 
     @Override

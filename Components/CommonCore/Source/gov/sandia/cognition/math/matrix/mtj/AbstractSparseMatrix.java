@@ -285,6 +285,19 @@ public abstract class AbstractSparseMatrix
             resultSize, resultIndices, resultValues);
     }
 
+    @Override
+    public void transformEntriesEquals(
+        final RowColumnValueTransform function)
+    {
+        // An MTJ entry changes its value in place, without searching for it.
+        for (final no.uib.cipr.matrix.MatrixEntry entry
+            : this.getInternalMatrix())
+        {
+            entry.set(function.transform(
+                entry.row(), entry.column(), entry.get()));
+        }
+    }
+
     /**
      * Multiplies each row of this matrix by its own scale, visiting only the
      * stored entries, and then removes any stored zeros. This is what
@@ -297,11 +310,11 @@ public abstract class AbstractSparseMatrix
     protected void scaleRowsEquals(
         final double[] scales)
     {
-        for (final no.uib.cipr.matrix.MatrixEntry entry
-            : this.getInternalMatrix())
-        {
-            entry.set(entry.get() * scales[entry.row()]);
-        }
+        this.transformEntriesEquals((
+            final int rowIndex,
+            final int columnIndex,
+            final double value) ->
+            value * scales[rowIndex]);
         this.compact();
     }
 
@@ -318,11 +331,11 @@ public abstract class AbstractSparseMatrix
     protected void scaleColumnsEquals(
         final double[] scales)
     {
-        for (final no.uib.cipr.matrix.MatrixEntry entry
-            : this.getInternalMatrix())
-        {
-            entry.set(entry.get() * scales[entry.column()]);
-        }
+        this.transformEntriesEquals((
+            final int rowIndex,
+            final int columnIndex,
+            final double value) ->
+            value * scales[columnIndex]);
         this.compact();
     }
 

@@ -773,6 +773,56 @@ public class MatrixInteroperabilityTest
     }
 
     /**
+     * Tests transformEntriesEquals and transformNonZerosEquals for every type
+     * of matrix, with stored zeros, NaN, and empty rows and columns.
+     */
+    @Test
+    public void testTransformEquals()
+    {
+        // The null entries are ones that a sparse matrix doesn't store.
+        final Double[][] values =
+        {
+            {null, null, null, null}, {null, 2.0, null, -1.5},
+            {0.0, Double.NaN, null, 5.0}, {null, null, null, null},
+            {7.0, 3.0, null, 0.0}, {null, null, null, null}
+        };
+        final List<Matrix> matrices = createMatrices(values);
+        matrices.addAll(createMatrices(new Double[2][3]));
+        matrices.addAll(createDiagonals(4.0, 0.0, Double.NaN));
+        for (final Matrix matrix : matrices)
+        {
+            // Give each element a result that only it has. A NaN becomes a
+            // number, which shows that it is passed to the function.
+            final Matrix.RowColumnValueTransform function = (i, j, value) ->
+                100.0 * i + 10.0 * j + (Double.isNaN(value) ? -3.0 : value);
+            final Matrix entries = matrix.clone();
+            final Matrix nonZeros = matrix.clone();
+            final double[][] expectedEntries = matrix.toArray();
+            final double[][] expectedNonZeros = matrix.toArray();
+            for (final MatrixEntry entry : matrix)
+            {
+                final int i = entry.getRowIndex();
+                final int j = entry.getColumnIndex();
+                final double value = entry.getValue();
+                expectedEntries[i][j] = function.transform(i, j, value);
+                if (value != 0.0)
+                {
+                    expectedNonZeros[i][j] = function.transform(i, j, value);
+                }
+            }
+
+            entries.transformEntriesEquals(function);
+            nonZeros.transformNonZerosEquals(function);
+            final String message = matrix.getClass().toString();
+            TestCase.assertEquals(message, Arrays.deepToString(expectedEntries),
+                Arrays.deepToString(entries.toArray()));
+            TestCase.assertEquals(message,
+                Arrays.deepToString(expectedNonZeros),
+                Arrays.deepToString(nonZeros.toArray()));
+        }
+    }
+
+    /**
      * Lists the elements that a traversal visits, in order.
      *
      * @param   traversal

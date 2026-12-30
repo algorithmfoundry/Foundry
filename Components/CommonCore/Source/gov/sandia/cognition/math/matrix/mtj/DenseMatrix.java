@@ -266,6 +266,25 @@ public class DenseMatrix
         }
     }
 
+    @Override
+    public void transformEntriesEquals(
+        final RowColumnValueTransform function )
+    {
+        // Dense matrices store their columns one after another.
+        final int numRows = this.getNumRows();
+        final int numColumns = this.getNumColumns();
+        final double[] data = this.getArray();
+        int index = 0;
+        for (int j = 0; j < numColumns; j++)
+        {
+            for (int i = 0; i < numRows; i++)
+            {
+                data[index] = function.transform( i, j, data[index] );
+                index++;
+            }
+        }
+    }
+
     public DenseVector times(
         final AbstractMTJVector vector )
     {
