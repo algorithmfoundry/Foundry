@@ -316,6 +316,30 @@ public class SparseColumnMatrix
             columnIndex, columnVector.getInternalVector() );
     }
 
+    @Override
+    public void dotTimesEquals(
+        final AbstractMTJMatrix matrix )
+    {
+        if (matrix instanceof SparseColumnMatrix)
+        {
+            // Walk the matching columns together, rather than searching for
+            // each element.
+            this.assertSameDimensions( matrix );
+            final FlexCompColMatrix internal = this.getInternalMatrix();
+            final FlexCompColMatrix other =
+                ((SparseColumnMatrix) matrix).getInternalMatrix();
+            for (int j = 0; j < this.getNumColumns(); j++)
+            {
+                SparseVector.intersectionDotTimesEquals(
+                    internal.getColumn( j ), other.getColumn( j ) );
+            }
+        }
+        else
+        {
+            super.dotTimesEquals( matrix );
+        }
+    }
+
     public SparseRowMatrix transpose()
     {
         SparseRowMatrix result = new SparseRowMatrix(

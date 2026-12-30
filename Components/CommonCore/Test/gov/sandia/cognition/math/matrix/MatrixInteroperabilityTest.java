@@ -540,6 +540,98 @@ public class MatrixInteroperabilityTest
             }
         }
     }
+
+    /**
+     * Tests dotTimesEquals for every pair of matrix types, including diagonal
+     * ones, with stored zeros, empty rows and columns, and a matrix times
+     * itself.
+     */
+    @Test
+    public void testDotTimesEqualsStoredEntries()
+    {
+        // The null entries are ones that a sparse matrix doesn't store.
+        final Double[][] first =
+        {
+            {2.0, null, -1.0, 3.0}, {null, null, null, null},
+            {0.0, 4.0, null, 5.0}, {null, 1.0, null, -2.0}
+        };
+        final Double[][] second =
+        {
+            {3.0, 7.0, null, 0.0}, {1.0, 2.0, null, null},
+            {5.0, -0.5, null, null}, {null, null, null, 6.0}
+        };
+        this.checkDotTimesEquals(first, second);
+        this.checkDotTimesEquals(second, first);
+        this.checkDotTimesEquals(
+            new Double[][] {first[0], first[2]},
+            new Double[][] {second[0], second[2]});
+        this.checkDotTimesEquals(
+            transpose(new Double[][] {first[0], first[2]}),
+            transpose(new Double[][] {second[0], second[2]}));
+    }
+
+    /**
+     * Checks dotTimesEquals for every type of matrix that can hold the values.
+     *
+     * @param   firstValues
+     *      The values to change, with null for entries that aren't stored.
+     * @param   secondValues
+     *      The values to multiply by.
+     */
+    private void checkDotTimesEquals(
+        final Double[][] firstValues,
+        final Double[][] secondValues)
+    {
+        final List<Matrix> firsts = createMatrices(firstValues);
+        final List<Matrix> seconds = createMatrices(secondValues);
+        if (firstValues.length == firstValues[0].length)
+        {
+            firsts.addAll(createDiagonals(2.0, 0.0, -3.0, 4.0));
+            seconds.addAll(createDiagonals(5.0, 1.0, 0.0, -1.0));
+        }
+
+        for (final Matrix first : firsts)
+        {
+            for (final Matrix second : seconds)
+            {
+                final Matrix original = second.clone();
+                final Matrix actual = first.clone();
+                actual.dotTimesEquals(second);
+                checkProducts(actual, first, second);
+                assertEquals(original, second, 0.0);
+            }
+
+            final Matrix square = first.clone();
+            square.dotTimesEquals(square);
+            checkProducts(square, first, first);
+        }
+    }
+
+    /**
+     * Checks an element-wise product of two matrices.
+     *
+     * @param   actual
+     *      The product to check.
+     * @param   first
+     *      The first matrix.
+     * @param   second
+     *      The second matrix.
+     */
+    private static void checkProducts(
+        final Matrix actual,
+        final Matrix first,
+        final Matrix second)
+    {
+        final String message = first.getClass() + " and " + second.getClass();
+        for (int i = 0; i < actual.getNumRows(); i++)
+        {
+            for (int j = 0; j < actual.getNumColumns(); j++)
+            {
+                TestCase.assertEquals(message,
+                    first.get(i, j) * second.get(i, j), actual.get(i, j), 0.0);
+            }
+        }
+    }
     
     
     @Test
