@@ -11,8 +11,6 @@ package gov.sandia.cognition.learning.algorithm;
 import gov.sandia.cognition.evaluator.IdentityEvaluator;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.data.convert.ReversibleDataConverter;
-import gov.sandia.cognition.data.convert.number.DefaultBooleanToNumberConverter;
-import gov.sandia.cognition.data.convert.vector.NumberConverterToVectorAdapter;
 import gov.sandia.cognition.data.convert.vector.UniqueBooleanVectorEncoder;
 import gov.sandia.cognition.evaluator.CompositeEvaluatorTriple;
 import gov.sandia.cognition.evaluator.Evaluator;
@@ -20,16 +18,15 @@ import gov.sandia.cognition.learning.algorithm.baseline.ConstantLearner;
 import gov.sandia.cognition.learning.algorithm.regression.LinearRegression;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
+import gov.sandia.cognition.learning.data.feature.UniqueBooleanVectorEncoderLearner;
 import gov.sandia.cognition.learning.function.scalar.LinearDiscriminantWithBias;
 import gov.sandia.cognition.math.UnivariateStatisticsUtil;
 import gov.sandia.cognition.math.matrix.VectorReader;
 import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
-import java.util.LinkedHashSet;
 import java.util.LinkedList;
 import org.junit.Test;
 import static org.junit.Assert.*;
@@ -67,7 +64,7 @@ public class InputOutputTransformedBatchLearnerTest
         assertSame(learner, instance.getLearner());
         assertSame(outputLearner, instance.getOutputLearner());
 
-        inputLearner = new UniqueStringEncoderLearner();
+        inputLearner = new UniqueBooleanVectorEncoderLearner<String>();
         learner = new LinearRegression();
         outputLearner = new NormalizerLearner();
         instance = new InputOutputTransformedBatchLearner<String, Vector, Double, Integer>(
@@ -84,7 +81,8 @@ public class InputOutputTransformedBatchLearnerTest
     @Test
     public void testClone()
     {
-        UniqueStringEncoderLearner inputLearner = new UniqueStringEncoderLearner();
+        UniqueBooleanVectorEncoderLearner<String> inputLearner =
+            new UniqueBooleanVectorEncoderLearner<String>();
         LinearRegression learner = new LinearRegression();
         NormalizerLearner outputLearner = new NormalizerLearner();
         InputOutputTransformedBatchLearner<String, Vector, Double, Integer> instance =
@@ -98,7 +96,8 @@ public class InputOutputTransformedBatchLearnerTest
     @Test
     public void testLearn()
     {
-        UniqueStringEncoderLearner inputLearner = new UniqueStringEncoderLearner();
+        UniqueBooleanVectorEncoderLearner<String> inputLearner =
+            new UniqueBooleanVectorEncoderLearner<String>();
         LinearRegression learner = new LinearRegression();
         NormalizerLearner outputLearner = new NormalizerLearner();
         InputOutputTransformedBatchLearner<String, Vector, Double, Integer> instance =
@@ -146,8 +145,8 @@ public class InputOutputTransformedBatchLearnerTest
             instance::setInputLearner,
             null,
             Arrays.asList(
-                new UniqueStringEncoderLearner(), null,
-                new UniqueStringEncoderLearner()));
+                new UniqueBooleanVectorEncoderLearner<String>(), null,
+                new UniqueBooleanVectorEncoderLearner<String>()));
     }
 
     /**
@@ -180,7 +179,8 @@ public class InputOutputTransformedBatchLearnerTest
     @Test
     public void testCreate()
     {
-        UniqueStringEncoderLearner inputLearner = new UniqueStringEncoderLearner();
+        UniqueBooleanVectorEncoderLearner<String> inputLearner =
+            new UniqueBooleanVectorEncoderLearner<String>();
         LinearRegression learner = new LinearRegression();
         NormalizerLearner outputLearner = new NormalizerLearner();
         InputOutputTransformedBatchLearner<String, Vector, Double, Integer> instance =
@@ -215,7 +215,8 @@ public class InputOutputTransformedBatchLearnerTest
     public void testCreateInputTransformed()
     {
 
-        UniqueStringEncoderLearner inputLearner = new UniqueStringEncoderLearner();
+        UniqueBooleanVectorEncoderLearner<String> inputLearner =
+            new UniqueBooleanVectorEncoderLearner<String>();
         LinearRegression learner = new LinearRegression();
         InputOutputTransformedBatchLearner<String, Vector, Double, Double> instance =
             InputOutputTransformedBatchLearner.createInputTransformed(inputLearner, learner);
@@ -267,30 +268,6 @@ public class InputOutputTransformedBatchLearnerTest
         {
             return VectorReader.parseVector(Arrays.asList(input.split(",")));
         }
-
-    }
-
-    public static class UniqueStringEncoderLearner
-        extends AbstractCloneableSerializable
-        implements BatchLearner<Collection<? extends String>, UniqueBooleanVectorEncoder<String>>
-    {
-
-        public UniqueStringEncoderLearner()
-        {
-            super();
-        }
-
-        public UniqueBooleanVectorEncoder<String> learn(
-            final Collection<? extends String> data)
-        {
-            final ArrayList<String> uniqueValues =
-                new ArrayList<String>(new LinkedHashSet<String>(data));
-
-            return new UniqueBooleanVectorEncoder<String>(uniqueValues,
-                new NumberConverterToVectorAdapter<Boolean>(
-                    new DefaultBooleanToNumberConverter()));
-        }
-
 
     }
 

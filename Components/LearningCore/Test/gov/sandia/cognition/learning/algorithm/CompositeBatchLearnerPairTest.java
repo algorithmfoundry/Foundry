@@ -8,6 +8,7 @@
 
 package gov.sandia.cognition.learning.algorithm;
 
+import gov.sandia.cognition.learning.data.feature.UniqueBooleanVectorEncoderLearner;
 import java.util.Arrays;
 import gov.sandia.cognition.learning.algorithm.baseline.ConstantLearner;
 import gov.sandia.cognition.data.convert.vector.UniqueBooleanVectorEncoder;
@@ -24,7 +25,6 @@ import gov.sandia.cognition.learning.function.distance.EuclideanDistanceMetric;
 import gov.sandia.cognition.math.NumberAverager;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.VectorEntry;
-import gov.sandia.cognition.learning.algorithm.InputOutputTransformedBatchLearnerTest.UniqueStringEncoderLearner;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.statistics.DataDistribution;
@@ -70,7 +70,7 @@ public class CompositeBatchLearnerPairTest
         assertSame(firstLearner, instance.getFirstLearner());
         assertSame(secondLearner, instance.getSecondLearner());
 
-        firstLearner = new UniqueStringEncoderLearner();
+        firstLearner = new UniqueBooleanVectorEncoderLearner<String>();
         secondLearner = new MostFrequentFeatureLearner();
         instance = new CompositeBatchLearnerPair<String, Vector, Double>(
             firstLearner, secondLearner);
@@ -86,7 +86,7 @@ public class CompositeBatchLearnerPairTest
     {
         final CompositeBatchLearnerPair<String, Vector, Double> instance =
             CompositeBatchLearnerPair.create(
-                new UniqueStringEncoderLearner(),
+                new UniqueBooleanVectorEncoderLearner<String>(),
                 new MostFrequentFeatureLearner());
         CloneChecker.check(instance);
         final CompositeBatchLearnerPair<String, Vector, Double> clone =
@@ -103,7 +103,8 @@ public class CompositeBatchLearnerPairTest
     @Test
     public void testLearn()
     {
-        UniqueStringEncoderLearner firstLearner = new UniqueStringEncoderLearner();
+        UniqueBooleanVectorEncoderLearner<String> firstLearner =
+            new UniqueBooleanVectorEncoderLearner<String>();
         MostFrequentFeatureLearner secondLearner = new MostFrequentFeatureLearner();
 
         CompositeBatchLearnerPair<String, Vector, Double> instance =
@@ -188,7 +189,7 @@ public class CompositeBatchLearnerPairTest
         CompositeBatchLearnerPair<String, Vector, Double> instance = new CompositeBatchLearnerPair<String, Vector, Double>();
         assertSame(firstLearner, instance.getFirst());
 
-        firstLearner = new UniqueStringEncoderLearner();
+        firstLearner = new UniqueBooleanVectorEncoderLearner<String>();
         instance.setFirstLearner(firstLearner);
         assertSame(firstLearner, instance.getFirst());
     }
@@ -228,7 +229,7 @@ public class CompositeBatchLearnerPairTest
         CompositeBatchLearnerPair<String, Vector, Double> instance = new CompositeBatchLearnerPair<String, Vector, Double>();
         assertSame(firstLearner, instance.getFirstLearner());
 
-        firstLearner = new UniqueStringEncoderLearner();
+        firstLearner = new UniqueBooleanVectorEncoderLearner<String>();
         instance.setFirstLearner(firstLearner);
         assertSame(firstLearner, instance.getFirstLearner());
     }
@@ -263,7 +264,8 @@ public class CompositeBatchLearnerPairTest
     @Test
     public void testCreate()
     {
-        UniqueStringEncoderLearner firstLearner = new UniqueStringEncoderLearner();
+        UniqueBooleanVectorEncoderLearner<String> firstLearner =
+            new UniqueBooleanVectorEncoderLearner<String>();
         MostFrequentFeatureLearner secondLearner = new MostFrequentFeatureLearner();
 
         CompositeBatchLearnerPair<String, Vector, Double> instance =
@@ -293,7 +295,8 @@ public class CompositeBatchLearnerPairTest
     @Test
     public void testCreateOutputTransformed()
     {
-        UniqueStringEncoderLearner learner = new UniqueStringEncoderLearner();
+        UniqueBooleanVectorEncoderLearner<String> learner =
+            new UniqueBooleanVectorEncoderLearner<String>();
         VectorIndexEvaluator outputTransform = new VectorIndexEvaluator(3);
 
         CompositeBatchLearnerPair<String, Vector, Double> instance =

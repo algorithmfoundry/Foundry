@@ -139,6 +139,7 @@ Changes since last release:
     * UnivariateGaussian.SufficientStatistic.getSampleVariance now divides by n - 1, not n. Added getPopulationVariance, which divides by n.
     * Fixed negative samples for small geometric and Yule-Simon parameters.
     * Added VectorStandardizer for normalizing features to zero mean and unit variance (#7).
+    * Added UniqueBooleanVectorEncoderLearner for encoding categorical data as vectors, such as one-hot.
     * Added unstandardize to linear and logistic regression functions (#73).
     * Fixed linear regression using the square of each example's weight.
     * Fixed squared error cost gradients being half the correct value; halve gradient descent learning rates to keep the same steps.
