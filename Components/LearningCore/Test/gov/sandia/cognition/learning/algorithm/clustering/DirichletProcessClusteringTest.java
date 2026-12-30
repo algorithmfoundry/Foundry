@@ -20,6 +20,7 @@ import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.statistics.distribution.MultivariateGaussian;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.ArrayList;
 import junit.framework.TestCase;
 import java.util.Random;
@@ -78,11 +79,7 @@ public class DirichletProcessClusteringTest
     {
         System.out.println("clone");
         DirichletProcessClustering instance = new DirichletProcessClustering( 3 );
-        DirichletProcessClustering clone = instance.clone();
-        assertNotSame( instance, clone );
-        assertNotSame( instance.getAlgorithm(), clone.getAlgorithm() );
-        assertNotNull( clone.getAlgorithm() );
-        assertNotSame( instance.getRandom(), clone.getRandom() );
+        CloneChecker.check(instance);
     }
 
     /**

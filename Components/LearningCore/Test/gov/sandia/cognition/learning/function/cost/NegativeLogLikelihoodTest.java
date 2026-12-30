@@ -16,6 +16,7 @@ package gov.sandia.cognition.learning.function.cost;
 
 import gov.sandia.cognition.statistics.bayesian.BayesianUtil;
 import gov.sandia.cognition.statistics.distribution.UnivariateGaussian;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.Collection;
 import junit.framework.TestCase;
 import java.util.Random;
@@ -78,11 +79,7 @@ public class NegativeLogLikelihoodTest
         NegativeLogLikelihood<Double> instance =
             new NegativeLogLikelihood<Double>( samples );
 
-        NegativeLogLikelihood<Double> clone =
-            (NegativeLogLikelihood<Double>) instance.clone();
-        assertNotSame( instance, clone );
-        assertNotSame( instance.getCostParameters(), clone.getCostParameters() );
-        assertEquals( instance.getCostParameters().size(), clone.getCostParameters().size() );
+        CloneChecker.check(instance);
 
         double r1 = instance.evaluate(g);
         double r2 = instance.evaluate(g);

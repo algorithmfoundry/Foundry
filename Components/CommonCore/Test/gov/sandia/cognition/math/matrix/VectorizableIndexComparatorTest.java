@@ -15,6 +15,7 @@
 package gov.sandia.cognition.math.matrix;
 
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import gov.sandia.cognition.testutil.CloneChecker;
 import junit.framework.TestCase;
 import java.util.Random;
 
@@ -70,9 +71,7 @@ public class VectorizableIndexComparatorTest
     {
         System.out.println("clone");
         VectorizableIndexComparator instance = new VectorizableIndexComparator(1);
-        VectorizableIndexComparator clone = instance.clone();
-        assertNotSame( instance, clone );
-        assertEquals( instance.getIndex(), clone.getIndex() );
+        CloneChecker.check(instance);
     }
 
     /**

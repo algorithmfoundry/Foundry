@@ -13,6 +13,7 @@
  */
 package gov.sandia.cognition.math.matrix.mtj;
 
+import gov.sandia.cognition.testutil.CloneChecker;
 import junit.framework.Test;
 import junit.framework.TestCase;
 import java.util.Random;
@@ -135,15 +136,14 @@ public class Vector3Test extends TestCase
     public void testClone()
     {
         Vector3 instance = new Vector3(4.0, 7.0, 47.0);
+        CloneChecker.check(instance);
         Vector3 clone = instance.clone();
-        assertEquals(instance, clone);
-        assertNotSame(instance, clone);
         assertNotSame(clone, instance.clone());
-        
+
         clone.setX(1.0);
         clone.setY(2.0);
         clone.setZ(3.0);
-        
+
         assertEquals(new Vector3(4.0, 7.0, 47.0), instance);
         assertEquals(new Vector3(1.0, 2.0, 3.0), clone);
     }

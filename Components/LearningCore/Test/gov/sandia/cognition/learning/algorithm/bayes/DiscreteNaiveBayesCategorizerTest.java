@@ -20,6 +20,7 @@ import gov.sandia.cognition.collection.CollectionUtil;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.statistics.distribution.DefaultDataDistribution;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.LinkedList;
@@ -182,17 +183,14 @@ public class DiscreteNaiveBayesCategorizerTest
     {
         System.out.println("clone");
         DiscreteNaiveBayesCategorizer<Boolean,String> instance = this.createInstance();
+        CloneChecker.check(instance);
         DiscreteNaiveBayesCategorizer<Boolean,String> clone = instance.clone();
-        assertNotNull( clone );
-        assertNotSame( instance, clone );
-        assertEquals( instance.getInputDimensionality(), clone.getInputDimensionality() );
 
         double prior = instance.getPriorProbability(CLASS1);
         assertEquals( prior, clone.getPriorProbability(CLASS1) );
         clone.update( Arrays.asList(true,false,true), CLASS1);
         assertEquals( prior, instance.getPriorProbability(CLASS1) );
         assertEquals( 301.0/601.0, clone.getPriorProbability(CLASS1) );
-
     }
 
     /**

@@ -24,6 +24,7 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.statistics.Distribution;
 import gov.sandia.cognition.statistics.distribution.IndependentVectorDistribution;
 import gov.sandia.cognition.statistics.distribution.UniformDistribution;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.ArrayList;
 import java.util.Random;
 import junit.framework.TestCase;
@@ -77,10 +78,7 @@ public class GaussianContextRecognizerTest extends TestCase
 
         GaussianContextRecognizer instance = this.createInstance();
 
-        GaussianContextRecognizer clone = instance.clone();
-        assertEquals(instance.getGaussianMixture().getDistributions(), clone.getGaussianMixture().getDistributions());
-        assertNotSame(instance.getGaussianMixture(), clone.getGaussianMixture());
-
+        CloneChecker.check(instance);
     }
 
     /**

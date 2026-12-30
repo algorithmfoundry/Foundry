@@ -29,6 +29,7 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.statistics.Distribution;
 import gov.sandia.cognition.statistics.distribution.IndependentVectorDistribution;
 import gov.sandia.cognition.statistics.distribution.UniformDistribution;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.Collection;
 import java.util.List;
 import java.util.Random;
@@ -86,9 +87,7 @@ public class MultivariateLinearRegressionTest
         System.out.println( "Clone" );
         MultivariateLinearRegression instance = new MultivariateLinearRegression();
         instance.setUsePseudoInverse(false);
-        MultivariateLinearRegression clone = instance.clone();
-        assertNotSame( instance, clone );
-        assertEquals( instance.getUsePseudoInverse(), clone.getUsePseudoInverse() );
+        CloneChecker.check(instance);
     }
 
     /**

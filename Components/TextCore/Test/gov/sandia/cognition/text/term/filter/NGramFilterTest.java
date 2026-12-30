@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.text.term.filter;
 
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import gov.sandia.cognition.text.term.DefaultTermNGram;
 import gov.sandia.cognition.text.term.DefaultTerm;
@@ -66,8 +67,7 @@ public class NGramFilterTest
     public void testClone()
     {
         NGramFilter instance = new NGramFilter();
-        NGramFilter clone = instance.clone();
-        assertEquals(instance.getSize(), clone.getSize());
+        CloneChecker.check(instance);
     }
 
     /**

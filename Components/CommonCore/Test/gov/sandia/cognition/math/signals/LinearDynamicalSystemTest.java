@@ -19,6 +19,7 @@ import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
+import gov.sandia.cognition.testutil.CloneChecker;
 import junit.framework.TestCase;
 import java.util.Random;
 import static org.junit.Assert.assertThrows;
@@ -95,19 +96,7 @@ public class LinearDynamicalSystemTest
     {
         System.out.println("clone");
         LinearDynamicalSystem instance = this.createInstance();
-        LinearDynamicalSystem clone = instance.clone();
-        assertNotNull( clone );
-        assertNotSame( instance, clone );
-        assertNotSame( instance.getA(), clone.getA() );
-        assertEquals( instance.getA(), clone.getA() );
-        assertNotSame( instance.getB(), clone.getB() );
-        assertEquals( instance.getB(), clone.getB() );
-        assertNotSame( instance.getC(), clone.getC() );
-        assertEquals( instance.getC(), clone.getC() );
-
-        assertNotSame( instance.getState(), clone.getState() );
-        assertEquals( instance.getState(), clone.getState() );
-
+        CloneChecker.check(instance);
     }
 
     /**

@@ -16,6 +16,7 @@ package gov.sandia.cognition.learning.function;
 
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
+import gov.sandia.cognition.testutil.CloneChecker;
 import junit.framework.TestCase;
 import java.util.Random;
 import static org.junit.Assert.assertThrows;
@@ -75,20 +76,14 @@ public abstract class LinearCombinationFunctionTestHarness<InputType,OutputType>
     {
         System.out.println("clone");
         LinearCombinationFunction<?,?> instance = this.createInstance();
+        CloneChecker.check(instance);
         LinearCombinationFunction<?,?> clone = instance.clone();
-        assertNotNull( clone );
-        assertNotSame( instance, clone );
-        assertNotNull( clone.getCoefficients() );
-        assertEquals( instance.getCoefficients(), clone.getCoefficients() );
-        assertNotSame( instance.getBasisFunctions(), clone.getBasisFunctions() );
-        assertEquals( instance.getBasisFunctions().size(), clone.getBasisFunctions().size() );
         for( int i = 0; i < instance.getBasisFunctions().size(); i++ )
         {
             assertNotNull( clone.getBasisFunctions().get(i) );
             assertNotSame( instance.getBasisFunctions().get(i),
                 clone.getBasisFunctions().get(i) );
         }
-
     }
 
     /**

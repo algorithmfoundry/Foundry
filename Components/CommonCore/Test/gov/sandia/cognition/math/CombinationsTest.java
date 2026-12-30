@@ -14,6 +14,7 @@
 package gov.sandia.cognition.math;
 
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.LinkedList;
@@ -43,12 +44,7 @@ public class CombinationsTest
         int N = 10;
         int k = 3;
         Combinations instance = new Combinations( N, k );
-        Combinations clone = instance.clone();
-        assertNotNull( clone );
-        assertNotSame( clone, instance );
-        assertEquals( instance.getN(), clone.getN() );
-        assertEquals( instance.getK(), clone.getK() );
-        assertEquals( instance.size(), clone.size() );
+        CloneChecker.check(instance);
     }
 
     /**

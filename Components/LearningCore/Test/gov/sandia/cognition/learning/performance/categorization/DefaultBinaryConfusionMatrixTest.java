@@ -17,6 +17,7 @@ package gov.sandia.cognition.learning.performance.categorization;
 import gov.sandia.cognition.learning.data.DefaultTargetEstimatePair;
 import gov.sandia.cognition.learning.data.DefaultWeightedTargetEstimatePair;
 import gov.sandia.cognition.learning.data.TargetEstimatePair;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import gov.sandia.cognition.util.Pair;
 import java.util.ArrayList;
@@ -120,12 +121,7 @@ public class DefaultBinaryConfusionMatrixTest
         System.out.println("clone");
 
         DefaultBinaryConfusionMatrix instance = createRandomInstance();
-        DefaultBinaryConfusionMatrix clone = instance.clone();
-        assertNotSame(instance, clone);
-        assertEquals(instance.getFalsePositivesCount(), clone.getFalsePositivesCount(), 0.0);
-        assertEquals(instance.getFalseNegativesCount(), clone.getFalseNegativesCount(), 0.0);
-        assertEquals(instance.getTruePositivesCount(), clone.getTruePositivesCount(), 0.0);
-        assertEquals(instance.getTrueNegativesCount(), clone.getTrueNegativesCount(), 0.0);
+        CloneChecker.check(instance);
     }
 
     /**

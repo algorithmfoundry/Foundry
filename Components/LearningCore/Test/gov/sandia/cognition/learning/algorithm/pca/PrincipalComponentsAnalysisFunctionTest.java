@@ -19,6 +19,7 @@ import gov.sandia.cognition.learning.function.vector.MultivariateDiscriminant;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.Random;
 import junit.framework.TestCase;
 
@@ -54,19 +55,13 @@ public class PrincipalComponentsAnalysisFunctionTest extends TestCase
     public void testClone()
     {
         System.out.println("clone");
-        
+
         PrincipalComponentsAnalysisFunction f0 = new PrincipalComponentsAnalysisFunction();
         assertNull( f0.getDimensionReducer() );
         assertNull( f0.getMean() );
-        
+
         PrincipalComponentsAnalysisFunction instance = this.createInstance();
-        PrincipalComponentsAnalysisFunction clone = instance.clone();
-        assertNotSame( instance, clone );
-        assertNotSame( instance.getMean(), clone.getMean() );
-        assertEquals( instance.getMean(), clone.getMean() );
-        assertNotSame( instance.getDimensionReducer(), clone.getDimensionReducer() );
-        assertEquals( instance.getDimensionReducer().getDiscriminant(), clone.getDimensionReducer().getDiscriminant() );
-        
+        CloneChecker.check(instance);
     }
     
     /**

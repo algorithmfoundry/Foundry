@@ -27,6 +27,7 @@ import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.statistics.distribution.MultivariateGaussian;
 import gov.sandia.cognition.testutil.AssertUtil;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
@@ -132,9 +133,7 @@ public class LinearRegressionTest
         Collection<InputOutputPair<Vector, Double>> data = LinearRegressionTest.createDataset( polynomials, f );
         instance.learn( data );
 
-        LinearRegression clone = instance.clone();
-        assertNotNull( clone );
-        assertNotSame( instance, clone );
+        CloneChecker.check(instance);
         assertFalse( instance.getUsePseudoInverse() );
     }
 
@@ -376,17 +375,14 @@ public class LinearRegressionTest
         LinearDiscriminant f1 = new LinearDiscriminant( VectorFactory.getDefault().createUniformRandom(3, -1, 1, random) );
         LinearDiscriminant f2 = new LinearDiscriminant( VectorFactory.getDefault().createUniformRandom(3, -1, 1, random) );
         LinearRegression.Statistic instance = this.createStatisticInstance( f1, f2 );
+        CloneChecker.check(instance);
         LinearRegression.Statistic clone = instance.clone();
-        assertNotNull( clone );
-        assertNotSame( instance, clone );
 
         String s1 = instance.toString();
         String s2 = clone.toString();
         System.out.println( "Instance: " + s1 );
         System.out.println( "Clone:    " + s2 );
         assertEquals( s1, s2 );
-
-
     }
 
     /**

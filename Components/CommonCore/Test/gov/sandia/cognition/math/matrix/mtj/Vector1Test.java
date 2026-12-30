@@ -15,6 +15,7 @@
 package gov.sandia.cognition.math.matrix.mtj;
 
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.Random;
 import junit.framework.TestCase;
 
@@ -67,9 +68,8 @@ public class Vector1Test
     public void testClone()
     {
         Vector1 instance = new Vector1(1.2);
+        CloneChecker.check(instance);
         Vector1 clone = instance.clone();
-        assertEquals(instance, clone);
-        assertNotSame(instance, clone);
         assertNotSame(clone, instance.clone());
 
         clone.setX(3.4);

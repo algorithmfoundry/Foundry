@@ -150,16 +150,9 @@ public class MannWhitneyUConfidenceTest extends TestCase
     public void testStatisticClone()
     {
         System.out.println("Statistic.clone");
-        
-        MannWhitneyUConfidence.Statistic instance = createStatisticInstance();
-        MannWhitneyUConfidence.Statistic clone = (Statistic) instance.clone();
-        assertEquals( instance.getN1(), clone.getN1() );
-        assertEquals( instance.getN2(), clone.getN2() );
-        assertEquals( instance.getU(), clone.getU() );
-        assertEquals( instance.getZ(), clone.getZ() );
-        assertEquals( instance.getNullHypothesisProbability(), clone.getNullHypothesisProbability() );
 
-        
+        MannWhitneyUConfidence.Statistic instance = createStatisticInstance();
+        CloneChecker.check(instance);
     }
     
     /**

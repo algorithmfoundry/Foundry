@@ -13,6 +13,7 @@
  */
 package gov.sandia.cognition.learning.algorithm.minimization.line;
 
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.Random;
 import junit.framework.TestCase;
 import static org.junit.Assert.assertThrows;
@@ -73,16 +74,9 @@ public class WolfeConditionsTest
     public void testClone()
     {
         System.out.println( "clone" );
-        
+
         WolfeConditions wolfe = this.createWolfe();
-        WolfeConditions w2 = wolfe.clone();
-        assertNotNull( w2 );
-        assertNotSame( wolfe, w2 );
-        assertNotNull( w2.getOriginalPoint() );
-        assertNotSame( wolfe.getOriginalPoint(), w2.getOriginalPoint() );
-        assertEquals( wolfe.getCurvatureCondition(), w2.getCurvatureCondition() );
-        assertEquals( wolfe.getSlopeCondition(), w2.getSlopeCondition() );
-        
+        CloneChecker.check(wolfe);
     }
 
     /**

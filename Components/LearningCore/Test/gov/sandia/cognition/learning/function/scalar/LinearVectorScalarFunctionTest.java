@@ -18,6 +18,7 @@ import gov.sandia.cognition.math.matrix.DimensionalityMismatchException;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.Arrays;
 import java.util.Random;
@@ -79,17 +80,10 @@ public class LinearVectorScalarFunctionTest
     {
         LinearVectorScalarFunction instance = new LinearVectorScalarFunction(
             new Vector3(1.0, 0.0, -2.0), 4.0);
-        LinearVectorScalarFunction clone = instance.clone();
-        
-        assertNotSame(instance, clone);
-        assertEquals(instance.getWeights(), clone.getWeights());
-        assertEquals(instance.getBias(), clone.getBias());
-        
+        CloneChecker.check(instance);
+
         instance = new LinearVectorScalarFunction();
-        clone = instance.clone();
-        assertNotSame(instance, clone);
-        assertEquals(instance.getWeights(), clone.getWeights());
-        assertEquals(instance.getBias(), clone.getBias());
+        CloneChecker.check(instance);
     }
 
     /**

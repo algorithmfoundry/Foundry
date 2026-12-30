@@ -20,6 +20,7 @@ import gov.sandia.cognition.statistics.DiscreteDistribution;
 import gov.sandia.cognition.statistics.distribution.BetaDistribution;
 import gov.sandia.cognition.statistics.distribution.BinomialDistribution;
 import gov.sandia.cognition.statistics.distribution.UnivariateGaussian;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.ArrayList;
 import junit.framework.TestCase;
 import java.util.Random;
@@ -87,12 +88,7 @@ public class BayesianCredibleIntervalTest
         double confidence = 0.01;
         BayesianCredibleInterval instance = new BayesianCredibleInterval(
             xmedian, xmin, xmax, confidence);
-        BayesianCredibleInterval clone = (BayesianCredibleInterval) instance.clone();
-        assertEquals( instance.getCentralValue(), clone.getCentralValue() );
-        assertEquals( instance.getLowerBound(), clone.getLowerBound() );
-        assertEquals( instance.getUpperBound(), clone.getUpperBound() );
-        assertEquals( instance.getConfidence(), clone.getConfidence() );
-        assertEquals( instance.getNumSamples(), clone.getNumSamples() );
+        CloneChecker.check(instance);
     }
 
     /**

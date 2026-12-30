@@ -23,6 +23,7 @@ import gov.sandia.cognition.math.matrix.mtj.decomposition.SingularValueDecomposi
 import gov.sandia.cognition.statistics.Distribution;
 import gov.sandia.cognition.statistics.distribution.IndependentVectorDistribution;
 import gov.sandia.cognition.statistics.distribution.UniformDistribution;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 import java.util.ArrayList;
 import java.util.Random;
@@ -58,12 +59,7 @@ public abstract class PrincipalComponentsAnalysisTestHarness extends TestCase
         System.out.println( "PCA.clone" );
 
         PrincipalComponentsAnalysis instance = this.createPCAInstance();
-        PrincipalComponentsAnalysis clone =
-            (PrincipalComponentsAnalysis) instance.clone();
-        assertNotNull( clone );
-        assertNotSame( instance, clone );
-        assertEquals( instance.getNumComponents(), clone.getNumComponents() );
-
+        CloneChecker.check(instance);
     }
 
     /**

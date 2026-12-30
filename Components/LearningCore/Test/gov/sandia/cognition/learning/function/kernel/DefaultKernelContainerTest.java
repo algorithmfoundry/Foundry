@@ -15,6 +15,7 @@
 package gov.sandia.cognition.learning.function.kernel;
 
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.testutil.CloneChecker;
 import junit.framework.TestCase;
 
 /**
@@ -56,11 +57,12 @@ public class DefaultKernelContainerTest
     {
         int degree = 4;
         PolynomialKernel kernel = new PolynomialKernel(degree);
-        DefaultKernelContainer<Vector> instance = 
+        DefaultKernelContainer<Vector> instance =
             new DefaultKernelContainer<Vector>(kernel);
-        
+
+        CloneChecker.check(instance);
+
         DefaultKernelContainer<Vector> clone = instance.clone();
-        assertNotSame(instance.getKernel(), clone.getKernel());
         assertEquals(degree, ((PolynomialKernel) clone.getKernel()).getDegree());
     }
 

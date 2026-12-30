@@ -30,6 +30,7 @@ import java.util.ArrayList;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Random;
@@ -202,19 +203,7 @@ public class PartitionalClustererTest
         instance.setMaxCriterionDecrease(0.95);
         instance.setRandom(random);
 
-        PartitionalClusterer<Vector, CentroidCluster<Vector>> clone
-            = instance.clone();
-
-        assertNotNull(clone);
-        assertNotSame(instance, clone);
-        assertNotNull(clone.getDivergenceFunction());
-        assertNotSame(instance.getDivergenceFunction(),
-            clone.getDivergenceFunction());
-        assertNotNull(clone.getCreator());
-        assertNotSame(instance.getCreator(), clone.getCreator());
-        assertNotNull(clone.getRandom());
-
-        assertNotSame(instance.getRandom(), clone.getRandom());
+        CloneChecker.check(instance);
 
         PartitionalClusterer<Vectorizable, NormalizedCentroidCluster<Vectorizable>> norm_instance
             = new PartitionalClusterer<>(99,
@@ -223,17 +212,7 @@ public class PartitionalClustererTest
         norm_instance.setMaxCriterionDecrease(0.95);
         norm_instance.setRandom(random);
 
-        PartitionalClusterer<Vectorizable, NormalizedCentroidCluster<Vectorizable>> norm_clone
-            = norm_instance.clone();
-
-        assertNotNull(norm_clone);
-        assertNotSame(norm_instance, norm_clone);
-        assertNotNull(clone.getWithinClusterDivergenceFunction());
-        assertNotSame(instance.getWithinClusterDivergenceFunction(),
-            clone.getWithinClusterDivergenceFunction());
-        assertNotNull(clone.getCreator());
-        assertNotSame(instance.getCreator(), clone.getCreator());
-        assertNotNull(clone.getRandom());
+        CloneChecker.check(norm_instance);
     }
 
     /**

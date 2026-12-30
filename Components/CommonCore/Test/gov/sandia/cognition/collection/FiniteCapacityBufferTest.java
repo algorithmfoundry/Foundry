@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.collection;
 
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.Arrays;
 import java.util.Iterator;
 import java.util.LinkedList;
@@ -101,18 +102,14 @@ public class FiniteCapacityBufferTest
     public void testClone()
     {
         System.out.println("clone");
-        
+
         FiniteCapacityBuffer<Double> instance = this.createInstance();
+        CloneChecker.check(instance);
         FiniteCapacityBuffer<Double> clone = instance.clone();
-        assertNotNull( clone );
-        assertNotSame( instance, clone );
-        assertEquals( instance.getCapacity(), clone.getCapacity() );
-        assertEquals( instance.size(), clone.size() );
         for( int n = 0; n < instance.size(); n++ )
         {
             assertEquals( instance.get(n), clone.get(n) );
         }
-        
     }
 
     /**

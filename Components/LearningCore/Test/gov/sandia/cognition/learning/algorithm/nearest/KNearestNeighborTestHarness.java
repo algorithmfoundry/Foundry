@@ -19,6 +19,7 @@ import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.function.distance.EuclideanDistanceMetric;
 import gov.sandia.cognition.math.matrix.Vectorizable;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.util.Summarizer;
 import gov.sandia.cognition.math.DivergenceFunction;
 import gov.sandia.cognition.math.UnivariateStatisticsUtil;
@@ -151,15 +152,7 @@ public abstract class KNearestNeighborTestHarness
 
         AbstractKNearestNeighbor<Vector, Double> knn = this.createInstance( 1, POINTS );
 
-        AbstractKNearestNeighbor<Vector, Double> clone = knn.clone();
-        assertNotNull( clone );
-        assertNotSame( knn, clone );
-        assertEquals( knn.getK(), clone.getK() );
-        assertNotSame( knn.getAverager(), clone.getAverager() );
-        assertNotSame( knn.getDivergenceFunction(), clone.getDivergenceFunction() );
-        assertEquals( knn.getData().size(), clone.getData().size() );
-        assertNotSame( knn.getData(), clone.getData() );
-
+        CloneChecker.check(knn);
     }
 
 

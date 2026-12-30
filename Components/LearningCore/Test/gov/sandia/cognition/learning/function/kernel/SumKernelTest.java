@@ -17,6 +17,7 @@ package gov.sandia.cognition.learning.function.kernel;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.Collection;
 import java.util.LinkedList;
 import java.util.Random;
@@ -60,18 +61,18 @@ public class SumKernelTest
      */
     public void testClone()
     {
-        Collection<Kernel<Vectorizable>> kernels = 
+        Collection<Kernel<Vectorizable>> kernels =
             new LinkedList<Kernel<Vectorizable>>();
         kernels.add(LinearKernel.getInstance());
         kernels.add(new PolynomialKernel(2));
-        
-        SumKernel<Vectorizable> instance = 
+
+        SumKernel<Vectorizable> instance =
             new SumKernel<Vectorizable>(kernels);
         assertSame(kernels, instance.getKernels());
-        
-        
+
+        CloneChecker.check(instance);
+
         SumKernel<Vectorizable> clone = instance.clone();
-        assertNotSame(instance, clone);
         assertNotSame(kernels, clone.getKernels());
         assertEquals( kernels.size(), clone.getKernels().size() );
         for ( Kernel<Vectorizable> kernel : kernels )

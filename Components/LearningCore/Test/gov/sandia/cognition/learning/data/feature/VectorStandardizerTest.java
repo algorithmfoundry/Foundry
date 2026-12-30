@@ -23,6 +23,7 @@ import gov.sandia.cognition.math.matrix.mtj.DenseVectorFactoryMTJ;
 import gov.sandia.cognition.math.matrix.mtj.SparseVectorFactoryMTJ;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -118,14 +119,8 @@ public class VectorStandardizerTest
     {
         final VectorStandardizer instance = new VectorStandardizer(
             new Vector2(1.0, -2.0), new Vector2(3.0, 4.0));
+        CloneChecker.check(instance);
         final VectorStandardizer clone = instance.clone();
-        assertNotSame(instance, clone);
-        assertNotSame(instance.getMean(), clone.getMean());
-        assertEquals(instance.getMean(), clone.getMean());
-        assertNotSame(instance.getStandardDeviation(),
-            clone.getStandardDeviation());
-        assertEquals(instance.getStandardDeviation(),
-            clone.getStandardDeviation());
 
         assertNull(new VectorStandardizer().clone().getMean());
     }

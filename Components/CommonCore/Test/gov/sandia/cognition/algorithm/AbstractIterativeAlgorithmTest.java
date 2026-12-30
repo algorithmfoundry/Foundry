@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.algorithm;
 
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.Arrays;
 import java.util.LinkedList;
@@ -57,11 +58,8 @@ public class AbstractIterativeAlgorithmTest
         DummyIterativeAlgorithm instance = new DummyIterativeAlgorithm();
         instance.addIterativeAlgorithmListener( new DummyIterativeLearnerListener() );
         instance.setIteration(10);
-        AbstractIterativeAlgorithm clone = instance.clone();
-        assertNotNull( clone );
-        assertNotSame( instance, clone );
-        assertEquals( 0, clone.getIteration() );
-        assertNull( clone.getListeners() );
+        new CloneChecker(instance)
+            .resets("iteration").resets("listeners").check();
     }
 
 

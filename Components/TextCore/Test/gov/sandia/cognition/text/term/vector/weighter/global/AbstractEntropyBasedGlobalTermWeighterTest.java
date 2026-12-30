@@ -20,6 +20,7 @@ import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.VectorUtil;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.Arrays;
 import org.junit.Test;
@@ -73,15 +74,10 @@ public class AbstractEntropyBasedGlobalTermWeighterTest
     {
         AbstractEntropyBasedGlobalTermWeighter instance =
             new DummyEntropyBasedGlobalTermWeighter();
-        AbstractEntropyBasedGlobalTermWeighter clone = instance.clone();
-        assertNotSame(clone, instance);
-        assertEquals(instance.getTermEntropiesSum(), clone.getTermEntropiesSum());
+        CloneChecker.check(instance);
 
         instance.add(new Vector3(3.0, 0.0, 1.0));
-        clone = instance.clone();
-        assertNotSame(clone, instance);
-        assertEquals(instance.getTermEntropiesSum(), clone.getTermEntropiesSum());
-        assertNotSame(instance.getTermEntropiesSum(), clone.getTermEntropiesSum());
+        CloneChecker.check(instance);
     }
 
     /**

@@ -15,6 +15,7 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.mtj.Vector1;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.Arrays;
 import java.util.Random;
@@ -79,30 +80,20 @@ public class FactorizationMachineTest
     public void testClone()
     {
         FactorizationMachine instance = new FactorizationMachine();
+        CloneChecker.check(instance);
         FactorizationMachine clone = instance.clone();
-       
-        assertNotSame(instance, clone);
-        assertNotNull(clone);
         assertNotSame(clone, instance.clone());
-        assertEquals(instance.getBias(), clone.getBias(), 0.0);
         assertNull(clone.getWeights());
         assertNull(clone.getFactors());
-        
+
         instance.setBias(3.4);
         instance.setWeights(VectorFactory.getDefault().createUniformRandom(
             5, -1, 1, random));
         instance.setFactors(MatrixFactory.getDefault().createUniformRandom(
             3, 5, -1, 1, random));
+        CloneChecker.check(instance);
         clone = instance.clone();
-        
-        assertNotSame(instance, clone);
-        assertNotNull(clone);
         assertNotSame(clone, instance.clone());
-        assertEquals(instance.getBias(), clone.getBias(), 0.0);
-        assertEquals(instance.getWeights(), clone.getWeights());
-        assertEquals(instance.getFactors(), clone.getFactors());
-        assertNotSame(instance.getWeights(), clone.getWeights());
-        assertNotSame(instance.getFactors(), clone.getFactors());
     }
 
     /**

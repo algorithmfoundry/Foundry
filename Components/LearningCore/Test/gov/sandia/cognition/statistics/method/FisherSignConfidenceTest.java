@@ -106,12 +106,7 @@ public class FisherSignConfidenceTest
         System.out.println("Statistic.clone");
 
         FisherSignConfidence.Statistic instance = this.createStatInstance();
-        FisherSignConfidence.Statistic clone = (Statistic) instance.clone();
-        assertNotSame(instance, clone);
-
-        assertEquals(instance.getNullHypothesisProbability(), clone.getNullHypothesisProbability());
-        assertEquals(instance.getNumDifferent(), clone.getNumDifferent());
-        assertEquals(instance.getNumPositiveSign(), clone.getNumPositiveSign());
+        CloneChecker.check(instance);
     }
 
     /**

@@ -29,6 +29,7 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.statistics.DataDistribution;
 import gov.sandia.cognition.statistics.distribution.DefaultDataDistribution;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -87,13 +88,9 @@ public class CompositeBatchLearnerPairTest
             CompositeBatchLearnerPair.create(
                 new UniqueStringEncoderLearner(),
                 new MostFrequentFeatureLearner());
+        CloneChecker.check(instance);
         final CompositeBatchLearnerPair<String, Vector, Double> clone =
             instance.clone();
-        assertNotSame(instance, clone);
-        assertNotNull(clone.getFirstLearner());
-        assertNotNull(clone.getSecondLearner());
-        assertNotSame(instance.getFirstLearner(), clone.getFirstLearner());
-        assertNotSame(instance.getSecondLearner(), clone.getSecondLearner());
 
         // Empty pairs can be cloned too.
         assertNull(new CompositeBatchLearnerPair<String, Vector, Double>()

@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.learning.function.scalar;
 
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.Arrays;
 
@@ -80,20 +81,16 @@ public class LinearFunctionTest
     {
         System.out.println("clone");
         LinearFunction instance = new LinearFunction();
+        CloneChecker.check(instance);
         LinearFunction clone = instance.clone();
-        assertNotSame(instance, clone);
         assertNotSame(clone, instance.clone());
         assertNotSame(clone, clone.clone());
-        assertEquals(instance.getSlope(), clone.getSlope(), 0.0);
-        assertEquals(instance.getOffset(), clone.getOffset(), 0.0);
 
         instance = this.createInstance();
+        CloneChecker.check(instance);
         clone = instance.clone();
-        assertNotSame(instance, clone);
         assertNotSame(clone, instance.clone());
         assertNotSame(clone, clone.clone());
-        assertEquals(instance.getSlope(), clone.getSlope(), 0.0);
-        assertEquals(instance.getOffset(), clone.getOffset(), 0.0);
     }
 
     /**

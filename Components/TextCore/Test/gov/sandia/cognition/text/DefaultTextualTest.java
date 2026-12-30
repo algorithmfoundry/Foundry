@@ -12,6 +12,7 @@
 
 package gov.sandia.cognition.text;
 
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.EqualsChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import java.io.Reader;
@@ -59,15 +60,13 @@ public class DefaultTextualTest
     public void testClone()
     {
         DefaultTextual instance = new DefaultTextual("cloning");
+        CloneChecker.check(instance);
         DefaultTextual clone = instance.clone();
-        assertNotSame(instance, clone);
-        assertEquals(instance, clone);
         assertNotSame(clone, instance.clone());
 
         instance.setText(null);
+        CloneChecker.check(instance);
         clone = instance.clone();
-        assertNotSame(instance, clone);
-        assertEquals(instance, clone);
         assertNotSame(clone, instance.clone());
     }
 

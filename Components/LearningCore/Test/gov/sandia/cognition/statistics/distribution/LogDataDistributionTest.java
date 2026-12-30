@@ -14,6 +14,7 @@ import gov.sandia.cognition.math.UnsignedLogNumber;
 import gov.sandia.cognition.math.matrix.DefaultInfiniteVector;
 import gov.sandia.cognition.math.matrix.InfiniteVector;
 import gov.sandia.cognition.statistics.DataDistribution;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.RandomUtil;
 import gov.sandia.cognition.util.DefaultWeightedValue;
 import gov.sandia.cognition.util.WeightedValue;
@@ -135,13 +136,12 @@ public class LogDataDistributionTest
     public void testClone()
     {
         final LogDataDistribution<String> instance = this.createTiny();
+        CloneChecker.check(instance);
         final LogDataDistribution<String> clone = instance.clone();
-        assertNotSame(instance, clone);
         assertEquals(3, clone.size());
         assertEquals(-1000.0, clone.getLog("a"), 0.0);
         assertEquals(-1001.0, clone.getLog("b"), 0.0);
         assertEquals(-1002.0, clone.getLog("c"), 0.0);
-        assertEquals(instance.getLogTotal(), clone.getLogTotal(), 0.0);
 
         // The clone has its own values and total.
         clone.setLog("a", -999.0);
@@ -154,9 +154,7 @@ public class LogDataDistributionTest
 
         final LogDataDistribution.PMF<String> pmf =
             instance.getProbabilityFunction();
-        final LogDataDistribution.PMF<String> pmfClone = pmf.clone();
-        assertNotSame(pmf, pmfClone);
-        assertEquals(pmf.getLogTotal(), pmfClone.getLogTotal(), 0.0);
+        CloneChecker.check(pmf);
     }
 
     /**

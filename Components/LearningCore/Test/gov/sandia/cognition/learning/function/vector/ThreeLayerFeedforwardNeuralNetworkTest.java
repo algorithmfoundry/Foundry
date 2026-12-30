@@ -21,6 +21,7 @@ import gov.sandia.cognition.math.DifferentiableUnivariateScalarFunction;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.Arrays;
 import java.util.Random;
@@ -80,16 +81,14 @@ extends TestCase
     {
         System.out.println("clone");
 
-
         int numInputs = random.nextInt( 10 ) + 1;
         int numHidden = random.nextInt( 10 ) + 1;
         int numOutput = random.nextInt( 10 ) + 1;
         ThreeLayerFeedforwardNeuralNetwork instance = new ThreeLayerFeedforwardNeuralNetwork(
             numInputs, numHidden, numOutput );
+        CloneChecker.check(instance);
         ThreeLayerFeedforwardNeuralNetwork clone = instance.clone();
-        assertNotSame( instance, clone );
-        assertNotSame( instance.getSquashingFunction(), clone.getSquashingFunction() );
-        
+
         Vector p1 = instance.convertToVector();
         Vector p2 = clone.convertToVector();
         assertEquals( p1, p2 );
@@ -103,7 +102,6 @@ extends TestCase
         // the original instance's parameters.
         Vector p5 = instance.convertToVector();
         assertEquals( p1, p5 );
-
     }
 
     /**

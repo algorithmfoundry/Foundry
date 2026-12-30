@@ -16,6 +16,7 @@ package gov.sandia.cognition.learning.function.scalar;
 
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.Random;
 import junit.framework.TestCase;
 
@@ -76,9 +77,7 @@ public class ThresholdFunctionTest
         System.out.println("clone");
 
         ThresholdFunction instance = new ThresholdFunction(random.nextGaussian());
-        ThresholdFunction clone = instance.clone();
-        assertEquals(instance.getThreshold(), clone.getThreshold());
-
+        CloneChecker.check(instance);
     }
 
     /**

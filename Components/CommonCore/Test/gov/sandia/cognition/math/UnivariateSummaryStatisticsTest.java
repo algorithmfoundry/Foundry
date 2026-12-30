@@ -80,10 +80,7 @@ public class UnivariateSummaryStatisticsTest
         int numSamples = 1000;
         Collection<? extends Number> data = sample(RANDOM, numSamples);
         UnivariateSummaryStatistics instance = UnivariateSummaryStatistics.create(data);
-        UnivariateSummaryStatistics clone = instance.clone();
-        assertNotSame( instance, clone );
-        assertEquals( instance.toString(), clone.toString() );
-
+        CloneChecker.check(instance);
     }
 
     /**

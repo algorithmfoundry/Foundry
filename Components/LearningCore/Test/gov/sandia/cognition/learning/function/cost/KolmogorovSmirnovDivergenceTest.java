@@ -17,6 +17,7 @@ package gov.sandia.cognition.learning.function.cost;
 import gov.sandia.cognition.statistics.UnivariateDistribution;
 import gov.sandia.cognition.statistics.distribution.UnivariateGaussian;
 import gov.sandia.cognition.statistics.method.KolmogorovSmirnovConfidence;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.ArrayList;
 import junit.framework.TestCase;
 import java.util.Random;
@@ -79,10 +80,9 @@ public class KolmogorovSmirnovDivergenceTest
         ArrayList<Double> data = g.sample(RANDOM,1000);
         KolmogorovSmirnovDivergence<Double> instance =
             new KolmogorovSmirnovDivergence<Double>( data );
+        CloneChecker.check(instance);
         KolmogorovSmirnovDivergence<Double> clone =
             (KolmogorovSmirnovDivergence<Double>) instance.clone();
-        assertNotSame( instance, clone );
-        assertNotSame( instance.getCostParameters(), clone.getCostParameters() );
 
         double r1 = instance.evaluate(g);
         double r2 = clone.evaluate(g);

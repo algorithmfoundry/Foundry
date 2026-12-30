@@ -13,6 +13,7 @@
  */
 package gov.sandia.cognition.learning.data;
 
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.Random;
@@ -52,10 +53,8 @@ public class DefaultTargetEstimatePairTest
     {
         System.out.println( "clone" );
         DefaultTargetEstimatePair<Double,Integer> instance = this.createInstance();
+        CloneChecker.check(instance);
         DefaultTargetEstimatePair<Double,Integer> clone = instance.clone();
-        assertNotSame( clone, instance );
-        assertNotNull( clone.getTarget() );
-        assertNotNull( clone.getEstimate() );
         assertSame( instance.getTarget(), clone.getTarget() );
         assertSame( instance.getEstimate(), clone.getEstimate() );
     }

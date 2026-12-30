@@ -17,6 +17,7 @@ package gov.sandia.cognition.math.signals;
 import gov.sandia.cognition.collection.FiniteCapacityBuffer;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.Random;
 import junit.framework.TestCase;
 import static org.junit.Assert.assertThrows;
@@ -103,11 +104,7 @@ extends TestCase
         System.out.println( "clone" );
         MovingAverageFilter instance =
             new MovingAverageFilter( random.nextInt( 10 ) + 1 );
-        MovingAverageFilter clone = instance.clone();
-        assertNotSame( instance, clone );
-        assertNotSame( instance.getState(), clone.getState() );
-        assertNotSame( instance.getMovingAverageCoefficients(), clone.getMovingAverageCoefficients() );
-        assertEquals( instance.getMovingAverageCoefficients(), clone.getMovingAverageCoefficients() );
+        CloneChecker.check(instance);
     }
 
     /**

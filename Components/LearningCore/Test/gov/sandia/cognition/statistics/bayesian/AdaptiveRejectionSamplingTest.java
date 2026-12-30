@@ -17,6 +17,7 @@ package gov.sandia.cognition.statistics.bayesian;
 import gov.sandia.cognition.statistics.distribution.BetaDistribution;
 import gov.sandia.cognition.statistics.distribution.UnivariateGaussian;
 import gov.sandia.cognition.statistics.method.KolmogorovSmirnovConfidence;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.io.IOException;
 import java.util.ArrayList;
 import junit.framework.TestCase;
@@ -88,17 +89,8 @@ public class AdaptiveRejectionSamplingTest
     {
         System.out.println("clone");
         AdaptiveRejectionSampling instance = this.createInstance();
+        CloneChecker.check(instance);
         AdaptiveRejectionSampling clone = instance.clone();
-        assertNotNull( clone );
-        assertNotSame( instance, clone );
-        assertNotSame( instance.getLogFunction(), clone.getLogFunction() );
-        assertNotSame( instance.upperEnvelope, clone.upperEnvelope );
-        assertNotSame( instance.lowerEnvelope, clone.lowerEnvelope );
-        assertEquals( instance.getMaxNumPoints(), clone.getMaxNumPoints() );
-        assertEquals( instance.getMinSupport(), clone.getMinSupport() );
-        assertEquals( instance.getMaxSupport(), clone.getMaxSupport() );
-        assertNotSame( instance.getPoints(), clone.getPoints() );
-        assertEquals( instance.getPoints().size(), clone.getPoints().size() );
 
         Random r1 = new Random( 10 );
         Random r2 = new Random( 10 );

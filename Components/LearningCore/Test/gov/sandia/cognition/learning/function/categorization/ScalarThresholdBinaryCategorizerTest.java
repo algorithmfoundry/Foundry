@@ -16,6 +16,7 @@ package gov.sandia.cognition.learning.function.categorization;
 
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
+import gov.sandia.cognition.testutil.CloneChecker;
 import static org.junit.Assert.assertThrows;
 
 
@@ -43,12 +44,10 @@ public class ScalarThresholdBinaryCategorizerTest
     public void testCloneLocal()
     {
         System.out.println("clone");
-        
+
         double threshold = RANDOM.nextGaussian();
         ScalarThresholdBinaryCategorizer instance = new ScalarThresholdBinaryCategorizer( threshold );
-        ScalarThresholdBinaryCategorizer clone = instance.clone();
-        assertNotSame( instance, clone );
-        assertEquals( instance.getThreshold(), clone.getThreshold() );
+        CloneChecker.check(instance);
     }
 
     /**

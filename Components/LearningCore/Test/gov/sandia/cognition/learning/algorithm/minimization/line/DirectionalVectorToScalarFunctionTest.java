@@ -19,6 +19,7 @@ import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.math.DifferentiableEvaluator;
 import gov.sandia.cognition.math.matrix.NumericalDifferentiator;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import java.util.Random;
 import junit.framework.TestCase;
@@ -100,14 +101,8 @@ public class DirectionalVectorToScalarFunctionTest extends TestCase
         System.out.println( "Clone" );
 
         DirectionalVectorToScalarFunction f = this.createInstance();
-        DirectionalVectorToScalarFunction f2 = f.clone();
+        CloneChecker.check(f);
         assertNotNull( f );
-        assertNotSame( f, f2 );
-        assertNotSame( f.getDirection(), f2.getDirection() );
-        assertEquals( f.getDirection(), f2.getDirection() );
-        assertNotSame( f.getVectorOffset(), f2.getVectorOffset() );
-        assertEquals( f.getVectorOffset(), f2.getVectorOffset() );
-        assertNotSame( f.getVectorScalarFunction(), f2.getVectorScalarFunction() );
     }
 
     /**

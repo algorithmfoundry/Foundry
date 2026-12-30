@@ -15,6 +15,7 @@
 package gov.sandia.cognition.learning.function.kernel;
 
 import gov.sandia.cognition.math.matrix.Vectorizable;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.Collection;
 import java.util.LinkedList;
 import junit.framework.TestCase;
@@ -54,20 +55,20 @@ public class DefaultKernelsContainerTest
      */
     public void testClone()
     {
-        Collection<Kernel<Vectorizable>> kernels = 
+        Collection<Kernel<Vectorizable>> kernels =
             new LinkedList<Kernel<Vectorizable>>();
         kernels.add(LinearKernel.getInstance());
         kernels.add(new PolynomialKernel(2));
-        
-        DefaultKernelsContainer<Vectorizable> instance = 
+
+        DefaultKernelsContainer<Vectorizable> instance =
             new DefaultKernelsContainer<Vectorizable>(kernels);
         assertSame(kernels, instance.getKernels());
-        
-        
+
+        CloneChecker.check(instance);
+
         DefaultKernelsContainer<Vectorizable> clone = instance.clone();
-        assertNotSame(instance, clone);
         assertNotSame(kernels, clone.getKernels());
-        
+
         for ( Kernel<Vectorizable> kernel : kernels )
         {
             assertFalse(clone.getKernels().contains(kernel));

@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.math;
 
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.EqualsChecker;
 import junit.framework.Test;
 import junit.framework.TestSuite;
@@ -66,10 +67,8 @@ public class ComplexNumberTest
         super.testClone();
 
         ComplexNumber c1 = createRandom();
+        CloneChecker.check(c1);
         ComplexNumber clone = c1.clone();
-        assertNotNull( clone );
-        assertNotSame( c1, clone );
-        assertEquals( c1, clone );
 
         c1.scaleEquals( RANDOM.nextGaussian() );
         assertFalse( c1.equals( clone ) );

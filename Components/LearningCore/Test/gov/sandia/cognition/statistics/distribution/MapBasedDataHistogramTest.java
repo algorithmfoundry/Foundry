@@ -15,6 +15,7 @@
 package gov.sandia.cognition.statistics.distribution;
 
 import gov.sandia.cognition.statistics.DataDistribution;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.ArrayList;
 import java.util.Arrays;
 import junit.framework.TestCase;
@@ -83,10 +84,9 @@ public class MapBasedDataHistogramTest
     public void testClone()
     {
         DefaultDataDistribution<String> instance = this.createInstanceEmpty();
+        CloneChecker.check(instance);
         DefaultDataDistribution<String> clone = instance.clone();
-        assertNotSame(instance, clone);
         assertNotSame(clone, instance.clone());
-        assertNotSame(instance.asMap(), clone.asMap());
         assertEquals(0.0, clone.getTotal());
         assertTrue(clone.getDomain().isEmpty());
         assertEquals(0.0, instance.getTotal());
@@ -94,10 +94,9 @@ public class MapBasedDataHistogramTest
 
         instance.increment("a", 4);
         instance.increment("b", 7);
+        CloneChecker.check(instance);
         clone = instance.clone();
-        assertNotSame(instance, clone);
         assertNotSame(clone, instance.clone());
-        assertNotSame(instance.asMap(), clone.asMap());
         assertEquals(11.0, clone.getTotal());
         assertEquals(4.0, clone.get("a"));
         assertEquals(7.0, clone.get("b"));

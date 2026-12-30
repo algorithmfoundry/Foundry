@@ -20,6 +20,7 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.Arrays;
 import org.junit.Test;
@@ -70,20 +71,12 @@ public class AbstractFrequencyBasedGlobalTermWeighterTest
     public void testClone()
     {
         AbstractFrequencyBasedGlobalTermWeighter instance = new DummyFrequencyBasedGlobalTermWeighter();
+        CloneChecker.check(instance);
         AbstractFrequencyBasedGlobalTermWeighter clone = instance.clone();
-        assertNotSame(clone, instance);
-        assertEquals(instance.getDocumentCount(), clone.getDocumentCount());
-        assertEquals(instance.getTermDocumentFrequencies(), clone.getTermDocumentFrequencies());
         assertEquals(instance.getTermGlobalFrequencies(), clone.getTermDocumentFrequencies());
 
         instance.add(new Vector3(3.0, 0.0, 1.0));
-        clone = instance.clone();
-        assertNotSame(clone, instance);
-        assertEquals(instance.getDocumentCount(), clone.getDocumentCount());
-        assertEquals(instance.getTermDocumentFrequencies(), clone.getTermDocumentFrequencies());
-        assertNotSame(instance.getTermDocumentFrequencies(), clone.getTermDocumentFrequencies());
-        assertEquals(instance.getTermGlobalFrequencies(), clone.getTermGlobalFrequencies());
-        assertNotSame(instance.getTermGlobalFrequencies(), clone.getTermGlobalFrequencies());
+        CloneChecker.check(instance);
     }
 
     /**

@@ -15,6 +15,7 @@
 package gov.sandia.cognition.learning.function.kernel;
 
 import gov.sandia.cognition.learning.function.scalar.PolynomialFunction;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.Random;
 import junit.framework.TestCase;
 
@@ -64,8 +65,8 @@ public class ScalarFunctionKernelTest
             new ScalarFunctionKernel<Double>(function);
         assertSame(function, instance.getFunction());
 
+        CloneChecker.check(instance);
         ScalarFunctionKernel<Double> clone = instance.clone();
-        assertNotNull( clone.getFunction() );
         assertNotSame(function, clone.getFunction());
     }
 

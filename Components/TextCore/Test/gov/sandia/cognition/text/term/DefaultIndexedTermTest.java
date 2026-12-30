@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.text.term;
 
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.EqualsChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.Arrays;
@@ -61,15 +62,15 @@ public class DefaultIndexedTermTest
         int index = 3;
         Term term = null;
         DefaultIndexedTerm instance = new DefaultIndexedTerm(index, term);
+        CloneChecker.check(instance);
         DefaultIndexedTerm clone = instance.clone();
-        assertNotSame(instance, clone);
         assertEquals(index, clone.getIndex());
         assertEquals(term, clone.getTerm());
 
         term = new DefaultTerm("test");
         instance.setTerm(term);
+        CloneChecker.check(instance);
         clone = instance.clone();
-        assertNotSame(instance, clone);
         assertEquals(index, clone.getIndex());
         assertEquals(term, clone.getTerm());
         assertNotSame(term, clone.getTerm());

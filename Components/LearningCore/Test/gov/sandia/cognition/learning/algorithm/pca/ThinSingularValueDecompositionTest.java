@@ -14,6 +14,8 @@
 
 package gov.sandia.cognition.learning.algorithm.pca;
 
+import gov.sandia.cognition.testutil.CloneChecker;
+
 /**
  *
  * @author Kevin R. Dixon
@@ -41,12 +43,7 @@ public class ThinSingularValueDecompositionTest
         System.out.println( "clone" );
 
         ThinSingularValueDecomposition instance = this.createPCAInstance();
-        ThinSingularValueDecomposition clone =
-            (ThinSingularValueDecomposition) instance.clone();
-        assertNotNull( clone );
-        assertNotSame( instance, clone );
-        assertEquals( instance.getNumComponents(), clone.getNumComponents() );
-
+        CloneChecker.check(instance);
     }
 
 }

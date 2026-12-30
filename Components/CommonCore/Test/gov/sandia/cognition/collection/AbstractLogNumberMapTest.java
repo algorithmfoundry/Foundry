@@ -9,6 +9,7 @@
 package gov.sandia.cognition.collection;
 
 import gov.sandia.cognition.math.LogNumber;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
@@ -145,8 +146,8 @@ public class AbstractLogNumberMapTest
     public void testClone()
     {
         final AbstractLogNumberMap<String> instance = createTinyMap();
+        CloneChecker.check(instance);
         final AbstractLogNumberMap<String> clone = instance.clone();
-        assertEquals(instance.asMap(), clone.asMap());
 
         clone.set("a", 4.0);
         clone.set("d", 5.0);

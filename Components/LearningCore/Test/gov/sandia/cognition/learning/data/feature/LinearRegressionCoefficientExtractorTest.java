@@ -17,6 +17,7 @@ package gov.sandia.cognition.learning.data.feature;
 
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.Random;
 import junit.framework.TestCase;
 import static org.junit.Assert.assertThrows;
@@ -44,11 +45,7 @@ public class LinearRegressionCoefficientExtractorTest extends TestCase
         System.out.println( "clone" );
 
         LinearRegressionCoefficientExtractor instance = new LinearRegressionCoefficientExtractor( 20 );
-        LinearRegressionCoefficientExtractor clone = instance.clone();
-        assertNotSame( instance, clone );
-        assertEquals( instance.getMaxBufferSize(), clone.getMaxBufferSize() );
-        assertNotSame( instance.getState(), clone.getState() );
-
+        CloneChecker.check(instance);
     }
 
     /**

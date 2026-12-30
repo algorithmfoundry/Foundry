@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.collection;
 
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.AbstractMap;
 import java.util.Collection;
 import java.util.Iterator;
@@ -93,14 +94,14 @@ public class DynamicArrayMapTest
         Object o2 = new Object();
         instance.put(4, o1);
         instance.put(7, o2);
-        
+
+        CloneChecker.check(instance);
+
         DynamicArrayMap<Object> clone = instance.clone();
-        assertNotNull(clone);
-        assertNotSame(instance, clone);
         assertEquals(2, clone.size());
         assertSame(o1, clone.get(4));
         assertSame(o2, clone.get(7));
-        
+
         instance.clear();
         assertEquals(2, clone.size());
     }

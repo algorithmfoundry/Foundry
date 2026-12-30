@@ -148,12 +148,7 @@ public class WilcoxonSignedRankConfidenceTest
         System.out.println("Statistic.clone");
 
         WilcoxonSignedRankConfidence.Statistic instance = this.createStatisticInstance();
-        WilcoxonSignedRankConfidence.Statistic clone = (Statistic) instance.clone();
-        assertNotSame(instance, clone);
-        assertEquals(instance.getNumNonZero(), clone.getNumNonZero());
-        assertEquals(instance.getT(), clone.getT());
-        assertEquals(instance.getZ(), clone.getZ());
-        assertEquals(instance.getNullHypothesisProbability(), clone.getNullHypothesisProbability());
+        CloneChecker.check(instance);
     }
 
     /**

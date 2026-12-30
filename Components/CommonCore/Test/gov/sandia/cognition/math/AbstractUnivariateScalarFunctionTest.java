@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.math;
 
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.Random;
 import junit.framework.TestCase;
 
@@ -103,10 +104,7 @@ public class AbstractUnivariateScalarFunctionTest
     {
         System.out.println("clone");
         ScaleFunction instance = this.createInstance();
-        ScaleFunction clone = instance.clone();
-        assertNotSame(instance, clone);
-        assertEquals(instance.scale, clone.scale);
-
+        CloneChecker.check(instance);
     }
 
     /**
