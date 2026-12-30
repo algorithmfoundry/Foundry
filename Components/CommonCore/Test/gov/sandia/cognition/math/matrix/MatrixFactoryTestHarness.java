@@ -18,6 +18,7 @@ import gov.sandia.cognition.math.UnivariateStatisticsUtil;
 import java.util.ArrayList;
 import junit.framework.TestCase;
 import java.util.Random;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for MatrixFactoryTestHarness.
@@ -138,6 +139,44 @@ public abstract class MatrixFactoryTestHarness
 
         matrix.scaleEquals(random.nextDouble());
         assertFalse( matrix.equals(copy) );
+    }
+
+    /**
+     * Test of copyArray method, of class MatrixFactory, that takes the row,
+     * column and value of each entry.
+     */
+    public void testCopyArrayEntries()
+    {
+        final MatrixFactory<?> instance = this.createFactory();
+
+        // Only use the diagonal, since some matrices can't store the rest.
+        final Matrix matrix = instance.copyArray(4, 4,
+            new int[] {3, 0, 2, 0, 1, 1},
+            new int[] {3, 0, 2, 0, 1, 1},
+            new double[] {5.0, -1.0, 0.0, 2.0, 4.0, 0.0});
+        final Matrix expected = instance.createMatrix(4, 4);
+        expected.setElement(0, 0, 2.0);
+        expected.setElement(3, 3, 5.0);
+        assertEquals(expected, matrix);
+
+        final int[] none = new int[0];
+        assertEquals(instance.createMatrix(3, 3),
+            instance.copyArray(3, 3, none, none, new double[0]));
+
+        final int[] one = {1};
+        final double[] value = {1.0};
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.copyArray(3, 3, none, one, value));
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.copyArray(3, 3, one, none, value));
+        for (final int bad : new int[] {-1, 3})
+        {
+            final int[] badIndex = {bad};
+            assertThrows(RuntimeException.class,
+                () -> instance.copyArray(3, 3, badIndex, one, value));
+            assertThrows(RuntimeException.class,
+                () -> instance.copyArray(3, 3, one, badIndex, value));
+        }
     }
 
     /**

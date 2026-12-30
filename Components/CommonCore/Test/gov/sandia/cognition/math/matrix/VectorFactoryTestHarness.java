@@ -308,6 +308,31 @@ public abstract class VectorFactoryTestHarness
 
     }
 
+    /**
+     * Test of copyArray method, of class VectorFactory, with indices given more
+     * than once.
+     */
+    public void testCopyArrayRepeatedIndices()
+    {
+        final VectorFactory<?> instance = this.createFactory();
+        final Vector result = instance.copyArray(5,
+            new int[] {3, 1, 3, 1, 0, 0},
+            new double[] {4.0, -1.0, 0.0, 2.0, 0.0, 6.0});
+        assertEquals(
+            instance.copyValues(6.0, 2.0, 0.0, 0.0, 0.0), result);
+        if (result.isSparse())
+        {
+            // No zeros are stored.
+            result.forEachEntry((index, value) -> assertTrue(value != 0.0));
+        }
+
+        for (final int bad : new int[] {-1, 5})
+        {
+            assertThrows(RuntimeException.class, () -> instance.copyArray(
+                5, new int[] {bad}, new double[] {0.0}));
+        }
+    }
+
     public void testCreateVector1D()
     {
         VectorFactory<?> f = this.createFactory();
