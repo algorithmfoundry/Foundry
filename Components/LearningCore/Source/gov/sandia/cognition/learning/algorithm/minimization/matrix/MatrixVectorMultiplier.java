@@ -18,6 +18,7 @@ import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.Vector;
+import java.io.Serializable;
 
 /**
  * The necessary multiplication wrapper class to match the FunctionMinimizer
@@ -33,7 +34,7 @@ import gov.sandia.cognition.math.matrix.Vector;
     year = 1994,
     url = "http://www.cs.cmu.edu/~quake-papers/painless-conjugate-gradient.pdf‎")
 public class MatrixVectorMultiplier
-    implements Evaluator<Vector, Vector>
+    implements Evaluator<Vector, Vector>, Serializable
 {
 
     /**

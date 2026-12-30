@@ -204,6 +204,7 @@ Changes since last release:
     * Fixed DBSCANClusterer losing noise, repeated and some border points, and failing when learning again.
     * Fixed the MiniBatchKMeansClusterer builder not giving its Random and cluster creator to the default initializer.
     * Fixed clones of, and distributions created from, multivariate Gaussian and Bayesian regression sufficient statistics changing with later updates.
+    * Fixed MultipartiteValenceMatrix not being readable after it was serialized.
   * Text:
     * Preserved small counts in logarithmic term weights.
     * Fixed ParallelLatentDirichletAllocationVectorGibbsSampler failing on counts that are not integers.
