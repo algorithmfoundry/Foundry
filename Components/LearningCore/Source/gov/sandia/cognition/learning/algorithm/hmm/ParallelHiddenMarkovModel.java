@@ -146,11 +146,12 @@ public class ParallelHiddenMarkovModel<ObservationType>
         Collection<? extends Collection<? extends ObservationType>> sequences)
     {
 
+        final double[][] logTransitions = this.computeLogTransitions();
         ArrayList<LogLikelihoodTask> tasks =
             new ArrayList<LogLikelihoodTask>( sequences.size() );
         for( Collection<? extends ObservationType> sequence : sequences )
         {
-            tasks.add( new LogLikelihoodTask( sequence ) );
+            tasks.add( new LogLikelihoodTask( sequence, logTransitions ) );
         }
 
         ArrayList<Double> results = null;
@@ -592,20 +593,29 @@ public class ParallelHiddenMarkovModel<ObservationType>
         protected Collection<? extends ObservationType> data;
 
         /**
+         * Logarithms of the transition probabilities, by destination state.
+         */
+        protected double[][] logTransitions;
+
+        /**
          * Creates a new instance of LogLikelihoodTask
          * @param data
          * Data to compute the log-likelihood of
+         * @param logTransitions
+         * Logarithms of the transition probabilities, by destination state.
          */
         public LogLikelihoodTask(
-            Collection<? extends ObservationType> data)
+            Collection<? extends ObservationType> data,
+            double[][] logTransitions)
         {
             this.data = data;
+            this.logTransitions = logTransitions;
         }
 
         public Double call()
             throws Exception
         {
-            return computeObservationLogLikelihood( this.data );
+            return computeLogLikelihood( this.data, this.logTransitions );
         }
 
     }

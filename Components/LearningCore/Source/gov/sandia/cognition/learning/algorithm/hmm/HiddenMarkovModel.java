@@ -229,12 +229,29 @@ public class HiddenMarkovModel<ObservationType>
     public double computeObservationLogLikelihood(
         Collection<? extends ObservationType> observations )
     {
+        return this.computeLogLikelihood(
+            observations, this.computeLogTransitions());
+    }
 
-        final int k = this.getNumStates();
-
+    /**
+     * Computes the log likelihood of a sequence of observations, using log
+     * transition probabilities that can be shared between sequences.
+     *
+     * @param   observations
+     *      The observations to consider.
+     * @param   logTransitions
+     *      The result of computeLogTransitions.
+     * @return
+     *      The log likelihood of the observations.
+     * @since   4.1.0
+     */
+    protected double computeLogLikelihood(
+        final Collection<? extends ObservationType> observations,
+        final double[][] logTransitions)
+    {
         // Everything is kept as a logarithm, because the likelihood of an
         // unusual observation can be too small for a double.
-        final double[][] logA = this.computeLogTransitions();
+        final int k = this.getNumStates();
 
         // This is the log likelihood of the observations so far for each state
         // that the model could be in.
@@ -253,7 +270,7 @@ public class HiddenMarkovModel<ObservationType>
                 {
                     for( int j = 0; j < k; j++ )
                     {
-                        terms[j] = logA[i][j] + logAlpha[j];
+                        terms[j] = logTransitions[i][j] + logAlpha[j];
                     }
                     next[i] = MathUtil.logSumExp( terms );
                 }
@@ -283,10 +300,12 @@ public class HiddenMarkovModel<ObservationType>
     protected double computeMultipleObservationLogLikelihood(
         Collection<? extends Collection<? extends ObservationType>> sequences )
     {
+        final double[][] logTransitions = this.computeLogTransitions();
         double logLikelihood = 0.0;
         for( Collection<? extends ObservationType> observations : sequences )
         {
-            logLikelihood += this.computeObservationLogLikelihood(observations);
+            logLikelihood +=
+                this.computeLogLikelihood( observations, logTransitions );
         }
         return logLikelihood;
     }
@@ -584,8 +603,9 @@ public class HiddenMarkovModel<ObservationType>
      * @return
      *      A new array with the log probability of moving to each state (row)
      *      from each state (column).
+     * @since   4.1.0
      */
-    private double[][] computeLogTransitions()
+    protected double[][] computeLogTransitions()
     {
         final double[][] result = this.getTransitionProbability().toArray();
         for (int i = 0; i < result.length; i++)

@@ -640,6 +640,26 @@ public class HiddenMarkovModelTest
     }
 
     /**
+     * Tests that the log likelihood of several sequences is the sum of the log
+     * likelihoods of each one.
+     */
+    public void testComputeMultipleObservationLogLikelihood()
+    {
+        final HiddenMarkovModel<Vector> instance = this.createInstance();
+        final List<List<Vector>> sequences = new ArrayList<>();
+        double expected = 0.0;
+        for (int length = 1; length <= 5; length++)
+        {
+            final List<Vector> sequence = instance.sample(RANDOM, length);
+            sequences.add(sequence);
+            expected += instance.computeObservationLogLikelihood(sequence);
+        }
+        assertEquals(expected,
+            instance.computeMultipleObservationLogLikelihood(sequences),
+            1e-10);
+    }
+
+    /**
      * Tests that viterbi finds the most likely sequence of states when there
      * are observations whose likelihoods are too small for a double.
      */
