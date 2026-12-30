@@ -756,6 +756,50 @@ public interface Matrix
     }
 
     /**
+     * Applies the given function to each entry this matrix stores, which can
+     * include zeros, and sets them to the result. Elements that are not
+     * stored stay zero. A dense matrix stores every element. Entries that
+     * become zero can stay stored.
+     *
+     * @param   function
+     *      The function from row index, column index and value to the new
+     *      value. It is called for each stored entry in the matrix, in any
+     *      order. It must not change the matrix.
+     * @since   4.1.0
+     */
+    public default void transformEntriesEquals(
+        final RowColumnValueTransform function)
+    {
+        for (final MatrixEntry entry : this)
+        {
+            entry.setValue(function.transform(entry.getRowIndex(),
+                entry.getColumnIndex(), entry.getValue()));
+        }
+    }
+
+    /**
+     * Applies the given function to each nonzero element in this matrix, which
+     * includes NaN, and sets them to the result. Entries that become zero can
+     * stay stored.
+     *
+     * @param   function
+     *      The function from row index, column index and value to the new
+     *      value. It is called for each nonzero element in the matrix, in any
+     *      order. It must not change the matrix.
+     * @since   4.1.0
+     */
+    public default void transformNonZerosEquals(
+        final RowColumnValueTransform function)
+    {
+        this.transformEntriesEquals((
+            final int rowIndex,
+            final int columnIndex,
+            final double value) ->
+            value == 0.0 ? value
+                : function.transform(rowIndex, columnIndex, value));
+    }
+
+    /**
      * Adds a scalar to each entry on the main diagonal, up to the smaller
      * of the row and column counts. Adding zero leaves storage unchanged.
      *
@@ -797,6 +841,36 @@ public interface Matrix
          *      The value in the matrix at that row and column.
          */
         public void consume(
+            final int rowIndex,
+            final int columnIndex,
+            final double value);
+
+    }
+
+    /**
+     * Defines the functionality for a transform of matrix elements, which are
+     * a row index, a column index and a value, to a new value. Typically this
+     * interface is used in conjunction with the Matrix transformEntriesEquals
+     * method.
+     *
+     * @since   4.1.0
+     */
+    public interface RowColumnValueTransform
+    {
+
+        /**
+         * Transforms one element of the matrix to a new value.
+         *
+         * @param   rowIndex
+         *      The row index. Cannot be negative.
+         * @param   columnIndex
+         *      The column index. Cannot be negative.
+         * @param   value
+         *      The value in the matrix for that row and column.
+         * @return
+         *      The new value for that row and column.
+         */
+        public double transform(
             final int rowIndex,
             final int columnIndex,
             final double value);

@@ -248,11 +248,11 @@ public abstract class AbstractVector
         this.assertDimensionalityEquals(matrix.getNumRows());
         final int n = matrix.getNumColumns();
         final Vector result = this.getVectorFactory().createVector(n);
-        for (final MatrixEntry entry : matrix)
-        {
-            result.increment(entry.getColumnIndex(), 
-                this.get(entry.getRowIndex()) * entry.getValue());
-        }
+        matrix.forEachEntry((
+            final int rowIndex,
+            final int columnIndex,
+            final double value) ->
+            result.increment(columnIndex, this.get(rowIndex) * value));
         return result;
     }
 

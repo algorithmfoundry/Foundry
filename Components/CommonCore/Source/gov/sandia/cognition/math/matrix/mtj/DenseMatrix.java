@@ -19,7 +19,6 @@ import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.math.MathUtil;
 import gov.sandia.cognition.math.matrix.mtj.decomposition.SingularValueDecompositionMTJ;
 import gov.sandia.cognition.math.matrix.Matrix;
-import gov.sandia.cognition.math.matrix.MatrixEntry;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.MatrixReader;
 import gov.sandia.cognition.math.matrix.Vector;
@@ -103,11 +102,7 @@ public class DenseMatrix
     {
         this( matrix.getNumRows(), matrix.getNumColumns() );
 
-        for (MatrixEntry e : matrix)
-        {
-            this.setElement( e.getRowIndex(), e.getColumnIndex(),
-                e.getValue() );
-        }
+        matrix.forEachNonZero( this::setElement );
     }
 
     /**
@@ -268,6 +263,25 @@ public class DenseMatrix
         else
         {
             super.dotTimesEquals( matrix );
+        }
+    }
+
+    @Override
+    public void transformEntriesEquals(
+        final RowColumnValueTransform function )
+    {
+        // Dense matrices store their columns one after another.
+        final int numRows = this.getNumRows();
+        final int numColumns = this.getNumColumns();
+        final double[] data = this.getArray();
+        int index = 0;
+        for (int j = 0; j < numColumns; j++)
+        {
+            for (int i = 0; i < numRows; i++)
+            {
+                data[index] = function.transform( i, j, data[index] );
+                index++;
+            }
         }
     }
 

@@ -17,8 +17,8 @@ package gov.sandia.cognition.math.matrix.mtj;
 import gov.sandia.cognition.collection.ArrayUtil;
 import gov.sandia.cognition.math.MathUtil;
 import gov.sandia.cognition.math.OperationNotConvergedException;
-import gov.sandia.cognition.math.matrix.MatrixEntry;
 import java.text.NumberFormat;
+import java.util.function.DoubleFunction;
 import java.util.Arrays;
 import no.uib.cipr.matrix.sparse.QMR;
 
@@ -285,6 +285,19 @@ public abstract class AbstractSparseMatrix
             resultSize, resultIndices, resultValues);
     }
 
+    @Override
+    public void transformEntriesEquals(
+        final RowColumnValueTransform function)
+    {
+        // An MTJ entry changes its value in place, without searching for it.
+        for (final no.uib.cipr.matrix.MatrixEntry entry
+            : this.getInternalMatrix())
+        {
+            entry.set(function.transform(
+                entry.row(), entry.column(), entry.get()));
+        }
+    }
+
     /**
      * Multiplies each row of this matrix by its own scale, visiting only the
      * stored entries, and then removes any stored zeros. This is what
@@ -297,11 +310,11 @@ public abstract class AbstractSparseMatrix
     protected void scaleRowsEquals(
         final double[] scales)
     {
-        for (final no.uib.cipr.matrix.MatrixEntry entry
-            : this.getInternalMatrix())
-        {
-            entry.set(entry.get() * scales[entry.row()]);
-        }
+        this.transformEntriesEquals((
+            final int rowIndex,
+            final int columnIndex,
+            final double value) ->
+            value * scales[rowIndex]);
         this.compact();
     }
 
@@ -318,11 +331,11 @@ public abstract class AbstractSparseMatrix
     protected void scaleColumnsEquals(
         final double[] scales)
     {
-        for (final no.uib.cipr.matrix.MatrixEntry entry
-            : this.getInternalMatrix())
-        {
-            entry.set(entry.get() * scales[entry.column()]);
-        }
+        this.transformEntriesEquals((
+            final int rowIndex,
+            final int columnIndex,
+            final double value) ->
+            value * scales[columnIndex]);
         this.compact();
     }
 
@@ -522,46 +535,41 @@ public abstract class AbstractSparseMatrix
     @Override
     public String toString()
     {
-        final StringBuilder result = new StringBuilder(100);
-
-        for (MatrixEntry e : this)
-        {
-            result.append("(");
-            result.append(e.getRowIndex());
-            result.append(",");
-            result.append(e.getColumnIndex());
-            result.append("): ");
-            result.append(e.getValue());
-            result.append("\n");
-        }
-
-        if (result.length() == 0)
-        {
-            result.append("No nonzero entries");
-        }
-
-        return result.toString();
+        return this.toString( String::valueOf );
     }
 
     public String toString(
         final NumberFormat format)
     {
-        final StringBuilder result = new StringBuilder();
+        return this.toString( (DoubleFunction<String>) format::format );
+    }
 
-        for (MatrixEntry e : this)
+    /**
+     * Creates a string in the "(Row,Column): value" form for the stored
+     * entries.
+     *
+     * @param   formatter
+     *      The function that formats a value.
+     * @return
+     *      The string.
+     */
+    private String toString(
+        final DoubleFunction<String> formatter)
+    {
+        final StringBuilder result = new StringBuilder( 100 );
+        this.forEachEntry( (
+            final int rowIndex,
+            final int columnIndex,
+            final double value) ->
         {
-            result.append("(");
-            result.append(e.getRowIndex());
-            result.append(",");
-            result.append(e.getColumnIndex());
-            result.append("): ");
-            result.append(format.format(e.getValue()));
-            result.append("\n");
-        }
+            result.append( "(" ).append( rowIndex ).append( "," )
+                .append( columnIndex ).append( "): " )
+                .append( formatter.apply( value ) ).append( "\n" );
+        } );
 
         if (result.length() == 0)
         {
-            result.append("No nonzero entries");
+            result.append( "No nonzero entries" );
         }
 
         return result.toString();

@@ -487,11 +487,11 @@ abstract class BaseMatrix
             vector.assertDimensionalityEquals(this.getNumRows());
             final Vector result = vector.getVectorFactory().createVector(
                 this.getNumColumns());
-            for (final MatrixEntry entry : this)
-            {
-                result.increment(entry.getColumnIndex(),
-                    entry.getValue() * vector.get(entry.getRowIndex()));
-            }
+            this.forEachEntry((
+                final int rowIndex,
+                final int columnIndex,
+                final double value) ->
+                result.increment(columnIndex, value * vector.get(rowIndex)));
             return result;
         }
     }

@@ -409,28 +409,23 @@ public abstract class AbstractMTJMatrix
         // make sure the matrices are the same dimension
         this.assertSameDimensions(matrix);
 
-        // Iterators loop over all values, or all nonzero, values in "this".
-        // The resulting matrix doesn't need to element-wise multiply the
-        // zero values, since the result would be zero anyway.
-        for (MatrixEntry e : this)
-        {
-            double otherValue = matrix.getElement(
-                e.getRowIndex(), e.getColumnIndex());
-
-            e.setValue(e.getValue() * otherValue);
-        }
+        // Elements that are not stored are zero, and stay zero.
+        this.transformEntriesEquals((
+            final int rowIndex,
+            final int columnIndex,
+            final double value) ->
+            value * matrix.getElement(rowIndex, columnIndex));
     }
 
     public void scaleEquals(
         double scaleFactor)
     {
-        // Iterators loop over all values, or all nonzero, values in "this".
-        // The resulting matrix doesn't need to element-wise multiply the
-        // zero values, since the result would be zero anyway.
-        for (MatrixEntry e : this)
-        {
-            e.setValue(e.getValue() * scaleFactor);
-        }
+        // Elements that are not stored are zero, and stay zero.
+        this.transformEntriesEquals((
+            final int rowIndex,
+            final int columnIndex,
+            final double value) ->
+            value * scaleFactor);
     }
 
     @Override
@@ -948,22 +943,15 @@ public abstract class AbstractMTJMatrix
 
     public Vector convertToVector()
     {
-// TODO: Make this support sparse better.
-        int M = this.getNumRows();
-        int N = this.getNumColumns();
-
-        DenseVector parameters = new DenseVector(M * N);
-
-        int index = 0;
-        for (int j = 0; j < N; j++)
-        {
-            for (int i = 0; i < M; i++)
-            {
-                parameters.setElement(index, this.getElement(i, j));
-                index++;
-            }
-        }
-
+        // The columns go one after another.
+        final int numRows = this.getNumRows();
+        final DenseVector parameters =
+            new DenseVector(numRows * this.getNumColumns());
+        this.forEachEntry((
+            final int rowIndex,
+            final int columnIndex,
+            final double value) ->
+            parameters.setElement(columnIndex * numRows + rowIndex, value));
         return parameters;
     }
 
