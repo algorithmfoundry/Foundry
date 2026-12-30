@@ -133,6 +133,7 @@ Changes since last release:
     * Fixed SequentialMinimalOptimization stopping before the optimum, ignoring errorTolerance and failing for many examples.
     * Added DatasetUtil.createTargetEstimatePairs for model predictions.
     * Added DatasetUtil.createInputOutputPairs for labeling inputs with a function.
+    * Added MaximumAPosterioriCategorizer.sampleInputOutputPairs for sampling labeled data.
     * Improved accuracy of distribution tails and log probabilities.
     * Fixed VectorNaiveBayesCategorizer.BatchGaussianLearner failing for constant features and losing precision for large values. Added a default variance to it.
     * Added updateRepeated to UnivariateGaussian.SufficientStatistic.
