@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.graph;
 
+import gov.sandia.cognition.collection.DoubleArrayList;
 import java.util.Map;
 import java.util.Random;
 import org.junit.Test;
@@ -73,4 +74,40 @@ public class GraphWalkerTest
         assertTrue(endNodes.get("d") > 220);
     }
 
+    /**
+     * Test of probablisticSelect method, of class GraphWalker.
+     */
+    @Test
+    public void testProbablisticSelect()
+    {
+        final DoubleArrayList weights = new DoubleArrayList();
+        weights.add(0.0);
+        weights.add(1.0);
+        weights.add(3.0);
+
+        final Random r = new Random(1);
+        final int[] counts = new int[3];
+        for (int i = 0; i < 1000; i++)
+        {
+            counts[GraphWalker.probablisticSelect(weights, r)]++;
+        }
+        assertEquals(0, counts[0]);
+        assertEquals(250, counts[1], 50);
+        assertEquals(750, counts[2], 50);
+
+        // A weight of zero is not selected for the smallest random number.
+        final Random smallest = new Random(1)
+        {
+            @Override
+            public double nextDouble()
+            {
+                return 0.0;
+            }
+        };
+        assertEquals(1, GraphWalker.probablisticSelect(weights, smallest));
+
+        // With no positive weight there is nothing to select.
+        assertThrows(IllegalArgumentException.class,
+            () -> GraphWalker.probablisticSelect(DoubleArrayList.zeros(2), r));
+    }
 }

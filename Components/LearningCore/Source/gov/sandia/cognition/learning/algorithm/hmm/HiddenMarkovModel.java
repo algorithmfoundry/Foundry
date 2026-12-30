@@ -25,6 +25,7 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.VectorUtil;
 import gov.sandia.cognition.statistics.ComputableDistribution;
+import gov.sandia.cognition.statistics.DiscreteSamplingUtil;
 import gov.sandia.cognition.statistics.Distribution;
 import gov.sandia.cognition.statistics.ProbabilityFunction;
 import gov.sandia.cognition.statistics.distribution.DirichletDistribution;
@@ -350,17 +351,10 @@ public class HiddenMarkovModel<ObservationType>
         final Collection<? super ObservationType> output)
     {
         Vector p = this.getInitialProbability();
-        int state = -1;
         for( int n = 0; n < sampleCount; n++ )
         {
-            double value = random.nextDouble();
-            state = -1;
-            while( value > 0.0 )
-            {
-                state++;
-                value -= p.getElement(state);
-            }
-
+            final int state =
+                DiscreteSamplingUtil.sampleIndexFromProbabilities( random, p );
             ObservationType sample = CollectionUtil.getElement(
                 this.getEmissionFunctions(), state ).sample(random);
             output.add( sample );

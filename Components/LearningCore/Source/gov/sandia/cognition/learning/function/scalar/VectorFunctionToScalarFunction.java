@@ -19,7 +19,6 @@ import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.learning.algorithm.BatchLearner;
 import gov.sandia.cognition.learning.algorithm.SupervisedBatchLearner;
 import gov.sandia.cognition.learning.data.DatasetUtil;
-import gov.sandia.cognition.learning.data.DefaultWeightedInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.data.WeightedInputOutputPair;
 import gov.sandia.cognition.math.matrix.Vector;
@@ -167,23 +166,10 @@ public class VectorFunctionToScalarFunction<InputType>
         {
             // Create a copy of the data where the output is a vector, not a
             // double.
-            int count = data.size();
-            ArrayList<WeightedInputOutputPair<InputType, Vector>> vectorData =
-                new ArrayList<WeightedInputOutputPair<InputType, Vector>>(
-                    count);
-            
-            // Convert all the data.
-            for (InputOutputPair<? extends InputType, Double> example : data)
-            {
-                final InputType input = example.getInput();
-                final double output = example.getOutput();
-                Vector outputVector = 
-                    VectorFactory.getDefault().copyValues(output);
-                final double weight = DatasetUtil.getWeight(example);
-                vectorData.add(new DefaultWeightedInputOutputPair<InputType, Vector>(
-                    input, outputVector, weight));
-            }
-        
+            final ArrayList<WeightedInputOutputPair<InputType, Vector>> vectorData =
+                DatasetUtil.transformWeightedOutputs(data,
+                    (Double output) -> VectorFactory.getDefault().copyValues(output));
+
             // Learn the vector function.
             Evaluator<? super InputType, ? extends Vectorizable> 
                 vectorFunction = this.vectorLearner.learn(vectorData);

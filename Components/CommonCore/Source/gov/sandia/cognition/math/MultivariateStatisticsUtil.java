@@ -14,9 +14,13 @@
 
 package gov.sandia.cognition.math;
 
+import gov.sandia.cognition.annotation.PublicationReference;
+import gov.sandia.cognition.annotation.PublicationType;
+import gov.sandia.cognition.collection.CollectionUtil;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.util.DefaultPair;
 import gov.sandia.cognition.util.Pair;
@@ -127,6 +131,105 @@ public class MultivariateStatisticsUtil
 
         return covariance;
 
+    }
+
+    /**
+     * Computes the mean and population variance of each element of the given
+     * vectors. The population variance is the average squared difference from
+     * the mean: it divides by the number of vectors, n. This is the usual
+     * choice in machine learning, and describes the given data itself.
+     *
+     * @param   data
+     *      The vectors to consider. They must all have the same
+     *      dimensionality. They are not modified.
+     * @return
+     *      The mean and population variance of each element. The variance is
+     *      exactly zero for an element that is the same in every vector, and
+     *      for a single vector. Null if there are no vectors.
+     * @see     #computeMeanAndSampleVariance(Iterable)
+     * @since   4.1.0
+     */
+    @PublicationReference(
+        title="Algorithms for calculating variance",
+        type=PublicationType.WebPage,
+        year=2010,
+        author="Wikipedia",
+        url="http://en.wikipedia.org/wiki/Algorithms_for_calculating_variance")
+    public static Pair<Vector, Vector> computeMeanAndPopulationVariance(
+        final Iterable<? extends Vectorizable> data)
+    {
+        Vector mean = null;
+        Vector variance = null;
+        Vector difference = null;
+        long count = 0;
+        for (final Vectorizable example : data)
+        {
+            final Vector vector = example.convertToVector();
+            if (mean == null)
+            {
+                final VectorFactory<?> factory =
+                    VectorFactory.getDenseDefault();
+                final int dimensionality = vector.getDimensionality();
+                mean = factory.createVector(dimensionality);
+                variance = factory.createVector(dimensionality);
+                difference = factory.createVector(dimensionality);
+            }
+
+            // Update the mean and the sum of squared differences from it. The
+            // difference is exactly zero for an element that is always the
+            // same, so there is no round-off in its variance.
+            count++;
+            difference.zero();
+            difference.plusEquals(vector);
+            difference.minusEquals(mean);
+            mean.scaledPlusEquals(1.0 / count, difference);
+            difference.dotTimesEquals(difference);
+            variance.scaledPlusEquals((count - 1.0) / count, difference);
+        }
+
+        if (count <= 0)
+        {
+            // There is nothing to compute the mean of.
+            return null;
+        }
+
+        variance.scaleEquals(1.0 / count);
+        return DefaultPair.create(mean, variance);
+    }
+
+    /**
+     * Computes the mean and sample variance of each element of the given
+     * vectors. The sample variance divides the sum of squared differences from
+     * the mean by n - 1, where n is the number of vectors. This makes it an
+     * unbiased estimate of the variance of what the data was sampled from. It
+     * is the diagonal of the covariance matrix from
+     * {@link #computeMeanAndCovariance(Iterable)}, without computing the rest
+     * of the matrix.
+     *
+     * @param   data
+     *      The vectors to consider. They must all have the same
+     *      dimensionality. They are not modified.
+     * @return
+     *      The mean and sample variance of each element. The variance is
+     *      exactly zero for an element that is the same in every vector, and
+     *      for a single vector. Null if there are no vectors.
+     * @see     #computeMeanAndPopulationVariance(Iterable)
+     * @since   4.1.0
+     */
+    public static Pair<Vector, Vector> computeMeanAndSampleVariance(
+        final Iterable<? extends Vectorizable> data)
+    {
+        final Pair<Vector, Vector> result =
+            computeMeanAndPopulationVariance(data);
+        final int count = CollectionUtil.size(data);
+        if (count >= 2)
+        {
+            // Divide by n - 1 instead of n.
+            result.getSecond().scaleEquals(count / (count - 1.0));
+        }
+        // else - There is no variance to scale.
+
+        return result;
     }
 
     /**

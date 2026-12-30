@@ -15,6 +15,7 @@
 package gov.sandia.cognition.graph;
 
 import gov.sandia.cognition.collection.DoubleArrayList;
+import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -343,7 +344,8 @@ public class GraphWalker<NodeNameType>
      * to 1) as this will normalize the selection properly (without changing the
      * input values)
      *
-     * @param weights The relative weights of each choice
+     * @param weights The relative weights of each choice. They must have a
+     * positive sum. A choice with a weight of zero is never selected.
      * @param r The instance of Random to use
      * @return The index of the probabilistically chosen input weight
      */
@@ -355,12 +357,16 @@ public class GraphWalker<NodeNameType>
         {
             sum += weights.get(i);
         }
+        ArgumentChecker.assertIsPositive("sum of weights", sum);
+
         double random = r.nextDouble() * sum;
         sum = 0;
         for (int i = 0; i < weights.size(); ++i)
         {
-            sum += weights.get(i);
-            if (random <= sum)
+            final double weight = weights.get(i);
+            sum += weight;
+            // A weight of zero is never selected, even if random is zero.
+            if (random <= sum && weight > 0.0)
             {
                 return i;
             }

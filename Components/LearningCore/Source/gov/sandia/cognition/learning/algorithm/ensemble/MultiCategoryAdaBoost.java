@@ -145,12 +145,7 @@ public class MultiCategoryAdaBoost<InputType, CategoryType>
     protected boolean step()
     {
         // Normalize the weights to sum to 1.0.
-        double weightSum = 0.0;
-        for (DefaultWeightedInputOutputPair<?, ?> example : this.weightedData)
-        {
-            weightSum += example.getWeight();
-        }
-
+        final double weightSum = DatasetUtil.sumWeights(this.weightedData);
         for (DefaultWeightedInputOutputPair<?, ?> example : this.weightedData)
         {
             example.setWeight(example.getWeight() / weightSum);

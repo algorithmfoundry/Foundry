@@ -15,6 +15,7 @@
 package gov.sandia.cognition.math;
 
 import gov.sandia.cognition.collection.CollectionUtil;
+import gov.sandia.cognition.math.matrix.DimensionalityMismatchException;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
@@ -24,6 +25,7 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for class MultivariateStatisticsUtil.
@@ -107,6 +109,121 @@ public class MultivariateStatisticsUtilTest
             assertEquals( expected.getMean(), MultivariateStatisticsUtil.computeMean( data ) );
         }
 
+    }
+
+    /**
+     * Test of computeMeanAndPopulationVariance and
+     * computeMeanAndSampleVariance methods, of class
+     * MultivariateStatisticsUtil.
+     */
+    public void testComputeMeanAndPopulationAndSampleVariance()
+    {
+        final ArrayList<Vector> data = new ArrayList<>();
+        assertNull(MultivariateStatisticsUtil
+            .computeMeanAndPopulationVariance(data));
+        assertNull(MultivariateStatisticsUtil
+            .computeMeanAndSampleVariance(data));
+
+        // One example has no variance.
+        final VectorFactory<?> factory = VectorFactory.getDefault();
+        final Vector first = factory.copyValues(1.0, 0.1, -3.0);
+        data.add(first);
+        Pair<Vector, Vector> population = MultivariateStatisticsUtil
+            .computeMeanAndPopulationVariance(data);
+        Pair<Vector, Vector> sample = MultivariateStatisticsUtil
+            .computeMeanAndSampleVariance(data);
+        assertEquals(first, population.getFirst());
+        assertEquals(first, sample.getFirst());
+        assertEquals(factory.createVector(3), population.getSecond());
+        assertEquals(factory.createVector(3), sample.getSecond());
+
+        // The means divide by 3, the population variances by 3 and the sample
+        // variances by 2.
+        data.add(factory.copyValues(2.0, 0.1, 0.0));
+        data.add(factory.copyValues(6.0, 0.1, 3.0));
+        population = MultivariateStatisticsUtil
+            .computeMeanAndPopulationVariance(data);
+        sample = MultivariateStatisticsUtil.computeMeanAndSampleVariance(data);
+        final Vector mean = factory.copyValues(3.0, 0.1, 0.0);
+        assertTrue(mean.equals(population.getFirst(), 1e-12));
+        assertTrue(mean.equals(sample.getFirst(), 1e-12));
+        assertTrue(factory.copyValues(14.0 / 3.0, 0.0, 6.0).equals(
+            population.getSecond(), 1e-12));
+        assertTrue(factory.copyValues(7.0, 0.0, 9.0).equals(
+            sample.getSecond(), 1e-12));
+
+        // The second element is constant, so it has no round-off.
+        assertEquals(0.0, population.getSecond().get(1));
+        assertEquals(0.0, sample.getSecond().get(1));
+
+        // The input isn't modified.
+        assertEquals(factory.copyValues(1.0, 0.1, -3.0), first);
+
+        // Vectors of different sizes are refused.
+        data.add(factory.copyValues(1.0, 2.0));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> MultivariateStatisticsUtil
+                .computeMeanAndPopulationVariance(data));
+        assertThrows(DimensionalityMismatchException.class,
+            () -> MultivariateStatisticsUtil
+                .computeMeanAndSampleVariance(data));
+    }
+
+    /**
+     * Tests the means and variances against computing each element
+     * separately, for dense and sparse vectors and for values far from zero.
+     */
+    public void testComputeMeanAndPopulationAndSampleVarianceRandom()
+    {
+        final int count = 100;
+        final int dimensionality = 5;
+        for (final double offset : new double[] {0.0, 1e8})
+        {
+            final ArrayList<Vector> dense = new ArrayList<>();
+            final ArrayList<Vector> sparse = new ArrayList<>();
+            for (int i = 0; i < count; i++)
+            {
+                final Vector vector = VectorFactory.getDenseDefault()
+                    .createVector(dimensionality);
+                for (int j = 0; j < dimensionality; j++)
+                {
+                    if (this.random.nextBoolean())
+                    {
+                        vector.set(j, offset + this.random.nextGaussian());
+                    }
+                }
+                dense.add(vector);
+                sparse.add(VectorFactory.getSparseDefault().copyVector(vector));
+            }
+
+            final Pair<Vector, Vector> population = MultivariateStatisticsUtil
+                .computeMeanAndPopulationVariance(dense);
+            final Pair<Vector, Vector> sample = MultivariateStatisticsUtil
+                .computeMeanAndSampleVariance(dense);
+            final Pair<Vector, Vector> sparseSample =
+                MultivariateStatisticsUtil.computeMeanAndSampleVariance(sparse);
+            assertEquals(sample.getFirst(), population.getFirst());
+            assertEquals(sample.getFirst(), sparseSample.getFirst());
+            assertEquals(sample.getSecond(), sparseSample.getSecond());
+            for (int j = 0; j < dimensionality; j++)
+            {
+                final ArrayList<Double> values = new ArrayList<>();
+                for (final Vector vector : dense)
+                {
+                    values.add(vector.get(j));
+                }
+                final Pair<Double, Double> expected =
+                    UnivariateStatisticsUtil.computeMeanAndVariance(values);
+                final double mean = expected.getFirst();
+                final double variance = expected.getSecond();
+                assertEquals(mean, sample.getFirst().get(j),
+                    1e-12 * (1.0 + offset));
+                assertEquals(variance, sample.getSecond().get(j),
+                    1e-12 * variance);
+                assertEquals(variance * (count - 1) / count,
+                    population.getSecond().get(j), 1e-12 * variance);
+            }
+        }
     }
 
     /**

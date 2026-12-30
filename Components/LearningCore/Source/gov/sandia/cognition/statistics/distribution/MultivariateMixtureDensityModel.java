@@ -16,6 +16,7 @@ package gov.sandia.cognition.statistics.distribution;
 
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
+import gov.sandia.cognition.math.MathUtil;
 import gov.sandia.cognition.math.RingAccumulator;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
@@ -219,17 +220,12 @@ public class MultivariateMixtureDensityModel<DistributionType extends ClosedForm
         {
             int K = this.getDistributionCount();
             double[] likelihoods = this.computeRandomVariableLikelihoods( input );
-            double sum = 0.0;
-            for( int k = 0; k < K; k++ )
-            {
-                sum += likelihoods[k];
-            }
-            if( sum <= 0.0 )
+            if( MathUtil.sum(likelihoods) <= 0.0 )
             {
                 Arrays.fill( likelihoods, 1.0/K );
             }
 
-            sum = 0.0;
+            double sum = 0.0;
             for( int k = 0; k < K; k++ )
             {
                 likelihoods[k] *= this.priorWeights[k];

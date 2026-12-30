@@ -446,4 +446,58 @@ public class DiscreteSamplingUtilTest
                 -1));
     }
 
+    /**
+     * Tests that an index with a proportion of zero is never sampled, for the
+     * smallest and largest random numbers.
+     */
+    public void testSampleNeverZeroProportion()
+    {
+        // The smallest random number is zero.
+        final Random smallest = createConstantRandom(0.0);
+        final double[] zeroFirst = {0.0, 1.0};
+        assertEquals(1, DiscreteSamplingUtil.sampleIndexFromProbabilities(
+            smallest, zeroFirst));
+        assertEquals(1, DiscreteSamplingUtil.sampleIndexFromProbabilities(
+            smallest, VectorFactory.getDefault().copyArray(zeroFirst)));
+        assertEquals(1, DiscreteSamplingUtil.sampleIndexFromProportions(
+            smallest, zeroFirst));
+        assertEquals(1, DiscreteSamplingUtil.sampleIndicesFromProportions(
+            smallest, zeroFirst, 1)[0]);
+        assertEquals(1, DiscreteSamplingUtil.sampleIndicesFromProportions(
+            smallest, zeroFirst, 2)[0]);
+
+        // Subtracting 1/6 six times from the largest random number leaves a
+        // tiny bit more than zero because of rounding.
+        final Random largest = createConstantRandom(Math.nextDown(1.0));
+        final double sixth = 1.0 / 6.0;
+        final double[] zeroLast =
+            {sixth, sixth, sixth, sixth, sixth, sixth, 0.0};
+        assertEquals(5, DiscreteSamplingUtil.sampleIndexFromProbabilities(
+            largest, zeroLast));
+        assertEquals(5, DiscreteSamplingUtil.sampleIndexFromProbabilities(
+            largest, VectorFactory.getDefault().copyArray(zeroLast)));
+        assertEquals(5, DiscreteSamplingUtil.sampleIndexFromProportions(
+            largest, zeroLast));
+    }
+
+    /**
+     * Creates a random number generator that always gives the same value.
+     *
+     * @param   value
+     *      The value for nextDouble to give.
+     * @return
+     *      The random number generator.
+     */
+    private static Random createConstantRandom(
+        final double value)
+    {
+        return new Random(1)
+        {
+            @Override
+            public double nextDouble()
+            {
+                return value;
+            }
+        };
+    }
 }

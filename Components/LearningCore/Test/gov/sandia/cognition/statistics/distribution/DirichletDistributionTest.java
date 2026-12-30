@@ -174,6 +174,23 @@ public class DirichletDistributionTest
 
     }
 
+    /**
+     * Tests that an input of all zeros is refused, like other inputs with a
+     * zero, rather than giving NaN.
+     */
+    public void testProbabilityFunctionZeroInput()
+    {
+        final DirichletDistribution.PDF instance =
+            new DirichletDistribution.PDF(
+                VectorFactory.getDefault().copyValues(2.0, 3.0));
+        final Vector zero = VectorFactory.getDefault().createVector(2);
+
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.evaluate(zero));
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.logEvaluate(zero));
+    }
+
     @Override
     public void testKnownConvertToVector()
     {

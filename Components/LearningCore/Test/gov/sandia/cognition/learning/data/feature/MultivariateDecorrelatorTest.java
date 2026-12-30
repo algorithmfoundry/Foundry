@@ -285,10 +285,7 @@ public class MultivariateDecorrelatorTest
         MultivariateDecorrelator instance = learner.learn(data);
 
         Vector mean = MultivariateStatisticsUtil.computeMean(data);
-        if( !mean.equals( instance.getMean() ) )
-        {
-            assertEquals( mean, instance.getMean() );
-        }
+        assertTrue( mean.equals( instance.getMean(), TOLERANCE ) );
 
         Matrix Chat = instance.getCovariance();
         final int M = mean.getDimensionality();

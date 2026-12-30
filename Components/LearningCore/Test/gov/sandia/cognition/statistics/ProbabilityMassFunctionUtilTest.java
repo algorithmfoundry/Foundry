@@ -17,9 +17,12 @@ import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.math.MathUtil;
 import gov.sandia.cognition.statistics.distribution.BetaBinomialDistribution;
 import gov.sandia.cognition.statistics.distribution.BinomialDistribution;
+import gov.sandia.cognition.statistics.distribution.DefaultDataDistribution;
 import gov.sandia.cognition.statistics.distribution.ScalarDataDistribution;
 import gov.sandia.cognition.statistics.distribution.UniformIntegerDistribution;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Random;
 import junit.framework.TestCase;
 import static org.junit.Assert.assertThrows;
@@ -276,4 +279,49 @@ public class ProbabilityMassFunctionUtilTest
             Integer.MAX_VALUE, distribution), 1e-10);
     }
 
+    /**
+     * Tests that a value with a weight or probability of zero is never
+     * sampled, for the smallest and largest random numbers.
+     */
+    public void testSampleSingleNeverZeroProbability()
+    {
+        final List<String> domain = Arrays.asList("a", "b");
+        final Random smallest = createConstantRandom(0.0);
+        assertEquals("b", ProbabilityMassFunctionUtil.sampleSingle(
+            new double[] {0.0, 1.0}, domain, smallest));
+
+        final DefaultDataDistribution.PMF<String> pmf =
+            new DefaultDataDistribution.PMF<>(domain);
+        pmf.set("a", 0.0);
+        assertEquals(domain, new ArrayList<>(pmf.getDomain()));
+        assertEquals("b",
+            ProbabilityMassFunctionUtil.sampleSingle(pmf, smallest));
+
+        // Subtracting 1/6 six times from the largest random number leaves a
+        // tiny bit more than zero because of rounding.
+        final Random largest = createConstantRandom(Math.nextDown(1.0));
+        assertEquals(6, ProbabilityMassFunctionUtil.sampleSingle(
+            new UniformIntegerDistribution.PMF(1, 6), largest).intValue());
+    }
+
+    /**
+     * Creates a random number generator that always gives the same value.
+     *
+     * @param   value
+     *      The value for nextDouble to give.
+     * @return
+     *      The random number generator.
+     */
+    private static Random createConstantRandom(
+        final double value)
+    {
+        return new Random(1)
+        {
+            @Override
+            public double nextDouble()
+            {
+                return value;
+            }
+        };
+    }
 }

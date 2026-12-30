@@ -14,6 +14,7 @@
 package gov.sandia.cognition.math.matrix.custom;
 
 import gov.sandia.cognition.collection.ArrayUtil;
+import gov.sandia.cognition.math.MathUtil;
 import gov.sandia.cognition.math.MutableDouble;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.Vector;
@@ -1037,12 +1038,7 @@ public class SparseVector
     public double sum()
     {
         this.compress();
-        double result = 0.0;
-        for (final double value : this.values)
-        {
-            result += value;
-        }
-        return result;
+        return MathUtil.sum(this.values);
     }
     
     @Override

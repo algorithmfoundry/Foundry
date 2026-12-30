@@ -456,12 +456,7 @@ public class DenseVector
     @Override
     public double sum()
     {
-        double result = 0.0;
-        for (final double value : this.getArray())
-        {
-            result += value;
-        }
-        return result;
+        return MathUtil.sum(this.getArray());
     }
     
     @Override

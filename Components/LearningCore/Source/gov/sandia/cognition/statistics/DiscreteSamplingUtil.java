@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.statistics;
 
+import gov.sandia.cognition.math.MathUtil;
 import gov.sandia.cognition.math.Permutation;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.util.ArgumentChecker;
@@ -47,21 +48,7 @@ public class DiscreteSamplingUtil
         final Random random,
         final double[] probabilities)
     {
-        // Randomly pick a number between 0.0 and 1.0.
-        double value = random.nextDouble();
-
-        final int lastIndex = probabilities.length - 1;
-        for (int i = 0; i < lastIndex; i++)
-        {
-            value -= probabilities[i];
-            if (value <= 0.0)
-            {
-                // This index was selected.
-                return i;
-            }
-        }
-
-        return lastIndex;
+        return sampleIndexFromProportions(random, probabilities, 1.0);
     }
 
     /**
@@ -78,21 +65,7 @@ public class DiscreteSamplingUtil
         final Random random,
         final Vector probabilities)
     {
-        // Randomly pick a number between 0.0 and 1.0.
-        double value = random.nextDouble();
-
-        final int lastIndex = probabilities.getDimensionality() - 1;
-        for (int i = 0; i < lastIndex; i++)
-        {
-            value -= probabilities.getElement(i);
-            if (value <= 0.0)
-            {
-                // This index was selected.
-                return i;
-            }
-        }
-
-        return lastIndex;
+        return sampleIndexFromProbabilities(random, probabilities.toArray());
     }
 
     /**
@@ -114,13 +87,8 @@ public class DiscreteSamplingUtil
         final double[] proportions)
     {
         // To sample from the proportions we will need the sum.
-        double proportionSum = 0.0;
-        for (double value : proportions)
-        {
-            proportionSum += value;
-        }
-
-        return sampleIndexFromProportions(random, proportions, proportionSum);
+        return sampleIndexFromProportions(
+            random, proportions, MathUtil.sum(proportions));
     }
 
     /**
@@ -142,30 +110,22 @@ public class DiscreteSamplingUtil
         final double[] proportions,
         final int sampleSize)
     {
-        // To sample from the proportions we will need the sum.
-        final int length = proportions.length;
-        double proportionSum = 0.0;
         if (sampleSize == 1)
         {
-            // In the case of a single sample just do one sample using the
-            // sum.
-            for (double value : proportions)
+            // In the case of a single sample just sample one index.
+            return new int[]
             {
-                proportionSum += value;
-
-            }
-
-            // Sample one index.
-            final int randomIndex = sampleIndexFromProportions(
-                random, proportions, proportionSum);
-            return new int[] { randomIndex };
+                sampleIndexFromProportions(random, proportions)
+            };
         }
         else
         {
             // With multiple samples, create the array of cumulative proportions
             // to sample quickly from it.
+            final int length = proportions.length;
             final double[] cumulativeProportions = new double[length];
 
+            double proportionSum = 0.0;
             for (int i = 0; i < length; i++)
             {
                 proportionSum += proportions[i];
@@ -203,17 +163,25 @@ public class DiscreteSamplingUtil
 
         // Generate a random number between 0.0 and the proportion sum.
         double value = random.nextDouble() * proportionSum;
-        final int lastIndex = proportions.length - 1;
-        for (int i = 0; i < lastIndex; i++)
+        for (int i = 0; i < proportions.length; i++)
         {
             value -= proportions[i];
-            if (value <= 0.0)
+            if (value < 0.0)
             {
+                // This can't be an index with a proportion of zero, since it
+                // doesn't change the value.
                 return i;
             }
         }
 
-        return lastIndex;
+        // Rounding can leave the value at or above zero after the last index.
+        // Return the last index that has a positive proportion.
+        int result = proportions.length - 1;
+        while (result > 0 && proportions[result] <= 0.0)
+        {
+            result--;
+        }
+        return result;
     }
 
     /**

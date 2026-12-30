@@ -280,16 +280,7 @@ public class ScalarMixtureDensityModel
         final double mean = this.getMean();
         final double mean2 = mean*mean;
 
-        double priorWeightSum = 0.0;
-        for( int k = 0; k < priorWeights.length; k++ )
-        {
-            priorWeightSum += this.priorWeights[k];
-        }
-        if( priorWeightSum <= 0.0 )
-        {
-            priorWeightSum = 1.0;
-        }
-
+        final double priorWeightSum = this.getPriorWeightSum();
         
         double result = 0.0;
         int i = 0;

@@ -22,6 +22,7 @@ import gov.sandia.cognition.learning.algorithm.clustering.cluster.DefaultCluster
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
+import gov.sandia.cognition.statistics.DiscreteSamplingUtil;
 import gov.sandia.cognition.statistics.ProbabilityFunction;
 import gov.sandia.cognition.statistics.bayesian.conjugate.MultivariateGaussianMeanBayesianEstimator;
 import gov.sandia.cognition.statistics.bayesian.conjugate.MultivariateGaussianMeanCovarianceBayesianEstimator;
@@ -349,22 +350,14 @@ public class DirichletProcessMixtureModel<ObservationType>
 
         logConditional.logConditional += Math.log( conditional );
 
-        // Choose a uniform number on [0,weightSum] to figure out which
-        // cluster to assign this observation to
-        double p = weightSum * this.random.nextDouble();
-        for( int k = 0; k < K+1; k++ )
+        if( weightSum <= 0.0 )
         {
-            p -= weights[k];
-            if( p <= 0.0 )
-            {
-                return k;
-            }
+            // The observation is so unlikely that every weight underflowed.
+            return 0;
         }
 
-        // You should/will never get here.
-        throw new IllegalArgumentException(
-            "Did not select cluster: " + weightSum );
-
+        return DiscreteSamplingUtil.sampleIndexFromProportions(
+            this.random, weights, weightSum );
     }
 
     /**
