@@ -11,6 +11,8 @@ package gov.sandia.cognition.math.matrix;
 import gov.sandia.cognition.collection.ArrayUtil;
 import gov.sandia.cognition.collection.CollectionUtil;
 import static gov.sandia.cognition.math.matrix.MatrixInteroperabilityTest.assertEquals;
+import gov.sandia.cognition.math.matrix.mtj.AbstractMTJMatrix;
+import gov.sandia.cognition.math.matrix.mtj.AbstractSparseMatrix;
 import gov.sandia.cognition.math.matrix.mtj.DenseMatrixFactoryMTJ;
 import gov.sandia.cognition.math.matrix.mtj.DenseVectorFactoryMTJ;
 import gov.sandia.cognition.math.matrix.mtj.DiagonalMatrixFactoryMTJ;
@@ -538,6 +540,190 @@ public class MatrixInteroperabilityTest
                     assertEquals(expected, actual, epsilon);
                 }
             }
+        }
+    }
+
+    /**
+     * Tests in-place sums for every pair of matrix types, with stored zeros,
+     * an empty row and column, elements that cancel, and a matrix plus itself.
+     */
+    @Test
+    public void testScaledPlusEqualsStoredEntries()
+    {
+        // The null entries are ones that a sparse matrix doesn't store. Those
+        // of the second matrix come before, between and after the first's.
+        final List<Matrix> firsts = createMatrices(new Double[][]
+        {
+            {null, 2.0, null, -1.0, null}, {null, null, null, null, null},
+            {0.0, 4.0, null, 5.0, null}, {null, 1.0, null, -2.0, null}
+        });
+        final List<Matrix> seconds = createMatrices(new Double[][]
+        {
+            {3.0, -2.0, null, null, 7.0}, {1.0, null, null, 2.0, null},
+            {null, 4.0, null, 5.0, null}, {null, null, null, 0.0, 6.0}
+        });
+        for (final Matrix first : firsts)
+        {
+            for (final Matrix second : seconds)
+            {
+                final Matrix original = second.clone();
+                for (final double scale : new double[] {1.0, -1.0, 2.5, 0.0})
+                {
+                    final Matrix actual = first.clone();
+                    actual.scaledPlusEquals(scale, second);
+                    checkScaledSum(actual, first, scale, second);
+                }
+
+                final Matrix sum = first.clone();
+                sum.plusEquals(second);
+                checkScaledSum(sum, first, 1.0, second);
+                final Matrix difference = first.clone();
+                difference.minusEquals(second);
+                checkScaledSum(difference, first, -1.0, second);
+                assertEquals(original, second, 0.0);
+            }
+
+            final Matrix twice = first.clone();
+            twice.plusEquals(twice);
+            checkScaledSum(twice, first, 1.0, first);
+            final Matrix zero = first.clone();
+            zero.minusEquals(zero);
+            checkScaledSum(zero, first, -1.0, first);
+        }
+    }
+
+    /**
+     * Tests that a sum of two MTJ sparse matrices stored the same way doesn't
+     * store the elements that cancel.
+     */
+    @Test
+    public void testSparsePlusEqualsEntryCount()
+    {
+        final Double[][] values = {{2.0, null, -1.0}, {null, 4.0, null}};
+        final Double[][] others = {{-2.0, 3.0, null}, {null, null, null}};
+        for (int i = 0; i < createMatrices(values).size(); i++)
+        {
+            final Matrix sum = createMatrices(values).get(i);
+            if (sum instanceof AbstractSparseMatrix)
+            {
+                sum.plusEquals(createMatrices(others).get(i));
+                TestCase.assertEquals(3, sum.getEntryCount());
+            }
+        }
+    }
+
+    /**
+     * Tests that an MTJ sum scaled by zero doesn't change the matrix, even
+     * when the other one has NaN.
+     */
+    @Test
+    public void testScaledPlusEqualsZeroScale()
+    {
+        final Double[][] values = {{2.0, null}, {-1.0, 4.0}};
+        final Double[][] others = {{Double.NaN, 3.0}, {null, Double.NaN}};
+        for (final Matrix first : createMatrices(values))
+        {
+            for (final Matrix second : createMatrices(others))
+            {
+                if (first instanceof AbstractMTJMatrix
+                    && second instanceof AbstractMTJMatrix)
+                {
+                    final Matrix actual = first.clone();
+                    actual.scaledPlusEquals(0.0, second);
+                    assertEquals(first, actual, 0.0);
+                }
+            }
+        }
+    }
+
+    /**
+     * Checks that a matrix is the sum of a matrix and a scaled one.
+     *
+     * @param   actual
+     *      The sum to check.
+     * @param   first
+     *      The first matrix.
+     * @param   scale
+     *      The scale of the second matrix.
+     * @param   second
+     *      The second matrix.
+     */
+    private static void checkScaledSum(
+        final Matrix actual,
+        final Matrix first,
+        final double scale,
+        final Matrix second)
+    {
+        final String message = first.getClass() + " plus " + scale + " times "
+            + second.getClass();
+        for (int i = 0; i < actual.getNumRows(); i++)
+        {
+            for (int j = 0; j < actual.getNumColumns(); j++)
+            {
+                TestCase.assertEquals(message,
+                    first.get(i, j) + scale * second.get(i, j),
+                    actual.get(i, j), 0.0);
+            }
+        }
+    }
+
+    /**
+     * Tests isSymmetric for every type of matrix, with stored zeros, NaN and
+     * elements that only one side of the diagonal stores.
+     */
+    @Test
+    public void testIsSymmetricStoredEntries()
+    {
+        // The null entries are ones that a sparse matrix doesn't store.
+        final Double[][] symmetric =
+        {
+            {1.0, null, 3.0, 0.0, null},
+            {null, null, Double.NaN, null, 7.0},
+            {3.0, Double.NaN, null, 5.0, null},
+            {null, 0.0, 5.0, Double.NaN, -2.0},
+            {null, 7.0, null, -2.0, null}
+        };
+        checkIsSymmetric(symmetric, 0.0, true);
+        checkIsSymmetric(new Double[3][3], 0.0, true);
+
+        // Change one element at a time, on either side of the diagonal.
+        for (int i = 0; i < symmetric.length; i++)
+        {
+            for (int j = 0; j < symmetric.length; j++)
+            {
+                final Double original = symmetric[i][j];
+                symmetric[i][j] = original == null ? 0.5 : original + 0.5;
+                final boolean isSame = i == j || symmetric[i][j].isNaN();
+                checkIsSymmetric(symmetric, 0.25, isSame);
+                checkIsSymmetric(symmetric, 0.5, true);
+
+                symmetric[i][j] = null;
+                checkIsSymmetric(symmetric, 0.25,
+                    i == j || original == null || original == 0.0);
+                symmetric[i][j] = original;
+            }
+        }
+    }
+
+    /**
+     * Checks isSymmetric for each general type of matrix.
+     *
+     * @param   values
+     *      The values, with null for entries that aren't stored.
+     * @param   effectiveZero
+     *      The largest difference that counts as equal.
+     * @param   expected
+     *      The expected result.
+     */
+    private static void checkIsSymmetric(
+        final Double[][] values,
+        final double effectiveZero,
+        final boolean expected)
+    {
+        for (final Matrix matrix : createMatrices(values))
+        {
+            TestCase.assertEquals(matrix.getClass().toString(), expected,
+                matrix.isSymmetric(effectiveZero));
         }
     }
 
@@ -1094,15 +1280,7 @@ public class MatrixInteroperabilityTest
         final String message = diagonal.getClass() + " and "
             + other.getClass() + " gave " + actual.getClass();
         TestCase.assertEquals(message, other.isSparse(), actual.isSparse());
-        for (int i = 0; i < actual.getNumRows(); i++)
-        {
-            for (int j = 0; j < actual.getNumColumns(); j++)
-            {
-                TestCase.assertEquals(message,
-                    diagonal.get(i, j) + scale * other.get(i, j),
-                    actual.get(i, j), 0.0);
-            }
-        }
+        checkScaledSum(actual, diagonal, scale, other);
     }
 
     /**

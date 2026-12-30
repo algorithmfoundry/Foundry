@@ -203,6 +203,30 @@ public class DenseMatrix
     }
 
     @Override
+    public void scaledPlusEquals(
+        final double scaleFactor,
+        final AbstractMTJMatrix other )
+    {
+        if (other instanceof DenseMatrix && scaleFactor != 0.0)
+        {
+            // MTJ would add one element at a time through an iterator. BLAS
+            // has no matrix sum, and its vector one is slower than this loop.
+            this.assertSameDimensions( other );
+            final double[] data = this.getArray();
+            final double[] otherData = ((DenseMatrix) other).getArray();
+            for (int i = 0; i < data.length; i++)
+            {
+                data[i] += scaleFactor * otherData[i];
+            }
+        }
+        else
+        {
+            // MTJ leaves this matrix as it is when the scale factor is zero.
+            super.scaledPlusEquals( scaleFactor, other );
+        }
+    }
+
+    @Override
     public void dotTimesEquals(
         final AbstractMTJMatrix matrix )
     {
