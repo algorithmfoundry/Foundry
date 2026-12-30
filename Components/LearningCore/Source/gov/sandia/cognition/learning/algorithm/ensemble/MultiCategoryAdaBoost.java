@@ -31,8 +31,9 @@ import java.util.Set;
 /**
  * An implementation of a multi-class version of the Adaptive Boosting
  * (AdaBoost) algorithm, known as AdaBoost.M1. Note that the "weak learner" in
- * this version of AdaBoost requires a weighted error rate that is greater than
- * 0.5 to be accepted into the ensemble and for learning to continue.
+ * this version of AdaBoost requires a weighted error rate that is at most 0.5
+ * to be accepted into the ensemble and for learning to continue. Learning
+ * also stops after a member that makes no errors.
  *
  * @param   <InputType>
  *      The type of input that the weak learner can learn over.
@@ -205,12 +206,16 @@ public class MultiCategoryAdaBoost<InputType, CategoryType>
             example.setWeight(newWeight);
         }
 
-        // Add the member to the ensemble using the weight log(1/beta).
-        final double memberWeight = 
-            (beta == 0.0 ? Double.POSITIVE_INFINITY : Math.log(1.0 / beta));
+        // Add the member to the ensemble using the weight log(1/beta). An error
+        // rate of zero can come from an example weight that was rounded down
+        // to zero, so it uses the smallest positive number. An infinite weight
+        // would always outvote the members that got that example right.
+        final double memberWeight =
+            -Math.log(Math.max(beta, Double.MIN_VALUE));
         this.ensemble.add(member, memberWeight);
 
-        return true;
+        // Without any errors there is nothing left to learn from.
+        return weightedErrorRate > 0.0;
     }
 
     @Override
