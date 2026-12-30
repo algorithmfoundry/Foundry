@@ -24,6 +24,7 @@ import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import gov.sandia.cognition.statistics.method.ConfidenceInterval;
 import gov.sandia.cognition.statistics.method.StudentTConfidence;
 import java.util.ArrayList;
+import java.util.Arrays;
 import junit.framework.TestCase;
 
 
@@ -105,15 +106,10 @@ public class LearnerValidationExperimentTest
         
         ArrayList<InputOutputPair<Vector, Boolean>> examples =
             new ArrayList<InputOutputPair<Vector, Boolean>>();
-        for ( Vector2 example : positives )
-        {
-            examples.add(new DefaultInputOutputPair<Vector, Boolean>(example, true));
-        }
-        
-        for ( Vector2 example : negatives )
-        {
-            examples.add(new DefaultInputOutputPair<Vector, Boolean>(example, false));
-        }
+        examples.addAll(DefaultInputOutputPair.labelCollection(
+            Arrays.asList(positives), true));
+        examples.addAll(DefaultInputOutputPair.labelCollection(
+            Arrays.asList(negatives), false));
         
         
         Perceptron learner = new Perceptron();

@@ -20,6 +20,7 @@ import gov.sandia.cognition.learning.function.ConstantEvaluator;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.ArrayList;
+import java.util.Arrays;
 import junit.framework.TestCase;
 
 /**
@@ -93,15 +94,10 @@ public class MostFrequentLearnerTest
             new Vector2(7.00, 4.00)
         };
 
-        for (Vector2 example : positives)
-        {
-            examples.add(new DefaultInputOutputPair<Vector2, Boolean>(example, true));
-        }
-
-        for (Vector2 example : negatives)
-        {
-            examples.add(new DefaultInputOutputPair<Vector2, Boolean>(example, false));
-        }
+        examples.addAll(DefaultInputOutputPair.labelCollection(
+            Arrays.asList(positives), true));
+        examples.addAll(DefaultInputOutputPair.labelCollection(
+            Arrays.asList(negatives), false));
         
         result = instance.learn(examples);
         assertEquals(Boolean.FALSE, result.getValue());

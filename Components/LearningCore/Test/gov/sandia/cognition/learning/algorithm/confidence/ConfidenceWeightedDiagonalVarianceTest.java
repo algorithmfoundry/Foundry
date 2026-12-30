@@ -222,10 +222,7 @@ public class ConfidenceWeightedDiagonalVarianceTest
         ConfidenceWeightedDiagonalVariance instance = new ConfidenceWeightedDiagonalVariance();
         DiagonalConfidenceWeightedBinaryCategorizer learned = instance.createInitialLearnedObject();
 
-        for (InputOutputPair<Vector, Boolean> example : trainData)
-        {
-            instance.update(learned, example);
-        }
+        instance.update(learned, trainData);
 
         double accuracy = 1.0 - MeanZeroOneErrorEvaluator.compute(
             DatasetUtil.createTargetEstimatePairs(testData, learned));

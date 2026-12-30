@@ -24,6 +24,7 @@ import gov.sandia.cognition.learning.performance.MeanZeroOneErrorEvaluator;
 import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import java.util.ArrayList;
+import java.util.Arrays;
 import junit.framework.TestCase;
 
 /**
@@ -91,15 +92,10 @@ public class AdaBoostTest
 
         ArrayList<InputOutputPair<Vector2, Boolean>> examples =
             new ArrayList<InputOutputPair<Vector2, Boolean>>();
-        for (Vector2 example : positives)
-        {
-            examples.add( new DefaultInputOutputPair<Vector2, Boolean>( example, true ) );
-        }
-
-        for (Vector2 example : negatives)
-        {
-            examples.add( new DefaultInputOutputPair<Vector2, Boolean>( example, false ) );
-        }
+        examples.addAll(DefaultInputOutputPair.labelCollection(
+            Arrays.asList(positives), true));
+        examples.addAll(DefaultInputOutputPair.labelCollection(
+            Arrays.asList(negatives), false));
 
         BinaryCategorizerSelector<Vectorizable> weakLearner =
             new BinaryCategorizerSelector<Vectorizable>();

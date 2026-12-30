@@ -283,14 +283,10 @@ public class OneVersusAllCategorizerTest
         final List<LogisticRegression.Function> functions = new ArrayList<>();
         for (int category = 0; category < 4; category++)
         {
+            final int target = category;
             final List<InputOutputPair<Vector2, Double>> scalarData =
-                new ArrayList<>();
-            for (final InputOutputPair<Vector2, Integer> example : data)
-            {
-                scalarData.add(DefaultInputOutputPair.create(
-                    example.getInput(),
-                    example.getOutput() == category ? 1.0 : 0.0));
-            }
+                DatasetUtil.transformOutputs(
+                    data, output -> output == target ? 1.0 : 0.0);
             functions.add(new LogisticRegression(0.1).learn(scalarData));
         }
 

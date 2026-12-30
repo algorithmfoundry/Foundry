@@ -15,6 +15,7 @@
 package gov.sandia.cognition.learning.algorithm.regression;
 
 import gov.sandia.cognition.evaluator.Evaluator;
+import gov.sandia.cognition.learning.data.DatasetUtil;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.DefaultWeightedInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
@@ -151,12 +152,8 @@ public class LinearRegressionTest
         data.add( new DefaultWeightedInputOutputPair<Double, Double>( 3.0, 4.0, 3.0 ) );
         
         ArrayList<WeightedInputOutputPair<Vector,Double>> vectorData =
-            new ArrayList<WeightedInputOutputPair<Vector, Double>>( data.size() );
-        for( WeightedInputOutputPair<Double,Double> pair : data )
-        {
-            vectorData.add(new DefaultWeightedInputOutputPair<Vector, Double>(
-                VectorFactory.getDefault().copyValues( pair.getInput() ), pair.getOutput(), pair.getWeight() ) );
-        }
+            DatasetUtil.transformWeightedInputs(
+                data, x -> VectorFactory.getDefault().copyValues( x ) );
 
         for( WeightedInputOutputPair<Vector,Double> d : vectorData )
         {
