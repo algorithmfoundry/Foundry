@@ -19,7 +19,6 @@ import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.math.MathUtil;
 import gov.sandia.cognition.math.matrix.mtj.decomposition.SingularValueDecompositionMTJ;
 import gov.sandia.cognition.math.matrix.Matrix;
-import gov.sandia.cognition.math.matrix.MatrixEntry;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.MatrixReader;
 import gov.sandia.cognition.math.matrix.Vector;
@@ -103,11 +102,7 @@ public class DenseMatrix
     {
         this( matrix.getNumRows(), matrix.getNumColumns() );
 
-        for (MatrixEntry e : matrix)
-        {
-            this.setElement( e.getRowIndex(), e.getColumnIndex(),
-                e.getValue() );
-        }
+        matrix.forEachNonZero( this::setElement );
     }
 
     /**

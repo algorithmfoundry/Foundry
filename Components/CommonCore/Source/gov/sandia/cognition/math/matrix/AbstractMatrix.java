@@ -190,11 +190,7 @@ public abstract class AbstractMatrix
         // Sub-classes should make custom ones for performance.
         this.assertSameDimensions(other);
         
-        for (final MatrixEntry entry : other)
-        {
-            this.increment(entry.getRowIndex(), entry.getColumnIndex(), 
-                entry.getValue());
-        }
+        other.forEachNonZero(this::increment);
     }
 
     @Override
@@ -205,11 +201,7 @@ public abstract class AbstractMatrix
         // Sub-classes should make custom ones for performance.
         this.assertSameDimensions(other);
         
-        for (final MatrixEntry entry : other)
-        {
-            this.decrement(entry.getRowIndex(), entry.getColumnIndex(), 
-                entry.getValue());
-        }
+        other.forEachNonZero(this::decrement);
     }
 
     @Override
@@ -236,11 +228,11 @@ public abstract class AbstractMatrix
         // Sub-classes should make custom ones for performance.
         this.assertSameDimensions(other);
         
-        for (final MatrixEntry entry : other)
-        {
-            this.increment(entry.getRowIndex(), entry.getColumnIndex(), 
-                scaleFactor * entry.getValue());
-        }
+        other.forEachEntry((
+            final int rowIndex,
+            final int columnIndex,
+            final double value) ->
+            this.increment(rowIndex, columnIndex, scaleFactor * value));
     }
 
     @Override
@@ -288,17 +280,14 @@ public abstract class AbstractMatrix
         final Matrix result = this.getMatrixFactory().createMatrix(
             this.getNumRows(), other.getNumColumns());
         
-        for (final MatrixEntry thisEntry : this)
-        {
-            final int rowIndex = thisEntry.getRowIndex();
-            final double thisEntryValue = thisEntry.getValue();
-            for (final VectorEntry otherEntry 
-                : other.getRow(thisEntry.getColumnIndex()))
-            {
-                result.increment(rowIndex, otherEntry.getIndex(),
-                    thisEntryValue * otherEntry.getValue());
-            }
-        }
+        this.forEachEntry((
+            final int rowIndex,
+            final int innerIndex,
+            final double value) ->
+            other.getRow(innerIndex).forEachEntry((
+                final int columnIndex,
+                final double otherValue) ->
+                result.increment(rowIndex, columnIndex, value * otherValue)));
         
         return result;
     }
@@ -310,11 +299,11 @@ public abstract class AbstractMatrix
         vector.assertDimensionalityEquals(this.getNumColumns());
         final Vector result = vector.getVectorFactory().createVector(
             this.getNumRows());
-        for (final MatrixEntry entry : this)
-        {
-            result.increment(entry.getRowIndex(), 
-                entry.getValue() * vector.get(entry.getColumnIndex()));
-        }
+        this.forEachEntry((
+            final int rowIndex,
+            final int columnIndex,
+            final double value) ->
+            result.increment(rowIndex, value * vector.get(columnIndex)));
         return result;
     }
     

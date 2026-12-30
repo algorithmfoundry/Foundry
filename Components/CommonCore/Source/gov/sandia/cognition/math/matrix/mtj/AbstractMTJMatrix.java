@@ -948,22 +948,15 @@ public abstract class AbstractMTJMatrix
 
     public Vector convertToVector()
     {
-// TODO: Make this support sparse better.
-        int M = this.getNumRows();
-        int N = this.getNumColumns();
-
-        DenseVector parameters = new DenseVector(M * N);
-
-        int index = 0;
-        for (int j = 0; j < N; j++)
-        {
-            for (int i = 0; i < M; i++)
-            {
-                parameters.setElement(index, this.getElement(i, j));
-                index++;
-            }
-        }
-
+        // The columns go one after another.
+        final int numRows = this.getNumRows();
+        final DenseVector parameters =
+            new DenseVector(numRows * this.getNumColumns());
+        this.forEachEntry((
+            final int rowIndex,
+            final int columnIndex,
+            final double value) ->
+            parameters.setElement(columnIndex * numRows + rowIndex, value));
         return parameters;
     }
 

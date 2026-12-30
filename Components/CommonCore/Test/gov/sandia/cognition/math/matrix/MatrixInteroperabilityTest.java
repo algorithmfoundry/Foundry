@@ -24,12 +24,16 @@ import gov.sandia.cognition.math.matrix.custom.CustomDiagonalMatrixFactory;
 import gov.sandia.cognition.math.matrix.custom.CustomSparseMatrixFactory;
 import gov.sandia.cognition.math.matrix.custom.CustomSparseVectorFactory;
 import gov.sandia.cognition.math.matrix.custom.ParallelSparseMatrix;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Random;
 import java.util.Set;
 import java.util.function.Consumer;
@@ -741,6 +745,31 @@ public class MatrixInteroperabilityTest
                 TestCase.assertEquals(8, visit(matrix::forEachEntry).size());
             }
         }
+    }
+
+    /**
+     * Tests that the MTJ sparse matrices print their stored entries.
+     */
+    @Test
+    public void testSparseToString()
+    {
+        final NumberFormat format = new DecimalFormat("0.00",
+            DecimalFormatSymbols.getInstance(Locale.ROOT));
+        for (final Matrix matrix
+            : createMatrices(new Double[][] {{null, 2.0, 0.0, -1.5}}))
+        {
+            if (matrix instanceof AbstractSparseMatrix)
+            {
+                TestCase.assertEquals("(0,1): 2.0\n(0,2): 0.0\n(0,3): -1.5\n",
+                    matrix.toString());
+                TestCase.assertEquals(
+                    "(0,1): 2.00\n(0,2): 0.00\n(0,3): -1.50\n",
+                    matrix.toString(format));
+            }
+        }
+        final Matrix empty = SparseMatrixFactoryMTJ.INSTANCE.createMatrix(2, 3);
+        TestCase.assertEquals("No nonzero entries", empty.toString());
+        TestCase.assertEquals("No nonzero entries", empty.toString(format));
     }
 
     /**

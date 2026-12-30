@@ -17,8 +17,8 @@ package gov.sandia.cognition.math.matrix.mtj;
 import gov.sandia.cognition.collection.ArrayUtil;
 import gov.sandia.cognition.math.MathUtil;
 import gov.sandia.cognition.math.OperationNotConvergedException;
-import gov.sandia.cognition.math.matrix.MatrixEntry;
 import java.text.NumberFormat;
+import java.util.function.DoubleFunction;
 import java.util.Arrays;
 import no.uib.cipr.matrix.sparse.QMR;
 
@@ -522,46 +522,41 @@ public abstract class AbstractSparseMatrix
     @Override
     public String toString()
     {
-        final StringBuilder result = new StringBuilder(100);
-
-        for (MatrixEntry e : this)
-        {
-            result.append("(");
-            result.append(e.getRowIndex());
-            result.append(",");
-            result.append(e.getColumnIndex());
-            result.append("): ");
-            result.append(e.getValue());
-            result.append("\n");
-        }
-
-        if (result.length() == 0)
-        {
-            result.append("No nonzero entries");
-        }
-
-        return result.toString();
+        return this.toString( String::valueOf );
     }
 
     public String toString(
         final NumberFormat format)
     {
-        final StringBuilder result = new StringBuilder();
+        return this.toString( (DoubleFunction<String>) format::format );
+    }
 
-        for (MatrixEntry e : this)
+    /**
+     * Creates a string in the "(Row,Column): value" form for the stored
+     * entries.
+     *
+     * @param   formatter
+     *      The function that formats a value.
+     * @return
+     *      The string.
+     */
+    private String toString(
+        final DoubleFunction<String> formatter)
+    {
+        final StringBuilder result = new StringBuilder( 100 );
+        this.forEachEntry( (
+            final int rowIndex,
+            final int columnIndex,
+            final double value) ->
         {
-            result.append("(");
-            result.append(e.getRowIndex());
-            result.append(",");
-            result.append(e.getColumnIndex());
-            result.append("): ");
-            result.append(format.format(e.getValue()));
-            result.append("\n");
-        }
+            result.append( "(" ).append( rowIndex ).append( "," )
+                .append( columnIndex ).append( "): " )
+                .append( formatter.apply( value ) ).append( "\n" );
+        } );
 
         if (result.length() == 0)
         {
-            result.append("No nonzero entries");
+            result.append( "No nonzero entries" );
         }
 
         return result.toString();

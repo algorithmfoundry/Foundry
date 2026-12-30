@@ -15,7 +15,6 @@
 package gov.sandia.cognition.math.matrix.mtj;
 
 import gov.sandia.cognition.math.matrix.Matrix;
-import gov.sandia.cognition.math.matrix.MatrixEntry;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.util.ArgumentChecker;
 import java.io.IOException;
@@ -74,15 +73,7 @@ public class SparseRowMatrix
     {
         this( matrix.getNumRows(), matrix.getNumColumns() );
 
-        for (MatrixEntry e : matrix)
-        {
-            double value = e.getValue();
-
-            if (value != 0.0)
-            {
-                this.setElement( e.getRowIndex(), e.getColumnIndex(), value );
-            }
-        }
+        matrix.forEachNonZero( this::setElement );
     }
 
     /**
