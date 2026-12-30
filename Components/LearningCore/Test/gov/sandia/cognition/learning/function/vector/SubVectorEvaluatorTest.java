@@ -14,8 +14,10 @@
 
 package gov.sandia.cognition.learning.function.vector;
 
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
+import java.util.Arrays;
 import java.util.Random;
 import junit.framework.TestCase;
 import static org.junit.Assert.assertThrows;
@@ -119,25 +121,11 @@ public class SubVectorEvaluatorTest
      */
     public void testSetInputDimensionality()
     {
-        int inputDimensionality = -1;
         SubVectorEvaluator instance = new SubVectorEvaluator();
-        assertEquals(inputDimensionality, instance.getInputDimensionality());
-
-        inputDimensionality = 0;
-        instance.setInputDimensionality(inputDimensionality);
-        assertEquals(inputDimensionality, instance.getInputDimensionality());
-
-        inputDimensionality = 1;
-        instance.setInputDimensionality(inputDimensionality);
-        assertEquals(inputDimensionality, instance.getInputDimensionality());
-
-        inputDimensionality = 1010109;
-        instance.setInputDimensionality(inputDimensionality);
-        assertEquals(inputDimensionality, instance.getInputDimensionality());
-        
-        inputDimensionality = -1;
-        instance.setInputDimensionality(inputDimensionality);
-        assertEquals(inputDimensionality, instance.getInputDimensionality());
+        PropertyChecker.checkGetSet(instance::getInputDimensionality,
+            instance::setInputDimensionality,
+            -1,
+            Arrays.asList(0, 1, 1010109, -1));
     }
 
     /**
@@ -163,21 +151,11 @@ public class SubVectorEvaluatorTest
      */
     public void testSetSubIndices()
     {
-        int[] subIndices = null;
         SubVectorEvaluator instance = new SubVectorEvaluator();
-        assertSame(subIndices, instance.getSubIndices());
-
-        subIndices = new int[] { };
-        instance.setSubIndices(subIndices);
-        assertSame(subIndices, instance.getSubIndices());
-
-        subIndices = new int[] { 4, 5, 9 };
-        instance.setSubIndices(subIndices);
-        assertSame(subIndices, instance.getSubIndices());
-
-        subIndices = null;
-        instance.setSubIndices(subIndices);
-        assertSame(subIndices, instance.getSubIndices());
+        PropertyChecker.checkGetSetSame(instance::getSubIndices,
+            instance::setSubIndices,
+            null,
+            Arrays.asList(new int[] { }, new int[] { 4, 5, 9 }, null));
     }
 
 }

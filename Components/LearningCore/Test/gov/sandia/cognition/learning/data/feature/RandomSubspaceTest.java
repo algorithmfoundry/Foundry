@@ -10,8 +10,10 @@ package gov.sandia.cognition.learning.data.feature;
 
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.learning.function.vector.SubVectorEvaluator;
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.LinkedHashSet;
 import java.util.LinkedList;
@@ -132,24 +134,11 @@ public class RandomSubspaceTest
     @Test
     public void testSetSize()
     {
-        int size = RandomSubspace.DEFAULT_SIZE;
         RandomSubspace instance = new RandomSubspace();
-        assertEquals(size, instance.getSize());
-
-        int[] goodValues = {1, 2, 5, 1000, 4, random.nextInt(100) + 1};
-        for (int goodValue : goodValues)
-        {
-            size = goodValue;
-            instance.setSize(size);
-        }
-
-        int[] badValues = {0, -1, -2, -45, -random.nextInt(100)};
-        for (int badValue : badValues)
-        {
-            assertThrows(IllegalArgumentException.class,
-                () -> instance.setSize(badValue));
-            assertEquals(size, instance.getSize());
-        }
+        PropertyChecker.checkGetSet(instance::getSize, instance::setSize,
+            RandomSubspace.DEFAULT_SIZE,
+            Arrays.asList(1, 2, 5, 1000, 4, random.nextInt(100) + 1),
+            Arrays.asList(0, -1, -2, -45, -random.nextInt(100)));
     }
 
     /**

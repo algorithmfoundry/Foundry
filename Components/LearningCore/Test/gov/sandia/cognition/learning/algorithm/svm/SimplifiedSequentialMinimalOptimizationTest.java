@@ -16,11 +16,13 @@ import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.function.categorization.KernelBinaryCategorizer;
 import gov.sandia.cognition.learning.function.kernel.LinearKernel;
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import gov.sandia.cognition.util.WeightedValue;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Random;
 import junit.framework.TestCase;
 
@@ -181,23 +183,12 @@ public class SimplifiedSequentialMinimalOptimizationTest
     {
         SimplifiedSequentialMinimalOptimization<String> instance =
             new SimplifiedSequentialMinimalOptimization<String>();
-        assertNotNull(instance.getRandom());
-
         Random random = new Random(1);
-        instance.setRandom(random);
-        assertSame(random, instance.getRandom());
-
-        random = new Random(1);
-        instance.setRandom(random);
-        assertSame(random, instance.getRandom());
-
-        random = null;
-        instance.setRandom(random);
-        assertSame(random, instance.getRandom());
-
-        random = new Random(1);
-        instance.setRandom(random);
-        assertSame(random, instance.getRandom());
+        assertNotNull(instance.getRandom());
+        PropertyChecker.checkGetSetSame(instance::getRandom,
+            instance::setRandom,
+            instance.getRandom(),
+            Arrays.asList(random, new Random(1), null, new Random(1)));
     }
 
 }

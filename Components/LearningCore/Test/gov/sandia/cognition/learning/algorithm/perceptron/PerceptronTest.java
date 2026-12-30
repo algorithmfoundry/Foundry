@@ -19,9 +19,11 @@ import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.math.matrix.mtj.SparseVectorFactoryMTJ;
 import gov.sandia.cognition.learning.data.InputOutputPair;
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Random;
 import junit.framework.TestCase;
 
@@ -187,19 +189,10 @@ public class PerceptronTest
     public void testSetMarginPositive()
     {
         Perceptron instance = new Perceptron();
-        assertEquals( Perceptron.DEFAULT_MARGIN_POSITIVE, instance.getMarginPositive() );
-
-        double margin = this.random.nextDouble();
-        instance.setMarginPositive( margin );
-        assertEquals( margin, instance.getMarginPositive() );
-
-        margin = 0.0;
-        instance.setMarginPositive( margin );
-        assertEquals( margin, instance.getMarginPositive() );
-
-        margin = -1.0;
-        instance.setMarginPositive( margin );
-        assertEquals( margin, instance.getMarginPositive() );
+        PropertyChecker.checkGetSet(instance::getMarginPositive,
+            instance::setMarginPositive,
+            Perceptron.DEFAULT_MARGIN_POSITIVE,
+            Arrays.asList(this.random.nextDouble(), 0.0, -1.0));
     }
 
     /**
@@ -216,19 +209,10 @@ public class PerceptronTest
     public void testSetMarginNegative()
     {
         Perceptron instance = new Perceptron();
-        assertEquals( Perceptron.DEFAULT_MARGIN_NEGATIVE, instance.getMarginNegative() );
-
-        double margin = this.random.nextDouble();
-        instance.setMarginNegative( margin );
-        assertEquals( margin, instance.getMarginNegative() );
-
-        margin = 0.0;
-        instance.setMarginNegative( margin );
-        assertEquals( margin, instance.getMarginNegative() );
-
-        margin = -1.0;
-        instance.setMarginNegative( margin );
-        assertEquals( margin, instance.getMarginNegative() );
+        PropertyChecker.checkGetSet(instance::getMarginNegative,
+            instance::setMarginNegative,
+            Perceptron.DEFAULT_MARGIN_NEGATIVE,
+            Arrays.asList(this.random.nextDouble(), 0.0, -1.0));
     }
 
     /**

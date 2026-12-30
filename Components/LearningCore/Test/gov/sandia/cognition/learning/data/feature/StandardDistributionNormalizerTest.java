@@ -135,19 +135,9 @@ public class StandardDistributionNormalizerTest
     public void testSetMean()
     {
         StandardDistributionNormalizer instance = new StandardDistributionNormalizer();
-        assertEquals(StandardDistributionNormalizer.DEFAULT_MEAN, instance.getMean());
-        
-        double mean = RANDOM.nextGaussian();
-        instance.setMean(mean);
-        assertEquals(mean, instance.getMean());
-        
-        mean = -RANDOM.nextGaussian();
-        instance.setMean(mean);
-        assertEquals(mean, instance.getMean());
-        
-        mean = 0.0;
-        instance.setMean(mean);
-        assertEquals(mean, instance.getMean());
+        PropertyChecker.checkGetSet(instance::getMean, instance::setMean,
+            StandardDistributionNormalizer.DEFAULT_MEAN,
+            Arrays.asList(RANDOM.nextGaussian(), -RANDOM.nextGaussian(), 0.0));
     }
 
     /**

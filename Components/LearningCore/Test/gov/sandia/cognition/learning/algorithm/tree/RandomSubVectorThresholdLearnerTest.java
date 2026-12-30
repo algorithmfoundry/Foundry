@@ -207,25 +207,14 @@ public class RandomSubVectorThresholdLearnerTest
      */
     public void testSetSubLearner()
     {
-        VectorThresholdInformationGainLearner<String> subLearner = null;
         RandomSubVectorThresholdLearner<String> instance = new RandomSubVectorThresholdLearner<String>();
-        assertSame(subLearner, instance.getSubLearner());
-
-        subLearner = new VectorThresholdInformationGainLearner<String>();
-        instance.setSubLearner(subLearner);
-        assertSame(subLearner, instance.getSubLearner());
-
-        subLearner = new VectorThresholdInformationGainLearner<String>();
-        instance.setSubLearner(subLearner);
-        assertSame(subLearner, instance.getSubLearner());
-
-        subLearner = null;
-        instance.setSubLearner(subLearner);
-        assertSame(subLearner, instance.getSubLearner());
-
-        subLearner = new VectorThresholdInformationGainLearner<String>();
-        instance.setSubLearner(subLearner);
-        assertSame(subLearner, instance.getSubLearner());
+        PropertyChecker.checkGetSetSame(instance::getSubLearner,
+            instance::setSubLearner,
+            null,
+            Arrays.asList(
+                new VectorThresholdInformationGainLearner<String>(),
+                new VectorThresholdInformationGainLearner<String>(), null,
+                new VectorThresholdInformationGainLearner<String>()));
     }
 
     /**
@@ -257,22 +246,12 @@ public class RandomSubVectorThresholdLearnerTest
 
     public void testSetDimensionsToConsider()
     {
-        int[] dimensionsToConsider = null;
         RandomSubVectorThresholdLearner<String> instance
             = new RandomSubVectorThresholdLearner<>();
-        assertSame(dimensionsToConsider, instance.getDimensionsToConsider());
-
-        dimensionsToConsider = new int[] {1,2,5};
-        instance.setDimensionsToConsider(dimensionsToConsider);
-        assertSame(dimensionsToConsider, instance.getDimensionsToConsider());
-
-        dimensionsToConsider = new int[] {0, 9, 12};
-        instance.setDimensionsToConsider(dimensionsToConsider);
-        assertSame(dimensionsToConsider, instance.getDimensionsToConsider());
-        
-        dimensionsToConsider = null;
-        instance.setDimensionsToConsider(dimensionsToConsider);
-        assertSame(dimensionsToConsider, instance.getDimensionsToConsider()); 
+        PropertyChecker.checkGetSetSame(instance::getDimensionsToConsider,
+            instance::setDimensionsToConsider,
+            null,
+            Arrays.asList(new int[] {1,2,5}, new int[] {0, 9, 12}, null));
     }
 
     /**
@@ -290,23 +269,12 @@ public class RandomSubVectorThresholdLearnerTest
     {
         VectorFactory<?> vectorFactory = VectorFactory.getDefault();
         RandomSubVectorThresholdLearner<String> instance = new RandomSubVectorThresholdLearner<String>();
-        assertSame(vectorFactory, instance.getVectorFactory());
-
-        vectorFactory = VectorFactory.getSparseDefault();
-        instance.setVectorFactory(vectorFactory);
-        assertSame(vectorFactory, instance.getVectorFactory());
-
-        vectorFactory = VectorFactory.getDefault();
-        instance.setVectorFactory(vectorFactory);
-        assertSame(vectorFactory, instance.getVectorFactory());
-        
-        vectorFactory = null;
-        instance.setVectorFactory(vectorFactory);
-        assertSame(vectorFactory, instance.getVectorFactory());
-
-        vectorFactory = VectorFactory.getDefault();
-        instance.setVectorFactory(vectorFactory);
-        assertSame(vectorFactory, instance.getVectorFactory());
+        PropertyChecker.checkGetSetSame(instance::getVectorFactory,
+            instance::setVectorFactory,
+            vectorFactory,
+            Arrays.asList(
+                VectorFactory.getSparseDefault(), VectorFactory.getDefault(),
+                null, VectorFactory.getDefault()));
     }
 
     /**

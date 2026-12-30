@@ -169,18 +169,12 @@ public class KernelBasedIterativeRegressionTest
     public void testSetKernel()
     {
         KernelBasedIterativeRegression<Vector> instance = new KernelBasedIterativeRegression<Vector>();
-        assertNull( instance.getKernel() );
-
-        Kernel<? super Vector> kernel = LinearKernel.getInstance();
-        instance.setKernel( kernel );
-        assertSame( kernel, instance.getKernel() );
-
-        kernel = new PolynomialKernel( 4, 7.0 );
-        instance.setKernel( kernel );
-        assertSame( kernel, instance.getKernel() );
-
-        instance.setKernel( null );
-        assertNull( instance.getKernel() );
+        PropertyChecker.checkGetSetSame(instance::getKernel,
+            instance::setKernel,
+            null,
+            Arrays.asList(
+                LinearKernel.getInstance(),
+                new PolynomialKernel( 4, 7.0 ), null));
     }
 
     /**

@@ -91,26 +91,13 @@ public class AbstractBaggingLearnerTest
      */
     public void testSetLearner()
     {
-        Perceptron learner = null;
         BaggingCategorizerLearner<Vector, Boolean> instance =
             new BaggingCategorizerLearner<Vector, Boolean>();
-        assertSame(learner, instance.getLearner());
-
-        learner = new Perceptron();
-        instance.setLearner(learner);
-        assertSame(learner, instance.getLearner());
-
-        learner = new Perceptron();
-        instance.setLearner(learner);
-        assertSame(learner, instance.getLearner());
-
-        learner = null;
-        instance.setLearner(learner);
-        assertSame(learner, instance.getLearner());
-
-        learner = new Perceptron();
-        instance.setLearner(learner);
-        assertSame(learner, instance.getLearner());
+        PropertyChecker.checkGetSetSame(instance::getLearner,
+            instance::setLearner,
+            null,
+            Arrays.asList(
+                new Perceptron(), new Perceptron(), null, new Perceptron()));
     }
 
     /**
@@ -150,23 +137,12 @@ public class AbstractBaggingLearnerTest
     {
         AbstractBaggingLearner<Vector, Boolean, ?, ?> instance =
             new BaggingCategorizerLearner<Vector, Boolean>();
-        assertNotNull(instance.getRandom());
-
         Random random = new Random(1);
-        instance.setRandom(random);
-        assertSame(random, instance.getRandom());
-
-        random = new Random(47);
-        instance.setRandom(random);
-        assertSame(random, instance.getRandom());
-
-        random = null;
-        instance.setRandom(random);
-        assertSame(random, instance.getRandom());
-
-        random = new Random(1);
-        instance.setRandom(random);
-        assertSame(random, instance.getRandom());
+        assertNotNull(instance.getRandom());
+        PropertyChecker.checkGetSetSame(instance::getRandom,
+            instance::setRandom,
+            instance.getRandom(),
+            Arrays.asList(random, new Random(47), null, new Random(1)));
     }
 
 }

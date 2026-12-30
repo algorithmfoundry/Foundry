@@ -25,6 +25,7 @@ import gov.sandia.cognition.learning.function.cost.CostFunction;
 import gov.sandia.cognition.learning.function.cost.EuclideanDistanceCostFunction;
 import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.learning.algorithm.annealing.VectorizablePerturber;
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
@@ -33,6 +34,7 @@ import gov.sandia.cognition.statistics.Distribution;
 import gov.sandia.cognition.statistics.distribution.IndependentVectorDistribution;
 import gov.sandia.cognition.statistics.distribution.UniformDistribution;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.LinkedList;
 import java.util.Random;
@@ -715,13 +717,10 @@ public class GeneticAlgorithmTest extends TestCase
     {
         GeneticAlgorithm<Vectorizable, Vectorizable> instance = 
             this.createInstance();
-        assertFalse(instance.getKeepGoing());
-        instance.setKeepGoing(false);
-        assertFalse(instance.getKeepGoing());
-        instance.setKeepGoing(false);
-        assertFalse(instance.getKeepGoing());
-        instance.setKeepGoing(true);
-        assertTrue(instance.getKeepGoing());
+        PropertyChecker.checkGetSet(instance::getKeepGoing,
+            instance::setKeepGoing,
+            false,
+            Arrays.asList(false, false, true));
     }
 
     /**

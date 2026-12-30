@@ -8,6 +8,8 @@
 
 package gov.sandia.cognition.learning.algorithm.baseline;
 
+import gov.sandia.cognition.learning.test.PropertyChecker;
+import java.util.Arrays;
 import org.junit.After;
 import org.junit.AfterClass;
 import org.junit.Before;
@@ -74,17 +76,10 @@ public class ConstantLearnerTest
     @Test
     public void testSetValue()
     {
-        String value = null;
         ConstantLearner<String> instance = new ConstantLearner<String>();
-        assertSame(value, instance.getValue());
-
-        String[] goodValues = { null, "", "blargy" };
-        for (String goodValue : goodValues)
-        {
-            value = goodValue;
-            instance.setValue(value);
-            assertSame(value, instance.getValue());
-        }
+        PropertyChecker.checkGetSetSame(instance::getValue, instance::setValue,
+            null,
+            Arrays.asList(null, "", "blargy"));
     }
 
     /**

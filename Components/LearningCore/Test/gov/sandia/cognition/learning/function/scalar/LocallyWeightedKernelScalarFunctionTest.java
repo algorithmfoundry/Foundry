@@ -15,6 +15,7 @@
 package gov.sandia.cognition.learning.function.scalar;
 
 import gov.sandia.cognition.learning.function.kernel.LinearKernel;
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.DimensionalityMismatchException;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
@@ -22,6 +23,7 @@ import gov.sandia.cognition.math.matrix.mtj.Vector3;
 import gov.sandia.cognition.util.DefaultWeightedValue;
 import gov.sandia.cognition.util.WeightedValue;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Random;
 import junit.framework.TestCase;
 import static org.junit.Assert.assertThrows;
@@ -195,21 +197,10 @@ public class LocallyWeightedKernelScalarFunctionTest
     {
         LocallyWeightedKernelScalarFunction<Vector> instance = 
             new LocallyWeightedKernelScalarFunction<Vector>();
-        assertEquals(LocallyWeightedKernelScalarFunction.DEFAULT_CONSTANT_WEIGHT,
-            instance.getConstantWeight());
-        
-        double constantWeight = RANDOM.nextDouble();
-        instance.setConstantWeight(constantWeight);
-        assertEquals(constantWeight, instance.getConstantWeight());
-        
-        constantWeight = 0.0;
-        instance.setConstantWeight(constantWeight);
-        assertEquals(constantWeight, instance.getConstantWeight());
-        
-        
-        constantWeight = -1.0;
-        instance.setConstantWeight(constantWeight);
-        assertEquals(constantWeight, instance.getConstantWeight());
+        PropertyChecker.checkGetSet(instance::getConstantWeight,
+            instance::setConstantWeight,
+            LocallyWeightedKernelScalarFunction.DEFAULT_CONSTANT_WEIGHT,
+            Arrays.asList(RANDOM.nextDouble(), 0.0, -1.0));
     }
 
     /**
@@ -227,20 +218,9 @@ public class LocallyWeightedKernelScalarFunctionTest
     {
         LocallyWeightedKernelScalarFunction<Vector> instance = 
             new LocallyWeightedKernelScalarFunction<Vector>();
-        assertEquals(LocallyWeightedKernelScalarFunction.DEFAULT_CONSTANT_WEIGHT,
-            instance.getConstantValue());
-        
-        double constantValue = RANDOM.nextDouble();
-        instance.setConstantValue(constantValue);
-        assertEquals(constantValue, instance.getConstantValue());
-        
-        constantValue = 0.0;
-        instance.setConstantValue(constantValue);
-        assertEquals(constantValue, instance.getConstantValue());
-        
-        
-        constantValue = -1.0;
-        instance.setConstantValue(constantValue);
-        assertEquals(constantValue, instance.getConstantValue());
+        PropertyChecker.checkGetSet(instance::getConstantValue,
+            instance::setConstantValue,
+            LocallyWeightedKernelScalarFunction.DEFAULT_CONSTANT_WEIGHT,
+            Arrays.asList(RANDOM.nextDouble(), 0.0, -1.0));
     }
 }

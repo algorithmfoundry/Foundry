@@ -18,9 +18,11 @@ package gov.sandia.cognition.learning.algorithm.ensemble;
 import gov.sandia.cognition.learning.algorithm.perceptron.Perceptron;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Random;
 import junit.framework.TestCase;
 
@@ -204,18 +206,12 @@ public class BinaryBaggingLearnerTest
     public void testSetRandom()
     {
         BinaryBaggingLearner<Vectorizable> instance = new BinaryBaggingLearner<Vectorizable>();
-        assertNotNull( instance.getRandom() );
-
         Random random = new Random(1);
-        instance.setRandom( random );
-        assertSame( random, instance.getRandom() );
-
-        random = new Random(1);
-        instance.setRandom( random );
-        assertSame( random, instance.getRandom() );
-
-        instance.setRandom( null );
-        assertNull( instance.getRandom() );
+        assertNotNull( instance.getRandom() );
+        PropertyChecker.checkGetSetSame(instance::getRandom,
+            instance::setRandom,
+            instance.getRandom(),
+            Arrays.asList(random, new Random(1), null));
     }
 
     /**

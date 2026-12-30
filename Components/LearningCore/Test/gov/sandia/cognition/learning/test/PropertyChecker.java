@@ -8,6 +8,7 @@
 
 package gov.sandia.cognition.learning.test;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
@@ -28,6 +29,33 @@ public class PropertyChecker
     protected PropertyChecker()
     {
         super();
+    }
+
+    /**
+     * Checks that the getter and setter of a property work as expected, for a
+     * property with no bad values to check.
+     *
+     * @param   <T>
+     *      The type of the property. Its values are compared using equals.
+     * @param   getter
+     *      The getter for the property.
+     * @param   setter
+     *      The setter for the property.
+     * @param   expectedInitialValue
+     *      The value the getter should return before the setter is called. The
+     *      setter must also accept it.
+     * @param   goodValues
+     *      The values that the setter should accept, in the order to set them.
+     *      The getter should return each one after it is set.
+     */
+    public static <T> void checkGetSet(
+        final Supplier<? extends T> getter,
+        final Consumer<? super T> setter,
+        final T expectedInitialValue,
+        final List<? extends T> goodValues)
+    {
+        checkGetSet(getter, setter, expectedInitialValue, goodValues,
+            Collections.emptyList());
     }
 
     /**
@@ -83,6 +111,47 @@ public class PropertyChecker
                 IllegalArgumentException.class, () -> setter.accept(badValue));
             assertEquals("after rejecting the bad value " + badValue,
                 expected, getter.get());
+        }
+    }
+
+    /**
+     * Checks that the getter of a property returns the same object that was
+     * given to the setter, not just an equal one. For example:
+     * <pre>
+     * PropertyChecker.checkGetSetSame(learner::getKernel, learner::setKernel,
+     *     null,
+     *     Arrays.asList(new RadialBasisKernel(), null));
+     * </pre>
+     *
+     * @param   <T>
+     *      The type of the property. Its values are compared by identity.
+     * @param   getter
+     *      The getter for the property.
+     * @param   setter
+     *      The setter for the property.
+     * @param   expectedInitialValue
+     *      The value the getter should return before the setter is called. The
+     *      setter must also accept it.
+     * @param   goodValues
+     *      The values that the setter should accept, in the order to set them.
+     *      The getter should return each one after it is set.
+     */
+    public static <T> void checkGetSetSame(
+        final Supplier<? extends T> getter,
+        final Consumer<? super T> setter,
+        final T expectedInitialValue,
+        final List<? extends T> goodValues)
+    {
+        assertSame("initial value", expectedInitialValue, getter.get());
+
+        setter.accept(expectedInitialValue);
+        assertSame("after setting the initial value again",
+            expectedInitialValue, getter.get());
+
+        for (final T goodValue : goodValues)
+        {
+            setter.accept(goodValue);
+            assertSame("after setting a good value", goodValue, getter.get());
         }
     }
 

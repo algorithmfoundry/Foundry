@@ -15,9 +15,10 @@ package gov.sandia.cognition.statistics.distribution;
 
 import gov.sandia.cognition.collection.CollectionUtil;
 import gov.sandia.cognition.collection.IntegerSpan;
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.statistics.ClosedFormIntegerDistributionTestHarness;
-import static org.junit.Assert.assertThrows;
+import java.util.Arrays;
 
 /**
  * JUnit tests for class BernoulliDistributionTest
@@ -98,25 +99,11 @@ public class BernoulliDistributionTest
         System.out.println( "setP" );
         double p = RANDOM.nextDouble();
         BernoulliDistribution instance = new BernoulliDistribution.PMF( p );
-        assertEquals( p, instance.getP() );
         double p2 = p * RANDOM.nextDouble();
-        instance.setP( p2 );
-        assertEquals( p2, instance.getP() );
-        
-        double p3 = 0.0;
-        instance.setP( p3 );
-        assertEquals( p3, instance.getP() );
-        
-        double p4 = 1.0;
-        instance.setP( p4 );
-        assertEquals( p4, instance.getP() );
-        
-        final double p5 = -1.0;
-        assertThrows(Exception.class, () -> instance.setP( p5 ));
-        
-        final double p6 = 2.0;
-        assertThrows(Exception.class, () -> instance.setP( p6 ));
-        
+        PropertyChecker.checkGetSet(instance::getP, instance::setP,
+            p,
+            Arrays.asList(p2, 0.0, 1.0),
+            Arrays.asList(-1.0, 2.0));
     }
 
     @Override

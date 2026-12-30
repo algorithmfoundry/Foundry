@@ -209,22 +209,13 @@ public class OnlineBaggingCategorizerLearnerTest
     @Test
     public void testSetLearner()
     {
-        OnlinePerceptron learner = null;
         OnlineBaggingCategorizerLearner<Vector, Boolean, LinearBinaryCategorizer> instance =
             new OnlineBaggingCategorizerLearner<Vector, Boolean, LinearBinaryCategorizer>();
-        assertSame(learner, instance.getLearner());
-
-        learner = new OnlinePerceptron();
-        instance.setLearner(learner);
-        assertSame(learner, instance.getLearner());
-
-        learner = null;
-        instance.setLearner(learner);
-        assertSame(learner, instance.getLearner());
-        
-        learner = new OnlinePerceptron();
-        instance.setLearner(learner);
-        assertSame(learner, instance.getLearner());
+        PropertyChecker.checkGetSetSame(instance::getLearner,
+            instance::setLearner,
+            null,
+            Arrays.asList(
+                new OnlinePerceptron(), null, new OnlinePerceptron()));
     }
 
     /**
@@ -290,22 +281,13 @@ public class OnlineBaggingCategorizerLearnerTest
     @Test
     public void testSetRandom()
     {
-        Random random = null;
         OnlineBaggingCategorizerLearner<Vector, Boolean, ?> instance =
             new OnlineBaggingCategorizerLearner<Vector, Boolean, LinearBinaryCategorizer>();
         assertNotNull(instance.getRandom());
-
-        random = new Random(1);
-        instance.setRandom(random);
-        assertSame(random, instance.getRandom());
-
-        random = null;
-        instance.setRandom(random);
-        assertSame(random, instance.getRandom());
-
-        random = new Random(1);
-        instance.setRandom(random);
-        assertSame(random, instance.getRandom());
+        PropertyChecker.checkGetSetSame(instance::getRandom,
+            instance::setRandom,
+            instance.getRandom(),
+            Arrays.asList(new Random(1), null, new Random(1)));
     }
 
     /**

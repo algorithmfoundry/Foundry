@@ -14,6 +14,8 @@
 
 package gov.sandia.cognition.learning.function;
 
+import gov.sandia.cognition.learning.test.PropertyChecker;
+import java.util.Arrays;
 import junit.framework.TestCase;
 
 /**
@@ -78,23 +80,10 @@ public class ConstantEvaluatorTest
      */
     public void testSetValue()
     {
-        String value = null;
         ConstantEvaluator<String> instance = new ConstantEvaluator<String>();
-        assertSame(value, instance.getValue());
-        
-        value = "test";
-        instance.setValue(value);
-        assertSame(value, instance.getValue());
-        
-        value = "test2";
-        instance.setValue(value);
-        assertSame(value, instance.getValue());
-        
-        
-        value = null;
-        instance.setValue(value);
-        assertSame(value, instance.getValue());
-        
+        PropertyChecker.checkGetSetSame(instance::getValue, instance::setValue,
+            null,
+            Arrays.asList("test", "test2", null));
     }
 
     /**

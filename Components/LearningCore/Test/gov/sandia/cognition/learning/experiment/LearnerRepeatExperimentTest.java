@@ -25,8 +25,10 @@ import gov.sandia.cognition.statistics.method.StudentTConfidence;
 import gov.sandia.cognition.learning.algorithm.ensemble.BinaryBaggingLearner;
 import gov.sandia.cognition.learning.data.PartitionedDataset;
 import gov.sandia.cognition.learning.data.RandomDataPartitioner;
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.UnivariateStatisticsUtil;
 import java.util.ArrayList;
+import java.util.Arrays;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
@@ -239,42 +241,14 @@ public class LearnerRepeatExperimentTest
     @Test
     public void testSetNumTrials()
     {
-        int numTrials = LearnerRepeatExperiment.DEFAULT_NUM_TRIALS;
         LearnerRepeatExperiment
             <InputOutputPair<Vector, Boolean>, Evaluator<? super Vector, Boolean>, Double, ConfidenceInterval>
-            instance = new LearnerRepeatExperiment<InputOutputPair<Vector, Boolean>, Evaluator<? super Vector, Boolean>, Double, ConfidenceInterval>();
-        assertEquals(numTrials, instance.getNumTrials());
-
-        numTrials = 1;
-        instance.setNumTrials(numTrials);
-        assertEquals(numTrials, instance.getNumTrials());
-
-        numTrials = 2;
-        instance.setNumTrials(numTrials);
-        assertEquals(numTrials, instance.getNumTrials());
-
-        numTrials = 7;
-        instance.setNumTrials(numTrials);
-        assertEquals(numTrials, instance.getNumTrials());
-
-        int[] badValues = {0, -1, -2, -(1 + random.nextInt(1000))};
-        for (int badValue : badValues)
-        {
-            boolean exceptionThrown = false;
-            try
-            {
-                instance.setNumTrials(badValue);
-            }
-            catch (IllegalArgumentException e)
-            {
-                exceptionThrown = true;
-            }
-            finally
-            {
-                assertTrue("" + badValue, exceptionThrown);
-            }
-            assertEquals(numTrials, instance.getNumTrials());
-        }
+            instance = new LearnerRepeatExperiment<>();
+        PropertyChecker.checkGetSet(instance::getNumTrials,
+            instance::setNumTrials,
+            LearnerRepeatExperiment.DEFAULT_NUM_TRIALS,
+            Arrays.asList(1, 2, 7),
+            Arrays.asList(0, -1, -2, -(1 + random.nextInt(1000))));
     }
 
 }

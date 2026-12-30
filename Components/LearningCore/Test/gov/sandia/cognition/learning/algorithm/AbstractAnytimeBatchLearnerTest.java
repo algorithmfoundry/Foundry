@@ -16,6 +16,8 @@ package gov.sandia.cognition.learning.algorithm;
 
 import gov.sandia.cognition.algorithm.IterativeAlgorithmListener;
 import gov.sandia.cognition.algorithm.IterativeAlgorithm;
+import gov.sandia.cognition.learning.test.PropertyChecker;
+import java.util.Arrays;
 import java.util.Random;
 import junit.framework.TestCase;
 
@@ -248,29 +250,11 @@ public class AbstractAnytimeBatchLearnerTest
         int maxIterations = 1 + (int) (100.0 * this.random.nextDouble());
         DummyStandardBatchIterativeLearner instance =
             new DummyStandardBatchIterativeLearner( maxIterations );
-        assertEquals( maxIterations, instance.getMaxIterations() );
-
-        maxIterations = 1 + (int) (100.0 * this.random.nextDouble());
-        instance.setMaxIterations( maxIterations );
-        assertEquals( maxIterations, instance.getMaxIterations() );
-        maxIterations = 1;
-        instance.setMaxIterations( maxIterations );
-        assertEquals( maxIterations, instance.getMaxIterations() );
-
-        maxIterations = -1;
-        try
-        {
-            instance.setMaxIterations( maxIterations );
-            fail( "Maxiterations must be > 0" );
-        }
-        catch (Exception exception)
-        {
-            System.out.println( "Good: " + exception );
-        }
-
-        maxIterations = 2;
-        instance.setMaxIterations( maxIterations );
-        assertEquals( maxIterations, instance.getMaxIterations() );
+        PropertyChecker.checkGetSet(instance::getMaxIterations,
+            instance::setMaxIterations,
+            maxIterations,
+            Arrays.asList(1 + (int) (100.0 * this.random.nextDouble()), 1, 2),
+            Arrays.asList(-1));
     }
 
     /**

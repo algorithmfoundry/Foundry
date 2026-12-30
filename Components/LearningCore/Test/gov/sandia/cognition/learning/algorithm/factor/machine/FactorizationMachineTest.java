@@ -9,6 +9,7 @@
 package gov.sandia.cognition.learning.algorithm.factor.machine;
 
 import gov.sandia.cognition.learning.algorithm.gradient.GradientChecker;
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
@@ -457,17 +458,10 @@ public class FactorizationMachineTest
     @Test
     public void testSetBias()
     {
-        double bias = 0.0;
         FactorizationMachine instance = new FactorizationMachine();
-        assertEquals(bias, instance.getBias(), 0.0);
-        
-        double[] values = {0.4, -0.4, 40, -40};
-        for (double value : values)
-        {
-            bias = value;
-            instance.setBias(bias);
-            assertEquals(bias, instance.getBias(), 0.0);
-        }
+        PropertyChecker.checkGetSet(instance::getBias, instance::setBias,
+            0.0,
+            Arrays.asList(0.4, -0.4, 40.0, -40.0));
     }
 
     /**
@@ -485,17 +479,12 @@ public class FactorizationMachineTest
     @Test
     public void testSetWeights()
     {
-        Vector weights = null;
         FactorizationMachine instance = new FactorizationMachine();
-        assertSame(weights, instance.getWeights());
-
-        weights = VectorFactory.getSparseDefault().createVector(11);
-        instance.setWeights(weights);
-        assertSame(weights, instance.getWeights());
-        
-        weights = null;
-        instance.setWeights(weights);
-        assertSame(weights, instance.getWeights());
+        PropertyChecker.checkGetSetSame(instance::getWeights,
+            instance::setWeights,
+            null,
+            Arrays.asList(
+                VectorFactory.getSparseDefault().createVector(11), null));
     }
 
     /**
@@ -513,17 +502,12 @@ public class FactorizationMachineTest
     @Test
     public void testSetFactors()
     {
-        Matrix factors = null;
         FactorizationMachine instance = new FactorizationMachine();
-        assertSame(factors, instance.getFactors());
-
-        factors = MatrixFactory.getSparseDefault().createMatrix(11, 6);
-        instance.setFactors(factors);
-        assertSame(factors, instance.getFactors());
-        
-        factors = null;
-        instance.setFactors(factors);
-        assertSame(factors, instance.getFactors());
+        PropertyChecker.checkGetSetSame(instance::getFactors,
+            instance::setFactors,
+            null,
+            Arrays.asList(
+                MatrixFactory.getSparseDefault().createMatrix(11, 6), null));
     }
     
 }

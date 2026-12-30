@@ -17,6 +17,8 @@ package gov.sandia.cognition.learning.function.categorization;
 import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.learning.algorithm.minimization.line.interpolator.LineBracketInterpolatorTestHarness.CosineFunction;
 import gov.sandia.cognition.learning.function.scalar.AtanFunction;
+import gov.sandia.cognition.learning.test.PropertyChecker;
+import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 import junit.framework.TestCase;
@@ -130,22 +132,12 @@ public class CompositeCategorizerTest
      */
     public void testSetPreprocessor()
     {
-        Evaluator<Double, Double> preprocessor = null;
         CompositeCategorizer<Double, Double, Boolean> instance =
             new CompositeCategorizer<Double, Double, Boolean>();
-        assertSame(preprocessor, instance.getPreprocessor());
-
-        preprocessor = new CosineFunction();
-        instance.setPreprocessor(preprocessor);
-        assertSame(preprocessor, instance.getPreprocessor());
-
-        preprocessor = new AtanFunction();
-        instance.setPreprocessor(preprocessor);
-        assertSame(preprocessor, instance.getPreprocessor());
-
-        preprocessor = null;
-        instance.setPreprocessor(preprocessor);
-        assertSame(preprocessor, instance.getPreprocessor());
+        PropertyChecker.checkGetSetSame(instance::getPreprocessor,
+            instance::setPreprocessor,
+            null,
+            Arrays.asList(new CosineFunction(), new AtanFunction(), null));
     }
 
     /**
@@ -161,22 +153,14 @@ public class CompositeCategorizerTest
      */
     public void testSetCategorizer()
     {
-        ScalarThresholdBinaryCategorizer categorizer = null;
         CompositeCategorizer<Double, Double, Boolean> instance =
             new CompositeCategorizer<Double, Double, Boolean>();
-        assertSame(categorizer, instance.getCategorizer());
-
-        categorizer = new ScalarThresholdBinaryCategorizer(0.5);
-        instance.setCategorizer(categorizer);
-        assertSame(categorizer, instance.getCategorizer());
-
-        categorizer = new ScalarThresholdBinaryCategorizer(-1.0);
-        instance.setCategorizer(categorizer);
-        assertSame(categorizer, instance.getCategorizer());
-
-        categorizer = null;
-        instance.setCategorizer(categorizer);
-        assertSame(categorizer, instance.getCategorizer());
+        PropertyChecker.checkGetSetSame(instance::getCategorizer,
+            instance::setCategorizer,
+            null,
+            Arrays.asList(
+                new ScalarThresholdBinaryCategorizer(0.5),
+                new ScalarThresholdBinaryCategorizer(-1.0), null));
     }
 
 }

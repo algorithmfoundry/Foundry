@@ -17,8 +17,10 @@ package gov.sandia.cognition.learning.performance.categorization;
 import gov.sandia.cognition.learning.data.DefaultTargetEstimatePair;
 import gov.sandia.cognition.learning.data.DefaultWeightedTargetEstimatePair;
 import gov.sandia.cognition.learning.data.TargetEstimatePair;
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.util.Pair;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.LinkedHashSet;
@@ -262,49 +264,13 @@ public class DefaultBinaryConfusionMatrixTest
     @Test
     public void testSetTruePositivesCount()
     {
-        double truePositivesCount = 0.0;
         DefaultBinaryConfusionMatrix instance =
             new DefaultBinaryConfusionMatrix();
-        assertEquals(truePositivesCount, instance.getTruePositivesCount(), 0.0);
-
-        truePositivesCount = 1.0;
-        instance.setTruePositivesCount(truePositivesCount);
-        assertEquals(truePositivesCount, instance.getTruePositivesCount(), 0.0);
-
-        truePositivesCount = 2.3;
-        instance.setTruePositivesCount(truePositivesCount);
-        assertEquals(truePositivesCount, instance.getTruePositivesCount(), 0.0);
-
-        truePositivesCount = 0.6;
-        instance.setTruePositivesCount(truePositivesCount);
-        assertEquals(truePositivesCount, instance.getTruePositivesCount(), 0.0);
-
-        truePositivesCount = 0.0;
-        instance.setTruePositivesCount(truePositivesCount);
-        assertEquals(truePositivesCount, instance.getTruePositivesCount(), 0.0);
-
-        truePositivesCount = random.nextDouble();
-        instance.setTruePositivesCount(truePositivesCount);
-        assertEquals(truePositivesCount, instance.getTruePositivesCount(), 0.0);
-
-        double[] badValues = {-1.0, -0.1, -2.3, -random.nextDouble()};
-        for (double badValue : badValues)
-        {
-            boolean exceptionThrown = false;
-            try
-            {
-                instance.setTruePositivesCount(badValue);
-            }
-            catch (IllegalArgumentException e)
-            {
-                exceptionThrown = true;
-            }
-            finally
-            {
-                assertTrue(exceptionThrown);
-            }
-            assertEquals(truePositivesCount, instance.getTruePositivesCount(), 0.0);
-        }
+        PropertyChecker.checkGetSet(instance::getTruePositivesCount,
+            instance::setTruePositivesCount,
+            0.0,
+            Arrays.asList(1.0, 2.3, 0.6, 0.0, random.nextDouble()),
+            Arrays.asList(-1.0, -0.1, -2.3, -random.nextDouble()));
 
         double fp = random.nextDouble();
         double fn = random.nextDouble();
@@ -329,49 +295,13 @@ public class DefaultBinaryConfusionMatrixTest
     @Test
     public void testSetFalsePositivesCount()
     {
-        double falsePositivesCount = 0.0;
         DefaultBinaryConfusionMatrix instance =
             new DefaultBinaryConfusionMatrix();
-        assertEquals(falsePositivesCount, instance.getFalsePositivesCount(), 0.0);
-
-        falsePositivesCount = 1.0;
-        instance.setFalsePositivesCount(falsePositivesCount);
-        assertEquals(falsePositivesCount, instance.getFalsePositivesCount(), 0.0);
-
-        falsePositivesCount = 2.3;
-        instance.setFalsePositivesCount(falsePositivesCount);
-        assertEquals(falsePositivesCount, instance.getFalsePositivesCount(), 0.0);
-
-        falsePositivesCount = 0.6;
-        instance.setFalsePositivesCount(falsePositivesCount);
-        assertEquals(falsePositivesCount, instance.getFalsePositivesCount(), 0.0);
-
-        falsePositivesCount = 0.0;
-        instance.setFalsePositivesCount(falsePositivesCount);
-        assertEquals(falsePositivesCount, instance.getFalsePositivesCount(), 0.0);
-
-        falsePositivesCount = random.nextDouble();
-        instance.setFalsePositivesCount(falsePositivesCount);
-        assertEquals(falsePositivesCount, instance.getFalsePositivesCount(), 0.0);
-
-        double[] badValues = {-1.0, -0.1, -2.3, -random.nextDouble()};
-        for (double badValue : badValues)
-        {
-            boolean exceptionThrown = false;
-            try
-            {
-                instance.setFalsePositivesCount(badValue);
-            }
-            catch (IllegalArgumentException e)
-            {
-                exceptionThrown = true;
-            }
-            finally
-            {
-                assertTrue(exceptionThrown);
-            }
-            assertEquals(falsePositivesCount, instance.getFalsePositivesCount(), 0.0);
-        }
+        PropertyChecker.checkGetSet(instance::getFalsePositivesCount,
+            instance::setFalsePositivesCount,
+            0.0,
+            Arrays.asList(1.0, 2.3, 0.6, 0.0, random.nextDouble()),
+            Arrays.asList(-1.0, -0.1, -2.3, -random.nextDouble()));
 
         double fp = random.nextDouble();
         double fn = random.nextDouble();
@@ -396,50 +326,14 @@ public class DefaultBinaryConfusionMatrixTest
     @Test
     public void testSetTrueNegativesCount()
     {
-        double trueNegativesCount = 0.0;
         DefaultBinaryConfusionMatrix instance =
             new DefaultBinaryConfusionMatrix();
-        assertEquals(trueNegativesCount, instance.getTrueNegativesCount(), 0.0);
+        PropertyChecker.checkGetSet(instance::getTrueNegativesCount,
+            instance::setTrueNegativesCount,
+            0.0,
+            Arrays.asList(1.0, 2.3, 0.6, 0.0, random.nextDouble()),
+            Arrays.asList(-1.0, -0.1, -2.3, -random.nextDouble()));
 
-        trueNegativesCount = 1.0;
-        instance.setTrueNegativesCount(trueNegativesCount);
-        assertEquals(trueNegativesCount, instance.getTrueNegativesCount(), 0.0);
-
-        trueNegativesCount = 2.3;
-        instance.setTrueNegativesCount(trueNegativesCount);
-        assertEquals(trueNegativesCount, instance.getTrueNegativesCount(), 0.0);
-
-        trueNegativesCount = 0.6;
-        instance.setTrueNegativesCount(trueNegativesCount);
-        assertEquals(trueNegativesCount, instance.getTrueNegativesCount(), 0.0);
-
-        trueNegativesCount = 0.0;
-        instance.setTrueNegativesCount(trueNegativesCount);
-        assertEquals(trueNegativesCount, instance.getTrueNegativesCount(), 0.0);
-
-        trueNegativesCount = random.nextDouble();
-        instance.setTrueNegativesCount(trueNegativesCount);
-        assertEquals(trueNegativesCount, instance.getTrueNegativesCount(), 0.0);
-
-        double[] badValues = {-1.0, -0.1, -2.3, -random.nextDouble()};
-        for (double badValue : badValues)
-        {
-            boolean exceptionThrown = false;
-            try
-            {
-                instance.setTrueNegativesCount(badValue);
-            }
-            catch (IllegalArgumentException e)
-            {
-                exceptionThrown = true;
-            }
-            finally
-            {
-                assertTrue(exceptionThrown);
-            }
-            assertEquals(trueNegativesCount, instance.getTrueNegativesCount(), 0.0);
-        }
-        
         double fp = random.nextDouble();
         double fn = random.nextDouble();
         double tp = random.nextDouble();
@@ -463,49 +357,13 @@ public class DefaultBinaryConfusionMatrixTest
     @Test
     public void testSetFalseNegativesCount()
     {
-        double falseNegativesCount = 0.0;
         DefaultBinaryConfusionMatrix instance =
             new DefaultBinaryConfusionMatrix();
-        assertEquals(falseNegativesCount, instance.getFalseNegativesCount(), 0.0);
-
-        falseNegativesCount = 1.0;
-        instance.setFalseNegativesCount(falseNegativesCount);
-        assertEquals(falseNegativesCount, instance.getFalseNegativesCount(), 0.0);
-
-        falseNegativesCount = 2.3;
-        instance.setFalseNegativesCount(falseNegativesCount);
-        assertEquals(falseNegativesCount, instance.getFalseNegativesCount(), 0.0);
-
-        falseNegativesCount = 0.6;
-        instance.setFalseNegativesCount(falseNegativesCount);
-        assertEquals(falseNegativesCount, instance.getFalseNegativesCount(), 0.0);
-
-        falseNegativesCount = 0.0;
-        instance.setFalseNegativesCount(falseNegativesCount);
-        assertEquals(falseNegativesCount, instance.getFalseNegativesCount(), 0.0);
-
-        falseNegativesCount = random.nextDouble();
-        instance.setFalseNegativesCount(falseNegativesCount);
-        assertEquals(falseNegativesCount, instance.getFalseNegativesCount(), 0.0);
-
-        double[] badValues = {-1.0, -0.1, -2.3, -random.nextDouble()};
-        for (double badValue : badValues)
-        {
-            boolean exceptionThrown = false;
-            try
-            {
-                instance.setFalseNegativesCount(badValue);
-            }
-            catch (IllegalArgumentException e)
-            {
-                exceptionThrown = true;
-            }
-            finally
-            {
-                assertTrue(exceptionThrown);
-            }
-            assertEquals(falseNegativesCount, instance.getFalseNegativesCount(), 0.0);
-        }
+        PropertyChecker.checkGetSet(instance::getFalseNegativesCount,
+            instance::setFalseNegativesCount,
+            0.0,
+            Arrays.asList(1.0, 2.3, 0.6, 0.0, random.nextDouble()),
+            Arrays.asList(-1.0, -0.1, -2.3, -random.nextDouble()));
 
         double fp = random.nextDouble();
         double fn = random.nextDouble();

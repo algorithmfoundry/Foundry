@@ -218,18 +218,11 @@ public class BatchMultiPerceptronTest
     public void testSetVectorFactory()
     {
         BatchMultiPerceptron<String> instance = new BatchMultiPerceptron<String>();
-        assertSame(VectorFactory.getDefault(), instance.getVectorFactory());
-
         VectorFactory<?> vectorFactory = new SparseVectorFactoryMTJ();
-        instance.setVectorFactory(vectorFactory);
-        assertSame(vectorFactory, instance.getVectorFactory());
-
-        vectorFactory = null;
-        instance.setVectorFactory(vectorFactory);
-        assertNull(instance.getVectorFactory());
-
-        vectorFactory = VectorFactory.getDenseDefault();
-        assertNull(instance.getVectorFactory());
+        PropertyChecker.checkGetSetSame(instance::getVectorFactory,
+            instance::setVectorFactory,
+            VectorFactory.getDefault(),
+            Arrays.asList(vectorFactory, null));
     }
 
     /**

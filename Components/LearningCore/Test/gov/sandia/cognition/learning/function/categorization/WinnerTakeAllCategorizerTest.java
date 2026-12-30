@@ -21,6 +21,7 @@ import gov.sandia.cognition.learning.data.DefaultWeightedInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.function.vector.MultivariateDiscriminant;
 import gov.sandia.cognition.learning.function.vector.VectorizableVectorConverter;
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Vectorizable;
@@ -189,23 +190,13 @@ public class WinnerTakeAllCategorizerTest
      */
     public void testSetEvaluator()
     {
-        Evaluator<Vectorizable, Vector> evaluator = null;
         WinnerTakeAllCategorizer<Vector, String> instance = new WinnerTakeAllCategorizer<Vector, String>();
-        assertSame(evaluator, instance.getEvaluator());
-
-        evaluator = new VectorizableVectorConverter();
-        instance.setEvaluator(evaluator);
-        assertSame(evaluator, instance.getEvaluator());
-
-
-        evaluator = new VectorizableVectorConverter();
-        instance.setEvaluator(evaluator);
-        assertSame(evaluator, instance.getEvaluator());
-
-        evaluator = null;
-        instance.setEvaluator(evaluator);
-        assertSame(evaluator, instance.getEvaluator());
-
+        PropertyChecker.checkGetSetSame(instance::getEvaluator,
+            instance::setEvaluator,
+            null,
+            Arrays.asList(
+                new VectorizableVectorConverter(),
+                new VectorizableVectorConverter(), null));
     }
 
     /**

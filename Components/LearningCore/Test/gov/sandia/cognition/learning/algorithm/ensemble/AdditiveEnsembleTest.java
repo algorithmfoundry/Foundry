@@ -11,7 +11,9 @@ package gov.sandia.cognition.learning.algorithm.ensemble;
 import java.util.List;
 import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.learning.function.scalar.LinearFunction;
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import java.util.ArrayList;
+import java.util.Arrays;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
@@ -138,18 +140,11 @@ public class AdditiveEnsembleTest
     @Test
     public void testSetBias()
     {
-        double bias = 0.0;
         AdditiveEnsemble<Double, Evaluator<Double, Double>> instance =
             new AdditiveEnsemble<Double, Evaluator<Double, Double>>();
-        assertEquals(bias, instance.getBias(), 0.0);
-
-        bias = 1.3;
-        instance.setBias(bias);
-        assertEquals(bias, instance.getBias(), 0.0);
-
-        bias = -3.1;
-        instance.setBias(bias);
-        assertEquals(bias, instance.getBias(), 0.0);
+        PropertyChecker.checkGetSet(instance::getBias, instance::setBias,
+            0.0,
+            Arrays.asList(1.3, -3.1));
     }
 
 }
