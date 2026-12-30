@@ -665,31 +665,6 @@ public class SparseVector
         return result;
     }
 
-    @Override
-    public int hashCode()
-    {
-        // AbstractVector.hashCode looks up every element, which is a binary
-        // search for each. It skips the zeros, so walking only the stored
-        // elements, in index order, gives the same hash code.
-        final no.uib.cipr.matrix.sparse.SparseVector internal =
-            this.getInternalVector();
-        final int[] indices = internal.getRawIndex();
-        final double[] values = internal.getRawData();
-        final int used = internal.getUsed();
-        int result = 7 + internal.size();
-        for (int p = 0; p < used; p++)
-        {
-            final double value = values[p];
-            if (value != 0.0)
-            {
-                // The same formula as AbstractVector.hashCode.
-                result = (47 * result + indices[p]) ^ Double.hashCode(value);
-            }
-            // else - A stored zero, which AbstractVector.hashCode skips.
-        }
-        return result;
-    }
-
     /**
      * Prints the SparseVector in "Index: Value" format.
      *
@@ -1005,18 +980,35 @@ public class SparseVector
         final int minIndex,
         final int maxIndex)
     {
-        int M = maxIndex - minIndex + 1;
-        SparseVector subvector = new SparseVector( M );
-        for( int i = 0; i < M; i++ )
+        final int size = maxIndex - minIndex + 1;
+        if (minIndex < 0 || maxIndex >= this.getDimensionality())
         {
-            double value = this.getElement(i + minIndex);
-            if( value != 0.0 )
-            {
-                subvector.setElement( i, value );
-            }
+            throw new IndexOutOfBoundsException("Indices " + minIndex + " to "
+                + maxIndex + " are not all in a vector of dimensionality "
+                + this.getDimensionality());
         }
-        
-        return subvector;
+
+        // Find the first stored element in the range, and the end of the ones
+        // after it that are too.
+        final no.uib.cipr.matrix.sparse.SparseVector internal =
+            this.getInternalVector();
+        final int[] indices = internal.getRawIndex();
+        final int used = internal.getUsed();
+        final int position = Arrays.binarySearch(indices, 0, used, minIndex);
+        final int from = position >= 0 ? position : -position - 1;
+        int to = from;
+        while (to < used && indices[to] <= maxIndex)
+        {
+            to++;
+        }
+
+        final int[] subIndices = Arrays.copyOfRange(indices, from, to);
+        for (int p = 0; p < subIndices.length; p++)
+        {
+            subIndices[p] -= minIndex;
+        }
+        return new SparseVector(wrapAndCompact(size, subIndices,
+            Arrays.copyOfRange(internal.getRawData(), from, to)));
     }
 
 }

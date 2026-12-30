@@ -15,6 +15,7 @@
 package gov.sandia.cognition.math.matrix;
 
 import gov.sandia.cognition.math.MathUtil;
+import gov.sandia.cognition.math.MutableInteger;
 import gov.sandia.cognition.math.UnivariateScalarFunction;
 import java.text.NumberFormat;
 import java.util.AbstractList;
@@ -87,24 +88,21 @@ public abstract class AbstractVector
     @Override
     public int hashCode()
     {
-        final int dimensionality = this.getDimensionality();
-        int result = 7 + dimensionality;
-        
-        for (int i = 0; i < dimensionality; i++)
+        // Use only the nonzero elements, in index order, so that vectors with
+        // the same values have the same hash code whether or not they store
+        // the zeros.
+        final MutableInteger result =
+            new MutableInteger(7 + this.getDimensionality());
+        this.forEachNonZero((
+            final int index,
+            final double value) ->
         {
-            final double value = this.getElement(i);
-            
-            // We add a check for zero so that sparse vectors can create the
-            // same hash-code without needing to handle the zeros.
-            if (value != 0.0)
-            {
-                // This is based on how NetBeans auto-generates hash codes
-                // plus the documentation for Map.Entry.
-                result = (47 * result + i) ^ Double.hashCode(value);
-            }
-        }
-        
-        return result;
+            // This is based on how NetBeans auto-generates hash codes
+            // plus the documentation for Map.Entry.
+            result.value =
+                (47 * result.value + index) ^ Double.hashCode(value);
+        });
+        return result.value;
     }
     
     @Override

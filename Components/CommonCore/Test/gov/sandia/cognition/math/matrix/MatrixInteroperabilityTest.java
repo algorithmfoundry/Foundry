@@ -676,6 +676,37 @@ public class MatrixInteroperabilityTest
     }
 
     /**
+     * Tests that every general type of matrix can copy every other type,
+     * including diagonal ones.
+     */
+    @Test
+    public void testCopyMatrix()
+    {
+        // The null entries are ones that a sparse matrix doesn't store.
+        final List<Matrix> matrices = createMatrices(new Double[][]
+        {
+            {null, 2.0, null}, {null, null, null},
+            {0.0, Double.NaN, -1.5}, {4.0, null, null}
+        });
+        matrices.addAll(createMatrices(new Double[2][3]));
+        matrices.addAll(createDiagonals(4.0, 0.0, Double.NaN));
+        for (final Matrix matrix : matrices)
+        {
+            for (final MatrixFactory<?> factory : getFactories())
+            {
+                final Matrix copy = factory.copyMatrix(matrix);
+                final String message = matrix.getClass() + " to "
+                    + copy.getClass();
+                TestCase.assertEquals(message, factory.createMatrix(1, 1)
+                    .getClass(), copy.getClass());
+                TestCase.assertEquals(message,
+                    Arrays.deepToString(matrix.toArray()),
+                    Arrays.deepToString(copy.toArray()));
+            }
+        }
+    }
+
+    /**
      * Tests the forEach methods for every type of matrix, with stored zeros,
      * NaN, and empty rows and columns.
      */

@@ -55,8 +55,18 @@ public class CustomSparseMatrixFactory
         }
 
         // I have to handle other matrix types
-        SparseMatrix result = new SparseMatrix(m.getNumRows(), m.getNumColumns());
-        result.convertFromVector(m.convertToVector());
+        final SparseMatrix result =
+            new SparseMatrix(m.getNumRows(), m.getNumColumns());
+        if (m.isSparse())
+        {
+            m.forEachNonZero(result::setElement);
+            result.compress();
+        }
+        else
+        {
+            // This is faster than setting many elements one at a time.
+            result.convertFromVector(m.convertToVector());
+        }
         return result;
     }
 
