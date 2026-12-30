@@ -96,11 +96,6 @@ public abstract class FunctionMinimizerConjugateGradient
     public static final double DEFAULT_TOLERANCE = 1e-5;
 
     /**
-     * Test for convergence on change in x, {@value}
-     */
-    private static final double TOLERANCE_DELTA_Y = 1e-10;
-    
-    /**
      * Default line minimization algorithm, LineMinimizerDerivativeBased
      */
     public static final LineMinimizer<?> DEFAULT_LINE_MINIMIZER =

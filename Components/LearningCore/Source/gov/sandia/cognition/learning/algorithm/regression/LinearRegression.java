@@ -321,7 +321,7 @@ public class LinearRegression
         {
             super( 0.0 );
             Collection<Double> weights =
-                Collections.nCopies( targets.size(), new Double( 1.0 ) );
+                Collections.nCopies( targets.size(), 1.0 );
             this.computeStatistics( targets, estimates, weights, numParameters );
 
         }

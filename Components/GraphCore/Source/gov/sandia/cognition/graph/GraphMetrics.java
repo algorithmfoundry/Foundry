@@ -549,17 +549,8 @@ public class GraphMetrics<NodeNameType>
         {
             degreeList.add(new DefaultKeyValuePair<>(i, degree(i)));
         }
-        Collections.sort(degreeList, new Comparator<Pair<Integer, Integer>>()
-        {
-
-            @Override
-            public int compare(Pair<Integer, Integer> o1,
-                Pair<Integer, Integer> o2)
-            {
-                return Integer.compare(o1.getSecond(), o2.getSecond());
-            }
-
-        });
+        Collections.sort(degreeList,
+            Comparator.comparingInt(Pair::getSecond));
         List<Integer> nodeOrder = new ArrayList<>(n);
         for (int i = 0; i < n; ++i)
         {
@@ -1179,16 +1170,7 @@ public class GraphMetrics<NodeNameType>
     public int[] computeAllDistancesForNode(int nodeId)
     {
         PriorityQueue<Pair<Integer, Integer>> queue = new PriorityQueue<>(
-            new Comparator<Pair<Integer, Integer>>()
-        {
-            @Override
-            public int compare(Pair<Integer, Integer> o1,
-                Pair<Integer, Integer> o2)
-            {
-                return Integer.compare(o1.getSecond(), o2.getSecond());
-            }
-
-        });
+            Comparator.comparingInt(Pair::getSecond));
         int n = numNodes();
         int[] allDistances = new int[n];
         boolean[] allDone = new boolean[n];

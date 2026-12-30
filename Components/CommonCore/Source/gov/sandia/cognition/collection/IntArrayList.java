@@ -181,7 +181,7 @@ public final class IntArrayList
         hash = 89 * hash + size();
         for (int i = 0; i < size(); ++i)
         {
-            hash = 89 * hash + new Double(get(i)).hashCode();
+            hash = 89 * hash + Double.hashCode(get(i));
         }
         return hash;
     }
