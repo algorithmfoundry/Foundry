@@ -20,6 +20,7 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorTestHarness;
 import gov.sandia.cognition.math.matrix.custom.CustomDenseVectorFactory;
 import gov.sandia.cognition.math.matrix.custom.CustomSparseVectorFactory;
+import java.util.Arrays;
 import java.util.Random;
 import static org.junit.Assert.assertThrows;
 
@@ -229,10 +230,8 @@ public class SparseVectorTest extends VectorTestHarness
     }
 
     /**
-     * Tests that the hash code, which visits only the stored elements, is the
-     * same as that of the equal dense vectors and custom vectors, which look
-     * up every element. Stored zeros, including negative zero, do not change
-     * it.
+     * Tests that equal vectors of every type have the same hash code. Stored
+     * zeros, including negative zero, do not change it.
      */
     public void testHashCodeMatchesOtherVectors()
     {
@@ -264,6 +263,22 @@ public class SparseVectorTest extends VectorTestHarness
                 CustomSparseVectorFactory.INSTANCE.copyArray(array).hashCode());
             storingZeros.compact();
             assertEquals(expected, storingZeros.hashCode());
+
+            // A compressed custom vector keeps an element that is set to zero.
+            final gov.sandia.cognition.math.matrix.custom.SparseVector custom =
+                CustomSparseVectorFactory.INSTANCE.createVector(
+                    array.length);
+            for (int i = 0; i < array.length; i++)
+            {
+                custom.set(i, 1.0);
+            }
+            custom.compress();
+            for (int i = 0; i < array.length; i++)
+            {
+                custom.set(i, array[i]);
+            }
+            assertEquals(array.length, custom.getEntryCount());
+            assertEquals(expected, custom.hashCode());
         }
 
         // Vectors that differ only in dimensionality or in where an element
@@ -275,6 +290,39 @@ public class SparseVectorTest extends VectorTestHarness
         final SparseVector second = new SparseVector(4);
         second.setElement(2, 2.0);
         assertFalse(first.hashCode() == second.hashCode());
+    }
+
+    /**
+     * Tests every range of subVector, including empty ones, on a vector that
+     * stores zeros. The result does not store them.
+     */
+    public void testSubVectorRanges()
+    {
+        final double[] array =
+            {0.0, 3.0, 0.0, 0.0, Double.NaN, -2.0, 0.0, 5.0, 0.0};
+        final SparseVector vector = new SparseVector(array.length, 20);
+        for (int i = 1; i < 8; i += 2)
+        {
+            // This stores a zero at 3.
+            vector.getInternalVector().set(i, array[i]);
+        }
+        vector.getInternalVector().set(4, array[4]);
+        for (int min = 0; min < array.length; min++)
+        {
+            for (int max = min - 1; max < array.length; max++)
+            {
+                final double[] expected =
+                    Arrays.copyOfRange(array, min, max + 1);
+                final SparseVector actual = vector.subVector(min, max);
+                assertTrue(Arrays.equals(expected, actual.toArray()));
+                assertEquals(ArrayUtil.countNonZeros(expected),
+                    actual.getEntryCount());
+            }
+        }
+
+        // Changing the result does not change the original.
+        vector.subVector(1, 5).setElement(0, 7.0);
+        assertEquals(3.0, vector.getElement(1));
     }
 
     /**
