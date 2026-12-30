@@ -932,7 +932,12 @@ public class MultivariateGaussian
         @Override
         public MultivariateGaussian.SufficientStatistic clone()
         {
-            return (MultivariateGaussian.SufficientStatistic) super.clone();
+            final MultivariateGaussian.SufficientStatistic clone =
+                (MultivariateGaussian.SufficientStatistic) super.clone();
+            clone.mean = ObjectUtil.cloneSafe(this.mean);
+            clone.sumSquaredDifferences =
+                ObjectUtil.cloneSafe(this.sumSquaredDifferences);
+            return clone;
         }
 
         /**
@@ -982,14 +987,14 @@ public class MultivariateGaussian
         public MultivariateGaussian.PDF create()
         {
             return new MultivariateGaussian.PDF(
-                this.getMean(), this.getCovariance());
+                ObjectUtil.cloneSafe(this.getMean()), this.getCovariance());
         }
 
         @Override
         public void create(
             MultivariateGaussian distribution)
         {
-            distribution.setMean(this.getMean());
+            distribution.setMean(ObjectUtil.cloneSafe(this.getMean()));
             distribution.setCovariance(this.getCovariance());
         }
 
@@ -1191,7 +1196,12 @@ public class MultivariateGaussian
         @Override
         public SufficientStatisticCovarianceInverse clone()
         {
-            return (SufficientStatisticCovarianceInverse) super.clone();
+            final SufficientStatisticCovarianceInverse clone =
+                (SufficientStatisticCovarianceInverse) super.clone();
+            clone.mean = ObjectUtil.cloneSafe(this.mean);
+            clone.sumSquaredDifferencesInverse =
+                ObjectUtil.cloneSafe(this.sumSquaredDifferencesInverse);
+            return clone;
         }
 
         /**
@@ -1247,7 +1257,7 @@ public class MultivariateGaussian
         @Override
         public MultivariateGaussian.PDF create()
         {
-            final Vector m = this.getMean();
+            final Vector m = this.getMean().clone();
             MultivariateGaussian.PDF retval = new MultivariateGaussian.PDF(
                 m.getDimensionality());
             retval.setMean(m);
@@ -1259,7 +1269,7 @@ public class MultivariateGaussian
         public void create(
             MultivariateGaussian distribution)
         {
-            distribution.setMean(this.getMean());
+            distribution.setMean(ObjectUtil.cloneSafe(this.getMean()));
             distribution.setCovarianceInverse(this.getCovarianceInverse());
         }
 

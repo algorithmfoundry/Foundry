@@ -25,6 +25,7 @@ import gov.sandia.cognition.math.matrix.mtj.Vector3;
 import gov.sandia.cognition.math.matrix.mtj.decomposition.CholeskyDecompositionMTJ;
 import gov.sandia.cognition.statistics.MultivariateClosedFormComputableDistributionTestHarness;
 import gov.sandia.cognition.testutil.AssertUtil;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.util.DefaultWeightedValue;
 import java.util.ArrayList;
 import static org.junit.Assert.assertThrows;
@@ -525,6 +526,53 @@ public class MultivariateGaussianTest
         assertEquals( ss.getMean(), clone.getMean() );
         assertEquals( ss.getCovariance(), clone.getCovariance() );
 
+    }
+
+    /**
+     * Tests that updating a clone of the sufficient statistics changes neither
+     * the original nor a distribution created from it before.
+     */
+    public void testSufficientStatisticClone()
+    {
+        final Vector first = VectorFactory.getDefault().copyValues(0.0, 1.0);
+        final Vector second = VectorFactory.getDefault().copyValues(2.0, 1.0);
+        final Vector mean = VectorFactory.getDefault().copyValues(1.0, 1.0);
+        final Vector other =
+            VectorFactory.getDefault().copyValues(100.0, 100.0);
+
+        final MultivariateGaussian.SufficientStatistic instance =
+            new MultivariateGaussian.SufficientStatistic();
+        CloneChecker.check(instance);
+        instance.update(first);
+        instance.update(second);
+        CloneChecker.check(instance);
+        final Matrix covariance = instance.getCovariance();
+        instance.clone().update(other);
+        assertEquals(mean, instance.getMean());
+        assertEquals(covariance, instance.getCovariance());
+        final MultivariateGaussian created = instance.create();
+        final MultivariateGaussian filled = new MultivariateGaussian(2);
+        instance.create(filled);
+        instance.update(other);
+        assertEquals(mean, created.getMean());
+        assertEquals(mean, filled.getMean());
+
+        final MultivariateGaussian.SufficientStatisticCovarianceInverse inverse
+            = new MultivariateGaussian.SufficientStatisticCovarianceInverse();
+        CloneChecker.check(inverse);
+        inverse.update(first);
+        inverse.update(second);
+        CloneChecker.check(inverse);
+        final Matrix covarianceInverse = inverse.getCovarianceInverse();
+        inverse.clone().update(other);
+        assertEquals(mean, inverse.getMean());
+        assertEquals(covarianceInverse, inverse.getCovarianceInverse());
+        final MultivariateGaussian createdInverse = inverse.create();
+        final MultivariateGaussian filledInverse = new MultivariateGaussian(2);
+        inverse.create(filledInverse);
+        inverse.update(other);
+        assertEquals(mean, createdInverse.getMean());
+        assertEquals(mean, filledInverse.getMean());
     }
 
     /**

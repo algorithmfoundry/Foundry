@@ -203,6 +203,7 @@ Changes since last release:
     * Fixed the iterative matrix solvers changing their initial guess and giving NaN when learning again or starting at the solution.
     * Fixed DBSCANClusterer losing noise, repeated and some border points, and failing when learning again.
     * Fixed the MiniBatchKMeansClusterer builder not giving its Random and cluster creator to the default initializer.
+    * Fixed clones of, and distributions created from, multivariate Gaussian and Bayesian regression sufficient statistics changing with later updates.
   * Text:
     * Preserved small counts in logarithmic term weights.
     * Fixed ParallelLatentDirichletAllocationVectorGibbsSampler failing on counts that are not integers.

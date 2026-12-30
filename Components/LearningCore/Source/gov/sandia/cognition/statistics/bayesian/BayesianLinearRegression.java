@@ -410,6 +410,17 @@ public class BayesianLinearRegression
             }
 
             @Override
+            public SufficientStatistic clone()
+            {
+                final SufficientStatistic clone =
+                    (SufficientStatistic) super.clone();
+                clone.z = ObjectUtil.cloneSafe(this.z);
+                clone.covarianceInverse =
+                    ObjectUtil.cloneSafe(this.covarianceInverse);
+                return clone;
+            }
+
+            @Override
             public void update(
                 InputOutputPair<? extends Vectorizable, Double> value)
             {
@@ -462,7 +473,8 @@ public class BayesianLinearRegression
                 MultivariateGaussian distribution)
             {
                 distribution.setMean(this.getMean());
-                distribution.setCovarianceInverse(this.getCovarianceInverse());
+                distribution.setCovarianceInverse(
+                    this.getCovarianceInverse().clone());
             }
 
             /**
