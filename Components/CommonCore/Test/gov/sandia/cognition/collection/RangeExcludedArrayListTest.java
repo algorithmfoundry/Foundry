@@ -18,6 +18,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes: RangeExcludedArrayList
@@ -59,47 +60,14 @@ public class RangeExcludedArrayListTest
             }
         }
 
-        boolean exceptionThrown = false;
-        try
-        {
-            instance = new RangeExcludedArrayList<String>(list, -1, 1);
-        }
-        catch (IndexOutOfBoundsException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IndexOutOfBoundsException.class,
+            () -> new RangeExcludedArrayList<String>(list, -1, 1));
 
-        exceptionThrown = false;
-        try
-        {
-            instance = new RangeExcludedArrayList<String>(list, 1, count);
-        }
-        catch (IndexOutOfBoundsException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IndexOutOfBoundsException.class,
+            () -> new RangeExcludedArrayList<String>(list, 1, count));
 
-        exceptionThrown = false;
-        try
-        {
-            instance = new RangeExcludedArrayList<String>(list, 2, 1);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> new RangeExcludedArrayList<String>(list, 2, 1));
     }
 
     /**

@@ -93,18 +93,9 @@ public class CSVDefaultCognitiveModelLiteHandlerTest extends TestCase
         parseCSVToModuleFactoryFromFileTest(baseDir + "testModel.csv");
         parseCSVToModuleFactoryFromFileTest(baseDir + "testModelExcel.csv");
 
-        boolean exceptionThrown = false;
-        try
-        {
-            CSVDefaultCognitiveModelLiteHandler.parseCSVToModuleFactory(
-                    "bad file name", true);
-        } catch (final IOException e)
-        {
-            exceptionThrown = true;
-        } finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IOException.class,
+            () -> CSVDefaultCognitiveModelLiteHandler.parseCSVToModuleFactory(
+                    "bad file name", true));
     }
 
     /**

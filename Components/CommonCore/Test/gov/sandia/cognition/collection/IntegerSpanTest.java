@@ -48,15 +48,7 @@ public class IntegerSpanTest
         i = new IntegerSpan( 0, 1 );
         i = new IntegerSpan( 1, 1 );
 
-        try
-        {
-            i = new IntegerSpan( 1, 0 );
-            fail( "minValue must be <= maxValue" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows(Exception.class, () -> new IntegerSpan( 1, 0 ));
     }
 
     /**

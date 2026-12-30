@@ -97,47 +97,17 @@ public class MatrixBasedTermSimilarityNetworkTest
         assertSame(termIndex, instance.getTermIndex());
         assertSame(similarities, instance.getSimilarities());
 
-        boolean exceptionThrown = false;
-        try
-        {
-            instance = new MatrixBasedTermSimilarityNetwork(termIndex, MatrixFactory.getDefault().createMatrix(0, 2));
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> new MatrixBasedTermSimilarityNetwork(
+                termIndex, MatrixFactory.getDefault().createMatrix(0, 2)));
 
-        exceptionThrown = false;
-        try
-        {
-            instance = new MatrixBasedTermSimilarityNetwork(termIndex, MatrixFactory.getDefault().createMatrix(2, 0));
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> new MatrixBasedTermSimilarityNetwork(
+                termIndex, MatrixFactory.getDefault().createMatrix(2, 0)));
 
-        exceptionThrown = false;
-        try
-        {
-            instance = new MatrixBasedTermSimilarityNetwork(termIndex, MatrixFactory.getDefault().createMatrix(2, 2));
-        }
-        catch (DimensionalityMismatchException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(DimensionalityMismatchException.class,
+            () -> new MatrixBasedTermSimilarityNetwork(
+                termIndex, MatrixFactory.getDefault().createMatrix(2, 2)));
     }
 
     /**

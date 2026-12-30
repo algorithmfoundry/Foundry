@@ -17,6 +17,7 @@ import gov.sandia.cognition.math.matrix.MatrixTestHarness;
 import gov.sandia.cognition.math.matrix.Matrix;
 import junit.framework.Test;
 import junit.framework.TestSuite;
+import static org.junit.Assert.assertThrows;
 
 /**
  * JUnit tests for class DenseMatrix
@@ -52,14 +53,8 @@ public class DenseMatrixTest extends MatrixTestHarness
         // A test that is unique to dense matrices
         System.out.println( 
             "creating a matrix with numRows * numColumns > Integer.MAX_VALUE");
-        try
-        {
-            Matrix m1 = this.createMatrix(Integer.MAX_VALUE, 2);
-            fail("Should have thrown an ArithmeticExcpetion due to overflow");
-        }
-        catch (Exception e)
-        {
-        }        
+        assertThrows(Exception.class,
+            () -> this.createMatrix(Integer.MAX_VALUE, 2));
     }
 
     public void testIsSparse()

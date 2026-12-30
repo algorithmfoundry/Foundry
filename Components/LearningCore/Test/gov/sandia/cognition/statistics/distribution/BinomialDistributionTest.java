@@ -215,27 +215,14 @@ public class BinomialDistributionTest
         
         assertThrows( Exception.class, () -> cdf.convertFromVector( null ) );
         
-        try
-        {
-            Vector z1 = VectorFactory.getDefault().createUniformRandom( N-1, r, r, RANDOM );
-            cdf.convertFromVector( z1 );
-            fail( "Cannot convert from a N-1 dimension Vector!" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        final Vector tooShort =
+            VectorFactory.getDefault().createUniformRandom( N-1, r, r, RANDOM );
+        assertThrows(Exception.class, () -> cdf.convertFromVector( tooShort ));
         
-        try
-        {
-            Vector z1 = VectorFactory.getDefault().createUniformRandom( N+1, r, r, RANDOM );
-            cdf.convertFromVector( z1 );
-            fail( "Cannot convert from a N+1 dimension Vector!" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        final Vector tooLong =
+            VectorFactory.getDefault().createUniformRandom( N+1, r, r, RANDOM );
+        assertThrows(Exception.class,
+            () -> cdf.convertFromVector( tooLong ));
         
     }
 

@@ -17,6 +17,7 @@ package gov.sandia.cognition.learning.algorithm.genetic;
 import gov.sandia.cognition.learning.function.cost.EuclideanDistanceCostFunction;
 import gov.sandia.cognition.math.matrix.Vectorizable;
 import java.util.concurrent.ThreadPoolExecutor;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes
@@ -105,20 +106,9 @@ public class ParallelizedGeneticAlgorithmTest
                 throw failure;
             }
         } );
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.evaluatePopulation( this.initialPopulation );
-        }
-        catch (RuntimeException e)
-        {
-            exceptionThrown = true;
-            assertSame( failure, e.getCause().getCause() );
-        }
-        finally
-        {
-            assertTrue( exceptionThrown );
-        }
+        final RuntimeException e = assertThrows(RuntimeException.class,
+            () -> instance.evaluatePopulation( this.initialPopulation ));
+        assertSame( failure, e.getCause().getCause() );
     }
 
 }

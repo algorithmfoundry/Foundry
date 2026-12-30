@@ -293,15 +293,9 @@ public class VectorStandardizerTest
         final Vector mean = new Vector2(1.0, -2.0);
         instance.setMean(mean);
         assertSame(mean, instance.getMean());
-        try
-        {
-            instance.setMean(null);
-            fail("Exception should have been thrown.");
-        }
-        catch (IllegalArgumentException e)
-        {
-            assertSame(mean, instance.getMean());
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.setMean(null));
+        assertSame(mean, instance.getMean());
     }
 
     /**
@@ -326,15 +320,11 @@ public class VectorStandardizerTest
         };
         for (final Vector badValue : badValues)
         {
-            try
-            {
-                instance.setStandardDeviation(badValue);
-                fail("Exception should have been thrown for " + badValue);
-            }
-            catch (IllegalArgumentException e)
-            {
-                assertSame(standardDeviation, instance.getStandardDeviation());
-            }
+            assertThrows(
+                "Exception should have been thrown for " + badValue,
+                IllegalArgumentException.class,
+                () -> instance.setStandardDeviation(badValue));
+            assertSame(standardDeviation, instance.getStandardDeviation());
         }
     }
 

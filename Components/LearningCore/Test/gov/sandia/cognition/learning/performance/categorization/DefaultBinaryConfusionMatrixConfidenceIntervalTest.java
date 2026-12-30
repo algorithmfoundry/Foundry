@@ -206,15 +206,7 @@ public class DefaultBinaryConfusionMatrixConfidenceIntervalTest
         assertThrows( Exception.class,
             () -> instance.setConfidence( c2 - 1.0 ) );
         
-        try
-        {
-            instance.setConfidence( c2 + 1.0 );
-            fail( "0.0 <= confidence <= 1.0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }        
+        assertThrows(Exception.class, () -> instance.setConfidence( c2 + 1.0 ));
         
     }
 

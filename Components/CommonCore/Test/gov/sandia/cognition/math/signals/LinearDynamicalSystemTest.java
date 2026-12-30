@@ -84,15 +84,7 @@ public class LinearDynamicalSystemTest
 
         assertEquals( instance.getStateDimensionality(), instance.getOutputDimensionality() );
 
-        try
-        {
-            instance = new LinearDynamicalSystem(B, B );
-            fail( "Bad dimensionality" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows(Exception.class, () -> new LinearDynamicalSystem(B, B ));
 
     }
 

@@ -166,15 +166,7 @@ public class TournamentSelectorTest extends TestCase
         assertThrows( Exception.class, () -> selector.setPercent( pct0 ) );
         
         double pctn = -1.0 * this.random.nextDouble();
-        try
-        {
-            selector.setPercent( pctn );
-            fail( "Should have thrown exception" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good! Properly threw exception" );
-        }        
+        assertThrows(Exception.class, () -> selector.setPercent( pctn ));
         
     }
 

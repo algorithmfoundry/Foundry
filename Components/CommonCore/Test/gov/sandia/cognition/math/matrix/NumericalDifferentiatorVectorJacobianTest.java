@@ -17,6 +17,7 @@ package gov.sandia.cognition.math.matrix;
 import gov.sandia.cognition.evaluator.AbstractStatefulEvaluator;
 import gov.sandia.cognition.math.DifferentiableEvaluator;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import gov.sandia.cognition.testutil.AssertUtil;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 
 /**
@@ -136,8 +137,9 @@ public class NumericalDifferentiatorVectorJacobianTest
 
         final NumericalDifferentiator.VectorJacobian instance =
             new NumericalDifferentiator.VectorJacobian(function, 1e-5);
-        assertTrue(factory.copyValues(1.0, 1.0).equals(
-            instance.differentiate(factory.copyValues(2.0, 3.0)), TOLERANCE));
+        AssertUtil.assertEquals(
+            factory.copyValues(1.0, 1.0),
+            instance.differentiate(factory.copyValues(2.0, 3.0)), TOLERANCE);
         assertSame(state, function.getState());
         assertEquals(factory.copyValues(5.0), state);
     }

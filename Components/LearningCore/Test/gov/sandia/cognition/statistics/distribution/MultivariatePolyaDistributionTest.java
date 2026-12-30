@@ -223,35 +223,13 @@ public class MultivariatePolyaDistributionTest
         assertEquals( count, domain.size() );
 
         Iterator<Vector> iterator = domain.iterator();
-        try
-        {
-            iterator.remove();
-            fail( "Cannot remove" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows(Exception.class, () -> iterator.remove());
 
-        try
-        {
-            iterator = new MultinomialDistribution.Domain( 0, 10 ).iterator();
-            fail( "numClasses must be > 0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows(Exception.class,
+            () -> new MultinomialDistribution.Domain( 0, 10 ).iterator());
 
-        try
-        {
-            iterator = new MultinomialDistribution.Domain( 3, -1 ).iterator();
-            fail( "numTrials must be >= 0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows(Exception.class,
+            () -> new MultinomialDistribution.Domain( 3, -1 ).iterator());
     }
 
     @Override

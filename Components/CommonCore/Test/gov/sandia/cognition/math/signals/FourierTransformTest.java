@@ -15,6 +15,7 @@
 package gov.sandia.cognition.math.signals;
 
 import gov.sandia.cognition.math.ComplexNumber;
+import gov.sandia.cognition.testutil.AssertUtil;
 import gov.sandia.cognition.util.ObjectUtil;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -74,9 +75,11 @@ public class FourierTransformTest
         System.out.println( "DFT: " + ObjectUtil.toString(y) );
 
         // I calculated these by hand, using the definition of the DFT
-        assertTrue( y[0].equals( new ComplexNumber( 2.0, 0.0 ), EPS ) );
-        assertTrue( y[1].equals( new ComplexNumber( 0.5, -2.598076 ), EPS ) );
-        assertTrue( y[2].equals( new ComplexNumber( 0.5,  2.598076 ), EPS ) );
+        AssertUtil.assertEquals( y[0], new ComplexNumber( 2.0, 0.0 ), EPS );
+        AssertUtil.assertEquals(
+            y[1], new ComplexNumber( 0.5, -2.598076 ), EPS );
+        AssertUtil.assertEquals(
+            y[2], new ComplexNumber( 0.5,  2.598076 ), EPS );
 
     }
 
@@ -101,7 +104,7 @@ public class FourierTransformTest
         assertEquals( ydft.length, y1.size() );
         for( int i = 0; i < ydft.length; i++ )
         {
-            assertTrue( ydft[i].equals( y1.get(i), EPS ) );
+            AssertUtil.assertEquals( ydft[i], y1.get(i), EPS );
         }
     }
 
@@ -117,16 +120,16 @@ public class FourierTransformTest
             1.0, 0.0, 0.0, 1.0 ) );
         List<ComplexNumber> y = fft.evaluate(x);
         assertEquals( x.size(), y.size() );
-        assertTrue( y.get(0).equals( new ComplexNumber( 2.0, 0.0 ), EPS ) );
-        assertTrue( y.get(1).equals( new ComplexNumber( 1.0, 1.0 ), EPS ) );
-        assertTrue( y.get(2).equals( new ComplexNumber( 0.0, 0.0 ), EPS ) );
-        assertTrue( y.get(3).equals( new ComplexNumber( 1.0,-1.0 ), EPS ) );
+        AssertUtil.assertEquals( y.get(0), new ComplexNumber( 2.0, 0.0 ), EPS );
+        AssertUtil.assertEquals( y.get(1), new ComplexNumber( 1.0, 1.0 ), EPS );
+        AssertUtil.assertEquals( y.get(2), new ComplexNumber( 0.0, 0.0 ), EPS );
+        AssertUtil.assertEquals( y.get(3), new ComplexNumber( 1.0,-1.0 ), EPS );
 
         ComplexNumber[] ydft = FourierTransform.discreteFourierTransform(x);
         assertEquals( ydft.length, y.size() );
         for( int i = 0; i < ydft.length; i++ )
         {
-            assertTrue( ydft[i].equals( y.get(i), EPS ) );
+            AssertUtil.assertEquals( ydft[i], y.get(i), EPS );
         }
 
     }
@@ -147,15 +150,24 @@ public class FourierTransformTest
         assertEquals( ydft.length, y.size() );
         for( int i = 0; i < ydft.length; i++ )
         {
-            assertTrue( ydft[i].equals( y.get(i), EPS ) );
+            AssertUtil.assertEquals( ydft[i], y.get(i), EPS );
         }
 
         assertEquals( x.size(), y.size() );
-        assertTrue( y.get(0).equals( new ComplexNumber( -1.0, 0.0 ), EPS ) );
-        assertTrue( y.get(1).equals( new ComplexNumber( 2.618033988749895, -1.175570504584946 ), EPS ) );
-        assertTrue( y.get(2).equals( new ComplexNumber( 0.381966011250104,  1.902113032590307 ), EPS ) );
-        assertTrue( y.get(3).equals( new ComplexNumber( 0.381966011250104, -1.902113032590307 ), EPS ) );
-        assertTrue( y.get(4).equals( new ComplexNumber( 2.618033988749895,  1.175570504584946 ), EPS ) );
+        AssertUtil.assertEquals(
+            y.get(0), new ComplexNumber( -1.0, 0.0 ), EPS );
+        AssertUtil.assertEquals(
+            y.get(1),
+            new ComplexNumber( 2.618033988749895, -1.175570504584946 ), EPS );
+        AssertUtil.assertEquals(
+            y.get(2),
+            new ComplexNumber( 0.381966011250104,  1.902113032590307 ), EPS );
+        AssertUtil.assertEquals(
+            y.get(3),
+            new ComplexNumber( 0.381966011250104, -1.902113032590307 ), EPS );
+        AssertUtil.assertEquals(
+            y.get(4),
+            new ComplexNumber( 2.618033988749895,  1.175570504584946 ), EPS );
 
     }
 
@@ -175,18 +187,27 @@ public class FourierTransformTest
         assertEquals( ydft.length, y.size() );
         for( int i = 0; i < ydft.length; i++ )
         {
-            assertTrue( ydft[i].equals( y.get(i), EPS ) );
+            AssertUtil.assertEquals( ydft[i], y.get(i), EPS );
         }
 
         assertEquals( x.size(), y.size() );
-        assertTrue( y.get(0).equals( new ComplexNumber( 1.0, 0.0 ), EPS ) );
-        assertTrue( y.get(1).equals( new ComplexNumber( 7.949747468305832, -5.121320343559642), EPS ) );
-        assertTrue( y.get(2).equals( new ComplexNumber(-4.0, 1.0 ), EPS ) );
-        assertTrue( y.get(3).equals( new ComplexNumber(-1.949747468305830,  0.878679656440355), EPS ) );
-        assertTrue( y.get(4).equals( new ComplexNumber( 3.0, 0.0 ), EPS ) );
-        assertTrue( y.get(5).equals( new ComplexNumber(-1.949747468305830, -0.878679656440355), EPS ) );
-        assertTrue( y.get(6).equals( new ComplexNumber(-4.0, -1.0 ), EPS ) );
-        assertTrue( y.get(7).equals( new ComplexNumber( 7.949747468305832,  5.121320343559642), EPS ) );
+        AssertUtil.assertEquals( y.get(0), new ComplexNumber( 1.0, 0.0 ), EPS );
+        AssertUtil.assertEquals(
+            y.get(1),
+            new ComplexNumber( 7.949747468305832, -5.121320343559642), EPS );
+        AssertUtil.assertEquals( y.get(2), new ComplexNumber(-4.0, 1.0 ), EPS );
+        AssertUtil.assertEquals(
+            y.get(3),
+            new ComplexNumber(-1.949747468305830,  0.878679656440355), EPS );
+        AssertUtil.assertEquals( y.get(4), new ComplexNumber( 3.0, 0.0 ), EPS );
+        AssertUtil.assertEquals(
+            y.get(5),
+            new ComplexNumber(-1.949747468305830, -0.878679656440355), EPS );
+        AssertUtil.assertEquals(
+            y.get(6), new ComplexNumber(-4.0, -1.0 ), EPS );
+        AssertUtil.assertEquals(
+            y.get(7),
+            new ComplexNumber( 7.949747468305832,  5.121320343559642), EPS );
     }
 
 

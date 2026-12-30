@@ -216,7 +216,7 @@ public class ComplexNumberTest
         assertEquals( copy, i1 );
         
         ComplexNumber expected = new ComplexNumber( -3.0749, -6.7188 );
-        assertTrue( expected.equals( result, 0.0001 ) );
+        assertEquals( expected, result, 0.0001 );
               
     }
 
@@ -240,7 +240,7 @@ public class ComplexNumberTest
         ComplexNumber expected = new ComplexNumber( 0.75204, 2.35619 );
         System.out.println( "Expected: " + expected );
         System.out.println( "Result: " + result );
-        assertTrue( expected.equals( result, 0.0001 ) );
+        assertEquals( expected, result, 0.0001 );
     }
 
     /**
@@ -294,7 +294,7 @@ public class ComplexNumberTest
         
         assertEquals( copy, c1 );
         
-        assertTrue( expected.equals( result, 0.00001 ) );
+        assertEquals( expected, result, 0.00001 );
     }
 
     /**
@@ -310,7 +310,7 @@ public class ComplexNumberTest
         ComplexNumber expected = new ComplexNumber( 3, 27 );
         
         c1.timesEquals( c2 );
-        assertTrue( expected.equals( c1, 0.00001 ) );
+        assertEquals( expected, c1, 0.00001 );
     }
 
     /**
@@ -330,7 +330,7 @@ public class ComplexNumberTest
         
         assertEquals( copy, c1 );
         
-        assertTrue( expected.equals( result, 0.00001 ) );
+        assertEquals( expected, result, 0.00001 );
     }
 
     
@@ -348,7 +348,7 @@ public class ComplexNumberTest
         ComplexNumber expected = new ComplexNumber( -0.99027, 1.66162 );
         c1.divideEquals( c2 );
         
-        assertTrue( expected.equals( c1, 0.00001 ) );
+        assertEquals( expected, c1, 0.00001 );
     }
 
     public void testConjugateEquals()

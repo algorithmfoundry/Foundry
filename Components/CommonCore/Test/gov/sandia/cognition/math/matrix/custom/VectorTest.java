@@ -26,6 +26,7 @@ import gov.sandia.cognition.testutil.AssertUtil;
 import gov.sandia.cognition.testutil.MatrixUtil;
 import java.text.NumberFormat;
 import java.util.Iterator;
+import static gov.sandia.cognition.testutil.AssertUtil.*;
 import static org.junit.Assert.*;
 
 /**
@@ -181,7 +182,7 @@ public class VectorTest
         // v1.equals(v3, effectiveZero);
         v = v1.clone();
         v.plusEquals(v1.scale(1e-7));
-        assertTrue(v1.equals(v, 1e-5));
+        assertEquals(v1, v, 1e-5);
         assertFalse(v1.equals(v2, 1e-5));
         assertFalse(v1.equals(v2, 1e-5));
 
@@ -637,7 +638,7 @@ public class VectorTest
         // v1.equals(v3, effectiveZero);
         v = v1.clone();
         v.plusEquals(v1.scale(1e-6));
-        assertTrue(v1.equals(v, 1e-5));
+        assertEquals(v1, v, 1e-5);
         assertFalse(v1.equals(v2, 1e-5));
         assertFalse(v1.equals(v2, 1e-5));
 

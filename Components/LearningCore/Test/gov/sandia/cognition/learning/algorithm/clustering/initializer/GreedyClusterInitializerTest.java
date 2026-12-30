@@ -23,6 +23,7 @@ import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import java.util.ArrayList;
 import java.util.Random;
 import junit.framework.*;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -162,18 +163,7 @@ public class GreedyClusterInitializerTest
         assertEquals(2, clusters.size());
         
         // Test to make sure exceptions are thrown properly.
-        boolean exceptionThrown = false;
-        try
-        {
-            clusters = init.initializeClusters(-1, elements);
-        }
-        catch ( IllegalArgumentException iae )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> init.initializeClusters(-1, elements));
     }
 }

@@ -21,6 +21,7 @@ import gov.sandia.cognition.math.matrix.mtj.Vector3;
 import gov.sandia.cognition.statistics.distribution.DefaultDataDistribution;
 import java.util.LinkedList;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for class VectorThresholdGiniImpurityLearner.
@@ -179,18 +180,7 @@ public class VectorThresholdGiniImpurityLearnerTest
         assertNull(result);
 
         // Setting childLeafCount to zero should be overridden inside so it becomes 1.
-        boolean exceptionThrown = false;
-        try
-        {
-            instance = new VectorThresholdGiniImpurityLearner<>(0);
-        }
-        catch (IllegalArgumentException e)
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> new VectorThresholdGiniImpurityLearner<>(0));
     }
 }

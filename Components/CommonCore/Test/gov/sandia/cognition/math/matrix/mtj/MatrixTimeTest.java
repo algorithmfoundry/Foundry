@@ -17,6 +17,7 @@ package gov.sandia.cognition.math.matrix.mtj;
 import gov.sandia.cognition.math.ComplexNumber;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.mtj.decomposition.EigenDecompositionRightMTJ;
+import gov.sandia.cognition.testutil.AssertUtil;
 import java.lang.reflect.Field;
 import java.util.Random;
 import junit.framework.Test;
@@ -102,8 +103,8 @@ public class MatrixTimeTest
 
         for (n = 0; n < num; n++)
         {
-            assertTrue(answers[n].equals(answers2[n], 0.00001));
-            assertTrue(answers2[n].equals(answers3[n], 0.00001));
+            AssertUtil.assertEquals(answers[n], answers2[n], 0.00001);
+            AssertUtil.assertEquals(answers2[n], answers3[n], 0.00001);
         }
 
 

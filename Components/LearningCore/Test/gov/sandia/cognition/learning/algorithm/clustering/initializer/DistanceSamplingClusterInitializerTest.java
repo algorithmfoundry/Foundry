@@ -20,6 +20,7 @@ import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import java.util.ArrayList;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for class DistanceSamplingClusterInitializer.
@@ -176,19 +177,8 @@ public class DistanceSamplingClusterInitializerTest
         assertEquals(2, clusters.size());
 
         // Test to make sure exceptions are thrown properly.
-        boolean exceptionThrown = false;
-        try
-        {
-            clusters = instance.initializeClusters(-1, elements);
-        }
-        catch ( IllegalArgumentException iae )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.initializeClusters(-1, elements));
     }
 
 }

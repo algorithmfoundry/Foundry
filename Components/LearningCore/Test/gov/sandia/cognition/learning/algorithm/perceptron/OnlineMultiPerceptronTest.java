@@ -13,6 +13,7 @@ import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.function.categorization.LinearBinaryCategorizer;
 import gov.sandia.cognition.learning.function.categorization.LinearMultiCategorizer;
+import gov.sandia.cognition.learning.performance.MeanZeroOneErrorEvaluator;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.mtj.SparseVectorFactoryMTJ;
@@ -273,18 +274,9 @@ public class OnlineMultiPerceptronTest
         {
             final LinearMultiCategorizer<String> learned =
                 instance.learn(data.subList(0, trainCount));
-            int correctCount = 0;
-            for (final InputOutputPair<Vector, String> example
-                : data.subList(trainCount, data.size()))
-            {
-                if (example.getOutput().equals(
-                    learned.evaluate(example.getInput())))
-                {
-                    correctCount++;
-                }
-            }
-            final double accuracy =
-                (double) correctCount / (data.size() - trainCount);
+            final double accuracy = 1.0 - MeanZeroOneErrorEvaluator.compute(
+                DatasetUtil.createTargetEstimatePairs(
+                    data.subList(trainCount, data.size()), learned));
             assertTrue("" + accuracy, accuracy >= 0.9);
         }
     }

@@ -21,6 +21,7 @@ import java.util.Arrays;
 import java.util.Random;
 import gov.sandia.cognition.math.matrix.mtj.SparseVectorFactoryMTJ;
 import gov.sandia.cognition.learning.function.categorization.LinearMultiCategorizer;
+import gov.sandia.cognition.learning.performance.MeanZeroOneErrorEvaluator;
 import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.statistics.Distribution;
@@ -119,18 +120,8 @@ public class BatchMultiPerceptronTest
                 inputs.sample(random, testCount), real);
 
         learned = instance.learn(trainData);
-        int correctCount = 0;
-        for (InputOutputPair<Vector, String> example : testData)
-        {
-            String actual = example.getOutput();
-            String predicted = learned.evaluate(example.getInput());
-
-            if (actual.equals(predicted))
-            {
-                correctCount++;
-            }
-        }
-        double accuracy = (double) correctCount / testData.size();
+        double accuracy = 1.0 - MeanZeroOneErrorEvaluator.compute(
+            DatasetUtil.createTargetEstimatePairs(testData, learned));
         System.out.println("Accuracy: " + accuracy);
         assertTrue(accuracy >= 0.95);
     }
@@ -161,18 +152,8 @@ public class BatchMultiPerceptronTest
         BatchMultiPerceptron<Boolean> instance = new BatchMultiPerceptron<Boolean>();
         LinearMultiCategorizer<Boolean> learned = instance.learn(trainData);
 
-        int correctCount = 0;
-        for (InputOutputPair<Vector, Boolean> example : testData)
-        {
-            boolean actual = example.getOutput();
-            boolean predicted = learned.evaluate(example.getInput());
-
-            if (actual == predicted)
-            {
-                correctCount++;
-            }
-        }
-        double accuracy = (double) correctCount / testData.size();
+        double accuracy = 1.0 - MeanZeroOneErrorEvaluator.compute(
+            DatasetUtil.createTargetEstimatePairs(testData, learned));
         System.out.println("Accuracy: " + accuracy);
         assertTrue(accuracy >= 0.95);
 

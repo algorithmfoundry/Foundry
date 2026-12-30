@@ -53,20 +53,10 @@ public class ParallelMatrixFunctionTest
                     }
                 };
 
-        boolean exceptionThrown = false;
-        try
-        {
-            ParallelMatrixFunction.solve(null, null, new double[4], 4, 2, 4, factory);
-        }
-        catch (RuntimeException e)
-        {
-            exceptionThrown = true;
-            assertSame(failure, e.getCause().getCause());
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        final RuntimeException e = assertThrows(RuntimeException.class,
+            () -> ParallelMatrixFunction.solve(
+                null, null, new double[4], 4, 2, 4, factory));
+        assertSame(failure, e.getCause().getCause());
     }
 
 }

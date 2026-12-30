@@ -42,11 +42,11 @@ public abstract class FieldTestHarness<FieldType extends Field<FieldType>>
         assertFalse(f1.equals(f1Clone, TOLERANCE));
 
         // x = x * x * 1 / x
-        assertTrue(f1Clone.equals(f1Clone.times(f1).times(f1Clone), TOLERANCE));
+        assertEquals(f1Clone, f1Clone.times(f1).times(f1Clone), TOLERANCE);
 
         // x = 1 / (1 / x)
         f1.inverseEquals();
-        assertTrue(f1Clone.equals(f1, TOLERANCE));
+        assertEquals(f1Clone, f1, TOLERANCE);
     }
 
     public void testInverse()
@@ -61,10 +61,10 @@ public abstract class FieldTestHarness<FieldType extends Field<FieldType>>
         assertFalse(f1.inverse().equals(f1, TOLERANCE));
 
         // x = x * x * 1 / x
-        assertTrue(f1.equals(f1.times(f1.inverse()).times(f1), TOLERANCE));
+        assertEquals(f1, f1.times(f1.inverse()).times(f1), TOLERANCE);
 
         // x = 1 / (1 / x)
-        assertTrue(f1.equals(f1.inverse().inverse(), TOLERANCE));
+        assertEquals(f1, f1.inverse().inverse(), TOLERANCE);
     }
 
 }

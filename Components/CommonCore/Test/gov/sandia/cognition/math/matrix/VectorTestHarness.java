@@ -532,37 +532,23 @@ abstract public class VectorTestHarness
         Matrix A1 = MatrixFactory.getDefault().createUniformRandom( M, N, -r, r, RANDOM  );
         
         Vector y1 = x.times( A1 );
-        assertTrue( y1.equals( A1.transpose().times( x ), EPS ) );
+        assertEquals( y1, A1.transpose().times( x ), EPS );
         
         Matrix A2 = MatrixFactory.getDefault().createUniformRandom( M, N+1, -r, r, RANDOM  );
         Vector y2 = x.times( A2 );
-        assertTrue( y2.equals( A2.transpose().times( x ), EPS ) );
+        assertEquals( y2, A2.transpose().times( x ), EPS );
         
         Matrix A3 = MatrixFactory.getDefault().createUniformRandom( M, M-1, -r, r, RANDOM  );
         Vector y3 = x.times( A3 );
-        assertTrue( y3.equals( A3.transpose().times( x ), EPS ) );
+        assertEquals( y3, A3.transpose().times( x ), EPS );
         
-        try
-        {
-            Matrix A4 = MatrixFactory.getDefault().createUniformRandom( M+1, N, -r, r, RANDOM  );
-            Vector y4 = x.times( A4 );
-            fail( "Should have thrown dimension exception" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        final Matrix A4 =
+            MatrixFactory.getDefault().createUniformRandom( M+1, N, -r, r, RANDOM );
+        assertThrows(Exception.class, () -> x.times( A4 ));
         
-        try
-        {
-            Matrix A4 = MatrixFactory.getDefault().createUniformRandom( M-1, N, -r, r, RANDOM  );
-            Vector y4 = x.times( A4 );
-            fail( "Should have thrown dimension exception" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        final Matrix A5 =
+            MatrixFactory.getDefault().createUniformRandom( M-1, N, -r, r, RANDOM );
+        assertThrows(Exception.class, () -> x.times( A5 ));
         
         
     }

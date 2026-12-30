@@ -18,6 +18,7 @@ package gov.sandia.cognition.math.matrix;
 import gov.sandia.cognition.collection.ScalarMap;
 import gov.sandia.cognition.math.RingTestHarness;
 import static junit.framework.TestCase.assertEquals;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Tests for class VectorSpaceTestHarness.
@@ -195,49 +196,15 @@ public abstract class VectorSpaceTestHarness<VectorType extends VectorSpace<Vect
             assertEquals( instance.normInfinity(), instance.norm(Double.POSITIVE_INFINITY), TOLERANCE );
         }
 
-        try
-        {
-            VectorType instance = this.createRandom();
-            instance.norm(0.0);
-            fail( "power must be > 0.0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows(Exception.class, () -> this.createRandom().norm(0.0));
 
-        try
-        {
-            VectorType instance = this.createRandom();
-            instance.norm(-1.0);
-            fail( "power must be > 0.0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows(Exception.class, () -> this.createRandom().norm(-1.0));
 
-        try
-        {
-            VectorType instance = this.createRandom();
-            instance.norm(Double.NEGATIVE_INFINITY);
-            fail( "power must be > 0.0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows(Exception.class,
+            () -> this.createRandom().norm(Double.NEGATIVE_INFINITY));
 
-        try
-        {
-            VectorType instance = this.createRandom();
-            instance.norm(Double.NaN);
-            fail( "power can't be NaN" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows(Exception.class,
+            () -> this.createRandom().norm(Double.NaN));
 
         VectorType instance = this.createRandom();
         instance.zero();
@@ -360,7 +327,8 @@ public abstract class VectorSpaceTestHarness<VectorType extends VectorSpace<Vect
         {
             VectorType instance = this.createRandom();
             VectorType unit = instance.unitVector();
-            assertTrue( instance.scale( 1.0 / instance.norm2() ).equals( unit, TOLERANCE ) );
+            assertEquals(
+                instance.scale( 1.0 / instance.norm2() ), unit, TOLERANCE );
         }
     }
 

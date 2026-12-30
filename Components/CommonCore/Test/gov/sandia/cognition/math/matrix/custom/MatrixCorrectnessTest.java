@@ -29,6 +29,7 @@ import java.util.NoSuchElementException;
 
 import org.junit.Test;
 
+import static gov.sandia.cognition.testutil.AssertUtil.*;
 import static org.junit.Assert.*;
 
 /**
@@ -249,15 +250,15 @@ public class MatrixCorrectnessTest
         // m1.equals(ans, effectiveZero)
         ans = m1.clone();
         ans.setElement(0, 0, 3.99);
-        assertTrue(m1.equals(ans, 0.01));
+        assertEquals(ans, m1, 0.01);
         assertFalse(m1.equals(ans, 0.00999999));
         ans.setElement(1, 1, 3.1);
         // Turns out there's a rounding error in the math
-        assertTrue(m1.equals(ans, 0.1 + 1e-10));
+        assertEquals(ans, m1, 0.1 + 1e-10);
         assertFalse(m1.equals(ans, 0.0999999));
-        assertTrue(m1.equals(m2, 4));
+        assertEquals(m1, m2, 4);
         assertFalse(m1.equals(m2, 3.9999));
-        assertTrue(m1.equals(ds2, 3));
+        assertEquals(m1, ds2, 3);
 
         // m1.getColumn(columnIndex)
         v = m1.getColumn(0);
@@ -1110,10 +1111,10 @@ public class MatrixCorrectnessTest
         ans.setElement(1, 3, 1.999999);
         assertFalse(ans.equals(m1));
         assertFalse(m1.equals(ans));
-        assertTrue(ans.equals(m1, 0.01));
-        assertTrue(ans.equals(m1, 0.00011));
-        assertTrue(m1.equals(ans, 0.01));
-        assertTrue(m1.equals(ans, 0.00011));
+        assertEquals(ans, m1, 0.01);
+        assertEquals(ans, m1, 0.00011);
+        assertEquals(ans, m1, 0.01);
+        assertEquals(ans, m1, 0.00011);
         assertFalse(ans.equals(m1, 0.00001));
         assertFalse(m1.equals(ans, 0.00001));
 
@@ -2022,8 +2023,8 @@ public class MatrixCorrectnessTest
         ans.setElement(1, 0, 0.001);
         ans.setElement(2, 2, 3.999);
         assertFalse(m1.equals(ans, 0));
-        assertTrue(m1.equals(ans, 0.01));
-        assertTrue(m1.equals(ans, 0.001));
+        assertEquals(ans, m1, 0.01);
+        assertEquals(ans, m1, 0.001);
         assertFalse(m1.equals(ans, 0.0001));
 
         // m1.getColumn(columnIndex)
@@ -2358,11 +2359,11 @@ public class MatrixCorrectnessTest
         }
         // Now just make sure all the decompositions multiply back to their original
         DenseMatrix.QR qr = m1.qrDecompose();
-        assertTrue(m1.equals(qr.Q.times(qr.R), 1e-10));
+        assertEquals(m1, qr.Q.times(qr.R), 1e-10);
         qr = m2.qrDecompose();
-        assertTrue(m2.equals(qr.Q.times(qr.R), 1e-10));
+        assertEquals(m2, qr.Q.times(qr.R), 1e-10);
         qr = m3.qrDecompose();
-        assertTrue(m3.equals(qr.Q.times(qr.R), 1e-10));
+        assertEquals(m3, qr.Q.times(qr.R), 1e-10);
 
         // m1.rank()
         assertEquals(3, m1.rank());
@@ -2469,9 +2470,9 @@ public class MatrixCorrectnessTest
         Matrix I = new DiagonalMatrix(3);
         I.identity();
         ans = m3.solve(I.getSubMatrix(0, 1, 0, 1));
-        assertTrue(m3.times(ans).equals(I.getSubMatrix(0, 1, 0, 1), 1e-10));
+        assertEquals(m3.times(ans), I.getSubMatrix(0, 1, 0, 1), 1e-10);
         ans = m1.getSubMatrix(0, 2, 0, 2).solve(I);
-        assertTrue(m1.getSubMatrix(0, 2, 0, 2).times(ans).equals(I, 1e-10));
+        assertEquals(m1.getSubMatrix(0, 2, 0, 2).times(ans), I, 1e-10);
 
         // m1.solve(vector)
         v = m3.solve(v1.subVector(1, 2));
@@ -2547,8 +2548,8 @@ public class MatrixCorrectnessTest
             }
         }
         // Test that they multiply back to the original (AKA it's a decomposition)
-        assertTrue((svd.U.times(svd.Sigma)).times(svd.V.transpose()).equals(m1,
-            1e-10));
+        assertEquals(
+            (svd.U.times(svd.Sigma)).times(svd.V.transpose()), m1, 1e-10);
         svd = m2.svdDecompose();
         // Make sure that U and V are orthonormal
         MatrixUtil.testMatrixEquals(svd.U.times(
@@ -2574,8 +2575,8 @@ public class MatrixCorrectnessTest
             }
         }
         // Test that they multiply back to the original (AKA it's a decomposition)
-        assertTrue((svd.U.times(svd.Sigma)).times(svd.V.transpose()).equals(m2,
-            1e-10));
+        assertEquals(
+            (svd.U.times(svd.Sigma)).times(svd.V.transpose()), m2, 1e-10);
         svd = m3.svdDecompose();
         // Make sure that U and V are orthonormal
         MatrixUtil.testMatrixEquals(svd.U.times(
@@ -2601,8 +2602,8 @@ public class MatrixCorrectnessTest
             }
         }
         // Test that they multiply back to the original (AKA it's a decomposition)
-        assertTrue((svd.U.times(svd.Sigma)).times(svd.V.transpose()).equals(m3,
-            1e-10));
+        assertEquals(
+            (svd.U.times(svd.Sigma)).times(svd.V.transpose()), m3, 1e-10);
 
         // m1.times(matrix)
         // dense
@@ -2940,10 +2941,10 @@ public class MatrixCorrectnessTest
         ans.setElement(1, 3, 1.999999);
         assertFalse(ans.equals(m1));
         assertFalse(m1.equals(ans));
-        assertTrue(ans.equals(m1, 0.01));
-        assertTrue(ans.equals(m1, 0.00011));
-        assertTrue(m1.equals(ans, 0.01));
-        assertTrue(m1.equals(ans, 0.00011));
+        assertEquals(ans, m1, 0.01);
+        assertEquals(ans, m1, 0.00011);
+        assertEquals(ans, m1, 0.01);
+        assertEquals(ans, m1, 0.00011);
         assertFalse(ans.equals(m1, 0.00001));
         assertFalse(m1.equals(ans, 0.00001));
 

@@ -20,6 +20,7 @@ import gov.sandia.cognition.learning.data.TargetEstimatePair;
 import java.util.ArrayList;
 import java.util.Collection;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes:
@@ -75,20 +76,9 @@ public class MeanAbsoluteErrorEvaluatorTest
         error += 0.5;
         assertEquals(error / 5.0, instance.summarize(data));
         
-        boolean exceptionThrown = false;
-        try
-        {
-            data.add(new DefaultTargetEstimatePair<Double, Double>(null, 4.0));
-            instance.summarize(data);
-        }
-        catch ( NullPointerException e )
-        {
-            exceptionThrown = true;
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        data.add(new DefaultTargetEstimatePair<Double, Double>(null, 4.0));
+        assertThrows(NullPointerException.class,
+            () -> instance.summarize(data));
     }
 
     /**

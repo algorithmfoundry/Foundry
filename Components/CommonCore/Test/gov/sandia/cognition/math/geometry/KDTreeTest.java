@@ -121,16 +121,9 @@ public class KDTreeTest
         assertSame(points.get(4), tree.rightChild.leftChild.value);
         assertSame(points.get(5), tree.value);
 
-        try
-        {
-            tree = new KDTree<Vector, Integer, DefaultPair<Vector, Integer>>(
-                new ArrayList<DefaultPair<Vector, Integer>>(), null, 0, null);
-            fail("Cannot give empty points!");
-        }
-        catch (Exception e)
-        {
-            System.out.println("Good: " + e);
-        }
+        assertThrows(Exception.class,
+            () -> new KDTree<Vector, Integer, DefaultPair<Vector, Integer>>(
+                new ArrayList<DefaultPair<Vector, Integer>>(), null, 0, null));
 
     }
 

@@ -22,6 +22,7 @@ import java.io.InputStream;
 import java.util.Date;
 
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Test class for {@link gov.sandia.cognition.io.ObjectSerializationHandler}.
@@ -103,15 +104,10 @@ public class ObjectSerializationHandlerTest
         final Object objectString = ObjectSerializationHandler
                 .convertFromBytes(byteArrayString);
 
-        try
-        {
-            ObjectSerializationHandler.convertFromBytes(byteArrayTwo);
-            fail("IOException was not caught!");
-        } catch (final IOException ioe)
-        {
-            assertEquals(ioe.getMessage(),
+        final IOException ioe = assertThrows(IOException.class,
+            () -> ObjectSerializationHandler.convertFromBytes(byteArrayTwo));
+        assertEquals(ioe.getMessage(),
                     "There was more than the object in the given byte array.");
-        }
 
         assertNull(objectNull);
         assertTrue(objectDate instanceof Date);
@@ -225,26 +221,18 @@ public class ObjectSerializationHandlerTest
                 .writeObjectToFile(testFileString, testString);
         ObjectSerializationHandler.writeObjectToFile(testFileNull, null);
 
-        try
-        {
-            ObjectSerializationHandler.writeObjectToFile(null, testString);
-            fail("IOException was not caught!");
-        } catch (final IOException ioe)
-        {
-            assertEquals(ioe.getMessage(), "File is null!");
-        }
+        final IOException ioe = assertThrows(IOException.class,
+            () -> ObjectSerializationHandler.writeObjectToFile(
+                null, testString));
+        assertEquals(ioe.getMessage(), "File is null!");
 
         final byte[] byteArrayDate = this.getBytesFromFile(testFileDate);
         final byte[] byteArrayString = this.getBytesFromFile(testFileString);
 
-        try
-        {
-            this.getBytesFromFile(testFileNull);
-            fail("FileNotFoundException was not caught!");
-        } catch (final FileNotFoundException fnfe)
-        {
-            assertTrue(fnfe.getMessage().contains("testNull.txt"));
-        }
+        final FileNotFoundException fnfe = assertThrows(
+            FileNotFoundException.class,
+            () -> this.getBytesFromFile(testFileNull));
+        assertTrue(fnfe.getMessage().contains("testNull.txt"));
 
         assertTrue(new String(byteArrayDate).indexOf(Date.class.getName()) > -1);
         assertTrue(new String(byteArrayString).indexOf(testString) > -1);

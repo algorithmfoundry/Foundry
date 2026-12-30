@@ -176,15 +176,8 @@ public class XStreamSerializationHandlerTest
         // But we should barf on the second object in the file
         // For details about why, see http://xstream.codehaus.org/objectstream.html
         numRead++;
-        try
-        {
-            o = (Ring) XStreamSerializationHandler.read( reader );
-            fail( "XStream XML files should only have ONE object written to them." );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Proper Exception: " + e );
-        }
+        assertThrows(Exception.class,
+            () -> XStreamSerializationHandler.read( reader ));
         
     }
 
@@ -199,23 +192,12 @@ public class XStreamSerializationHandlerTest
     public void testReadRefusesClassesNotAllowed()
         throws IOException
     {
-        boolean exceptionThrown = false;
-        try
-        {
-            XStreamSerializationHandler.convertFromString(
+        final IOException e = assertThrows(IOException.class,
+            () -> XStreamSerializationHandler.convertFromString(
                 gov.sandia.cognition.io.serialization
-                    .XStreamSerializationHandlerTest.PROCESS_BUILDER_XML);
-        }
-        catch (IOException e)
-        {
-            exceptionThrown = true;
-            assertTrue(e.getCause() instanceof
+                    .XStreamSerializationHandlerTest.PROCESS_BUILDER_XML));
+        assertTrue(e.getCause() instanceof
                 com.thoughtworks.xstream.security.ForbiddenClassException);
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
     }
 
     /**

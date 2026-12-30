@@ -12,6 +12,7 @@
 
 package gov.sandia.cognition.learning.algorithm.ensemble;
 
+import gov.sandia.cognition.learning.data.DatasetUtil;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.function.categorization.BinaryCategorizer;
 import gov.sandia.cognition.learning.function.categorization.LinearBinaryCategorizer;
@@ -19,6 +20,7 @@ import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import java.util.ArrayList;
 import gov.sandia.cognition.learning.data.InputOutputPair;
+import gov.sandia.cognition.learning.performance.MeanZeroOneErrorEvaluator;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
@@ -115,16 +117,9 @@ public class MultiCategoryAdaBoostTest
         for (BinaryCategorizer<? super Vectorizable> categorizer :
             weakLearner.getCategorizers())
         {
-            int numIncorrect = 0;
-            for (InputOutputPair<Vector2, Boolean> example : examples)
-            {
-                boolean predicted = categorizer.evaluate(example.getInput());
-                if (!example.getOutput().equals(predicted))
-                {
-                    numIncorrect++;
-                }
-            }
-            assertTrue(numIncorrect > 0);
+            final double error = MeanZeroOneErrorEvaluator.compute(
+                DatasetUtil.createTargetEstimatePairs(examples, categorizer));
+            assertTrue(error > 0.0);
         }
 
         int maxIterations = 10;

@@ -24,6 +24,7 @@ import java.io.Reader;
 import java.io.Writer;
 import java.util.LinkedList;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * This class implements JUnit tests for the following classes: FileUtil
@@ -58,17 +59,8 @@ public class FileUtilTest
 
         assertEquals("txt", FileUtil.getExtension(new File("test.txt")));
 
-        boolean exceptionThrown = false;
-        try
-        {
-            FileUtil.getExtension((String) null);
-        } catch (final NullPointerException e)
-        {
-            exceptionThrown = true;
-        } finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(NullPointerException.class,
+            () -> FileUtil.getExtension((String) null));
 
         assertNull( FileUtil.getExtension("noextension") );
 
@@ -87,17 +79,8 @@ public class FileUtilTest
         assertEquals("this.is.a.lot.of", FileUtil
                 .removeExtension("this.is.a.lot.of.periods"));
 
-        boolean exceptionThrown = false;
-        try
-        {
-            FileUtil.removeExtension((String) null);
-        } catch (final NullPointerException e)
-        {
-            exceptionThrown = true;
-        } finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        assertThrows(NullPointerException.class,
+            () -> FileUtil.removeExtension((String) null));
 
     }
 

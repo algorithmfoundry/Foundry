@@ -280,20 +280,9 @@ public class ParallelizedCostFunctionContainerTest
     {
         final IllegalStateException failure = new IllegalStateException();
         ParallelizedCostFunctionContainer instance = this.createFailing( failure );
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.evaluate( new MultivariateDiscriminant( 1, 1 ) );
-        }
-        catch (RuntimeException e)
-        {
-            exceptionThrown = true;
-            assertSame( failure, e.getCause().getCause() );
-        }
-        finally
-        {
-            assertTrue( exceptionThrown );
-        }
+        final RuntimeException e = assertThrows(RuntimeException.class,
+            () -> instance.evaluate( new MultivariateDiscriminant( 1, 1 ) ));
+        assertSame( failure, e.getCause().getCause() );
     }
 
     /**
@@ -304,20 +293,10 @@ public class ParallelizedCostFunctionContainerTest
     {
         final IllegalStateException failure = new IllegalStateException();
         ParallelizedCostFunctionContainer instance = this.createFailing( failure );
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.computeParameterGradient( new MultivariateDiscriminant( 1, 1 ) );
-        }
-        catch (RuntimeException e)
-        {
-            exceptionThrown = true;
-            assertSame( failure, e.getCause().getCause() );
-        }
-        finally
-        {
-            assertTrue( exceptionThrown );
-        }
+        final RuntimeException e = assertThrows(RuntimeException.class,
+            () -> instance.computeParameterGradient(
+                new MultivariateDiscriminant( 1, 1 ) ));
+        assertSame( failure, e.getCause().getCause() );
     }
 
     /**

@@ -60,25 +60,11 @@ public class StudentizedRangeDistributionTest
         assertEquals( instance.getDegreesOfFreedom(), i2.getDegreesOfFreedom(), TOLERANCE );
         assertEquals( instance.getTreatmentCount(), i2.getTreatmentCount() );
         
-        try
-        {
-            instance = new StudentizedRangeDistribution( 1, dof );
-            fail( "numTreatments must be > 1" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows(Exception.class,
+            () -> new StudentizedRangeDistribution( 1, dof ));
 
-        try
-        {
-            instance = new StudentizedRangeDistribution( num, 0.0 );
-            fail( "DOF must be > 0.0" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows(Exception.class,
+            () -> new StudentizedRangeDistribution( num, 0.0 ));
 
     }
 

@@ -20,6 +20,7 @@ import gov.sandia.cognition.learning.function.distance.EuclideanDistanceMetric;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import java.util.Collections;
+import static org.junit.Assert.assertThrows;
 
 /**
  * JUnit tests for class ParallelClusterDistortionMeasureTest
@@ -72,20 +73,9 @@ public class ParallelClusterDistortionMeasureTest
         Vector point = VectorFactory.getDefault().copyValues( 1.0 );
         CentroidCluster<Vector> cluster = new CentroidCluster<Vector>(
             point, Collections.singletonList( point ) );
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.evaluate( Collections.singletonList( cluster ) );
-        }
-        catch (RuntimeException e)
-        {
-            exceptionThrown = true;
-            assertSame( failure, e.getCause().getCause() );
-        }
-        finally
-        {
-            assertTrue( exceptionThrown );
-        }
+        final RuntimeException e = assertThrows(RuntimeException.class,
+            () -> instance.evaluate( Collections.singletonList( cluster ) ));
+        assertSame( failure, e.getCause().getCause() );
     }
 
 }

@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.math;
 
+import gov.sandia.cognition.testutil.AssertUtil;
 import gov.sandia.cognition.util.ObjectUtil;
 import java.util.Random;
 import junit.framework.TestCase;
@@ -197,7 +198,7 @@ abstract public class RingTestHarness<RingType extends Ring<RingType>>
         RingType r2 = r1.scale( RANDOM.nextDouble() * 2.0 * RANGE - RANGE );
         RingType r2clone = r2.clone();
 
-        assertTrue( r1.minus( r2 ).equals( r1.plus( r2.scale( -1.0 ) ), TOLERANCE ) );
+        assertEquals( r1.minus( r2 ), r1.plus( r2.scale( -1.0 ) ), TOLERANCE );
 
         // This makes sure that the minus operator didn't modify the result
         assertEquals( r1, r1clone );
@@ -240,7 +241,7 @@ abstract public class RingTestHarness<RingType extends Ring<RingType>>
         r1clone.plusEquals( r2.scale( -1.0 ) );
         assertEquals( r2, r2clone );
 
-        assertTrue( r1.equals( r1clone, TOLERANCE ) );
+        assertEquals( r1, r1clone, TOLERANCE );
 
         assertThrows( NullPointerException.class,
             () -> r1.minusEquals( null ) );
@@ -270,7 +271,7 @@ abstract public class RingTestHarness<RingType extends Ring<RingType>>
         assertFalse( r1.equals( r1clone ) );
         assertEquals( r2, r2clone );
 
-        assertTrue( r1.equals( r1clone.dotTimes( r2 ), TOLERANCE ) );
+        assertEquals( r1, r1clone.dotTimes( r2 ), TOLERANCE );
 
         assertThrows( NullPointerException.class, () -> r1.dotTimes( null ) );
     }
@@ -289,7 +290,7 @@ abstract public class RingTestHarness<RingType extends Ring<RingType>>
 
         assertEquals( r1, r1clone );
         r1.scaleEquals( scaleFactor );
-        assertTrue( r1.equals( r1clone.scale( scaleFactor ), TOLERANCE ) );
+        assertEquals( r1, r1clone.scale( scaleFactor ), TOLERANCE );
         assertFalse( r1.equals( r1clone ) );
 
         assertEquals( r1.scale( 2.0 ), r1.plus( r1 ) );
@@ -533,7 +534,7 @@ abstract public class RingTestHarness<RingType extends Ring<RingType>>
         r1.negative();
         assertEquals( r1, r1clone );
 
-        assertTrue( r1.negative().equals( r1.scale( -1.0 ), TOLERANCE ) );
+        assertEquals( r1.negative(), r1.scale( -1.0 ), TOLERANCE );
     }
 
     /**
@@ -559,7 +560,7 @@ abstract public class RingTestHarness<RingType extends Ring<RingType>>
         r2.scaleEquals( -1.0 );
         assertFalse( r2.equals( r2clone ) );
 
-        assertTrue( r1.equals( r2, TOLERANCE ) );
+        assertEquals( r1, r2, TOLERANCE );
 
     }
 
@@ -616,17 +617,6 @@ abstract public class RingTestHarness<RingType extends Ring<RingType>>
         final RingType actual,
         final double tolerance)
     {
-        if (expected == null)
-        {
-            assertNull(actual);
-        }
-        else
-        {
-            if (!expected.equals(actual, tolerance))
-            {
-                fail("Expected " + expected + " but was " + actual 
-                    + " which is not within tolerance of " + tolerance);
-            }
-        }
+        AssertUtil.assertEquals(expected, actual, tolerance);
     }
 }

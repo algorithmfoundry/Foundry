@@ -23,6 +23,7 @@ import gov.sandia.cognition.learning.function.categorization.LinearBinaryCategor
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import java.util.ArrayList;
 import gov.sandia.cognition.learning.function.categorization.DiagonalConfidenceWeightedBinaryCategorizer;
+import gov.sandia.cognition.learning.performance.MeanZeroOneErrorEvaluator;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.statistics.Distribution;
 import gov.sandia.cognition.statistics.distribution.IndependentVectorDistribution;
@@ -162,17 +163,8 @@ public class ConfidenceWeightedDiagonalDeviationProjectTest
             instance.update(learned, example);
         }
 
-        int correctCount = 0;
-        for (InputOutputPair<Vector, Boolean> example : testData)
-        {
-            boolean actual = example.getOutput();
-            boolean predicted = learned.evaluate(example.getInput());
-            if (actual == predicted)
-            {
-                correctCount++;
-            }
-        }
-        double accuracy = (double) correctCount / testData.size();
+        double accuracy = 1.0 - MeanZeroOneErrorEvaluator.compute(
+            DatasetUtil.createTargetEstimatePairs(testData, learned));
         System.out.println("Accuracy: " + accuracy);
         assertTrue(accuracy >= 0.95);
 

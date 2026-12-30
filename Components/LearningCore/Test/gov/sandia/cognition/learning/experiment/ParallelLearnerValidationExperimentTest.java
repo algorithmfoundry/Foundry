@@ -31,6 +31,7 @@ import java.util.Collection;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadPoolExecutor;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Tests of ParallelLearnerValidationExperiment
@@ -145,20 +146,9 @@ public class ParallelLearnerValidationExperimentTest
                 throw failure;
             }
         };
-        boolean exceptionThrown = false;
-        try
-        {
-            instance.evaluatePerformance(learner, examples);
-        }
-        catch (RuntimeException e)
-        {
-            exceptionThrown = true;
-            assertSame(failure, e.getCause().getCause());
-        }
-        finally
-        {
-            assertTrue(exceptionThrown);
-        }
+        final RuntimeException e = assertThrows(RuntimeException.class,
+            () -> instance.evaluatePerformance(learner, examples));
+        assertSame(failure, e.getCause().getCause());
     }
 
 }

@@ -17,6 +17,7 @@ package gov.sandia.cognition.learning.data.feature;
 import gov.sandia.cognition.collection.FiniteCapacityBuffer;
 import java.util.Random;
 import junit.framework.TestCase;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Tests for DelayFunction
@@ -67,15 +68,7 @@ public class DelayFunctionTest
         instance = new DelayFunction<Double>( 0 );
         instance.evaluate( this.random.nextDouble() );
         
-        try
-        {
-            instance = new DelayFunction<Double>( -1 );
-            fail( "Can't have negative delaySamples" );
-        }
-        catch (Exception e)
-        {
-            System.out.println( "Good: " + e );
-        }
+        assertThrows(Exception.class, () -> new DelayFunction<Double>( -1 ));
     }    
 
     /**

@@ -17,6 +17,7 @@ package gov.sandia.cognition.math;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.VectorUtil;
+import gov.sandia.cognition.testutil.AssertUtil;
 import java.util.Arrays;
 import java.util.Random;
 import junit.framework.TestCase;
@@ -281,35 +282,13 @@ public class MathUtilTest
          
         final int a3 = Integer.MAX_VALUE;
         final int b3 = 1;
-        try
-        {
-            final int result3 = MathUtil.checkedAdd(a3, b3);
-            fail("An ArithmeticException should have been thrown!");
-        }
-        catch (ArithmeticException e)
-        {
-            System.out.println("Good: " + e);
-        }
-        catch (Exception e)
-        {
-            fail("An ArithmeticException should have been thrown!");
-        }
+        assertThrows(ArithmeticException.class,
+            () -> MathUtil.checkedAdd(a3, b3));
         
         final int a4 = Integer.MIN_VALUE;
         final int b4 = -1;
-        try
-        {
-            final int result4 = MathUtil.checkedAdd(a4, b4);
-            fail("An ArithmeticException should have been thrown!");
-        }
-        catch (ArithmeticException e)
-        {
-            System.out.println("Good: " + e);
-        }
-        catch (Exception e)
-        {
-            fail("An ArithmeticException should have been thrown!");
-        }
+        assertThrows(ArithmeticException.class,
+            () -> MathUtil.checkedAdd(a4, b4));
     }
     
     public void testCheckedMultiply()
@@ -333,35 +312,13 @@ public class MathUtilTest
         
         final int a4 = Integer.MAX_VALUE;
         final int b4 = 2;
-        try
-        {
-            final int result4 = MathUtil.checkedMultiply(a4, b4);
-            fail("An ArithmeticException should have been thrown!");
-        }
-        catch (ArithmeticException e)
-        {
-            System.out.println("Good: " + e);
-        }
-        catch (Exception e)
-        {
-            fail("An ArithmeticException should have been thrown!");
-        }   
+        assertThrows(ArithmeticException.class,
+            () -> MathUtil.checkedMultiply(a4, b4));
         
         final int a5 = Integer.MIN_VALUE;
         final int b5 = 2;
-        try
-        {
-            final int result5 = MathUtil.checkedMultiply(a5, b5);
-            fail("An ArithmeticException should have been thrown!");
-        }
-        catch (ArithmeticException e)
-        {
-            System.out.println("Good: " + e);
-        }
-        catch (Exception e)
-        {
-            fail("An ArithmeticException should have been thrown!");
-        } 
+        assertThrows(ArithmeticException.class,
+            () -> MathUtil.checkedMultiply(a5, b5));
     }
     
     /**
@@ -559,8 +516,9 @@ public class MathUtilTest
             10, -5.0, 5.0, RANDOM);
         double[] values = vector.toArray();
         MathUtil.softmaxEquals(values);
-        assertTrue(VectorUtil.softmax(vector).equals(
-            VectorFactory.getDenseDefault().copyArray(values), 1e-10));
+        AssertUtil.assertEquals(
+            VectorUtil.softmax(vector),
+            VectorFactory.getDenseDefault().copyArray(values), 1e-10);
     }
 
     /**

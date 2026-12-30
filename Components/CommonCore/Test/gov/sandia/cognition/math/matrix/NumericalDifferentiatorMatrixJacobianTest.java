@@ -17,6 +17,7 @@ package gov.sandia.cognition.math.matrix;
 import gov.sandia.cognition.math.DifferentiableEvaluator;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
 import gov.sandia.cognition.math.signals.LinearDynamicalSystem;
+import gov.sandia.cognition.testutil.AssertUtil;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import java.util.Random;
 
@@ -160,8 +161,9 @@ public class NumericalDifferentiatorMatrixJacobianTest
         // The output is A * state + B * input, so the derivative is B.
         final NumericalDifferentiator.MatrixJacobian instance =
             new NumericalDifferentiator.MatrixJacobian(function, 1e-5);
-        assertTrue(function.getB().equals(
-            instance.differentiate(factory.copyValues(2.0)), TOLERANCE));
+        AssertUtil.assertEquals(
+            function.getB(),
+            instance.differentiate(factory.copyValues(2.0)), TOLERANCE);
         assertSame(state, function.getState());
         assertEquals(factory.copyValues(1.0), state);
     }
