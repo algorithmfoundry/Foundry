@@ -15,6 +15,7 @@
 package gov.sandia.cognition.math.matrix.mtj.decomposition;
 
 import gov.sandia.cognition.math.ComplexNumber;
+import gov.sandia.cognition.math.OperationNotConvergedException;
 import gov.sandia.cognition.math.matrix.mtj.DenseMatrix;
 import gov.sandia.cognition.math.matrix.mtj.DenseMatrixFactoryMTJ;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
@@ -159,6 +160,26 @@ public class EigenDecompositionRightMTJTest
         DenseMatrix matrix = DenseMatrixFactoryMTJ.INSTANCE.createUniformRandom( 10, 15, 10, 100, random );
         assertThrows( Exception.class,
             () -> EigenDecompositionRightMTJ.create( matrix ) );
+    }
+
+    /**
+     * Tests that a matrix with NaN or infinite elements is refused. LAPACK
+     * may never return for one, or may end the program.
+     */
+    public void testNotFinite()
+    {
+        for (final double value : new double[]
+            {Double.NaN, Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY})
+        {
+            for (int i = 0; i < 4; i++)
+            {
+                final DenseMatrix matrix =
+                    DenseMatrixFactoryMTJ.INSTANCE.createIdentity( 2, 2 );
+                matrix.setElement( i / 2, i % 2, value );
+                assertThrows( OperationNotConvergedException.class,
+                    () -> EigenDecompositionRightMTJ.create( matrix ) );
+            }
+        }
     }
 
 }

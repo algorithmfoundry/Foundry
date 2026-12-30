@@ -873,6 +873,53 @@ public class MatrixInteroperabilityTest
     }
 
     /**
+     * Tests that the Frobenius norm is infinite with any number of infinite
+     * elements, unless an element is NaN.
+     */
+    @Test
+    public void testNormFrobeniusInfinity()
+    {
+        final Double[][] values =
+        {
+            {1.0, Double.POSITIVE_INFINITY}, {null, null},
+            {Double.NEGATIVE_INFINITY, 2.0}
+        };
+        for (final Matrix matrix : createMatrices(values))
+        {
+            TestCase.assertEquals(
+                Double.POSITIVE_INFINITY, matrix.normFrobenius());
+            TestCase.assertEquals(
+                Double.POSITIVE_INFINITY, matrix.normFrobeniusSquared());
+
+            matrix.set(0, 1, 3.0);
+            TestCase.assertEquals(
+                Double.POSITIVE_INFINITY, matrix.normFrobenius());
+
+            matrix.set(0, 0, Double.NaN);
+            TestCase.assertEquals(Double.NaN, matrix.normFrobenius());
+            TestCase.assertEquals(Double.NaN, matrix.normFrobeniusSquared());
+        }
+    }
+
+    /**
+     * Tests that the custom singular value decomposition refuses a matrix with
+     * NaN or infinite elements. LAPACK may never return for one.
+     */
+    @Test
+    public void testCustomSVDNotFinite()
+    {
+        for (final double value : new double[]
+            {Double.NaN, Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY})
+        {
+            final Matrix matrix =
+                new CustomDenseMatrixFactory().createIdentity(3, 2);
+            matrix.set(1, 0, value);
+            assertThrows(IllegalStateException.class,
+                () -> matrix.pseudoInverse());
+        }
+    }
+
+    /**
      * Tests that equal infinities are symmetric and opposite ones aren't.
      */
     @Test

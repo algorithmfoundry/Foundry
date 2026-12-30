@@ -956,6 +956,29 @@ public class MathUtil
     }
 
     /**
+     * Determines if all of the values in an array are finite, which means that
+     * none of them are NaN or infinite.
+     *
+     * @param   values
+     *      The values to check.
+     * @return
+     *      True if all of the values are finite, including when there are none.
+     * @since   4.1.0
+     */
+    public static boolean isAllFinite(
+        final double[] values)
+    {
+        for (final double value : values)
+        {
+            if (!Double.isFinite(value))
+            {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
      * Divides the numerator by the denominator, unless the denominator is zero,
      * in which case it returns zero. This is useful for averages, where there
      * may be nothing to average.
