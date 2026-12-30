@@ -21,6 +21,7 @@ import gov.sandia.cognition.learning.data.DefaultWeightedInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.data.WeightedInputOutputPair;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.util.ObjectUtil;
 
 /**
  * Partial AnytimeAlgorithm implementation of a LineMinimizer.
@@ -109,6 +110,16 @@ public abstract class AbstractAnytimeLineMinimizer<EvaluatorType extends Evaluat
         this.setBracket( bracket );
     }
         
+    @Override
+    public AbstractAnytimeLineMinimizer<EvaluatorType> clone()
+    {
+        @SuppressWarnings("unchecked")
+        final AbstractAnytimeLineMinimizer<EvaluatorType> clone =
+            (AbstractAnytimeLineMinimizer<EvaluatorType>) super.clone();
+        clone.interpolator = ObjectUtil.cloneSafe(this.interpolator);
+        return clone;
+    }
+
     @Override
     protected boolean initializeAlgorithm()
     {

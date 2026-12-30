@@ -16,6 +16,7 @@
 package gov.sandia.cognition.learning.algorithm.minimization.line;
 
 import gov.sandia.cognition.evaluator.Evaluator;
+import gov.sandia.cognition.testutil.CloneChecker;
 
 /**
  * JUnit tests for class LineMinimizerDerivativeFreeTest
@@ -41,6 +42,14 @@ public class LineMinimizerDerivativeFreeTest
         LineMinimizerDerivativeFree mini = new LineMinimizerDerivativeFree();
         mini.setTolerance( 1e-2 );
         return mini;
+    }
+
+    /**
+     * Tests that the clone has its own interpolator.
+     */
+    public void testCloneInterpolator()
+    {
+        CloneChecker.check(new LineMinimizerDerivativeFree());
     }
 
 }

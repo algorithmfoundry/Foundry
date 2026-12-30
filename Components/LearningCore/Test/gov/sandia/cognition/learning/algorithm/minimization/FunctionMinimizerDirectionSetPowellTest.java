@@ -17,6 +17,7 @@ package gov.sandia.cognition.learning.algorithm.minimization;
 
 import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.testutil.CloneChecker;
 
 /**
  * JUnit tests for class FunctionMinimizerDirectionSetPowellTest
@@ -41,5 +42,13 @@ public class FunctionMinimizerDirectionSetPowellTest
     {
         return new FunctionMinimizerDirectionSetPowell();
     }
-    
+
+    /**
+     * Test of clone method, of class FunctionMinimizerDirectionSetPowell.
+     */
+    public void testClone()
+    {
+        CloneChecker.check(new FunctionMinimizerDirectionSetPowell());
+    }
+
 }

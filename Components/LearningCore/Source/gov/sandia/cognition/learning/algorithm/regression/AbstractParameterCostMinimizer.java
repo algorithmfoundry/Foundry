@@ -116,6 +116,18 @@ public abstract class AbstractParameterCostMinimizer
         this.objectToOptimize = objectToOptimize;
     }
 
+    @Override
+    public AbstractParameterCostMinimizer<ResultType, CostFunctionType> clone()
+    {
+        @SuppressWarnings("unchecked")
+        final AbstractParameterCostMinimizer<ResultType, CostFunctionType> clone =
+            (AbstractParameterCostMinimizer<ResultType, CostFunctionType>) super.clone();
+        clone.objectToOptimize = ObjectUtil.cloneSafe(this.objectToOptimize);
+        clone.result = ObjectUtil.cloneSafe(this.result);
+        clone.costFunction = ObjectUtil.cloneSafe(this.costFunction);
+        return clone;
+    }
+
     public ResultType getResult()
     {
         return this.result;

@@ -277,8 +277,13 @@ public abstract class RootFinderTestHarness
         RootFinder instance = this.createInstance();
         if( instance instanceof AbstractBracketedRootFinder )
         {
-            assertSame( AbstractBracketedRootFinder.DEFAULT_ROOT_BRACKETER,
-                ((AbstractBracketedRootFinder) instance).getBracketer() );
+            final RootBracketer bracketer =
+                ((AbstractBracketedRootFinder) instance).getBracketer();
+            assertTrue( bracketer instanceof RootBracketExpander );
+            assertNotSame( bracketer,
+                ((AbstractBracketedRootFinder) this.createInstance()).getBracketer() );
+            assertNotSame( bracketer,
+                ((AbstractBracketedRootFinder) instance.clone()).getBracketer() );
         }
     }
 

@@ -16,6 +16,7 @@ package gov.sandia.cognition.learning.algorithm.root;
 
 import gov.sandia.cognition.learning.algorithm.minimization.line.LineBracket;
 import gov.sandia.cognition.learning.data.InputOutputPair;
+import gov.sandia.cognition.util.ObjectUtil;
 
 /**
  * Partial implementation of RootFinder that maintains a bracket on the root.
@@ -49,8 +50,19 @@ public abstract class AbstractBracketedRootFinder
     public AbstractBracketedRootFinder()
     {
         super();
-        this.setBracketer( DEFAULT_ROOT_BRACKETER );
+        // The bracketer keeps the state of its search, so it can't be shared.
+        this.setBracketer( ObjectUtil.cloneSafe( DEFAULT_ROOT_BRACKETER ) );
         this.setRootBracket( null );
+    }
+
+    @Override
+    public AbstractBracketedRootFinder clone()
+    {
+        final AbstractBracketedRootFinder clone =
+            (AbstractBracketedRootFinder) super.clone();
+        clone.bracketer = ObjectUtil.cloneSafe(this.bracketer);
+        clone.rootBracket = ObjectUtil.cloneSafe(this.rootBracket);
+        return clone;
     }
 
     @Override

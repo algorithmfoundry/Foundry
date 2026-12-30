@@ -223,6 +223,15 @@ public class FletcherXuHybridEstimation
     private Matrix hessianInverse;
     
     @Override
+    public FletcherXuHybridEstimation clone()
+    {
+        final FletcherXuHybridEstimation clone =
+            (FletcherXuHybridEstimation) super.clone();
+        clone.lineMinimizer = ObjectUtil.cloneSafe(this.lineMinimizer);
+        return clone;
+    }
+
+    @Override
     protected boolean initializeAlgorithm()
     {
         this.setResult( this.getObjectToOptimize().clone() );
