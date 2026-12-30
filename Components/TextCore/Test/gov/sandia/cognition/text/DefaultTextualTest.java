@@ -12,7 +12,9 @@
 
 package gov.sandia.cognition.text;
 
+import gov.sandia.cognition.testutil.PropertyChecker;
 import java.io.Reader;
+import java.util.Arrays;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
@@ -167,25 +169,10 @@ public class DefaultTextualTest
     @Test
     public void testSetText()
     {
-        String text = "";
         DefaultTextual instance = new DefaultTextual();
-        assertSame(text, instance.getText());
-
-        text = "something awesome";
-        instance.setText(text);
-        assertSame(text, instance.getText());
-
-        text = null;
-        instance.setText(text);
-        assertSame(text, instance.getText());
-
-        text = "something else";
-        instance.setText(text);
-        assertSame(text, instance.getText());
-
-        text = "";
-        instance.setText(text);
-        assertSame(text, instance.getText());
+        PropertyChecker.checkGetSetSame(instance::getText, instance::setText,
+            "",
+            Arrays.asList("something awesome", null, "something else", ""));
     }
 
 }

@@ -14,6 +14,8 @@
 
 package gov.sandia.cognition.util;
 
+import gov.sandia.cognition.testutil.PropertyChecker;
+import java.util.Arrays;
 import java.util.Random;
 import org.junit.Test;
 import static org.junit.Assert.*;
@@ -69,25 +71,11 @@ public class DefaultIdentifiedValueTest
     @Test
     public void testSetIdentifier()
     {
-        Long identifier = null;
         DefaultIdentifiedValue<Long, String> instance = new DefaultIdentifiedValue<Long, String>();
-        assertSame(identifier, instance.getIdentifier());
-
-        identifier = random.nextLong();
-        instance.setIdentifier(identifier);
-        assertSame(identifier, instance.getIdentifier());
-        
-        identifier = 1L;
-        instance.setIdentifier(identifier);
-        assertSame(identifier, instance.getIdentifier());
-
-        identifier = null;
-        instance.setIdentifier(identifier);
-        assertSame(identifier, instance.getIdentifier());
-
-        identifier = random.nextLong();
-        instance.setIdentifier(identifier);
-        assertSame(identifier, instance.getIdentifier());
+        PropertyChecker.checkGetSetSame(instance::getIdentifier,
+            instance::setIdentifier,
+            null,
+            Arrays.asList(random.nextLong(), 1L, null, random.nextLong()));
     }
 
     /**

@@ -21,9 +21,11 @@ import gov.sandia.cognition.math.matrix.SparseVectorFactory;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.mtj.SparseMatrixFactoryMTJ;
+import gov.sandia.cognition.testutil.PropertyChecker;
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Random;
 import org.junit.Test;
 import static org.junit.Assert.*;
@@ -195,19 +197,12 @@ public class ProbabilisticLatentSemanticAnalysisTest
     {
         ProbabilisticLatentSemanticAnalysis instance =
             new ProbabilisticLatentSemanticAnalysis();
-        assertNotNull(instance.getRandom());
-
         Random random = new Random(1);
-        instance.setRandom(random);
-        assertSame(random, instance.getRandom());
-
-        random = new Random(1);
-        instance.setRandom(random);
-        assertSame(random, instance.getRandom());
-
-        random = null;
-        instance.setRandom(random);
-        assertSame(random, instance.getRandom());
+        assertNotNull(instance.getRandom());
+        PropertyChecker.checkGetSetSame(instance::getRandom,
+            instance::setRandom,
+            instance.getRandom(),
+            Arrays.asList(random, new Random(1), null));
     }
 
     /**
@@ -219,15 +214,10 @@ public class ProbabilisticLatentSemanticAnalysisTest
         VectorFactory<? extends Vector> vectorFactory = VectorFactory.getDefault();
         ProbabilisticLatentSemanticAnalysis instance =
             new ProbabilisticLatentSemanticAnalysis();
-        assertSame(vectorFactory, instance.getVectorFactory());
-
-        vectorFactory = SparseVectorFactory.getDefault();
-        instance.setVectorFactory(vectorFactory);
-        assertSame(vectorFactory, instance.getVectorFactory());
-        
-        vectorFactory = null;
-        instance.setVectorFactory(vectorFactory);
-        assertSame(vectorFactory, instance.getVectorFactory());
+        PropertyChecker.checkGetSetSame(instance::getVectorFactory,
+            instance::setVectorFactory,
+            vectorFactory,
+            Arrays.asList(SparseVectorFactory.getDefault(), null));
     }
 
     /**
@@ -297,22 +287,13 @@ public class ProbabilisticLatentSemanticAnalysisTest
     @Test
     public void testSetMinimumChange()
     {
-        double minimumChange = ProbabilisticLatentSemanticAnalysis.DEFAULT_MINIMUM_CHANGE;
         ProbabilisticLatentSemanticAnalysis instance =
             new ProbabilisticLatentSemanticAnalysis();
-        assertEquals(minimumChange, instance.getMinimumChange(), 0.0);
-
-        minimumChange = 0.0;
-        instance.setMinimumChange(minimumChange);
-        assertEquals(minimumChange, instance.getMinimumChange(), 0.0);
-
-        minimumChange = 2.4;
-        instance.setMinimumChange(minimumChange);
-        assertEquals(minimumChange, instance.getMinimumChange(), 0.0);
-
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setMinimumChange(-0.1));
-        assertEquals(minimumChange, instance.getMinimumChange(), 0.0);
+        PropertyChecker.checkGetSet(instance::getMinimumChange,
+            instance::setMinimumChange,
+            ProbabilisticLatentSemanticAnalysis.DEFAULT_MINIMUM_CHANGE,
+            Arrays.asList(0.0, 2.4),
+            Arrays.asList(-0.1));
     }
 }
 /*

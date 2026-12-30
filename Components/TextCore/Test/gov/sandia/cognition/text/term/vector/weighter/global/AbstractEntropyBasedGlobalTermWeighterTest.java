@@ -20,6 +20,8 @@ import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.VectorUtil;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import gov.sandia.cognition.testutil.PropertyChecker;
+import java.util.Arrays;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
@@ -171,22 +173,12 @@ public class AbstractEntropyBasedGlobalTermWeighterTest
     @Test
     public void testSetTermEntropiesSum()
     {
-        Vector termEntropiesSum = null;
         AbstractEntropyBasedGlobalTermWeighter instance =
             new DummyEntropyBasedGlobalTermWeighter();
-        assertSame(termEntropiesSum, instance.getTermEntropiesSum());
-
-        termEntropiesSum = new Vector2();
-        instance.setTermEntropiesSum(termEntropiesSum);
-        assertSame(termEntropiesSum, instance.getTermEntropiesSum());
-
-        termEntropiesSum = new Vector3();
-        instance.setTermEntropiesSum(termEntropiesSum);
-        assertSame(termEntropiesSum, instance.getTermEntropiesSum());
-
-        termEntropiesSum = null;
-        instance.setTermEntropiesSum(termEntropiesSum);
-        assertSame(termEntropiesSum, instance.getTermEntropiesSum());
+        PropertyChecker.checkGetSetSame(instance::getTermEntropiesSum,
+            instance::setTermEntropiesSum,
+            null,
+            Arrays.asList(new Vector2(), new Vector3(), null));
     }
 
     public static class DummyEntropyBasedGlobalTermWeighter

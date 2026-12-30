@@ -24,10 +24,12 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.mtj.DenseMatrixFactoryMTJ;
 import gov.sandia.cognition.math.matrix.mtj.SparseMatrixFactoryMTJ;
+import gov.sandia.cognition.testutil.PropertyChecker;
 import gov.sandia.cognition.text.relation.SimilarityFunction;
 import gov.sandia.cognition.text.term.DefaultTerm;
 import gov.sandia.cognition.text.term.DefaultTermIndex;
 import java.util.ArrayList;
+import java.util.Arrays;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
@@ -209,23 +211,13 @@ public class TermVectorSimilarityNetworkCreatorTest
     @Test
     public void testSetEffectiveZero()
     {
-        double effectiveZero = 0.0;
         TermVectorSimilarityNetworkCreator instance =
             new TermVectorSimilarityNetworkCreator();
-        assertEquals(effectiveZero, instance.getEffectiveZero(), 0.0);
-
-        effectiveZero = 0.1;
-        instance.setEffectiveZero(effectiveZero);
-        assertEquals(effectiveZero, instance.getEffectiveZero(), 0.0);
-        
-        effectiveZero = 0.2;
-        instance.setEffectiveZero(effectiveZero);
-        assertEquals(effectiveZero, instance.getEffectiveZero(), 0.0);
-
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setEffectiveZero(-0.1));
-
-        assertEquals(effectiveZero, instance.getEffectiveZero(), 0.0);
+        PropertyChecker.checkGetSet(instance::getEffectiveZero,
+            instance::setEffectiveZero,
+            0.0,
+            Arrays.asList(0.1, 0.2),
+            Arrays.asList(-0.1));
     }
 
     /**

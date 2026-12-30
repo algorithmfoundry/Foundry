@@ -14,7 +14,9 @@
 
 package gov.sandia.cognition.util;
 
+import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.LinkedList;
 import junit.framework.TestCase;
 
@@ -70,18 +72,11 @@ public class DefaultNamedValueTest
      */
     public void testSetName()
     {
-        DefaultNamedValue<Integer> instance = new DefaultNamedValue<Integer>();
-        assertNull(instance.getName());
-
-        instance.setName("name1");
-        assertEquals("name1", instance.getName());
-
-        instance.setName("name2");
-        assertEquals("name2", instance.getName());
-
-        instance.setName(null);
-        assertNull(instance.getName());
         System.out.println("setName");
+        DefaultNamedValue<Integer> instance = new DefaultNamedValue<Integer>();
+        PropertyChecker.checkGetSet(instance::getName, instance::setName,
+            null,
+            Arrays.asList("name1", "name2", null));
     }
 
     /**

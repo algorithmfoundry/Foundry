@@ -14,6 +14,8 @@
 
 package gov.sandia.cognition.util;
 
+import gov.sandia.cognition.testutil.PropertyChecker;
+import java.util.Arrays;
 import junit.framework.TestCase;
 
 /**
@@ -90,16 +92,9 @@ public class DefaultWeightedValueTest
     public void testSetWeight()
     {
         DefaultWeightedValue<String> instance = new DefaultWeightedValue<String>();
-        assertEquals(DefaultWeightedValue.DEFAULT_WEIGHT, instance.getWeight());
-
-        instance.setWeight(4.7);
-        assertEquals(4.7, instance.getWeight());
-
-        instance.setWeight(-7.4);
-        assertEquals(-7.4, instance.getWeight());
-
-        instance.setWeight(0.0);
-        assertEquals(0.0, instance.getWeight());
+        PropertyChecker.checkGetSet(instance::getWeight, instance::setWeight,
+            DefaultWeightedValue.DEFAULT_WEIGHT,
+            Arrays.asList(4.7, -7.4, 0.0));
     }
 
     /**
@@ -116,19 +111,9 @@ public class DefaultWeightedValueTest
     public void testSetValue()
     {
         DefaultWeightedValue<String> instance = new DefaultWeightedValue<String>();
-        assertNull(instance.getValue());
-
-        instance.setValue("test1");
-        assertEquals("test1", instance.getValue());
-
-        instance.setValue("test2");
-        assertEquals("test2", instance.getValue());
-
-        instance.setValue("");
-        assertEquals("", instance.getValue());
-
-        instance.setValue(null);
-        assertNull(instance.getValue());
+        PropertyChecker.checkGetSet(instance::getValue, instance::setValue,
+            null,
+            Arrays.asList("test1", "test2", "", null));
     }
 
     public void testComparator()

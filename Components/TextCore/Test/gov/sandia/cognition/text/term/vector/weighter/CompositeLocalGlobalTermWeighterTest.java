@@ -16,6 +16,7 @@ package gov.sandia.cognition.text.term.vector.weighter;
 
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import gov.sandia.cognition.testutil.PropertyChecker;
 import gov.sandia.cognition.text.term.vector.weighter.global.EntropyGlobalTermWeighter;
 import gov.sandia.cognition.text.term.vector.weighter.global.GlobalTermWeighter;
 import gov.sandia.cognition.text.term.vector.weighter.global.InverseDocumentFrequencyGlobalTermWeighter;
@@ -24,6 +25,7 @@ import gov.sandia.cognition.text.term.vector.weighter.local.LocalTermWeighter;
 import gov.sandia.cognition.text.term.vector.weighter.local.TermFrequencyLocalTermWeighter;
 import gov.sandia.cognition.text.term.vector.weighter.normalize.TermWeightNormalizer;
 import gov.sandia.cognition.text.term.vector.weighter.normalize.UnitTermWeightNormalizer;
+import java.util.Arrays;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
@@ -186,26 +188,15 @@ public class CompositeLocalGlobalTermWeighterTest
     @Test
     public void testSetLocalWeighter()
     {
-        LocalTermWeighter localWeighter = null;
         CompositeLocalGlobalTermWeighter instance =
             new CompositeLocalGlobalTermWeighter();
-        assertSame(localWeighter, instance.getLocalWeighter());
-
-        localWeighter = new TermFrequencyLocalTermWeighter();
-        instance.setLocalWeighter(localWeighter);
-        assertSame(localWeighter, instance.getLocalWeighter());
-
-        localWeighter = new BinaryLocalTermWeighter();
-        instance.setLocalWeighter(localWeighter);
-        assertSame(localWeighter, instance.getLocalWeighter());
-
-        localWeighter = null;
-        instance.setLocalWeighter(localWeighter);
-        assertSame(localWeighter, instance.getLocalWeighter());
-
-        localWeighter = new TermFrequencyLocalTermWeighter();
-        instance.setLocalWeighter(localWeighter);
-        assertSame(localWeighter, instance.getLocalWeighter());
+        PropertyChecker.checkGetSetSame(instance::getLocalWeighter,
+            instance::setLocalWeighter,
+            null,
+            Arrays.asList(
+                new TermFrequencyLocalTermWeighter(),
+                new BinaryLocalTermWeighter(), null,
+                new TermFrequencyLocalTermWeighter()));
     }
 
     /**
@@ -223,26 +214,15 @@ public class CompositeLocalGlobalTermWeighterTest
     @Test
     public void testSetGlobalWeighter()
     {
-        GlobalTermWeighter globalWeighter = null;
         CompositeLocalGlobalTermWeighter instance =
             new CompositeLocalGlobalTermWeighter();
-        assertSame(globalWeighter, instance.getGlobalWeighter());
-
-        globalWeighter = new InverseDocumentFrequencyGlobalTermWeighter();
-        instance.setGlobalWeighter(globalWeighter);
-        assertSame(globalWeighter, instance.getGlobalWeighter());
-
-        globalWeighter = new EntropyGlobalTermWeighter();
-        instance.setGlobalWeighter(globalWeighter);
-        assertSame(globalWeighter, instance.getGlobalWeighter());
-
-        globalWeighter = null;
-        instance.setGlobalWeighter(globalWeighter);
-        assertSame(globalWeighter, instance.getGlobalWeighter());
-
-        globalWeighter = new InverseDocumentFrequencyGlobalTermWeighter();
-        instance.setGlobalWeighter(globalWeighter);
-        assertSame(globalWeighter, instance.getGlobalWeighter());
+        PropertyChecker.checkGetSetSame(instance::getGlobalWeighter,
+            instance::setGlobalWeighter,
+            null,
+            Arrays.asList(
+                new InverseDocumentFrequencyGlobalTermWeighter(),
+                new EntropyGlobalTermWeighter(), null,
+                new InverseDocumentFrequencyGlobalTermWeighter()));
     }
 
     /**
@@ -260,26 +240,14 @@ public class CompositeLocalGlobalTermWeighterTest
     @Test
     public void testSetNormalizer()
     {
-        TermWeightNormalizer normalizer = null;
         CompositeLocalGlobalTermWeighter instance =
             new CompositeLocalGlobalTermWeighter();
-        assertSame(normalizer, instance.getNormalizer());
-
-        normalizer = new UnitTermWeightNormalizer();
-        instance.setNormalizer(normalizer);
-        assertSame(normalizer, instance.getNormalizer());
-
-        normalizer = new UnitTermWeightNormalizer();
-        instance.setNormalizer(normalizer);
-        assertSame(normalizer, instance.getNormalizer());
-
-        normalizer = null;
-        instance.setNormalizer(normalizer);
-        assertSame(normalizer, instance.getNormalizer());
-
-        normalizer = new UnitTermWeightNormalizer();
-        instance.setNormalizer(normalizer);
-        assertSame(normalizer, instance.getNormalizer());
+        PropertyChecker.checkGetSetSame(instance::getNormalizer,
+            instance::setNormalizer,
+            null,
+            Arrays.asList(
+                new UnitTermWeightNormalizer(), new UnitTermWeightNormalizer(),
+                null, new UnitTermWeightNormalizer()));
     }
 
 }

@@ -14,6 +14,8 @@
 
 package gov.sandia.cognition.text;
 
+import gov.sandia.cognition.testutil.PropertyChecker;
+import java.util.Arrays;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
@@ -62,25 +64,11 @@ public class AbstractOccurrenceInTextTest
     @Test
     public void testSetStart()
     {
-        int start = 0;
         AbstractOccurrenceInText<?> instance = new DummyOccurrenceInText();
-        assertEquals(start, instance.getStart());
-
-        start = 1;
-        instance.setStart(start);
-        assertEquals(start, instance.getStart());
-
-        start = 2;
-        instance.setStart(start);
-        assertEquals(start, instance.getStart());
-        
-        start = 1;
-        instance.setStart(start);
-        assertEquals(start, instance.getStart());
-
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setStart(-1));
-        assertEquals(start, instance.getStart());
+        PropertyChecker.checkGetSet(instance::getStart, instance::setStart,
+            0,
+            Arrays.asList(1, 2, 1),
+            Arrays.asList(-1));
     }
 
     /**
@@ -98,25 +86,11 @@ public class AbstractOccurrenceInTextTest
     @Test
     public void testSetLength()
     {
-        int length = 0;
         AbstractOccurrenceInText<?> instance = new DummyOccurrenceInText();
-        assertEquals(length, instance.getLength());
-
-        length = 1;
-        instance.setLength(length);
-        assertEquals(length, instance.getLength());
-
-        length = 2;
-        instance.setLength(length);
-        assertEquals(length, instance.getLength());
-
-        length = 1;
-        instance.setLength(length);
-        assertEquals(length, instance.getLength());
-
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setLength(-1));
-        assertEquals(length, instance.getLength());
+        PropertyChecker.checkGetSet(instance::getLength, instance::setLength,
+            0,
+            Arrays.asList(1, 2, 1),
+            Arrays.asList(-1));
     }
 
     class DummyOccurrenceInText

@@ -15,9 +15,11 @@
 package gov.sandia.cognition.text.term.filter;
 
 import gov.sandia.cognition.evaluator.Evaluator;
+import gov.sandia.cognition.testutil.PropertyChecker;
 import gov.sandia.cognition.text.term.DefaultTerm;
 import gov.sandia.cognition.text.term.DefaultTermOccurrence;
 import gov.sandia.cognition.text.term.TermOccurrence;
+import java.util.Arrays;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
@@ -83,25 +85,11 @@ public class StringEvaluatorSingleTermFilterTest
     @Test
     public void testSetEvaluator()
     {
-        Evaluator<String, String> evaluator = null;
         StringEvaluatorSingleTermFilter instance = new StringEvaluatorSingleTermFilter();
-        assertSame(evaluator, instance.getEvaluator());
-
-        evaluator = new AppendA();
-        instance.setEvaluator(evaluator);
-        assertSame(evaluator, instance.getEvaluator());
-        
-        evaluator = new AppendA();
-        instance.setEvaluator(evaluator);
-        assertSame(evaluator, instance.getEvaluator());
-
-        evaluator = null;
-        instance.setEvaluator(evaluator);
-        assertSame(evaluator, instance.getEvaluator());
-
-        evaluator = new AppendA();
-        instance.setEvaluator(evaluator);
-        assertSame(evaluator, instance.getEvaluator());
+        PropertyChecker.checkGetSetSame(instance::getEvaluator,
+            instance::setEvaluator,
+            null,
+            Arrays.asList(new AppendA(), new AppendA(), null, new AppendA()));
     }
 
     public static class AppendA

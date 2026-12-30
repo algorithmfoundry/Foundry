@@ -15,6 +15,8 @@
 package gov.sandia.cognition.math.matrix;
 
 import gov.sandia.cognition.math.matrix.mtj.DenseVectorFactoryMTJ;
+import gov.sandia.cognition.testutil.PropertyChecker;
+import java.util.Arrays;
 import junit.framework.TestCase;
 
 /**
@@ -66,20 +68,12 @@ public class DefaultVectorFactoryContainerTest
     {
         VectorFactory<?> vectorFactory = VectorFactory.getDefault();
         DefaultVectorFactoryContainer instance = new DefaultVectorFactoryContainer();
-        assertSame(vectorFactory, instance.getVectorFactory());
-
-        vectorFactory = new DenseVectorFactoryMTJ();
-        instance.setVectorFactory(vectorFactory);
-        assertSame(vectorFactory, instance.getVectorFactory());
-
-
-        vectorFactory = new DenseVectorFactoryMTJ();
-        instance.setVectorFactory(vectorFactory);
-        assertSame(vectorFactory, instance.getVectorFactory());
-
-        vectorFactory = null;
-        instance.setVectorFactory(vectorFactory);
-        assertSame(vectorFactory, instance.getVectorFactory());
+        PropertyChecker.checkGetSetSame(instance::getVectorFactory,
+            instance::setVectorFactory,
+            vectorFactory,
+            Arrays.asList(
+                new DenseVectorFactoryMTJ(), new DenseVectorFactoryMTJ(),
+                null));
     }
 
 }

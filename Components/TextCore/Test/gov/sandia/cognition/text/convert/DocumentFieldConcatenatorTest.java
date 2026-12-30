@@ -12,6 +12,7 @@
 
 package gov.sandia.cognition.text.convert;
 
+import gov.sandia.cognition.testutil.PropertyChecker;
 import gov.sandia.cognition.text.document.AbstractDocument;
 import gov.sandia.cognition.text.document.DefaultDocument;
 import gov.sandia.cognition.text.document.DefaultTextField;
@@ -144,25 +145,11 @@ public class DocumentFieldConcatenatorTest
     @Test
     public void testSetFieldSeparator()
     {
-        String fieldSeparator = DocumentFieldConcatenator.DEFAULT_FIELD_SEPARATOR;
         DocumentFieldConcatenator instance = new DocumentFieldConcatenator();
-        assertSame(fieldSeparator, instance.getFieldSeparator());
-
-        fieldSeparator = " ";
-        instance.setFieldSeparator(fieldSeparator);
-        assertSame(fieldSeparator, instance.getFieldSeparator());
-
-        fieldSeparator = "";
-        instance.setFieldSeparator(fieldSeparator);
-        assertSame(fieldSeparator, instance.getFieldSeparator());
-
-        fieldSeparator = null;
-        instance.setFieldSeparator(fieldSeparator);
-        assertSame(fieldSeparator, instance.getFieldSeparator());
-
-        fieldSeparator = "\n";
-        instance.setFieldSeparator(fieldSeparator);
-        assertSame(fieldSeparator, instance.getFieldSeparator());
+        PropertyChecker.checkGetSetSame(instance::getFieldSeparator,
+            instance::setFieldSeparator,
+            DocumentFieldConcatenator.DEFAULT_FIELD_SEPARATOR,
+            Arrays.asList(" ", "", null, "\n"));
     }
 
 }

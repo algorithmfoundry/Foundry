@@ -14,9 +14,11 @@
 
 package gov.sandia.cognition.text.term.filter;
 
+import gov.sandia.cognition.testutil.PropertyChecker;
 import gov.sandia.cognition.text.term.DefaultTerm;
 import gov.sandia.cognition.text.term.DefaultTermOccurrence;
 import gov.sandia.cognition.text.term.TermOccurrence;
+import java.util.Arrays;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
@@ -123,33 +125,12 @@ public class TermLengthFilterTest
     @Test
     public void testSetMinimumLength()
     {
-        Integer minimumLength = TermLengthFilter.DEFAULT_MINIMUM_LENGTH;
         TermLengthFilter instance = new TermLengthFilter();
-        assertEquals(minimumLength, instance.getMinimumLength());
-
-        minimumLength = 4;
-        instance.setMinimumLength(minimumLength);
-        assertEquals(minimumLength, instance.getMinimumLength());
-
-        minimumLength = null;
-        instance.setMinimumLength(minimumLength);
-        assertEquals(minimumLength, instance.getMinimumLength());
-
-        minimumLength = 50;
-        instance.setMinimumLength(minimumLength);
-        assertEquals(minimumLength, instance.getMinimumLength());
-
-        minimumLength = 0;
-        instance.setMinimumLength(minimumLength);
-        assertEquals(minimumLength, instance.getMinimumLength());
-
-        minimumLength = 5;
-        instance.setMinimumLength(minimumLength);
-        assertEquals(minimumLength, instance.getMinimumLength());
-
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setMinimumLength(-1));
-        assertEquals(minimumLength, instance.getMinimumLength());
+        PropertyChecker.checkGetSet(instance::getMinimumLength,
+            instance::setMinimumLength,
+            TermLengthFilter.DEFAULT_MINIMUM_LENGTH,
+            Arrays.asList(4, null, 50, 0, 5),
+            Arrays.asList(-1));
     }
 
     /**
@@ -167,29 +148,12 @@ public class TermLengthFilterTest
     @Test
     public void testSetMaximumLength()
     {
-        Integer maximumLength = TermLengthFilter.DEFAULT_MAXIMUM_LENGTH;
         TermLengthFilter instance = new TermLengthFilter();
-        assertEquals(maximumLength, instance.getMaximumLength());
-
-        maximumLength = 4;
-        instance.setMaximumLength(maximumLength);
-        assertEquals(maximumLength, instance.getMaximumLength());
-
-        maximumLength = null;
-        instance.setMaximumLength(maximumLength);
-        assertEquals(maximumLength, instance.getMaximumLength());
-
-        maximumLength = 1;
-        instance.setMaximumLength(maximumLength);
-        assertEquals(maximumLength, instance.getMaximumLength());
-
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setMaximumLength(0));
-        assertEquals(maximumLength, instance.getMaximumLength());
-
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setMaximumLength(-1));
-        assertEquals(maximumLength, instance.getMaximumLength());
+        PropertyChecker.checkGetSet(instance::getMaximumLength,
+            instance::setMaximumLength,
+            TermLengthFilter.DEFAULT_MAXIMUM_LENGTH,
+            Arrays.asList(4, null, 1),
+            Arrays.asList(0, -1));
     }
 
 }

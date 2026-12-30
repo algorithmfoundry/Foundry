@@ -18,11 +18,13 @@ import gov.sandia.cognition.collection.CollectionUtil;
 import gov.sandia.cognition.math.matrix.DimensionalityMismatchException;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
+import gov.sandia.cognition.testutil.PropertyChecker;
 import gov.sandia.cognition.text.term.DefaultIndexedTerm;
 import gov.sandia.cognition.text.term.DefaultTerm;
 import gov.sandia.cognition.text.term.DefaultTermIndex;
 import gov.sandia.cognition.text.term.IndexedTerm;
 import gov.sandia.cognition.text.term.Term;
+import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.Set;
 import org.junit.Test;
@@ -486,15 +488,10 @@ public class MatrixBasedTermSimilarityNetworkTest
         Matrix similarities = MatrixFactory.getDefault().createMatrix(0, 0);
         MatrixBasedTermSimilarityNetwork instance =
             new MatrixBasedTermSimilarityNetwork(termIndex, similarities);
-        assertSame(termIndex, instance.getTermIndex());
-
-        termIndex = new DefaultTermIndex();
-        instance.setTermIndex(termIndex);
-        assertSame(termIndex, instance.getTermIndex());
-
-        termIndex = null;
-        instance.setTermIndex(termIndex);
-        assertSame(termIndex, instance.getTermIndex());
+        PropertyChecker.checkGetSetSame(instance::getTermIndex,
+            instance::setTermIndex,
+            termIndex,
+            Arrays.asList(new DefaultTermIndex(), null));
     }
 
     /**

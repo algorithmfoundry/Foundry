@@ -16,6 +16,7 @@ package gov.sandia.cognition.util;
 
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
@@ -110,22 +111,10 @@ public class DefaultTripleTest
      */
     public void testSetFirst()
     {
-        Object first = null;
         DefaultTriple<Object, Object, Object> instance = new DefaultTriple<Object, Object, Object>();
-        assertSame(first, instance.getFirst());
-        
-        first = new Object();
-        instance.setFirst(first);
-        assertSame(first, instance.getFirst());
-        
-        first = new Object();
-        instance.setFirst(first);
-        assertSame(first, instance.getFirst());
-        
-        
-        first = null;
-        instance.setFirst(first);
-        assertSame(first, instance.getFirst());
+        PropertyChecker.checkGetSetSame(instance::getFirst, instance::setFirst,
+            null,
+            Arrays.asList(new Object(), new Object(), null));
     }
 
     /**
@@ -141,21 +130,11 @@ public class DefaultTripleTest
      */
     public void testSetSecond()
     {
-        Object second = null;
         DefaultTriple<Object, Object, Object> instance = new DefaultTriple<Object, Object, Object>();
-        assertSame(second, instance.getSecond());
-        
-        second = new Object();
-        instance.setSecond(second);
-        assertSame(second, instance.getSecond());
-        
-        second = new Object();
-        instance.setSecond(second);
-        assertSame(second, instance.getSecond());
-        
-        second = null;
-        instance.setSecond(second);
-        assertSame(second, instance.getSecond());
+        PropertyChecker.checkGetSetSame(instance::getSecond,
+            instance::setSecond,
+            null,
+            Arrays.asList(new Object(), new Object(), null));
     }
 
     /**
@@ -171,21 +150,10 @@ public class DefaultTripleTest
      */
     public void testSetThird()
     {
-        Object third = null;
         DefaultTriple<Object, Object, Object> instance = new DefaultTriple<Object, Object, Object>();
-        assertSame(third, instance.getThird());
-        
-        third = new Object();
-        instance.setThird(third);
-        assertSame(third, instance.getThird());
-        
-        third = new Object();
-        instance.setThird(third);
-        assertSame(third, instance.getThird());
-        
-        third = null;
-        instance.setThird(third);
-        assertSame(third, instance.getThird());
+        PropertyChecker.checkGetSetSame(instance::getThird, instance::setThird,
+            null,
+            Arrays.asList(new Object(), new Object(), null));
     }
 
     /**

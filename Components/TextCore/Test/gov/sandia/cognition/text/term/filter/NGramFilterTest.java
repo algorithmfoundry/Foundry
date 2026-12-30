@@ -14,12 +14,14 @@
 
 package gov.sandia.cognition.text.term.filter;
 
+import gov.sandia.cognition.testutil.PropertyChecker;
 import gov.sandia.cognition.text.term.DefaultTermNGram;
 import gov.sandia.cognition.text.term.DefaultTerm;
 import gov.sandia.cognition.text.term.DefaultTermOccurrence;
 import gov.sandia.cognition.text.term.TermNGram;
 import gov.sandia.cognition.text.term.Term;
 import gov.sandia.cognition.text.term.TermOccurrence;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.Iterator;
 import java.util.LinkedList;
@@ -139,27 +141,11 @@ public class NGramFilterTest
     @Test
     public void testSetSize()
     {
-        int size = 2;
         NGramFilter instance = new NGramFilter();
-        assertEquals(size, instance.getSize());
-
-        size = 3;
-        instance.setSize(size);
-        assertEquals(size, instance.getSize());
-
-        size = 10;
-        instance.setSize(size);
-        assertEquals(size, instance.getSize());
-
-        assertThrows(IllegalArgumentException.class, () -> instance.setSize(1));
-        assertEquals(size, instance.getSize());
-
-        assertThrows(IllegalArgumentException.class, () -> instance.setSize(0));
-        assertEquals(size, instance.getSize());
-
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setSize(-1));
-        assertEquals(size, instance.getSize());
+        PropertyChecker.checkGetSet(instance::getSize, instance::setSize,
+            2,
+            Arrays.asList(3, 10),
+            Arrays.asList(1, 0, -1));
     }
 
 }

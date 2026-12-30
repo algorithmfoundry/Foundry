@@ -14,6 +14,8 @@
 
 package gov.sandia.cognition.text.term;
 
+import gov.sandia.cognition.testutil.PropertyChecker;
+import java.util.Arrays;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
@@ -140,17 +142,10 @@ public class DefaultIndexedTermTest
     @Test
     public void testSetTerm()
     {
-        DefaultTerm term = null;
         DefaultIndexedTerm instance = new DefaultIndexedTerm();
-        assertSame(term, instance.getTerm());
-
-        term = new DefaultTerm();
-        instance.setTerm(term);
-        assertSame(term, instance.getTerm());
-
-        term = null;
-        instance.setTerm(term);
-        assertSame(term, instance.getTerm());
+        PropertyChecker.checkGetSetSame(instance::getTerm, instance::setTerm,
+            null,
+            Arrays.asList(new DefaultTerm(), null));
     }
 
     /**
@@ -168,17 +163,10 @@ public class DefaultIndexedTermTest
     @Test
     public void testSetIndex()
     {
-        int index = -1;
         DefaultIndexedTerm instance = new DefaultIndexedTerm();
-        assertEquals(index, instance.getIndex());
-
-        index = 4;
-        instance.setIndex(index);
-        assertEquals(index, instance.getIndex());
-
-        index = 0;
-        instance.setIndex(index);
-        assertEquals(index, instance.getIndex());
+        PropertyChecker.checkGetSet(instance::getIndex, instance::setIndex,
+            -1,
+            Arrays.asList(4, 0));
     }
 
 

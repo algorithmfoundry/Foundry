@@ -14,7 +14,9 @@
 
 package gov.sandia.cognition.text.document;
 
+import gov.sandia.cognition.testutil.PropertyChecker;
 import java.text.DateFormat;
+import java.util.Arrays;
 import java.util.Date;
 import org.junit.Test;
 import static org.junit.Assert.*;
@@ -86,29 +88,12 @@ public class DefaultDateFieldTest
     @Test
     public void testSetDate()
     {
-        Date date = null;
         DefaultDateField instance = new DefaultDateField();
-        assertSame(date, instance.getDate());
-
-        date = new Date();
-        instance.setDate(date);
-        assertSame(date, instance.getDate());
-
-        date = new Date(987654321);
-        instance.setDate(date);
-        assertSame(date, instance.getDate());
-
-        date = null;
-        instance.setDate(date);
-        assertSame(date, instance.getDate());
-
-        date = new Date(0);
-        instance.setDate(date);
-        assertSame(date, instance.getDate());
-
-        date = new Date();
-        instance.setDate(date);
-        assertSame(date, instance.getDate());
+        PropertyChecker.checkGetSetSame(instance::getDate, instance::setDate,
+            null,
+            Arrays.asList(
+                new Date(), new Date(987654321), null, new Date(0),
+                new Date()));
     }
 
 }
