@@ -15,6 +15,7 @@
 package gov.sandia.cognition.text.spelling;
 
 import gov.sandia.cognition.statistics.distribution.DefaultDataDistribution;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.Arrays;
 import java.util.List;
 import org.junit.Test;
@@ -222,6 +223,23 @@ public class SimpleStatisticalSpellingCorrectorTest
         alphabet = new char[] { '1', 'z', '@' };
         instance.setAlphabet(alphabet);
         assertSame(alphabet, instance.getAlphabet());
+    }
+
+    /**
+     * Test of clone method, of class SimpleStatisticalSpellingCorrector.
+     */
+    @Test
+    public void testClone()
+    {
+        final SimpleStatisticalSpellingCorrector instance =
+            new SimpleStatisticalSpellingCorrector();
+        instance.add("a");
+        CloneChecker.check(instance);
+
+        instance.clone().add("a");
+        assertEquals(1.0, instance.getWordCounts().get("a"), 0.0);
+
+        CloneChecker.check(new SimpleStatisticalSpellingCorrector.Learner());
     }
 
 }

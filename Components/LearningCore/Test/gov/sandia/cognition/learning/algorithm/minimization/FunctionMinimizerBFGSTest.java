@@ -17,6 +17,7 @@ package gov.sandia.cognition.learning.algorithm.minimization;
 
 import gov.sandia.cognition.math.DifferentiableEvaluator;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.testutil.CloneChecker;
 
 /**
  * JUnit tests for class FunctionMinimizerBFGSTest
@@ -42,6 +43,14 @@ public class FunctionMinimizerBFGSTest
         return new FunctionMinimizerBFGS(
             FunctionMinimizerQuasiNewton.DEFAULT_LINE_MINIMIZER, null,
             this.TOLERANCE, this.MAX_ITERATIONS );
+    }
+
+    /**
+     * Test of clone method, of class FunctionMinimizerBFGS.
+     */
+    public void testClone()
+    {
+        CloneChecker.check(new FunctionMinimizerBFGS());
     }
 
 }

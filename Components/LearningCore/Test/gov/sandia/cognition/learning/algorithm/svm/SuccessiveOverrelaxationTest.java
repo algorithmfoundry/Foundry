@@ -21,6 +21,7 @@ import gov.sandia.cognition.learning.function.categorization.KernelBinaryCategor
 import gov.sandia.cognition.learning.function.kernel.LinearKernel;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.ArrayList;
 import junit.framework.TestCase;
 import static org.junit.Assert.assertThrows;
@@ -53,10 +54,8 @@ public class SuccessiveOverrelaxationTest
         final SuccessiveOverrelaxation<Vector> instance = new SuccessiveOverrelaxation<Vector>(
             LinearKernel.getInstance());
 
+        CloneChecker.check(instance);
         SuccessiveOverrelaxation<Vector> clone = (SuccessiveOverrelaxation<Vector>) instance.clone();
-        assertNotNull( clone );
-        assertNotSame( instance, clone );
-        assertNotNull( clone.getKernel() );
         assertSame( instance.getKernel(), clone.getKernel() );
     }
 

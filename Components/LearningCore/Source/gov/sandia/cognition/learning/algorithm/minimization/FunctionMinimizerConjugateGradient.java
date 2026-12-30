@@ -24,6 +24,7 @@ import gov.sandia.cognition.learning.algorithm.minimization.line.LineMinimizer;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.math.DifferentiableEvaluator;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.util.ObjectUtil;
 
 /**
  * Conjugate gradient method is a class of algorithms for finding the
@@ -163,6 +164,15 @@ public abstract class FunctionMinimizerConjugateGradient
         LineMinimizer<?> lineMinimizer )
     {
         this.lineMinimizer = lineMinimizer;
+    }
+
+    @Override
+    public FunctionMinimizerConjugateGradient clone()
+    {
+        final FunctionMinimizerConjugateGradient clone =
+            (FunctionMinimizerConjugateGradient) super.clone();
+        clone.lineMinimizer = ObjectUtil.cloneSafe(this.lineMinimizer);
+        return clone;
     }
 
     @Override

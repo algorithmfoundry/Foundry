@@ -16,6 +16,7 @@ package gov.sandia.cognition.learning.function.kernel;
 
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.Random;
 import junit.framework.Test;
 import junit.framework.TestCase;
@@ -76,9 +77,10 @@ public class SigmoidKernelTest
         double kappa = RANDOM.nextDouble();
         double constant = RANDOM.nextDouble();
         SigmoidKernel instance = new SigmoidKernel(kappa, constant);
-        
+
+        CloneChecker.check(instance);
+
         SigmoidKernel clone = instance.clone();
-        assertNotSame(instance, clone);
         assertEquals(kappa, clone.getKappa());
         assertEquals(constant, clone.getConstant());
     }

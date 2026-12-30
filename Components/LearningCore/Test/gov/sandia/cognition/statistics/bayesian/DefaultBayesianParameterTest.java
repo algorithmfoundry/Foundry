@@ -16,6 +16,7 @@ package gov.sandia.cognition.statistics.bayesian;
 
 import gov.sandia.cognition.statistics.Distribution;
 import gov.sandia.cognition.statistics.distribution.UnivariateGaussian;
+import gov.sandia.cognition.testutil.CloneChecker;
 import junit.framework.TestCase;
 import java.util.Random;
 
@@ -70,11 +71,7 @@ public class DefaultBayesianParameterTest
         DefaultBayesianParameter<Double,UnivariateGaussian,Distribution<Double>> instance =
             new DefaultBayesianParameter<Double,UnivariateGaussian,Distribution<Double>>(
             new UnivariateGaussian.PDF(), "mean", new UnivariateGaussian.PDF() );
-        DefaultBayesianParameter<Double,UnivariateGaussian,Distribution<Double>> clone = instance.clone();
-        assertNotSame( instance.getParameterPrior(), clone.getParameterPrior() );
-        assertNotSame( instance.getConditionalDistribution(), clone.getConditionalDistribution() );
-        assertEquals( instance.getName(), clone.getName() );
-        assertEquals( instance.getValue(), clone.getValue() );
+        CloneChecker.check(instance);
     }
 
 }

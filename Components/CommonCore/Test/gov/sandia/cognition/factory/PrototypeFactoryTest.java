@@ -15,6 +15,7 @@
 package gov.sandia.cognition.factory;
 
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.Random;
 import junit.framework.TestCase;
 
@@ -61,13 +62,10 @@ public class PrototypeFactoryTest extends TestCase
     {
         Vector3 prototype = Vector3.createRandom(this.random);
         PrototypeFactory<Vector3> instance = new PrototypeFactory<Vector3>(prototype);
+        CloneChecker.check(instance);
         PrototypeFactory<Vector3> clone = instance.clone();
-        assertNotNull(clone);
-        assertNotSame(instance, clone);
         assertEquals(prototype, clone.getPrototype());
-        assertEquals(instance.getPrototype(), clone.getPrototype());
         assertNotSame(prototype, clone.getPrototype());
-        assertNotSame(instance.getPrototype(), clone.getPrototype());
     }
 
     /**

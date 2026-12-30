@@ -68,11 +68,7 @@ public class GaussianConfidenceTest extends TestCase
         System.out.println("Statistic.clone");
 
         GaussianConfidence.Statistic instance = createStatisticInstance();
-        GaussianConfidence.Statistic clone = (GaussianConfidence.Statistic) instance.clone();
-
-        assertNotSame(instance, clone);
-        assertEquals(instance.getNullHypothesisProbability(), clone.getNullHypothesisProbability());
-        assertEquals(instance.getZ(), clone.getZ());
+        CloneChecker.check(instance);
     }
 
     /**

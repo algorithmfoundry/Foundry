@@ -20,6 +20,7 @@ import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.mtj.DenseVectorFactoryMTJ;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.Random;
 import junit.framework.TestCase;
 
@@ -70,9 +71,8 @@ public class VectorizableVectorConverterWithBiasTest
     {
         VectorizableVectorConverterWithBias instance =
             new VectorizableVectorConverterWithBias();
+        CloneChecker.check(instance);
         VectorizableVectorConverterWithBias clone = instance.clone();
-        assertNotNull(clone);
-        assertNotSame(clone, instance);
         assertSame(instance.getVectorFactory(), clone.getVectorFactory());
     }
 

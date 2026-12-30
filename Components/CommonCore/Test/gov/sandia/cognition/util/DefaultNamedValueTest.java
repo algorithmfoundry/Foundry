@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.util;
 
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -58,13 +59,7 @@ public class DefaultNamedValueTest
         System.out.println( "Clone" );
 
         DefaultNamedValue<Integer> instance = new DefaultNamedValue<Integer>( "a name", 10 );
-        DefaultNamedValue<Integer> clone = instance.clone();
-        assertNotNull( clone );
-        assertNotSame( instance, clone );
-        assertNotNull( clone.getName() );
-        assertEquals( instance.getName(), clone.getName() );
-        assertNotNull( clone.getValue() );
-        
+        CloneChecker.check(instance);
     }
 
     /**

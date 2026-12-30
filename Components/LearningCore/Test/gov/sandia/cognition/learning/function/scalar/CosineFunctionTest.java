@@ -16,6 +16,7 @@ package gov.sandia.cognition.learning.function.scalar;
 
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
+import gov.sandia.cognition.testutil.CloneChecker;
 import static org.junit.Assert.assertThrows;
 
 /**
@@ -77,14 +78,7 @@ public class CosineFunctionTest
     {
         System.out.println("clone");
         CosineFunction instance = new CosineFunction( RANDOM.nextGaussian(), RANDOM.nextGaussian(), RANDOM.nextGaussian() );
-        CosineFunction clone = instance.clone();
-        assertNotNull( clone );
-        assertNotSame( instance, clone );
-        assertEquals( instance.convertToVector(), clone.convertToVector() );
-        assertEquals( instance.getAmplitude(), clone.getAmplitude() );
-        assertEquals( instance.getFrequency(), clone.getFrequency() );
-        assertEquals( instance.getPhase(), clone.getPhase() );
-
+        CloneChecker.check(instance);
     }
 
     /**

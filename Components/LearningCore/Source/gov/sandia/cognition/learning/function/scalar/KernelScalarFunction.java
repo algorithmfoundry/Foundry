@@ -18,6 +18,7 @@ package gov.sandia.cognition.learning.function.scalar;
 import gov.sandia.cognition.learning.function.regression.Regressor;
 import gov.sandia.cognition.learning.function.kernel.DefaultKernelContainer;
 import gov.sandia.cognition.learning.function.kernel.Kernel;
+import gov.sandia.cognition.util.ObjectUtil;
 import gov.sandia.cognition.util.WeightedValue;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -102,6 +103,17 @@ public class KernelScalarFunction<InputType>
         this.setBias(other.getBias());
     }
     
+    @Override
+    public KernelScalarFunction<InputType> clone()
+    {
+        @SuppressWarnings("unchecked")
+        final KernelScalarFunction<InputType> clone =
+            (KernelScalarFunction<InputType>) super.clone();
+        clone.examples =
+            ObjectUtil.cloneSmartElementsAsArrayList(this.examples);
+        return clone;
+    }
+
     /**
      * Evaluates the given input vector as a double by:
      * 

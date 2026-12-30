@@ -22,6 +22,7 @@ import gov.sandia.cognition.learning.function.kernel.RadialBasisKernel;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import gov.sandia.cognition.util.DefaultWeightedValue;
 import java.util.ArrayList;
@@ -458,6 +459,17 @@ instance.setKernelCacheSize(0);
             SequentialMinimalOptimization.DEFAULT_KERNEL_CACHE_SIZE,
             Arrays.asList(0, 10),
             Arrays.asList(-1));
+    }
+
+    /**
+     * Test of clone method, of class SequentialMinimalOptimization.
+     */
+    public void testClone()
+    {
+        final SequentialMinimalOptimization<Vector> instance =
+            new SequentialMinimalOptimization<>();
+        instance.setRandom(this.random);
+        CloneChecker.check(instance);
     }
 
 }

@@ -13,6 +13,7 @@ import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.function.scalar.LinearFunction;
 import gov.sandia.cognition.math.UnivariateStatisticsUtil;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedList;
@@ -348,9 +349,9 @@ public class UnivariateLinearRegressionTest
         final UnivariateLinearRegression.SufficientStatistic instance =
             new UnivariateLinearRegression.SufficientStatistic();
         instance.update(1.0, 2.0);
+        CloneChecker.check(instance);
         final UnivariateLinearRegression.SufficientStatistic clone =
             instance.clone();
-        assertNotSame(instance, clone);
         clone.update(3.0, 8.0);
         assertEquals(1, instance.getCount());
         assertEquals(1.0, instance.getInputMean(), 0.0);

@@ -16,6 +16,7 @@ package gov.sandia.cognition.learning.function.kernel;
 
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.Arrays;
 import java.util.Random;
@@ -78,14 +79,15 @@ public class WeightedKernelTest
         PolynomialKernel kernel = new PolynomialKernel(2);
         WeightedKernel<Vector> instance = new WeightedKernel<Vector>(
             weight, kernel);
-        
+
+        CloneChecker.check(instance);
+
         WeightedKernel<Vector> clone = instance.clone();
-        assertNotSame(instance, clone);
         assertEquals(weight, clone.getWeight());
-        assertNotSame(instance.getKernel(), clone.getKernel());
         assertEquals(2, ((PolynomialKernel) clone.getKernel()).getDegree());
-        
+
         instance.setKernel(null);
+        CloneChecker.check(instance);
         clone = instance.clone();
         assertNull(clone.getKernel());
     }

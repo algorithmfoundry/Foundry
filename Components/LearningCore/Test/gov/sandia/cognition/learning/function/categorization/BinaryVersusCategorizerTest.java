@@ -23,6 +23,7 @@ import gov.sandia.cognition.learning.data.DefaultWeightedInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.util.DefaultPair;
 import gov.sandia.cognition.util.Pair;
 import java.util.HashSet;
@@ -89,9 +90,7 @@ public class BinaryVersusCategorizerTest
         BinaryVersusCategorizer<Vector, String> instance =
             new BinaryVersusCategorizer<Vector, String>();
 
-        BinaryVersusCategorizer<Vector, String> clone = instance.clone();
-        assertNotNull(clone);
-        assertNotSame(clone, instance);
+        CloneChecker.check(instance);
 
         instance.getCategories().add("a");
         instance.getCategories().add("b");
@@ -99,11 +98,7 @@ public class BinaryVersusCategorizerTest
             new DefaultPair<String, String>("a", "b"),
             new VectorElementThresholdCategorizer(0, 1.0));
 
-        clone = instance.clone();
-        assertNotNull(clone);
-        assertNotSame(clone, instance);
-        assertNotSame(clone.categoryPairsToEvaluatorMap, instance.categoryPairsToEvaluatorMap);
-        assertEquals(clone.categoryPairsToEvaluatorMap.keySet(), instance.categoryPairsToEvaluatorMap.keySet());
+        CloneChecker.check(instance);
     }
 
     /**

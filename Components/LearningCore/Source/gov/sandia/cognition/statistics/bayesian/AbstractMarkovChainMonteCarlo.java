@@ -88,7 +88,7 @@ public abstract class AbstractMarkovChainMonteCarlo<ObservationType,ParameterTyp
     {
         AbstractMarkovChainMonteCarlo<ObservationType,ParameterType> clone =
             (AbstractMarkovChainMonteCarlo<ObservationType,ParameterType>) super.clone();
-        clone.setRandom( ObjectUtil.cloneSmart( this.getRandom() ) );
+        clone.setRandom( ObjectUtil.deepCopy( this.getRandom() ) );
         clone.setCurrentParameter(
             ObjectUtil.cloneSmart( this.getCurrentParameter() ) );
         return clone;

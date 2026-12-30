@@ -20,6 +20,7 @@ import gov.sandia.cognition.statistics.distribution.BernoulliDistribution;
 import gov.sandia.cognition.statistics.distribution.BetaDistribution;
 import gov.sandia.cognition.statistics.distribution.UniformDistribution;
 import gov.sandia.cognition.statistics.distribution.UnivariateGaussian;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.ArrayList;
 import junit.framework.TestCase;
 import java.util.Random;
@@ -82,13 +83,7 @@ public class RejectionSamplingTest
             new DefaultBayesianParameter<Double,BernoulliDistribution.PMF,UniformDistribution.PDF>( conditional, "p", prior ) ) );
         instance.setRandom(RANDOM);
 
-        RejectionSampling<Number,Double> clone = instance.clone();
-        assertNotSame( instance, clone );
-        assertNotSame( instance.getRandom(), clone.getRandom() );
-        assertNotNull( clone.getUpdater() );
-        assertNotSame( instance.getUpdater(), clone.getUpdater() );
-        assertEquals( instance.getNumSamples(), clone.getNumSamples() );
-
+        CloneChecker.check(instance);
     }
 
 

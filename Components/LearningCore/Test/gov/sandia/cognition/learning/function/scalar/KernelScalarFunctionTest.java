@@ -19,6 +19,7 @@ import gov.sandia.cognition.math.matrix.DimensionalityMismatchException;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.util.DefaultWeightedValue;
 import gov.sandia.cognition.util.WeightedValue;
 import java.util.ArrayList;
@@ -100,16 +101,7 @@ public class KernelScalarFunctionTest
         KernelScalarFunction<Vector> instance =
             new KernelScalarFunction<Vector>(kernel, examples, bias);
 
-        KernelScalarFunction<Vector> clone =
-            (KernelScalarFunction<Vector>) instance.clone();
-        assertNotNull( clone );
-        assertNotSame( instance, clone );
-        assertEquals( instance.getBias(), clone.getBias() );
-        assertNotNull( clone.getExamples() );
-        assertSame( instance.getExamples(), clone.getExamples() );
-        assertNotNull( clone.getKernel() );
-        assertNotSame( instance.getKernel(), clone.getKernel() );
-
+        CloneChecker.check(instance);
     }
 
     /**

@@ -20,6 +20,7 @@ import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.learning.algorithm.AbstractBatchAndIncrementalLearner;
 import gov.sandia.cognition.statistics.distribution.DefaultDataDistribution;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ObjectUtil;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.Set;
@@ -97,6 +98,16 @@ public class SimpleStatisticalSpellingCorrector
 
         this.setWordCounts(wordCounts);
         this.setAlphabet(alphabet);
+    }
+
+    @Override
+    public SimpleStatisticalSpellingCorrector clone()
+    {
+        final SimpleStatisticalSpellingCorrector clone =
+            (SimpleStatisticalSpellingCorrector) super.clone();
+        clone.wordCounts = ObjectUtil.cloneSafe(this.wordCounts);
+        clone.alphabet = ObjectUtil.cloneSmart(this.alphabet);
+        return clone;
     }
 
     /**
@@ -389,6 +400,14 @@ public class SimpleStatisticalSpellingCorrector
             this.setAlphabet(alphabet);
         }
         
+        @Override
+        public Learner clone()
+        {
+            final Learner clone = (Learner) super.clone();
+            clone.alphabet = ObjectUtil.cloneSmart(this.alphabet);
+            return clone;
+        }
+
         @Override
         public SimpleStatisticalSpellingCorrector createInitialLearnedObject()
         {

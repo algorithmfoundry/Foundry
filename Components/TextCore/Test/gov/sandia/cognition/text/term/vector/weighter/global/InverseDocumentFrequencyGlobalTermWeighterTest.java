@@ -19,6 +19,7 @@ import gov.sandia.cognition.math.matrix.SparseVectorFactory;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import gov.sandia.cognition.testutil.CloneChecker;
 import org.junit.Test;
 import static gov.sandia.cognition.testutil.AssertUtil.*;
 import static org.junit.Assert.*;
@@ -64,25 +65,12 @@ public class InverseDocumentFrequencyGlobalTermWeighterTest
     public void testClone()
     {
         InverseDocumentFrequencyGlobalTermWeighter instance = new InverseDocumentFrequencyGlobalTermWeighter();
+        CloneChecker.check(instance);
         InverseDocumentFrequencyGlobalTermWeighter clone = instance.clone();
-        assertNotSame(clone, instance);
-        assertEquals(instance.getDimensionality(), clone.getDimensionality());
-        assertEquals(instance.getDocumentCount(), clone.getDocumentCount());
-        assertEquals(instance.getTermDocumentFrequencies(), clone.getTermDocumentFrequencies());
         assertEquals(instance.getTermGlobalFrequencies(), clone.getTermDocumentFrequencies());
-        assertEquals(instance.getInverseDocumentFrequency(), clone.getInverseDocumentFrequency());
 
         instance.add(new Vector3(3.0, 0.0, 1.0));
-        clone = instance.clone();
-        assertNotSame(clone, instance);
-        assertEquals(instance.getDimensionality(), clone.getDimensionality());
-        assertEquals(instance.getDocumentCount(), clone.getDocumentCount());
-        assertEquals(instance.getTermDocumentFrequencies(), clone.getTermDocumentFrequencies());
-        assertNotSame(instance.getTermDocumentFrequencies(), clone.getTermDocumentFrequencies());
-        assertEquals(instance.getTermGlobalFrequencies(), clone.getTermGlobalFrequencies());
-        assertNotSame(instance.getTermGlobalFrequencies(), clone.getTermGlobalFrequencies());
-        assertEquals(instance.getInverseDocumentFrequency(), clone.getInverseDocumentFrequency());
-        assertNotSame(instance.getInverseDocumentFrequency(), clone.getInverseDocumentFrequency());
+        CloneChecker.check(instance);
     }
 
     /**

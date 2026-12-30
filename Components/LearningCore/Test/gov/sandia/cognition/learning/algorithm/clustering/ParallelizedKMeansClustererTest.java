@@ -19,6 +19,7 @@ import gov.sandia.cognition.learning.algorithm.clustering.divergence.CentroidClu
 import gov.sandia.cognition.learning.algorithm.clustering.initializer.FixedClusterInitializer;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
@@ -66,18 +67,14 @@ public class ParallelizedKMeansClustererTest
     {
         System.out.println( "clone" );
         ParallelizedKMeansClusterer<?,?> instance = this.createClusterer();
+        CloneChecker.check(instance);
         ParallelizedKMeansClusterer<?,?> clone = instance.clone();
-        
-        assertNotNull( clone );
-        assertNotSame( instance, clone );
-        
+
         assertSame( instance.getClusters(), clone.getClusters() );
-        assertEquals( instance.getNumClusters(), clone.getNumClusters() );
         for( int i = 0; i < clone.getNumClusters(); i++ )
         {
             assertSame( instance.getCluster( i ), clone.getCluster( i ) );
         }
-        
     }
 
     /**

@@ -13,6 +13,7 @@ import gov.sandia.cognition.math.matrix.mtj.Vector1;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
 import gov.sandia.cognition.statistics.ClosedFormIntegerDistributionTestHarness;
+import gov.sandia.cognition.testutil.CloneChecker;
 import static org.junit.Assert.assertThrows;
 
 /**
@@ -180,10 +181,8 @@ public class UniformIntegerDistributionTest
     public void testClone()
     {
         UniformIntegerDistribution instance = this.createInstance();
+        CloneChecker.check(instance);
         UniformIntegerDistribution clone = instance.clone();
-        assertEquals(instance.getMinSupport(), clone.getMinSupport());
-        assertEquals(instance.getMaxSupport(), clone.getMaxSupport());
-        assertNotSame(instance, clone);
         assertNotSame(clone, instance.clone());
     }
 

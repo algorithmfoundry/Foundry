@@ -18,6 +18,7 @@ import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.data.WeightedInputOutputPair;
 import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
@@ -128,12 +129,8 @@ public class OneVersusAllCategorizerTest
     {
         final OneVersusAllCategorizer<Vector2, String> instance =
             this.createInstance();
+        CloneChecker.check(instance);
         final OneVersusAllCategorizer<Vector2, String> clone = instance.clone();
-        assertNotSame(instance, clone);
-        assertEquals(instance.getCategories(), clone.getCategories());
-        assertNotSame(instance.getCategories(), clone.getCategories());
-        assertEquals(instance.getBinaryCategorizers().keySet(),
-            clone.getBinaryCategorizers().keySet());
 
         // Changing the original does not change the clone.
         ((LinearBinaryCategorizer) instance.getBinaryCategorizers().get("a"))

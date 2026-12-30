@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.text.term;
 
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.EqualsChecker;
 import org.junit.Test;
 import static org.junit.Assert.*;
@@ -57,14 +58,14 @@ public class DefaultTermTest
     {
         String name = null;
         DefaultTerm instance = new DefaultTerm(name);
+        CloneChecker.check(instance);
         DefaultTerm clone = instance.clone();
-        assertNotSame(instance, clone);
         assertSame(instance.getName(), clone.getName());
 
         name = "test";
         instance.setText(name);
+        CloneChecker.check(instance);
         clone = instance.clone();
-        assertNotSame(instance, clone);
         assertSame(instance.getName(), clone.getName());
     }
 

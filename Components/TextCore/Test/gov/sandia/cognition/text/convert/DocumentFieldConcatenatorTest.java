@@ -12,6 +12,7 @@
 
 package gov.sandia.cognition.text.convert;
 
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import gov.sandia.cognition.text.document.AbstractDocument;
 import gov.sandia.cognition.text.document.DefaultDocument;
@@ -150,6 +151,17 @@ public class DocumentFieldConcatenatorTest
             instance::setFieldSeparator,
             DocumentFieldConcatenator.DEFAULT_FIELD_SEPARATOR,
             Arrays.asList(" ", "", null, "\n"));
+    }
+
+    /**
+     * Test of clone method, of class DocumentFieldConcatenator.
+     */
+    @Test
+    public void testClone()
+    {
+        final DocumentFieldConcatenator instance = new DocumentFieldConcatenator();
+        instance.getFieldNames().add("title");
+        CloneChecker.check(instance);
     }
 
 }

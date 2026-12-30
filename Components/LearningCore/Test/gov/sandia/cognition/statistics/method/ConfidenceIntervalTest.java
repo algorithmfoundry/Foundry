@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.statistics.method;
 
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.Arrays;
 import java.util.Random;
@@ -101,15 +102,7 @@ public class ConfidenceIntervalTest extends TestCase
 
         ConfidenceInterval instance = this.createInstance();
 
-        ConfidenceInterval clone = (ConfidenceInterval) instance.clone();
-
-        assertNotSame(clone, instance);
-
-        assertEquals(clone.getCentralValue(), instance.getCentralValue());
-        assertEquals(clone.getLowerBound(), instance.getLowerBound());
-        assertEquals(clone.getUpperBound(), instance.getUpperBound());
-        assertEquals(clone.getConfidence(), instance.getConfidence());
-        assertEquals(clone.getNumSamples(), instance.getNumSamples());
+        CloneChecker.check(instance);
     }
 
     /**

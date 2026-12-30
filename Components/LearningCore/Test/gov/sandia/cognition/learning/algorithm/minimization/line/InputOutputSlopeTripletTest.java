@@ -15,6 +15,7 @@ package gov.sandia.cognition.learning.algorithm.minimization.line;
 
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.Random;
 import junit.framework.TestCase;
 
@@ -49,12 +50,7 @@ public class InputOutputSlopeTripletTest
         System.out.println( "clone" );
         InputOutputSlopeTriplet instance =
             new InputOutputSlopeTriplet( r.nextDouble(), r.nextDouble(), r.nextDouble() );
-        InputOutputSlopeTriplet result = instance.clone();
-        assertNotNull( result );
-        assertNotSame( instance, result );
-        assertEquals( instance.getInput(), result.getInput() );
-        assertEquals( instance.getOutput(), result.getOutput() );
-        assertEquals( instance.getSlope(), result.getSlope() );
+        CloneChecker.check(instance);
     }
 
     /**

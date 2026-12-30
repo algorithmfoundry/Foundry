@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.text.term.filter;
 
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.text.term.DefaultTerm;
 import gov.sandia.cognition.text.term.DefaultTermOccurrence;
 import java.io.File;
@@ -68,11 +69,9 @@ public class DefaultStopListTest
     public void testClone()
     {
         DefaultStopList instance = new DefaultStopList(TEST_WORDS);
+        CloneChecker.check(instance);
         DefaultStopList clone = instance.clone();
-        assertNotSame(instance, clone);
         assertNotSame(clone, instance.clone());
-
-        assertNotSame(instance.words, clone.words);
         assertTestStopList(clone);
     }
 

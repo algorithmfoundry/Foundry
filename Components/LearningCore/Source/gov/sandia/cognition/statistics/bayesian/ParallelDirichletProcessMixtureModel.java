@@ -54,6 +54,17 @@ public class ParallelDirichletProcessMixtureModel<ObservationType>
         super();
     }
 
+    @Override
+    public ParallelDirichletProcessMixtureModel<ObservationType> clone()
+    {
+        final ParallelDirichletProcessMixtureModel<ObservationType> clone =
+            (ParallelDirichletProcessMixtureModel<ObservationType>) super.clone();
+        // The tasks use the model that created them.
+        clone.assignmentTasks = null;
+        clone.clusterUpdaterTasks = null;
+        return clone;
+    }
+
     public int getNumThreads()
     {
         return ParallelUtil.getNumThreads(this);

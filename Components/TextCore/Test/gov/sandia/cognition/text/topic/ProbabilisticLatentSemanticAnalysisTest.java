@@ -21,6 +21,7 @@ import gov.sandia.cognition.math.matrix.SparseVectorFactory;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.mtj.SparseMatrixFactoryMTJ;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
@@ -272,6 +273,18 @@ public class ProbabilisticLatentSemanticAnalysisTest
         assertEquals(requestedRank, instance.getRequestedRank());
     }
 
+
+    /**
+     * Test of clone method, of class ProbabilisticLatentSemanticAnalysis.
+     */
+    @Test
+    public void testClone()
+    {
+        final ProbabilisticLatentSemanticAnalysis instance =
+            new ProbabilisticLatentSemanticAnalysis();
+        instance.setRandom(new Random(1));
+        CloneChecker.check(instance);
+    }
 
     /**
      * Test of getMinimumChange method, of class ProbabilisticLatentSemanticAnalysis.

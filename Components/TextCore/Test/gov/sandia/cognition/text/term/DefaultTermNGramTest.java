@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.text.term;
 
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.List;
 import org.junit.Test;
 import static org.junit.Assert.*;
@@ -55,18 +56,12 @@ public class DefaultTermNGramTest
     public void testClone()
     {
         DefaultTermNGram instance = new DefaultTermNGram();
+        CloneChecker.check(instance);
         DefaultTermNGram clone = instance.clone();
-        assertNotNull(clone);
-        assertNotSame(instance, clone);
-        assertNotSame(instance.getTerms(), clone.getTerms());
-        assertEquals(instance.getTermCount(), clone.getTermCount());
 
         instance.setTerms(new DefaultTerm("a"), null, new DefaultTerm("foo"));
+        CloneChecker.check(instance);
         clone = instance.clone();
-        assertNotNull(clone);
-        assertNotSame(instance, clone);
-        assertNotSame(instance.getTerms(), clone.getTerms());
-        assertEquals(instance.getTermCount(), clone.getTermCount());
         assertSame(instance.getTerm(0), clone.getTerm(0));
         assertSame(instance.getTerm(1), clone.getTerm(1));
         assertSame(instance.getTerm(2), clone.getTerm(2));

@@ -15,6 +15,7 @@
 
 package gov.sandia.cognition.collection;
 
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.Iterator;
 import junit.framework.TestCase;
 import static org.junit.Assert.assertThrows;
@@ -143,10 +144,7 @@ public class IntegerSpanTest
     {
         System.out.println( "clone" );
         IntegerSpan instance = new IntegerSpan( 2, 3 );
-        IntegerSpan clone = instance.clone();
-        assertNotSame( instance, clone );
-        assertEquals( instance.getMinValue(), clone.getMinValue() );
-        assertEquals( instance.getMaxValue(), clone.getMaxValue() );
+        CloneChecker.check(instance);
     }
 
     /**

@@ -8,6 +8,7 @@
 
 package gov.sandia.cognition.learning.algorithm.ensemble;
 
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.util.WeightedValue;
 import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.learning.function.scalar.LinearFunction;
@@ -60,13 +61,9 @@ public class AbstractWeightedEnsembleTest
         AbstractWeightedEnsemble<Evaluator<Double, Double>> instance =
             new DummyWeightedEnsemble<Evaluator<Double, Double>>();
 
+        CloneChecker.check(instance);
         AbstractWeightedEnsemble<Evaluator<Double, Double>> clone =
             instance.clone();
-
-        assertNotSame(instance, clone);
-        assertEquals(instance.getMembers(), clone.getMembers());
-        assertNotSame(instance.getMembers(), clone.getMembers());
-        assertNotSame(instance.getMembers(), clone.getMembers());
         assertNotSame(clone, instance.clone());
     }
 

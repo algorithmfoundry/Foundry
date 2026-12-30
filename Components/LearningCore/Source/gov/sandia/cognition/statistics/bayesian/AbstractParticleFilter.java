@@ -61,6 +61,7 @@ public abstract class AbstractParticleFilter<ObservationType,ParameterType>
         AbstractParticleFilter<ObservationType,ParameterType> clone =
             (AbstractParticleFilter<ObservationType,ParameterType>) super.clone();
         clone.setUpdater( ObjectUtil.cloneSafe( this.getUpdater() ) );
+        clone.setRandom( ObjectUtil.deepCopy( this.getRandom() ) );
 
         return clone;
     }

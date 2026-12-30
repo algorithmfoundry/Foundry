@@ -16,6 +16,7 @@ import gov.sandia.cognition.learning.data.DefaultTargetEstimatePair;
 import java.util.LinkedList;
 import java.util.Random;
 import gov.sandia.cognition.learning.data.TargetEstimatePair;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.util.Pair;
 import java.util.Collection;
 import org.junit.Test;
@@ -98,16 +99,16 @@ public class DefaultConfusionMatrixTest
     public void testClone()
     {
         DefaultConfusionMatrix<String> instance = this.createEmptyInstance();
+        CloneChecker.check(instance);
         DefaultConfusionMatrix<String> clone = instance.clone();
-        assertNotSame(instance, clone);
         assertNotSame(clone, instance.clone());
 
         instance.add("a", "a");
         assertEquals(1.0, instance.getTotalCount(), 0.0);
         assertEquals(0.0, clone.getTotalCount(), 0.0);
 
+        CloneChecker.check(instance);
         clone = instance.clone();
-        assertNotSame(instance, clone);
         assertEquals(1.0, instance.getTotalCount(), 0.0);
         assertEquals(1.0, clone.getTotalCount(), 0.0);
 

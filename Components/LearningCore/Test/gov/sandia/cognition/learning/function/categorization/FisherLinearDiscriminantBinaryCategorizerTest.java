@@ -23,6 +23,7 @@ import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.util.Pair;
 import java.util.ArrayList;
 
@@ -72,16 +73,7 @@ public class FisherLinearDiscriminantBinaryCategorizerTest
         System.out.println("clone local");
 
         FisherLinearDiscriminantBinaryCategorizer instance = this.createInstance();
-        FisherLinearDiscriminantBinaryCategorizer clone = instance.clone();
-        
-        assertNotSame( instance, clone );
-        assertNotSame( instance.getEvaluator(), clone.getEvaluator() );
-        assertNotSame( ((LinearDiscriminant) instance.getEvaluator()).getWeightVector(),
-            ((LinearDiscriminant) clone.getEvaluator()).getWeightVector() );
-        assertEquals( ((LinearDiscriminant) instance.getEvaluator()).getWeightVector(),
-            ((LinearDiscriminant) clone.getEvaluator()).getWeightVector() );
-        
-        assertEquals( instance.getThreshold(), clone.getThreshold() );
+        CloneChecker.check(instance);
     }
 
     /**

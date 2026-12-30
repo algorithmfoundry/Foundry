@@ -20,6 +20,7 @@ import gov.sandia.cognition.learning.algorithm.baseline.MeanLearner;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.statistics.distribution.UnivariateGaussian;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -87,12 +88,12 @@ public class StandardDistributionNormalizerTest
     {
         double mean = RANDOM.nextGaussian();
         double variance = RANDOM.nextDouble();
-        StandardDistributionNormalizer instance = 
+        StandardDistributionNormalizer instance =
             new StandardDistributionNormalizer(mean, variance);
-        
+
+        CloneChecker.check(instance);
+
         StandardDistributionNormalizer clone = instance.clone();
-        assertNotNull( clone );
-        assertNotSame(instance, clone);
         assertEquals(mean, clone.getMean());
         assertEquals(variance, clone.getVariance());
     }

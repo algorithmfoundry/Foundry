@@ -20,6 +20,7 @@ import gov.sandia.cognition.learning.function.scalar.LinearFunction;
 import gov.sandia.cognition.math.UnivariateScalarFunction;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
+import gov.sandia.cognition.testutil.CloneChecker;
 import junit.framework.TestCase;
 import java.util.Random;
 
@@ -72,12 +73,9 @@ public class ElementWiseVectorFunctionTest
     {
         System.out.println("clone");
         ElementWiseVectorFunction instance = new ElementWiseVectorFunction( new AtanFunction() );
+        CloneChecker.check(instance);
         ElementWiseVectorFunction clone = instance.clone();
-        assertNotNull( clone );
-        assertNotSame( instance, clone );
         assertNotNull( instance.getScalarFunction() );
-        assertNotNull( clone.getScalarFunction() );
-        assertNotSame( instance.getScalarFunction(), clone.getScalarFunction() );
 
         int M = random.nextInt( 10 ) + 1;
         double r = 2.0;
@@ -90,7 +88,6 @@ public class ElementWiseVectorFunctionTest
         assertNotSame( instance, c2 );
         assertNotNull( c2.getScalarFunction() );
         assertNotSame( instance.getScalarFunction(), c2.getScalarFunction() );
-
     }
 
     /**

@@ -20,6 +20,7 @@ import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.function.categorization.LinearBinaryCategorizer;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.util.WeightedValue;
 import java.util.ArrayList;
 import java.util.Random;
@@ -176,6 +177,17 @@ public class BaggingCategorizerLearnerTest
             assertNotNull(member.getValue());
             assertTrue(member.getValue() instanceof LinearBinaryCategorizer);
         }
+    }
+
+    /**
+     * Test of clone method, of class BaggingCategorizerLearner.
+     */
+    public void testClone()
+    {
+        final BaggingCategorizerLearner<Vector, Boolean> instance =
+            new BaggingCategorizerLearner<>();
+        instance.setRandom(this.random);
+        CloneChecker.check(instance);
     }
 
 }

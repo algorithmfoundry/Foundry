@@ -130,13 +130,7 @@ public class AnalysisOfVarianceOneWayTest
         System.out.println( "Statistic.clone" );
 
         AnalysisOfVarianceOneWay.Statistic instance = this.createStatisticInstance();
-        AnalysisOfVarianceOneWay.Statistic clone = instance.clone();
-
-        assertNotSame( instance, clone );
-        assertEquals( instance.getNullHypothesisProbability(), clone.getNullHypothesisProbability() );
-        assertEquals( instance.getDFbetween(), clone.getDFbetween() );
-        assertEquals( instance.getDFwithin(), clone.getDFwithin() );
-        assertEquals( instance.getF(), clone.getF() );
+        CloneChecker.check(instance);
     }
 
     /**

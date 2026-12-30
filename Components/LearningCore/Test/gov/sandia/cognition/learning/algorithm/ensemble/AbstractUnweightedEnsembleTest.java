@@ -10,6 +10,7 @@ package gov.sandia.cognition.learning.algorithm.ensemble;
 
 import gov.sandia.cognition.learning.function.scalar.LinearFunction;
 import gov.sandia.cognition.evaluator.Evaluator;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.Test;
@@ -60,13 +61,9 @@ public class AbstractUnweightedEnsembleTest
         AbstractUnweightedEnsemble<Evaluator<Double, Double>> instance =
             new DummyUnweightedEnsemble<Evaluator<Double, Double>>();
 
+        CloneChecker.check(instance);
         AbstractUnweightedEnsemble<Evaluator<Double, Double>> clone =
             instance.clone();
-
-        assertNotSame(instance, clone);
-        assertEquals(instance.getMembers(), clone.getMembers());
-        assertNotSame(instance.getMembers(), clone.getMembers());
-        assertNotSame(instance.getMembers(), clone.getMembers());
         assertNotSame(clone, instance.clone());
     }
 

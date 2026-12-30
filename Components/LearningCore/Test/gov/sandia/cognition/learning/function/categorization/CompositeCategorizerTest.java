@@ -17,6 +17,7 @@ package gov.sandia.cognition.learning.function.categorization;
 import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.learning.algorithm.minimization.line.interpolator.LineBracketInterpolatorTestHarness.CosineFunction;
 import gov.sandia.cognition.learning.function.scalar.AtanFunction;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.Arrays;
 import java.util.HashSet;
@@ -74,17 +75,14 @@ public class CompositeCategorizerTest
             new CompositeCategorizer<Double, Double, Boolean>(
                 preprocessor, categorizer);
 
+        CloneChecker.check(instance);
         CompositeCategorizer<Double, Double, Boolean> clone = instance.clone();
-        assertNotNull(clone);
-        assertNotSame(instance, clone);
         assertNotSame(clone, instance.clone());
 
         assertSame(preprocessor, instance.getPreprocessor());
         assertSame(categorizer, instance.getCategorizer());
         assertNotSame(preprocessor, clone.getPreprocessor());
         assertNotSame(categorizer, clone.getCategorizer());
-        assertNotNull(clone.getPreprocessor());
-        assertNotNull(clone.getCategorizer());
     }
 
     /**

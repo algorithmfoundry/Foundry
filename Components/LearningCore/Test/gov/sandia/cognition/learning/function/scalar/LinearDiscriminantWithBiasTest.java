@@ -26,6 +26,7 @@ import junit.framework.TestCase;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.testutil.AssertUtil;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.Random;
 import static org.junit.Assert.assertThrows;
 
@@ -101,10 +102,7 @@ public class LinearDiscriminantWithBiasTest
         System.out.println( "Clone" );
 
         LinearDiscriminantWithBias instance = this.createInstance();
-        LinearDiscriminantWithBias clone = instance.clone();
-        assertNotSame( instance, clone );
-        assertNotSame( instance.getWeightVector(), clone.getWeightVector() );
-        assertEquals( instance.convertToVector(), clone.convertToVector() );
+        CloneChecker.check(instance);
     }
 
     /**

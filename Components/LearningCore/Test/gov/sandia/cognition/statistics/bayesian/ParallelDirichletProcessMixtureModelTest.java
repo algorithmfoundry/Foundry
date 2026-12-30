@@ -16,6 +16,7 @@ package gov.sandia.cognition.statistics.bayesian;
 
 import gov.sandia.cognition.algorithm.ParallelUtil;
 import gov.sandia.cognition.math.matrix.Vector;
+import java.util.ArrayList;
 
 /**
  * Unit tests for ParallelDirichletProcessMixtureModelTest.
@@ -67,5 +68,19 @@ public class ParallelDirichletProcessMixtureModelTest
         assertTrue( instance.getNumInitialClusters() > 1 );
     }
 
+    /**
+     * Tests that the clone makes its own tasks, which use the original model.
+     */
+    public void testCloneTasks()
+    {
+        final ParallelDirichletProcessMixtureModel<Vector> instance =
+            this.createInstance();
+        instance.assignmentTasks = new ArrayList<>();
+        instance.clusterUpdaterTasks = new ArrayList<>();
+
+        final ParallelDirichletProcessMixtureModel<Vector> clone = instance.clone();
+        assertNull(clone.assignmentTasks);
+        assertNull(clone.clusterUpdaterTasks);
+    }
 
 }

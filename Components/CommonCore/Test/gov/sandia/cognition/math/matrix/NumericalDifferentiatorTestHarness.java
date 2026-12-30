@@ -15,6 +15,7 @@ package gov.sandia.cognition.math.matrix;
 
 import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.math.DifferentiableEvaluator;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.Random;
 import junit.framework.TestCase;
 import static org.junit.Assert.assertThrows;
@@ -52,11 +53,7 @@ public abstract class NumericalDifferentiatorTestHarness<InputType,OutputType,De
     {
         System.out.println( "clone" );
         NumericalDifferentiator<InputType, OutputType, DerivativeType> instance = this.createInstance();
-        NumericalDifferentiator<InputType, OutputType, DerivativeType> clone = instance.clone();
-        assertNotNull( clone );
-        assertNotSame( instance, clone );
-        assertEquals( instance.getDelta(), clone.getDelta() );
-        assertNotSame( instance.getInternalFunction(), clone.getInternalFunction() );
+        CloneChecker.check(instance);
     }
 
     /**

@@ -19,6 +19,7 @@ import gov.sandia.cognition.learning.function.kernel.Kernel;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.learning.function.categorization.DefaultKernelBinaryCategorizer;
 import gov.sandia.cognition.learning.function.kernel.PolynomialKernel;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.Arrays;
 import java.util.Random;
@@ -141,6 +142,18 @@ public class OnlineKernelRandomizedBudgetPerceptronTest
             instance::setRandom,
             instance.getRandom(),
             Arrays.asList(new Random(1), null, new Random(1)));
+    }
+
+    /**
+     * Test of clone method, of class OnlineKernelRandomizedBudgetPerceptron.
+     */
+    @Test
+    public void testClone()
+    {
+        final OnlineKernelRandomizedBudgetPerceptron<Vector> instance =
+            new OnlineKernelRandomizedBudgetPerceptron<>();
+        instance.setRandom(this.random);
+        CloneChecker.check(instance);
     }
 
 }

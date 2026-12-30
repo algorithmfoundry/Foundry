@@ -18,6 +18,7 @@ import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.learning.function.categorization.DefaultKernelBinaryCategorizer;
 import gov.sandia.cognition.learning.function.kernel.Kernel;
 import gov.sandia.cognition.util.DefaultWeightedValue;
+import gov.sandia.cognition.util.ObjectUtil;
 import gov.sandia.cognition.util.Randomized;
 import java.util.Random;
 
@@ -75,6 +76,16 @@ public class OnlineKernelRandomizedBudgetPerceptron<InputType>
         super(kernel, budget);
 
         this.setRandom(random);
+    }
+
+    @Override
+    public OnlineKernelRandomizedBudgetPerceptron<InputType> clone()
+    {
+        @SuppressWarnings("unchecked")
+        final OnlineKernelRandomizedBudgetPerceptron<InputType> clone =
+            (OnlineKernelRandomizedBudgetPerceptron<InputType>) super.clone();
+        clone.random = ObjectUtil.deepCopy(this.random);
+        return clone;
     }
 
     @Override

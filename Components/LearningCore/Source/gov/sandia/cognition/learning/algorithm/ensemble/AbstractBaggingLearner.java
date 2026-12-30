@@ -17,6 +17,7 @@ import gov.sandia.cognition.learning.algorithm.BatchLearner;
 import gov.sandia.cognition.learning.algorithm.BatchLearnerContainer;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.util.ArgumentChecker;
+import gov.sandia.cognition.util.ObjectUtil;
 import gov.sandia.cognition.util.Randomized;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -146,6 +147,16 @@ public abstract class AbstractBaggingLearner<InputType, OutputType, MemberType, 
         this.setDataList(null);
         this.setDataInBag(null);
         this.setBag(null);
+    }
+
+    @Override
+    public AbstractBaggingLearner<InputType, OutputType, MemberType, EnsembleType> clone()
+    {
+        @SuppressWarnings("unchecked")
+        final AbstractBaggingLearner<InputType, OutputType, MemberType, EnsembleType> clone =
+            (AbstractBaggingLearner<InputType, OutputType, MemberType, EnsembleType>) super.clone();
+        clone.random = ObjectUtil.deepCopy(this.random);
+        return clone;
     }
 
     @Override

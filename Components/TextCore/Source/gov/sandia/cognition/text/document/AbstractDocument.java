@@ -15,6 +15,7 @@
 package gov.sandia.cognition.text.document;
 
 import gov.sandia.cognition.util.AbstractNamed;
+import gov.sandia.cognition.util.ObjectUtil;
 import java.net.URI;
 import java.util.Collection;
 import java.util.HashMap;
@@ -59,6 +60,19 @@ public class AbstractDocument
         super();
 
         this.setFieldMap(new HashMap<String, Field>());
+    }
+
+    @Override
+    public AbstractDocument clone()
+    {
+        final AbstractDocument clone = (AbstractDocument) super.clone();
+        clone.fieldMap = ObjectUtil.cloneSmart(this.fieldMap);
+        if (clone.fieldMap != null)
+        {
+            clone.fieldMap.replaceAll(
+                (name, field) -> ObjectUtil.cloneSmart(field));
+        }
+        return clone;
     }
 
     /**

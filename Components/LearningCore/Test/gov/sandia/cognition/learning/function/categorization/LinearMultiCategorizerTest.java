@@ -17,6 +17,7 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import java.util.LinkedHashMap;
 import gov.sandia.cognition.math.matrix.VectorFactory;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.Random;
 import java.util.Arrays;
 import java.util.HashSet;
@@ -67,18 +68,16 @@ public class LinearMultiCategorizerTest
     public void testClone()
     {
         LinearMultiCategorizer<String> instance = new LinearMultiCategorizer<String>();
+        CloneChecker.check(instance);
         LinearMultiCategorizer<String> clone = instance.clone();
-        assertNotSame(instance, clone);
         assertNotSame(clone, instance.clone());
-        assertNotSame(instance.getPrototypes(), clone.getPrototypes());
 
         Vector w = new Vector2();
         double b = random.nextDouble();
         LinearBinaryCategorizer a = new LinearBinaryCategorizer(w, b);
         instance.getPrototypes().put("a", a);
+        CloneChecker.check(instance);
         clone = instance.clone();
-        assertNotSame(instance, clone);
-        assertNotSame(instance.getPrototypes(), clone.getPrototypes());
         assertNotNull(instance.getPrototypes().get("a"));
         assertNotSame(a, clone.getPrototypes().get("a"));
         assertEquals(w, clone.getPrototypes().get("a").getWeights());

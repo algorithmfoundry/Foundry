@@ -16,6 +16,7 @@ package gov.sandia.cognition.learning.function.kernel;
 
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.Arrays;
 import java.util.Random;
@@ -65,12 +66,9 @@ public class RadialBasisKernelTest
         double sigma = RANDOM.nextDouble();
         RadialBasisKernel instance = new RadialBasisKernel(sigma);
         assertEquals(sigma, instance.getSigma());
-        
-        RadialBasisKernel clone = instance.clone();
-        assertNotNull( clone );
-        assertNotSame(instance, clone);
+
+        CloneChecker.check(instance);
         assertEquals(sigma, instance.getSigma());
-        
     }
 
     /**

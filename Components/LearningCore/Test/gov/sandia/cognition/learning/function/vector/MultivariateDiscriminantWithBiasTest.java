@@ -26,6 +26,7 @@ import gov.sandia.cognition.math.matrix.mtj.DenseVectorFactoryMTJ;
 import gov.sandia.cognition.math.matrix.mtj.SparseVectorFactoryMTJ;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import gov.sandia.cognition.testutil.AssertUtil;
+import gov.sandia.cognition.testutil.CloneChecker;
 import static org.junit.Assert.assertThrows;
 
 /**
@@ -98,11 +99,8 @@ public class MultivariateDiscriminantWithBiasTest
     {
         System.out.println( "Clone" );
         MultivariateDiscriminantWithBias instance = this.createRandom();
+        CloneChecker.check(instance);
         MultivariateDiscriminantWithBias clone = instance.clone();
-        assertNotSame( instance.getDiscriminant(), clone.getDiscriminant() );
-        assertNotSame( instance.getBias(), clone.getBias() );
-
-        assertEquals( instance.convertToVector(), clone.convertToVector() );
 
         clone.getDiscriminant().setElement(0,0, random.nextGaussian() );
         clone.getBias().setElement(0, random.nextGaussian() );

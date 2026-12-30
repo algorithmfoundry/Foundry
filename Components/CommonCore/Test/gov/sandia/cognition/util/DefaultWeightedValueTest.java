@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.util;
 
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.Arrays;
 import junit.framework.TestCase;
@@ -64,16 +65,15 @@ public class DefaultWeightedValueTest
         assertEquals(DefaultWeightedValue.DEFAULT_WEIGHT, instance.getWeight());
         assertNull(instance.getValue());
 
+        CloneChecker.check(instance);
         DefaultWeightedValue<String> clone = instance.clone();
-        assertNotSame(instance, clone);
-        assertEquals(instance.getWeight(), clone.getWeight());
         assertNull(clone.getValue());
 
         instance.setWeight(-4.7);
         instance.setValue("test");
 
+        CloneChecker.check(instance);
         clone = instance.clone();
-        assertNotSame(instance, clone);
         assertEquals(-4.7, clone.getWeight());
         assertEquals("test", clone.getValue());
     }

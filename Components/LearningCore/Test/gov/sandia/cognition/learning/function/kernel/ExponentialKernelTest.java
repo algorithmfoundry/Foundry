@@ -16,6 +16,7 @@ package gov.sandia.cognition.learning.function.kernel;
 
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.Random;
 import junit.framework.TestCase;
 
@@ -53,16 +54,16 @@ public class ExponentialKernelTest
     public void testClone()
     {
         PolynomialKernel kernel = new PolynomialKernel(2);
-        ExponentialKernel<Vector> instance = 
+        ExponentialKernel<Vector> instance =
             new ExponentialKernel<Vector>(kernel);
-        
-        
+
+        CloneChecker.check(instance);
+
         ExponentialKernel<Vector> clone = instance.clone();
-        assertNotSame(instance, clone);
-        assertNotSame(instance.getKernel(), clone.getKernel());
         assertEquals(2, ((PolynomialKernel) clone.getKernel()).getDegree());
-        
+
         instance.setKernel(null);
+        CloneChecker.check(instance);
         clone = instance.clone();
         assertNull(clone.getKernel());
     }

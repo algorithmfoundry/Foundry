@@ -22,6 +22,7 @@ import gov.sandia.cognition.learning.function.categorization.LinearBinaryCategor
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Vectorizable;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -217,6 +218,17 @@ public class PrimalEstimatedSubGradientTest
             instance::setRandom,
             instance.getRandom(),
             Arrays.asList(new Random(1), new Random(1), null, new Random(1)));
+    }
+
+    /**
+     * Test of clone method, of class PrimalEstimatedSubGradient.
+     */
+    public void testClone()
+    {
+        final PrimalEstimatedSubGradient instance =
+            new PrimalEstimatedSubGradient();
+        instance.setRandom(this.random);
+        CloneChecker.check(instance);
     }
 
 }

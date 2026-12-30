@@ -20,6 +20,7 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import gov.sandia.cognition.util.DefaultPair;
 import gov.sandia.cognition.util.ObjectUtil;
@@ -136,20 +137,7 @@ public class KDTreeTest
 
         KDTree<Vector, Integer, DefaultPair<Vector, Integer>> tree
             = this.createInstance();
-        KDTree<Vector, Integer, DefaultPair<Vector, Integer>> clone
-            = tree.clone();
-        assertNotNull(clone);
-        assertNotSame(tree, clone);
-        assertSame(tree.comparator, clone.comparator);
-        assertSame(tree.parent, clone.parent);
-        assertNotSame(tree.value, clone.value);
-        assertEquals(tree.value.getFirst(), clone.value.getFirst());
-        assertNotSame(tree.leftChild, clone.leftChild);
-        assertEquals(tree.leftChild.value.getFirst(),
-            clone.leftChild.value.getFirst());
-        assertNotSame(tree.rightChild, clone.rightChild);
-        assertEquals(tree.rightChild.value.getFirst(),
-            clone.rightChild.value.getFirst());
+        new CloneChecker(tree).shares("comparator").check();
     }
 
     /**

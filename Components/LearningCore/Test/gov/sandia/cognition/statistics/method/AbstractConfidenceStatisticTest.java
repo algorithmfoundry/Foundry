@@ -15,6 +15,7 @@
 
 package gov.sandia.cognition.statistics.method;
 
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.Arrays;
 import java.util.Random;
@@ -76,9 +77,7 @@ public class AbstractConfidenceStatisticTest
     {
         System.out.println( "clone" );
         ACS instance = this.createInstance();
-        ACS clone = instance.clone();
-        assertNotSame( instance, clone );
-        assertEquals( instance.getNullHypothesisProbability(), clone.getNullHypothesisProbability() );
+        CloneChecker.check(instance);
     }
 
     /**

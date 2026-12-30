@@ -34,6 +34,7 @@ import gov.sandia.cognition.math.matrix.VectorUtil;
 import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import gov.sandia.cognition.util.ArgumentChecker;
+import gov.sandia.cognition.util.ObjectUtil;
 import gov.sandia.cognition.util.Randomized;
 import java.io.PrintStream;
 import java.text.DecimalFormat;
@@ -192,6 +193,15 @@ public class ProbabilisticLatentSemanticAnalysis
         this.setMinimumChange(minimumChange);
         this.setVectorFactory(VectorFactory.getDefault());
         this.setMatrixFactory(MatrixFactory.getDefault());
+    }
+
+    @Override
+    public ProbabilisticLatentSemanticAnalysis clone()
+    {
+        final ProbabilisticLatentSemanticAnalysis clone =
+            (ProbabilisticLatentSemanticAnalysis) super.clone();
+        clone.random = ObjectUtil.deepCopy(this.random);
+        return clone;
     }
 
     @Override

@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.text.term.filter;
 
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.text.term.DefaultTerm;
 import gov.sandia.cognition.text.term.DefaultTermOccurrence;
 import gov.sandia.cognition.text.term.Term;
@@ -110,6 +111,20 @@ public class SynonymFilterTest
         synonyms = new LinkedHashMap<Term, Term>();
         instance.setSynonyms(synonyms);
         assertSame(synonyms, instance.getSynonyms());
+    }
+
+    /**
+     * Test of clone method, of class SynonymFilter.
+     */
+    @Test
+    public void testClone()
+    {
+        final SynonymFilter instance = new SynonymFilter();
+        instance.getSynonyms().put(new DefaultTerm("a"), new DefaultTerm("b"));
+        CloneChecker.check(instance);
+
+        instance.clone().getSynonyms().clear();
+        assertEquals(1, instance.getSynonyms().size());
     }
 
 }

@@ -116,6 +116,20 @@ public class ParallelHiddenMarkovModel<ObservationType>
                 other.getEmissionFunctions()));
     }
 
+    @Override
+    public ParallelHiddenMarkovModel<ObservationType> clone()
+    {
+        final ParallelHiddenMarkovModel<ObservationType> clone =
+            (ParallelHiddenMarkovModel<ObservationType>) super.clone();
+        // Some tasks use the model that created them.
+        clone.observationLikelihoodTasks = null;
+        clone.computeTransitionTasks = null;
+        clone.normalizeTransitionTasks = null;
+        clone.stateObservationLikelihoodTasks = null;
+        clone.viterbiTasks = null;
+        return clone;
+    }
+
     public ThreadPoolExecutor getThreadPool()
     {
         if (this.threadPool == null)

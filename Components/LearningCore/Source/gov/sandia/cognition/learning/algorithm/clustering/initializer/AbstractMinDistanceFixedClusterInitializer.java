@@ -84,6 +84,7 @@ public abstract class AbstractMinDistanceFixedClusterInitializer<ClusterType ext
         final AbstractMinDistanceFixedClusterInitializer<ClusterType, DataType> clone =
             (AbstractMinDistanceFixedClusterInitializer<ClusterType, DataType>) super.clone();
         clone.creator = ObjectUtil.cloneSmart(this.creator);
+        clone.random = ObjectUtil.deepCopy(this.random);
         return clone;
     }
 

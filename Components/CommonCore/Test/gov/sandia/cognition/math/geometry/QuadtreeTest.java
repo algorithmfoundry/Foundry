@@ -17,6 +17,7 @@ package gov.sandia.cognition.math.geometry;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
@@ -509,8 +510,8 @@ public class QuadtreeTest extends TestCase
     {
         final ArrayList<Vector2> items = this.createPoints(20, 0);
         final Quadtree<Vector> instance = new Quadtree<Vector>(2, items);
+        CloneChecker.check(instance);
         final Quadtree<Vector> clone = instance.clone();
-        assertNotSame(instance.getRoot(), clone.getRoot());
         assertEquals(2, clone.getSplitThreshold());
         assertSameItems(items, clone.getRoot().getItems());
 

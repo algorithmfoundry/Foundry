@@ -16,6 +16,7 @@ package gov.sandia.cognition.learning.function.scalar;
 
 import gov.sandia.cognition.statistics.CumulativeDistributionFunction;
 import gov.sandia.cognition.statistics.distribution.ChiSquareDistribution;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.Random;
 import junit.framework.TestCase;
 
@@ -45,12 +46,7 @@ public class KolmogorovSmirnovEvaluatorTest
         System.out.println( "Clone" );
 
         KolmogorovSmirnovEvaluator instance = new KolmogorovSmirnovEvaluator();
-        KolmogorovSmirnovEvaluator clone = instance.clone();
-        assertNotSame( instance, clone );
-        assertNotSame( instance.getCDF(), clone.getCDF() );
-        assertNotNull( clone.getCDF() );
-        assertEquals( instance.getCapacity(), clone.getCapacity() );
-
+        CloneChecker.check(instance);
     }
 
     /**

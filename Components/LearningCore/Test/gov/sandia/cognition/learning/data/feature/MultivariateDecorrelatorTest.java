@@ -24,6 +24,7 @@ import gov.sandia.cognition.math.matrix.mtj.Vector3;
 import gov.sandia.cognition.math.matrix.mtj.decomposition.CholeskyDecompositionMTJ;
 import gov.sandia.cognition.statistics.distribution.MultivariateGaussian;
 import gov.sandia.cognition.testutil.AssertUtil;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.ArrayList;
 import java.util.Collections;
 import junit.framework.TestCase;
@@ -101,14 +102,7 @@ public class MultivariateDecorrelatorTest
     {
         System.out.println("clone");
         MultivariateDecorrelator instance = this.createInstance();
-        MultivariateDecorrelator clone = instance.clone();
-        assertNotNull( clone );
-        assertNotSame( instance, clone );
-        assertNotSame( instance.getGaussian(), clone.getGaussian() );
-        assertNotSame( instance.getCovarianceInverseSquareRoot(), clone.getCovarianceInverseSquareRoot() );
-        assertEquals( instance.getMean(), clone.getMean() );
-        assertEquals( instance.getCovariance(), clone.getCovariance() );
-
+        CloneChecker.check(instance);
     }
 
     /**

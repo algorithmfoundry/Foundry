@@ -26,6 +26,7 @@ import gov.sandia.cognition.statistics.distribution.DefaultDataDistribution;
 import gov.sandia.cognition.statistics.distribution.MultivariateGaussian;
 import gov.sandia.cognition.statistics.distribution.UnivariateGaussian;
 import gov.sandia.cognition.testutil.AssertUtil;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.util.WeightedValue;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -107,9 +108,7 @@ public class MaximumAPosterioriCategorizerTest
         System.out.println("clone");
         MaximumAPosterioriCategorizer<Double,String> instance =
             this.createInstance();
-        MaximumAPosterioriCategorizer<Double,String> clone = instance.clone();
-        assertEquals( instance.getCategories().size(), clone.getCategories().size() );
-
+        CloneChecker.check(instance);
     }
 
     /**

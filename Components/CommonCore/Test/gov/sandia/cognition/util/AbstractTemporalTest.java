@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.util;
 
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.Date;
 import junit.framework.TestCase;
 import java.util.Random;
@@ -104,11 +105,8 @@ public class AbstractTemporalTest
     {
         System.out.println("clone");
         AbstractTemporal instance = this.createInstance();
+        CloneChecker.check(instance);
         AbstractTemporal clone = instance.clone();
-        assertNotNull( clone );
-        assertNotSame( instance, clone );
-        assertNotNull( clone.getTime() );
-        assertNotSame( instance.getTime(), clone.getTime() );
         assertEquals( 0, instance.compareTo(clone) );
     }
 

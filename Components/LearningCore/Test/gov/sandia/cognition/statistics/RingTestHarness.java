@@ -16,6 +16,7 @@ package gov.sandia.cognition.statistics;
 
 import gov.sandia.cognition.math.Ring;
 import gov.sandia.cognition.testutil.AssertUtil;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.Random;
 import junit.framework.TestCase;
 import static org.junit.Assert.assertThrows;
@@ -110,14 +111,11 @@ abstract public class RingTestHarness<RingType extends Ring<RingType>> extends T
         System.out.println( "clone" );
 
         RingType r1 = this.createRandom();
+        CloneChecker.check(r1);
         RingType r2 = r1.clone();
-
-        assertNotSame( r1, r2 );
-        assertEquals( r1, r2 );
 
         r2.scaleEquals( RANDOM.nextDouble() );
         assertFalse( r1.equals( r2 ) );
-
     }
 
     /**

@@ -17,6 +17,7 @@ package gov.sandia.cognition.learning.function.kernel;
 import gov.sandia.cognition.learning.function.vector.LinearVectorFunction;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.Random;
 import junit.framework.TestCase;
 
@@ -58,11 +59,10 @@ public class VectorFunctionKernelTest
         LinearVectorFunction function = new LinearVectorFunction(RANDOM.nextGaussian());
         PolynomialKernel kernel = new PolynomialKernel(4);
         VectorFunctionKernel instance = new VectorFunctionKernel(function, kernel);
-        
+
+        CloneChecker.check(instance);
+
         VectorFunctionKernel clone = instance.clone();
-        assertNotNull( clone );
-        assertNotSame(instance.getFunction(), clone.getFunction());
-        assertNotSame(instance.getKernel(), clone.getKernel());
         assertEquals(4, ((PolynomialKernel) clone.getKernel()).getDegree());
     }
 

@@ -23,6 +23,7 @@ import gov.sandia.cognition.learning.function.vector.ScalarBasisSet;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.testutil.AssertUtil;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -69,10 +70,7 @@ public class PolynomialFunctionTest extends TestCase
 
         double exponent = random.nextDouble();
         PolynomialFunction instance = new PolynomialFunction( exponent );
-        PolynomialFunction clone = instance.clone();
-        assertNotSame( instance, clone );
-        assertEquals( instance.getExponent(), clone.getExponent() );
-
+        CloneChecker.check(instance);
     }
 
     /**

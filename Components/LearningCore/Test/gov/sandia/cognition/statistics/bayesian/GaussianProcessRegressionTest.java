@@ -23,6 +23,7 @@ import gov.sandia.cognition.learning.function.scalar.LinearDiscriminantWithBias;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.statistics.ClosedFormDistribution;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -138,11 +139,7 @@ public class GaussianProcessRegressionTest
     {
         System.out.println("clone");
         GaussianProcessRegression<Vectorizable> instance = this.createInstance();
-        GaussianProcessRegression<Vectorizable> clone = instance.clone();
-        assertNotSame( instance, clone );
-        assertNotSame( instance.getKernel(), clone.getKernel() );
-        assertNotNull( clone.getKernel() );
-        assertEquals( instance.getOutputVariance(), clone.getOutputVariance() );
+        CloneChecker.check(instance);
     }
 
     /**

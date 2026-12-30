@@ -15,6 +15,7 @@ package gov.sandia.cognition.hash;
 
 import gov.sandia.cognition.hash.MD5Hash;
 import gov.sandia.cognition.hash.HashFunctionUtil;
+import gov.sandia.cognition.testutil.CloneChecker;
 
 /**
  * Unit tests for MD5HashTest.
@@ -93,6 +94,14 @@ public class MD5HashTest
         double entropy = this.computeRelativeEntropy( 1000 );
         System.out.println( "Relative Entropy = " + entropy );
 
+    }
+
+    /**
+     * Tests that the clone has its own buffers.
+     */
+    public void testCloneBuffers()
+    {
+        CloneChecker.check(this.createInstance());
     }
 
 }

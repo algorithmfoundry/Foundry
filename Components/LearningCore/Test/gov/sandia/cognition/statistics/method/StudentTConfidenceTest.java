@@ -193,10 +193,7 @@ public class StudentTConfidenceTest
         System.out.println("Statistic.clone");
 
         StudentTConfidence.Statistic instance = createStatisticInstance();
-        StudentTConfidence.Statistic clone = instance.clone();
-        assertEquals(instance.getT(), clone.getT());
-        assertEquals(instance.getDegreesOfFreedom(), clone.getDegreesOfFreedom());
-        assertEquals(instance.getNullHypothesisProbability(), clone.getNullHypothesisProbability());
+        CloneChecker.check(instance);
 
         double p = StudentTConfidence.Statistic.twoTailTStatistic(instance.getT(), instance.getDegreesOfFreedom());
         assertEquals(p, instance.getNullHypothesisProbability(), 1e-5);

@@ -26,6 +26,7 @@ import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.VectorizableVectorFunction;
 import gov.sandia.cognition.math.signals.LinearDynamicalSystem;
 import gov.sandia.cognition.testutil.AssertUtil;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import java.util.Random;
 import junit.framework.TestCase;
@@ -297,12 +298,7 @@ public class GradientDescendableApproximatorTest extends TestCase
         System.out.println("clone");
 
         GradientDescendableApproximator instance = this.createInstance();
-        GradientDescendableApproximator clone = instance.clone();
-
-
-        assertNotSame(instance, clone);
-        assertNotSame(instance.getFunction(), clone.getFunction());
-        assertEquals(instance.getFunction().convertToVector(), clone.getFunction().convertToVector());
+        CloneChecker.check(instance);
     }
 
     /**

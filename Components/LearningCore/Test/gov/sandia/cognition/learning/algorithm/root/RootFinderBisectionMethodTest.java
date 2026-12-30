@@ -37,4 +37,19 @@ public class RootFinderBisectionMethodTest
         return new RootFinderBisectionMethod();
     }
 
+    /**
+     * Tests finding the root of a function that also finds a root.
+     */
+    public void testNested()
+    {
+        final RootFinderBisectionMethod outer = this.createInstance();
+        outer.setInitialGuess(10.0);
+        final double root = outer.learn((Double x) ->
+        {
+            final RootFinderBisectionMethod inner = this.createInstance();
+            return x - inner.learn((Double y) -> y - 3.0).getInput();
+        }).getInput();
+        assertEquals(3.0, root, 1e-3);
+    }
+
 }

@@ -8,6 +8,7 @@
 
 package gov.sandia.cognition.collection;
 
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.Arrays;
 import java.util.List;
 import org.junit.Test;
@@ -71,8 +72,8 @@ public class DefaultIndexerTest
     public void testClone()
     {
         DefaultIndexer<String> instance = new DefaultIndexer<String>();
+        CloneChecker.check(instance);
         DefaultIndexer<String> clone = instance.clone();
-        assertNotSame(instance, clone);
         assertNotSame(clone, instance.clone());
 
         instance.add("a");
@@ -83,10 +84,9 @@ public class DefaultIndexerTest
         assertTrue(clone.valueList().isEmpty());
 
         instance.add("b");
+        CloneChecker.check(instance);
         clone = instance.clone();
         assertEquals(2, clone.size());
-        assertEquals(instance.valueList(), clone.valueList());
-        assertEquals(instance.asMap(), clone.asMap());
         assertEquals(0, (int) clone.getIndex("a"));
         assertEquals(1, (int) clone.getIndex("b"));
     }

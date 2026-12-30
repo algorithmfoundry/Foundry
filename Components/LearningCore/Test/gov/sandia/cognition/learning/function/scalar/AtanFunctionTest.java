@@ -17,6 +17,7 @@ package gov.sandia.cognition.learning.function.scalar;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.testutil.AssertUtil;
+import gov.sandia.cognition.testutil.CloneChecker;
 
 /**
  *
@@ -131,9 +132,7 @@ public class AtanFunctionTest
         System.out.println("clone");
 
         AtanFunction instance = this.createInstance();
-        AtanFunction clone = instance.clone();
-        assertNotSame(instance, clone);
-        assertEquals(instance.getMaxMagnitude(), clone.getMaxMagnitude());
+        CloneChecker.check(instance);
     }
 
     /**

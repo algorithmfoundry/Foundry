@@ -15,7 +15,11 @@
 
 package gov.sandia.cognition.learning.algorithm.clustering.cluster;
 
+import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.math.matrix.mtj.Vector2;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.ArrayList;
+import java.util.Collections;
 import junit.framework.*;
 
 /**
@@ -93,4 +97,23 @@ public class CentroidClusterTest
         assertEquals(1, cluster5.getMembers().size());
         assertTrue(cluster5.getMembers().contains(o1));
     }
+
+    /**
+     * Test of clone method, of class CentroidCluster.
+     */
+    public void testClone()
+    {
+        final CentroidCluster<Vector> instance = new CentroidCluster<Vector>(
+            new Vector2(1.0, 2.0), new ArrayList<Vector>());
+        CloneChecker.check(instance);
+        CloneChecker.check(new NormalizedCentroidCluster<Vector>(
+            new Vector2(3.0, 4.0), new Vector2(0.6, 0.8)));
+
+        final MiniBatchCentroidCluster miniBatch = new MiniBatchCentroidCluster(
+            Collections.singletonList(new Vector2(1.0, 2.0)));
+        ((MiniBatchCentroidCluster) miniBatch.clone()).updateCluster(
+            new Vector2(3.0, 4.0));
+        assertEquals(new Vector2(1.0, 2.0), miniBatch.getCentroid());
+    }
+
 }

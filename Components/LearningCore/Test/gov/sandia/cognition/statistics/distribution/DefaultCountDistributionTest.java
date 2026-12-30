@@ -11,6 +11,7 @@ package gov.sandia.cognition.statistics.distribution;
 import gov.sandia.cognition.math.matrix.DefaultInfiniteVector;
 import gov.sandia.cognition.math.matrix.InfiniteVector;
 import gov.sandia.cognition.statistics.CountDistribution;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.RandomUtil;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -100,9 +101,8 @@ public class DefaultCountDistributionTest
     {
         DefaultCountDistribution<String> instance =
             new DefaultCountDistribution<>();
+        CloneChecker.check(instance);
         DefaultCountDistribution<String> clone = instance.clone();
-        assertNotNull(clone);
-        assertNotSame(instance, clone);
         assertNotSame(clone, instance.clone());
 
         assertTrue(instance.isEmpty());
@@ -113,6 +113,7 @@ public class DefaultCountDistributionTest
 
         // The clone has its own counts and total.
         instance = this.createExample();
+        CloneChecker.check(instance);
         clone = instance.clone();
         assertEquals(4, clone.getTotal());
         assertEquals(2, clone.get("a"));

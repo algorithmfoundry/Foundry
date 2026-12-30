@@ -15,6 +15,7 @@
 package gov.sandia.cognition.statistics;
 
 import gov.sandia.cognition.statistics.distribution.UnivariateGaussian;
+import gov.sandia.cognition.testutil.CloneChecker;
 import junit.framework.TestCase;
 import java.util.Random;
 import static org.junit.Assert.assertThrows;
@@ -107,15 +108,9 @@ public class DefaultDistributionParameterTest
             new DefaultDistributionParameter<Double,UnivariateGaussian>(
                 gaussian, "variance" );
 
-
-        DefaultDistributionParameter<Double,UnivariateGaussian> clone = parameter.clone();
-        assertEquals( parameter.getName(), clone.getName() );
-        assertEquals( parameter.getValue(), clone.getValue() );
-        assertNotSame( parameter.getConditionalDistribution(), clone.getConditionalDistribution() );
+        CloneChecker.check(parameter);
 
         gaussian.setMean( RANDOM.nextGaussian() );
-        assertEquals( parameter.getValue(), clone.getValue() );
-
     }
 
     /**

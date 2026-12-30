@@ -21,6 +21,7 @@ import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.signals.LinearDynamicalSystem;
 import gov.sandia.cognition.statistics.bayesian.conjugate.MultivariateGaussianMeanBayesianEstimator;
 import gov.sandia.cognition.statistics.distribution.MultivariateGaussian;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.ArrayList;
 
 /**
@@ -115,22 +116,7 @@ public class KalmanFilterTest
     {
         System.out.println("clone");
         KalmanFilter instance = new KalmanFilter();
-        KalmanFilter clone = instance.clone();
-        assertNotSame( instance, clone );
-        assertNotNull( clone );
-        
-        assertNotSame( instance.getCurrentInput(), clone.getCurrentInput() );
-        assertEquals( instance.getCurrentInput(), clone.getCurrentInput() );
-
-        assertNotSame( instance.getMeasurementCovariance(), clone.getMeasurementCovariance() );
-        assertEquals( instance.getMeasurementCovariance(), clone.getMeasurementCovariance() );
-
-        assertNotSame( instance.getModelCovariance(), clone.getModelCovariance() );
-        assertEquals( instance.getMeasurementCovariance(), clone.getMeasurementCovariance() );
-
-        assertNotSame( instance.getModel(), clone.getModel() );
-        assertNotNull( clone.getModel() );
-
+        CloneChecker.check(instance);
     }
 
     /**

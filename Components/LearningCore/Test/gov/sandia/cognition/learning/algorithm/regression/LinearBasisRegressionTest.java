@@ -17,6 +17,7 @@ import gov.sandia.cognition.learning.function.scalar.VectorFunctionLinearDiscrim
 import gov.sandia.cognition.learning.function.vector.ScalarBasisSet;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.ArrayList;
 import java.util.Random;
 import org.junit.Test;
@@ -79,11 +80,8 @@ public class LinearBasisRegressionTest
         final LinearBasisRegression<Double> instance =
             new LinearBasisRegression<>(this.createBasisFunctions());
         instance.setUsePseudoInverse(false);
+        CloneChecker.check(instance);
         final LinearBasisRegression<Double> clone = instance.clone();
-        assertNotSame(instance, clone);
-        assertNotNull(clone.getInputToVectorMap());
-        assertNotSame(instance.getInputToVectorMap(),
-            clone.getInputToVectorMap());
         assertFalse(clone.getUsePseudoInverse());
     }
 

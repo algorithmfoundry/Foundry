@@ -15,6 +15,7 @@
 package gov.sandia.cognition.learning.data.feature;
 
 import gov.sandia.cognition.collection.FiniteCapacityBuffer;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.Random;
 import junit.framework.TestCase;
 import static org.junit.Assert.assertThrows;
@@ -121,15 +122,10 @@ public class DelayFunctionTest
     public void testClone()
     {
         System.out.println("clone");
-        
+
         int N = (int) (this.random.nextDouble() * 10) + 1;
         DelayFunction<?> instance = new DelayFunction<Double>( N );
-        DelayFunction<?> clone = instance.clone();
-        assertNotSame( instance, clone );
-        assertEquals( instance.getDelaySamples(), clone.getDelaySamples() );
-        assertNotSame( instance.getState(), clone.getState() );
-        assertEquals( ((FiniteCapacityBuffer) instance.getState()).getCapacity(), ((FiniteCapacityBuffer) clone.getState()).getCapacity() );
-
+        CloneChecker.check(instance);
     }
     
 }

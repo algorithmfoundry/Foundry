@@ -26,6 +26,7 @@ import gov.sandia.cognition.learning.algorithm.clustering.initializer.GreedyClus
 import gov.sandia.cognition.learning.function.distance.CosineDistanceMetric;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.util.NamedValue;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -228,4 +229,16 @@ public class MiniBatchKMeansClustererTest
         assertThrows(IllegalArgumentException.class, () ->
             new MiniBatchCentroidCluster(Collections.<Vector>emptyList()));
     }
+
+    /**
+     * Test of clone method, of class MiniBatchKMeansClusterer.
+     */
+    public void testClone()
+    {
+        final MiniBatchKMeansClusterer<Vector> instance =
+            new MiniBatchKMeansClusterer<>(2);
+        instance.setRandom(new Random(1));
+        CloneChecker.check(instance);
+    }
+
 }

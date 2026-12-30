@@ -24,6 +24,7 @@ import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.signals.LinearDynamicalSystem;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.Collections;
 import java.util.Random;
 import org.junit.Test;
@@ -128,9 +129,7 @@ public class GradientCheckerTest
     public void testClone()
     {
         final GradientChecker instance = new GradientChecker(1e-4);
-        final GradientChecker clone = (GradientChecker) instance.clone();
-        assertNotSame(instance, clone);
-        assertEquals(instance.getDelta(), clone.getDelta(), 0.0);
+        CloneChecker.check(instance);
     }
 
     /**

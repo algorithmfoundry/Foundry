@@ -20,6 +20,7 @@ import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.Arrays;
 
@@ -66,11 +67,9 @@ public class WeightedEuclideanDistanceMetricTest
     {
         WeightedEuclideanDistanceMetric instance =
             new WeightedEuclideanDistanceMetric(new Vector2(1.0, -6.0));
+        CloneChecker.check(instance);
         WeightedEuclideanDistanceMetric result = instance.clone();
-        assertNotSame(instance, result);
         assertNotSame(result, instance.clone());
-        assertEquals(instance.getWeights(), result.getWeights());
-        assertNotSame(instance.getWeights(), result.getWeights());
     }
 
     /**

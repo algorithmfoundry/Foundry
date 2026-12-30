@@ -16,6 +16,7 @@ package gov.sandia.cognition.statistics.method;
 
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.LinkedList;
 import java.util.Random;
 import junit.framework.TestCase;
@@ -95,9 +96,7 @@ public class ConvexReceiverOperatingCharacteristicTest
     {
         System.out.println( "Clone" );
         ConvexReceiverOperatingCharacteristic croc = createKnownInstance();
-        ConvexReceiverOperatingCharacteristic clone = croc.clone();
-        assertNotSame( croc.getConvexHull(), clone.getConvexHull() );
-        assertEquals( croc.computeAreaUnderConvexHull(), clone.computeAreaUnderConvexHull() );
+        CloneChecker.check(croc);
     }
 
     /**

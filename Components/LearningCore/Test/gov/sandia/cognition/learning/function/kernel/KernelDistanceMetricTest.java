@@ -16,6 +16,7 @@ package gov.sandia.cognition.learning.function.kernel;
 
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.Random;
 import junit.framework.TestCase;
 
@@ -60,17 +61,16 @@ public class KernelDistanceMetricTest
     public void testClone()
     {
         LinearKernel kernel = LinearKernel.getInstance();
-        KernelDistanceMetric<Vector> instance = 
+        KernelDistanceMetric<Vector> instance =
             new KernelDistanceMetric<Vector>(kernel);
-        
+
+        CloneChecker.check(instance);
+
         KernelDistanceMetric<Vector> clone = instance.clone();
-        assertNotSame(instance, clone);
-        assertNotNull( clone.getKernel() );
-        assertNotSame(instance.getKernel(), clone.getKernel());
-        
+
         instance.setKernel(null);
+        CloneChecker.check(instance);
         clone = instance.clone();
-        assertNotSame(instance, clone);
         assertNull(instance.getKernel());
         assertNull(clone.getKernel());
     }

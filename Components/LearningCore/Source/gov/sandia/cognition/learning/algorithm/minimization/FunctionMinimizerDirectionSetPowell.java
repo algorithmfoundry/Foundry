@@ -158,6 +158,15 @@ public class FunctionMinimizerDirectionSetPowell
     private DirectionalVectorToScalarFunction lineFunction;    
     
     @Override
+    public FunctionMinimizerDirectionSetPowell clone()
+    {
+        final FunctionMinimizerDirectionSetPowell clone =
+            (FunctionMinimizerDirectionSetPowell) super.clone();
+        clone.lineMinimizer = ObjectUtil.cloneSafe(this.lineMinimizer);
+        return clone;
+    }
+
+    @Override
     protected boolean initializeAlgorithm()
     {
         int numDimensions = this.initialGuess.getDimensionality();

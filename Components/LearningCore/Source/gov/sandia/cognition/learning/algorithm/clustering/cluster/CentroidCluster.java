@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.learning.algorithm.clustering.cluster;
 
+import gov.sandia.cognition.util.ObjectUtil;
 import java.util.Collection;
 
 /**
@@ -102,6 +103,16 @@ public class CentroidCluster<ClusterType>
         this.setCentroid(centroid);
     }
     
+    @Override
+    public CentroidCluster<ClusterType> clone()
+    {
+        @SuppressWarnings("unchecked")
+        final CentroidCluster<ClusterType> clone =
+            (CentroidCluster<ClusterType>) super.clone();
+        clone.centroid = ObjectUtil.cloneSmart(this.centroid);
+        return clone;
+    }
+
     /**
      * Gets the centroid of the cluster.
      *

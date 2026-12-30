@@ -25,6 +25,7 @@ import gov.sandia.cognition.math.DifferentiableEvaluator;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.util.ObjectUtil;
 
 /**
  * This is an abstract implementation of the Quasi-Newton minimization method,
@@ -157,6 +158,15 @@ public abstract class FunctionMinimizerQuasiNewton
      */
     private int dimensionality;    
     
+    @Override
+    public FunctionMinimizerQuasiNewton clone()
+    {
+        final FunctionMinimizerQuasiNewton clone =
+            (FunctionMinimizerQuasiNewton) super.clone();
+        clone.lineMinimizer = ObjectUtil.cloneSafe(this.lineMinimizer);
+        return clone;
+    }
+
     @Override
     protected boolean initializeAlgorithm()
     {

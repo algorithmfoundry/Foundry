@@ -18,9 +18,11 @@ import gov.sandia.cognition.learning.algorithm.gradient.GradientDescendable;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.function.cost.SumSquaredErrorCostFunction;
+import gov.sandia.cognition.learning.function.vector.MultivariateDiscriminant;
 import gov.sandia.cognition.learning.function.vector.ThreeLayerFeedforwardNeuralNetwork;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.ArrayList;
 import java.util.Random;
 import static org.junit.Assert.assertThrows;
@@ -100,4 +102,13 @@ public class FletcherXuHybridEstimationTest
                 instance.setReductionTest(bad));
         }
     }
+
+    /**
+     * Test of clone method, of class FletcherXuHybridEstimation.
+     */
+    public void testClone()
+    {
+        CloneChecker.check(this.createInstance(new MultivariateDiscriminant(3, 1)));
+    }
+
 }

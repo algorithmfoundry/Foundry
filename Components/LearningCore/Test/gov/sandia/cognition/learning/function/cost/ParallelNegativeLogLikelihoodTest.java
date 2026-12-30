@@ -130,4 +130,21 @@ public class ParallelNegativeLogLikelihoodTest
         assertTrue( result > 0 );
     }
 
+    /**
+     * Tests that the clone uses its own data after the original has run.
+     */
+    public void testCloneAfterEvaluate()
+    {
+        final UnivariateGaussian g = new UnivariateGaussian();
+        final ParallelNegativeLogLikelihood<Double> instance =
+            new ParallelNegativeLogLikelihood<Double>(g.sample(RANDOM, 100));
+        instance.evaluate(g);
+
+        final ArrayList<Double> data = g.sample(RANDOM, 100);
+        final ParallelNegativeLogLikelihood<Double> clone = instance.clone();
+        clone.setCostParameters(data);
+        assertEquals(new NegativeLogLikelihood<Double>(data).evaluate(g),
+            clone.evaluate(g), TOLERANCE);
+    }
+
 }

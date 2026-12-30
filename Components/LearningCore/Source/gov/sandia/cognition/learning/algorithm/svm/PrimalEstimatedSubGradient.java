@@ -26,6 +26,7 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.util.ArgumentChecker;
+import gov.sandia.cognition.util.ObjectUtil;
 import gov.sandia.cognition.util.Randomized;
 import java.util.ArrayList;
 import java.util.List;
@@ -125,6 +126,15 @@ public class PrimalEstimatedSubGradient
         this.setSampleSize(sampleSize);
         this.setRegularizationWeight(regularizationWeight);
         this.setRandom(random);
+    }
+
+    @Override
+    public PrimalEstimatedSubGradient clone()
+    {
+        final PrimalEstimatedSubGradient clone =
+            (PrimalEstimatedSubGradient) super.clone();
+        clone.random = ObjectUtil.deepCopy(this.random);
+        return clone;
     }
 
     @Override

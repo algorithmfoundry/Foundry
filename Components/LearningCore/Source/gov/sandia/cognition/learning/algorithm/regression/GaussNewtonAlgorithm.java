@@ -102,6 +102,14 @@ public class GaussNewtonAlgorithm
     private DirectionalVectorToDifferentiableScalarFunction lineFunction;
 
     @Override
+    public GaussNewtonAlgorithm clone()
+    {
+        final GaussNewtonAlgorithm clone = (GaussNewtonAlgorithm) super.clone();
+        clone.lineMinimizer = ObjectUtil.cloneSafe(this.lineMinimizer);
+        return clone;
+    }
+
+    @Override
     protected boolean initializeAlgorithm()
     {
         this.setResult( this.getObjectToOptimize().clone() );

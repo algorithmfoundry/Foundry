@@ -16,6 +16,7 @@ package gov.sandia.cognition.text.term.filter;
 
 import gov.sandia.cognition.text.term.Term;
 import gov.sandia.cognition.text.term.TermOccurrence;
+import gov.sandia.cognition.util.ObjectUtil;
 import java.util.LinkedHashSet;
 import java.util.Set;
 
@@ -53,6 +54,14 @@ public class DictionaryFilter
         final Set<Term> allowedTerms)
     {
         this.allowedTerms = allowedTerms;
+    }
+
+    @Override
+    public DictionaryFilter clone()
+    {
+        final DictionaryFilter clone = (DictionaryFilter) super.clone();
+        clone.allowedTerms = ObjectUtil.cloneSmart(this.allowedTerms);
+        return clone;
     }
 
     public TermOccurrence filterTerm(

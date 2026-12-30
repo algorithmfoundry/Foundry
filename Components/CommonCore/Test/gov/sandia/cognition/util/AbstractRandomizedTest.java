@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.util;
 
+import gov.sandia.cognition.testutil.CloneChecker;
 import junit.framework.TestCase;
 import java.util.Random;
 
@@ -84,16 +85,14 @@ public class AbstractRandomizedTest
     {
         System.out.println("clone");
         AbstractRandomized instance = this.createInstance();
-        
+
+        CloneChecker.check(instance);
+
         AbstractRandomized clone = instance.clone();
-        assertNotNull( clone );
-        assertNotSame( instance, clone );
-        assertNotSame( instance.getRandom(), clone.getRandom() );
 
         double v1 = instance.getRandom().nextDouble();
         double v2 = clone.getRandom().nextDouble();
         assertEquals( v1, v2 );
-
     }
 
     /**

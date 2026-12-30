@@ -19,6 +19,7 @@ import gov.sandia.cognition.learning.function.scalar.AtanFunction;
 import gov.sandia.cognition.math.AbstractUnivariateScalarFunction;
 import gov.sandia.cognition.math.DifferentiableEvaluator;
 import gov.sandia.cognition.statistics.method.StudentTConfidence;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -167,10 +168,7 @@ public abstract class RootFinderTestHarness
     {
         System.out.println( "Clone" );
         RootFinder instance = this.createInstance();
-        RootFinder clone = (RootFinder) instance.clone();
-        assertNotSame( instance, clone );
-        assertEquals( instance.getInitialGuess(), clone.getInitialGuess() );
-        assertEquals( instance.getTolerance(), clone.getTolerance() );
+        CloneChecker.check(instance);
     }
 
     /**
@@ -277,8 +275,13 @@ public abstract class RootFinderTestHarness
         RootFinder instance = this.createInstance();
         if( instance instanceof AbstractBracketedRootFinder )
         {
-            assertSame( AbstractBracketedRootFinder.DEFAULT_ROOT_BRACKETER,
-                ((AbstractBracketedRootFinder) instance).getBracketer() );
+            final RootBracketer bracketer =
+                ((AbstractBracketedRootFinder) instance).getBracketer();
+            assertTrue( bracketer instanceof RootBracketExpander );
+            assertNotSame( bracketer,
+                ((AbstractBracketedRootFinder) this.createInstance()).getBracketer() );
+            assertNotSame( bracketer,
+                ((AbstractBracketedRootFinder) instance.clone()).getBracketer() );
         }
     }
 

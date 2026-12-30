@@ -24,6 +24,7 @@ import gov.sandia.cognition.statistics.Distribution;
 import gov.sandia.cognition.statistics.distribution.IndependentVectorDistribution;
 import gov.sandia.cognition.statistics.distribution.UniformDistribution;
 import gov.sandia.cognition.testutil.AssertUtil;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.ArrayList;
 import java.util.Random;
 
@@ -74,6 +75,14 @@ public class GaussNewtonAlgorithmTest
             this.createInstance( new MultivariateDiscriminant( 3, 1 ) );
         Vector result = instance.learn( data ).convertToVector();
         AssertUtil.assertEquals( target.convertToVector(), result, 1e-5 );
+    }
+
+    /**
+     * Test of clone method, of class GaussNewtonAlgorithm.
+     */
+    public void testClone()
+    {
+        CloneChecker.check(this.createInstance(new MultivariateDiscriminant(3, 1)));
     }
 
 }

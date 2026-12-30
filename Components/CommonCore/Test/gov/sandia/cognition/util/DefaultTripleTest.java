@@ -16,6 +16,7 @@ package gov.sandia.cognition.util;
 
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -83,19 +84,7 @@ public class DefaultTripleTest
             Vector3.createRandom(RANDOM),
             Vector3.createRandom(RANDOM),
             Vector3.createRandom(RANDOM) );
-        DefaultTriple<?,?,?> clone = instance.clone();
-        assertNotNull( clone );
-        assertNotSame( instance, clone );
-        assertNotNull( clone.getFirst() );
-        assertNotSame( instance.getFirst(), clone.getFirst() );
-        assertEquals( instance.getFirst(), clone.getFirst() );
-        assertNotNull( clone.getSecond() );
-        assertNotSame( instance.getSecond(), clone.getSecond() );
-        assertEquals( instance.getSecond(), clone.getSecond() );
-        assertNotNull( clone.getThird() );
-        assertNotSame( instance.getThird(), clone.getThird() );
-        assertEquals( instance.getThird(), clone.getThird() );
-        
+        CloneChecker.check(instance);
     }
 
     /**

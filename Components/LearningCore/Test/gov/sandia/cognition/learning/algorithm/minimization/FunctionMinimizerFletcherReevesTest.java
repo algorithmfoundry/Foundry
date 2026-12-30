@@ -17,6 +17,7 @@ import gov.sandia.cognition.learning.algorithm.minimization.FunctionMinimizerFle
 import gov.sandia.cognition.learning.algorithm.minimization.FunctionMinimizer;
 import gov.sandia.cognition.math.DifferentiableEvaluator;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.testutil.CloneChecker;
 
 /**
  * JUnit tests for class FunctionMinimizerFletcherReevesTest
@@ -42,5 +43,12 @@ public class FunctionMinimizerFletcherReevesTest
         return new FunctionMinimizerFletcherReeves();
     }
 
+    /**
+     * Test of clone method, of class FunctionMinimizerFletcherReeves.
+     */
+    public void testClone()
+    {
+        CloneChecker.check(new FunctionMinimizerFletcherReeves());
+    }
 
 }
