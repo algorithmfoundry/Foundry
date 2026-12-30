@@ -19,6 +19,7 @@ import gov.sandia.cognition.math.UnivariateStatisticsUtil;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.statistics.SmoothUnivariateDistributionTestHarness;
 import gov.sandia.cognition.statistics.method.KolmogorovSmirnovConfidence;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Random;
@@ -363,6 +364,19 @@ System.out.println("Mean: " + UnivariateStatisticsUtil.computeMean(samples));
                 new UniformDistribution(2.0, 3.0));
         assertEquals(Double.NEGATIVE_INFINITY, uniforms.logEvaluate(1.5));
         assertEquals(Math.log(0.5), uniforms.logEvaluate(0.5), 1e-14);
+    }
+
+    /**
+     * Tests that the clone has its own weights.
+     */
+    public void testCloneWeights()
+    {
+        final ScalarMixtureDensityModel instance = this.createInstance();
+        CloneChecker.check(instance);
+
+        final double expected = instance.getPriorWeights()[0];
+        instance.clone().getPriorWeights()[0] = expected + 1.0;
+        assertEquals(expected, instance.getPriorWeights()[0]);
     }
 
 }
