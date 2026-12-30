@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.text.term.filter;
 
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.text.term.DefaultTerm;
 import gov.sandia.cognition.text.term.DefaultTermOccurrence;
 import gov.sandia.cognition.text.term.Term;
@@ -105,6 +106,20 @@ public class DictionaryFilterTest
         allowedTerms = new LinkedHashSet<Term>();
         instance.setAllowedTerms(allowedTerms);
         assertSame(allowedTerms, instance.getAllowedTerms());
+    }
+
+    /**
+     * Test of clone method, of class DictionaryFilter.
+     */
+    @Test
+    public void testClone()
+    {
+        final DictionaryFilter instance = new DictionaryFilter();
+        instance.getAllowedTerms().add(new DefaultTerm("a"));
+        CloneChecker.check(instance);
+
+        instance.clone().getAllowedTerms().add(new DefaultTerm("b"));
+        assertEquals(1, instance.getAllowedTerms().size());
     }
 
 }

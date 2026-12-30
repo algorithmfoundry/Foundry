@@ -56,7 +56,7 @@ public class ScalarBasisSetTest
     {
         System.out.println( "clone" );
         ScalarBasisSet<?> instance = this.createInstance();
-        new CloneChecker(instance).shares("basisFunctions").check();
+        CloneChecker.check(instance);
     }
 
     /**

@@ -13,6 +13,7 @@
 
 package gov.sandia.cognition.learning.algorithm.clustering.cluster;
 
+import gov.sandia.cognition.util.ObjectUtil;
 import java.util.Collection;
 
 /**
@@ -107,6 +108,17 @@ public class NormalizedCentroidCluster<ClusterType>
         super(index, centroid, members);
 
         this.setNormalizedCentroid(normalizedCentroid);
+    }
+
+    @Override
+    public NormalizedCentroidCluster<ClusterType> clone()
+    {
+        @SuppressWarnings("unchecked")
+        final NormalizedCentroidCluster<ClusterType> clone =
+            (NormalizedCentroidCluster<ClusterType>) super.clone();
+        clone.normalizedCentroid =
+            ObjectUtil.cloneSmart(this.normalizedCentroid);
+        return clone;
     }
 
     /**

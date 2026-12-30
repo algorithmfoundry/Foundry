@@ -9,6 +9,7 @@ Changes since last release:
   * Common:
     * Fixed DefaultKeyValuePair.equals for null keys and values.
     * Fixed equal durations, complex numbers and log numbers with 0.0 and -0.0 having different hash codes.
+    * Fixed clones of MD5Hash sharing their buffers with the original.
     * FiniteCapacityBuffer.addFirst/addLast now return void (Java 21).
     * Added ArgumentChecker.assertSameSize for collections and sizes.
     * Added ArgumentChecker.assertSizeEquals and assertIsAtLeast.
@@ -190,6 +191,7 @@ Changes since last release:
     * Fixed MultipartiteValenceMatrix accepting groups and indexes one past the end.
     * Fixed Dirichlet densities giving NaN for a vector of zeros; they now throw IllegalArgumentException.
     * Fixed clones of ensembles and mixture models sharing their members or weights with the original.
+    * Fixed clones of kernel functions, basis sets, clusters and BinaryCategorizerSelector sharing their contents with the original.
     * Fixed clones of parallel hidden Markov models, Dirichlet process mixture models and log likelihoods using the original's parameters or data.
   * Text:
     * Preserved small counts in logarithmic term weights.
@@ -199,6 +201,7 @@ Changes since last release:
     * TermVectorSimilarityNetworkCreator and ProbabilisticLatentSemanticAnalysis now implement MatrixFactoryContainer.
     * Fixed ValenceSpreader failing on scores for documents that were never added.
     * Fixed clones of DefaultTermCounts sharing their counts with the original.
+    * Fixed clones of documents, term filters, DocumentFieldConcatenator and the spelling corrector sharing their contents with the original.
   * Graph:
     * Louvain, Permanence and PersonalizedPageRank now implement Randomized. Deprecated setRandomSet in favor of setRandom.
     * DenseMemoryGraph and WeightedDenseMemoryGraph now sort edges in a repeatable order.

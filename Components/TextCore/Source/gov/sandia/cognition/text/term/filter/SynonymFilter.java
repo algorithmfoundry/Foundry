@@ -17,6 +17,7 @@ package gov.sandia.cognition.text.term.filter;
 import gov.sandia.cognition.text.term.DefaultTermOccurrence;
 import gov.sandia.cognition.text.term.Term;
 import gov.sandia.cognition.text.term.TermOccurrence;
+import gov.sandia.cognition.util.ObjectUtil;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -53,6 +54,14 @@ public class SynonymFilter
         super();
 
         this.setSynonyms(synonyms);
+    }
+
+    @Override
+    public SynonymFilter clone()
+    {
+        final SynonymFilter clone = (SynonymFilter) super.clone();
+        clone.synonyms = ObjectUtil.cloneSmart(this.synonyms);
+        return clone;
     }
 
     public TermOccurrence filterTerm(

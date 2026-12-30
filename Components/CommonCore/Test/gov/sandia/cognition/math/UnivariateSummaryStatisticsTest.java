@@ -14,7 +14,9 @@
 
 package gov.sandia.cognition.math;
 
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import junit.framework.TestCase;
 import java.util.Random;
@@ -125,5 +127,13 @@ public class UnivariateSummaryStatisticsTest
         assertTrue( result.length() > 0 );
     }
 
+    /**
+     * Tests that the clone has its own quintiles.
+     */
+    public void testCloneQuintiles()
+    {
+        CloneChecker.check(UnivariateSummaryStatistics.create(
+            Arrays.asList(1.0, 2.0, 3.0, 4.0, 5.0)));
+    }
 
 }

@@ -17,6 +17,7 @@ import java.util.Random;
 import gov.sandia.cognition.learning.function.kernel.LinearKernel;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.util.DefaultWeightedValue;
 import java.util.ArrayList;
 import org.junit.Test;
@@ -115,6 +116,25 @@ public class DefaultKernelBinaryCategorizerTest
         assertEquals(5, instance.getExamples().size());
         assertSame(v5, CollectionUtil.getElement(instance.getExamples(), 4).getValue());
         assertEquals(w5, CollectionUtil.getElement(instance.getExamples(), 4).getWeight(), 0.0);
+    }
+
+    /**
+     * Test of clone method, of class DefaultKernelBinaryCategorizer.
+     */
+    @Test
+    public void testClone()
+    {
+        final DefaultKernelBinaryCategorizer<Vector> instance =
+            new DefaultKernelBinaryCategorizer<Vector>(LinearKernel.getInstance());
+        instance.add(new Vector3(1.0, 2.0, 3.0), 4.0);
+        CloneChecker.check(instance);
+
+        final KernelBinaryCategorizer<Vector, DefaultWeightedValue<Vector>> clone =
+            instance.clone();
+        CollectionUtil.getFirst(clone.getExamples()).setWeight(5.0);
+        clone.getExamples().add(DefaultWeightedValue.create(new Vector3(), 6.0));
+        assertEquals(1, instance.getExamples().size());
+        assertEquals(4.0, instance.get(0).getWeight(), 0.0);
     }
 
 }

@@ -16,6 +16,7 @@ import gov.sandia.cognition.text.DefaultTextual;
 import gov.sandia.cognition.text.Textual;
 import gov.sandia.cognition.text.document.Document;
 import gov.sandia.cognition.text.document.Field;
+import gov.sandia.cognition.util.ObjectUtil;
 import java.util.LinkedList;
 import java.util.List;
 
@@ -64,6 +65,15 @@ public class DocumentFieldConcatenator
 
         this.setFieldNames(fieldNames);
         this.setFieldSeparator(fieldSeparator);
+    }
+
+    @Override
+    public DocumentFieldConcatenator clone()
+    {
+        final DocumentFieldConcatenator clone =
+            (DocumentFieldConcatenator) super.clone();
+        clone.fieldNames = ObjectUtil.cloneSmart(this.fieldNames);
+        return clone;
     }
 
     @Override

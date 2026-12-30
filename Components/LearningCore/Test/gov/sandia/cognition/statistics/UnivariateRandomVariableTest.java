@@ -245,4 +245,15 @@ public class UnivariateRandomVariableTest
         assertEquals( instance.getDistribution().getVariance(), instance.getVariance() );
     }
 
+    /**
+     * Tests that the clone has its own distribution.
+     */
+    public void testCloneDistribution()
+    {
+        final UnivariateRandomVariable instance = new UnivariateRandomVariable(
+            new UnivariateGaussian(), this.random);
+        assertNotSame(
+            instance.getDistribution(), instance.clone().getDistribution());
+    }
+
 }

@@ -19,6 +19,7 @@ import gov.sandia.cognition.learning.data.DatasetUtil;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.function.categorization.BinaryCategorizer;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ObjectUtil;
 import java.util.Collection;
 import java.util.LinkedList;
 
@@ -60,6 +61,17 @@ public class BinaryCategorizerSelector<InputType>
         this.setCategorizers(categorizers);
     }
     
+    @Override
+    public BinaryCategorizerSelector<InputType> clone()
+    {
+        @SuppressWarnings("unchecked")
+        final BinaryCategorizerSelector<InputType> clone =
+            (BinaryCategorizerSelector<InputType>) super.clone();
+        clone.categorizers =
+            ObjectUtil.cloneSmartElementsAsArrayList(this.categorizers);
+        return clone;
+    }
+
     /**
      * Selects the BinaryCategorizer from its list of categorizers that 
      * minimizes the weighted error on the given set of weighted input-output

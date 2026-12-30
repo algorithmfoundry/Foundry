@@ -22,6 +22,7 @@ import junit.framework.*;
 import gov.sandia.cognition.learning.data.WeightedInputOutputPair;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.ArrayList;
 import java.util.LinkedList;
 
@@ -152,4 +153,16 @@ public class BinaryCategorizerSelectorTest
         instance.setCategorizers(null);
         assertNull(instance.getCategorizers());
     }
+
+    /**
+     * Test of clone method, of class BinaryCategorizerSelector.
+     */
+    public void testClone()
+    {
+        final BinaryCategorizerSelector<Vector> instance =
+            new BinaryCategorizerSelector<Vector>();
+        instance.getCategorizers().add(new LinearBinaryCategorizer());
+        CloneChecker.check(instance);
+    }
+
 }

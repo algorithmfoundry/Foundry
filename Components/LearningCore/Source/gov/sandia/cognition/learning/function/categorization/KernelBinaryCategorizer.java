@@ -104,6 +104,18 @@ public class KernelBinaryCategorizer<InputType, EntryType extends WeightedValue<
             other.getBias() );
     }
     
+    @Override
+    public KernelBinaryCategorizer<InputType, EntryType> clone()
+    {
+        @SuppressWarnings("unchecked")
+        final KernelBinaryCategorizer<InputType, EntryType> clone =
+            (KernelBinaryCategorizer<InputType, EntryType>) super.clone();
+        clone.kernel = ObjectUtil.cloneSmart(this.kernel);
+        clone.examples =
+            ObjectUtil.cloneSmartElementsAsArrayList(this.examples);
+        return clone;
+    }
+
     /**
      * Categorizes the given input vector as a double by:
      * 

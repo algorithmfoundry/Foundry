@@ -17,6 +17,7 @@ package gov.sandia.cognition.math;
 import gov.sandia.cognition.collection.CollectionUtil;
 import gov.sandia.cognition.collection.NumberComparator;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ObjectUtil;
 import gov.sandia.cognition.util.Pair;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -148,6 +149,7 @@ public class UnivariateSummaryStatistics
     {
         UnivariateSummaryStatistics clone =
             (UnivariateSummaryStatistics) super.clone();
+        clone.quintiles = ObjectUtil.cloneSmart(this.quintiles);
         return clone;
     }
 

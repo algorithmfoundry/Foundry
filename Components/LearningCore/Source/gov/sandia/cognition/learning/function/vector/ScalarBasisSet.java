@@ -20,6 +20,7 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorOutputEvaluator;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import gov.sandia.cognition.util.CloneableSerializable;
+import gov.sandia.cognition.util.ObjectUtil;
 import java.util.ArrayList;
 import java.util.Collection;
 
@@ -63,6 +64,17 @@ public class ScalarBasisSet<InputType>
     {
         this( new ArrayList<Evaluator<? super InputType, Double>>(
             other.getBasisFunctions() ) );
+    }
+
+    @Override
+    public ScalarBasisSet<InputType> clone()
+    {
+        @SuppressWarnings("unchecked")
+        final ScalarBasisSet<InputType> clone =
+            (ScalarBasisSet<InputType>) super.clone();
+        clone.basisFunctions =
+            ObjectUtil.cloneSmartElementsAsArrayList(this.basisFunctions);
+        return clone;
     }
 
     public int getOutputDimensionality()

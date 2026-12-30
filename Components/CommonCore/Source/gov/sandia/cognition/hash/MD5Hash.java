@@ -136,6 +136,15 @@ public class MD5Hash
     }
 
     @Override
+    public MD5Hash clone()
+    {
+        final MD5Hash clone = (MD5Hash) super.clone();
+        clone.buf = this.buf.clone();
+        clone.in = this.in.clone();
+        return clone;
+    }
+
+    @Override
     public void evaluateInto(
         byte[] input,
         byte[] output,
