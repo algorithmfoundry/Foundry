@@ -25,10 +25,10 @@ import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.VectorOutputEvaluator;
-import gov.sandia.cognition.math.matrix.decomposition.EigenDecomposition;
+import gov.sandia.cognition.math.matrix.decomposition.SingularValueDecomposition;
 import gov.sandia.cognition.math.matrix.mtj.DenseMatrix;
 import gov.sandia.cognition.math.matrix.mtj.DenseMatrixFactoryMTJ;
-import gov.sandia.cognition.math.matrix.mtj.decomposition.EigenDecompositionRightMTJ;
+import gov.sandia.cognition.math.matrix.mtj.decomposition.SingularValueDecompositionMTJ;
 import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -167,46 +167,55 @@ public class KernelPrincipalComponentsAnalysis<DataType>
         else
         {
             // Center the data before applying the analysis.
-            
+
             // Khat = K - 1_m K - K 1_m + 1_m K 1_m
             // Where m is the data size
-            // and 1_m is a m x m with 1/m on the diagonal
-            // and K is the  kernel m x m matrix
-            final Matrix centeringTerm =
-                MatrixFactory.getDiagonalDefault().createIdentity(
-                    dataSize, dataSize);
-            centeringTerm.scaleEquals(1.0 / dataSize);
-
+            // and 1_m is a m x m matrix filled with 1/m
+            // and K is the kernel m x m matrix
+            // Each row of K 1_m is filled with the mean of that row of K, and
+            // 1_m K is its transpose because K is symmetric. 1_m K 1_m is
+            // filled with the mean of all of K.
+            final Vector kernelMeans =
+                kernelMatrix.sumOfColumns().scale(1.0 / dataSize);
+            final Matrix rowMeans = kernelMeans.outerProduct(
+                VectorFactory.getDenseDefault().createVector(dataSize, 1.0));
             k = kernelMatrix.clone();
-            k.minusEquals(centeringTerm.times(kernelMatrix));
-            k.minusEquals(kernelMatrix.times(centeringTerm));
-            k.plusEquals(centeringTerm.times(kernelMatrix.times(centeringTerm)));
+            k.minusEquals(rowMeans.transpose());
+            k.minusEquals(rowMeans);
+            k.incrementAll(kernelMeans.sum() / dataSize);
         }
 
-        // We can only have up to dataSize components.
-        final int realComponentCount = Math.min(this.componentCount, dataSize);
+        // The kernel matrix is symmetric and has no negative eigenvalues, so
+        // its singular value decomposition is also its eigendecomposition.
+        // Unlike a general eigendecomposition, it gives orthogonal vectors
+        // when eigenvalues are repeated.
+        final SingularValueDecomposition decomposition =
+            SingularValueDecompositionMTJ.create(k);
+        final Matrix eigenVectors = decomposition.getU();
+        final Matrix eigenValues = decomposition.getS();
 
-        // Perform an eigendecomposition on the kernel matrix.
-        final EigenDecomposition decomposition =
-            EigenDecompositionRightMTJ.create(k);
+        // Eigenvalues no larger than the rounding error of the kernel matrix
+        // are really zero. The data does not vary along their eigenvectors, so
+        // they are not components. When centering, there is always at least one.
+        final double roundingError =
+            dataSize * Math.ulp(kernelMatrix.normFrobenius());
+        int realComponentCount = Math.min(this.componentCount, dataSize);
+        while (realComponentCount > 0 && eigenValues.get(
+            realComponentCount - 1, realComponentCount - 1) <= roundingError)
+        {
+            realComponentCount--;
+        }
 
-        // Now we need to take the result from the eigen-decomposition and
-        // transform it into a form we can use to transform data.
+        // Now we need to take the result from the decomposition and transform
+        // it into a form we can use to transform data.
         final Matrix components = MatrixFactory.getDenseDefault().createMatrix(
             realComponentCount, dataSize);
         for (int i = 0; i < realComponentCount; i++)
         {
-            // Get the i-th eigenvector and eigenvalue.
-            final Vector eigenVector =
-                decomposition.getEigenVectorsRealPart().getColumn(i);
-            final double eigenValue = decomposition.getEigenValue(i).getRealPart();
-
             // Create the component by scaling the eigenvector by one over
             // the square root of the eigenvalue.
-            final Vector component = eigenVector.scale(
-                1.0 / Math.sqrt(Math.abs(eigenValue)));
-            
-            components.setRow(i, component);
+            components.setRow(i, eigenVectors.getColumn(i).scale(
+                1.0 / Math.sqrt(eigenValues.get(i, i))));
         }
 
         // Return the result.
@@ -217,7 +226,8 @@ public class KernelPrincipalComponentsAnalysis<DataType>
     /**
      * Gets the number of components the analysis attempts to find. If there
      * are less data points than the number of components, then the number of
-     * data points is used instead.
+     * data points is used instead. There are also fewer components when the
+     * data varies along fewer directions than that in the kernel space.
      *
      * @return
      *      The number of components for the analysis. Must be positive.
@@ -230,7 +240,8 @@ public class KernelPrincipalComponentsAnalysis<DataType>
     /**
      * Gets the number of components the analysis attempts to find. If there
      * are less data points than the number of components, then the number of
-     * data points is used instead.
+     * data points is used instead. There are also fewer components when the
+     * data varies along fewer directions than that in the kernel space.
      *
      * @param   componentCount
      *      The number of components for the analysis. Must be positive.
@@ -374,24 +385,18 @@ public class KernelPrincipalComponentsAnalysis<DataType>
                 // Center the input before applying the transform.
 
                 // Kt2 = Kt - 1'_m K - Kt 1_m + 1'_m K 1_m
-                // Where 1_m is a m x m with 1/m on the diagonal
+                // Where 1_m is a m x m matrix filled with 1/m
                 // and 1'_m is an m-dimensional vector filled with 1/m
                 // and m is the data size
                 // and K is the original kernel m x m matrix
                 // and Kt is the m-dimensional vector of K(t, x_i)
-                final Matrix centeringMatrix = 
-                    MatrixFactory.getDiagonalDefault().createIdentity(
-                        dataSize, dataSize);
-                centeringMatrix.scaleEquals(1.0 / dataSize);
-                final Vector centeringVector =
-                    VectorFactory.getDenseDefault().createVector(
-                        dataSize, 1.0 / dataSize);
+                final Vector kernelMeans =
+                    this.kernelMatrix.sumOfColumns().scale(1.0 / dataSize);
+                final double shift =
+                    (kernelMeans.sum() - kernelVector.sum()) / dataSize;
 
-                kInput = kernelVector.clone();
-                kInput.minusEquals(centeringVector.times(this.kernelMatrix));
-                kInput.minusEquals(kernelVector.times(centeringMatrix));
-                kInput.plusEquals(centeringVector.times(
-                    this.kernelMatrix.times(centeringMatrix)));
+                kInput = kernelVector.minus(kernelMeans);
+                kInput.incrementAll(shift);
             }
             
             return this.components.times(kInput);

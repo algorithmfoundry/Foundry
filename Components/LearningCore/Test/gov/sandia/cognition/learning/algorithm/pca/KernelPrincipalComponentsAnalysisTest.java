@@ -15,9 +15,12 @@ package gov.sandia.cognition.learning.algorithm.pca;
 import gov.sandia.cognition.learning.function.kernel.Kernel;
 import gov.sandia.cognition.learning.function.kernel.LinearKernel;
 import gov.sandia.cognition.learning.function.kernel.PolynomialKernel;
+import gov.sandia.cognition.learning.function.kernel.RadialBasisKernel;
 import gov.sandia.cognition.math.MultivariateStatisticsUtil;
+import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
+import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.math.matrix.decomposition.SingularValueDecomposition;
 import gov.sandia.cognition.math.matrix.mtj.DenseMatrix;
 import gov.sandia.cognition.math.matrix.mtj.DenseMatrixFactoryMTJ;
@@ -311,6 +314,174 @@ public class KernelPrincipalComponentsAnalysisTest
         }
     }
  
+    /**
+     * Test of the learn method on data that is far from the origin. The
+     * components should follow how the data varies, not where it is.
+     */
+    public void testLearnUncenteredData()
+    {
+        // The first element varies the most.
+        final ArrayList<Vector> data = new ArrayList<>();
+        data.add(new Vector2(-2.0, 10.0));
+        data.add(new Vector2(2.0, 10.0));
+        data.add(new Vector2(0.0, 9.0));
+        data.add(new Vector2(0.0, 11.0));
+
+        final KernelPrincipalComponentsAnalysis.Function<Vector> function =
+            new KernelPrincipalComponentsAnalysis<Vector>(
+                new LinearKernel(), 2).learn(data);
+        assertEquals(2, function.getOutputDimensionality());
+        for (final Vector item : data)
+        {
+            final Vector projected = function.evaluate(item);
+            assertEquals(Math.abs(item.getElement(0)),
+                Math.abs(projected.getElement(0)), 1e-10);
+            assertEquals(Math.abs(item.getElement(1) - 10.0),
+                Math.abs(projected.getElement(1)), 1e-10);
+        }
+    }
+
+    /**
+     * Test that a linear kernel gives the same projections as PCA computed
+     * from an exact decomposition, including for new data, apart from their
+     * signs.
+     */
+    public void testLearnSameAsPrincipalComponentsAnalysis()
+    {
+        for (int trial = 0; trial < 20; trial++)
+        {
+            final int dimensionality = 2 + random.nextInt(4);
+            final int count = dimensionality + 2 + random.nextInt(20);
+            final Vector offset = VectorFactory.getDefault()
+                .createUniformRandom(dimensionality, -50.0, 50.0, random);
+            final ArrayList<Vector> data = new ArrayList<>();
+            for (int i = 0; i < count; i++)
+            {
+                data.add(VectorFactory.getDefault().createGaussianRandom(
+                    dimensionality, random).plus(offset));
+            }
+
+            final Vector mean = MultivariateStatisticsUtil.computeMean(data);
+            final DenseMatrix centered = DenseMatrixFactoryMTJ.INSTANCE
+                .createMatrix(dimensionality, count);
+            for (int i = 0; i < count; i++)
+            {
+                centered.setColumn(i, data.get(i).minus(mean));
+            }
+            final Matrix directions =
+                SingularValueDecompositionMTJ.create(centered).getU();
+            final KernelPrincipalComponentsAnalysis.Function<Vector> actual =
+                new KernelPrincipalComponentsAnalysis<Vector>(
+                    new LinearKernel(), dimensionality).learn(data);
+
+            final ArrayList<Vector> inputs = new ArrayList<>(data);
+            inputs.add(VectorFactory.getDefault().createGaussianRandom(
+                dimensionality, random));
+            for (final Vector item : inputs)
+            {
+                final Vector expected = item.minus(mean).times(directions);
+                assertTrue(expected.transform(Math::abs).equals(
+                    actual.evaluate(item).transform(Math::abs), 1e-8));
+            }
+        }
+    }
+
+    /**
+     * Test of the learn method for a nonlinear kernel. All of the components
+     * together should keep the inner products in the centered kernel space.
+     */
+    public void testLearnKeepsCenteredInnerProducts()
+    {
+        final RadialBasisKernel kernel = new RadialBasisKernel(1.0);
+        final int count = 12;
+        final ArrayList<Vector> data = new ArrayList<>();
+        for (int i = 0; i < count; i++)
+        {
+            data.add(VectorFactory.getDefault().createGaussianRandom(
+                3, random));
+        }
+        final KernelPrincipalComponentsAnalysis.Function<Vector> function =
+            new KernelPrincipalComponentsAnalysis<Vector>(
+                kernel, count).learn(data);
+
+        // Centering removes one direction.
+        assertEquals(count - 1, function.getOutputDimensionality());
+
+        for (final Vector x : data)
+        {
+            for (final Vector y : data)
+            {
+                double expected = kernel.evaluate(x, y);
+                for (final Vector z : data)
+                {
+                    expected -= kernel.evaluate(x, z) / count;
+                    expected -= kernel.evaluate(y, z) / count;
+                    for (final Vector w : data)
+                    {
+                        expected += kernel.evaluate(z, w) / count / count;
+                    }
+                }
+                assertEquals(expected, function.evaluate(x).dotProduct(
+                    function.evaluate(y)), 1e-10);
+            }
+        }
+    }
+
+    /**
+     * Test of the learn method when many eigenvalues are the same, which
+     * happens when examples are equally similar to each other.
+     */
+    public void testLearnRepeatedEigenvalues()
+    {
+        // Repeated one-hot vectors.
+        final int groupCount = 4;
+        final ArrayList<Vector> data = new ArrayList<>();
+        for (int i = 0; i < 3 * groupCount; i++)
+        {
+            final Vector item =
+                VectorFactory.getDefault().createVector(groupCount);
+            item.setElement(i % groupCount, 1.0);
+            data.add(item);
+        }
+
+        for (final boolean centerData : new boolean[] {false, true})
+        {
+            final Kernel<Vectorizable> kernel = new RadialBasisKernel(1.0);
+            final KernelPrincipalComponentsAnalysis.Function<Vector> function =
+                new KernelPrincipalComponentsAnalysis<Vector>(
+                    kernel, data.size(), centerData).learn(data);
+            assertEquals(centerData ? groupCount - 1 : groupCount,
+                function.getOutputDimensionality());
+
+            // Centering doesn't change distances.
+            for (final Vector x : data)
+            {
+                for (final Vector y : data)
+                {
+                    assertEquals(
+                        2.0 - 2.0 * kernel.evaluate(x, y),
+                        function.evaluate(x).euclideanDistanceSquared(
+                            function.evaluate(y)), 1e-10);
+                }
+            }
+        }
+    }
+
+    /**
+     * Test of the learn method on data that doesn't vary, so it has no
+     * components.
+     */
+    public void testLearnConstantData()
+    {
+        final Vector item = new Vector2(3.0, 0.1);
+        final KernelPrincipalComponentsAnalysis.Function<Vector> function =
+            new KernelPrincipalComponentsAnalysis<Vector>(
+                new RadialBasisKernel(), 2).learn(
+                    Arrays.asList(item, item, item));
+        assertEquals(0, function.getOutputDimensionality());
+        assertEquals(0, function.evaluate(item).getDimensionality());
+    }
+
     /**
      * Test of getComponentCount method, of class KernelPrincipalComponentsAnalysis.
      */
