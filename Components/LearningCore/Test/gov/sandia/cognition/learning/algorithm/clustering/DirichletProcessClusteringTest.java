@@ -82,7 +82,7 @@ public class DirichletProcessClusteringTest
         assertNotSame( instance, clone );
         assertNotSame( instance.getAlgorithm(), clone.getAlgorithm() );
         assertNotNull( clone.getAlgorithm() );
-        assertSame( instance.getRandom(), clone.getRandom() );
+        assertNotSame( instance.getRandom(), clone.getRandom() );
     }
 
     /**

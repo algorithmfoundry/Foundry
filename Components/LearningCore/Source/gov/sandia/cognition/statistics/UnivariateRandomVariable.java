@@ -110,6 +110,7 @@ public class UnivariateRandomVariable
         final UnivariateRandomVariable clone =
             (UnivariateRandomVariable) super.clone();
         clone.distribution = ObjectUtil.cloneSafe(this.distribution);
+        clone.random = ObjectUtil.deepCopy(this.random);
         return clone;
     }
 

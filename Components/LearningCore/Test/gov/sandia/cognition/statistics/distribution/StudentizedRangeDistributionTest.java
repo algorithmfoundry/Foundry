@@ -17,6 +17,8 @@ package gov.sandia.cognition.statistics.distribution;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.statistics.ClosedFormUnivariateDistributionTestHarness;
+import gov.sandia.cognition.testutil.CloneChecker;
+import java.util.Random;
 import static org.junit.Assert.*;
 
 /**
@@ -275,4 +277,16 @@ public class StudentizedRangeDistributionTest
         assertThrows(IllegalArgumentException.class, () ->
             StudentizedRangeDistribution.APStat.qtrng(0.95, Double.NaN, 3.0));
     }
+
+    /**
+     * Test of clone method, of class StudentizedRangeDistribution.
+     */
+    public void testCloneRandom()
+    {
+        final StudentizedRangeDistribution instance =
+            new StudentizedRangeDistribution();
+        instance.setRandom(new Random(1));
+        CloneChecker.check(instance);
+    }
+
 }

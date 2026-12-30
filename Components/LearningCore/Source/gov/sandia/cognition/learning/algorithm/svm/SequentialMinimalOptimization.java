@@ -26,6 +26,7 @@ import gov.sandia.cognition.math.MutableDouble;
 import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.DefaultNamedValue;
 import gov.sandia.cognition.util.DefaultWeightedValue;
+import gov.sandia.cognition.util.ObjectUtil;
 import gov.sandia.cognition.util.Randomized;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -216,6 +217,16 @@ public class SequentialMinimalOptimization<InputType>
         this.setEffectiveZero(effectiveZero);
         this.setKernelCacheSize(kernelCacheSize);
         this.setRandom(random);
+    }
+
+    @Override
+    public SequentialMinimalOptimization<InputType> clone()
+    {
+        @SuppressWarnings("unchecked")
+        final SequentialMinimalOptimization<InputType> clone =
+            (SequentialMinimalOptimization<InputType>) super.clone();
+        clone.random = ObjectUtil.deepCopy(this.random);
+        return clone;
     }
 
     @Override

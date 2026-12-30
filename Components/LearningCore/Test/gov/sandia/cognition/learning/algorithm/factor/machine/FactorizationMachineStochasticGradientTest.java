@@ -19,6 +19,7 @@ import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.statistics.Distribution;
 import gov.sandia.cognition.statistics.distribution.IndependentVectorDistribution;
 import gov.sandia.cognition.statistics.distribution.UniformDistribution;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
@@ -316,5 +317,17 @@ public class FactorizationMachineStochasticGradientTest
             Arrays.asList(0.2),
             Arrays.asList(0.0, -0.1, -2.2, Double.NaN));
     }
-    
+
+    /**
+     * Test of clone method, of class FactorizationMachineStochasticGradient.
+     */
+    @Test
+    public void testClone()
+    {
+        final FactorizationMachineStochasticGradient instance =
+            new FactorizationMachineStochasticGradient();
+        instance.setRandom(this.random);
+        CloneChecker.check(instance);
+    }
+
 }

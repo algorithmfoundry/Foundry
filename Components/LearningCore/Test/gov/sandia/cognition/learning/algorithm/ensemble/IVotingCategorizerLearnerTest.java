@@ -22,6 +22,7 @@ import gov.sandia.cognition.learning.function.categorization.LinearBinaryCategor
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.statistics.distribution.DefaultDataDistribution;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import gov.sandia.cognition.util.WeightedValue;
 import java.util.ArrayList;
@@ -262,4 +263,16 @@ public class IVotingCategorizerLearnerTest
             instance.getRandom(),
             Arrays.asList(random, new Random(1), null, new Random(1)));
     }
+
+    /**
+     * Test of clone method, of class IVotingCategorizerLearner.
+     */
+    public void testClone()
+    {
+        final IVotingCategorizerLearner<Vector, Boolean> instance =
+            new IVotingCategorizerLearner<>();
+        instance.setRandom(this.random);
+        new CloneChecker(instance).shares("counterFactory").check();
+    }
+
 }

@@ -56,7 +56,7 @@ public class DistanceSamplingClusterInitializerTest
         DistanceSamplingClusterInitializer<CentroidCluster<Vector>, Vector> instance =
             new DistanceSamplingClusterInitializer<CentroidCluster<Vector>, Vector>(
                 metric, creator, random);
-        new CloneChecker(instance).shares("random").check();
+        CloneChecker.check(instance);
     }
 
     /**

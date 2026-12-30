@@ -16,6 +16,7 @@ import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.util.ArgumentChecker;
+import gov.sandia.cognition.util.ObjectUtil;
 import gov.sandia.cognition.util.Randomized;
 import java.util.Random;
 
@@ -139,6 +140,15 @@ public abstract class AbstractFactorizationMachineLearner
         this.setRandom(random);
     }
     
+    @Override
+    public AbstractFactorizationMachineLearner clone()
+    {
+        final AbstractFactorizationMachineLearner clone =
+            (AbstractFactorizationMachineLearner) super.clone();
+        clone.random = ObjectUtil.deepCopy(this.random);
+        return clone;
+    }
+
     @Override
     protected boolean initializeAlgorithm()
     {

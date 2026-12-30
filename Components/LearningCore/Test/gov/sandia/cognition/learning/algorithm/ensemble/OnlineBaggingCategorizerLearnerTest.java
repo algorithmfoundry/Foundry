@@ -13,6 +13,7 @@
 package gov.sandia.cognition.learning.algorithm.ensemble;
 
 import gov.sandia.cognition.learning.algorithm.ensemble.OnlineBaggingCategorizerLearner;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
@@ -305,6 +306,18 @@ public class OnlineBaggingCategorizerLearnerTest
         assertEquals(percentToSample, instance.getPercentToSample(), 0.0);
         assertEquals(ensembleSize, instance.getEnsembleSize());
         assertSame(random, instance.getRandom());
+    }
+
+    /**
+     * Test of clone method, of class OnlineBaggingCategorizerLearner.
+     */
+    @Test
+    public void testClone()
+    {
+        final OnlineBaggingCategorizerLearner<Vector, Boolean, LinearBinaryCategorizer> instance =
+            new OnlineBaggingCategorizerLearner<>();
+        instance.setRandom(this.random);
+        CloneChecker.check(instance);
     }
 
 }

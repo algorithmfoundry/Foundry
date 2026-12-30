@@ -26,6 +26,7 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import gov.sandia.cognition.util.ArgumentChecker;
+import gov.sandia.cognition.util.ObjectUtil;
 import gov.sandia.cognition.util.Randomized;
 import java.util.Collection;
 import java.util.Random;
@@ -226,6 +227,15 @@ public class LatentDirichletAllocationVectorGibbsSampler
         return ret;
     }
     
+    @Override
+    public LatentDirichletAllocationVectorGibbsSampler clone()
+    {
+        final LatentDirichletAllocationVectorGibbsSampler clone =
+            (LatentDirichletAllocationVectorGibbsSampler) super.clone();
+        clone.random = ObjectUtil.deepCopy(this.random);
+        return clone;
+    }
+
     @Override
     protected boolean initializeAlgorithm()
     {

@@ -149,7 +149,7 @@ public class MiniBatchKMeansClusterer<DataType extends Vector>
     {
         final MiniBatchKMeansClusterer<DataType> result
             = (MiniBatchKMeansClusterer<DataType>) super.clone();
-        random = ObjectUtil.cloneSmart(random); //TODO: is this really what we want to do?
+        result.random = ObjectUtil.deepCopy(this.random);
         return result;
     }
 

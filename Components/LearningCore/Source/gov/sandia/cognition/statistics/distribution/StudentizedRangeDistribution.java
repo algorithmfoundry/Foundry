@@ -137,7 +137,7 @@ public class StudentizedRangeDistribution
     {
         StudentizedRangeDistribution clone =
             (StudentizedRangeDistribution) super.clone();
-        clone.setRandom( ObjectUtil.cloneSmart( this.getRandom() ) );
+        clone.setRandom( ObjectUtil.deepCopy( this.getRandom() ) );
         return clone;
     }
 

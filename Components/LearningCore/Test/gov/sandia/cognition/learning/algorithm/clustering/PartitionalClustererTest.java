@@ -214,6 +214,8 @@ public class PartitionalClustererTest
         assertNotSame(instance.getCreator(), clone.getCreator());
         assertNotNull(clone.getRandom());
 
+        assertNotSame(instance.getRandom(), clone.getRandom());
+
         PartitionalClusterer<Vectorizable, NormalizedCentroidCluster<Vectorizable>> norm_instance
             = new PartitionalClusterer<>(99,
                 this.withinClusterDivergenceFunction, this.norm_creator);

@@ -22,6 +22,7 @@ import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.statistics.distribution.PoissonDistribution;
 import gov.sandia.cognition.util.ArgumentChecker;
+import gov.sandia.cognition.util.ObjectUtil;
 import gov.sandia.cognition.util.Randomized;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
@@ -124,6 +125,16 @@ public class OnlineBaggingCategorizerLearner<InputType, CategoryType, MemberType
         this.setEnsembleSize(ensembleSize);
         this.setPercentToSample(percentToSample);
         this.setRandom(random);
+    }
+
+    @Override
+    public OnlineBaggingCategorizerLearner<InputType, CategoryType, MemberType> clone()
+    {
+        @SuppressWarnings("unchecked")
+        final OnlineBaggingCategorizerLearner<InputType, CategoryType, MemberType> clone =
+            (OnlineBaggingCategorizerLearner<InputType, CategoryType, MemberType>) super.clone();
+        clone.random = ObjectUtil.deepCopy(this.random);
+        return clone;
     }
 
     @Override

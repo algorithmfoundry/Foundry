@@ -22,6 +22,7 @@ import gov.sandia.cognition.statistics.distribution.BetaDistribution;
 import gov.sandia.cognition.statistics.distribution.GammaDistribution;
 import gov.sandia.cognition.statistics.distribution.LogNormalDistribution;
 import gov.sandia.cognition.statistics.distribution.UnivariateGaussian;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import gov.sandia.cognition.util.DefaultWeightedValue;
 import gov.sandia.cognition.util.NamedValue;
@@ -73,10 +74,7 @@ public class MetropolisHastingsAlgorithmTest
         mcmc.setUpdater( new GammaUpdater() );
         mcmc.setRandom(RANDOM);
 
-        MetropolisHastingsAlgorithm<Double,GammaDistribution.PDF> clone = mcmc.clone();
-        assertNotSame( mcmc, clone );
-        assertNotSame( mcmc.getUpdater(), clone.getUpdater() );
-        assertSame( mcmc.getRandom(), clone.getRandom() );
+        CloneChecker.check(mcmc);
     }
 
     /**

@@ -16,6 +16,7 @@ package gov.sandia.cognition.text.topic;
 
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import static gov.sandia.cognition.math.ProbabilityUtil.*;
 import gov.sandia.cognition.util.DoubleReuseRandom;
@@ -532,6 +533,18 @@ public class LatentDirichletAllocationVectorGibbsSamplerTest
             LatentDirichletAllocationVectorGibbsSampler.DEFAULT_ITERATIONS_PER_SAMPLE,
             Arrays.asList(1, 12),
             Arrays.asList(0, -1));
+    }
+
+    /**
+     * Test of clone method, of class LatentDirichletAllocationVectorGibbsSampler.
+     */
+    @Test
+    public void testClone()
+    {
+        final LatentDirichletAllocationVectorGibbsSampler instance =
+            new LatentDirichletAllocationVectorGibbsSampler();
+        instance.setRandom(this.random);
+        CloneChecker.check(instance);
     }
 
 }

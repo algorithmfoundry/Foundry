@@ -237,6 +237,16 @@ public class IVotingCategorizerLearner<InputType, CategoryType>
     }
 
     @Override
+    public IVotingCategorizerLearner<InputType, CategoryType> clone()
+    {
+        @SuppressWarnings("unchecked")
+        final IVotingCategorizerLearner<InputType, CategoryType> clone =
+            (IVotingCategorizerLearner<InputType, CategoryType>) super.clone();
+        clone.random = ObjectUtil.deepCopy(this.random);
+        return clone;
+    }
+
+    @Override
     protected boolean initializeAlgorithm()
     {
         final int dataSize = this.data.size();

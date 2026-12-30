@@ -256,4 +256,14 @@ public class UnivariateRandomVariableTest
             instance.getDistribution(), instance.clone().getDistribution());
     }
 
+    /**
+     * Tests that the clone has its own random number generator.
+     */
+    public void testCloneRandom()
+    {
+        final UnivariateRandomVariable instance = new UnivariateRandomVariable(
+            new UnivariateGaussian(), this.random);
+        assertNotSame(instance.getRandom(), instance.clone().getRandom());
+    }
+
 }

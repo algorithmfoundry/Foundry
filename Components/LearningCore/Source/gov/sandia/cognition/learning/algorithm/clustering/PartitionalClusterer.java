@@ -290,6 +290,7 @@ public class PartitionalClusterer<DataType, ClusterType extends Cluster<DataType
         result.divergenceFunction = ObjectUtil.cloneSmart(
             this.divergenceFunction);
         result.creator = ObjectUtil.cloneSmart(this.creator);
+        result.random = ObjectUtil.deepCopy(this.random);
 
         result.clusters = null;
         result.clustersHierarchy = null;

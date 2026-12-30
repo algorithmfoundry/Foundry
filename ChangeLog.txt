@@ -6,6 +6,7 @@ Changes since last release:
     * Removed historical code review annotations from types; kept the annotation definitions for compatibility.
     * Added the Graph component to the combined cognitive-foundry jar.
     * XML, CSV and stop list files are now read and written as UTF-8, matching Java 18's default, rather than the platform encoding.
+    * Clones of algorithms and distributions that use a Random now copy it instead of sharing it.
   * Common:
     * Fixed DefaultKeyValuePair.equals for null keys and values.
     * Fixed equal durations, complex numbers and log numbers with 0.0 and -0.0 having different hash codes.
