@@ -298,11 +298,11 @@ public class VectorThresholdVarianceLearner
 
                 // Compute variance of the negatives.
                 final double varianceNegative =
-                    negativeGaussian.getSampleVariance();
+                    negativeGaussian.getPopulationVariance();
 
                 // Compute the mean and variance of the positives.
                 final double variancePositive =
-                    positiveGaussian.getSampleVariance();
+                    positiveGaussian.getPopulationVariance();
 
                 // Compute the proportion of positives and negatives.
                 final double proportionPositive = (double) numPositive / totalCount;

@@ -538,7 +538,8 @@ public class UnivariateGaussianTest
         assertEquals(count, instance.getCount());
         assertEquals(1e9 + 10.0, instance.getMean(), epsilon);
         assertEquals(30.0, instance.getVariance(), epsilon);
-        assertEquals(22.5, instance.getSampleVariance(), epsilon);
+        assertEquals(30.0, instance.getSampleVariance(), epsilon);
+        assertEquals(22.5, instance.getPopulationVariance(), epsilon);
 
         UnivariateGaussian target = new UnivariateGaussian(
             RANDOM.nextGaussian(), RANDOM.nextDouble() );
@@ -561,11 +562,13 @@ public class UnivariateGaussianTest
 
         double mean = UnivariateStatisticsUtil.computeMean(samples);
         double variance = UnivariateStatisticsUtil.computeVariance(samples, mean);
-        double sampleVariance = variance * (i - 1) / i;
+        double populationVariance = variance * (i - 1) / i;
         assertEquals(i, instance.getCount());
         assertEquals(mean, instance.getMean(), epsilon);
         assertEquals(variance, instance.getVariance(), epsilon);
-        assertEquals(sampleVariance, instance.getSampleVariance(), epsilon);
+        assertEquals(variance, instance.getSampleVariance(), epsilon);
+        assertEquals(
+            populationVariance, instance.getPopulationVariance(), epsilon);
     }
 
     public void testSufficientStatisticsRemove()
@@ -601,6 +604,7 @@ public class UnivariateGaussianTest
             assertEquals(0.0, instance.getMean(), epsilon);
             assertEquals(0.0, instance.getVariance(), epsilon);
             assertEquals(0.0, instance.getSampleVariance(), epsilon);
+            assertEquals(0.0, instance.getPopulationVariance(), epsilon);
         }
 
 
@@ -614,7 +618,8 @@ public class UnivariateGaussianTest
             instance.update(xd);
             assertEquals(1e9 + 10.0, instance.getMean(), epsilon);
             assertEquals(30.0, instance.getVariance(), epsilon);
-            assertEquals(22.5, instance.getSampleVariance(), epsilon);
+            assertEquals(30.0, instance.getSampleVariance(), epsilon);
+            assertEquals(22.5, instance.getPopulationVariance(), epsilon);
             instance.remove(xd.get(i));
 
             List<Double> samples = new LinkedList<Double>(xd);
@@ -622,12 +627,14 @@ public class UnivariateGaussianTest
             int count = xd.size() - 1;
             double mean = UnivariateStatisticsUtil.computeMean(samples);
             double variance = UnivariateStatisticsUtil.computeVariance(samples, mean);
-            double sampleVariance = variance * (count - 1) / count;
+            double populationVariance = variance * (count - 1) / count;
 
             assertEquals(count, instance.getCount());
             assertEquals(mean, instance.getMean(), epsilon);
             assertEquals(variance, instance.getVariance(), epsilon);
-            assertEquals(sampleVariance, instance.getSampleVariance(), epsilon);
+            assertEquals(variance, instance.getSampleVariance(), epsilon);
+            assertEquals(
+                populationVariance, instance.getPopulationVariance(), epsilon);
         }
     }
 
