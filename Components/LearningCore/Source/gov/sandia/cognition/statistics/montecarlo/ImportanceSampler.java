@@ -17,6 +17,7 @@ package gov.sandia.cognition.statistics.montecarlo;
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.evaluator.Evaluator;
+import gov.sandia.cognition.math.MathUtil;
 import gov.sandia.cognition.statistics.ProbabilityFunction;
 import gov.sandia.cognition.statistics.ProbabilityDensityFunction;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
@@ -100,13 +101,44 @@ public class ImportanceSampler<DataType>
             new ArrayList<DefaultWeightedValue<DataType>>( numSamples );
         for( DataType importanceSample : importanceSamples )
         {
-            double weight = targetFunction.evaluate(importanceSample) /
-                this.importanceDistribution.evaluate(importanceSample);
+            final double weight =
+                this.computeWeight(targetFunction, importanceSample);
             weightedSamples.add(
                 new DefaultWeightedValue<DataType>( importanceSample, weight ) );
         }
 
         return weightedSamples;
+    }
+
+    /**
+     * Computes the weight of a sample, which is the target function divided by
+     * the importance density. It is zero if the density is zero, which can
+     * happen when a sample is rounded.
+     *
+     * @param   targetFunction
+     *      The target function.
+     * @param   sample
+     *      The sample from the importance distribution.
+     * @return
+     *      The weight of the sample.
+     */
+    private double computeWeight(
+        final Evaluator<? super DataType, Double> targetFunction,
+        final DataType sample)
+    {
+        if (targetFunction instanceof ProbabilityFunction)
+        {
+            // Both densities can be too small for a double, such as when there
+            // are many dimensions, even though their ratio isn't.
+            final double logDensity =
+                this.importanceDistribution.logEvaluate(sample);
+            return logDensity == Double.NEGATIVE_INFINITY ? 0.0 : Math.exp(
+                ((ProbabilityFunction<? super DataType>) targetFunction)
+                    .logEvaluate(sample) - logDensity);
+        }
+
+        return MathUtil.divideOrZero(targetFunction.evaluate(sample),
+            this.importanceDistribution.evaluate(sample));
     }
 
     /**
