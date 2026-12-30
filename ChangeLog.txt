@@ -143,6 +143,7 @@ Changes since last release:
     * Added VectorStandardizer for normalizing features to zero mean and unit variance (#7).
     * Added UniqueBooleanVectorEncoderLearner for encoding categorical data as vectors, such as one-hot.
     * Added NystromKernelApproximation for using linear learners in place of kernel ones (#28).
+    * Added RandomProjection for reducing dimensionality with a random matrix (#4).
     * Added unstandardize to linear and logistic regression functions (#73).
     * Fixed linear regression using the square of each example's weight.
     * Fixed squared error cost gradients being half the correct value; halve gradient descent learning rates to keep the same steps.
