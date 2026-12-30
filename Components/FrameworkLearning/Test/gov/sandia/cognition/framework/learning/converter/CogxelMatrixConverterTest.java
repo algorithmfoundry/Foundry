@@ -16,6 +16,7 @@ package gov.sandia.cognition.framework.learning.converter;
 import gov.sandia.cognition.framework.DefaultCogxelFactory;
 import gov.sandia.cognition.framework.DefaultSemanticIdentifierMap;
 import gov.sandia.cognition.framework.SemanticIdentifier;
+import java.util.Arrays;
 import junit.framework.*;
 import gov.sandia.cognition.framework.CogxelState;
 import gov.sandia.cognition.framework.DefaultSemanticLabel;
@@ -219,5 +220,31 @@ public class CogxelMatrixConverterTest extends TestCase
         
         
     }
-    
+
+    /**
+     * Tests the constructors that don't take a map.
+     */
+    public void testConstructorsWithoutMap()
+    {
+        final SemanticLabel a = new DefaultSemanticLabel( "a" );
+        final SemanticLabel b = new DefaultSemanticLabel( "b" );
+        final SemanticLabel c = new DefaultSemanticLabel( "c" );
+        final SemanticLabel d = new DefaultSemanticLabel( "d" );
+        final CogxelMatrixConverter fromLabels = new CogxelMatrixConverter(
+            Arrays.asList( Arrays.asList( a, b ), Arrays.asList( c, d ) ) );
+        assertEquals( 2, fromLabels.getColumnConverters().size() );
+        assertEquals( Arrays.asList( a, b ),
+            fromLabels.getColumnConverters().get( 0 ).getLabels() );
+        assertEquals( Arrays.asList( c, d ),
+            fromLabels.getColumnConverters().get( 1 ).getLabels() );
+        assertNull( fromLabels.getSemanticIdentifierMap() );
+
+        final ArrayList<CogxelVectorConverter> columns =
+            fromLabels.getColumnConverters();
+        final CogxelMatrixConverter fromColumns =
+            new CogxelMatrixConverter( columns );
+        assertSame( columns, fromColumns.getColumnConverters() );
+        assertNull( fromColumns.getSemanticIdentifierMap() );
+    }
+
 }

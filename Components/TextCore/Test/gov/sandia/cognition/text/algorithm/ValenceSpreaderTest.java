@@ -1,6 +1,8 @@
 
 package gov.sandia.cognition.text.algorithm;
 
+import java.util.Arrays;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
@@ -291,6 +293,89 @@ public class ValenceSpreaderTest
         {
             assertTrue(Double.isFinite(weight));
         }
+    }
+
+
+    /**
+     * Tests that giving each term a weight of one is the same as only giving
+     * the terms, and that a larger weight brings a term closer to its document.
+     */
+    @Test
+    public void testAddDocumentTermWeights()
+    {
+        final ValenceSpreader<String, String> occurrences =
+            new ValenceSpreader<String, String>();
+        final ValenceSpreader<String, String> ones =
+            new ValenceSpreader<String, String>();
+        final ValenceSpreader<String, String> uneven =
+            new ValenceSpreader<String, String>();
+        final String[] documents = {"good", "bad"};
+        for (final String document : documents)
+        {
+            occurrences.addDocumentTermOccurrences(document,
+                toSet("shared", document + " term"));
+            final Map<String, Double> weights = new HashMap<String, Double>();
+            weights.put("shared", 1.0);
+            weights.put(document + " term", 1.0);
+            ones.addDocumentTermWeights(document, weights);
+            // The spreader has its own copy of the weights.
+            weights.put("shared", "good".equals(document) ? 5.0 : 1.0);
+            uneven.addDocumentTermWeights(document, weights);
+        }
+        for (final ValenceSpreader<String, String> instance
+            : Arrays.asList(occurrences, ones, uneven))
+        {
+            instance.setNumThreads(1);
+            instance.setIterativeSolverTolerance(1e-12);
+            instance.addWeightedDocument("good", 1.0);
+            instance.addWeightedDocument("bad", -1.0);
+        }
+
+        final ValenceSpreader.Result<String, String> expected =
+            occurrences.spreadValence();
+        final ValenceSpreader.Result<String, String> result =
+            ones.spreadValence();
+        assertEquals(expected.termWeights, result.termWeights);
+        assertEquals(expected.documentWeights, result.documentWeights);
+        assertEquals(0.0, result.termWeights.get("shared"), 1e-5);
+        assertTrue(
+            uneven.spreadValence().termWeights.get("shared") > 0.1);
+    }
+
+    /**
+     * Tests that centering scores from 1 to 9 is the same as giving them from
+     * -1 to 1.
+     */
+    @Test
+    public void testCenterWeightsRange()
+    {
+        final ValenceSpreader<String, String> expected =
+            new ValenceSpreader<String, String>();
+        fillData(expected);
+        expected.setNumThreads(1);
+        expected.addWeightedTerm("jerk", -1.0);
+        expected.addWeightedTerm("cool", 0.0, 2.0);
+        expected.addWeightedTerm("awesome", 1.0);
+        expected.addWeightedDocument("mean1", -1.0);
+        expected.addWeightedDocument("nice1", 1.0);
+
+        final ValenceSpreader<String, String> instance =
+            new ValenceSpreader<String, String>();
+        fillData(instance);
+        instance.setNumThreads(1);
+        instance.addWeightedTerm("jerk", 1.0);
+        instance.addWeightedTerm("cool", 5.0, 2.0);
+        instance.addWeightedTerm("awesome", 9.0);
+        instance.addWeightedDocument("mean1", 0.0);
+        instance.addWeightedDocument("nice1", 4.0);
+        instance.centerWeightsRange();
+
+        final ValenceSpreader.Result<String, String> expectedResult =
+            expected.spreadValence();
+        final ValenceSpreader.Result<String, String> result =
+            instance.spreadValence();
+        assertEquals(expectedResult.termWeights, result.termWeights);
+        assertEquals(expectedResult.documentWeights, result.documentWeights);
     }
 
 }

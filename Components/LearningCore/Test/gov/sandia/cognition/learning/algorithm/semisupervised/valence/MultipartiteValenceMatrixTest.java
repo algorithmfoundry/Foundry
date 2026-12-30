@@ -224,4 +224,17 @@ public class MultipartiteValenceMatrixTest
                 ObjectSerializationHandler.convertToBytes(matrix));
     }
 
+
+    /**
+     * Tests that two nodes in the same group can't be related.
+     */
+    @Test
+    public void testAddRelationshipSameGroup()
+    {
+        final MultipartiteValenceMatrix instance =
+            new MultipartiteValenceMatrix(Arrays.asList(2, 3), 1);
+        assertThrows(IllegalArgumentException.class,
+            () -> instance.addRelationship(1, 0, 1, 2, 1.0));
+    }
+
 }

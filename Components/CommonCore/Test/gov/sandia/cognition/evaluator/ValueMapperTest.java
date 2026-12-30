@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.evaluator;
 
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.TreeMap;
@@ -118,6 +119,20 @@ public class ValueMapperTest
         instance = ValueMapper.create(valueMap);
         assertSame(valueMap, instance.getValueMap());
         assertNotSame(instance, ValueMapper.create(valueMap));
+    }
+
+    /**
+     * Test of clone method, of class ValueMapper.
+     */
+    public void testClone()
+    {
+        final ValueMapper<Integer, String> instance =
+            new ValueMapper<Integer, String>();
+        instance.getValueMap().put(1, "one");
+        CloneChecker.check(instance);
+
+        instance.clone().getValueMap().put(1, "other");
+        assertEquals("one", instance.evaluate(1));
     }
 
 }

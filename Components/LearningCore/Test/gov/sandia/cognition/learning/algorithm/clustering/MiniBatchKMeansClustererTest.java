@@ -265,4 +265,54 @@ public class MiniBatchKMeansClustererTest
         CloneChecker.check(instance);
     }
 
+    /**
+     * Tests that the builder passes on each of its settings.
+     */
+    public void testBuilder()
+    {
+        final MiniBatchKMeansClusterer<Vector> defaults =
+            new MiniBatchKMeansClusterer.Builder<Vector>(3).build();
+        assertEquals(3, defaults.getNumRequestedClusters());
+        assertEquals(MiniBatchKMeansClusterer.DEFAULT_MAX_ITERATIONS,
+            defaults.getMaxIterations());
+        assertEquals(0, defaults.getMinibatchSize());
+        assertSame(this.creator, defaults.getCreator());
+        assertTrue(
+            defaults.getInitializer() instanceof GreedyClusterInitializer);
+
+        final VectorMeanMiniBatchCentroidClusterCreator otherCreator =
+            new VectorMeanMiniBatchCentroidClusterCreator();
+        final MiniBatchKMeansClusterer<Vector> instance =
+            new MiniBatchKMeansClusterer.Builder<Vector>(
+                3, CosineDistanceMetric.INSTANCE)
+                .withNumClusters(2)
+                .withMaxIterations(50)
+                .withMinibatchSize(4)
+                .withInitializer(this.initializer)
+                .withCreator(otherCreator)
+                .withRandom(this.random)
+                .build();
+        assertEquals(2, instance.getNumRequestedClusters());
+        assertEquals(50, instance.getMaxIterations());
+        assertEquals(4, instance.getMinibatchSize());
+        assertSame(this.initializer, instance.getInitializer());
+        assertSame(otherCreator, instance.getCreator());
+        assertSame(this.random, instance.getRandom());
+        assertSame(CosineDistanceMetric.INSTANCE,
+            ((CentroidClusterDivergenceFunction)
+                instance.getDivergenceFunction()).getDivergenceFunction());
+    }
+
+    /**
+     * Test of setStoppingCriterion method, of class MiniBatchKMeansClusterer.
+     */
+    public void testSetStoppingCriterion()
+    {
+        final MiniBatchKMeansClusterer<Vector> instance =
+            this.createClusterer();
+        assertEquals(0.01, instance.getStoppingCriterion());
+        instance.setStoppingCriterion(0.5);
+        assertEquals(0.5, instance.getStoppingCriterion());
+    }
+
 }

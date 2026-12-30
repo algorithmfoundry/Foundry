@@ -14,6 +14,8 @@ import gov.sandia.cognition.math.matrix.custom.SparseMatrix;
 import gov.sandia.cognition.math.matrix.custom.SparseVector;
 import java.util.Arrays;
 import java.util.List;
+import gov.sandia.cognition.testutil.EqualsChecker;
+import java.util.Random;
 import org.junit.Test;
 
 import static gov.sandia.cognition.testutil.AssertUtil.*;
@@ -635,4 +637,194 @@ public class IterativeMatrixSolversTest
                 MatrixFactory.getDefault().createMatrix(2, 3)));
         assertEquals("m must be square (was 2x3).", error.getMessage());
     }
+
+    /**
+     * Creates the matrix for the second differences of a sequence, which has 2
+     * on its diagonal and -1 beside it.
+     *
+     * @param   size
+     *      The number of rows and columns.
+     * @return
+     *      The matrix.
+     */
+    private static SparseMatrix createSecondDifferences(
+        final int size)
+    {
+        final SparseMatrix result = new SparseMatrix(size, size);
+        for (int i = 0; i < size; i++)
+        {
+            result.setElement(i, i, 2.0);
+            if (i > 0)
+            {
+                result.setElement(i, i - 1, -1.0);
+                result.setElement(i - 1, i, -1.0);
+            }
+        }
+        return result;
+    }
+
+    /**
+     * Tests a problem that takes more than 50 steps, since the solvers compute
+     * the residual again from the start every 50.
+     */
+    @Test
+    public void testManyIterations()
+    {
+        final int size = 60;
+        final SparseMatrix matrix = createSecondDifferences(size);
+        final Vector start = new DenseVector(size);
+        final Vector rhs = new DenseVector(size);
+        final Random random = new Random(1);
+        for (int i = 0; i < size; i++)
+        {
+            rhs.setElement(i, random.nextGaussian());
+        }
+
+        final double tolerance = 1e-14;
+        final int maxIterations = 100000;
+        final MatrixVectorMultiplier multiplier =
+            new MatrixVectorMultiplier(matrix);
+        final SteepestDescentMatrixSolver steepest =
+            new SteepestDescentMatrixSolver(
+                start, rhs, tolerance, maxIterations);
+        assertEquals(rhs,
+            matrix.times(steepest.learn(multiplier).getOutput()), 1e-6);
+        assertTrue(steepest.isResultValid());
+        assertTrue(steepest.getIteration() > 50);
+
+        final ConjugateGradientMatrixSolver conjugate =
+            new ConjugateGradientMatrixSolver(
+                start, rhs, tolerance, maxIterations);
+        assertEquals(rhs,
+            matrix.times(conjugate.learn(multiplier).getOutput()), 1e-6);
+        assertTrue(conjugate.isResultValid());
+        assertTrue(conjugate.getIteration() > 50);
+        assertTrue(conjugate.getIteration() < steepest.getIteration());
+
+        final ConjugateGradientWithPreconditionerMatrixSolver preconditioned =
+            new ConjugateGradientWithPreconditionerMatrixSolver(
+                start, rhs, tolerance, maxIterations);
+        assertEquals(rhs, matrix.times(preconditioned.learn(
+            new MatrixVectorMultiplierDiagonalPreconditioner(matrix))
+            .getOutput()), 1e-6);
+        assertTrue(preconditioned.isResultValid());
+        assertTrue(preconditioned.getIteration() > 50);
+
+        final OverconstrainedConjugateGradientMatrixMinimizer overconstrained =
+            new OverconstrainedConjugateGradientMatrixMinimizer(
+                start, rhs, tolerance, maxIterations);
+        assertEquals(rhs, matrix.times(overconstrained.learn(
+            new OverconstrainedMatrixVectorMultiplier(matrix))
+            .getOutput()), 1e-4);
+        assertTrue(overconstrained.isResultValid());
+        assertTrue(overconstrained.getIteration() > 50);
+    }
+
+    /**
+     * Tests that the shorter constructors use the default tolerance and number
+     * of iterations, and that solvers are only equal to others of their class
+     * with the same settings.
+     */
+    @Test
+    public void testConstructorsAndEquals()
+    {
+        final Vector x = new DenseVector(new double[] {1, 2});
+        final Vector b = new DenseVector(new double[] {3, 4});
+        new EqualsChecker()
+            .addGroup(new SteepestDescentMatrixSolver(x, b),
+                new SteepestDescentMatrixSolver(x, b, 1e-10),
+                new SteepestDescentMatrixSolver(x, b, 1e-10, 20))
+            .addGroup(new SteepestDescentMatrixSolver(x, b, 1e-5))
+            .addGroup(new SteepestDescentMatrixSolver(x, b, 1e-10, 5))
+            .addGroup(new SteepestDescentMatrixSolver(b, b))
+            .addGroup(new SteepestDescentMatrixSolver(x, x))
+            .addGroup(new ConjugateGradientMatrixSolver(x, b),
+                new ConjugateGradientMatrixSolver(x, b, 1e-10),
+                new ConjugateGradientMatrixSolver(x, b, 1e-10, 20))
+            .addGroup(new ConjugateGradientMatrixSolver(x, b, 1e-5))
+            .addGroup(
+                new ConjugateGradientWithPreconditionerMatrixSolver(x, b),
+                new ConjugateGradientWithPreconditionerMatrixSolver(
+                    x, b, 1e-10),
+                new ConjugateGradientWithPreconditionerMatrixSolver(
+                    x, b, 1e-10, 20))
+            .addGroup(new ConjugateGradientWithPreconditionerMatrixSolver(
+                x, b, 1e-5))
+            .addGroup(
+                new OverconstrainedConjugateGradientMatrixMinimizer(x, b),
+                new OverconstrainedConjugateGradientMatrixMinimizer(
+                    x, b, 1e-10),
+                new OverconstrainedConjugateGradientMatrixMinimizer(
+                    x, b, 1e-10, 20))
+            .addGroup(new OverconstrainedConjugateGradientMatrixMinimizer(
+                x, b, 1e-5))
+            .check();
+    }
+
+    /**
+     * Tests the classes that multiply a vector by a matrix.
+     */
+    @Test
+    public void testMultipliers()
+    {
+        final SparseMatrix matrix = new SparseMatrix(3, 2);
+        matrix.setElement(0, 0, 1.0);
+        matrix.setElement(1, 0, 2.0);
+        matrix.setElement(1, 1, 3.0);
+        matrix.setElement(2, 1, -1.0);
+        final Vector input = new DenseVector(new double[] {1, 2});
+        final Vector product = new DenseVector(new double[] {1, 8, -2});
+
+        final MatrixVectorMultiplier multiplier =
+            new MatrixVectorMultiplier(matrix);
+        assertEquals(product, multiplier.evaluate(input), 0.0);
+        assertTrue(multiplier.canEvaluateAgainst(input, product));
+        assertFalse(multiplier.canEvaluateAgainst(product, product));
+        assertFalse(multiplier.canEvaluateAgainst(input, input));
+
+        // This one multiplies by the matrix and then its transpose.
+        final OverconstrainedMatrixVectorMultiplier overconstrained =
+            new OverconstrainedMatrixVectorMultiplier(matrix);
+        final Vector expected = new DenseVector(new double[] {17, 26});
+        assertEquals(expected, overconstrained.transposeMult(product), 0.0);
+        assertEquals(expected, overconstrained.evaluate(input), 0.0);
+        assertThrows(IllegalArgumentException.class,
+            () -> new OverconstrainedMatrixVectorMultiplier(
+                matrix.transpose()));
+
+        // They have their own copy of the matrix.
+        final SparseMatrix other = new SparseMatrix(3, 2);
+        matrix.setElement(0, 0, 100.0);
+        assertEquals(product, multiplier.evaluate(input), 0.0);
+        matrix.setElement(0, 0, 1.0);
+        assertEquals(multiplier, new MatrixVectorMultiplier(matrix));
+        assertEquals(multiplier.hashCode(),
+            new MatrixVectorMultiplier(matrix).hashCode());
+        assertNotEquals(multiplier, new MatrixVectorMultiplier(other));
+        assertNotEquals(multiplier, null);
+        assertEquals(overconstrained,
+            new OverconstrainedMatrixVectorMultiplier(matrix));
+        assertEquals(overconstrained.hashCode(),
+            new OverconstrainedMatrixVectorMultiplier(matrix).hashCode());
+        assertNotEquals(overconstrained,
+            new OverconstrainedMatrixVectorMultiplier(other));
+        assertNotEquals(overconstrained, multiplier);
+    }
+
+    /**
+     * Tests that the diagonal preconditioner needs a square matrix with no
+     * zeros on its diagonal.
+     */
+    @Test
+    public void testDiagonalPreconditionerBadMatrix()
+    {
+        assertThrows(IllegalArgumentException.class,
+            () -> new MatrixVectorMultiplierDiagonalPreconditioner(
+                new SparseMatrix(3, 2)));
+        final DiagonalMatrix matrix = new DiagonalMatrix(2);
+        matrix.setElement(0, 0, 1.0);
+        assertThrows(IllegalArgumentException.class,
+            () -> new MatrixVectorMultiplierDiagonalPreconditioner(matrix));
+    }
+
 }
