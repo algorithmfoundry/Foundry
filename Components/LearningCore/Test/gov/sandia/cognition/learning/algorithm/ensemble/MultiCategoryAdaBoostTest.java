@@ -96,17 +96,10 @@ public class MultiCategoryAdaBoostTest
 
         ArrayList<InputOutputPair<Vector2, Boolean>> examples =
             new ArrayList<InputOutputPair<Vector2, Boolean>>();
-        for (Vector2 example : positives)
-        {
-            examples.add(new DefaultInputOutputPair<Vector2, Boolean>(example,
-                true));
-        }
-
-        for (Vector2 example : negatives)
-        {
-            examples.add(new DefaultInputOutputPair<Vector2, Boolean>(example,
-                false));
-        }
+        examples.addAll(DefaultInputOutputPair.labelCollection(
+            Arrays.asList(positives), true));
+        examples.addAll(DefaultInputOutputPair.labelCollection(
+            Arrays.asList(negatives), false));
 
         BinaryCategorizerSelector<Vectorizable> weakLearner =
             new BinaryCategorizerSelector<Vectorizable>();

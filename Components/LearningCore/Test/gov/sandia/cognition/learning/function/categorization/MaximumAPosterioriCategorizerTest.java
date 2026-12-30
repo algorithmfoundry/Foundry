@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.learning.function.categorization;
 
+import gov.sandia.cognition.learning.data.DatasetUtil;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.DefaultWeightedValueDiscriminant;
 import gov.sandia.cognition.learning.data.InputOutputPair;
@@ -98,6 +99,40 @@ public class MaximumAPosterioriCategorizerTest
             new MaximumAPosterioriCategorizer<Double, String>();
         assertNotNull( instance.getCategories() );
         assertEquals( 0, instance.getCategories().size() );
+    }
+
+    /**
+     * Test of sampleInputOutputPairs method, of class
+     * MaximumAPosterioriCategorizer.
+     */
+    public void testSampleInputOutputPairs()
+    {
+        // The categories are so far apart that each sample shows which it is.
+        final MaximumAPosterioriCategorizer<Double, String> instance =
+            new MaximumAPosterioriCategorizer<>();
+        instance.addCategory("low", 3.0, new UnivariateGaussian.PDF(-100.0, 1.0));
+        instance.addCategory("high", 1.0, new UnivariateGaussian.PDF(100.0, 1.0));
+
+        final ArrayList<InputOutputPair<Double, String>> samples =
+            instance.sampleInputOutputPairs(new Random(1), NUM_SAMPLES);
+        assertEquals(NUM_SAMPLES, samples.size());
+        int lowCount = 0;
+        for (final InputOutputPair<Double, String> sample : samples)
+        {
+            assertEquals(sample.getInput() < 0.0 ? "low" : "high",
+                sample.getOutput());
+            if (sample.getOutput().equals("low"))
+            {
+                lowCount++;
+            }
+        }
+        assertEquals(0.75, (double) lowCount / NUM_SAMPLES, 0.05);
+
+        // The observations are the same ones that sample gives.
+        assertEquals(instance.sample(new Random(1), NUM_SAMPLES),
+            DatasetUtil.inputsList(samples));
+
+        assertTrue(instance.sampleInputOutputPairs(new Random(1), 0).isEmpty());
     }
 
     /**

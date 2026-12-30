@@ -9,7 +9,7 @@
 package gov.sandia.cognition.learning.algorithm.regression;
 
 import gov.sandia.cognition.evaluator.Evaluator;
-import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
+import gov.sandia.cognition.learning.data.DatasetUtil;
 import gov.sandia.cognition.learning.data.DefaultWeightedInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.function.scalar.PolynomialFunction;
@@ -17,6 +17,7 @@ import gov.sandia.cognition.learning.function.scalar.VectorFunctionLinearDiscrim
 import gov.sandia.cognition.learning.function.vector.ScalarBasisSet;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
+import gov.sandia.cognition.statistics.distribution.UnivariateGaussian;
 import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.ArrayList;
 import java.util.Random;
@@ -93,12 +94,9 @@ public class LinearBasisRegressionTest
     public void testLearn()
     {
         final ArrayList<InputOutputPair<Double, Double>> data =
-            new ArrayList<>();
-        for (int i = 0; i < 20; i++)
-        {
-            final double x = this.random.nextGaussian();
-            data.add(DefaultInputOutputPair.create(x, this.evaluateReal(x)));
-        }
+            DatasetUtil.createInputOutputPairs(
+                new UnivariateGaussian().sample(this.random, 20),
+                this::evaluateReal);
 
         final LinearBasisRegression<Double> instance =
             new LinearBasisRegression<>(this.createBasisFunctions());
@@ -118,12 +116,9 @@ public class LinearBasisRegressionTest
     public void testLearnConstantBasisFunction()
     {
         final ArrayList<InputOutputPair<Double, Double>> data =
-            new ArrayList<>();
-        for (int i = 0; i < 20; i++)
-        {
-            final double x = this.random.nextGaussian();
-            data.add(DefaultInputOutputPair.create(x, this.evaluateReal(x)));
-        }
+            DatasetUtil.createInputOutputPairs(
+                new UnivariateGaussian().sample(this.random, 20),
+                this::evaluateReal);
 
         final ArrayList<PolynomialFunction> basisFunctions =
             this.createBasisFunctions();

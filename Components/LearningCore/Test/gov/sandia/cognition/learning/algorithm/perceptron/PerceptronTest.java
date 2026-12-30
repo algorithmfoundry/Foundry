@@ -110,15 +110,10 @@ public class PerceptronTest
 
         ArrayList<InputOutputPair<Vector2, Boolean>> examples =
             new ArrayList<InputOutputPair<Vector2, Boolean>>();
-        for (Vector2 example : positives)
-        {
-            examples.add( new DefaultInputOutputPair<Vector2, Boolean>( example, true ) );
-        }
-
-        for (Vector2 example : negatives)
-        {
-            examples.add( new DefaultInputOutputPair<Vector2, Boolean>( example, false ) );
-        }
+        examples.addAll(DefaultInputOutputPair.labelCollection(
+            Arrays.asList(positives), true));
+        examples.addAll(DefaultInputOutputPair.labelCollection(
+            Arrays.asList(negatives), false));
 
         Evaluator<? super Vector2,Boolean> result = instance.learn( examples );
         assertEquals( 0, instance.getErrorCount() );

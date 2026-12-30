@@ -19,6 +19,7 @@ import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.learning.algorithm.BatchLearner;
 import gov.sandia.cognition.learning.algorithm.SupervisedBatchLearner;
 import gov.sandia.cognition.learning.data.DatasetUtil;
+import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.DefaultWeightedValueDiscriminant;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.math.Ring;
@@ -326,6 +327,36 @@ public class MaximumAPosterioriCategorizer<ObservationType,CategoryType>
                 this.categoryConditionals.get(category);
             output.add( pdf.sample(random) );
         }
+    }
+
+    /**
+     * Samples observations along with the categories they came from. For
+     * example, this can create labeled data for trying out a learning
+     * algorithm. Each category is sampled from the priors and then its
+     * observation from the conditional distribution for that category.
+     *
+     * @param   random
+     *      The random number generator to use.
+     * @param   numSamples
+     *      The number of pairs to sample. Must not be negative.
+     * @return
+     *      New pairs of an observation and its category.
+     * @since   4.1.0
+     */
+    public ArrayList<InputOutputPair<ObservationType, CategoryType>> sampleInputOutputPairs(
+        final Random random,
+        final int numSamples)
+    {
+        final ArrayList<InputOutputPair<ObservationType, CategoryType>> result =
+            new ArrayList<>(numSamples);
+        for (final CategoryType category
+            : this.categoryPriors.sample(random, numSamples))
+        {
+            result.add(DefaultInputOutputPair.create(
+                this.categoryConditionals.get(category).sample(random),
+                category));
+        }
+        return result;
     }
 
     /**

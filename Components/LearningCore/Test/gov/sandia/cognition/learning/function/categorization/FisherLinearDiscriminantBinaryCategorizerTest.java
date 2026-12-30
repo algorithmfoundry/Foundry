@@ -116,17 +116,11 @@ public class FisherLinearDiscriminantBinaryCategorizerTest
         Matrix A1 = MatrixFactory.getDefault().createUniformRandom( M, M, -r, r, RANDOM );
         ArrayList<Vector> d1 = MultivariateGaussian.sample( m1, A1, RANDOM, num );
      
-        ArrayList<InputOutputPair<Vector,Boolean>> data = 
+        ArrayList<InputOutputPair<Vector,Boolean>> data =
             new ArrayList<InputOutputPair<Vector,Boolean>>( d0.size() + d1.size() );
-        for( int i = 0; i < d1.size(); i++ )
-        {
-            data.add( new DefaultInputOutputPair<Vector,Boolean>( d1.get(i), true ) );
-        }
-        for( int i = 0; i < d0.size(); i++ )
-        {
-            data.add( new DefaultInputOutputPair<Vector,Boolean>( d0.get(i), false ) );
-        }
-        
+        data.addAll( DefaultInputOutputPair.labelCollection( d1, true ) );
+        data.addAll( DefaultInputOutputPair.labelCollection( d0, false ) );
+
         FisherLinearDiscriminantBinaryCategorizer f = learner.learn( data );
         assertEquals( M, ((LinearDiscriminant) f.getEvaluator()).getWeightVector().getDimensionality() );
 
