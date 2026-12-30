@@ -360,9 +360,8 @@ public class ParallelHiddenMarkovModel<ObservationType>
         for( int i = 0; i < k; i++ )
         {
             final ViterbiTask task = this.viterbiTasks.get(i);
-            task.destinationState = i;
             task.delta = delta;
-            task.logTransitions = logTransitions;
+            task.logTransitions = logTransitions[i];
         }
         
         ArrayList<WeightedValue<Integer>> results;
@@ -549,19 +548,15 @@ public class ParallelHiddenMarkovModel<ObservationType>
     {
 
         /**
-         * Destination state for the Viterbi Recursion.
-         */
-        int destinationState;
-
-        /**
          * Previous value of the Viterbi Recursion.
          */
         Vector delta;
 
         /**
-         * Logarithms of the transition probabilities, by destination state.
+         * Logarithms of the probabilities of moving to the destination state
+         * from each state.
          */
-        double[][] logTransitions;
+        double[] logTransitions;
 
         /**
          * Default constructor
@@ -574,7 +569,7 @@ public class ParallelHiddenMarkovModel<ObservationType>
             throws Exception
         {
             return ParallelHiddenMarkovModel.this.findMostLikelyState(
-                this.destinationState, this.delta, this.logTransitions);
+                this.delta, this.logTransitions);
          }
         
     }

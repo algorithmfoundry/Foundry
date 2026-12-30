@@ -258,11 +258,11 @@ public class HiddenMarkovModel<ObservationType>
         double[] logAlpha =
             MathUtil.log( this.getInitialProbability().toArray() );
         final double[] terms = new double[k];
-        boolean first = true;
-        for( Vector logLikelihoods :
-            this.computeStateLogLikelihoods(observations) )
+        final ArrayList<Vector> bs =
+            this.computeStateLogLikelihoods(observations);
+        for( int n = 0; n < bs.size(); n++ )
         {
-            if( !first )
+            if( n > 0 )
             {
                 // Add up the ways of getting to each state.
                 final double[] next = new double[k];
@@ -276,11 +276,11 @@ public class HiddenMarkovModel<ObservationType>
                 }
                 logAlpha = next;
             }
-            first = false;
 
+            final Vector b = bs.get(n);
             for( int i = 0; i < k; i++ )
             {
-                logAlpha[i] += logLikelihoods.getElement(i);
+                logAlpha[i] += b.getElement(i);
             }
         }
 
@@ -608,9 +608,9 @@ public class HiddenMarkovModel<ObservationType>
     protected double[][] computeLogTransitions()
     {
         final double[][] result = this.getTransitionProbability().toArray();
-        for (int i = 0; i < result.length; i++)
+        for (double[] row : result)
         {
-            result[i] = MathUtil.log(result[i]);
+            MathUtil.logEquals(row);
         }
         return result;
     }
@@ -876,19 +876,17 @@ public class HiddenMarkovModel<ObservationType>
     /**
      * Finds the most-likely next state given the previous "delta" in the
      * Viterbi algorithm.
-     * @param destinationState
-     * Destination state index to consider.
      * @param delta
      * Previous value of the "delta", as logarithms.
      * @param logTransitions
-     * Logarithms of the transition probabilities, by destination state.
+     * Logarithms of the probabilities of moving to the destination state from
+     * each state.
      * @return
      * Most-likely previous state, weighted by the logarithm of its likelihood.
      */
     protected WeightedValue<Integer> findMostLikelyState(
-        int destinationState,
         Vector delta,
-        double[][] logTransitions )
+        double[] logTransitions )
     {
         double best = Double.NEGATIVE_INFINITY;
         int index = 0;
@@ -896,7 +894,7 @@ public class HiddenMarkovModel<ObservationType>
         final int k = delta.getDimensionality();
         for( int j = 0; j < k; j++ )
         {
-            dj = logTransitions[destinationState][j] + delta.getElement(j);
+            dj = logTransitions[j] + delta.getElement(j);
             if( best < dj )
             {
                 best = dj;
@@ -932,7 +930,7 @@ public class HiddenMarkovModel<ObservationType>
         for( int i = 0; i < k; i++ )
         {
             WeightedValue<Integer> transition =
-                this.findMostLikelyState(i, delta, logTransitions);
+                this.findMostLikelyState(delta, logTransitions[i]);
             psi[i] = transition.getValue();
             dn.setElement(i, transition.getWeight());
         }
