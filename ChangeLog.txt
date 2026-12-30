@@ -201,6 +201,7 @@ Changes since last release:
     * Fixed clones of parallel hidden Markov models, Dirichlet process mixture models and log likelihoods using the original's parameters or data.
     * Fixed the iterative matrix solvers changing their initial guess and giving NaN when learning again or starting at the solution.
     * Fixed DBSCANClusterer losing noise, repeated and some border points, and failing when learning again.
+    * Fixed the MiniBatchKMeansClusterer builder not giving its Random and cluster creator to the default initializer.
   * Text:
     * Preserved small counts in logarithmic term weights.
     * Fixed ParallelLatentDirichletAllocationVectorGibbsSampler failing on counts that are not integers.

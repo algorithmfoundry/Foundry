@@ -222,6 +222,30 @@ public class MiniBatchKMeansClustererTest
     }
 
     /**
+     * Tests that the builder's default initializer uses the random number
+     * generator and cluster creator given to the builder.
+     */
+    public void testBuilderDefaultInitializer()
+    {
+        final VectorMeanMiniBatchCentroidClusterCreator otherCreator =
+            new VectorMeanMiniBatchCentroidClusterCreator();
+        final MiniBatchKMeansClusterer.Builder<Vector> builder =
+            new MiniBatchKMeansClusterer.Builder<Vector>(2)
+                .withRandom(this.random)
+                .withCreator(otherCreator);
+        final MiniBatchKMeansClusterer<Vector> instance = builder.build();
+        assertSame(this.random, instance.getRandom());
+        assertSame(otherCreator, instance.getCreator());
+        final GreedyClusterInitializer<?, ?> greedy =
+            (GreedyClusterInitializer<?, ?>) instance.getInitializer();
+        assertSame(this.random, greedy.getRandom());
+        assertSame(otherCreator, greedy.getCreator());
+
+        assertSame(this.initializer, builder.withInitializer(this.initializer)
+            .build().getInitializer());
+    }
+
+    /**
      * Tests constructor of class MiniBatchCentroidCluster with no points.
      */
     public void testMiniBatchCentroidClusterEmpty()
