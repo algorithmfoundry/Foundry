@@ -16,6 +16,7 @@ package gov.sandia.cognition.math.matrix;
 
 import gov.sandia.cognition.math.AbstractRing;
 import gov.sandia.cognition.math.MathUtil;
+import gov.sandia.cognition.math.MutableInteger;
 import gov.sandia.cognition.math.RingAccumulator;
 import java.util.AbstractList;
 import java.util.List;
@@ -97,31 +98,40 @@ public abstract class AbstractMatrix
     @Override
     public int hashCode()
     {
-        final int numRows = this.getNumRows();
-        final int numColumns = this.getNumColumns();
-        int result = 7 + numRows * numColumns;
-        
-        for (int i = 0; i < numRows; i++)
+        // Add up a hash of each nonzero element, so that matrices with the
+        // same values have the same hash code whether or not they store the
+        // zeros, and whatever order they visit the elements in.
+        final MutableInteger result = new MutableInteger(
+            7 + this.getNumRows() * this.getNumColumns());
+        this.forEachNonZero((
+            final int rowIndex,
+            final int columnIndex,
+            final double value) ->
         {
-            for (int j = 0; j < numColumns; j++)
-            {
-                
-                final double value = this.getElement(i, j);
+            result.value += mixBits(
+                47 * (47 * rowIndex + columnIndex) + Double.hashCode(value));
+        });
+        return result.value;
+    }
 
-                // We add a check for zero so that sparse matrices can create
-                // the same hash-code without needing to handle the zeros.
-                if (value != 0.0)
-                {
-                    final long bits = Double.doubleToLongBits(value);
-                    
-                    // This is based on how NetBeans auto-generates hash codes
-                    // plus the documentation for Map.Entry.
-                    result = 47 * result + i ^ j ^ (int) (bits ^ (bits >>> 32));
-                }
-            }
-        }
-        
-        return result;
+    /**
+     * Mixes the bits of a hash code, so that a small change to it changes
+     * about half of them. Without this, a sum of hash codes is often the same
+     * when two elements of a matrix are swapped. This is the last step of
+     * MurmurHash3.
+     *
+     * @param   hash
+     *      The hash code.
+     * @return
+     *      The mixed hash code.
+     */
+    private static int mixBits(
+        final int hash)
+    {
+        int result = hash;
+        result = (result ^ (result >>> 16)) * 0x85ebca6b;
+        result = (result ^ (result >>> 13)) * 0xc2b2ae35;
+        return result ^ (result >>> 16);
     }
 
     @Override

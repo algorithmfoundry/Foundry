@@ -26,9 +26,13 @@ import gov.sandia.cognition.math.matrix.custom.CustomSparseVectorFactory;
 import gov.sandia.cognition.math.matrix.custom.ParallelSparseMatrix;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Random;
+import java.util.Set;
+import java.util.function.Consumer;
 import junit.framework.TestCase;
 import static junit.framework.TestCase.assertFalse;
 import static junit.framework.TestCase.assertTrue;
@@ -665,6 +669,179 @@ public class MatrixInteroperabilityTest
                     actual.get(i, j), 0.0);
             }
         }
+    }
+
+    /**
+     * Tests the forEach methods for every type of matrix, with stored zeros,
+     * NaN, and empty rows and columns.
+     */
+    @Test
+    public void testForEach()
+    {
+        // The null entries are ones that a sparse matrix doesn't store.
+        final Double[][] values =
+        {
+            {null, null, null, null}, {null, 2.0, null, -1.5},
+            {0.0, Double.NaN, null, 5.0}, {null, null, null, null},
+            {7.0, 3.0, null, 0.0}, {null, null, null, null}
+        };
+        final List<Matrix> matrices = createMatrices(values);
+        matrices.addAll(createMatrices(new Double[2][3]));
+        matrices.addAll(createDiagonals(4.0, 0.0, Double.NaN));
+        for (final Matrix matrix : matrices)
+        {
+            final List<String> elements = new ArrayList<>();
+            final List<String> nonZeros = new ArrayList<>();
+            for (int i = 0; i < matrix.getNumRows(); i++)
+            {
+                for (int j = 0; j < matrix.getNumColumns(); j++)
+                {
+                    final double value = matrix.get(i, j);
+                    elements.add(i + "," + j + "=" + value);
+                    if (value != 0.0)
+                    {
+                        nonZeros.add(i + "," + j + "=" + value);
+                    }
+                }
+            }
+            final List<String> elementsByColumn = new ArrayList<>();
+            for (int j = 0; j < matrix.getNumColumns(); j++)
+            {
+                for (int i = 0; i < matrix.getNumRows(); i++)
+                {
+                    elementsByColumn.add(i + "," + j + "=" + matrix.get(i, j));
+                }
+            }
+            final List<String> entries = new ArrayList<>();
+            for (final MatrixEntry entry : matrix)
+            {
+                entries.add(entry.getRowIndex() + "," + entry.getColumnIndex()
+                    + "=" + entry.getValue());
+            }
+
+            // The first three can use any order.
+            final String message = matrix.getClass().toString();
+            TestCase.assertEquals(message, sort(elements),
+                sort(visit(matrix::forEachElement)));
+            TestCase.assertEquals(message, sort(entries),
+                sort(visit(matrix::forEachEntry)));
+            TestCase.assertEquals(message, sort(nonZeros),
+                sort(visit(matrix::forEachNonZero)));
+            TestCase.assertEquals(message, elements,
+                visit(matrix::forEachElementByRow));
+            TestCase.assertEquals(message, elementsByColumn,
+                visit(matrix::forEachElementByColumn));
+        }
+
+        // The MTJ sparse matrices keep the zeros that were set.
+        for (final Matrix matrix : createMatrices(values))
+        {
+            if (matrix instanceof AbstractSparseMatrix)
+            {
+                TestCase.assertEquals(8, visit(matrix::forEachEntry).size());
+            }
+        }
+    }
+
+    /**
+     * Lists the elements that a traversal visits, in order.
+     *
+     * @param   traversal
+     *      The method of a matrix that visits its elements.
+     * @return
+     *      The row, column and value of each element.
+     */
+    private static List<String> visit(
+        final Consumer<Matrix.RowColumnValueConsumer> traversal)
+    {
+        final List<String> result = new ArrayList<>();
+        traversal.accept((i, j, value) ->
+            result.add(i + "," + j + "=" + value));
+        return result;
+    }
+
+    /**
+     * Sorts a copy of the given list.
+     *
+     * @param   list
+     *      The list.
+     * @return
+     *      A sorted copy.
+     */
+    private static List<String> sort(
+        final List<String> list)
+    {
+        final List<String> result = new ArrayList<>(list);
+        Collections.sort(result);
+        return result;
+    }
+
+    /**
+     * Tests that every type of matrix with the same values has the same hash
+     * code, whether or not it stores the zeros.
+     */
+    @Test
+    public void testHashCodeStoredEntries()
+    {
+        // The null entries are ones that a sparse matrix doesn't store.
+        checkHashCode(createMatrices(new Double[][]
+        {
+            {null, 2.0, null, -1.5}, {null, null, null, null},
+            {0.0, Double.NaN, null, 5.0}, {7.0, null, -0.0, null},
+            {null, 1.0, Double.POSITIVE_INFINITY, null}
+        }));
+        checkHashCode(createMatrices(new Double[2][3]));
+
+        final List<Matrix> diagonals = createMatrices(new Double[][]
+        {
+            {4.0, null, null}, {null, 0.0, null}, {null, null, Double.NaN}
+        });
+        diagonals.addAll(createDiagonals(4.0, 0.0, Double.NaN));
+        checkHashCode(diagonals);
+    }
+
+    /**
+     * Checks that matrices with the same values have the same hash code.
+     *
+     * @param   matrices
+     *      The matrices.
+     */
+    private static void checkHashCode(
+        final List<Matrix> matrices)
+    {
+        final int expected = matrices.get(0).hashCode();
+        for (final Matrix matrix : matrices)
+        {
+            TestCase.assertEquals(matrix.getClass().toString(), expected,
+                matrix.hashCode());
+        }
+    }
+
+    /**
+     * Tests that moving the values of a matrix around changes its hash code,
+     * which a plain sum over the elements would often miss.
+     */
+    @Test
+    public void testHashCodePositions()
+    {
+        final Set<Integer> hashCodes = new HashSet<>();
+        final Matrix matrix = DenseMatrixFactoryMTJ.INSTANCE.createMatrix(4, 5);
+        int count = 0;
+        for (int i = 0; i < 20; i++)
+        {
+            for (int j = 0; j < 20; j++)
+            {
+                if (i != j)
+                {
+                    matrix.zero();
+                    matrix.set(i / 5, i % 5, 1.0);
+                    matrix.set(j / 5, j % 5, 2.0);
+                    hashCodes.add(matrix.hashCode());
+                    count++;
+                }
+            }
+        }
+        TestCase.assertEquals(count, hashCodes.size());
     }
 
     /**

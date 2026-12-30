@@ -656,6 +656,17 @@ public class DiagonalMatrix
     }
 
     @Override
+    public void forEachEntry(
+        final RowColumnValueConsumer consumer)
+    {
+        // The diagonal is stored, zeros included, and nothing else is.
+        for (int i = 0; i < diagonal.length; i++)
+        {
+            consumer.consume(i, i, diagonal[i]);
+        }
+    }
+
+    @Override
     final public boolean isSymmetric(
         final double effectiveZero)
     {
