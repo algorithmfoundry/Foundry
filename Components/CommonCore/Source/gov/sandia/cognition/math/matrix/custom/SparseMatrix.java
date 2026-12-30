@@ -837,31 +837,7 @@ public class SparseMatrix
     public final void plusEquals(
         final SparseMatrix other)
     {
-        this.assertSameDimensions(other);
-        if (!isCompressed())
-        {
-            compress();
-        }
-        if (!other.isCompressed())
-        {
-            other.compress();
-        }
-        // First get the number of non-zero entries in the output
-        int nnzAfter = getNumNonZeroWhenCombinedWith(other.columnIndices,
-            other.firstIndicesForRows, Combiner.OR);
-
-        // Now create the output matrix's values (init as empty but to nnz size)
-        double[] newVals = new double[nnzAfter];
-        int[] newColIdxs = new int[nnzAfter];
-        int[] newFirstIdxsForRows = new int[getNumRows() + 1];
-
-        // Now calculate the result of summing thes matrices
-        plusEqualsScaled(newColIdxs, newFirstIdxsForRows, newVals, other, 1);
-
-        // Now store the new values in me
-        values = newVals;
-        columnIndices = newColIdxs;
-        firstIndicesForRows = newFirstIdxsForRows;
+        this.scaledPlusEquals(other, 1.0);
     }
 
     /**
@@ -873,47 +849,7 @@ public class SparseMatrix
     public final void plusEquals(
         final DenseMatrix other)
     {
-        this.assertSameDimensions(other);
-        
-        // Such a bad idea!  This will store dense values in a sparse matrix
-        // Take care of the null case -- keeps from an out-of-bounds exception below
-        if (getNumRows() == 0)
-        {
-            return;
-        }
-        if (!isCompressed())
-        {
-            compress();
-        }
-        // NOTE: I'm doing something sneaky here.  I'm storing the old values
-        // in the compressed version while storing the updated rows in the
-        // decompressed rows.
-        int rowNum = 0;
-        SparseVector row = new SparseVector(other.row(rowNum));
-        for (int i = 0; i < values.length; ++i)
-        {
-            while (i >= firstIndicesForRows[rowNum + 1])
-            {
-                rows[rowNum] = row;
-                ++rowNum;
-                row = new SparseVector(other.row(rowNum));
-            }
-            row.setElement(columnIndices[i], row.get(columnIndices[i]) + values[i]);
-        }
-        while (rowNum < this.numRows)
-        {
-            rows[rowNum] = row;
-            ++rowNum;
-            if (rowNum >= this.numRows)
-            {
-                break;
-            }
-            row = new SparseVector(other.row(rowNum));
-        }
-        values = null;
-        columnIndices = null;
-        firstIndicesForRows = null;
-        compress();
+        this.scaledPlusEquals(other, 1.0);
     }
 
     /**
@@ -1014,28 +950,7 @@ public class SparseMatrix
     public final void plusEquals(
         final DiagonalMatrix other)
     {
-        this.assertSameDimensions(other);
-        if (!isCompressed())
-        {
-            compress();
-        }
-        // Count the number of new values to add.
-        int nnz = getNumNonZeroWhenCombinedWith(ArrayUtil.createRange(
-            other.getNumRows()), ArrayUtil.createRange(other.getNumRows() + 1),
-            Combiner.OR);
-
-        // Now start up the values for the sum matrix
-        double[] newVals = new double[nnz];
-        int[] newFirstIdxsForRows = new int[firstIndicesForRows.length];
-        int[] newColIdxs = new int[nnz];
-
-        // Now do the logic for adding
-        plusEqualsScaled(newColIdxs, newFirstIdxsForRows, newVals, other, 1);
-
-        // Now store the new values in me
-        values = newVals;
-        columnIndices = newColIdxs;
-        firstIndicesForRows = newFirstIdxsForRows;
+        this.scaledPlusEquals(other, 1.0);
     }
 
     /**
@@ -1047,32 +962,7 @@ public class SparseMatrix
     public final void minusEquals(
         final SparseMatrix other)
     {
-        this.assertSameDimensions(other);
-        if (!isCompressed())
-        {
-            compress();
-        }
-        if (!other.isCompressed())
-        {
-            other.compress();
-        }
-
-        // Calculate the resulting number of non-zero elements
-        int nnzAfter = getNumNonZeroWhenCombinedWith(other.columnIndices,
-            other.firstIndicesForRows, Combiner.OR);
-
-        // Create the new locations for the results
-        double[] newVals = new double[nnzAfter];
-        int[] newColIdxs = new int[nnzAfter];
-        int[] newFirstIdxsForRows = new int[getNumRows() + 1];
-
-        // Actually perform the subtraction
-        plusEqualsScaled(newColIdxs, newFirstIdxsForRows, newVals, other, -1);
-
-        // Store the results
-        values = newVals;
-        columnIndices = newColIdxs;
-        firstIndicesForRows = newFirstIdxsForRows;
+        this.scaledPlusEquals(other, -1.0);
     }
 
     /**
@@ -1084,48 +974,7 @@ public class SparseMatrix
     public final void minusEquals(
         final DenseMatrix other)
     {
-        this.assertSameDimensions(other);
-        
-        // Such a bad idea!  This will store dense values in a sparse matrix
-        // Take care of the null case -- keeps from an out-of-bounds exception below
-        if (getNumRows() == 0)
-        {
-            return;
-        }
-        if (!isCompressed())
-        {
-            compress();
-        }
-        // NOTE: I'm storing the old values in the compressed locations and the
-        // result in the sparse vector rows.
-        int rowNum = 0;
-        SparseVector row = new SparseVector(other.row(rowNum));
-        row.negativeEquals();
-        for (int i = 0; i < values.length; ++i)
-        {
-            while (i >= firstIndicesForRows[rowNum + 1])
-            {
-                rows[rowNum] = row;
-                ++rowNum;
-                row = new SparseVector(other.row(rowNum));
-                row.negativeEquals();
-            }
-            row.setElement(columnIndices[i], row.get(columnIndices[i]) + values[i]);
-        }
-        while (rowNum < this.numRows)
-        {
-            rows[rowNum] = row;
-            ++rowNum;
-            if (rowNum >= this.numRows)
-            {
-                break;
-            }
-            row = new SparseVector(other.row(rowNum));
-            row.negativeEquals();
-        }
-        values = null;
-        firstIndicesForRows = columnIndices = null;
-        compress();
+        this.scaledPlusEquals(other, -1.0);
     }
 
     /**
@@ -1137,29 +986,7 @@ public class SparseMatrix
     public final void minusEquals(
         final DiagonalMatrix other)
     {
-        this.assertSameDimensions(other);
-        
-        if (!isCompressed())
-        {
-            compress();
-        }
-        // Count the number of new values to add.
-        int nnz = getNumNonZeroWhenCombinedWith(ArrayUtil.createRange(
-            other.getNumRows()), ArrayUtil.createRange(other.getNumRows() + 1),
-            Combiner.OR);
-
-        // Initialize the new matrix storage
-        double[] newVals = new double[nnz];
-        int[] newFirstIdxsForRows = new int[firstIndicesForRows.length];
-        int[] newColIdxs = new int[nnz];
-
-        // Actually do the computation
-        plusEqualsScaled(newColIdxs, newFirstIdxsForRows, newVals, other, -1);
-
-        // Store the results
-        values = newVals;
-        columnIndices = newColIdxs;
-        firstIndicesForRows = newFirstIdxsForRows;
+        this.scaledPlusEquals(other, -1.0);
     }
 
     /**

@@ -178,7 +178,7 @@ public class DiagonalMatrix
         this.assertSameDimensions(other);
         
         // I have to run through all values in the input to make sure all off-
-        // diagonal elements are 0 (as well as subtracting along the diagonal)
+        // diagonal elements are 0 (as well as summing along the diagonal)
         if (!other.isCompressed())
         {
             other.compress();
@@ -198,8 +198,8 @@ public class DiagonalMatrix
             if (other.getColumnIndices()[i] != rowNum)
             {
                 throw new IllegalArgumentException("Unable to store the "
-                    + " difference of a non-diagonal sparse matrix with a "
-                    + "diagonal matrix in the diagonal matrix");
+                    + "sum or difference of a non-diagonal sparse matrix "
+                    + "with a diagonal matrix in the diagonal matrix");
             }
             diagonal[rowNum] += otherValues[i] * scaleFactor;
         }
@@ -231,8 +231,8 @@ public class DiagonalMatrix
                 else if (other.row(i).values[j] != 0)
                 {
                     throw new IllegalArgumentException("Unable to store the "
-                        + "sum of a non-diagonal dense matrix with a "
-                        + "diagonal matrix in the diagonal matrix.");
+                        + "sum or difference of a non-diagonal dense matrix "
+                        + "with a diagonal matrix in the diagonal matrix.");
                 }
             }
         }
@@ -259,34 +259,7 @@ public class DiagonalMatrix
     public final void plusEquals(
         final SparseMatrix other)
     {
-        this.assertSameDimensions(other);
-        
-        // I have to run through all values in the input to make sure all off-
-        // diagonal elements are 0 (as well as subtracting along the diagonal)
-        if (!other.isCompressed())
-        {
-            other.compress();
-        }
-        int rowNum = 0;
-        final double[] otherValues = other.getValues();
-        for (int i = 0; i < otherValues.length; ++i)
-        {
-            while (i >= other.getFirstInRows()[rowNum + 1])
-            {
-                ++rowNum;
-            }
-            if (otherValues[i] == 0)
-            {
-                continue;
-            }
-            if (other.getColumnIndices()[i] != rowNum)
-            {
-                throw new IllegalArgumentException("Unable to store the "
-                    + " difference of a non-diagonal sparse matrix with a "
-                    + "diagonal matrix in the diagonal matrix");
-            }
-            diagonal[rowNum] += otherValues[i];
-        }
+        this.scaledPlusEquals(other, 1.0);
     }
 
     /**
@@ -298,37 +271,14 @@ public class DiagonalMatrix
     public final void plusEquals(
         final DenseMatrix other)
     {
-        this.assertSameDimensions(other);
-        
-        // I have to run through all values in the input to make sure all off-
-        // diagonal are 0 (as well as summing along the diagonal)
-        for (int i = 0; i < diagonal.length; ++i)
-        {
-            for (int j = 0; j < diagonal.length; ++j)
-            {
-                if (i == j)
-                {
-                    diagonal[i] += other.row(i).values[i];
-                }
-                else if (other.row(i).values[j] != 0)
-                {
-                    throw new IllegalArgumentException("Unable to store the "
-                        + "sum of a non-diagonal dense matrix with a "
-                        + "diagonal matrix in the diagonal matrix.");
-                }
-            }
-        }
+        this.scaledPlusEquals(other, 1.0);
     }
 
     @Override
     public final void plusEquals(
         final DiagonalMatrix other)
     {
-        this.assertSameDimensions(other);
-        for (int i = 0; i < diagonal.length; ++i)
-        {
-            diagonal[i] += other.diagonal[i];
-        }
+        this.scaledPlusEquals(other, 1.0);
     }
 
     /**
@@ -340,34 +290,7 @@ public class DiagonalMatrix
     public final void minusEquals(
         final SparseMatrix other)
     {
-        this.assertSameDimensions(other);
-        
-        // I have to run through all values in the input to make sure all off-
-        // diagonal elements are 0 (as well as subtracting along the diagonal)
-        if (!other.isCompressed())
-        {
-            other.compress();
-        }
-        int rowNum = 0;
-        final double[] otherValues = other.getValues();
-        for (int i = 0; i < otherValues.length; ++i)
-        {
-            while (i >= other.getFirstInRows()[rowNum + 1])
-            {
-                ++rowNum;
-            }
-            if (otherValues[i] == 0)
-            {
-                continue;
-            }
-            if (other.getColumnIndices()[i] != rowNum)
-            {
-                throw new IllegalArgumentException("Unable to store the "
-                    + " difference of a non-diagonal sparse matrix with a "
-                    + "diagonal matrix in the diagonal matrix");
-            }
-            diagonal[rowNum] -= otherValues[i];
-        }
+        this.scaledPlusEquals(other, -1.0);
     }
 
     /**
@@ -379,37 +302,14 @@ public class DiagonalMatrix
     public final void minusEquals(
         final DenseMatrix other)
     {
-        this.assertSameDimensions(other);
-        
-        // I have to run through all values in the input to make sure all off-
-        // diagonal are 0 (as well as subtracting along the diagonal)
-        for (int i = 0; i < diagonal.length; ++i)
-        {
-            for (int j = 0; j < diagonal.length; ++j)
-            {
-                if (i == j)
-                {
-                    diagonal[i] -= other.row(i).values[i];
-                }
-                else if (other.row(i).values[j] != 0)
-                {
-                    throw new IllegalArgumentException("Unable to store the "
-                        + "difference of a non-diagonal dense matrix with a "
-                        + "diagonal matrix in the diagonal matrix.");
-                }
-            }
-        }
+        this.scaledPlusEquals(other, -1.0);
     }
     
     @Override
     public final void minusEquals(
         final DiagonalMatrix other)
     {
-        this.assertSameDimensions(other);
-        for (int i = 0; i < diagonal.length; ++i)
-        {
-            diagonal[i] -= other.diagonal[i];
-        }
+        this.scaledPlusEquals(other, -1.0);
     }
 
     @Override
