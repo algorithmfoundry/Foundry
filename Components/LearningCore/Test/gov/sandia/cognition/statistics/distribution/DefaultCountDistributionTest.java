@@ -1312,4 +1312,22 @@ public class DefaultCountDistributionTest
         assertTrue(instance.getDomain().contains("a"));
         assertTrue(instance.getDomain().contains("b"));
     }
+
+    /**
+     * Tests getMaxValueKey and getMinValueKey with a null key.
+     */
+    @Test
+    public void testGetMaxAndMinValueKeyNull()
+    {
+        final DefaultCountDistribution<String> instance =
+            new DefaultCountDistribution<>();
+        instance.set(null, 7);
+        instance.set("a", 3);
+        assertNull(instance.getMaxValueKey());
+        assertEquals("a", instance.getMinValueKey());
+
+        instance.set(null, 2);
+        assertEquals("a", instance.getMaxValueKey());
+        assertNull(instance.getMinValueKey());
+    }
 }

@@ -91,6 +91,7 @@ Changes since last release:
     * DoubleArrayList equals now treats NaN as equal to itself and 0.0 as different from -0.0, matching hashCode.
     * Fixed DynamicArrayMap entries not being equal to other Map.Entry objects.
     * NumericMap getMaxValueKey and getMinValueKey now ignore NaN values, giving null if all are NaN.
+    * Fixed NumericMap getMaxValueKey and getMinValueKey skipping a null key.
     * Fixed FiniteCapacityBuffer.remove failing on null elements.
     * Fixed NumericalDifferentiator giving wrong derivatives for stateful functions and changing their state.
     * Added ReadOnlyMapView, a read-only view of a map that converts its values.

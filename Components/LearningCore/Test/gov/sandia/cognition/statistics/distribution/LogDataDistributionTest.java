@@ -1009,4 +1009,23 @@ public class LogDataDistributionTest
         assertEquals(5, factory.getInitialDomainCapacity());
     }
 
+    /**
+     * Tests getMaxValueKey and getMinValueKey with a null key.
+     */
+    @Test
+    public void testGetMaxAndMinValueKeyNull()
+    {
+        final LogDataDistribution<String> instance =
+            new LogDataDistribution<>();
+        instance.set(null, 7.0);
+        instance.set("a", 3.0);
+        assertNull(instance.getMaxValueKey());
+        assertEquals("a", instance.getMinValueKey());
+        assertEquals(7.0, instance.getMaxValue(), 1e-14);
+
+        instance.set(null, 2.0);
+        assertEquals("a", instance.getMaxValueKey());
+        assertNull(instance.getMinValueKey());
+        assertEquals(2.0, instance.getMinValue(), 1e-14);
+    }
 }
