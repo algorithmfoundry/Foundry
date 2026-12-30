@@ -65,6 +65,7 @@ Changes since last release:
     * Added CollectionUtil.countNonNull and findFirstK.
     * Added ArrayUtil.countNonZeros, gallopingSearch and createRange.
     * Added Matrix.incrementDiagonal.
+    * Added incrementAll and decrementAll to Vector and Matrix.
     * Added a regularized pseudoInverse to AbstractSingularValueDecomposition.
     * Added Matrix.assertIsSquare.
     * Matrix operations throw DimensionalityMismatchException for wrong sizes.

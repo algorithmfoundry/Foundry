@@ -1328,4 +1328,58 @@ abstract public class VectorTestHarness
                 () -> v1.decrement(badIndex, RANDOM.nextDouble()));
         }
     }
+
+    /**
+     * Test of incrementAll method, of class Vector.
+     */
+    public void testIncrementAll()
+    {
+        final Vector vector = this.createRandom();
+        vector.setElement(0, 0.0);
+        vector.setElement(1, 3.0);
+        final Vector original = vector.clone();
+
+        final int entries = vector.getEntryCount();
+        vector.incrementAll(0.0);
+        assertEquals(original, vector);
+        assertEquals(entries, vector.getEntryCount());
+
+        vector.incrementAll(-3.0);
+        assertEquals(-3.0, vector.getElement(0), 0.0);
+        assertEquals(0.0, vector.getElement(1), 0.0);
+        for (int i = 0; i < vector.getDimensionality(); i++)
+        {
+            assertEquals(original.getElement(i) - 3.0, vector.getElement(i),
+                0.0);
+        }
+
+        vector.incrementAll(Double.NaN);
+        for (int i = 0; i < vector.getDimensionality(); i++)
+        {
+            assertTrue(Double.isNaN(vector.getElement(i)));
+        }
+    }
+
+    /**
+     * Test of decrementAll method, of class Vector.
+     */
+    public void testDecrementAll()
+    {
+        final Vector vector = this.createRandom();
+        vector.setElement(0, 0.0);
+        vector.setElement(1, 3.0);
+        final Vector original = vector.clone();
+
+        final int entries = vector.getEntryCount();
+        vector.decrementAll(0.0);
+        assertEquals(original, vector);
+        assertEquals(entries, vector.getEntryCount());
+
+        vector.decrementAll(3.0);
+        for (int i = 0; i < vector.getDimensionality(); i++)
+        {
+            assertEquals(original.getElement(i) - 3.0, vector.getElement(i),
+                0.0);
+        }
+    }
 }

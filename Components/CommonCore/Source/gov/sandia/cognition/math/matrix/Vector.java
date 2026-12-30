@@ -400,6 +400,44 @@ public interface Vector
         final double value);
 
     /**
+     * Adds a value to every element. For a sparse vector this includes the
+     * elements it does not store, so a nonzero value fills it in. Adding zero
+     * leaves storage unchanged.
+     *
+     * @param   value
+     *      The value to add to each element.
+     * @since   4.1.0
+     */
+    public default void incrementAll(
+        final double value)
+    {
+        if (value == 0.0)
+        {
+            return;
+        }
+        final int dimensionality = this.getDimensionality();
+        for (int i = 0; i < dimensionality; i++)
+        {
+            this.increment(i, value);
+        }
+    }
+
+    /**
+     * Subtracts a value from every element. For a sparse vector this includes
+     * the elements it does not store, so a nonzero value fills it in.
+     * Subtracting zero leaves storage unchanged.
+     *
+     * @param   value
+     *      The value to subtract from each element.
+     * @since   4.1.0
+     */
+    public default void decrementAll(
+        final double value)
+    {
+        this.incrementAll(-value);
+    }
+
+    /**
      * Returns true if this vector has a potentially sparse underlying
      * structure. This can indicate that it is faster to only process the
      * non-zero elements rather than to do dense operations on it. Of course,

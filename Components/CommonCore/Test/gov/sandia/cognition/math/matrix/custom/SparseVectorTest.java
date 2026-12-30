@@ -337,4 +337,19 @@ public class SparseVectorTest
         fail("Expected NoSuchElementException");
     }
 
+    /**
+     * Test of incrementAll method, of class SparseVector.
+     */
+    public void testIncrementAll()
+    {
+        final SparseVector instance = new SparseVector(3);
+        instance.setElement(1, 3.0);
+        instance.incrementAll(0.0);
+        assertEquals(1, instance.getEntryCount());
+
+        instance.incrementAll(-3.0);
+        assertEquals(-3.0, instance.getElement(0), 0.0);
+        assertEquals(0.0, instance.getElement(1), 0.0);
+        assertEquals(-3.0, instance.getElement(2), 0.0);
+    }
 }
