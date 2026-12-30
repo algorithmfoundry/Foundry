@@ -15,6 +15,7 @@
 package gov.sandia.cognition.math.matrix.mtj;
 
 import gov.sandia.cognition.collection.ArrayUtil;
+import gov.sandia.cognition.math.MathUtil;
 import gov.sandia.cognition.math.OperationNotConvergedException;
 import gov.sandia.cognition.math.matrix.MatrixEntry;
 import java.text.NumberFormat;
@@ -364,6 +365,50 @@ public abstract class AbstractSparseMatrix
         this.timesInto( vector, result );
         result.compact();
         return result;
+    }
+
+    /**
+     * Checks whether the matrix with the given rows is symmetric, visiting
+     * only the stored elements. The columns of a matrix can be given instead,
+     * since a matrix is symmetric when its transpose is.
+     *
+     * @param   vectors
+     *      The rows of a square matrix.
+     * @param   effectiveZero
+     *      The largest difference between two elements that count as equal.
+     * @return
+     *      True if each element equals its transposed one.
+     */
+    protected static boolean isSymmetric(
+        final no.uib.cipr.matrix.sparse.SparseVector[] vectors,
+        final double effectiveZero )
+    {
+        // Row j is only searched for columns i in increasing order, so each
+        // search continues from the position where the last one stopped.
+        final int[] positions = new int[vectors.length];
+        for (int i = 0; i < vectors.length; i++)
+        {
+            final int[] indices = vectors[i].getRawIndex();
+            final double[] values = vectors[i].getRawData();
+            final int used = vectors[i].getUsed();
+            for (int p = 0; p < used; p++)
+            {
+                final int j = indices[p];
+                final int position = ArrayUtil.gallopingSearch(
+                    vectors[j].getRawIndex(), positions[j],
+                    vectors[j].getUsed(), i);
+                final double other = position >= 0
+                    ? vectors[j].getRawData()[position] : 0.0;
+                if (!MathUtil.equals( values[p], other, effectiveZero ))
+                {
+                    return false;
+                }
+                positions[j] = position >= 0 ? position : -position - 1;
+            }
+        }
+
+        // When neither of two elements is stored, both are zero.
+        return true;
     }
 
     @Override

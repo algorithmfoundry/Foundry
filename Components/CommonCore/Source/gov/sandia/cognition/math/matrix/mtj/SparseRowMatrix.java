@@ -127,6 +127,14 @@ public class SparseRowMatrix
     }
 
     @Override
+    public boolean isSymmetric(
+        final double effectiveZero )
+    {
+        this.assertIsSquare();
+        return isSymmetric( this.getInternalRows(), effectiveZero );
+    }
+
+    @Override
     public void dotTimesEquals(
         final AbstractMTJMatrix matrix )
     {

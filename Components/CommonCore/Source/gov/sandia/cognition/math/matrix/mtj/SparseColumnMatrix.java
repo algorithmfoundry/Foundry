@@ -340,6 +340,14 @@ public class SparseColumnMatrix
     }
 
     @Override
+    public boolean isSymmetric(
+        final double effectiveZero )
+    {
+        this.assertIsSquare();
+        return isSymmetric( this.getInternalColumns(), effectiveZero );
+    }
+
+    @Override
     public void dotTimesEquals(
         final AbstractMTJMatrix matrix )
     {

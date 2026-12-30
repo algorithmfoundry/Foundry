@@ -668,6 +668,66 @@ public class MatrixInteroperabilityTest
     }
 
     /**
+     * Tests isSymmetric for every type of matrix, with stored zeros, NaN and
+     * elements that only one side of the diagonal stores.
+     */
+    @Test
+    public void testIsSymmetricStoredEntries()
+    {
+        // The null entries are ones that a sparse matrix doesn't store.
+        final Double[][] symmetric =
+        {
+            {1.0, null, 3.0, 0.0, null},
+            {null, null, Double.NaN, null, 7.0},
+            {3.0, Double.NaN, null, 5.0, null},
+            {null, 0.0, 5.0, Double.NaN, -2.0},
+            {null, 7.0, null, -2.0, null}
+        };
+        checkIsSymmetric(symmetric, 0.0, true);
+        checkIsSymmetric(new Double[3][3], 0.0, true);
+
+        // Change one element at a time, on either side of the diagonal.
+        for (int i = 0; i < symmetric.length; i++)
+        {
+            for (int j = 0; j < symmetric.length; j++)
+            {
+                final Double original = symmetric[i][j];
+                symmetric[i][j] = original == null ? 0.5 : original + 0.5;
+                final boolean isSame = i == j || symmetric[i][j].isNaN();
+                checkIsSymmetric(symmetric, 0.25, isSame);
+                checkIsSymmetric(symmetric, 0.5, true);
+
+                symmetric[i][j] = null;
+                checkIsSymmetric(symmetric, 0.25,
+                    i == j || original == null || original == 0.0);
+                symmetric[i][j] = original;
+            }
+        }
+    }
+
+    /**
+     * Checks isSymmetric for each general type of matrix.
+     *
+     * @param   values
+     *      The values, with null for entries that aren't stored.
+     * @param   effectiveZero
+     *      The largest difference that counts as equal.
+     * @param   expected
+     *      The expected result.
+     */
+    private static void checkIsSymmetric(
+        final Double[][] values,
+        final double effectiveZero,
+        final boolean expected)
+    {
+        for (final Matrix matrix : createMatrices(values))
+        {
+            TestCase.assertEquals(matrix.getClass().toString(), expected,
+                matrix.isSymmetric(effectiveZero));
+        }
+    }
+
+    /**
      * Tests dotTimesEquals for every pair of matrix types, including diagonal
      * ones, with stored zeros, empty rows and columns, and a matrix times
      * itself.

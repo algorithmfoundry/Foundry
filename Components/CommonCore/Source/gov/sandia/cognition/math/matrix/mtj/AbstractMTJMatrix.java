@@ -753,7 +753,6 @@ public abstract class AbstractMTJMatrix
     {
 
         this.assertIsSquare();
-// TODO: Make this support sparse better.
         // Loop over each row, but start the column one to the right of the
         // diagonal, which is row+1
         for (int i = 0; i < this.getNumRows(); i++)
