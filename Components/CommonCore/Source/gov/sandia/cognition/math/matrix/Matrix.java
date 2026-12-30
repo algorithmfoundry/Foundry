@@ -648,6 +648,114 @@ public interface Matrix
     public MatrixFactory<?> getMatrixFactory();
 
     /**
+     * Applies the given function to each element in this matrix. This is a
+     * dense operation that includes all values, even on a sparse matrix.
+     *
+     * @param   consumer
+     *      The consumer for the elements. It is called for each element in the
+     *      matrix, in any order. To choose the order, use forEachElementByRow
+     *      or forEachElementByColumn. It must not change the matrix.
+     * @since   4.1.0
+     */
+    public default void forEachElement(
+        final RowColumnValueConsumer consumer)
+    {
+        this.forEachElementByRow(consumer);
+    }
+
+    /**
+     * Applies the given function to each element in this matrix, row by row.
+     * This is a dense operation that includes all values, even on a sparse
+     * matrix. When the order doesn't matter, forEachElement can be faster.
+     *
+     * @param   consumer
+     *      The consumer for the elements. It is called for each element in the
+     *      matrix, row by row and in order by increasing column index
+     *      within each row. It must not change the matrix.
+     * @since   4.1.0
+     */
+    public default void forEachElementByRow(
+        final RowColumnValueConsumer consumer)
+    {
+        final int numRows = this.getNumRows();
+        final int numColumns = this.getNumColumns();
+        for (int i = 0; i < numRows; i++)
+        {
+            for (int j = 0; j < numColumns; j++)
+            {
+                consumer.consume(i, j, this.getElement(i, j));
+            }
+        }
+    }
+
+    /**
+     * Applies the given function to each element in this matrix, column by
+     * column. This is a dense operation that includes all values, even on a
+     * sparse matrix. When the order doesn't matter, forEachElement can be
+     * faster.
+     *
+     * @param   consumer
+     *      The consumer for the elements. It is called for each element in the
+     *      matrix, column by column and in order by increasing row index
+     *      within each column. It must not change the matrix.
+     * @since   4.1.0
+     */
+    public default void forEachElementByColumn(
+        final RowColumnValueConsumer consumer)
+    {
+        final int numRows = this.getNumRows();
+        final int numColumns = this.getNumColumns();
+        for (int j = 0; j < numColumns; j++)
+        {
+            for (int i = 0; i < numRows; i++)
+            {
+                consumer.consume(i, j, this.getElement(i, j));
+            }
+        }
+    }
+
+    /**
+     * Applies the given function to each entry this matrix stores, which can
+     * include zeros. A dense matrix stores every element, which is what the
+     * default implementation assumes. This can be faster than looping over
+     * the entries using an iterator.
+     *
+     * @param   consumer
+     *      The consumer for the entries. It is called for each stored entry in
+     *      the matrix, in any order. It must not change the matrix.
+     * @since   4.1.0
+     */
+    public default void forEachEntry(
+        final RowColumnValueConsumer consumer)
+    {
+        this.forEachElement(consumer);
+    }
+
+    /**
+     * Applies the given function to each nonzero element in this matrix, which
+     * includes NaN.
+     *
+     * @param   consumer
+     *      The consumer for the nonzero elements. It is called for each nonzero
+     *      element in the matrix, in any order. It must not change the matrix.
+     * @since   4.1.0
+     */
+    public default void forEachNonZero(
+        final RowColumnValueConsumer consumer)
+    {
+        this.forEachEntry((
+            final int rowIndex,
+            final int columnIndex,
+            final double value) ->
+        {
+            if (value != 0.0)
+            {
+                consumer.consume(rowIndex, columnIndex, value);
+            }
+        });
+    }
+
+    /**
      * Adds a scalar to each entry on the main diagonal, up to the smaller
      * of the row and column counts. Adding zero leaves storage unchanged.
      *
@@ -667,4 +775,32 @@ public interface Matrix
             this.increment(i, i, value);
         }
     }
+
+    /**
+     * Defines the functionality for a consumer of matrix elements, which are a
+     * row index, a column index and a value. Typically this interface is used
+     * in conjunction with the Matrix forEachEntry method.
+     *
+     * @since   4.1.0
+     */
+    public interface RowColumnValueConsumer
+    {
+
+        /**
+         * Consumes one element of the matrix.
+         *
+         * @param   rowIndex
+         *      The row index. Cannot be negative.
+         * @param   columnIndex
+         *      The column index. Cannot be negative.
+         * @param   value
+         *      The value in the matrix at that row and column.
+         */
+        public void consume(
+            final int rowIndex,
+            final int columnIndex,
+            final double value);
+
+    }
+
 }

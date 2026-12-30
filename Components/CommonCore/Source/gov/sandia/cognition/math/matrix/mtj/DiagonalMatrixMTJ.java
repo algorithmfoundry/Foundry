@@ -270,6 +270,18 @@ public class DiagonalMatrixMTJ
     }
 
     @Override
+    public void forEachEntry(
+        final RowColumnValueConsumer consumer )
+    {
+        // The diagonal is stored, zeros included, and nothing else is.
+        final double[] diagonal = this.getDiagonal();
+        for (int i = 0; i < diagonal.length; i++)
+        {
+            consumer.consume( i, i, diagonal[i] );
+        }
+    }
+
+    @Override
     public boolean isSquare()
     {
         return true;

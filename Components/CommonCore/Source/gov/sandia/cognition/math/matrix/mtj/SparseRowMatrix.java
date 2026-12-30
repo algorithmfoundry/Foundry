@@ -135,6 +135,41 @@ public class SparseRowMatrix
     }
 
     @Override
+    public void forEachElement(
+        final RowColumnValueConsumer consumer )
+    {
+        for (int i = 0; i < this.getNumRows(); i++)
+        {
+            final int rowIndex = i;
+            this.getRow( i ).forEachElement( (
+                final int columnIndex,
+                final double value) ->
+                consumer.consume( rowIndex, columnIndex, value ) );
+        }
+    }
+
+    @Override
+    public void forEachEntry(
+        final RowColumnValueConsumer consumer )
+    {
+        for (int i = 0; i < this.getNumRows(); i++)
+        {
+            final int rowIndex = i;
+            this.getRow( i ).forEachEntry( (
+                final int columnIndex,
+                final double value) ->
+                consumer.consume( rowIndex, columnIndex, value ) );
+        }
+    }
+
+    @Override
+    public void forEachElementByRow(
+        final RowColumnValueConsumer consumer )
+    {
+        this.forEachElement( consumer );
+    }
+
+    @Override
     public void dotTimesEquals(
         final AbstractMTJMatrix matrix )
     {

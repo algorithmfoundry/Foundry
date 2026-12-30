@@ -1779,6 +1779,76 @@ public class SparseMatrix
      *
      * NOTE: Upon completion this is in the compressed Yale format.
      *
+     * @param   consumer
+     *      {@inheritDoc}
+     */
+    @Override
+    public void forEachElement(
+        final RowColumnValueConsumer consumer)
+    {
+        compress();
+        int next = 0;
+        for (int i = 0; i < numRows; ++i)
+        {
+            for (int j = 0; j < numCols; ++j)
+            {
+                if (next < firstIndicesForRows[i + 1]
+                    && columnIndices[next] == j)
+                {
+                    consumer.consume(i, j, values[next]);
+                    ++next;
+                }
+                else
+                {
+                    consumer.consume(i, j, 0.0);
+                }
+            }
+        }
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * NOTE: Upon completion this is in the compressed Yale format.
+     *
+     * @param   consumer
+     *      {@inheritDoc}
+     */
+    @Override
+    public void forEachEntry(
+        final RowColumnValueConsumer consumer)
+    {
+        compress();
+        for (int i = 0; i < numRows; ++i)
+        {
+            for (int p = firstIndicesForRows[i];
+                p < firstIndicesForRows[i + 1]; ++p)
+            {
+                consumer.consume(i, columnIndices[p], values[p]);
+            }
+        }
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * NOTE: Upon completion this is in the compressed Yale format.
+     *
+     * @param   consumer
+     *      {@inheritDoc}
+     */
+    @Override
+    public void forEachElementByRow(
+        final RowColumnValueConsumer consumer)
+    {
+        this.forEachElement(consumer);
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * NOTE: Upon completion this is in the compressed Yale format.
+     *
      * @param effectiveZero  {@inheritDoc}
      * @return {@inheritDoc}
      * @throws IllegalArgumentException if effectiveZero less than zero.

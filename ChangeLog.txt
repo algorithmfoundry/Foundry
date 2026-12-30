@@ -53,6 +53,8 @@ Changes since last release:
     * Faster MTJ sums of dense matrices.
     * Faster MTJ sums of sparse matrices stored the same way, which no longer store the zeros they compute.
     * Faster MTJ isSymmetric for sparse matrices.
+    * Faster hashCode for sparse and diagonal matrices. The hash codes of all matrices are different than before.
+    * Added forEachElement, forEachEntry and forEachNonZero to Matrix, and versions of the first in row and column order.
     * Faster MTJ dotTimes for dense matrices and for sparse matrices stored the same way.
     * Element-wise products with an MTJ SparseVector are faster and treat unstored elements as zero, even against NaN.
     * Fixed IntArrayList.randomizeOrder never giving some orders.
