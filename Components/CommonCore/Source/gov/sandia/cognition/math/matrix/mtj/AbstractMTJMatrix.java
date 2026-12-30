@@ -81,8 +81,19 @@ public abstract class AbstractMTJMatrix
     public AbstractMTJMatrix clone()
     {
         AbstractMTJMatrix clone = (AbstractMTJMatrix) super.clone();
-        clone.setInternalMatrix( this.getInternalMatrix().copy() );
+        clone.setInternalMatrix( this.copyInternalMatrix() );
         return clone;
+    }
+
+    /**
+     * Copies the internal MTJ matrix, including any zeros it stores.
+     *
+     * @return A copy of the internal MTJ matrix.
+     * @since  4.1.0
+     */
+    protected no.uib.cipr.matrix.Matrix copyInternalMatrix()
+    {
+        return this.internalMatrix.copy();
     }
 
     @Override

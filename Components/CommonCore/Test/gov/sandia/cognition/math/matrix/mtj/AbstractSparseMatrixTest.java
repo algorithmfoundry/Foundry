@@ -371,6 +371,51 @@ public class AbstractSparseMatrixTest extends MatrixTestHarness
     }
 
     /**
+     * Test that a clone keeps stored zeros, so that it gives the same products
+     * with NaN, and that changing it leaves the original alone.
+     */
+    public void testCloneStoredZeros()
+    {
+        final Matrix matrix = this.createMatrix( 3, 2 );
+        matrix.setElement( 0, 0, 1.0 );
+        matrix.setElement( 2, 0, 1.0 );
+        matrix.setElement( 2, 0, 0.0 );
+        matrix.setElement( 1, 1, Double.NaN );
+        this.checkCopy( matrix, matrix.clone() );
+
+        final Matrix empty = this.createMatrix( 0, 4 );
+        assertEquals( empty, empty.clone() );
+    }
+
+    /**
+     * Checks a copy of a 3x2 matrix that stores 1.0 at (0, 0), zero at (2, 0)
+     * and NaN at (1, 1).
+     *
+     * @param matrix The original matrix.
+     * @param copy The copy, which this changes.
+     */
+    protected void checkCopy(
+        final Matrix matrix,
+        final Matrix copy )
+    {
+        assertSame( matrix.getClass(), copy.getClass() );
+        assertEquals( matrix, copy );
+        assertEquals( 3, copy.getEntryCount() );
+
+        // The stored zero times NaN is NaN.
+        final Vector vector = SparseVectorFactoryMTJ.INSTANCE.createVector( 2 );
+        vector.setElement( 0, Double.NaN );
+        assertEquals( Double.NaN, matrix.times( vector ).getElement( 2 ) );
+        assertEquals( Double.NaN, copy.times( vector ).getElement( 2 ) );
+
+        copy.setElement( 0, 0, 5.0 );
+        copy.setElement( 0, 1, 6.0 );
+        assertEquals( 1.0, matrix.getElement( 0, 0 ) );
+        assertEquals( 0.0, matrix.getElement( 0, 1 ) );
+        assertEquals( 3, matrix.getEntryCount() );
+    }
+
+    /**
      * Test that a vector times a sparse matrix matches the matrix's transpose
      * times the vector, with NaN in the matrix meeting stored and missing
      * zeros in the vector, and with sparse vectors of very different sizes.

@@ -63,7 +63,7 @@ public class SparseColumnMatrix
     protected SparseColumnMatrix(
         SparseColumnMatrix matrix )
     {
-        this( matrix.getInternalMatrix().copy() );
+        this( matrix.copyInternalMatrix() );
     }
 
     /**
@@ -102,6 +102,22 @@ public class SparseColumnMatrix
     public FlexCompColMatrix getInternalMatrix()
     {
         return (FlexCompColMatrix) super.getInternalMatrix();
+    }
+
+    @Override
+    protected FlexCompColMatrix copyInternalMatrix()
+    {
+        // MTJ's copy inserts the nonzeros one at a time and drops stored
+        // zeros, so copy whole columns instead.
+        final FlexCompColMatrix internal = this.getInternalMatrix();
+        final int columnCount = internal.numColumns();
+        final FlexCompColMatrix result =
+            new FlexCompColMatrix( internal.numRows(), columnCount );
+        for (int j = 0; j < columnCount; j++)
+        {
+            result.setColumn( j, internal.getColumn( j ).copy() );
+        }
+        return result;
     }
 
     public SparseColumnMatrix times(
