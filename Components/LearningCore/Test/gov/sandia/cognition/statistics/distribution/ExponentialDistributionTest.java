@@ -181,5 +181,11 @@ public class ExponentialDistributionTest
     {
         assertEquals(1e-20,
             new ExponentialDistribution.CDF(1.0).evaluate(1e-20), 1e-35);
+
+        final ExponentialDistribution.CDF instance =
+            new ExponentialDistribution.CDF(2.0);
+        assertEquals(5e-21, instance.inverse(1e-20), 1e-35);
+        assertEquals(5e-11, instance.inverse(1e-10), 1e-20);
+        assertEquals(Math.log(2.0) / 2.0, instance.inverse(0.5), 1e-15);
     }
 }

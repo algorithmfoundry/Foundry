@@ -155,6 +155,7 @@ Changes since last release:
     * Fixed mixture model log densities and component probabilities when the densities underflow.
     * Fixed ScalarMixtureDensityModel.getVariance, which could give a negative variance.
     * Fixed CategoricalDistribution.getMean for parameters that don't sum to one.
+    * Fixed ExponentialDistribution.CDF.inverse giving 0 for tiny probabilities.
     * Fixed the mixture model EM learners ignoring points far from every initial cluster.
     * Fixed the mixture model EM learners ignoring the prior weights and failing when every density underflows.
     * Fixed SamplingImportanceResamplingParticleFilter losing every particle after a very unlikely observation.

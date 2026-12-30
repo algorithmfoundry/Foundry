@@ -414,7 +414,7 @@ public class ExponentialDistribution
             }
             else
             {
-                return -Math.log(1-probability) / this.rate;
+                return -MathUtil.log1Plus(-probability) / this.rate;
             }
         }
 
