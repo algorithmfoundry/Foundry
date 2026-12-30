@@ -66,6 +66,16 @@ public class ParallelNegativeLogLikelihood<DataType>
     }
 
     @Override
+    public ParallelNegativeLogLikelihood<DataType> clone()
+    {
+        final ParallelNegativeLogLikelihood<DataType> clone =
+            (ParallelNegativeLogLikelihood<DataType>) super.clone();
+        // The tasks hold the function being evaluated.
+        clone.tasks = null;
+        return clone;
+    }
+
+    @Override
     public Double evaluate(
         ComputableDistribution<DataType> target)
     {

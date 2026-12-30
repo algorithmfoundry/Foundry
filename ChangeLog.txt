@@ -190,6 +190,7 @@ Changes since last release:
     * Fixed MultipartiteValenceMatrix accepting groups and indexes one past the end.
     * Fixed Dirichlet densities giving NaN for a vector of zeros; they now throw IllegalArgumentException.
     * Fixed clones of ensembles and mixture models sharing their members or weights with the original.
+    * Fixed clones of parallel hidden Markov models, Dirichlet process mixture models and log likelihoods using the original's parameters or data.
   * Text:
     * Preserved small counts in logarithmic term weights.
     * Fixed ParallelLatentDirichletAllocationVectorGibbsSampler failing on counts that are not integers.

@@ -15,6 +15,7 @@
 package gov.sandia.cognition.learning.algorithm.hmm;
 
 import gov.sandia.cognition.algorithm.ParallelUtil;
+import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
 import java.util.ArrayList;
 import java.util.Random;
@@ -149,5 +150,21 @@ public class ParallelHiddenMarkovModelTest
         assertEquals( l1, l2, TOLERANCE );
 
     }
- 
+
+    /**
+     * Tests that the clone uses its own parameters after the original has run.
+     */
+    public void testCloneViterbi()
+    {
+        final ParallelHiddenMarkovModel<Vector> instance = this.createInstance();
+        final ArrayList<Vector> samples = instance.sample(RANDOM, NUM_SAMPLES);
+        final ArrayList<Integer> expected = instance.viterbi(samples);
+
+        final ParallelHiddenMarkovModel<Vector> clone = instance.clone();
+        final int k = instance.getNumStates();
+        instance.setTransitionProbability(
+            MatrixFactory.getDefault().createIdentity(k, k));
+        assertEquals(expected, clone.viterbi(samples));
+    }
+
 }
