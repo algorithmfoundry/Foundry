@@ -29,11 +29,12 @@ import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 import java.util.ArrayList;
+import java.util.BitSet;
 import java.util.Collection;
-import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
 /**
  * The <code>DBSCAN</code> algorithm requires three parameters: a distance
@@ -115,7 +116,8 @@ public class DBSCANClusterer<DataType extends Vectorizable, ClusterType extends 
     private Semimetric<? super DataType> metric;
 
     /**
-     * A spatial index of the points to improve neighborhood querying.
+     * A spatial index of the points to improve neighborhood querying. Each
+     * point is paired with its index in the list of points.
      */
     private KDTree<DataType, Double, InputOutputPair<DataType, Double>> spatialIndex;
 
@@ -125,14 +127,14 @@ public class DBSCANClusterer<DataType extends Vectorizable, ClusterType extends 
     private int clusterCount;
 
     /**
-     * Set of points that have been clustered so far.
+     * Indices of the points that have been clustered so far.
      */
-    private HashSet<DataType> clustered;
+    private BitSet clustered;
 
     /**
-     * Set of points that have been visited so far.
+     * Indices of the points that have been visited so far.
      */
-    private HashSet<DataType> visited;
+    private BitSet visited;
 
     /**
      * All the data in an indexible structure.
@@ -153,11 +155,6 @@ public class DBSCANClusterer<DataType extends Vectorizable, ClusterType extends 
      * The current cluster.
      */
     private ArrayList<DataType> currentCluster;
-
-    /**
-     * The cluster for points marked as noise.
-     */
-    private ArrayList<DataType> noiseCluster;
 
     /**
      * Index of the next point to process in step().
@@ -228,22 +225,25 @@ public class DBSCANClusterer<DataType extends Vectorizable, ClusterType extends 
         if (this.metric instanceof Metric)
         {
             // Construct a new KDTree with the data points
-            List<InputOutputPair<DataType, Double>> pts = this.points.stream()
-                .map(pt -> new DefaultInputOutputPair<>(pt, 0.0))
+            List<InputOutputPair<DataType, Double>> pts = IntStream
+                .range(0, this.points.size())
+                .mapToObj(i -> new DefaultInputOutputPair<>(
+                    this.points.get(i), (double) i))
                 .collect(Collectors.toList());
             this.spatialIndex = new KDTree<>(pts);
         }
 
         // Initialize the main data for the algorithm
         this.clusters = new ArrayList<ClusterType>();
-        this.clustered = new HashSet<DataType>();
-        this.visited = new HashSet<DataType>();
+        this.clustered = new BitSet(this.points.size());
+        this.visited = new BitSet(this.points.size());
         this.currentCluster = new ArrayList<DataType>();
-        this.noiseCluster = new ArrayList<DataType>();
 
         // Noise cluster will be 0th cluster, start core clusters index at 1
-        this.clusters.add(0, this.creator.createCluster(this.noiseCluster));
+        this.clusters.add(0, this.creator.createCluster(
+            new ArrayList<DataType>()));
         this.clusterCount = 1;
+        this.pointIndex = 0;
 
         // Ready to learn.
         return true;
@@ -251,25 +251,18 @@ public class DBSCANClusterer<DataType extends Vectorizable, ClusterType extends 
 
     protected boolean step()
     {
-        // Retrieve the point to process
-        DataType point = this.points.get(this.pointIndex);
-        if (!this.visited.contains(point))
+        if (!this.visited.get(this.pointIndex))
         {
             // Mark point as visited
-            this.visited.add(point);
+            this.visited.set(this.pointIndex);
 
-            // Get all points in this point's neighborhood
-            List<DataType> neighbors = this.regionQuery(point);
-            if (neighbors.size() < this.minSamples)
-            {
-                // Assign this point to the noise cluster
-                this.noiseCluster.add(point);
-                this.clustered.add(point);
-            }
-            else
+            // Get all points in this point's neighborhood. With too few, it is
+            // noise unless a later cluster reaches it
+            List<Integer> neighbors = this.regionQuery(this.pointIndex);
+            if (neighbors.size() >= this.minSamples)
             {
                 // Expand this cluster
-                this.expandCluster(point, neighbors);
+                this.expandCluster(this.pointIndex, neighbors);
 
                 // Add expanded cluster to set of clusters
                 this.clusters.add(this.clusterCount, this.creator.createCluster(
@@ -291,32 +284,33 @@ public class DBSCANClusterer<DataType extends Vectorizable, ClusterType extends 
      * neighboring points that are not clustered. Repeats this process for the
      * neighbors of neighboring points, etc.
      *
-     * @param point The base point to expand the current cluster from.
-     * @param neighborsLinkedList The list of neighbors of the base point.
+     * @param index The index of the base point to expand the current cluster
+     * from.
+     * @param neighbors The indices of the neighbors of the base point.
      */
     private void expandCluster(
-        DataType point,
-        List<DataType> neighbors)
+        int index,
+        List<Integer> neighbors)
     {
-        LinkedList<DataType> neighborsLinkedList = new LinkedList<>(neighbors);
-        this.currentCluster.add(point);
-        this.clustered.add(point);
+        LinkedList<Integer> neighborsLinkedList = new LinkedList<>(neighbors);
+        this.currentCluster.add(this.points.get(index));
+        this.clustered.set(index);
         while (!neighborsLinkedList.isEmpty())
         {
-            DataType p = neighborsLinkedList.remove();
-            if (!this.visited.contains(p))
+            int p = neighborsLinkedList.remove();
+            if (!this.visited.get(p))
             {
-                this.visited.add(p);
-                List<DataType> neighbors2 = regionQuery(p);
+                this.visited.set(p);
+                List<Integer> neighbors2 = regionQuery(p);
                 if (neighbors2.size() >= this.minSamples)
                 {
                     neighborsLinkedList.addAll(neighbors2);
                 }
             }
-            if (!this.clustered.contains(p))
+            if (!this.clustered.get(p))
             {
-                this.currentCluster.add(p);
-                this.clustered.add(p);
+                this.currentCluster.add(this.points.get(p));
+                this.clustered.set(p);
             }
         }
     }
@@ -327,24 +321,27 @@ public class DBSCANClusterer<DataType extends Vectorizable, ClusterType extends 
      * index (KD tree) if the metric is a Metric and points are Vectorizable.
      * Otherwise, performs a brute-force search.
      *
-     * @param point The point to get the neighborhood for.
-     * @return
+     * @param index The index of the point to get the neighborhood for.
+     * @return The indices of the neighbors, including the point itself.
      */
-    private List<DataType> regionQuery(DataType point)
+    private List<Integer> regionQuery(int index)
     {
-        List<DataType> result;
+        DataType point = this.points.get(index);
+        List<Integer> result;
         if (this.metric instanceof Metric)
         {
             result = this.spatialIndex.findNearestWithinRadius(
                 point, this.eps, (Metric<? super DataType>) this.metric)
                 .stream()
-                .map(pair -> pair.getFirst())
+                .map(pair -> pair.getSecond().intValue())
                 .collect(Collectors.toList());
         }
         else
         {
-            result = this.points.stream()
-                .filter((p) -> (this.metric.evaluate(p, point) <= this.eps))
+            result = IntStream.range(0, this.points.size())
+                .filter(i -> this.metric.evaluate(
+                    this.points.get(i), point) <= this.eps)
+                .boxed()
                 .collect(Collectors.toList());
         }
         return result;
@@ -352,6 +349,12 @@ public class DBSCANClusterer<DataType extends Vectorizable, ClusterType extends 
 
     protected void cleanupAlgorithm()
     {
+        // The points that were visited but that no cluster reached are noise
+        this.visited.andNot(this.clustered);
+        ArrayList<DataType> noise = this.visited.stream()
+            .mapToObj(this.points::get)
+            .collect(Collectors.toCollection(ArrayList::new));
+        this.clusters.set(0, this.creator.createCluster(noise));
     }
 
     public ArrayList<ClusterType> getResult()

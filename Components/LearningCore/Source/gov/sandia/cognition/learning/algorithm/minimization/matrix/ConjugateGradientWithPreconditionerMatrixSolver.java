@@ -152,7 +152,8 @@ public class ConjugateGradientWithPreconditionerMatrixSolver
         MatrixVectorMultiplierWithPreconditioner function)
     {
         this.A = function;
-        x = super.x0;
+        // The solver updates this in place, so leave the initial guess alone.
+        x = super.x0.clone();
         residual = rhs.minus(A.evaluate(x));
         d = A.precondition(residual);
         delta = residual.dotProduct(d);
@@ -161,6 +162,12 @@ public class ConjugateGradientWithPreconditionerMatrixSolver
     @Override
     final protected double iterate()
     {
+        if (delta == 0.0)
+        {
+            // This is the solution, and a step from it would divide by zero.
+            return delta;
+        }
+
         Vector q = A.evaluate(d);
         double alpha = delta / (d.dotProduct(q));
         x.scaledPlusEquals(alpha, d);

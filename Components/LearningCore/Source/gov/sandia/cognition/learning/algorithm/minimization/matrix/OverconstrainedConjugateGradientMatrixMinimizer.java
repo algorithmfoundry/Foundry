@@ -161,7 +161,8 @@ public class OverconstrainedConjugateGradientMatrixMinimizer
         OverconstrainedMatrixVectorMultiplier function)
     {
         this.A = function;
-        x = super.x0;
+        // The solver updates this in place, so leave the initial guess alone.
+        x = super.x0.clone();
         AtransB = (A.transposeMult(rhs));
         residual = AtransB.minus(function.evaluate(x));
         d = residual;
@@ -171,6 +172,12 @@ public class OverconstrainedConjugateGradientMatrixMinimizer
     @Override
     final protected double iterate()
     {
+        if (delta == 0.0)
+        {
+            // This is the solution, and a step from it would divide by zero.
+            return delta;
+        }
+
         // This code is _exactly_ the same as the standard CG code because
         // evaluate does the work of A^TAx, and A^Tb was calculated in init.
         Vector q = A.evaluate(d);

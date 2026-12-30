@@ -238,7 +238,7 @@ public class ValenceSpreader<TermType extends Comparable<TermType>, DocIdType ex
      * Simple helper method that takes an input map of scores and centers the
      * map's values' first elements around zero. The centering is done by
      * remapping current min to -1 and current max to +1 (versus, centering so
-     * that the mean is 0).
+     * that the mean is 0). If all of the scores are the same, they become 0.
      *
      * @param m The map to recenter
      */
@@ -246,7 +246,7 @@ public class ValenceSpreader<TermType extends Comparable<TermType>, DocIdType ex
     {
         double min, max;
         min = Double.MAX_VALUE;
-        max = Double.MIN_VALUE;
+        max = -Double.MAX_VALUE;
         for (Pair<Double, Double> p : m.values())
         {
             min = Math.min(p.getFirst(), min);
@@ -257,7 +257,7 @@ public class ValenceSpreader<TermType extends Comparable<TermType>, DocIdType ex
         for (Map.Entry<Type, Pair<Double, Double>> e : entries)
         {
             m.put(e.getKey(), new DefaultInputOutputPair<Double, Double>(
-                (e.getValue().getFirst() - min) * mult - 1,
+                max > min ? (e.getValue().getFirst() - min) * mult - 1 : 0.0,
                 e.getValue().getSecond()));
         }
     }
@@ -266,9 +266,10 @@ public class ValenceSpreader<TermType extends Comparable<TermType>, DocIdType ex
      * This algorithm only works when there are some negative scores and some
      * positive scores. However, some datasets (such as ANEW) score from [0 ...
      * 10] or similar. This recenters both the term scores and document scores
-     * to go from -1 to 1. Note that the two sets of scores are centered
-     * independently, so if you want to have only positive term scores and only
-     * negative document scores, don't call this method.
+     * to go from -1 to 1. Scores that are all the same become 0. Note that the
+     * two sets of scores are centered independently, so if you want to have
+     * only positive term scores and only negative document scores, don't call
+     * this method.
      */
     public void centerWeightsRange()
     {

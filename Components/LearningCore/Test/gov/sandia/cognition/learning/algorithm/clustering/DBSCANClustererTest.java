@@ -16,11 +16,18 @@ package gov.sandia.cognition.learning.algorithm.clustering;
 
 import gov.sandia.cognition.learning.algorithm.clustering.cluster.DefaultCluster;
 import gov.sandia.cognition.learning.algorithm.clustering.cluster.DefaultClusterCreator;
+import gov.sandia.cognition.learning.function.distance.CosineDistanceMetric;
 import gov.sandia.cognition.learning.function.distance.EuclideanDistanceMetric;
+import gov.sandia.cognition.learning.function.distance.EuclideanDistanceSquaredMetric;
+import gov.sandia.cognition.math.Semimetric;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Random;
 import junit.framework.TestCase;
 import static junit.framework.TestCase.assertEquals;
 import static junit.framework.TestCase.assertNotNull;
@@ -157,6 +164,118 @@ public class DBSCANClustererTest
         assertEquals(0, cluster1.getMembers().size());
         assertEquals(2, cluster2.getMembers().size());
         assertEquals(2, cluster3.getMembers().size());
+    }
+
+    /**
+     * Tests that noise goes in the first cluster, with a metric, which uses a
+     * spatial index, and a semimetric, which can't. Learning again gives the
+     * same answer.
+     */
+    public void testNoise()
+    {
+        final Vector east = new Vector2(1.0, 0.0);
+        final Vector nearEast = new Vector2(1.0, 0.1);
+        final Vector north = new Vector2(0.0, 1.0);
+        final Vector nearNorth = new Vector2(0.1, 1.0);
+        final Vector southWest = new Vector2(-1.0, -1.0);
+        final ArrayList<Vector> elements = new ArrayList<Vector>(
+            Arrays.asList(east, southWest, north, nearEast, nearNorth));
+
+        final ArrayList<Semimetric<? super Vector>> metrics =
+            new ArrayList<Semimetric<? super Vector>>();
+        metrics.add(this.metric);
+        metrics.add(CosineDistanceMetric.INSTANCE);
+        for (final Semimetric<? super Vector> semimetric : metrics)
+        {
+            final DBSCANClusterer<Vector, DefaultCluster<Vector>> instance =
+                new DBSCANClusterer<Vector, DefaultCluster<Vector>>(
+                    0.2, 2, semimetric, this.creator);
+            for (int i = 0; i < 2; i++)
+            {
+                assertEquals(3, instance.learn(elements).size());
+                assertEquals(3, instance.getClusterCount());
+                assertEquals(Arrays.asList(southWest),
+                    instance.getCluster(0).getMembers());
+                assertEquals(Arrays.asList(east, nearEast),
+                    instance.getCluster(1).getMembers());
+                assertEquals(Arrays.asList(north, nearNorth),
+                    instance.getCluster(2).getMembers());
+            }
+
+            // Fewer points than before.
+            instance.learn(Arrays.asList(southWest));
+            assertEquals(1, instance.getClusterCount());
+            assertEquals(Arrays.asList(southWest),
+                instance.getCluster(0).getMembers());
+        }
+    }
+
+    /**
+     * Tests that a point on the border of a cluster is in it, whatever the
+     * order of the points. Only the middle point here has enough neighbors to
+     * start a cluster, so the others look like noise if they come first.
+     */
+    public void testBorderPoints()
+    {
+        final Vector left = new Vector2(0.0, 0.0);
+        final Vector middle = new Vector2(0.9, 0.0);
+        final Vector right = new Vector2(1.8, 0.0);
+        final Vector far = new Vector2(9.0, 0.0);
+        final ArrayList<Vector> elements = new ArrayList<Vector>(
+            Arrays.asList(left, middle, right, far));
+        final Random random = new Random(1);
+        for (int i = 0; i < 50; i++)
+        {
+            Collections.shuffle(elements, random);
+            final DBSCANClusterer<Vector, DefaultCluster<Vector>> instance =
+                new DBSCANClusterer<Vector, DefaultCluster<Vector>>(
+                    1.0, 3, this.metric, this.creator);
+            assertEquals(2, instance.learn(elements).size());
+            assertEquals(Arrays.asList(far),
+                instance.getCluster(0).getMembers());
+            assertEquals(3, instance.getCluster(1).getMembers().size());
+            assertEquals(new HashSet<Vector>(
+                Arrays.asList(left, middle, right)),
+                new HashSet<Vector>(instance.getCluster(1).getMembers()));
+        }
+    }
+
+    /**
+     * Tests that every copy of a repeated point is kept, whether the point is
+     * inside a cluster, on its border or noise.
+     */
+    public void testEqualPoints()
+    {
+        final Vector left = new Vector2(0.0, 0.0);
+        final Vector middle = new Vector2(0.4, 0.0);
+        final Vector right = new Vector2(0.8, 0.0);
+        final Vector border = new Vector2(1.2, 0.0);
+        final Vector far = new Vector2(9.0, 0.0);
+        final ArrayList<Vector> elements = new ArrayList<Vector>(
+            Arrays.asList(far, border, left, middle, middle.clone(), right,
+                border.clone(), far.clone()));
+
+        final ArrayList<Semimetric<? super Vector>> metrics =
+            new ArrayList<Semimetric<? super Vector>>();
+        metrics.add(this.metric);
+        metrics.add(EuclideanDistanceSquaredMetric.INSTANCE);
+        for (final Semimetric<? super Vector> semimetric : metrics)
+        {
+            final DBSCANClusterer<Vector, DefaultCluster<Vector>> instance =
+                new DBSCANClusterer<Vector, DefaultCluster<Vector>>(
+                    0.5, 4, semimetric, this.creator);
+            assertEquals(2, instance.learn(elements).size());
+            assertEquals(Arrays.asList(far, far),
+                instance.getCluster(0).getMembers());
+
+            final ArrayList<Vector> members = new ArrayList<Vector>(
+                instance.getCluster(1).getMembers());
+            assertEquals(6, members.size());
+            assertEquals(2, Collections.frequency(members, middle));
+            assertEquals(2, Collections.frequency(members, border));
+            assertTrue(members.contains(left));
+            assertTrue(members.contains(right));
+        }
     }
 
     /**

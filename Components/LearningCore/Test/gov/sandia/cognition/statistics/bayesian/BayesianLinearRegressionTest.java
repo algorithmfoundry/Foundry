@@ -14,6 +14,11 @@
 
 package gov.sandia.cognition.statistics.bayesian;
 
+import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
+import gov.sandia.cognition.learning.data.InputOutputPair;
+import gov.sandia.cognition.math.matrix.Matrix;
+import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.statistics.distribution.MultivariateGaussian;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.Arrays;
@@ -122,5 +127,32 @@ public class BayesianLinearRegressionTest
 
         super.testIncrementalAndBatch(incremental);
     }
-    
+
+    /**
+     * Tests that updating a clone of the sufficient statistics, or the
+     * original, doesn't change the other or a distribution created before.
+     */
+    public void testSufficientStatisticClone()
+    {
+        final BayesianLinearRegression.IncrementalEstimator estimator =
+            new BayesianLinearRegression.IncrementalEstimator( 2 );
+        final BayesianLinearRegression.IncrementalEstimator.SufficientStatistic
+            instance = estimator.createInitialLearnedObject();
+        final InputOutputPair<Vector, Double> data =
+            new DefaultInputOutputPair<Vector, Double>(
+                VectorFactory.getDefault().copyValues( 1.0, 2.0 ), 3.0 );
+        instance.update( data );
+        final Vector z = instance.getZ().clone();
+        final Matrix covarianceInverse =
+            instance.getCovarianceInverse().clone();
+
+        instance.clone().update( data );
+        assertEquals( z, instance.getZ() );
+        assertEquals( covarianceInverse, instance.getCovarianceInverse() );
+
+        final MultivariateGaussian created = instance.create();
+        instance.update( data );
+        assertEquals( covarianceInverse, created.getCovarianceInverse() );
+    }
+
 }

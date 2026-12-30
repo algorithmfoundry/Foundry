@@ -117,6 +117,7 @@ Changes since last release:
     * Added incrementLog, decrementLog and compact to AbstractLogNumberMap.
     * VectorReader and MatrixReader now refuse a null reader when created, not when reading.
     * ObjectUtil.cloneSmart now copies arrays and objects that inherit their clone method, such as LinkedHashMap.
+    * Fixed MTJ sparse matrix equals with a tolerance missing the last different element.
   * Learning:
     * Fixed Chebyshev and cosine distances ignoring some NaN elements.
     * Fixed normalized centroid creation modifying a zero first member.
@@ -202,6 +203,11 @@ Changes since last release:
     * Fixed root finders sharing one bracketer and clones of minimizers sharing their line search.
     * Fixed clones of kernel functions, basis sets, clusters and BinaryCategorizerSelector sharing their contents with the original.
     * Fixed clones of parallel hidden Markov models, Dirichlet process mixture models and log likelihoods using the original's parameters or data.
+    * Fixed the iterative matrix solvers changing their initial guess and giving NaN when learning again or starting at the solution.
+    * Fixed DBSCANClusterer losing noise, repeated and some border points, and failing when learning again.
+    * Fixed the MiniBatchKMeansClusterer builder not giving its Random and cluster creator to the default initializer.
+    * Fixed clones of, and distributions created from, multivariate Gaussian and Bayesian regression sufficient statistics changing with later updates.
+    * Fixed MultipartiteValenceMatrix not being readable after it was serialized.
   * Text:
     * Preserved small counts in logarithmic term weights.
     * Fixed ParallelLatentDirichletAllocationVectorGibbsSampler failing on counts that are not integers.
@@ -211,12 +217,15 @@ Changes since last release:
     * Fixed ValenceSpreader failing on scores for documents that were never added.
     * Fixed clones of DefaultTermCounts sharing their counts with the original.
     * Fixed clones of documents, term filters, DocumentFieldConcatenator and the spelling corrector sharing their contents with the original.
+    * Fixed ValenceSpreader.centerWeightsRange for scores that are all negative or all the same.
   * Graph:
     * Louvain, Permanence and PersonalizedPageRank now implement Randomized. Deprecated setRandomSet in favor of setRandom.
     * DenseMemoryGraph and WeightedDenseMemoryGraph now sort edges in a repeatable order.
     * Argument checks in Louvain and CommunityComparisons now name the argument.
     * Fixed Louvain exceptions for levels past the end and for nodes that are not in the graph.
     * GraphWalker.probablisticSelect no longer selects weights of zero and refuses weights without a positive sum.
+    * Fixed GraphMetrics eccentricity of some leaf nodes, metrics of very small graphs, and clear keeping the betweenness.
+    * Fixed GraphMetrics betweenness centrality being twice what it should be.
   * Framework:
     * Fixed ModelFileHandler throwing ClassCastException for files without a model factory.
     * Fixed files being left open after reading CSV models.

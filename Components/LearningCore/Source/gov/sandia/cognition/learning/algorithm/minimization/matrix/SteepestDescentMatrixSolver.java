@@ -142,7 +142,8 @@ final public class SteepestDescentMatrixSolver
     final protected void initializeSolver(MatrixVectorMultiplier function)
     {
         this.A = function;
-        x = super.x0;
+        // The solver updates this in place, so leave the initial guess alone.
+        x = super.x0.clone();
         residual = rhs.minus(function.evaluate(x));
         delta = residual.dotProduct(residual);
     }
@@ -150,6 +151,12 @@ final public class SteepestDescentMatrixSolver
     @Override
     final protected double iterate()
     {
+        if (delta == 0.0)
+        {
+            // This is the solution, and a step from it would divide by zero.
+            return delta;
+        }
+
         Vector q = A.evaluate(residual);
         double alpha = delta / (residual.dotProduct(q));
         x.scaledPlusEquals(alpha, residual);

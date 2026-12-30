@@ -397,9 +397,7 @@ public class MiniBatchKMeansClusterer<DataType extends Vector>
             this.random = new Random();
             this.creator = VectorMeanMiniBatchCentroidClusterCreator.INSTANCE;
             this.metric = metric;
-            this.initializer = new GreedyClusterInitializer<>(this.metric,
-                creator,
-                random);
+            this.initializer = null;
         }
 
         /**
@@ -410,9 +408,13 @@ public class MiniBatchKMeansClusterer<DataType extends Vector>
          */
         public MiniBatchKMeansClusterer<DataType> build()
         {
+            // Create the default here so that it uses the final settings.
+            final FixedClusterInitializer<MiniBatchCentroidCluster, Vector>
+                clusterInitializer = initializer != null ? initializer
+                    : new GreedyClusterInitializer<>(metric, creator, random);
             MiniBatchKMeansClusterer<DataType> clusterer
                 = new MiniBatchKMeansClusterer<>(numClusters, maxIterations,
-                    initializer, metric, creator, random);
+                    clusterInitializer, metric, creator, random);
             clusterer.setMinibatchSize(minibatchSize);
             return clusterer;
         }

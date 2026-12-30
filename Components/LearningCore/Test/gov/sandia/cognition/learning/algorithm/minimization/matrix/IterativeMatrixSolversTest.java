@@ -1,6 +1,7 @@
 
 package gov.sandia.cognition.learning.algorithm.minimization.matrix;
 
+import gov.sandia.cognition.algorithm.event.AbstractIterativeAlgorithmListener;
 import gov.sandia.cognition.algorithm.IterativeAlgorithm;
 import gov.sandia.cognition.algorithm.IterativeAlgorithmListener;
 import gov.sandia.cognition.learning.data.InputOutputPair;
@@ -11,6 +12,8 @@ import gov.sandia.cognition.math.matrix.custom.DenseVector;
 import gov.sandia.cognition.math.matrix.custom.DiagonalMatrix;
 import gov.sandia.cognition.math.matrix.custom.SparseMatrix;
 import gov.sandia.cognition.math.matrix.custom.SparseVector;
+import java.util.Arrays;
+import java.util.List;
 import org.junit.Test;
 
 import static gov.sandia.cognition.testutil.AssertUtil.*;
@@ -306,6 +309,143 @@ public class IterativeMatrixSolversTest
                 new DenseVector(3), b);
         overconstrained.learn(new OverconstrainedMatrixVectorMultiplier(mat));
         assertTrue(overconstrained.equals(overconstrained.clone()));
+    }
+
+    /**
+     * Tests that learning again gives the same answer, that it leaves the
+     * initial guess alone, and that a clone is separate from its original.
+     */
+    @Test
+    public void testLearnAgain()
+    {
+        final Vector guess = new DenseVector(new double[] { 2, 1 });
+        final Vector rhs = new DenseVector(new double[] { 1, 2 });
+        final Vector expected =
+            new DenseVector(new double[] { 1.0 / 11.0, 7.0 / 11.0 });
+        for (final IterativeMatrixSolver<?> solver : createSolvers(guess, rhs))
+        {
+            final IterativeMatrixSolver<?> clone =
+                (IterativeMatrixSolver<?>) solver.clone();
+            assertEquals(solver, clone);
+            assertEquals(expected, learn(clone).getOutput(), 1e-6);
+            assertEquals(guess, solver.getInitialGuess());
+            assertEquals(guess, clone.getInitialGuess());
+
+            final Vector first = learn(solver).getOutput();
+            assertEquals(expected, first, 1e-6);
+            assertTrue(solver.isResultValid());
+            assertEquals(guess, solver.getInitialGuess());
+            assertEquals(first, learn(solver).getOutput());
+            assertTrue(solver.isResultValid());
+        }
+    }
+
+    /**
+     * Tests starting from the exact answer, where there is no direction left
+     * to move in, and a right-hand side of zero, where that is the default.
+     */
+    @Test
+    public void testExactInitialGuess()
+    {
+        final Vector exact = new DenseVector(new double[] { 1, 2 });
+        final Vector rhs = new DenseVector(new double[] { 6, 7 });
+        final Vector zero = new DenseVector(2);
+        for (final double tolerance : new double[] { 1e-10, 0.0 })
+        {
+            for (final IterativeMatrixSolver<?> solver
+                : createSolvers(exact, rhs))
+            {
+                solver.setTolerance(tolerance);
+                assertEquals(exact, learn(solver).getOutput());
+                assertTrue(solver.isResultValid());
+            }
+            for (final IterativeMatrixSolver<?> solver
+                : createSolvers(zero, zero))
+            {
+                solver.setTolerance(tolerance);
+                assertEquals(zero, learn(solver).getOutput());
+                assertTrue(solver.isResultValid());
+            }
+        }
+    }
+
+    /**
+     * Tests that a clone has its own listeners.
+     */
+    @Test
+    public void testCloneListeners()
+    {
+        final Vector zero = new DenseVector(2);
+        for (final IterativeMatrixSolver<?> solver : createSolvers(zero, zero))
+        {
+            final IterativeMatrixSolver<?> clone =
+                (IterativeMatrixSolver<?>) solver.clone();
+            clone.addIterativeAlgorithmListener(
+                new AbstractIterativeAlgorithmListener()
+                {
+                });
+            assertNotEquals(solver, clone);
+            assertEquals(0, solver.listeners.size());
+            assertEquals(1, clone.listeners.size());
+        }
+    }
+
+    /**
+     * Creates one of each kind of solver.
+     *
+     * @param guess The initial guess.
+     * @param rhs The right-hand side.
+     * @return The solvers.
+     */
+    private static List<IterativeMatrixSolver<?>> createSolvers(
+        final Vector guess,
+        final Vector rhs)
+    {
+        return Arrays.asList(
+            new SteepestDescentMatrixSolver(guess, rhs, 1e-14, 100),
+            new ConjugateGradientMatrixSolver(guess, rhs, 1e-14, 100),
+            new ConjugateGradientWithPreconditionerMatrixSolver(
+                guess, rhs, 1e-14, 100),
+            new OverconstrainedConjugateGradientMatrixMinimizer(
+                guess, rhs, 1e-14, 100));
+    }
+
+    /**
+     * Learns on the matrix with rows (4, 1) and (1, 3).
+     *
+     * @param solver The solver to use.
+     * @return What it learned.
+     */
+    private static InputOutputPair<Vector, Vector> learn(
+        final IterativeMatrixSolver<?> solver)
+    {
+        final SparseMatrix matrix = new SparseMatrix(2, 2);
+        matrix.setElement(0, 0, 4.0);
+        matrix.setElement(0, 1, 1.0);
+        matrix.setElement(1, 0, 1.0);
+        matrix.setElement(1, 1, 3.0);
+        if (solver instanceof ConjugateGradientWithPreconditionerMatrixSolver)
+        {
+            return ((ConjugateGradientWithPreconditionerMatrixSolver) solver)
+                .learn(new MatrixVectorMultiplierDiagonalPreconditioner(
+                    matrix));
+        }
+        else if (solver
+            instanceof OverconstrainedConjugateGradientMatrixMinimizer)
+        {
+            return ((OverconstrainedConjugateGradientMatrixMinimizer) solver)
+                .learn(new OverconstrainedMatrixVectorMultiplier(matrix));
+        }
+        else if (solver instanceof ConjugateGradientMatrixSolver)
+        {
+            return ((ConjugateGradientMatrixSolver) solver)
+                .learn(new MatrixVectorMultiplier(matrix));
+        }
+        else
+        {
+            return ((SteepestDescentMatrixSolver) solver)
+                .learn(new MatrixVectorMultiplier(matrix));
+        }
     }
 
     @Test

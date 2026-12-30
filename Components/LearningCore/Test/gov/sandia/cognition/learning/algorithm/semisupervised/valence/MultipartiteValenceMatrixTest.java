@@ -1,6 +1,7 @@
 
 package gov.sandia.cognition.learning.algorithm.semisupervised.valence;
 
+import gov.sandia.cognition.io.ObjectSerializationHandler;
 import gov.sandia.cognition.learning.algorithm.minimization.matrix.ConjugateGradientMatrixSolver;
 import gov.sandia.cognition.math.matrix.Vector;
 import java.util.ArrayList;
@@ -170,4 +171,57 @@ public class MultipartiteValenceMatrixTest
         // The score for the bad index did not go to the next group.
         assertEquals(0.0, instance.init().get(2), 0.0);
     }
+
+    /**
+     * Tests that a matrix can be written and read back, both before and after
+     * it has been initialized.
+     *
+     * @throws Exception If it can't be written or read.
+     */
+    @Test
+    public void testSerialization()
+        throws Exception
+    {
+        final MultipartiteValenceMatrix instance =
+            new MultipartiteValenceMatrix(Arrays.asList(2, 3), 2);
+        instance.addRelationship(0, 0, 1, 0, 1.0);
+        instance.addRelationship(0, 0, 1, 1, 2.0);
+        instance.addRelationship(0, 1, 1, 2, 3.0);
+        instance.setElementsScore(0, 0, 0.5, 1.0);
+        instance.setElementsScore(0, 1, 0.5, -1.0);
+        final MultipartiteValenceMatrix before = copy(instance);
+        final Vector rhs = instance.init();
+        final MultipartiteValenceMatrix after = copy(instance);
+
+        final Vector expected = instance.evaluate(rhs);
+        assertEquals(rhs, before.init());
+        assertEquals(expected, before.evaluate(rhs));
+        // This one is ready to use without calling init.
+        assertEquals(expected, after.evaluate(rhs));
+        assertEquals(rhs, after.init());
+
+        // It can still be changed.
+        instance.addRelationship(0, 1, 1, 0, 4.0);
+        after.addRelationship(0, 1, 1, 0, 4.0);
+        instance.init();
+        after.init();
+        assertEquals(instance.evaluate(rhs), after.evaluate(rhs));
+    }
+
+    /**
+     * Writes a matrix and reads it back.
+     *
+     * @param matrix The matrix to copy.
+     * @return The copy.
+     * @throws Exception If it can't be written or read.
+     */
+    private static MultipartiteValenceMatrix copy(
+        final MultipartiteValenceMatrix matrix)
+        throws Exception
+    {
+        return (MultipartiteValenceMatrix)
+            ObjectSerializationHandler.convertFromBytes(
+                ObjectSerializationHandler.convertToBytes(matrix));
+    }
+
 }

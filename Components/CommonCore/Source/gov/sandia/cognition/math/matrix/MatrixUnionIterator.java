@@ -324,7 +324,13 @@ public class MatrixUnionIterator
     public boolean hasNext()
     {
         return (this.getFirstIterator().hasNext() == true) ||
-            (this.getSecondIterator().hasNext() == true);
+            (this.getSecondIterator().hasNext() == true) ||
+            // Only the lower of two different entries has been returned.
+            (this.firstInternalEntry != null &&
+                this.secondInternalEntry != null &&
+                this.indexComparator.lowestIndex(this.firstInternalEntry,
+                    this.secondInternalEntry)
+                    != EntryIndexComparator.Compare.ENTRIES_EQUAL);
     }
 
     /**

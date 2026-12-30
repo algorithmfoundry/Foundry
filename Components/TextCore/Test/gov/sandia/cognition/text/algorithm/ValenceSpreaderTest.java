@@ -215,4 +215,82 @@ public class ValenceSpreaderTest
         assertEquals(expectedResult.termWeights, result.termWeights);
         assertEquals(expectedResult.documentWeights, result.documentWeights);
     }
+
+    /**
+     * Tests that centering gives the same answer as scores that already go
+     * from -1 to 1, for scores with any signs.
+     */
+    @Test
+    public void testCenterWeightsRangeSigns()
+    {
+        final ValenceSpreader.Result<String, String> expected =
+            spreadScores(-1.0, 0.0, 1.0, false);
+        assertSameResult(expected, spreadScores(-3.0, -2.0, -1.0, true));
+        assertSameResult(expected, spreadScores(-2.0, 0.0, 2.0, true));
+        assertSameResult(expected, spreadScores(1.0, 5.0, 9.0, true));
+    }
+
+    /**
+     * Tests that scores that are all the same are centered to zero, since
+     * there is no range to spread them over.
+     */
+    @Test
+    public void testCenterWeightsRangeSameScores()
+    {
+        final ValenceSpreader.Result<String, String> expected =
+            spreadScores(0.0, 0.0, 0.0, false);
+        assertSameResult(expected, spreadScores(4.0, 4.0, 4.0, true));
+        assertSameResult(expected, spreadScores(-4.0, -4.0, -4.0, true));
+    }
+
+    /**
+     * Spreads the scores of three terms, along with two documents whose
+     * scores are already centered.
+     *
+     * @param low The score for "jerk".
+     * @param middle The score for "cool".
+     * @param high The score for "awesome".
+     * @param center True to center the scores first.
+     * @return The result.
+     */
+    private static ValenceSpreader.Result<String, String> spreadScores(
+        final double low,
+        final double middle,
+        final double high,
+        final boolean center)
+    {
+        final ValenceSpreader<String, String> instance =
+            new ValenceSpreader<String, String>();
+        fillData(instance);
+        instance.setNumThreads(1);
+        instance.addWeightedTerm("jerk", low);
+        instance.addWeightedTerm("cool", middle);
+        instance.addWeightedTerm("awesome", high);
+        instance.addWeightedDocument("mean1", -1.0);
+        instance.addWeightedDocument("nice1", 1.0);
+        if (center)
+        {
+            instance.centerWeightsRange();
+        }
+        return instance.spreadValence();
+    }
+
+    /**
+     * Checks that two results have the same weights, and that they are finite.
+     *
+     * @param expected The expected result.
+     * @param actual The actual result.
+     */
+    private static void assertSameResult(
+        final ValenceSpreader.Result<String, String> expected,
+        final ValenceSpreader.Result<String, String> actual)
+    {
+        assertEquals(expected.termWeights, actual.termWeights);
+        assertEquals(expected.documentWeights, actual.documentWeights);
+        for (final double weight : actual.termWeights.values())
+        {
+            assertTrue(Double.isFinite(weight));
+        }
+    }
+
 }

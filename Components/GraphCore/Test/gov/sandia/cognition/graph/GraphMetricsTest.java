@@ -16,6 +16,7 @@ package gov.sandia.cognition.graph;
 
 import gov.sandia.cognition.util.DefaultKeyValuePair;
 import gov.sandia.cognition.util.Pair;
+import java.util.Random;
 import java.util.Set;
 import org.junit.Test;
 
@@ -428,6 +429,143 @@ public class GraphMetricsTest
         assertEquals(1, m.numEdgeTriangles(5));
     }
 
+    /**
+     * Tests eccentricity against the distances from each node, on random
+     * graphs that include self loops, repeated edges and unconnected nodes.
+     */
+    @Test
+    public void testEccentricityRandom()
+    {
+        final Random random = new Random(1);
+        for (int trial = 0; trial < 2000; trial++)
+        {
+            final int n = 1 + random.nextInt(8);
+            final DirectedNodeEdgeGraph<Integer> graph =
+                new DenseMemoryGraph<>();
+            for (int i = 0; i < n; i++)
+            {
+                graph.addNode(i);
+            }
+            for (int k = random.nextInt(2 * n); k > 0; k--)
+            {
+                graph.addEdge(random.nextInt(n), random.nextInt(n));
+            }
+
+            final GraphMetrics<Integer> metrics = new GraphMetrics<>(graph);
+            boolean connected = true;
+            int radius = Integer.MAX_VALUE;
+            int diameter = 0;
+            for (int i = 0; i < n; i++)
+            {
+                int eccentricity = 0;
+                for (final int distance : metrics.computeAllDistancesForNode(i))
+                {
+                    if (distance == Integer.MAX_VALUE)
+                    {
+                        connected = false;
+                    }
+                    else
+                    {
+                        eccentricity = Math.max(eccentricity, distance);
+                    }
+                }
+                assertEquals(eccentricity,
+                    metrics.getPerNodeEccentricityById(i));
+                radius = Math.min(radius, eccentricity);
+                diameter = Math.max(diameter, eccentricity);
+            }
+            assertEquals(connected, metrics.isWcc());
+            assertEquals(connected ? radius : Integer.MAX_VALUE,
+                metrics.getRadius());
+            assertEquals(connected ? diameter : Integer.MAX_VALUE,
+                metrics.getDiameter());
+        }
+    }
+
+    /**
+     * Tests the eccentricity of a leaf whose neighbor doesn't need its own
+     * search, since the searches from other nodes settle it.
+     */
+    @Test
+    public void testEccentricityLeaf()
+    {
+        final DirectedNodeEdgeGraph<Integer> graph = new DenseMemoryGraph<>();
+        for (int i = 0; i < 6; i++)
+        {
+            graph.addNode(i);
+        }
+        graph.addEdge(0, 2);
+        graph.addEdge(0, 4);
+        graph.addEdge(0, 5);
+        graph.addEdge(1, 4);
+        graph.addEdge(1, 5);
+        graph.addEdge(2, 3);
+        final GraphMetrics<Integer> metrics = new GraphMetrics<>(graph);
+        assertEquals(4, metrics.getPerNodeEccentricityById(3));
+        assertEquals(4, metrics.getDiameter());
+        assertEquals(2, metrics.getRadius());
+    }
+
+    /**
+     * Tests graphs that are too small to have a node with two neighbors.
+     */
+    @Test
+    public void testSmallGraphs()
+    {
+        final DirectedNodeEdgeGraph<String> graph = new DenseMemoryGraph<>();
+        final GraphMetrics<String> metrics = new GraphMetrics<>(graph);
+        // An empty graph has no component, so it is not a single one.
+        assertFalse(metrics.isWcc());
+        assertEquals(Integer.MAX_VALUE, metrics.getRadius());
+        assertEquals(Integer.MAX_VALUE, metrics.getDiameter());
+
+        graph.addNode("a");
+        metrics.clear();
+        assertTrue(metrics.isWcc());
+        assertEquals(0, metrics.getRadius());
+        assertEquals(0, metrics.getDiameter());
+        assertEquals(0.0, metrics.getPerNodeBetweennessCentrality("a"), 0.0);
+
+        graph.addNode("b");
+        metrics.clear();
+        assertFalse(metrics.isWcc());
+        assertEquals(Integer.MAX_VALUE, metrics.getRadius());
+        assertEquals(Integer.MAX_VALUE, metrics.getDiameter());
+
+        graph.addEdge("a", "b");
+        metrics.clear();
+        assertTrue(metrics.isWcc());
+        assertEquals(1, metrics.getRadius());
+        assertEquals(1, metrics.getDiameter());
+        assertEquals(0.0, metrics.getPerNodeBetweennessCentrality("a"), 0.0);
+        assertEquals(0.0, metrics.getPerEdgeTriangleDensity(0), 0.0);
+
+        graph.addEdge("c", "d");
+        metrics.clear();
+        assertFalse(metrics.isWcc());
+        assertEquals(1, metrics.getPerNodeEccentricity("c"));
+        assertEquals(Integer.MAX_VALUE, metrics.getDiameter());
+    }
+
+    /**
+     * Tests that clear forgets the betweenness.
+     */
+    @Test
+    public void testClearBetweenness()
+    {
+        final DirectedNodeEdgeGraph<String> graph = new DenseMemoryGraph<>();
+        graph.addEdge("a", "b");
+        graph.addEdge("b", "c");
+        final GraphMetrics<String> metrics = new GraphMetrics<>(graph);
+        // The only path between two other nodes goes through b.
+        assertEquals(1.0, metrics.getPerNodeBetweennessCentrality("b"), 0.0);
+
+        // Now nothing has to go through b.
+        graph.addEdge("a", "c");
+        metrics.clear();
+        assertEquals(0.0, metrics.getPerNodeBetweennessCentrality("b"), 0.0);
+    }
+
     @Test
     public void testEccentricityFurther()
     {
@@ -494,18 +632,16 @@ public class GraphMetricsTest
         graph.addEdge("I", "J");
 
         GraphMetrics<String> m = new GraphMetrics<>(graph);
-        // NOTE: I normalize by an undirected graph's values, while SAS seems to
-        // normalize as if it were a directed graph (so I multiply their answer by 2)
-        assertEquals(0.23148 * 2, m.getPerNodeBetweennessCentrality("C"), 1e-5);
-        assertEquals(0.23148 * 2, m.getPerNodeBetweennessCentrality("F"), 1e-5);
-        assertEquals(0.10185 * 2, m.getPerNodeBetweennessCentrality("D"), 1e-5);
-        assertEquals(0.38889 * 2, m.getPerNodeBetweennessCentrality("H"), 1e-5);
-        assertEquals(0.02315 * 2, m.getPerNodeBetweennessCentrality("B"), 1e-5);
-        assertEquals(0.02315 * 2, m.getPerNodeBetweennessCentrality("E"), 1e-5);
-        assertEquals(0.00000 * 2, m.getPerNodeBetweennessCentrality("A"), 1e-5);
-        assertEquals(0.00000 * 2, m.getPerNodeBetweennessCentrality("G"), 1e-5);
-        assertEquals(0.22222 * 2, m.getPerNodeBetweennessCentrality("I"), 1e-5);
-        assertEquals(0.00000 * 2, m.getPerNodeBetweennessCentrality("J"), 1e-5);
+        assertEquals(0.23148, m.getPerNodeBetweennessCentrality("C"), 1e-5);
+        assertEquals(0.23148, m.getPerNodeBetweennessCentrality("F"), 1e-5);
+        assertEquals(0.10185, m.getPerNodeBetweennessCentrality("D"), 1e-5);
+        assertEquals(0.38889, m.getPerNodeBetweennessCentrality("H"), 1e-5);
+        assertEquals(0.02315, m.getPerNodeBetweennessCentrality("B"), 1e-5);
+        assertEquals(0.02315, m.getPerNodeBetweennessCentrality("E"), 1e-5);
+        assertEquals(0.00000, m.getPerNodeBetweennessCentrality("A"), 1e-5);
+        assertEquals(0.00000, m.getPerNodeBetweennessCentrality("G"), 1e-5);
+        assertEquals(0.22222, m.getPerNodeBetweennessCentrality("I"), 1e-5);
+        assertEquals(0.00000, m.getPerNodeBetweennessCentrality("J"), 1e-5);
     }
 
 }
