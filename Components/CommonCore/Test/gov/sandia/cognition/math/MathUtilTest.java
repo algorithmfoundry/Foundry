@@ -617,6 +617,22 @@ public class MathUtilTest
     }
 
     /**
+     * Test of isAllFinite method, of class MathUtil.
+     */
+    public void testIsAllFinite()
+    {
+        assertTrue(MathUtil.isAllFinite(new double[0]));
+        assertTrue(MathUtil.isAllFinite(
+            new double[] {0.0, -Double.MAX_VALUE, Double.MAX_VALUE}));
+        for (final double value : new double[]
+            {Double.NaN, Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY})
+        {
+            assertFalse(MathUtil.isAllFinite(new double[] {value, 1.0}));
+            assertFalse(MathUtil.isAllFinite(new double[] {1.0, value}));
+        }
+    }
+
+    /**
      * Test of divideOrZero method, of class MathUtil.
      */
     public void testDivideOrZero()

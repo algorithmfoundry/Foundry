@@ -147,6 +147,7 @@ public class DenseMatrix
     public DenseMatrix times(
         final AbstractMTJMatrix matrix )
     {
+        this.assertMultiplicationDimensions( matrix );
 
         int returnRows = this.getNumRows();
         int returnColumns = matrix.getNumColumns();
@@ -159,7 +160,6 @@ public class DenseMatrix
             // matrix, add value times column k of this matrix to column j of
             // the result. Dense matrices store their columns one after
             // another.
-            this.assertMultiplicationDimensions( matrix );
             final double[] data = this.getInternalMatrix().getData();
             final double[] resultData = result.getInternalMatrix().getData();
             for (final no.uib.cipr.matrix.MatrixEntry entry
@@ -179,7 +179,6 @@ public class DenseMatrix
             // MTJ's general multiply also uses the zeros off the diagonal.
             // Instead, scale each column. Dense matrices store their columns
             // one after another.
-            this.assertMultiplicationDimensions( matrix );
             final double[] diagonal =
                 ((DiagonalMatrixMTJ) matrix).getDiagonal();
             final double[] data = this.getInternalMatrix().getData();
@@ -206,12 +205,12 @@ public class DenseMatrix
     public DenseVector times(
         final AbstractMTJVector vector )
     {
+        vector.assertDimensionalityEquals( this.getNumColumns() );
         DenseVector result = new DenseVector( this.getNumRows() );
         if (vector instanceof SparseVector)
         {
             // MTJ's general multiply looks up every element of a sparse
             // vector. Instead, add each stored element times its column.
-            vector.assertDimensionalityEquals( this.getNumColumns() );
             final no.uib.cipr.matrix.sparse.SparseVector sparse =
                 ((SparseVector) vector).getInternalVector();
             final int[] indices = sparse.getRawIndex();

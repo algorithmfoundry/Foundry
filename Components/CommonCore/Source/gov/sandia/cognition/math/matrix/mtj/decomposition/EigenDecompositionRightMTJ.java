@@ -15,6 +15,7 @@
 package gov.sandia.cognition.math.matrix.mtj.decomposition;
 
 import gov.sandia.cognition.math.ComplexNumber;
+import gov.sandia.cognition.math.MathUtil;
 import gov.sandia.cognition.math.matrix.decomposition.AbstractEigenDecomposition;
 import gov.sandia.cognition.math.OperationNotConvergedException;
 import gov.sandia.cognition.math.matrix.mtj.DenseMatrix;
@@ -37,14 +38,21 @@ public class EigenDecompositionRightMTJ
      * Creates a new instance of EigenDecompositionRightMTJ.
      *
      * @param matrix DenseMatrix to compute the right EVD of
-     * @throws OperationNotConvergedException If the operation does not 
-     *         converge.
+     * @throws OperationNotConvergedException If the operation does not
+     *         converge, or the matrix has NaN or infinite elements.
      */
     private EigenDecompositionRightMTJ(
         final DenseMatrix matrix )
         throws OperationNotConvergedException
     {
         super( null, null, null );
+
+        // LAPACK may never return, or may end the program, for these.
+        if (!MathUtil.isAllFinite( matrix.getInternalMatrix().getData() ))
+        {
+            throw new OperationNotConvergedException(
+                "The matrix has NaN or infinite elements." );
+        }
 
         boolean leftEVD = false;
         boolean rightEVD = true;
@@ -154,7 +162,7 @@ public class EigenDecompositionRightMTJ
      * @param matrix DenseMatrix to compute the right EVD of
      * @return new eigendecomposition that describes the given matrix
      * @throws OperationNotConvergedException If the operation does not
-     *         converge.
+     *         converge, or the matrix has NaN or infinite elements.
      */
     public static EigenDecompositionRightMTJ create(
         final DenseMatrix matrix )

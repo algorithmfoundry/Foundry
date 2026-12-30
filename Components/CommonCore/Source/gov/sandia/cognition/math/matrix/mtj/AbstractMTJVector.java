@@ -159,6 +159,7 @@ public abstract class AbstractMTJVector
     public Vector times(
         AbstractMTJMatrix matrix )
     {
+        this.assertDimensionalityEquals( matrix.getNumRows() );
         int N = matrix.getNumColumns();
         DenseVector retval = new DenseVector( N );
         

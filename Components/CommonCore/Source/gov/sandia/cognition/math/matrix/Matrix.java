@@ -408,7 +408,7 @@ public interface Matrix
     /**
      * Solves for "X" in the equation: this*X = B
      *
-     * @param B Must satisfy this.getNumColumns() == B.getNumRows();
+     * @param B Must satisfy this.getNumRows() == B.getNumRows();
      * @return X Matrix with dimensions (this.getNumColumns() x B.getNumColumns())
      */
     public Matrix solve(
@@ -417,7 +417,7 @@ public interface Matrix
     /**
      * Solves for "x" in the equation: this*x = b
      *
-     * @param b must satisfy this.getNumColumns() == b.getDimensionality()
+     * @param b must satisfy this.getNumRows() == b.getDimensionality()
      * @return x Vector with dimensions (this.getNumColumns())
      */
     public Vector solve(

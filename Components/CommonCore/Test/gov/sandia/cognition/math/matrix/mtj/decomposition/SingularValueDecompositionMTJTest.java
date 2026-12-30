@@ -15,6 +15,7 @@
 
 package gov.sandia.cognition.math.matrix.mtj.decomposition;
 
+import gov.sandia.cognition.math.OperationNotConvergedException;
 import gov.sandia.cognition.math.matrix.MatrixUnionIterator;
 import gov.sandia.cognition.math.matrix.TwoMatrixEntry;
 import gov.sandia.cognition.math.matrix.decomposition.AbstractSingularValueDecomposition;
@@ -25,6 +26,7 @@ import gov.sandia.cognition.math.matrix.mtj.MatrixUnionIteratorMTJ;
 import junit.framework.Test;
 import junit.framework.TestCase;
 import junit.framework.TestSuite;
+import static org.junit.Assert.assertThrows;
 
 /**
  *
@@ -147,6 +149,26 @@ public class SingularValueDecompositionMTJTest extends TestCase
 
             assertEquals( Math.abs( e.getFirstValue() ),
                 Math.abs( e.getSecondValue() ), 0.0001 );
+        }
+    }
+
+    /**
+     * Tests that a matrix with NaN or infinite elements is refused. LAPACK
+     * may never return for one.
+     */
+    public void testNotFinite()
+    {
+        for (final double value : new double[]
+            {Double.NaN, Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY})
+        {
+            for (int i = 0; i < 4; i++)
+            {
+                final DenseMatrix matrix =
+                    DenseMatrixFactoryMTJ.INSTANCE.createIdentity( 2, 2 );
+                matrix.setElement( i / 2, i % 2, value );
+                assertThrows( OperationNotConvergedException.class,
+                    () -> SingularValueDecompositionMTJ.create( matrix ) );
+            }
         }
     }
 
