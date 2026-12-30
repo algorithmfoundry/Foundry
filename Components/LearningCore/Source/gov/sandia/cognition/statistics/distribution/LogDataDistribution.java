@@ -617,8 +617,7 @@ public class LogDataDistribution<KeyType>
     @Override
     public double getMaxValue()
     {
-        final KeyType key = this.getMaxValueKey();
-        return (key == null) ? 0.0 : this.get(key);
+        return this.isEmpty() ? 0.0 : this.get(this.getMaxValueKey());
     }
 
     /**
@@ -633,8 +632,7 @@ public class LogDataDistribution<KeyType>
     @Override
     public double getMinValue()
     {
-        final KeyType key = this.getMinValueKey();
-        return (key == null) ? 0.0 : this.get(key);
+        return this.isEmpty() ? 0.0 : this.get(this.getMinValueKey());
     }
 
     @Override
@@ -642,14 +640,17 @@ public class LogDataDistribution<KeyType>
     {
         double maxLogValue = LogMath.LOG_0;
         KeyType result = null;
+        // The key can be null, so it doesn't show if there is one yet.
+        boolean found = false;
         for (Map.Entry<KeyType, UnsignedLogNumber> entry
             : this.map.entrySet())
         {
             final double logValue = entry.getValue().getLogValue();
-            if (result == null || logValue > maxLogValue)
+            if (!found || logValue > maxLogValue)
             {
                 result = entry.getKey();
                 maxLogValue = logValue;
+                found = true;
             }
         }
         return result;
@@ -685,14 +686,17 @@ public class LogDataDistribution<KeyType>
     {
         double minLogValue = Double.POSITIVE_INFINITY;
         KeyType result = null;
+        // The key can be null, so it doesn't show if there is one yet.
+        boolean found = false;
         for (Map.Entry<KeyType, UnsignedLogNumber> entry
             : this.map.entrySet())
         {
             final double logValue = entry.getValue().getLogValue();
-            if (result == null || logValue < minLogValue)
+            if (!found || logValue < minLogValue)
             {
                 result = entry.getKey();
                 minLogValue = logValue;
+                found = true;
             }
         }
         return result;

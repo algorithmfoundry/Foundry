@@ -723,4 +723,20 @@ public class MapBasedDataHistogramTest
         assertTrue(instance.getDomain().contains("b"));
     }
 
+    /**
+     * Tests getMaxValueKey and getMinValueKey with a null key.
+     */
+    public void testGetMaxAndMinValueKeyNull()
+    {
+        final DefaultDataDistribution<String> instance =
+            new DefaultDataDistribution<>();
+        instance.set(null, 7.0);
+        instance.set("a", 3.0);
+        assertNull(instance.getMaxValueKey());
+        assertEquals("a", instance.getMinValueKey());
+
+        instance.set(null, 2.0);
+        assertEquals("a", instance.getMaxValueKey());
+        assertNull(instance.getMinValueKey());
+    }
 }

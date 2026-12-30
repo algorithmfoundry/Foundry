@@ -237,4 +237,22 @@ public class CategoricalDistributionTest
         TOLERANCE = temp;
     }
 
+    /**
+     * Tests getMean with parameters that do not sum to one.
+     */
+    @Test
+    public void testGetMeanUnnormalized()
+    {
+        final Vector parameters =
+            VectorFactory.getDefault().copyValues(1.0, 3.0);
+        final CategoricalDistribution instance =
+            new CategoricalDistribution(parameters);
+        assertEquals(VectorFactory.getDefault().copyValues(0.25, 0.75),
+            instance.getMean());
+
+        // The parameters don't change.
+        assertEquals(VectorFactory.getDefault().copyValues(1.0, 3.0),
+            parameters);
+    }
+
 }

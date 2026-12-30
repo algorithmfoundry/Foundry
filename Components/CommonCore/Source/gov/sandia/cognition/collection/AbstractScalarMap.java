@@ -209,6 +209,8 @@ public abstract class AbstractScalarMap<KeyType,NumberType extends Number>
     {
         double maxValue = Double.NEGATIVE_INFINITY;
         KeyType maxKey = null;
+        // The key can be null, so it doesn't show if there is one yet.
+        boolean found = false;
 
         for (Entry<KeyType> entry : this.entrySet())
         {
@@ -216,10 +218,11 @@ public abstract class AbstractScalarMap<KeyType,NumberType extends Number>
             final double value = entry.getValue();
             // A value of NaN is ignored.
             if (   !Double.isNaN(value)
-                && (maxKey == null || value > maxValue))
+                && (!found || value > maxValue))
             {
                 maxKey = key;
                 maxValue = value;
+                found = true;
             }
         }
 
@@ -256,6 +259,8 @@ public abstract class AbstractScalarMap<KeyType,NumberType extends Number>
     {
         double minValue = Double.POSITIVE_INFINITY;
         KeyType minKey = null;
+        // The key can be null, so it doesn't show if there is one yet.
+        boolean found = false;
 
         for (Entry<KeyType> entry : this.entrySet())
         {
@@ -263,10 +268,11 @@ public abstract class AbstractScalarMap<KeyType,NumberType extends Number>
             final double value = entry.getValue();
             // A value of NaN is ignored.
             if (   !Double.isNaN(value)
-                && (minKey == null || value < minValue))
+                && (!found || value < minValue))
             {
                 minKey = key;
                 minValue = value;
+                found = true;
             }
         }
 

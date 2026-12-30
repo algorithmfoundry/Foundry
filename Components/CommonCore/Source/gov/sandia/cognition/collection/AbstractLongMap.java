@@ -174,15 +174,18 @@ public abstract class AbstractLongMap<KeyType>
     {
         long maxValue = Long.MIN_VALUE;
         KeyType maxKey = null;
+        // The key can be null, so it doesn't show if there is one yet.
+        boolean found = false;
 
         for (Entry<KeyType> entry : this.entrySet())
         {
             final KeyType key = entry.getKey();
             final long value = entry.getValue();
-            if (maxKey == null || value > maxValue)
+            if (!found || value > maxValue)
             {
                 maxKey = key;
                 maxValue = value;
+                found = true;
             }
         }
 
@@ -219,15 +222,18 @@ public abstract class AbstractLongMap<KeyType>
     {
         long minValue = Long.MAX_VALUE;
         KeyType minKey = null;
+        // The key can be null, so it doesn't show if there is one yet.
+        boolean found = false;
 
         for (Entry<KeyType> entry : this.entrySet())
         {
             final KeyType key = entry.getKey();
             final long value = entry.getValue();
-            if (minKey == null || value < minValue)
+            if (!found || value < minValue)
             {
                 minKey = key;
                 minValue = value;
+                found = true;
             }
         }
 

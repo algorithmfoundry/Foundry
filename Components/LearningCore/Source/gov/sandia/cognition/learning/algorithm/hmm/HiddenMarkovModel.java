@@ -245,6 +245,12 @@ public class HiddenMarkovModel<ObservationType>
             this.computeObservationLikelihoods(observation, b);
             alpha.dotTimesEquals(b);
             final double weight = alpha.norm1();
+            if (weight == 0.0)
+            {
+                // No state could give this observation, so the whole sequence
+                // is impossible.
+                return Double.NEGATIVE_INFINITY;
+            }
             alpha.scaleEquals(1.0/weight);
             logLikelihood += Math.log(weight);
             index++;

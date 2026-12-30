@@ -20,6 +20,7 @@ import gov.sandia.cognition.collection.CollectionUtil;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.VectorInputEvaluator;
+import gov.sandia.cognition.math.matrix.VectorUtil;
 import gov.sandia.cognition.statistics.AbstractDistribution;
 import gov.sandia.cognition.statistics.ClosedFormComputableDiscreteDistribution;
 import gov.sandia.cognition.statistics.ProbabilityMassFunction;
@@ -165,7 +166,7 @@ public class CategoricalDistribution
     @Override
     public Vector getMean()
     {
-        return this.parameters.scale( this.parameters.norm1() );
+        return VectorUtil.divideByNorm1(this.parameters);
     }
 
     @Override

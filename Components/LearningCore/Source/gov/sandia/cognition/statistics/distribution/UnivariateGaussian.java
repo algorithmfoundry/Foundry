@@ -1268,7 +1268,8 @@ public class UnivariateGaussian
         }
 
         /**
-         * Gets the variance of the Gaussian.
+         * Gets the variance of the Gaussian. This is the sample variance,
+         * which divides by n - 1.
          *
          * @return
          *      The variance.
@@ -1287,15 +1288,17 @@ public class UnivariateGaussian
         }
 
         /**
-         * Gets the sample variance, which may be a biased estimate. This the 
-         * sum of squared deviations from the mean divided by the number of 
-         * points (n) where as getVariance is divided by n - 1. If the count
-         * is less than or equal to 1, then the initial variance is returned.
+         * Gets the population variance, which is the sum of squared
+         * differences from the mean divided by the number of values, n. This
+         * is the maximum likelihood estimate of the variance. If the count is
+         * less than or equal to 1, then the initial variance is returned.
          *
          * @return
-         *      The sample variance.
+         *      The population variance.
+         * @see     #getSampleVariance()
+         * @since   4.1.0
          */
-        public double getSampleVariance()
+        public double getPopulationVariance()
         {
             if (this.count <= 1)
             {
@@ -1306,6 +1309,22 @@ public class UnivariateGaussian
             {
                 return this.sumSquaredDifferences / this.count;
             }
+        }
+
+        /**
+         * Gets the sample variance, which is the sum of squared differences
+         * from the mean divided by n - 1, where n is the number of values.
+         * This makes it an unbiased estimate. It is the same as
+         * {@link #getVariance()}. If the count is less than or equal to 1,
+         * then the initial variance is returned.
+         *
+         * @return
+         *      The sample variance.
+         * @see     #getPopulationVariance()
+         */
+        public double getSampleVariance()
+        {
+            return this.getVariance();
         }
 
         /**
