@@ -37,6 +37,7 @@ Changes since last release:
     * Fixed isZero, isSymmetric and normInfinity ignoring NaN.
     * Fixed scaling an MTJ SparseVector by zero hiding NaN and infinities.
     * Fixed custom DiagonalMatrix pseudoInverse giving zero for NaN.
+    * MTJ matrix sums, products and solve now throw DimensionalityMismatchException for mismatched sizes.
     * Fixed MTJ SparseVector minimum and maximum being 0 for some full vectors.
     * Faster division of sparse vectors by dense vectors, where zeros now always stay zero.
     * Faster MTJ SparseVector hashCode.

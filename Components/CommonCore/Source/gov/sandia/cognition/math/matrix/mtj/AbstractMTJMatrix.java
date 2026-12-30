@@ -315,8 +315,7 @@ public abstract class AbstractMTJMatrix
     public void plusEquals(
         final AbstractMTJMatrix matrix)
     {
-        // MTJ does the dimension checking, so I'm not going to duplicate that
-        // with an additional check
+        this.assertSameDimensions(matrix);
         this.internalMatrix.add(matrix.internalMatrix);
     }
 
@@ -344,8 +343,7 @@ public abstract class AbstractMTJMatrix
     public void minusEquals(
         final AbstractMTJMatrix matrix)
     {
-        // MTJ does the dimension checking, so I'm not going to duplicate that
-        // with an additional check
+        this.assertSameDimensions(matrix);
         double additionScaleFactor = -1.0;
         this.internalMatrix.add(additionScaleFactor,
             matrix.internalMatrix);
@@ -455,6 +453,7 @@ public abstract class AbstractMTJMatrix
         final double scaleFactor,
         final AbstractMTJMatrix other)
     {
+        this.assertSameDimensions(other);
         this.internalMatrix.add(scaleFactor, other.internalMatrix);
     }
 
@@ -545,12 +544,19 @@ public abstract class AbstractMTJMatrix
     /**
      * Solves for "X" in the equation this * X = B, where X is a DenseMatrix,
      * "this" and "B" will be converted to a DenseMatrix (if not already)
-     * @param B AbstractMTJMatrix, will be converted to a DenseMatrix
+     * @param B AbstractMTJMatrix, will be converted to a DenseMatrix. Must
+     *          satisfy this.getNumRows() == B.getNumRows()
      * @return DenseMatrix of "X" in this * X = B
      */
     final public Matrix solve(
         AbstractMTJMatrix B)
     {
+        if (this.getNumRows() != B.getNumRows())
+        {
+            throw new DimensionalityMismatchException(
+                this.getNumRows(), B.getNumRows());
+        }
+
         DenseMatrix X =
             new DenseMatrix(this.getNumColumns(), B.getNumColumns());
 
@@ -625,12 +631,13 @@ public abstract class AbstractMTJMatrix
     /**
      * Solves for "x" in the equation: this*x = b
      *
-     * @param b must satisfy this.getNumColumns() == b.getDimensionality()
-     * @return x Vector with dimensions (this.getNumRows())
+     * @param b must satisfy this.getNumRows() == b.getDimensionality()
+     * @return x Vector with dimensions (this.getNumColumns())
      */
     public Vector solve(
         final AbstractMTJVector b)
     {
+        b.assertDimensionalityEquals(this.getNumRows());
         DenseVector x = new DenseVector(this.getNumColumns());
         DenseVector bdense;
         if (b instanceof DenseVector)
