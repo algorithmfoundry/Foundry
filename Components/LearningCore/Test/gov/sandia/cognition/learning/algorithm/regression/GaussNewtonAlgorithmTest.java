@@ -23,6 +23,7 @@ import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.statistics.Distribution;
 import gov.sandia.cognition.statistics.distribution.IndependentVectorDistribution;
 import gov.sandia.cognition.statistics.distribution.UniformDistribution;
+import gov.sandia.cognition.testutil.AssertUtil;
 import java.util.ArrayList;
 import java.util.Random;
 
@@ -72,7 +73,7 @@ public class GaussNewtonAlgorithmTest
         GaussNewtonAlgorithm instance =
             this.createInstance( new MultivariateDiscriminant( 3, 1 ) );
         Vector result = instance.learn( data ).convertToVector();
-        assertTrue( target.convertToVector().equals( result, 1e-5 ) );
+        AssertUtil.assertEquals( target.convertToVector(), result, 1e-5 );
     }
 
 }

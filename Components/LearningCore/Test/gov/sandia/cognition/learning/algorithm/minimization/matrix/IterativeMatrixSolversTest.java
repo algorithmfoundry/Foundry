@@ -13,6 +13,7 @@ import gov.sandia.cognition.math.matrix.custom.SparseMatrix;
 import gov.sandia.cognition.math.matrix.custom.SparseVector;
 import org.junit.Test;
 
+import static gov.sandia.cognition.testutil.AssertUtil.*;
 import static org.junit.Assert.*;
 
 /**
@@ -43,13 +44,13 @@ public class IterativeMatrixSolversTest
             new SteepestDescentMatrixSolver(
             new DenseVector(5), b);
         Vector x = steepestDescent.learn(scale).getOutput();
-        assertTrue(x.scale(2).equals(b, 1e-6));
+        assertEquals(b, x.scale(2), 1e-6);
         // NOTE: As all eigenvalues are equal, it only takes one step
         assertEquals(1, steepestDescent.getIteration());
         ConjugateGradientMatrixSolver conjugateGradient =
             new ConjugateGradientMatrixSolver(new DenseVector(5), b);
         x = conjugateGradient.learn(scale).getOutput();
-        assertTrue(x.scale(2).equals(b, 1e-6));
+        assertEquals(b, x.scale(2), 1e-6);
         // NOTE: As all eigenvalues are equal, it only takes one step
         assertEquals(1, conjugateGradient.getIteration());
         ConjugateGradientWithPreconditionerMatrixSolver precondCg =
@@ -58,7 +59,7 @@ public class IterativeMatrixSolversTest
         MatrixVectorMultiplierDiagonalPreconditioner precondMult =
             new MatrixVectorMultiplierDiagonalPreconditioner(mat);
         x = precondCg.learn(precondMult).getOutput();
-        assertTrue(x.scale(2).equals(b, 1e-6));
+        assertEquals(b, x.scale(2), 1e-6);
         assertEquals(1, precondCg.getIteration());
         OverconstrainedConjugateGradientMatrixMinimizer cgMin =
             new OverconstrainedConjugateGradientMatrixMinimizer(
@@ -66,7 +67,7 @@ public class IterativeMatrixSolversTest
         OverconstrainedMatrixVectorMultiplier overMult =
             new OverconstrainedMatrixVectorMultiplier(mat);
         x = cgMin.learn(overMult).getOutput();
-        assertTrue(x.scale(2).equals(b, 1e-6));
+        assertEquals(b, x.scale(2), 1e-6);
         assertEquals(1, cgMin.getIteration());
 
         // Now it's still diagonal, but with 3 distinct values (out of 5)
@@ -75,10 +76,10 @@ public class IterativeMatrixSolversTest
         MatrixVectorMultiplier diag = new MatrixVectorMultiplier(mat);
         steepestDescent.setInitialGuess(new DenseVector(5));
         x = steepestDescent.learn(diag).getOutput();
-        assertTrue(diag.evaluate(x).equals(b, 1e-4));
+        assertEquals(b, diag.evaluate(x), 1e-4);
         conjugateGradient.setInitialGuess(new DenseVector(5));
         x = conjugateGradient.learn(diag).getOutput();
-        assertTrue(diag.evaluate(x).equals(b, 1e-4));
+        assertEquals(b, diag.evaluate(x), 1e-4);
         // NOTE: CG should only take the same number of iterations as there are
         // unique eigenvalues (barring numerical errors, which in this case
         // shouldn't happen).
@@ -88,12 +89,12 @@ public class IterativeMatrixSolversTest
         precondMult = new MatrixVectorMultiplierDiagonalPreconditioner(mat);
         precondCg.setInitialGuess(new SparseVector(5));
         x = precondCg.learn(precondMult).getOutput();
-        assertTrue(diag.evaluate(x).equals(b, 1e-4));
+        assertEquals(b, diag.evaluate(x), 1e-4);
         assertEquals(1, precondCg.getIteration());
         assertTrue(precondCg.getIteration() <= conjugateGradient.getIteration());
         overMult = new OverconstrainedMatrixVectorMultiplier(mat);
         x = cgMin.learn(overMult).getOutput();
-        assertTrue(diag.evaluate(x).equals(b, 1e-4));
+        assertEquals(b, diag.evaluate(x), 1e-4);
         // I don't care about the number of iterations for this one as much
         // as it should be stiffer than regular CG for square matrices
 
@@ -117,13 +118,13 @@ public class IterativeMatrixSolversTest
         SteepestDescentMatrixSolver fdSdSolve = new SteepestDescentMatrixSolver(
             new DenseVector(finiteDiff.getNumRows()), b, 1e-16, (int) 1e6);
         x = fdSdSolve.learn(fd).getOutput();
-        assertTrue(finiteDiff.times(x).equals(b, 1e-6));
+        assertEquals(b, finiteDiff.times(x), 1e-6);
         System.err.println(fdSdSolve.getIteration());
         ConjugateGradientMatrixSolver fdCgSolve =
             new ConjugateGradientMatrixSolver(new DenseVector(
             finiteDiff.getNumRows()), b, 1e-16, (int) 1e6);
         x = fdCgSolve.learn(fd).getOutput();
-        assertTrue(finiteDiff.times(x).equals(b, 1e-6));
+        assertEquals(b, finiteDiff.times(x), 1e-6);
         System.err.println(fdCgSolve.getIteration());
         assertTrue(fdCgSolve.getIteration() <= fdSdSolve.getIteration());
         // NOTE: CG should only take the same number of iterations as there are
@@ -134,11 +135,11 @@ public class IterativeMatrixSolversTest
             finiteDiff);
         precondCg.setInitialGuess(new SparseVector(5));
         x = precondCg.learn(precondMult).getOutput();
-        assertTrue(finiteDiff.times(x).equals(b, 1e-4));
+        assertEquals(b, finiteDiff.times(x), 1e-4);
         assertTrue(precondCg.getIteration() <= fdCgSolve.getIteration());
         overMult = new OverconstrainedMatrixVectorMultiplier(finiteDiff);
         x = cgMin.learn(overMult).getOutput();
-        assertTrue(finiteDiff.times(x).equals(b, 1e-4));
+        assertEquals(b, finiteDiff.times(x), 1e-4);
         // I don't care about the number of iterations for this one as much
         // as it should be stiffer than regular CG for square matrices
 
@@ -160,7 +161,7 @@ public class IterativeMatrixSolversTest
             new DenseVector(5), rhs);
         overMult = new OverconstrainedMatrixVectorMultiplier(m);
         x = cgMin.learn(overMult).getOutput();
-        assertTrue(m.times(x).equals(rhs, 1e-4));
+        assertEquals(rhs, m.times(x), 1e-4);
         // Now make it have no exact solution, just a minimum
         m.setElement(5, 1, .5);
         overMult = new OverconstrainedMatrixVectorMultiplier(m);

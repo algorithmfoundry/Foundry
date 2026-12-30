@@ -25,6 +25,7 @@ import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.data.TargetEstimatePair;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
+import gov.sandia.cognition.testutil.AssertUtil;
 import java.util.Collection;
 
 /**
@@ -180,8 +181,8 @@ public class MeanSquaredErrorCostFunctionTest
         final Vector result = new MeanSquaredErrorCostFunction(data)
             .computeParameterGradient(
                 new GradientDescendableApproximator(function));
-        assertTrue(factory.copyValues(4.125, 5.0).equals(
-            result, TOLERANCE));
+        AssertUtil.assertEquals(
+            factory.copyValues(4.125, 5.0), result, TOLERANCE);
         assertEquals(factory.copyValues(2.75), function.getState());
     }
 

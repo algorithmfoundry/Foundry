@@ -22,6 +22,7 @@ import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.function.vector.ScalarBasisSet;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.testutil.AssertUtil;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -177,7 +178,7 @@ public class PolynomialFunctionTest extends TestCase
         final double EPS = 1e-5;
         Vector ghat = p2.computeParameterGradient( x );
         assertEquals( g.getDimensionality(), ghat.getDimensionality() );
-        assertTrue( g.equals( p2.computeParameterGradient( x ), EPS ) );
+        AssertUtil.assertEquals( g, p2.computeParameterGradient( x ), EPS );
 
         // Compare with a numerical gradient, which does not repeat the formula.
         final GradientChecker checker = new GradientChecker();
@@ -219,7 +220,8 @@ public class PolynomialFunctionTest extends TestCase
         System.out.println( "Regression: " + e1.convertToVector() );
 
         double EPS = 1e-5;
-        assertTrue( t1.convertToVector().equals( e1.convertToVector(), EPS ) );
+        AssertUtil.assertEquals(
+            t1.convertToVector(), e1.convertToVector(), EPS );
 
     }
 
@@ -249,7 +251,7 @@ public class PolynomialFunctionTest extends TestCase
             PolynomialFunction.Regression.learn(2, repeated).convertToVector();
         final Vector actual =
             PolynomialFunction.Regression.learn(2, weighted).convertToVector();
-        assertTrue(expected.equals(actual, 1e-8));
+        AssertUtil.assertEquals(expected, actual, 1e-8);
     }
 
     /**

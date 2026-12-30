@@ -34,6 +34,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import org.junit.Test;
+import static gov.sandia.cognition.testutil.AssertUtil.*;
 import static org.junit.Assert.*;
 
 /**
@@ -172,8 +173,8 @@ public class CompositeBatchLearnerPairTest
                 final Vector reduced =
                     result.getFirst().evaluate(inputs.get(i));
                 assertEquals(1, reduced.getDimensionality());
-                assertTrue(expected.evaluate(standardized.get(i)).equals(
-                    reduced, 1e-10));
+                assertEquals(
+                    expected.evaluate(standardized.get(i)), reduced, 1e-10);
                 assertEquals(2.0 * i, result.evaluate(inputs.get(i)), 0.0);
             }
         }

@@ -28,6 +28,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Random;
 import org.junit.Test;
+import static gov.sandia.cognition.testutil.AssertUtil.*;
 import static org.junit.Assert.*;
 
 /**
@@ -167,7 +168,7 @@ public class ProbabilisticLatentSemanticAnalysisTest
 
         Vector transformed10s = result.evaluate(tens);
         System.out.println("    p(z|10) = " + transformed10s.toString(format));
-        assertTrue(transformed1s.equals(transformed10s, 0.01));
+        assertEquals(transformed1s, transformed10s, 0.01);
     }
 
     /**

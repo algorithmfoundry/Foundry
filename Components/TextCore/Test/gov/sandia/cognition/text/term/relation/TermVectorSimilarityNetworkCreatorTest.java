@@ -31,6 +31,7 @@ import gov.sandia.cognition.text.term.DefaultTermIndex;
 import java.util.ArrayList;
 import java.util.Arrays;
 import org.junit.Test;
+import static gov.sandia.cognition.testutil.AssertUtil.*;
 import static org.junit.Assert.*;
 
 /**
@@ -148,7 +149,7 @@ public class TermVectorSimilarityNetworkCreatorTest
         MatrixBasedTermSimilarityNetwork result = instance.create(documents,
             termIndex);
         assertSame(termIndex, result.getTermIndex());
-        assertTrue(expectedSimilarities.equals(result.getSimilarities(), 0.01));
+        assertEquals(expectedSimilarities, result.getSimilarities(), 0.01);
 
         double effectiveZero = 0.5;
         instance.setEffectiveZero(effectiveZero);
@@ -167,7 +168,7 @@ public class TermVectorSimilarityNetworkCreatorTest
             termIndex);
 
         assertSame(termIndex, result.getTermIndex());
-        assertTrue(expectedSimilarities.equals(result.getSimilarities(), 0.01));
+        assertEquals(expectedSimilarities, result.getSimilarities(), 0.01);
     }
 
     /**

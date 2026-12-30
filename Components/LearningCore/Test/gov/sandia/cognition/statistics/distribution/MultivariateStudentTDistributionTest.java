@@ -21,6 +21,7 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.statistics.MultivariateClosedFormComputableDistributionTestHarness;
 import gov.sandia.cognition.statistics.method.KolmogorovSmirnovConfidence;
+import gov.sandia.cognition.testutil.AssertUtil;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import gov.sandia.cognition.util.Pair;
 import java.util.ArrayList;
@@ -199,7 +200,8 @@ public class MultivariateStudentTDistributionTest
             MultivariateStatisticsUtil.computeMeanAndCovariance(samples);
         System.out.println( "Empirical:\n" + pair.getSecond() );
         System.out.println( "Result:\n" + instance.getCovariance() );
-        assertTrue( instance.getCovariance().equals( pair.getSecond(), 3e-1 ) );
+        AssertUtil.assertEquals(
+            instance.getCovariance(), pair.getSecond(), 3e-1 );
     }
 
     /**

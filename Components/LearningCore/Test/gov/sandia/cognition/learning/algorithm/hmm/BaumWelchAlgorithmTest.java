@@ -24,6 +24,7 @@ import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.VectorUtil;
 import gov.sandia.cognition.statistics.ComputableDistribution;
 import gov.sandia.cognition.statistics.distribution.MultivariateGaussian;
+import gov.sandia.cognition.testutil.AssertUtil;
 import gov.sandia.cognition.util.NamedValue;
 import gov.sandia.cognition.util.WeightedValue;
 import java.util.ArrayList;
@@ -396,20 +397,22 @@ public class BaumWelchAlgorithmTest
         HiddenMarkovModel<Vector> result =
             learner.learn( new DefaultMultiCollection<Vector>( sequences ) );
         VectorUtil.divideBySumEquals( starts );
-        assertTrue( starts.equals( result.getInitialProbability(), 1e-10 ) );
+        AssertUtil.assertEquals(
+            starts, result.getInitialProbability(), 1e-10 );
         for( int i = 0; i < numStates; i++ )
         {
             Vector expected =
                 VectorUtil.divideBySum( transitions.getColumn(i) );
-            assertTrue( expected.equals(
-                result.getTransitionProbability().getColumn(i), 1e-10 ) );
+            AssertUtil.assertEquals(
+                expected,
+                result.getTransitionProbability().getColumn(i), 1e-10 );
         }
         int i = 0;
         for( ComputableDistribution<Vector> f : result.getEmissionFunctions() )
         {
             Vector mean = ((MultivariateGaussian) f).getMean();
-            assertTrue( observationSums[i].scale( 1.0 / stateSums[i] ).equals(
-                mean, 1e-10 ) );
+            AssertUtil.assertEquals(
+                observationSums[i].scale( 1.0 / stateSums[i] ), mean, 1e-10 );
             i++;
         }
     }
@@ -451,8 +454,8 @@ public class BaumWelchAlgorithmTest
         }
         HiddenMarkovModel<Vector> result =
             learner.learn( new DefaultMultiCollection<Vector>( sequences ) );
-        assertTrue( expected.equals(
-            result.getTransitionProbability(), TOLERANCE ) );
+        AssertUtil.assertEquals(
+            expected, result.getTransitionProbability(), TOLERANCE );
     }
 
 }

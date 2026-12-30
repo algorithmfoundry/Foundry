@@ -3,6 +3,7 @@ package gov.sandia.cognition.statistics;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import org.junit.Test;
+import static gov.sandia.cognition.testutil.AssertUtil.*;
 import static org.junit.Assert.*;
 
 /**
@@ -82,8 +83,8 @@ public class ChiSquaredSimilarityTest
     @Test
     public void testGetters()
     {
-        assertTrue(v12.getCategorizedVector().equals(vector1, 0.0001));
-        assertTrue(v12.getTestVector().equals(vector2, 0.0001));
+        assertEquals(vector1, v12.getCategorizedVector(), 0.0001);
+        assertEquals(vector2, v12.getTestVector(), 0.0001);
     }
     
 }

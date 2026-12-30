@@ -19,6 +19,7 @@ import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.statistics.MultivariateClosedFormComputableDistributionTestHarness;
+import gov.sandia.cognition.testutil.AssertUtil;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.Arrays;
 
@@ -244,8 +245,9 @@ public class NormalInverseWishartDistributionTest
         assertEquals( 2, result.getNumRows() );
         assertEquals( 3, result.getNumColumns() );
         assertEquals( mean, result.getColumn( 0 ) );
-        assertTrue( MatrixFactory.getDefault().createIdentity( 2, 2 ).scale(
-            2.0 ).equals( result.getSubMatrix( 0, 1, 1, 2 ), TOLERANCE ) );
+        AssertUtil.assertEquals(
+            MatrixFactory.getDefault().createIdentity( 2, 2 ).scale( 2.0 ),
+            result.getSubMatrix( 0, 1, 1, 2 ), TOLERANCE );
     }
 
     @Override

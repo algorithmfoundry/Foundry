@@ -25,6 +25,7 @@ import gov.sandia.cognition.math.matrix.mtj.Vector3;
 import junit.framework.TestCase;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
+import gov.sandia.cognition.testutil.AssertUtil;
 import java.util.Random;
 import static org.junit.Assert.assertThrows;
 
@@ -208,8 +209,8 @@ public class LinearDiscriminantWithBiasTest
                 instance.unstandardize(standardizer);
 
             // The bias is 5 - (2 * 1 + 0 * 0 + -0.06 * -1000).
-            assertTrue(new Vector3(2.0, 0.0, -0.06).equals(
-                result.getWeightVector(), 1e-10));
+            AssertUtil.assertEquals(
+                new Vector3(2.0, 0.0, -0.06), result.getWeightVector(), 1e-10);
             assertEquals(-57.0, result.getBias(), 1e-10);
 
             for (int i = 0; i < 20; i++)
@@ -228,8 +229,8 @@ public class LinearDiscriminantWithBiasTest
             // The reverse gives back the function of standardized vectors.
             final LinearDiscriminantWithBias back =
                 result.unstandardize(standardizer.reverse());
-            assertTrue(instance.getWeightVector().equals(
-                back.getWeightVector(), 1e-10));
+            AssertUtil.assertEquals(
+                instance.getWeightVector(), back.getWeightVector(), 1e-10);
             assertEquals(instance.getBias(), back.getBias(), 1e-10);
         }
     }

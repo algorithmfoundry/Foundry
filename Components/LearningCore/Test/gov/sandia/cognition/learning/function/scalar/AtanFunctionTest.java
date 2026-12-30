@@ -16,6 +16,7 @@ package gov.sandia.cognition.learning.function.scalar;
 
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.testutil.AssertUtil;
 
 /**
  *
@@ -159,7 +160,7 @@ public class AtanFunctionTest
         AtanFunction instance = this.createInstance();
         assertFalse(parameters.equals(instance.convertToVector()));
         instance.convertFromVector(parameters);
-        assertTrue(parameters.equals(instance.convertToVector(), 1e-5));
+        AssertUtil.assertEquals(parameters, instance.convertToVector(), 1e-5);
         assertEquals(parameters.getElement(0), instance.getMaxMagnitude(), 1e-5);
 
     }

@@ -25,6 +25,7 @@ import gov.sandia.cognition.learning.function.vector.MultivariateDiscriminant;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
+import gov.sandia.cognition.testutil.AssertUtil;
 import java.util.ArrayList;
 import java.util.Random;
 import junit.framework.TestCase;
@@ -250,8 +251,9 @@ public class ParallelizedCostFunctionContainerTest
             costFunction.setCostParameters( data );
 
             assertEquals( costFunction.evaluate( f ), instance.evaluate( f ), 1e-5 );
-            assertTrue( costFunction.computeParameterGradient( f ).equals(
-                instance.computeParameterGradient( f ), 1e-5 ) );
+            AssertUtil.assertEquals(
+                costFunction.computeParameterGradient( f ),
+                instance.computeParameterGradient( f ), 1e-5 );
         }
     }
 

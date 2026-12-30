@@ -20,6 +20,7 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
 import org.junit.Test;
+import static gov.sandia.cognition.testutil.AssertUtil.*;
 import static org.junit.Assert.*;
 
 /**
@@ -201,20 +202,20 @@ public class EntropyGlobalTermWeighterTest
         double epsilon = 0.001;
         Vector expected = new Vector3(0.087, 1.0, 0.25);
         Vector actual = instance.getEntropy();
-        assertTrue(expected.equals(actual, epsilon));
+        assertEquals(expected, actual, epsilon);
 
 
         instance.add(new Vector3(0.0, 1.0, 0.0));
         expected = new Vector3(0.214, 1.0, 0.353);
         actual = instance.getEntropy();
-        assertTrue(expected.equals(actual, epsilon));
+        assertEquals(expected, actual, epsilon);
 
 
         // Test handling of dense.
         instance.setVectorFactory(VectorFactory.getDefault());
         instance.setEntropy(null);
         actual = instance.getEntropy();
-        assertTrue(expected.equals(actual, epsilon));
+        assertEquals(expected, actual, epsilon);
     }
 
 }

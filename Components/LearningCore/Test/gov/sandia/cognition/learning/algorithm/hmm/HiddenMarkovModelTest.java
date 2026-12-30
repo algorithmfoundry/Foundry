@@ -25,6 +25,7 @@ import gov.sandia.cognition.statistics.MultivariateDistributionTestHarness;
 import gov.sandia.cognition.statistics.distribution.BinomialDistribution;
 import gov.sandia.cognition.statistics.distribution.DefaultDataDistribution;
 import gov.sandia.cognition.statistics.distribution.MultivariateGaussian;
+import gov.sandia.cognition.testutil.AssertUtil;
 import gov.sandia.cognition.util.WeightedValue;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -159,7 +160,7 @@ public class HiddenMarkovModelTest
         System.out.println( "Result: " + result );
         System.out.println( "Expected: " + expected );
 
-        assertTrue( expected.equals( result, TOLERANCE ) );
+        AssertUtil.assertEquals( expected, result, TOLERANCE );
 
     }
 
@@ -420,7 +421,7 @@ public class HiddenMarkovModelTest
 
         System.out.println( "P: " + p );
         System.out.println( "Phat: " + phat );
-        assertTrue( p.equals( phat, TOLERANCE ) );
+        AssertUtil.assertEquals( p, phat, TOLERANCE );
 
     }
 

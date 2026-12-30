@@ -20,6 +20,7 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
 import org.junit.Test;
+import static gov.sandia.cognition.testutil.AssertUtil.*;
 import static org.junit.Assert.*;
 
 /**
@@ -196,21 +197,21 @@ public class DominanceGlobalTermWeighterTest
         double epsilon = 0.001;
         Vector expected = new Vector3(0.886, 0.0, 0.707);
         Vector actual = instance.getDominance();
-        assertTrue(expected.equals(actual, epsilon));
+        assertEquals(expected, actual, epsilon);
 
 
         instance.add(new Vector3(0.0, 1.0, 0.0));
         expected = new Vector3(0.709, 0.2, 0.565);
         actual = instance.getDominance();
 System.out.println("Actual: "+ actual);
-        assertTrue(expected.equals(actual, epsilon));
+        assertEquals(expected, actual, epsilon);
 
 
         // Test handling of dense.
         instance.setVectorFactory(VectorFactory.getDefault());
         instance.setDominance(null);
         actual = instance.getDominance();
-        assertTrue(expected.equals(actual, epsilon));
+        assertEquals(expected, actual, epsilon);
     }
 
 }

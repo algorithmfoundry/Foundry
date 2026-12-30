@@ -29,6 +29,7 @@ import gov.sandia.cognition.math.matrix.NumericalDifferentiator;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.signals.LinearDynamicalSystem;
+import gov.sandia.cognition.testutil.AssertUtil;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedList;
@@ -191,8 +192,8 @@ public class SumSquaredErrorCostFunctionTest
         assertEquals( 1.0, cache.JtJ.getElement( 0, 0 ) );
 
         // The Gauss-Newton step goes from w = 2 straight to the minimum at 0.
-        assertTrue( expected.equals(
-            cache.JtJ.solve( cache.Jte ), TOLERANCE ) );
+        AssertUtil.assertEquals(
+            expected, cache.JtJ.solve( cache.Jte ), TOLERANCE );
     }
 
     /**
@@ -212,7 +213,7 @@ public class SumSquaredErrorCostFunctionTest
         SumSquaredErrorCostFunction.Cache cache =
             SumSquaredErrorCostFunction.Cache.compute(
                 function, instance.getCostParameters() );
-        assertTrue( expected.equals( cache.JtJ, TOLERANCE ) );
+        AssertUtil.assertEquals( expected, cache.JtJ, TOLERANCE );
 
         // Jacobians that cancel must not cancel in JtJ. For f(x) = w * x with
         // inputs of 1 and -1, it is (1 * 1 + 3 * 1) / 4 with weights 1 and 3.
@@ -251,7 +252,7 @@ public class SumSquaredErrorCostFunctionTest
         final Vector result = new SumSquaredErrorCostFunction(data)
             .computeParameterGradient(
                 new GradientDescendableApproximator(function));
-        assertTrue(expected.equals(result, TOLERANCE));
+        AssertUtil.assertEquals(expected, result, TOLERANCE);
         assertEquals(factory.copyValues(2.75), function.getState());
 
         // The cache computes the same gradient.
@@ -259,7 +260,7 @@ public class SumSquaredErrorCostFunctionTest
         final SumSquaredErrorCostFunction.Cache cache =
             SumSquaredErrorCostFunction.Cache.compute(
                 new GradientDescendableApproximator(function), data);
-        assertTrue(expected.equals(cache.Jte, TOLERANCE));
+        AssertUtil.assertEquals(expected, cache.Jte, TOLERANCE);
         assertEquals(2.5 / 2.0, cache.J.getElement(0, 0), TOLERANCE);
         assertEquals(3.0 / 2.0, cache.J.getElement(0, 1), TOLERANCE);
         assertEquals(factory.copyValues(2.75), function.getState());

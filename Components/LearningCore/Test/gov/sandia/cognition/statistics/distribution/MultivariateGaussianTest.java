@@ -24,6 +24,7 @@ import gov.sandia.cognition.math.matrix.mtj.DenseMatrix;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
 import gov.sandia.cognition.math.matrix.mtj.decomposition.CholeskyDecompositionMTJ;
 import gov.sandia.cognition.statistics.MultivariateClosedFormComputableDistributionTestHarness;
+import gov.sandia.cognition.testutil.AssertUtil;
 import gov.sandia.cognition.util.DefaultWeightedValue;
 import java.util.ArrayList;
 import static org.junit.Assert.assertThrows;
@@ -76,7 +77,8 @@ public class MultivariateGaussianTest
             new MultivariateGaussian( mean, covariance );
 
         assertNotNull( instance.getCovarianceInverse() );
-        assertTrue( covariance.equals( instance.getCovarianceInverse(), TOLERANCE ) );
+        AssertUtil.assertEquals(
+            covariance, instance.getCovarianceInverse(), TOLERANCE );
     }
 
     /**
@@ -109,7 +111,8 @@ public class MultivariateGaussianTest
         System.out.println( "Expected:\n" + expectedCovariance );
         assertNotNull( estimate );
         assertEquals( expectedMean, estimate.getMean() );
-        assertTrue( expectedCovariance.equals( estimatedCovariance, TOLERANCE ) );
+        AssertUtil.assertEquals(
+            expectedCovariance, estimatedCovariance, TOLERANCE );
     }
 
     /**
@@ -156,11 +159,11 @@ public class MultivariateGaussianTest
         System.out.println( "Tolerance: " + tolerance );
         System.out.println( "Expected Mean:\n" + mean );
         System.out.println( "Resulting Mean:\n" + g2.getMean() );
-        assertTrue( mean.equals( g2.getMean(), tolerance ) );
+        AssertUtil.assertEquals( mean, g2.getMean(), tolerance );
 
         System.out.println( "Expected Covariance:\n" + covariance );
         System.out.println( "Resulting Covariance:\n" + g2.getCovariance() );
-        assertTrue( covariance.equals( g2.getCovariance(), tolerance ) );
+        AssertUtil.assertEquals( covariance, g2.getCovariance(), tolerance );
     }
 
     /**
@@ -301,7 +304,8 @@ public class MultivariateGaussianTest
         assertFalse( c2.equals( instance.getCovariance() ) );
         instance.setCovariance( c2 );
         assertEquals( c2, instance.getCovariance() );
-        assertTrue( c2.inverse().equals( instance.getCovarianceInverse(), TOLERANCE ) );
+        AssertUtil.assertEquals(
+            c2.inverse(), instance.getCovarianceInverse(), TOLERANCE );
 
         Matrix Cbad = MatrixFactory.getDefault().createMatrix(3,3);
         Cbad.setElement(1, 0, 1.0);
@@ -441,9 +445,9 @@ public class MultivariateGaussianTest
             new MultivariateGaussian.PDF( mean, covariance );
         assertEquals( mean, instance.getMean() );
         assertEquals( covariance, instance.getCovariance() );
-        assertTrue( MatrixFactory.getDefault().createDiagonal(
-            VectorFactory.getDefault().copyValues( 0.5, 2.0 ) ).equals(
-                instance.getCovarianceInverse(), TOLERANCE ) );
+        AssertUtil.assertEquals( MatrixFactory.getDefault().createDiagonal(
+            VectorFactory.getDefault().copyValues( 0.5, 2.0 ) ),
+            instance.getCovarianceInverse(), TOLERANCE );
 
         // The determinant of the covariance is 1, so the density at the
         // mean is 1 / (2 pi).
@@ -492,8 +496,10 @@ public class MultivariateGaussianTest
         Vector mean = MultivariateStatisticsUtil.computeMean(samples);
         MultivariateGaussian.SufficientStatistic ss = estimator.learn(samples);
         assertEquals( samples.size(), ss.getCount() );
-        assertTrue( mean.equals( ss.getMean(), TOLERANCE ) );
-        assertTrue( MultivariateStatisticsUtil.computeVariance(samples, mean).equals( ss.getCovariance(), TOLERANCE ) );
+        AssertUtil.assertEquals( mean, ss.getMean(), TOLERANCE );
+        AssertUtil.assertEquals(
+            MultivariateStatisticsUtil.computeVariance(samples, mean),
+            ss.getCovariance(), TOLERANCE );
         MultivariateGaussian result = ss.create();
 
         MultivariateGaussian.SufficientStatisticCovarianceInverse ssi = ei.learn(samples);
@@ -507,8 +513,9 @@ public class MultivariateGaussianTest
         System.out.println( "Inverse: " + ri );
         System.out.println( "Batch :  " + batch );
 
-        assertTrue( batch.getMean().equals( result.getMean(), TOLERANCE ) );
-        assertTrue( batch.getCovariance().equals( result.getCovariance(), TOLERANCE ) );
+        AssertUtil.assertEquals( batch.getMean(), result.getMean(), TOLERANCE );
+        AssertUtil.assertEquals(
+            batch.getCovariance(), result.getCovariance(), TOLERANCE );
 
         MultivariateGaussian.SufficientStatistic clone = ss.clone();
         assertEquals( ss.getCount(), clone.getCount() );

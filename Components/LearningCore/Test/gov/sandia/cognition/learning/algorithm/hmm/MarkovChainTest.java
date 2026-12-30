@@ -20,6 +20,7 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.mtj.DenseMatrix;
 import gov.sandia.cognition.math.matrix.mtj.decomposition.EigenDecompositionRightMTJ;
+import gov.sandia.cognition.testutil.AssertUtil;
 import junit.framework.TestCase;
 import java.util.Random;
 import static org.junit.Assert.assertThrows;
@@ -281,7 +282,7 @@ public class MarkovChainTest
 
         System.out.println( "P: " + p );
         System.out.println( "Phat: " + phat );
-        assertTrue( p.equals( phat, TOLERANCE ) );
+        AssertUtil.assertEquals( p, phat, TOLERANCE );
     }
 
     /**

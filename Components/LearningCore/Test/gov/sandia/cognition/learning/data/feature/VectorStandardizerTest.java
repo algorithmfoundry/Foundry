@@ -31,6 +31,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 import org.junit.Test;
+import static gov.sandia.cognition.testutil.AssertUtil.*;
 import static org.junit.Assert.*;
 
 /**
@@ -203,12 +204,13 @@ public class VectorStandardizerTest
             }
             final VectorStandardizer result =
                 new VectorStandardizer.Learner().learn(data);
-            assertTrue(result.getMean().equals(
-                new Vector3(1.0, 2.0, 0.0), EPSILON));
-            assertTrue(result.getStandardDeviation().equals(
-                new Vector3(Math.sqrt(3.0), Math.sqrt(6.0), 1.0), EPSILON));
-            assertTrue(result.evaluate(data.get(1)).equals(new Vector3(
-                Math.sqrt(3.0), -2.0 / Math.sqrt(6.0), 0.0), EPSILON));
+            assertEquals(new Vector3(1.0, 2.0, 0.0), result.getMean(), EPSILON);
+            assertEquals(
+                new Vector3(Math.sqrt(3.0), Math.sqrt(6.0), 1.0),
+                result.getStandardDeviation(), EPSILON);
+            assertEquals(
+                new Vector3(Math.sqrt(3.0), -2.0 / Math.sqrt(6.0), 0.0),
+                result.evaluate(data.get(1)), EPSILON);
             assertFalse(result.evaluate(data.get(1)).isSparse());
 
             // The data is not changed.
@@ -243,12 +245,12 @@ public class VectorStandardizerTest
             final Vector sparse = instance.evaluate(factory.copyArray(input));
             assertTrue(sparse.isSparse());
             assertEquals(2, sparse.countNonZeros());
-            assertTrue(expected.equals(sparse, 0.0));
+            assertEquals(expected, sparse, 0.0);
 
             final Vector dense = instance.evaluate(
                 VectorFactory.getDenseDefault().copyArray(input));
             assertFalse(dense.isSparse());
-            assertTrue(expected.equals(dense, 0.0));
+            assertEquals(expected, dense, 0.0);
 
             // A mean of zeros only scales.
             instance.setMean(factory.createVector(5));
@@ -256,7 +258,7 @@ public class VectorStandardizerTest
                 instance.evaluate(factory.copyArray(input));
             assertTrue(scaledSparse.isSparse());
             assertEquals(2, scaledSparse.getEntryCount());
-            assertTrue(scaled.equals(scaledSparse, 0.0));
+            assertEquals(scaled, scaledSparse, 0.0);
         }
     }
 
@@ -272,15 +274,16 @@ public class VectorStandardizerTest
         final VectorStandardizer reverse = instance.reverse();
         for (final Vector example : data)
         {
-            assertTrue(example.equals(
-                reverse.evaluate(instance.evaluate(example)), EPSILON));
+            assertEquals(
+                example, reverse.evaluate(instance.evaluate(example)), EPSILON);
         }
 
         // Reversing twice gives the original.
         final VectorStandardizer twice = reverse.reverse();
-        assertTrue(instance.getMean().equals(twice.getMean(), EPSILON));
-        assertTrue(instance.getStandardDeviation().equals(
-            twice.getStandardDeviation(), EPSILON));
+        assertEquals(instance.getMean(), twice.getMean(), EPSILON);
+        assertEquals(
+            instance.getStandardDeviation(),
+            twice.getStandardDeviation(), EPSILON);
     }
 
     /**
@@ -364,8 +367,8 @@ public class VectorStandardizerTest
         final VectorStandardizer again =
             new VectorStandardizer.Learner().learn(standardized);
         assertTrue(again.getMean().isZero(EPSILON));
-        assertTrue(again.getStandardDeviation().equals(
-            new Vector3(1.0, 1.0, 1.0), EPSILON));
+        assertEquals(
+            new Vector3(1.0, 1.0, 1.0), again.getStandardDeviation(), EPSILON);
     }
 
     /**
@@ -462,8 +465,9 @@ public class VectorStandardizerTest
                 new VectorStandardizer.Learner()).learn(data);
         for (final InputOutputPair<Vectorizable, Vectorizable> example : data)
         {
-            assertTrue(example.getOutput().convertToVector().equals(
-                result.evaluate(example.getInput()).convertToVector(), 1e-6));
+            assertEquals(
+                example.getOutput().convertToVector(),
+                result.evaluate(example.getInput()).convertToVector(), 1e-6);
         }
     }
 
