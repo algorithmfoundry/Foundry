@@ -14,6 +14,7 @@
  */
 package gov.sandia.cognition.util;
 
+import gov.sandia.cognition.testutil.EqualsChecker;
 import java.util.Random;
 /**
  *
@@ -71,27 +72,18 @@ public class DefaultWeightedPairTest extends DefaultPairTest
     {
         final DefaultWeightedPair<String, String> instance =
             new DefaultWeightedPair<>("a", "b", 1.0);
-        assertTrue(instance.equals(instance));
-        assertTrue(instance.equals(instance.clone()));
-        assertTrue(instance.equals(new DefaultWeightedPair<>("a", "b", 1.0)));
-        assertFalse(instance.equals(new DefaultWeightedPair<>("a", "b", 2.0)));
-        assertFalse(instance.equals(new DefaultWeightedPair<>("a", "c", 1.0)));
-        assertFalse(instance.equals(new DefaultWeightedPair<>("c", "b", 1.0)));
-        assertFalse(instance.equals((Object) null));
-        assertFalse(instance.equals(new Object()));
-
-        // A NaN weight is only equal to another NaN weight.
         final DefaultWeightedPair<String, String> nan =
             new DefaultWeightedPair<>("a", "b", Double.NaN);
-        assertTrue(nan.equals(nan.clone()));
-        assertFalse(nan.equals(instance));
-        assertFalse(instance.equals(nan));
-
-        final DefaultWeightedPair<String, String> empty =
-            new DefaultWeightedPair<>();
-        assertTrue(empty.equals(new DefaultWeightedPair<>()));
-        assertFalse(empty.equals(instance));
-        assertFalse(instance.equals(empty));
+        new EqualsChecker()
+            .addGroup(instance, instance.clone(),
+                new DefaultWeightedPair<>("a", "b", 1.0))
+            .addGroup(new DefaultWeightedPair<>("a", "b", 2.0))
+            .addGroup(new DefaultWeightedPair<>("a", "c", 1.0))
+            .addGroup(new DefaultWeightedPair<>("c", "b", 1.0))
+            // A NaN weight is only equal to another NaN weight.
+            .addGroup(nan, nan.clone())
+            .addGroup(new DefaultWeightedPair<>(), new DefaultWeightedPair<>())
+            .check();
     }
 
     /**

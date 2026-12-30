@@ -12,6 +12,7 @@
 
 package gov.sandia.cognition.text;
 
+import gov.sandia.cognition.testutil.EqualsChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import java.io.Reader;
 import java.util.Arrays;
@@ -76,60 +77,15 @@ public class DefaultTextualTest
     @Test
     public void testEquals()
     {
-        DefaultTextual instance = new DefaultTextual();
-        assertTrue(instance.equals(instance));
-        assertTrue(instance.equals(instance.clone()));
-        assertFalse(instance.equals(null));
-        assertTrue(instance.equals(new DefaultTextual()));
-        assertFalse(instance.equals(new DefaultTextual("some text")));
-        assertFalse(instance.equals(new DefaultTextual((String) null)));
-        assertFalse(instance.equals(new DefaultTextual("another")));
-
-        instance.setText("some text");
-        assertTrue(instance.equals(instance));
-        assertTrue(instance.equals(instance.clone()));
-        assertFalse(instance.equals(null));
-        assertFalse(instance.equals(new DefaultTextual()));
-        assertTrue(instance.equals(new DefaultTextual("some text")));
-        assertFalse(instance.equals(new DefaultTextual((String) null)));
-        assertFalse(instance.equals(new DefaultTextual("another")));
-        
-        instance.setText(null);
-        assertTrue(instance.equals(instance));
-        assertTrue(instance.equals(instance.clone()));
-        assertFalse(instance.equals(null));
-        assertFalse(instance.equals(new DefaultTextual()));
-        assertFalse(instance.equals(new DefaultTextual("some text")));
-        assertTrue(instance.equals(new DefaultTextual((String) null)));
-        assertFalse(instance.equals(new DefaultTextual("another")));
-
-        instance.setText("another");
-        assertTrue(instance.equals(instance));
-        assertTrue(instance.equals(instance.clone()));
-        assertFalse(instance.equals(null));
-        assertFalse(instance.equals(new DefaultTextual()));
-        assertFalse(instance.equals(new DefaultTextual("some text")));
-        assertFalse(instance.equals(new DefaultTextual((String) null)));
-        assertTrue(instance.equals(new DefaultTextual("another")));
-    }
-
-    /**
-     * Test of hashCode method, of class DefaultTextual.
-     */
-    @Test
-    public void testHashCode()
-    {
-        DefaultTextual instance = new DefaultTextual();
-        assertEquals(instance.hashCode(), new DefaultTextual().hashCode());
-
-        instance.setText("some text");
-        assertEquals(instance.hashCode(), new DefaultTextual("some text").hashCode());
-
-        instance.setText(null);
-        assertEquals(instance.hashCode(), (new DefaultTextual((String) null).hashCode()));
-
-        instance.setText("another");
-        assertEquals(instance.hashCode(), new DefaultTextual("another").hashCode());
+        final DefaultTextual instance = new DefaultTextual("some text");
+        new EqualsChecker()
+            .addGroup(new DefaultTextual(), new DefaultTextual())
+            .addGroup(instance, instance.clone(),
+                new DefaultTextual("some text"))
+            .addGroup(new DefaultTextual((String) null),
+                new DefaultTextual((String) null))
+            .addGroup(new DefaultTextual("another"))
+            .check();
     }
 
 

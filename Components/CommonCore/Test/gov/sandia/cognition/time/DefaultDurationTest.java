@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.time;
 
+import gov.sandia.cognition.testutil.EqualsChecker;
 import java.util.Random;
 import junit.framework.TestCase;
 
@@ -203,32 +204,17 @@ public class DefaultDurationTest
         DefaultDuration day = DefaultDuration.fromDays(1.0);
         DefaultDuration randomHours = DefaultDuration.fromHours(random.nextDouble());
 
-        assertTrue(zero.equals(zero));
-        assertTrue(zero.equals(DefaultDuration.fromMilliseconds(0.0)));
+        new EqualsChecker()
+            .addGroup(zero, DefaultDuration.ZERO, zero.negative().negative())
+            .addGroup(day, DefaultDuration.DAY, DefaultDuration.fromDays(1.0),
+                day.negative().negative())
+            .addGroup(day.negative())
+            .addGroup(randomHours,
+                DefaultDuration.fromHours(randomHours.getTotalHours()),
+                randomHours.negative().negative())
+            .addGroup(randomHours.negative())
+            .check();
         assertTrue(zero.equals(zero.negative()));
-        assertTrue(zero.equals(zero.negative().negative()));
-        assertFalse(zero.equals(null));
-        assertTrue(zero.equals((Object) DefaultDuration.ZERO));
-        assertFalse(zero.equals((Object) day));
-        assertFalse(zero.equals(randomHours));
-
-        assertTrue(day.equals(day));
-        assertTrue(day.equals(DefaultDuration.fromDays(1.0)));
-        assertFalse(day.equals(day.negative()));
-        assertTrue(day.equals(day.negative().negative()));
-        assertFalse(day.equals(null));
-        assertTrue(day.equals(DefaultDuration.DAY));
-        assertFalse(day.equals(zero));
-        assertFalse(day.equals(randomHours));
-
-
-        assertTrue(randomHours.equals(randomHours));
-        assertTrue(randomHours.equals(DefaultDuration.fromHours(randomHours.getTotalHours())));
-        assertFalse(randomHours.equals(randomHours.negative()));
-        assertTrue(randomHours.equals(randomHours.negative().negative()));
-        assertFalse(randomHours.equals(null));
-        assertFalse(randomHours.equals(zero));
-        assertFalse(randomHours.equals(day));
     }
 
     /**

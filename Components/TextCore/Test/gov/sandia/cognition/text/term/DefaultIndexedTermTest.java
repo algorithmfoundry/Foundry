@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.text.term;
 
+import gov.sandia.cognition.testutil.EqualsChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.Arrays;
 import org.junit.Test;
@@ -75,45 +76,18 @@ public class DefaultIndexedTermTest
     }
 
     /**
-     * Test of hashCode method, of class DefaultIndexedTerm.
-     */
-    @Test
-    public void testHashCode()
-    {
-        DefaultIndexedTerm instance = new DefaultIndexedTerm();
-        assertEquals(instance.hashCode(), new DefaultIndexedTerm().hashCode());
-
-        int index = 4;
-        Term term = new DefaultTerm("test");
-        instance.setIndex(index);
-        instance.setTerm(term);
-        assertEquals(instance.hashCode(),
-            new DefaultIndexedTerm(index, term).hashCode());
-    }
-
-    /**
      * Test of equals method, of class DefaultIndexedTerm.
      */
     @Test
     public void testEquals()
     {
-        DefaultIndexedTerm instance = new DefaultIndexedTerm();
-        assertTrue(instance.equals(instance));
-        assertTrue(instance.equals((Object) instance));
-        assertTrue(instance.equals(new DefaultIndexedTerm()));
-        assertTrue(instance.equals((Object) new DefaultIndexedTerm()));
-        assertFalse(instance.equals(null));
-        assertFalse(instance.equals(new Object()));
-
-        assertTrue(
-            new DefaultIndexedTerm(2, new DefaultTerm("test")).equals(
-            new DefaultIndexedTerm(2, new DefaultTerm("test"))));
-        assertFalse(
-            new DefaultIndexedTerm(1, new DefaultTerm("test")).equals(
-            new DefaultIndexedTerm(2, new DefaultTerm("test"))));
-        assertFalse(
-            new DefaultIndexedTerm(2, new DefaultTerm("test")).equals(
-            new DefaultIndexedTerm(2, new DefaultTerm("no"))));
+        new EqualsChecker()
+            .addGroup(new DefaultIndexedTerm(), new DefaultIndexedTerm())
+            .addGroup(new DefaultIndexedTerm(2, new DefaultTerm("test")),
+                new DefaultIndexedTerm(2, new DefaultTerm("test")))
+            .addGroup(new DefaultIndexedTerm(1, new DefaultTerm("test")))
+            .addGroup(new DefaultIndexedTerm(2, new DefaultTerm("no")))
+            .check();
     }
 
     /**

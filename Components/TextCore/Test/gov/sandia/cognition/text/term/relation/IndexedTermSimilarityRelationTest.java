@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.text.term.relation;
 
+import gov.sandia.cognition.testutil.EqualsChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import gov.sandia.cognition.text.term.DefaultIndexedTerm;
 import gov.sandia.cognition.text.term.DefaultTerm;
@@ -59,48 +60,21 @@ public class IndexedTermSimilarityRelationTest
     @Test
     public void testEquals()
     {
-        IndexedTermSimilarityRelation instance =
-            new IndexedTermSimilarityRelation(null, null, 0.0);
-        assertTrue(instance.equals(instance));
-        assertTrue(instance.equals((Object) instance));
-        assertTrue(instance.equals(new IndexedTermSimilarityRelation(null, null, 0.0)));
-        assertTrue(instance.equals((Object) new IndexedTermSimilarityRelation(null, null, 0.0)));
-        assertFalse(instance.equals(null));
-        assertFalse(instance.equals(new Object()));
-
         IndexedTerm source = new DefaultIndexedTerm(8, new DefaultTerm("source"));
         IndexedTerm target = new DefaultIndexedTerm(7, new DefaultTerm("target"));
         double similarity = 3.4;
-        assertTrue(
-            new IndexedTermSimilarityRelation(source, target, similarity).equals(
-            new IndexedTermSimilarityRelation(source, target, similarity)));
-        assertFalse(
-            new IndexedTermSimilarityRelation(source, target, similarity).equals(
-            new IndexedTermSimilarityRelation(source, target, 4.3)));
-        assertFalse(
-            new IndexedTermSimilarityRelation(source, target, similarity).equals(
-            new IndexedTermSimilarityRelation(target, source, similarity)));
-        assertFalse(
-            new IndexedTermSimilarityRelation(source, target, similarity).equals(
-            new IndexedTermSimilarityRelation(source, source, similarity)));
-    }
-
-    /**
-     * Test of hashCode method, of class IndexedTermSimilarityRelation.
-     */
-    @Test
-    public void testHashCode()
-    {
-        IndexedTermSimilarityRelation instance =
-            new IndexedTermSimilarityRelation(null, null, 0.0);
-        assertEquals(instance.hashCode(), new IndexedTermSimilarityRelation(null, null, 0.0).hashCode());
-
-
-        IndexedTerm source = new DefaultIndexedTerm(8, new DefaultTerm("source"));
-        IndexedTerm target = new DefaultIndexedTerm(7, new DefaultTerm("target"));
-        double similarity = 3.4;
-        instance = new IndexedTermSimilarityRelation(source, target, similarity);
-        assertEquals(instance.hashCode(), new IndexedTermSimilarityRelation(source, target, similarity).hashCode());
+        new EqualsChecker()
+            .addGroup(new IndexedTermSimilarityRelation(null, null, 0.0),
+                new IndexedTermSimilarityRelation(null, null, 0.0))
+            .addGroup(
+                new IndexedTermSimilarityRelation(source, target, similarity),
+                new IndexedTermSimilarityRelation(source, target, similarity))
+            .addGroup(new IndexedTermSimilarityRelation(source, target, 4.3))
+            .addGroup(
+                new IndexedTermSimilarityRelation(target, source, similarity))
+            .addGroup(
+                new IndexedTermSimilarityRelation(source, source, similarity))
+            .check();
     }
 
     /**

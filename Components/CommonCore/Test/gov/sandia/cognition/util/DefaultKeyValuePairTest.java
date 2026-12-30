@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.util;
 
+import gov.sandia.cognition.testutil.EqualsChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.Arrays;
 import java.util.Date;
@@ -65,28 +66,18 @@ public class DefaultKeyValuePairTest
     /** Checks equality and hashing with either or both fields null. */
     public void testEquals()
     {
-        final DefaultKeyValuePair<String, String> empty =
-            new DefaultKeyValuePair<>();
-        final DefaultKeyValuePair<String, String> keyOnly =
-            DefaultKeyValuePair.create("key", null);
-        final DefaultKeyValuePair<String, String> valueOnly =
-            DefaultKeyValuePair.create(null, "value");
-
-        assertEquals(empty, new DefaultKeyValuePair<>());
-        assertEquals(keyOnly, DefaultKeyValuePair.create("key", null));
-        assertEquals(valueOnly, DefaultKeyValuePair.create(null, "value"));
-        assertEquals(keyOnly.hashCode(),
-            DefaultKeyValuePair.create("key", null).hashCode());
-        assertFalse(empty.equals(null));
-        assertFalse(empty.equals("other"));
-        assertFalse(empty.equals(keyOnly));
-        assertFalse(keyOnly.equals(empty));
-        assertFalse(empty.equals(valueOnly));
-        assertFalse(valueOnly.equals(empty));
-        assertFalse(keyOnly.equals(DefaultKeyValuePair.create("other", null)));
-        assertFalse(valueOnly.equals(DefaultKeyValuePair.create(null, "x")));
-        assertEquals(DefaultKeyValuePair.create("key", "value"),
-            DefaultKeyValuePair.create(new String("key"), new String("value")));
+        new EqualsChecker()
+            .addGroup(new DefaultKeyValuePair<>(), new DefaultKeyValuePair<>())
+            .addGroup(DefaultKeyValuePair.create("key", null),
+                DefaultKeyValuePair.create("key", null))
+            .addGroup(DefaultKeyValuePair.create(null, "value"),
+                DefaultKeyValuePair.create(null, "value"))
+            .addGroup(DefaultKeyValuePair.create("other", null))
+            .addGroup(DefaultKeyValuePair.create(null, "x"))
+            .addGroup(DefaultKeyValuePair.create("key", "value"),
+                DefaultKeyValuePair.create(
+                    new String("key"), new String("value")))
+            .check();
     }
 
     /**

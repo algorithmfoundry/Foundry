@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.text.term;
 
+import gov.sandia.cognition.testutil.EqualsChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.Arrays;
 import org.junit.Test;
@@ -107,46 +108,15 @@ public class DefaultTermOccurrenceTest
     @Test
     public void testEquals()
     {
-        DefaultTermOccurrence instance = new DefaultTermOccurrence();
-        assertTrue(instance.equals(instance));
-        assertEquals(instance, instance);
-        assertFalse(instance.equals(null));
-        assertFalse(instance.equals(new Object()));
-
-        assertTrue(
-            new DefaultTermOccurrence(new DefaultTerm("test"), 0, 1).equals(
-            new DefaultTermOccurrence(new DefaultTerm("test"), 0, 1)));
-
-        assertFalse(
-            new DefaultTermOccurrence(new DefaultTerm("test"), 0, 1).equals(
-            new DefaultTermOccurrence(new DefaultTerm("no"), 0, 1)));
-
-        assertFalse(
-            new DefaultTermOccurrence(new DefaultTerm("test"), 0, 1).equals(
-            new DefaultTermOccurrence(new DefaultTerm("test"), 1, 1)));
-
-        assertFalse(
-            new DefaultTermOccurrence(new DefaultTerm("test"), 0, 1).equals(
-            new DefaultTermOccurrence(new DefaultTerm("test"), 0, 0)));
-
-        assertFalse(
-            new DefaultTermOccurrence(new DefaultTerm("test"), 0, 1).equals((Object)
-            new DefaultTermOccurrence(new DefaultTerm("test"), 0, 0)));
+        new EqualsChecker()
+            .addGroup(new DefaultTermOccurrence(), new DefaultTermOccurrence())
+            .addGroup(new DefaultTermOccurrence(new DefaultTerm("test"), 0, 1),
+                new DefaultTermOccurrence(new DefaultTerm("test"), 0, 1))
+            .addGroup(new DefaultTermOccurrence(new DefaultTerm("no"), 0, 1))
+            .addGroup(new DefaultTermOccurrence(new DefaultTerm("test"), 1, 1))
+            .addGroup(new DefaultTermOccurrence(new DefaultTerm("test"), 0, 0))
+            .check();
     }
 
-
-    /**
-     * Test of hashCode method, of class DefaultTermOccurrence.
-     */
-    @Test
-    public void testHashCode()
-    {
-        DefaultTermOccurrence instance = new DefaultTermOccurrence();
-        assertEquals(instance.hashCode(), new DefaultTermOccurrence().hashCode());
-
-        Term term = new DefaultTerm("test");
-        instance.setTerm(term);
-        assertEquals(instance.hashCode(), new DefaultTermOccurrence(term, 0, 0).hashCode());
-    }
 
 }
