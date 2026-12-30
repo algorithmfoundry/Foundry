@@ -65,7 +65,8 @@ public class IndexedTermSimilarityRelationTest
         double similarity = 3.4;
         new EqualsChecker()
             .addGroup(new IndexedTermSimilarityRelation(null, null, 0.0),
-                new IndexedTermSimilarityRelation(null, null, 0.0))
+                new IndexedTermSimilarityRelation(null, null, 0.0),
+                new IndexedTermSimilarityRelation(null, null, -0.0))
             .addGroup(
                 new IndexedTermSimilarityRelation(source, target, similarity),
                 new IndexedTermSimilarityRelation(source, target, similarity))

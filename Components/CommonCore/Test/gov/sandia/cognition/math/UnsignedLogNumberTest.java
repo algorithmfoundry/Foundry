@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.math;
 
+import gov.sandia.cognition.testutil.EqualsChecker;
 import static org.junit.Assert.assertThrows;
 
 /**
@@ -859,4 +860,17 @@ public class UnsignedLogNumberTest
             assertEquals(logValue, instance.getLogValue(), 0.0);
         }
     }
+
+    /**
+     * Tests that equal values have equal hash codes, including for both zeros.
+     */
+    public void testHashCodeOfZeros()
+    {
+        new EqualsChecker()
+            .addGroup(UnsignedLogNumber.createFromLogValue(0.0),
+                UnsignedLogNumber.createFromLogValue(-0.0))
+            .addGroup(UnsignedLogNumber.createFromLogValue(1.0))
+            .check();
+    }
+
 }

@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.math;
 
+import gov.sandia.cognition.testutil.EqualsChecker;
 import junit.framework.Test;
 import junit.framework.TestSuite;
 
@@ -385,5 +386,17 @@ public class ComplexNumberTest
         assertEquals( c1, c3 );
 
     }
-    
+
+    /**
+     * Tests that equal values have equal hash codes, including for both zeros.
+     */
+    public void testHashCodeOfZeros()
+    {
+        new EqualsChecker()
+            .addGroup(new ComplexNumber(0.0, 0.0), new ComplexNumber(-0.0, 0.0),
+                new ComplexNumber(0.0, -0.0))
+            .addGroup(new ComplexNumber(1.0, 0.0))
+            .check();
+    }
+
 }

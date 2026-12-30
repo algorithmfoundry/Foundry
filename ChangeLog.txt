@@ -8,6 +8,7 @@ Changes since last release:
     * XML, CSV and stop list files are now read and written as UTF-8, matching Java 18's default, rather than the platform encoding.
   * Common:
     * Fixed DefaultKeyValuePair.equals for null keys and values.
+    * Fixed equal durations, complex numbers and log numbers with 0.0 and -0.0 having different hash codes.
     * FiniteCapacityBuffer.addFirst/addLast now return void (Java 21).
     * Added ArgumentChecker.assertSameSize for collections and sizes.
     * Added ArgumentChecker.assertSizeEquals and assertIsAtLeast.
@@ -187,6 +188,7 @@ Changes since last release:
     * Preserved small counts in logarithmic term weights.
     * Fixed ParallelLatentDirichletAllocationVectorGibbsSampler failing on counts that are not integers.
     * Argument checks in TextCore now name the argument and reject NaN.
+    * Fixed equal IndexedTermSimilarityRelation objects with 0.0 and -0.0 having different hash codes.
     * TermVectorSimilarityNetworkCreator and ProbabilisticLatentSemanticAnalysis now implement MatrixFactoryContainer.
     * Fixed ValenceSpreader failing on scores for documents that were never added.
     * Fixed clones of DefaultTermCounts sharing their counts with the original.

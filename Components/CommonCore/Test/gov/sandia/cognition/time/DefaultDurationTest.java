@@ -205,7 +205,8 @@ public class DefaultDurationTest
         DefaultDuration randomHours = DefaultDuration.fromHours(random.nextDouble());
 
         new EqualsChecker()
-            .addGroup(zero, DefaultDuration.ZERO, zero.negative().negative())
+            .addGroup(zero, DefaultDuration.ZERO, zero.negative(),
+                zero.negative().negative())
             .addGroup(day, DefaultDuration.DAY, DefaultDuration.fromDays(1.0),
                 day.negative().negative())
             .addGroup(day.negative())
@@ -214,7 +215,6 @@ public class DefaultDurationTest
                 randomHours.negative().negative())
             .addGroup(randomHours.negative())
             .check();
-        assertTrue(zero.equals(zero.negative()));
     }
 
     /**
