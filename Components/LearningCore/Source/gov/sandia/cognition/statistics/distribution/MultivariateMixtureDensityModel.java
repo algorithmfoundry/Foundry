@@ -188,7 +188,8 @@ public class MultivariateMixtureDensityModel<DistributionType extends ClosedForm
         public double logEvaluate(
             Vector input)
         {
-            return Math.log( this.evaluate(input) );
+            return MathUtil.logSumExp( this.computeLogWeightedLikelihoods(input) )
+                - Math.log( this.getPriorWeightSum() );
         }
 
         @Override
@@ -218,31 +219,43 @@ public class MultivariateMixtureDensityModel<DistributionType extends ClosedForm
         public double[] computeRandomVariableProbabilities(
             Vector input )
         {
-            int K = this.getDistributionCount();
-            double[] likelihoods = this.computeRandomVariableLikelihoods( input );
-            if( MathUtil.sum(likelihoods) <= 0.0 )
+            double[] result = this.computeLogWeightedLikelihoods( input );
+            if( MathUtil.logSumExp(result) == Double.NEGATIVE_INFINITY )
             {
-                Arrays.fill( likelihoods, 1.0/K );
+                // None of the distributions can produce the input, so it says
+                // nothing about them. Use the prior weights.
+                result = MathUtil.log( this.priorWeights );
+                if( MathUtil.sum(this.priorWeights) <= 0.0 )
+                {
+                    Arrays.fill( result, 0.0 );
+                }
             }
 
-            double sum = 0.0;
-            for( int k = 0; k < K; k++ )
-            {
-                likelihoods[k] *= this.priorWeights[k];
-                sum += likelihoods[k];
-            }
-            if( sum <= 0.0 )
-            {
-                Arrays.fill( likelihoods, 1.0/K );
-                sum = 1.0;
-            }
-            for( int k = 0; k < K; k++ )
-            {
-                likelihoods[k] /= sum;
-            }
+            MathUtil.softmaxEquals( result );
+            return result;
 
-            return likelihoods;
+        }
 
+        /**
+         * Computes the log of the prior weight times the likelihood of each of
+         * the underlying distributions. In high dimensions the likelihoods are
+         * often too small for a double, but their logs are not.
+         *
+         * @param   input
+         *      The input to consider.
+         * @return
+         *      The log of the weighted likelihood of each distribution.
+         */
+        private double[] computeLogWeightedLikelihoods(
+            final Vector input)
+        {
+            final double[] result = MathUtil.log(this.priorWeights);
+            for (int k = 0; k < result.length; k++)
+            {
+                result[k] += this.getDistributions().get(k)
+                    .getProbabilityFunction().logEvaluate(input);
+            }
+            return result;
         }
 
 

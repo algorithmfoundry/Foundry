@@ -321,5 +321,52 @@ public class MixtureOfGaussiansTest
 
     }
 
+    /**
+     * Tests the probabilities and log density in high dimensions, where the
+     * densities are too small for a double.
+     */
+    public void testHighDimensions()
+    {
+        final int dim = 1000;
+        final VectorFactory<?> factory = VectorFactory.getDefault();
+        final Matrix identity =
+            MatrixFactory.getDefault().createIdentity(dim, dim);
+        final ArrayList<MultivariateGaussian.PDF> gaussians =
+            new ArrayList<>();
+        gaussians.add(new MultivariateGaussian.PDF(
+            factory.createVector(dim, 0.0), identity));
+        gaussians.add(new MultivariateGaussian.PDF(
+            factory.createVector(dim, 0.1), identity));
+        final MixtureOfGaussians.PDF instance =
+            new MixtureOfGaussians.PDF(gaussians, new double[] {1.0, 3.0});
+
+        // The squared distances are 10 and 0, so the first is less likely by
+        // a factor of 3 * e^5.
+        final Vector input = factory.createVector(dim, 0.1);
+        final double first = 1.0 / (1.0 + 3.0 * Math.exp(5.0));
+        final double[] result =
+            instance.computeRandomVariableProbabilities(input);
+        assertEquals(0.0, instance.evaluate(input));
+        assertEquals(first, result[0], 1e-10);
+        assertEquals(1.0 - first, result[1], 1e-10);
+        assertEquals(1, instance.getMostLikelyRandomVariable(input));
+        assertEquals(-0.5 * dim * Math.log(2.0 * Math.PI)
+            + Math.log(0.75) - Math.log(1.0 - first),
+            instance.logEvaluate(input), 1e-8);
+
+        // An input with a log density of negative infinity has only the prior
+        // weights to go by.
+        final Vector impossible = factory.createVector(dim, 1e200);
+        final double[] priors =
+            instance.computeRandomVariableProbabilities(impossible);
+        assertEquals(0.25, priors[0], 1e-14);
+        assertEquals(0.75, priors[1], 1e-14);
+
+        instance.setPriorWeights(new double[2]);
+        final double[] equal =
+            instance.computeRandomVariableProbabilities(input);
+        assertEquals(0.5, equal[0]);
+        assertEquals(0.5, equal[1]);
+    }
 
 }
