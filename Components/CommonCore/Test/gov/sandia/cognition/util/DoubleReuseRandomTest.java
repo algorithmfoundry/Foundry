@@ -15,6 +15,7 @@
 package gov.sandia.cognition.util;
 
 import gov.sandia.cognition.util.DoubleReuseRandom;
+import java.util.Random;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
@@ -104,4 +105,22 @@ public class DoubleReuseRandomTest
         assertThrows(IllegalArgumentException.class, () ->
             new DoubleReuseRandom(0, 1L));
     }
+
+    /**
+     * Tests that the numbers with a seed are the ones from Random, repeated.
+     */
+    @Test
+    public void testSeed()
+    {
+        final DoubleReuseRandom instance = new DoubleReuseRandom(3, 1L);
+        assertEquals(3, instance.getArrayLen());
+        final Random expected = new Random(1L);
+        final double[] values = {expected.nextDouble(), expected.nextDouble(),
+            expected.nextDouble()};
+        for (int i = 0; i < 10; i++)
+        {
+            assertEquals(values[i % 3], instance.nextDouble(), 0.0);
+        }
+    }
+
 }

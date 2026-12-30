@@ -14,7 +14,12 @@
 
 package gov.sandia.cognition.learning.function.vector;
 
+import gov.sandia.cognition.learning.algorithm.clustering.KMeansClusterer;
+import gov.sandia.cognition.learning.algorithm.clustering.ParallelizedKMeansClusterer;
 import gov.sandia.cognition.learning.algorithm.clustering.cluster.GaussianCluster;
+import gov.sandia.cognition.learning.algorithm.clustering.cluster.GaussianClusterCreator;
+import gov.sandia.cognition.learning.algorithm.clustering.divergence.GaussianClusterDivergenceFunction;
+import gov.sandia.cognition.learning.algorithm.clustering.initializer.NeighborhoodGaussianClusterInitializer;
 import gov.sandia.cognition.statistics.distribution.MixtureOfGaussians;
 import gov.sandia.cognition.statistics.distribution.MultivariateGaussian;
 import gov.sandia.cognition.math.matrix.VectorFactory;
@@ -179,6 +184,62 @@ public class GaussianContextRecognizerTest extends TestCase
         assertEquals( x.getDimensionality(), instance.getInputDimensionality() );
         assertEquals( y.getDimensionality(), instance.getOutputDimensionality() );
 
+    }
+
+    /**
+     * Tests that the learner makes a recognizer from the clusters that its
+     * algorithm finds.
+     */
+    public void testLearner()
+    {
+        final ArrayList<Vector> data = new ArrayList<Vector>();
+        for (int i = 0; i < 30; i++)
+        {
+            final double mean = i % 3;
+            data.add(VectorFactory.getDefault().copyValues(
+                mean + random.nextGaussian(), mean + random.nextGaussian()));
+        }
+
+        final KMeansClusterer<Vector, GaussianCluster> algorithm =
+            new KMeansClusterer<Vector, GaussianCluster>(2, 100,
+                new NeighborhoodGaussianClusterInitializer(random),
+                new GaussianClusterDivergenceFunction(),
+                new GaussianClusterCreator());
+        final GaussianContextRecognizer.Learner learner =
+            new GaussianContextRecognizer.Learner(algorithm);
+        assertNull(learner.getResult());
+
+        final GaussianContextRecognizer result = learner.learn(data);
+        final GaussianContextRecognizer expected =
+            new GaussianContextRecognizer(algorithm.getResult());
+        assertEquals(2, result.getInputDimensionality());
+        assertEquals(2, result.getOutputDimensionality());
+        for (final Vector input : data)
+        {
+            final Vector output = result.evaluate(input);
+            assertEquals(expected.evaluate(input), output);
+            assertEquals(1.0, output.sum(), 1e-10);
+        }
+        assertEquals(algorithm.getPerformance().getValue(),
+            learner.getPerformance().getValue());
+        assertEquals(algorithm.getKeepGoing(), learner.getKeepGoing());
+    }
+
+    /**
+     * Tests that the default learner uses k-means and that a learner with no
+     * algorithm has no result.
+     */
+    public void testLearnerConstructors()
+    {
+        final GaussianContextRecognizer.Learner instance =
+            new GaussianContextRecognizer.Learner();
+        assertTrue(
+            instance.getAlgorithm() instanceof ParallelizedKMeansClusterer);
+        assertNull(instance.getResult());
+
+        instance.setAlgorithm(null);
+        assertNull(instance.getResult());
+        assertNull(instance.getPerformance());
     }
 
 }

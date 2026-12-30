@@ -17,6 +17,9 @@ package gov.sandia.cognition.graph;
 import gov.sandia.cognition.util.DefaultKeyValuePair;
 import gov.sandia.cognition.util.Pair;
 import java.util.Random;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Random;
 import java.util.Set;
 import org.junit.Test;
 
@@ -29,6 +32,9 @@ import static org.junit.Assert.*;
  */
 public class GraphMetricsTest
 {
+
+    /** The random number generator for the tests. */
+    protected Random random = new Random(1);
 
     /**
      * Test basic functionality for all metrics
@@ -642,6 +648,259 @@ public class GraphMetricsTest
         assertEquals(0.00000, m.getPerNodeBetweennessCentrality("G"), 1e-5);
         assertEquals(0.22222, m.getPerNodeBetweennessCentrality("I"), 1e-5);
         assertEquals(0.00000, m.getPerNodeBetweennessCentrality("J"), 1e-5);
+    }
+
+    /**
+     * Creates a graph with random edges, including self loops.
+     *
+     * @param   random
+     *      The random number generator to use.
+     * @param   numNodes
+     *      The number of nodes.
+     * @param   edgeProbability
+     *      The probability of an edge between each pair of nodes.
+     * @return
+     *      The graph, whose nodes are named by their identifiers.
+     */
+    private static DirectedNodeEdgeGraph<String> createRandomGraph(
+        final Random random,
+        final int numNodes,
+        final double edgeProbability)
+    {
+        final DirectedNodeEdgeGraph<String> result = new DenseMemoryGraph<>();
+        for (int i = 0; i < numNodes; i++)
+        {
+            result.addNode("" + i);
+        }
+        for (int i = 0; i < numNodes; i++)
+        {
+            for (int j = i; j < numNodes; j++)
+            {
+                if (random.nextDouble() < edgeProbability)
+                {
+                    result.addEdge("" + i, "" + j);
+                }
+            }
+        }
+        return result;
+    }
+
+    /**
+     * Finds which nodes have an edge between them, in either direction.
+     *
+     * @param   graph
+     *      The graph.
+     * @return
+     *      True for each pair of different nodes that have an edge.
+     */
+    private static boolean[][] createAdjacency(
+        final DirectedNodeEdgeGraph<String> graph)
+    {
+        final int n = graph.getNumNodes();
+        final boolean[][] result = new boolean[n][n];
+        for (int i = 0; i < graph.getNumEdges(); i++)
+        {
+            final Pair<Integer, Integer> edge = graph.getEdgeEndpointIds(i);
+            final int first = edge.getFirst();
+            final int second = edge.getSecond();
+            if (first != second)
+            {
+                result[first][second] = true;
+                result[second][first] = true;
+            }
+        }
+        return result;
+    }
+
+    /**
+     * Tests the triangle counts against looking at every set of three nodes.
+     */
+    @Test
+    public void testTrianglesRandom()
+    {
+        for (int trial = 0; trial < 50; trial++)
+        {
+            final DirectedNodeEdgeGraph<String> graph =
+                createRandomGraph(this.random, 9, 0.4);
+            final boolean[][] adjacent = createAdjacency(graph);
+            final int n = graph.getNumNodes();
+
+            final GraphMetrics<String> nodeMetrics = new GraphMetrics<>(graph);
+            for (int i = 0; i < n; i++)
+            {
+                int expected = 0;
+                for (int j = 0; j < n; j++)
+                {
+                    for (int k = j + 1; k < n; k++)
+                    {
+                        if (adjacent[i][j] && adjacent[j][k] && adjacent[i][k])
+                        {
+                            expected++;
+                        }
+                    }
+                }
+                assertEquals(expected, nodeMetrics.numNodeTriangles(i));
+            }
+
+            // This asks for the edges first, on metrics with nothing computed.
+            final GraphMetrics<String> edgeMetrics = new GraphMetrics<>(graph);
+            for (int i = 0; i < graph.getNumEdges(); i++)
+            {
+                final Pair<Integer, Integer> edge = graph.getEdgeEndpointIds(i);
+                final Set<Integer> expected = new HashSet<>();
+                for (int k = 0; k < n; k++)
+                {
+                    if (adjacent[edge.getFirst()][edge.getSecond()]
+                        && adjacent[edge.getFirst()][k]
+                        && adjacent[edge.getSecond()][k])
+                    {
+                        expected.add(k);
+                    }
+                }
+                assertEquals(expected,
+                    edgeMetrics.getEdgeTriangleOtherEndpointIds(i));
+                assertEquals(expected.size(), edgeMetrics.numEdgeTriangles(i));
+            }
+        }
+    }
+
+    /**
+     * Tests the distances between nodes against the shortest paths from the
+     * Floyd-Warshall algorithm.
+     */
+    @Test
+    public void testComputeAllDistancesForNodeRandom()
+    {
+        for (int trial = 0; trial < 50; trial++)
+        {
+            final DirectedNodeEdgeGraph<String> graph =
+                createRandomGraph(this.random, 10, 0.2);
+            final boolean[][] adjacent = createAdjacency(graph);
+            final int n = graph.getNumNodes();
+            // Longer than any path, but adding two of them can't overflow.
+            final int unreachable = 1000;
+            final int[][] expected = new int[n][n];
+            for (int i = 0; i < n; i++)
+            {
+                Arrays.fill(expected[i], unreachable);
+                expected[i][i] = 0;
+                for (int j = 0; j < n; j++)
+                {
+                    if (adjacent[i][j])
+                    {
+                        expected[i][j] = 1;
+                    }
+                }
+            }
+            for (int k = 0; k < n; k++)
+            {
+                for (int i = 0; i < n; i++)
+                {
+                    for (int j = 0; j < n; j++)
+                    {
+                        expected[i][j] = Math.min(expected[i][j],
+                            expected[i][k] + expected[k][j]);
+                    }
+                }
+            }
+
+            final GraphMetrics<String> metrics = new GraphMetrics<>(graph);
+            for (int i = 0; i < n; i++)
+            {
+                final int[] actual = metrics.computeAllDistancesForNode(i);
+                for (int j = 0; j < n; j++)
+                {
+                    assertEquals(expected[i][j] >= unreachable
+                        ? Integer.MAX_VALUE : expected[i][j], actual[j]);
+                }
+            }
+        }
+    }
+
+    /**
+     * Tests that asking about a node by its name and identifier give the same
+     * answer, and that each metric can be the first one asked for.
+     */
+    @Test
+    public void testNamesAndIds()
+    {
+        final DirectedNodeEdgeGraph<String> graph = new DenseMemoryGraph<>();
+        graph.addEdge("a", "b");
+        graph.addEdge("b", "c");
+        graph.addEdge("c", "a");
+        graph.addEdge("c", "d");
+        final int c = graph.getNodeId("c");
+        final Set<Integer> successors = new HashSet<>(Arrays.asList(
+            graph.getNodeId("a"), graph.getNodeId("d")));
+        final Set<Integer> neighbors = new HashSet<>(successors);
+        neighbors.add(graph.getNodeId("b"));
+
+        assertEquals(successors, new GraphMetrics<>(graph).successorIds("c"));
+        assertEquals(successors, new GraphMetrics<>(graph).successorIds(c));
+        assertEquals(neighbors, new GraphMetrics<>(graph).neighborIds("c"));
+        assertEquals(neighbors, new GraphMetrics<>(graph).neighborIds(c));
+        assertEquals(1, new GraphMetrics<>(graph)
+            .getNodeTriangleEndpointIds("c").size());
+        assertEquals(
+            new GraphMetrics<>(graph).getNodeTriangleEndpointIds(c),
+            new GraphMetrics<>(graph).getNodeTriangleEndpointIds("c"));
+        assertEquals(1,
+            new GraphMetrics<>(graph).getPerNodeEccentricity("c"));
+        assertEquals(1,
+            new GraphMetrics<>(graph).getPerNodeEccentricityById(c));
+        assertEquals(1, new GraphMetrics<>(graph).getRadius());
+        assertEquals(2, new GraphMetrics<>(graph).getDiameter());
+        assertTrue(new GraphMetrics<>(graph).isWcc());
+        assertEquals(
+            new GraphMetrics<>(graph).getPerNodeBetweennessCentrality("c"),
+            new GraphMetrics<>(graph).getPerNodeBetweennessCentralityById(c),
+            0.0);
+        // The edge from a to b has 1 triangle, and both nodes have degree 2.
+        assertEquals(1.0,
+            new GraphMetrics<>(graph).getPerEdgeTriangleDensity(0), 0.0);
+    }
+
+    /**
+     * Test of clear method, of class GraphMetrics, after adding to the graph.
+     */
+    @Test
+    public void testClear()
+    {
+        final DirectedNodeEdgeGraph<String> graph = new DenseMemoryGraph<>();
+        graph.addEdge("a", "b");
+        graph.addEdge("b", "c");
+        graph.addEdge("c", "d");
+        final GraphMetrics<String> metrics = new GraphMetrics<>(graph);
+        assertEquals(1, metrics.degree("a"));
+        assertEquals(1, metrics.numNeighbors("a"));
+        assertEquals(1, metrics.numSuccessors("a"));
+        assertEquals(0, metrics.numNodeTriangles("a"));
+        assertEquals(0, metrics.numEdgeTriangles(0));
+        assertEquals(0.0, metrics.getEdgeJaccardSimilarity(0), 0.0);
+        assertEquals(0.0, metrics.getPerEdgeTriangleDensity(0), 0.0);
+        assertEquals(-0.5, metrics.degreeAssortativity(), 1e-12);
+        assertEquals(3, metrics.getPerNodeEccentricity("a"));
+        assertEquals(3, metrics.getDiameter());
+        assertEquals(2, metrics.getRadius());
+        assertTrue(metrics.isWcc());
+
+        // The first edge is still the one from a to b.
+        graph.addEdge("a", "c");
+        graph.addNode("alone");
+        metrics.clear();
+        assertEquals(2, metrics.degree("a"));
+        assertEquals(2, metrics.numNeighbors("a"));
+        assertEquals(2, metrics.numSuccessors("a"));
+        assertEquals(1, metrics.numNodeTriangles("a"));
+        assertEquals(1, metrics.numEdgeTriangles(0));
+        assertEquals(1.0 / 3.0, metrics.getEdgeJaccardSimilarity(0), 1e-12);
+        assertEquals(1.0, metrics.getPerEdgeTriangleDensity(0), 0.0);
+        assertEquals(new GraphMetrics<>(graph).degreeAssortativity(),
+            metrics.degreeAssortativity(), 0.0);
+        assertEquals(2, metrics.getPerNodeEccentricity("a"));
+        assertEquals(Integer.MAX_VALUE, metrics.getDiameter());
+        assertEquals(Integer.MAX_VALUE, metrics.getRadius());
+        assertFalse(metrics.isWcc());
     }
 
 }

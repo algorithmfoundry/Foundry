@@ -672,4 +672,29 @@ public class CollectionUtilTest
         }
     }
 
+    /**
+     * Tests that partitions of data that isn't a list match those of a list.
+     */
+    public void testCreateSequentialPartitionsNotList()
+    {
+        final List<Integer> list = Arrays.asList(5, 3, 8, 1, 9, 2, 7);
+        final Iterable<Integer> set = new LinkedHashSet<Integer>(list);
+        // Each is given as an Iterable, including the list.
+        final Iterable<Integer> iterable = list;
+        for (int numPartitions = 1; numPartitions <= 8; numPartitions++)
+        {
+            final ArrayList<List<? extends Integer>> expected =
+                CollectionUtil.createSequentialPartitions(list, numPartitions);
+            assertEquals(numPartitions, expected.size());
+            assertEquals(expected, CollectionUtil.createSequentialPartitions(
+                set, numPartitions));
+            assertEquals(expected, CollectionUtil.createSequentialPartitions(
+                iterable, numPartitions));
+        }
+        assertEquals(
+            Arrays.asList(Arrays.asList(5, 3), Arrays.asList(8, 1),
+                Arrays.asList(9, 2, 7)),
+            CollectionUtil.createSequentialPartitions(set, 3));
+    }
+
 }

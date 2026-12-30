@@ -12,6 +12,7 @@ import gov.sandia.cognition.math.matrix.DefaultInfiniteVector;
 import gov.sandia.cognition.math.matrix.InfiniteVector;
 import gov.sandia.cognition.statistics.CountDistribution;
 import gov.sandia.cognition.testutil.CloneChecker;
+import gov.sandia.cognition.testutil.PropertyChecker;
 import gov.sandia.cognition.testutil.RandomUtil;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -1310,4 +1311,44 @@ public class DefaultCountDistributionTest
         assertEquals("a", instance.getMaxValueKey());
         assertNull(instance.getMinValueKey());
     }
+
+    /**
+     * Test of constructors of class DefaultCountDistribution.PMF.
+     */
+    @Test
+    public void testPMFConstructors()
+    {
+        assertTrue(new DefaultCountDistribution.PMF<String>().isEmpty());
+        assertTrue(new DefaultCountDistribution.PMF<String>(5).isEmpty());
+
+        final DefaultCountDistribution.PMF<String> instance =
+            new DefaultCountDistribution.PMF<>(
+                Arrays.asList("a", "b", "a", "c"));
+        assertEquals(4, instance.getTotal());
+        assertEquals(0.5, instance.evaluate("a"), 0.0);
+        assertEquals(0.25, instance.evaluate("b"), 0.0);
+        assertEquals(0.0, instance.evaluate("d"), 0.0);
+        assertSame(instance, instance.getProbabilityFunction());
+    }
+
+    /**
+     * Tests class DefaultCountDistribution.DefaultFactory.
+     */
+    @Test
+    public void testDefaultFactory()
+    {
+        final DefaultCountDistribution.DefaultFactory<String> instance =
+            new DefaultCountDistribution.DefaultFactory<>();
+        PropertyChecker.checkGetSet(instance::getInitialDomainCapacity,
+            instance::setInitialDomainCapacity,
+            DefaultCountDistribution.DEFAULT_INITIAL_CAPACITY,
+            Arrays.asList(1, 20), Arrays.asList(0, -1));
+        assertEquals(7, new DefaultCountDistribution.DefaultFactory<String>(7)
+            .getInitialDomainCapacity());
+
+        final DefaultCountDistribution<String> created = instance.create();
+        assertTrue(created.isEmpty());
+        assertNotSame(created, instance.create());
+    }
+
 }

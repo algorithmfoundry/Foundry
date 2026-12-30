@@ -17,6 +17,7 @@ package gov.sandia.cognition.graph.community;
 import gov.sandia.cognition.graph.DenseMemoryGraph;
 import gov.sandia.cognition.graph.DirectedNodeEdgeGraph;
 import gov.sandia.cognition.graph.GraphMetrics;
+import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Random;
 import java.util.Set;
@@ -191,6 +192,71 @@ public class CommunityMetricsTest
             CommunityMetrics.computeOneNodePermanence(metrics, part, 9, graph), 1e-6);
         assertEquals(4.0 / 1.0 * (1.0 / 4.0) - (1 - 5.0 / 6.0),
             CommunityMetrics.computeOneNodePermanence(metrics, part, 3, graph), 1e-6);
+    }
+
+    /**
+     * Tests that the modularity is computed for a partitioning that doesn't
+     * already have it.
+     */
+    @Test
+    public void testModularityNotStored()
+    {
+        // Two triangles with an edge between them.
+        final DirectedNodeEdgeGraph<Integer> graph = new DenseMemoryGraph<>();
+        graph.addEdge(0, 1);
+        graph.addEdge(1, 2);
+        graph.addEdge(2, 0);
+        graph.addEdge(3, 4);
+        graph.addEdge(4, 5);
+        graph.addEdge(5, 3);
+        graph.addEdge(2, 3);
+        final NodePartitioning<Integer> partitioning =
+            new NodePartitioning<Integer>()
+        {
+            @Override
+            public int getNumPartitions()
+            {
+                return 2;
+            }
+
+            @Override
+            public Set<Integer> getPartitionMembers(
+                final int i)
+            {
+                return new HashSet<>(i == 0 ? Arrays.asList(0, 1, 2)
+                    : Arrays.asList(3, 4, 5));
+            }
+
+            @Override
+            public Set<Integer> getAllMembers()
+            {
+                return new HashSet<>(Arrays.asList(0, 1, 2, 3, 4, 5));
+            }
+
+            @Override
+            public int getPartition(
+                final Integer node)
+            {
+                return node / 3;
+            }
+
+            @Override
+            public int getPartitionById(
+                final int nodeId)
+            {
+                return this.getPartition(graph.getNode(nodeId));
+            }
+
+            @Override
+            public Double getModularity()
+            {
+                return null;
+            }
+        };
+
+        // Each has 3 of the 7 edges and half of the total degree.
+        assertEquals(2.0 * (3.0 / 7.0 - 0.25),
+            CommunityMetrics.computeModularity(graph, partitioning), 1e-12);
     }
 
 }

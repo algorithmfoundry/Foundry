@@ -26,8 +26,10 @@ import gov.sandia.cognition.math.matrix.mtj.decomposition.CholeskyDecompositionM
 import gov.sandia.cognition.statistics.MultivariateClosedFormComputableDistributionTestHarness;
 import gov.sandia.cognition.testutil.AssertUtil;
 import gov.sandia.cognition.testutil.CloneChecker;
+import gov.sandia.cognition.testutil.EqualsChecker;
 import gov.sandia.cognition.util.DefaultWeightedValue;
 import java.util.ArrayList;
+import java.util.Arrays;
 import static org.junit.Assert.assertThrows;
 
 /**
@@ -617,6 +619,109 @@ public class MultivariateGaussianTest
         AssertUtil.assertEquals(expected,
             MultivariateGaussian.WeightedMaximumLikelihoodEstimator.learn(
                 weighted, 0.0).getCovariance(), 1e-14);
+    }
+
+    /**
+     * Test of equals and hashCode methods, of class MultivariateGaussian.
+     */
+    public void testHashCode()
+    {
+        final Vector mean = VectorFactory.getDefault().copyValues(1.0, 2.0);
+        final Vector otherMean =
+            VectorFactory.getDefault().copyValues(1.0, 3.0);
+        final Matrix covariance =
+            MatrixFactory.getDefault().createIdentity(2, 2);
+        new EqualsChecker()
+            .addGroup(new MultivariateGaussian(mean, covariance),
+                new MultivariateGaussian(mean.clone(), covariance.clone()))
+            .addGroup(new MultivariateGaussian(otherMean, covariance))
+            .addGroup(new MultivariateGaussian(mean, covariance.scale(2.0)))
+            .check();
+    }
+
+    /**
+     * Tests that an inverse covariance that isn't symmetric is replaced by its
+     * average with its transpose.
+     */
+    public void testSetCovarianceInverseNotSymmetric()
+    {
+        final Matrix inverse = MatrixFactory.getDefault().copyArray(
+            new double[][] {{2.0, 1.25}, {0.75, 2.0}});
+        final Matrix original = inverse.clone();
+        final MultivariateGaussian instance = new MultivariateGaussian(2);
+        instance.setCovarianceInverse(inverse, 0.1);
+        assertEquals(MatrixFactory.getDefault().copyArray(
+            new double[][] {{2.0, 1.0}, {1.0, 2.0}}),
+            instance.getCovarianceInverse());
+        assertEquals(original, inverse);
+    }
+
+    /**
+     * Tests the sufficient statistics with no values, one value, and several.
+     * The expected numbers are computed by hand.
+     */
+    public void testSufficientStatisticsSmall()
+    {
+        final MultivariateGaussian.SufficientStatistic instance =
+            new MultivariateGaussian.SufficientStatistic(0.5);
+        final MultivariateGaussian.SufficientStatisticCovarianceInverse
+            inverse = new MultivariateGaussian
+                .SufficientStatisticCovarianceInverse(2.0);
+        assertEquals(0.5, instance.getDefaultCovariance());
+        assertEquals(2.0, inverse.getDefaultCovarianceInverse());
+        assertNull(instance.getMean());
+        assertNull(instance.getCovariance());
+        assertNull(inverse.getMean());
+        assertNull(inverse.getCovarianceInverse());
+
+        // With one value it uses the default covariance.
+        final VectorFactory<?> vectors = VectorFactory.getDefault();
+        final MatrixFactory<?> matrices = MatrixFactory.getDefault();
+        final Vector first = vectors.copyValues(1.0, 2.0);
+        instance.update(first);
+        inverse.update(first);
+        assertEquals(first, instance.getMean());
+        assertEquals(first, inverse.getMean());
+        AssertUtil.assertEquals(matrices.copyArray(
+            new double[][] {{0.5, 0.0}, {0.0, 0.5}}),
+            instance.getCovariance(), TOLERANCE);
+        AssertUtil.assertEquals(matrices.copyArray(
+            new double[][] {{2.0, 0.0}, {0.0, 2.0}}),
+            inverse.getCovarianceInverse(), TOLERANCE);
+
+        // The mean is (2, 4), and the differences from it are (-1, -2),
+        // (1, 0) and (0, 2).
+        for (final Vector value : Arrays.asList(
+            vectors.copyValues(3.0, 4.0), vectors.copyValues(2.0, 6.0)))
+        {
+            instance.update(value);
+            inverse.update(value);
+        }
+        final Vector mean = vectors.copyValues(2.0, 4.0);
+        final Matrix covariance = matrices.copyArray(
+            new double[][] {{1.25, 1.0}, {1.0, 4.25}});
+        final MultivariateGaussian result = new MultivariateGaussian(2);
+        instance.create(result);
+        AssertUtil.assertEquals(mean, result.getMean(), TOLERANCE);
+        AssertUtil.assertEquals(
+            covariance, result.getCovariance(), TOLERANCE);
+        AssertUtil.assertEquals(covariance.scale(2.0),
+            instance.getSumSquaredDifferences(), TOLERANCE);
+
+        final MultivariateGaussian inverseResult = new MultivariateGaussian(2);
+        inverse.create(inverseResult);
+        AssertUtil.assertEquals(mean, inverseResult.getMean(), TOLERANCE);
+        AssertUtil.assertEquals(
+            covariance, inverseResult.getCovariance(), TOLERANCE);
+        AssertUtil.assertEquals(covariance.inverse().scale(0.5),
+            inverse.getSumSquaredDifferencesInverse(), TOLERANCE);
+
+        instance.clear();
+        inverse.clear();
+        assertEquals(0, instance.getCount());
+        assertEquals(0, inverse.getCount());
+        assertNull(instance.getMean());
+        assertNull(inverse.getMean());
     }
 
 }

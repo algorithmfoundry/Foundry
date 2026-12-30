@@ -311,4 +311,65 @@ public class CategorizationTreeNodeTest
         instance.setIncomingValue(null);
         assertNull(instance.getIncomingValue());
     }
+
+    /**
+     * Tests that a clone has its own children, with the clone as their parent.
+     */
+    public void testCloneChildren()
+    {
+        final CategorizationTreeNode<Vector3, String, Boolean> instance =
+            new CategorizationTreeNode<Vector3, String, Boolean>(null, "root");
+        final CategorizationTreeNode<Vector3, String, Boolean> child =
+            new CategorizationTreeNode<Vector3, String, Boolean>(
+                instance, "child");
+        final CategorizationTreeNode<Vector3, String, Boolean> grandchild =
+            new CategorizationTreeNode<Vector3, String, Boolean>(
+                child, "grandchild");
+        instance.addChild(true, child);
+        child.addChild(false, grandchild);
+
+        final CategorizationTreeNode<Vector3, String, Boolean> clone =
+            instance.clone();
+        assertEquals(1, clone.getChildMap().size());
+        final CategorizationTreeNode<?, ?, ?> childClone =
+            (CategorizationTreeNode<?, ?, ?>) clone.getChildMap().get(true);
+        assertNotSame(child, childClone);
+        assertEquals("child", childClone.getOutputCategory());
+        assertSame(clone, childClone.getParent());
+        final CategorizationTreeNode<?, ?, ?> grandchildClone =
+            (CategorizationTreeNode<?, ?, ?>)
+                childClone.getChildMap().get(false);
+        assertNotSame(grandchild, grandchildClone);
+        assertEquals("grandchild", grandchildClone.getOutputCategory());
+        assertSame(childClone, grandchildClone.getParent());
+        assertEquals(2, grandchildClone.getDepth());
+
+        clone.addChild(false, grandchild);
+        assertEquals(1, instance.getChildMap().size());
+        assertSame(instance, child.getParent());
+    }
+
+    /**
+     * Test of getTreeSize method, of class CategorizationTreeNode.
+     */
+    public void testGetTreeSize()
+    {
+        final CategorizationTreeNode<Vector3, String, Boolean> instance =
+            new CategorizationTreeNode<Vector3, String, Boolean>();
+        assertEquals(1, instance.getTreeSize());
+
+        final CategorizationTreeNode<Vector3, String, Boolean> child =
+            new CategorizationTreeNode<Vector3, String, Boolean>(
+                instance, "child");
+        instance.addChild(true, child);
+        instance.addChild(false,
+            new CategorizationTreeNode<Vector3, String, Boolean>(
+                instance, "other"));
+        child.addChild(true,
+            new CategorizationTreeNode<Vector3, String, Boolean>(
+                child, "grandchild"));
+        assertEquals(4, instance.getTreeSize());
+        assertEquals(2, child.getTreeSize());
+    }
+
 }

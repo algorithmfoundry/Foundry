@@ -20,6 +20,7 @@ import gov.sandia.cognition.learning.function.distance.CosineDistanceMetric;
 import gov.sandia.cognition.learning.function.distance.EuclideanDistanceMetric;
 import gov.sandia.cognition.learning.function.distance.EuclideanDistanceSquaredMetric;
 import gov.sandia.cognition.math.Semimetric;
+import gov.sandia.cognition.math.Semimetric;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import java.util.ArrayList;
@@ -314,4 +315,60 @@ public class DBSCANClustererTest
                 instance.setNeighborhoodRadius(bad));
         }
     }
+
+    /**
+     * Tests the default settings.
+     */
+    public void testDefaults()
+    {
+        final DBSCANClusterer<Vector, DefaultCluster<Vector>> instance =
+            new DBSCANClusterer<Vector, DefaultCluster<Vector>>(
+                this.metric, this.creator);
+        assertEquals(DBSCANClusterer.DEFAULT_EPS,
+            instance.getNeighborhoodRadius());
+        assertEquals((double) DBSCANClusterer.DEFAULT_MIN_SAMPLES,
+            instance.getMinSamples());
+        assertSame(this.metric, instance.getMetric());
+    }
+
+    /**
+     * Tests that a point far from the others isn't in their clusters, which
+     * come after the one for noise. This is done with a metric, which uses a
+     * spatial index, and with a semimetric, which can't.
+     */
+    public void testClusteringWithNoise()
+    {
+        final Vector east = new Vector2(1.0, 0.0);
+        final Vector nearEast = new Vector2(1.0, 0.1);
+        final Vector north = new Vector2(0.0, 1.0);
+        final Vector nearNorth = new Vector2(0.1, 1.0);
+        final Vector southWest = new Vector2(-1.0, -1.0);
+        final ArrayList<Vector> elements = new ArrayList<Vector>(
+            Arrays.asList(east, southWest, north, nearEast, nearNorth));
+
+        final ArrayList<Semimetric<? super Vector>> metrics =
+            new ArrayList<Semimetric<? super Vector>>();
+        metrics.add(this.metric);
+        metrics.add(CosineDistanceMetric.INSTANCE);
+        for (final Semimetric<? super Vector> semimetric : metrics)
+        {
+            final DBSCANClusterer<Vector, DefaultCluster<Vector>> instance =
+                new DBSCANClusterer<Vector, DefaultCluster<Vector>>(
+                    0.2, 2, semimetric, this.creator);
+            final DBSCANClusterer<Vector, DefaultCluster<Vector>> clone =
+                instance.clone();
+            for (final DBSCANClusterer<Vector, DefaultCluster<Vector>> dbscan
+                : Arrays.asList(instance, clone))
+            {
+                assertEquals(3, dbscan.learn(elements).size());
+                assertEquals(Arrays.asList(east, nearEast),
+                    new ArrayList<Vector>(dbscan.getCluster(1).getMembers()));
+                assertEquals(Arrays.asList(north, nearNorth),
+                    new ArrayList<Vector>(dbscan.getCluster(2).getMembers()));
+                assertEquals(semimetric == this.metric,
+                    dbscan.getSpatialIndex() != null);
+            }
+        }
+    }
+
 }
