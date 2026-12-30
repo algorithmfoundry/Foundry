@@ -114,6 +114,7 @@ Changes since last release:
     * Added incrementLog, decrementLog and compact to AbstractLogNumberMap.
     * VectorReader and MatrixReader now refuse a null reader when created, not when reading.
     * ObjectUtil.cloneSmart now copies arrays and objects that inherit their clone method, such as LinkedHashMap.
+    * Fixed MTJ sparse matrix equals with a tolerance missing the last different element.
   * Learning:
     * Fixed Chebyshev and cosine distances ignoring some NaN elements.
     * Fixed normalized centroid creation modifying a zero first member.

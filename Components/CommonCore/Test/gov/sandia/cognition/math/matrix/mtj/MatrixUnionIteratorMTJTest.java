@@ -76,6 +76,82 @@ public class MatrixUnionIteratorMTJTest
     }
 
     /**
+     * Tests matrices that store different elements, where the last of them is
+     * left waiting after both iterators have run out.
+     */
+    public void testDifferentElements()
+    {
+        final SparseRowMatrix first = new SparseRowMatrix(2, 2);
+        first.setElement(0, 0, 0.001);
+        final SparseRowMatrix second = new SparseRowMatrix(2, 2);
+        second.setElement(1, 1, 5.0);
+
+        final MatrixUnionIterator instance =
+            new MatrixUnionIteratorMTJ(first, second);
+        assertTrue(instance.hasNext());
+        TwoMatrixEntry entry = instance.next();
+        assertEquals(0, entry.getRowIndex());
+        assertEquals(0, entry.getColumnIndex());
+        assertEquals(0.001, entry.getFirstValue());
+        assertEquals(0.0, entry.getSecondValue());
+        assertTrue(instance.hasNext());
+        entry = instance.next();
+        assertEquals(1, entry.getRowIndex());
+        assertEquals(1, entry.getColumnIndex());
+        assertEquals(0.0, entry.getFirstValue());
+        assertEquals(5.0, entry.getSecondValue());
+        assertFalse(instance.hasNext());
+        assertThrows(NoSuchElementException.class, () -> instance.next());
+
+        assertFalse(first.equals(second, 0.01));
+        assertFalse(second.equals(first, 0.01));
+        assertTrue(first.equals(second, 5.0));
+    }
+
+    /**
+     * Tests that equals for two sparse matrices, which uses the iterator, is
+     * the same as comparing every element, for each way of storing them.
+     */
+    public void testEqualsRandom()
+    {
+        final double tolerance = 0.5;
+        int equalCount = 0;
+        for (int trial = 0; trial < 500; trial++)
+        {
+            final AbstractMTJMatrix[] matrices = {
+                new SparseRowMatrix(3, 4), new SparseColumnMatrix(3, 4),
+                new SparseRowMatrix(3, 4), new SparseColumnMatrix(3, 4)};
+            for (final AbstractMTJMatrix matrix : matrices)
+            {
+                for (int k = random.nextInt(4); k > 0; k--)
+                {
+                    matrix.setElement(random.nextInt(3), random.nextInt(4),
+                        random.nextDouble());
+                }
+            }
+            for (final AbstractMTJMatrix first : matrices)
+            {
+                for (final AbstractMTJMatrix second : matrices)
+                {
+                    boolean expected = true;
+                    for (int i = 0; i < 3; i++)
+                    {
+                        for (int j = 0; j < 4; j++)
+                        {
+                            expected &= Math.abs(first.getElement(i, j)
+                                - second.getElement(i, j)) <= tolerance;
+                        }
+                    }
+                    assertEquals(expected, first.equals(second, tolerance));
+                    equalCount += expected ? 1 : 0;
+                }
+            }
+        }
+        // Both answers come up often.
+        assertTrue(equalCount > 1000 && equalCount < 7000);
+    }
+
+    /**
      * Test of next method, of class gov.sandia.isrc.math.matrix.MatrixUnionIterator.
      */
     public void testNext()
