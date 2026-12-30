@@ -26,11 +26,11 @@ import gov.sandia.cognition.statistics.distribution.BinomialDistribution;
 import gov.sandia.cognition.statistics.distribution.DefaultDataDistribution;
 import gov.sandia.cognition.statistics.distribution.MultivariateGaussian;
 import gov.sandia.cognition.testutil.AssertUtil;
+import gov.sandia.cognition.testutil.RandomUtil;
 import gov.sandia.cognition.util.WeightedValue;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
-import java.util.Random;
 import static org.junit.Assert.assertThrows;
 
 /**
@@ -567,7 +567,7 @@ public class HiddenMarkovModelTest
             MatrixFactory.getDefault().copyArray(
                 new double[][] {{0.0, 0.0}, {1.0, 1.0}}));
         assertEquals(Arrays.asList("1", "1", "1"),
-            zeroFirst.sample(createConstantRandom(0.0), 3));
+            zeroFirst.sample(RandomUtil.createFixedDouble(0.0), 3));
 
         // Subtracting the probabilities of nine equally likely states from the
         // largest random number leaves a tiny bit more than zero because of
@@ -577,7 +577,8 @@ public class HiddenMarkovModelTest
             VectorFactory.getDefault().createVector(k, 1.0 / k),
             MatrixFactory.getDefault().createMatrix(k, k, 1.0 / k));
         assertEquals(Arrays.asList("8", "8", "8"),
-            uniform.sample(createConstantRandom(Math.nextDown(1.0)), 3));
+            uniform.sample(
+                RandomUtil.createFixedDouble(Math.nextDown(1.0)), 3));
     }
 
     /**
@@ -622,26 +623,5 @@ public class HiddenMarkovModelTest
         }
         return new HiddenMarkovModel<>(
             initialProbability, transitionProbability, emissions);
-    }
-
-    /**
-     * Creates a random number generator that always gives the same value.
-     *
-     * @param   value
-     *      The value for nextDouble to give.
-     * @return
-     *      The random number generator.
-     */
-    private static Random createConstantRandom(
-        final double value)
-    {
-        return new Random(1)
-        {
-            @Override
-            public double nextDouble()
-            {
-                return value;
-            }
-        };
     }
 }

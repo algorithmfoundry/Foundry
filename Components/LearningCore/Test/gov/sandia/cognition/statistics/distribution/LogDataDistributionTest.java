@@ -14,6 +14,7 @@ import gov.sandia.cognition.math.UnsignedLogNumber;
 import gov.sandia.cognition.math.matrix.DefaultInfiniteVector;
 import gov.sandia.cognition.math.matrix.InfiniteVector;
 import gov.sandia.cognition.statistics.DataDistribution;
+import gov.sandia.cognition.testutil.RandomUtil;
 import gov.sandia.cognition.util.DefaultWeightedValue;
 import gov.sandia.cognition.util.WeightedValue;
 import java.util.ArrayList;
@@ -75,28 +76,6 @@ public class LogDataDistributionTest
         result.setLog("b", -1001.0);
         result.setLog("c", -1002.0);
         return result;
-    }
-
-    /**
-     * Creates a random number generator whose nextDouble always returns the
-     * given value.
-     *
-     * @param   value
-     *      The value for nextDouble to return.
-     * @return
-     *      The random number generator.
-     */
-    protected Random createFixedRandom(
-        final double value)
-    {
-        return new Random(1)
-        {
-            @Override
-            public double nextDouble()
-            {
-                return value;
-            }
-        };
     }
 
     /**
@@ -849,9 +828,9 @@ public class LogDataDistributionTest
         instance.set("b", 3.0);
         instance.set("c", 1.0);
         instance.set("c", 0.0);
-        assertEquals("b", instance.sample(this.createFixedRandom(0.0)));
+        assertEquals("b", instance.sample(RandomUtil.createFixedDouble(0.0)));
         assertEquals("b", instance.sample(
-            this.createFixedRandom(Math.nextDown(1.0))));
+            RandomUtil.createFixedDouble(Math.nextDown(1.0))));
 
         // Tiny values are sampled by their fractions.
         final LogDataDistribution<String> tiny = this.createTiny();
@@ -864,9 +843,9 @@ public class LogDataDistributionTest
         assertEquals(tiny.getFraction("a"), samples.getFraction("a"), 0.02);
         assertEquals(tiny.getFraction("b"), samples.getFraction("b"), 0.02);
         assertEquals(tiny.getFraction("c"), samples.getFraction("c"), 0.02);
-        assertEquals("a", tiny.sample(this.createFixedRandom(0.0)));
+        assertEquals("a", tiny.sample(RandomUtil.createFixedDouble(0.0)));
         assertEquals("c", tiny.sample(
-            this.createFixedRandom(Math.nextDown(1.0))));
+            RandomUtil.createFixedDouble(Math.nextDown(1.0))));
     }
 
     /**

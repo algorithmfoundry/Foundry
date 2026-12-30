@@ -20,6 +20,7 @@ import gov.sandia.cognition.statistics.distribution.BinomialDistribution;
 import gov.sandia.cognition.statistics.distribution.DefaultDataDistribution;
 import gov.sandia.cognition.statistics.distribution.ScalarDataDistribution;
 import gov.sandia.cognition.statistics.distribution.UniformIntegerDistribution;
+import gov.sandia.cognition.testutil.RandomUtil;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -286,7 +287,7 @@ public class ProbabilityMassFunctionUtilTest
     public void testSampleSingleNeverZeroProbability()
     {
         final List<String> domain = Arrays.asList("a", "b");
-        final Random smallest = createConstantRandom(0.0);
+        final Random smallest = RandomUtil.createFixedDouble(0.0);
         assertEquals("b", ProbabilityMassFunctionUtil.sampleSingle(
             new double[] {0.0, 1.0}, domain, smallest));
 
@@ -299,29 +300,8 @@ public class ProbabilityMassFunctionUtilTest
 
         // Subtracting 1/6 six times from the largest random number leaves a
         // tiny bit more than zero because of rounding.
-        final Random largest = createConstantRandom(Math.nextDown(1.0));
+        final Random largest = RandomUtil.createFixedDouble(Math.nextDown(1.0));
         assertEquals(6, ProbabilityMassFunctionUtil.sampleSingle(
             new UniformIntegerDistribution.PMF(1, 6), largest).intValue());
-    }
-
-    /**
-     * Creates a random number generator that always gives the same value.
-     *
-     * @param   value
-     *      The value for nextDouble to give.
-     * @return
-     *      The random number generator.
-     */
-    private static Random createConstantRandom(
-        final double value)
-    {
-        return new Random(1)
-        {
-            @Override
-            public double nextDouble()
-            {
-                return value;
-            }
-        };
     }
 }

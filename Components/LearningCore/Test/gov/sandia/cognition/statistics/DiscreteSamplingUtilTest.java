@@ -14,6 +14,7 @@
 package gov.sandia.cognition.statistics;
 
 import gov.sandia.cognition.math.matrix.VectorFactory;
+import gov.sandia.cognition.testutil.RandomUtil;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedList;
@@ -453,7 +454,7 @@ public class DiscreteSamplingUtilTest
     public void testSampleNeverZeroProportion()
     {
         // The smallest random number is zero.
-        final Random smallest = createConstantRandom(0.0);
+        final Random smallest = RandomUtil.createFixedDouble(0.0);
         final double[] zeroFirst = {0.0, 1.0};
         assertEquals(1, DiscreteSamplingUtil.sampleIndexFromProbabilities(
             smallest, zeroFirst));
@@ -468,7 +469,7 @@ public class DiscreteSamplingUtilTest
 
         // Subtracting 1/6 six times from the largest random number leaves a
         // tiny bit more than zero because of rounding.
-        final Random largest = createConstantRandom(Math.nextDown(1.0));
+        final Random largest = RandomUtil.createFixedDouble(Math.nextDown(1.0));
         final double sixth = 1.0 / 6.0;
         final double[] zeroLast =
             {sixth, sixth, sixth, sixth, sixth, sixth, 0.0};
@@ -478,26 +479,5 @@ public class DiscreteSamplingUtilTest
             largest, VectorFactory.getDefault().copyArray(zeroLast)));
         assertEquals(5, DiscreteSamplingUtil.sampleIndexFromProportions(
             largest, zeroLast));
-    }
-
-    /**
-     * Creates a random number generator that always gives the same value.
-     *
-     * @param   value
-     *      The value for nextDouble to give.
-     * @return
-     *      The random number generator.
-     */
-    private static Random createConstantRandom(
-        final double value)
-    {
-        return new Random(1)
-        {
-            @Override
-            public double nextDouble()
-            {
-                return value;
-            }
-        };
     }
 }
