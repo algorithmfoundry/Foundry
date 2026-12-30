@@ -403,6 +403,7 @@ public abstract class AbstractSparseMatrix
     public SparseVector solve(
         final AbstractMTJVector b )
     {
+        b.assertDimensionalityEquals( this.getNumRows() );
 
         int M = this.getNumRows();
         int N = this.getNumColumns();

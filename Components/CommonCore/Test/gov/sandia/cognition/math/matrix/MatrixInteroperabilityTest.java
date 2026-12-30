@@ -33,6 +33,7 @@ import static junit.framework.TestCase.assertTrue;
 import static org.junit.Assert.assertThrows;
 import org.junit.Before;
 import org.junit.Test;
+import org.junit.function.ThrowingRunnable;
 
 /**
  * Unit tests for the interoperability of different {@link Matrix} 
@@ -182,6 +183,107 @@ public class MatrixInteroperabilityTest
                     new double[][] {{2, 0, 0}, {0, 1, 0}, {0, 0, -1}}), a, 0.0);
             }
         }
+    }
+
+    /**
+     * Tests that operations on matrices and vectors whose sizes don't match
+     * throw DimensionalityMismatchException, and leave the matrix unchanged.
+     */
+    @Test
+    public void testDimensionalityMismatch()
+    {
+        final List<Matrix> matrices = new ArrayList<>();
+        for (final MatrixFactory<?> factory : getFactories())
+        {
+            matrices.add(factory.createMatrix(3, 3, 1.0));
+            matrices.add(factory.createMatrix(3, 2, 1.0));
+            matrices.add(factory.createMatrix(2, 3, 1.0));
+            matrices.add(factory.createMatrix(4, 4, 1.0));
+        }
+        matrices.add(SparseMatrixFactoryMTJ.INSTANCE.createWrapper(
+            new no.uib.cipr.matrix.sparse.FlexCompColMatrix(3, 2)));
+        matrices.add(new DiagonalMatrixFactoryMTJ().createIdentity(3, 3));
+        matrices.add(new CustomDiagonalMatrixFactory().createIdentity(4, 4));
+
+        for (final Matrix a : matrices)
+        {
+            final Matrix original = a.clone();
+            for (final Matrix b : matrices)
+            {
+                if (!a.checkSameDimensions(b))
+                {
+                    assertMismatch(() -> a.plus(b));
+                    assertMismatch(() -> a.plusEquals(b));
+                    assertMismatch(() -> a.minus(b));
+                    assertMismatch(() -> a.minusEquals(b));
+                    assertMismatch(() -> a.dotTimes(b));
+                    assertMismatch(() -> a.dotTimesEquals(b));
+                    assertMismatch(() -> a.scaledPlus(2.0, b));
+                    assertMismatch(() -> a.scaledPlusEquals(2.0, b));
+                    assertMismatch(() -> a.scaledMinus(2.0, b));
+                    assertMismatch(() -> a.scaledMinusEquals(2.0, b));
+                }
+                if (a.getNumColumns() != b.getNumRows())
+                {
+                    assertMismatch(() -> a.times(b));
+                }
+            }
+
+            for (final VectorFactory<?> factory
+                : VectorInteroperabilityTest.getFactories())
+            {
+                final Vector tooLong = factory.createVector(5, 1.0);
+                final Vector tooShort = factory.createVector(1, 1.0);
+                assertMismatch(() -> a.times(tooLong));
+                assertMismatch(() -> a.times(tooShort));
+                assertMismatch(() -> tooLong.times(a));
+                assertMismatch(() -> tooShort.times(a));
+            }
+            assertEquals(original, a, 0.0);
+        }
+    }
+
+    /**
+     * Tests that solving with a right side of the wrong size throws
+     * DimensionalityMismatchException.
+     */
+    @Test
+    public void testSolveDimensionalityMismatch()
+    {
+        final List<MatrixFactory<?>> mtjFactories = Arrays.asList(
+            new DenseMatrixFactoryMTJ(), new SparseMatrixFactoryMTJ(),
+            new DiagonalMatrixFactoryMTJ());
+        for (final MatrixFactory<?> factory : mtjFactories)
+        {
+            final Matrix a = factory.createIdentity(3, 3);
+            for (final int size : new int[] {2, 4})
+            {
+                assertMismatch(() -> a.solve(
+                    new DenseMatrixFactoryMTJ().createMatrix(size, 3)));
+                assertMismatch(() -> a.solve(
+                    new DenseVectorFactoryMTJ().createVector(size)));
+                assertMismatch(() -> a.solve(
+                    new SparseVectorFactoryMTJ().createVector(size)));
+            }
+        }
+
+        // The right side needs as many elements as there are rows, not
+        // columns. The sparse solver ignored the extra ones.
+        final Matrix wide = new SparseMatrixFactoryMTJ().createIdentity(2, 3);
+        assertMismatch(() -> wide.solve(
+            new DenseVectorFactoryMTJ().createVector(3, 1.0)));
+    }
+
+    /**
+     * Asserts that an operation throws DimensionalityMismatchException.
+     *
+     * @param   operation
+     *      The operation to run.
+     */
+    private static void assertMismatch(
+        final ThrowingRunnable operation)
+    {
+        assertThrows(DimensionalityMismatchException.class, operation);
     }
 
     /**
