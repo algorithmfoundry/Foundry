@@ -273,7 +273,56 @@ public class BetaBinomialDistributionTest
         assertEquals( x1, x2 );
     }
 
+    /**
+     * Tests that the estimator recovers a distribution from its mean and
+     * variance.
+     */
+    public void testMomentMatchingEstimatorLearnMoments()
+    {
+        final BetaBinomialDistribution[] distributions = {
+            new BetaBinomialDistribution(10, 2.0, 3.0),
+            new BetaBinomialDistribution(2, 0.5, 0.25),
+            new BetaBinomialDistribution(30, 10.0, 7.0),
+            new BetaBinomialDistribution(100, 1.0, 40.0)};
+        for (final BetaBinomialDistribution expected : distributions)
+        {
+            final BetaBinomialDistribution actual =
+                BetaBinomialDistribution.MomentMatchingEstimator.learn(
+                    expected.getN(), expected.getMeanAsDouble(),
+                    expected.getVariance());
+            assertEquals(expected.getN(), actual.getN());
+            assertEquals(expected.getShape(), actual.getShape(), TOLERANCE);
+            assertEquals(expected.getScale(), actual.getScale(), TOLERANCE);
+        }
+    }
 
+    /**
+     * Tests that the estimator matches the mean and variance of data.
+     */
+    public void testMomentMatchingEstimatorLearn()
+    {
+        final BetaBinomialDistribution.MomentMatchingEstimator instance =
+            new BetaBinomialDistribution.MomentMatchingEstimator();
+
+        // The mean is 8 / 5 and the variance is 9.2 / 4.
+        BetaBinomialDistribution result =
+            instance.learn(Arrays.asList(4, 0, 1, 2, 1));
+        assertEquals(4, result.getN());
+        assertEquals(1.6, result.getMeanAsDouble(), TOLERANCE);
+        assertEquals(2.3, result.getVariance(), TOLERANCE);
+
+        result = instance.learn(
+            new BetaBinomialDistribution(10, 2.0, 3.0).sample(RANDOM, 100000));
+        assertEquals(10, result.getN());
+        assertEquals(2.0, result.getShape(), 0.1);
+        assertEquals(3.0, result.getScale(), 0.1);
+
+        // No beta-binomial distribution has a variance this small, but the
+        // mean still matches.
+        result = instance.learn(Arrays.asList(5, 5, 5, 6));
+        assertEquals(6, result.getN());
+        assertEquals(5.25, result.getMeanAsDouble(), TOLERANCE);
+    }
 
 }
 

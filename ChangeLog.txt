@@ -187,6 +187,7 @@ Changes since last release:
     * Fixed MultiCategoryAdaBoost continuing after a member with no errors, which gave infinite and NaN weights.
     * Fixed CategoricalDistribution.getMean for parameters that don't sum to one.
     * Fixed ExponentialDistribution.CDF.inverse giving 0 for tiny probabilities.
+    * Fixed BetaBinomialDistribution.MomentMatchingEstimator giving wrong parameters.
     * Fixed HiddenMarkovModel.computeObservationLogLikelihood giving NaN after an impossible observation.
     * Fixed HiddenMarkovModel.computeObservationLogLikelihood giving infinity or wrong answers for very unlikely observations.
     * Fixed BaumWelchAlgorithm and HiddenMarkovModel.stateBeliefs giving NaN, and viterbi wrong states, for very unlikely observations.
