@@ -157,7 +157,7 @@ abstract public class IterativeMatrixSolver<Operator extends MatrixVectorMultipl
         this.rhs = copy.rhs;
         this.setTolerance(copy.tolerance);
         this.setMaxIterations(copy.maxIterations);
-        this.listeners = copy.listeners;
+        this.listeners = new HashSet<>(copy.listeners);
         this.iterationCounter = copy.iterationCounter;
         this.shouldStop = copy.shouldStop;
         this.result = copy.result;
@@ -199,7 +199,7 @@ abstract public class IterativeMatrixSolver<Operator extends MatrixVectorMultipl
             {
                 listener.stepEnded(this);
             }
-            if (residual < tolerance)
+            if (residual <= tolerance)
             {
                 break;
             }

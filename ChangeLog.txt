@@ -199,6 +199,7 @@ Changes since last release:
     * Fixed root finders sharing one bracketer and clones of minimizers sharing their line search.
     * Fixed clones of kernel functions, basis sets, clusters and BinaryCategorizerSelector sharing their contents with the original.
     * Fixed clones of parallel hidden Markov models, Dirichlet process mixture models and log likelihoods using the original's parameters or data.
+    * Fixed the iterative matrix solvers changing their initial guess and giving NaN when learning again or starting at the solution.
   * Text:
     * Preserved small counts in logarithmic term weights.
     * Fixed ParallelLatentDirichletAllocationVectorGibbsSampler failing on counts that are not integers.

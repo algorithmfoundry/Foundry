@@ -150,7 +150,8 @@ public class ConjugateGradientMatrixSolver
     final protected void initializeSolver(MatrixVectorMultiplier function)
     {
         this.A = function;
-        x = super.x0;
+        // The solver updates this in place, so leave the initial guess alone.
+        x = super.x0.clone();
         residual = rhs.minus(function.evaluate(x));
         d = residual;
         delta = residual.dotProduct(residual);
@@ -159,6 +160,12 @@ public class ConjugateGradientMatrixSolver
     @Override
     final protected double iterate()
     {
+        if (delta == 0.0)
+        {
+            // This is the solution, and a step from it would divide by zero.
+            return delta;
+        }
+
         Vector q = A.evaluate(d);
         double alpha = delta / (d.dotProduct(q));
         x.scaledPlusEquals(alpha, d);
