@@ -16,6 +16,7 @@ package gov.sandia.cognition.graph;
 
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
+import gov.sandia.cognition.math.MathUtil;
 import gov.sandia.cognition.util.DefaultKeyValuePair;
 import gov.sandia.cognition.collection.DoubleArrayList;
 import gov.sandia.cognition.collection.IntArrayList;
@@ -164,6 +165,7 @@ public class GraphMetrics<NodeNameType>
         perEdgeTriangleDensity = null;
         radius = diameter = Integer.MAX_VALUE;
         perNodeEccentricity = null;
+        perNodeBetweenCentrality = null;
         isWcc = null;
     }
 
@@ -1014,8 +1016,9 @@ public class GraphMetrics<NodeNameType>
             Pair<Integer, Integer> edge = graph.getEdgeEndpointIds(i);
             int di = degree(edge.getFirst());
             int dj = degree(edge.getSecond());
-            double density = (2.0 * numEdgeTriangles(i)) / ((double) (di + dj
-                - 2));
+            // This is zero for an edge with no others at its endpoints.
+            double density = MathUtil.divideOrZero(
+                2.0 * numEdgeTriangles(i), di + dj - 2);
             perEdgeTriangleDensity.add(density);
         }
     }
@@ -1071,9 +1074,6 @@ public class GraphMetrics<NodeNameType>
         perNodeEccentricity = new IntArrayList(n);
         int[] minEccentricity = new int[n];
         int[] maxEccentricity = new int[n];
-        radius = Integer.MAX_VALUE;
-        diameter = Integer.MIN_VALUE;
-        isWcc = true;
         Set<Integer> unvisitedNodes = new HashSet<>(n);
         // Initialize all values
         for (int i = 0; i < n; ++i)
@@ -1087,19 +1087,10 @@ public class GraphMetrics<NodeNameType>
                 unvisitedNodes.add(i);
             }
         }
-        // Handle special cases and get out of here
-        if (n == 1)
-        {
-            perNodeEccentricity.set(0, 0);
-        }
-        else if (n == 2)
-        {
-            if (numEdges() >= 1)
-            {
-                perNodeEccentricity.set(0, 1);
-                perNodeEccentricity.set(1, 1);
-            }
-        }
+        // Without a node of a higher degree, the only graphs that are connected
+        // are a single node and a single edge
+        isWcc = !unvisitedNodes.isEmpty() || n == 1
+            || (n == 2 && numEdges() == 1);
 
         while (!unvisitedNodes.isEmpty())
         {
@@ -1123,21 +1114,6 @@ public class GraphMetrics<NodeNameType>
                     "This should be impossible.  Please report bug.");
             }
             perNodeEccentricity.set(v, e_v);
-            radius = Math.min(radius, e_v);
-            diameter = Math.max(diameter, e_v);
-            for (int neighbor : neighborIds(v))
-            {
-                // Ignore self loops
-                if (neighbor == v)
-                {
-                    continue;
-                }
-                if (degree(neighbor) == 1)
-                {
-                    perNodeEccentricity.set(neighbor, e_v + 1);
-                    diameter = Math.max(diameter, e_v + 1);
-                }
-            }
             for (Iterator<Integer> iter = unvisitedNodes.iterator();
                 iter.hasNext();)
             {
@@ -1155,39 +1131,35 @@ public class GraphMetrics<NodeNameType>
                 if (minEccentricity[node] == maxEccentricity[node])
                 {
                     perNodeEccentricity.set(node, minEccentricity[node]);
-                    radius = Math.min(radius, minEccentricity[node]);
-                    diameter = Math.max(diameter, minEccentricity[node]);
                     iter.remove();
                 }
             }
         }
 
-        for (int i = 0; i < perNodeEccentricity.size(); ++i)
+        radius = Integer.MAX_VALUE;
+        diameter = isWcc ? 0 : Integer.MAX_VALUE;
+        for (int i = 0; i < n; ++i)
         {
-            // This node was never visited
-            if (perNodeEccentricity.get(i) == Integer.MAX_VALUE)
+            if (degree(i) == 0)
             {
-                // In this case, it's in a 2-node disconnected barbell
-                if ((degree(i) == 1) && (neighborIds(i).iterator().next() != i))
-                {
-                    perNodeEccentricity.set(i, 1);
-                    continue;
-                }
-                // In this case, it's in a 1-node spot
-                if (degree(i) == 0)
-                {
-                    perNodeEccentricity.set(i, 0);
-                    continue;
-                }
-                throw new RuntimeException("Found node " + i + " has degree "
-                    + degree(i) + ", but never visited?  Please report bug "
-                    + "with this exception and example graph");
+                perNodeEccentricity.set(i, 0);
             }
-        }
-        if (!isWcc)
-        {
-            radius = Integer.MAX_VALUE;
-            diameter = Integer.MAX_VALUE;
+            else if (degree(i) == 1)
+            {
+                // Every path from this node goes through its only neighbor. So
+                // it is one further than the neighbor from all other nodes, if
+                // the neighbor has any (besides itself in a self loop).
+                int neighbor = neighborIds(i).iterator().next();
+                int numOthers = numNeighbors(neighbor)
+                    - (neighborIds(neighbor).contains(neighbor) ? 1 : 0) - 1;
+                perNodeEccentricity.set(i, numOthers == 0 ? 1
+                    : perNodeEccentricity.get(neighbor) + 1);
+            }
+            if (isWcc)
+            {
+                radius = Math.min(radius, perNodeEccentricity.get(i));
+                diameter = Math.max(diameter, perNodeEccentricity.get(i));
+            }
         }
     }
 
@@ -1458,8 +1430,10 @@ public class GraphMetrics<NodeNameType>
             }
         }
         // Different from paper, but see https://en.wikipedia.org/wiki/Betweenness_centrality
-        // Normalize by number of pairs not including each node
-        double normalizeBy = 2.0 / ((n - 1) * (n - 2));
+        // Normalize by number of pairs not including each node, in both orders
+        // since the sums above have both. With one or two nodes there are no
+        // such pairs, so the values are zero.
+        double normalizeBy = MathUtil.divideOrZero(1.0, (n - 1.0) * (n - 2.0));
         for (int i = 0; i < n; ++i)
         {
             perNodeBetweenCentrality.set(i, normalizeBy
@@ -1468,7 +1442,10 @@ public class GraphMetrics<NodeNameType>
     }
 
     /**
-     * Returns the per-node betweenness centrality for the input node
+     * Returns the per-node betweenness centrality for the input node. This is
+     * the share of the pairs of other nodes, from 0 to 1, whose shortest path
+     * goes through the node. Pairs with several shortest paths count by the
+     * share of them that do. It ignores the direction of edges.
      *
      * @param nodeId The node whose betweenness centrality is requested
      * @return the per-node betweenness centrality for the input node
@@ -1483,7 +1460,10 @@ public class GraphMetrics<NodeNameType>
     }
 
     /**
-     * Returns the per-node betweenness centrality for the input node
+     * Returns the per-node betweenness centrality for the input node. This is
+     * the share of the pairs of other nodes, from 0 to 1, whose shortest path
+     * goes through the node. Pairs with several shortest paths count by the
+     * share of them that do. It ignores the direction of edges.
      *
      * @param node The node whose betweenness centrality is requested
      * @return the per-node betweenness centrality for the input node

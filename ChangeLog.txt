@@ -219,6 +219,8 @@ Changes since last release:
     * Argument checks in Louvain and CommunityComparisons now name the argument.
     * Fixed Louvain exceptions for levels past the end and for nodes that are not in the graph.
     * GraphWalker.probablisticSelect no longer selects weights of zero and refuses weights without a positive sum.
+    * Fixed GraphMetrics eccentricity of some leaf nodes, metrics of very small graphs, and clear keeping the betweenness.
+    * Fixed GraphMetrics betweenness centrality being twice what it should be.
   * Framework:
     * Fixed ModelFileHandler throwing ClassCastException for files without a model factory.
     * Fixed files being left open after reading CSV models.
