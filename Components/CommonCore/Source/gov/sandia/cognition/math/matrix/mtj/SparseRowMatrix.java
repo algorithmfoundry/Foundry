@@ -103,6 +103,30 @@ public class SparseRowMatrix
         return (FlexCompRowMatrix) super.getInternalMatrix();
     }
 
+    @Override
+    public void dotTimesEquals(
+        final AbstractMTJMatrix matrix )
+    {
+        if (matrix instanceof SparseRowMatrix)
+        {
+            // Walk the matching rows together, rather than searching for each
+            // element.
+            this.assertSameDimensions( matrix );
+            final FlexCompRowMatrix internal = this.getInternalMatrix();
+            final FlexCompRowMatrix other =
+                ((SparseRowMatrix) matrix).getInternalMatrix();
+            for (int i = 0; i < this.getNumRows(); i++)
+            {
+                SparseVector.intersectionDotTimesEquals(
+                    internal.getRow( i ), other.getRow( i ) );
+            }
+        }
+        else
+        {
+            super.dotTimesEquals( matrix );
+        }
+    }
+
     public SparseColumnMatrix transpose()
     {
         SparseColumnMatrix result = new SparseColumnMatrix(

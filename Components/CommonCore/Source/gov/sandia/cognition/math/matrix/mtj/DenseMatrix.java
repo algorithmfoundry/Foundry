@@ -202,6 +202,51 @@ public class DenseMatrix
 
     }
 
+    @Override
+    public void dotTimesEquals(
+        final AbstractMTJMatrix matrix )
+    {
+        this.assertSameDimensions( matrix );
+        final double[] data = this.getArray();
+        if (matrix instanceof DenseMatrix)
+        {
+            final double[] otherData = ((DenseMatrix) matrix).getArray();
+            for (int i = 0; i < data.length; i++)
+            {
+                data[i] *= otherData[i];
+            }
+        }
+        else if (matrix instanceof AbstractSparseMatrix)
+        {
+            // Visit only the elements the sparse matrix stores. The rest are
+            // zero. Dense matrices store their columns one after another.
+            final int rowCount = this.getNumRows();
+            final double[] products = new double[data.length];
+            for (final no.uib.cipr.matrix.MatrixEntry entry
+                : matrix.getInternalMatrix())
+            {
+                final int index = entry.column() * rowCount + entry.row();
+                products[index] = data[index] * entry.get();
+            }
+            System.arraycopy( products, 0, data, 0, data.length );
+        }
+        else if (matrix instanceof DiagonalMatrixMTJ)
+        {
+            // Everything off the diagonal is zero.
+            final double[] diagonal =
+                ((DiagonalMatrixMTJ) matrix).dotTimes( this ).getDiagonal();
+            this.zero();
+            for (int i = 0; i < diagonal.length; i++)
+            {
+                this.setElement( i, i, diagonal[i] );
+            }
+        }
+        else
+        {
+            super.dotTimesEquals( matrix );
+        }
+    }
+
     public DenseVector times(
         final AbstractMTJVector vector )
     {

@@ -48,6 +48,7 @@ Changes since last release:
     * Faster MTJ SparseVector hashCode.
     * Faster MTJ sums of two sparse vectors, which no longer store the zeros they compute.
     * Faster MTJ Euclidean distances with a sparse vector.
+    * Faster MTJ dotTimes for dense matrices and for sparse matrices stored the same way.
     * Element-wise products with an MTJ SparseVector are faster and treat unstored elements as zero, even against NaN.
     * Fixed IntArrayList.randomizeOrder never giving some orders.
     * Added getTopValueKeys and getBottomValueKeys to NumericMap (#20).

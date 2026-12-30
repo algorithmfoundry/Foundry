@@ -582,12 +582,25 @@ public class SparseVector
             return;
         }
 
-        // An element the other vector does not store gives zero, even for NaN.
         this.assertSameDimensionality(other);
-        final no.uib.cipr.matrix.sparse.SparseVector internal =
-            this.getInternalVector();
-        final no.uib.cipr.matrix.sparse.SparseVector otherInternal =
-            ((SparseVector) other).getInternalVector();
+        intersectionDotTimesEquals(this.getInternalVector(),
+            ((SparseVector) other).getInternalVector());
+    }
+
+    /**
+     * Multiplies each stored element of an MTJ sparse vector by the element of
+     * another one, and removes the zeros. An element the other vector does not
+     * store gives zero, even for NaN.
+     *
+     * @param   internal
+     *      The vector to change.
+     * @param   otherInternal
+     *      The vector to multiply by, with the same dimensionality.
+     */
+    protected static void intersectionDotTimesEquals(
+        final no.uib.cipr.matrix.sparse.SparseVector internal,
+        final no.uib.cipr.matrix.sparse.SparseVector otherInternal)
+    {
         final double[] values = internal.getRawData();
         int from = 0;
         for (int p = 0; p < internal.getUsed(); p++)
