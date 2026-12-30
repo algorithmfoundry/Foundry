@@ -709,8 +709,21 @@ public abstract class AbstractMTJMatrix
 
     public double normFrobenius()
     {
-        return this.internalMatrix.norm(
+        final double norm = this.internalMatrix.norm(
             no.uib.cipr.matrix.Matrix.Norm.Frobenius);
+        if (!Double.isNaN(norm))
+        {
+            return norm;
+        }
+
+        // MTJ divides by the largest value, which gives NaN when two are
+        // infinite. The sum of squares is NaN only if an element is.
+        double sum = 0.0;
+        for (final MatrixEntry entry : this)
+        {
+            sum += entry.getValue() * entry.getValue();
+        }
+        return Math.sqrt(sum);
     }
 
     @Override

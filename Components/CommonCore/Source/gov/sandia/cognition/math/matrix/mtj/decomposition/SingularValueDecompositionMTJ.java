@@ -15,6 +15,7 @@
 package gov.sandia.cognition.math.matrix.mtj.decomposition;
 
 import gov.sandia.cognition.math.matrix.decomposition.AbstractSingularValueDecomposition;
+import gov.sandia.cognition.math.MathUtil;
 import gov.sandia.cognition.math.OperationNotConvergedException;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.mtj.DenseMatrix;
@@ -35,7 +36,8 @@ public class SingularValueDecompositionMTJ
      * 
      * @param matrix DenseMatrix to be decomposed. Not modified.
      * @return New SingularValueDecompositionMTJ for the given matrix
-     * @throws OperationNotConvergedException If the SVD does not converge.
+     * @throws OperationNotConvergedException If the SVD does not converge, or
+     *         the matrix has NaN or infinite elements.
      */
     public static SingularValueDecompositionMTJ create(
         final Matrix matrix )
@@ -51,12 +53,20 @@ public class SingularValueDecompositionMTJ
      * Creates a new instance of SingularValueDecompositionMTJ
      * 
      * @param matrix DenseMatrix to be decomposed. Not modified.
-     * @throws OperationNotConvergedException If the SVD does not converge.
+     * @throws OperationNotConvergedException If the SVD does not converge, or
+     *         the matrix has NaN or infinite elements.
      */
     private SingularValueDecompositionMTJ(
         final DenseMatrix matrix )
         throws OperationNotConvergedException
     {
+        // LAPACK may never return for these.
+        if (!MathUtil.isAllFinite( matrix.getInternalMatrix().getData() ))
+        {
+            throw new OperationNotConvergedException(
+                "The matrix has NaN or infinite elements." );
+        }
+
         int numRows = matrix.getNumRows();
         int numColumns = matrix.getNumColumns();
 

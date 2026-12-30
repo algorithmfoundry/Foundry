@@ -1091,8 +1091,8 @@ public class DenseMatrix
      * operation). Also, note that V is returned, not V^t.
      *
      * @return The three matrices U, Sigma, and V from the SVD of this
-     * @throws IllegalStateException if LAPACK fails to decompose this for an
-     * unknown reason.
+     * @throws IllegalStateException if this has NaN or infinite elements, or
+     * LAPACK fails to decompose this for an unknown reason.
      */
     final public SVD svdDecompose()
     {
@@ -1112,6 +1112,12 @@ public class DenseMatrix
             return result;
         }
         double[] A = this.toBlas();
+        // LAPACK may never return for these.
+        if (!MathUtil.isAllFinite(A))
+        {
+            throw new IllegalStateException(
+                "The matrix has NaN or infinite elements.");
+        }
         int lda = m;
         int mindim = Math.min(m, n);
         double[] s = new double[mindim];
