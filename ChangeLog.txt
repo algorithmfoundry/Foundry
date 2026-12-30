@@ -65,6 +65,7 @@ Changes since last release:
     * Added CollectionUtil.countNonNull and findFirstK.
     * Added ArrayUtil.countNonZeros, gallopingSearch and createRange.
     * Added Matrix.incrementDiagonal.
+    * Added incrementAll and decrementAll to Vector and Matrix.
     * Added a regularized pseudoInverse to AbstractSingularValueDecomposition.
     * Added Matrix.assertIsSquare.
     * Matrix operations throw DimensionalityMismatchException for wrong sizes.
@@ -141,6 +142,8 @@ Changes since last release:
     * Fixed negative samples for small geometric and Yule-Simon parameters.
     * Added VectorStandardizer for normalizing features to zero mean and unit variance (#7).
     * Added UniqueBooleanVectorEncoderLearner for encoding categorical data as vectors, such as one-hot.
+    * Added NystromKernelApproximation for using linear learners in place of kernel ones (#28).
+    * Added RandomProjection for reducing dimensionality with a random matrix (#4).
     * Added unstandardize to linear and logistic regression functions (#73).
     * Fixed linear regression using the square of each example's weight.
     * Fixed squared error cost gradients being half the correct value; halve gradient descent learning rates to keep the same steps.
@@ -150,6 +153,7 @@ Changes since last release:
     * Added incremental and static versions of UnivariateLinearRegression and fixed its slope for identical inputs (#5).
     * Added an example of layering learners (#11).
     * PCA learners can now be combined with other learners.
+    * Fixed KernelPrincipalComponentsAnalysis not centering the data and giving wrong components for repeated eigenvalues. It now leaves out components with no variance.
     * StandardDistributionNormalizer can now be reversed and used to normalize outputs.
     * Fixed CompositeBatchLearnerPair.clone sharing its learners.
     * Fixed MaximumAPosterioriCategorizer choosing the wrong category for unlikely inputs, getMean never returning and clone sharing state.

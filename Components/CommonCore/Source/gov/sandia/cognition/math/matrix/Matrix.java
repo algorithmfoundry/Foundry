@@ -821,6 +821,51 @@ public interface Matrix
     }
 
     /**
+     * Adds a value to every element. For a sparse matrix this includes the
+     * elements it does not store, so a nonzero value fills it in. A diagonal
+     * matrix cannot store the result, so it throws an exception unless its
+     * only element is on the diagonal. Adding zero leaves storage unchanged.
+     *
+     * @param   value
+     *      The value to add to each element.
+     * @since   4.1.0
+     */
+    public default void incrementAll(
+        final double value)
+    {
+        if (value == 0.0)
+        {
+            return;
+        }
+        final int rowCount = this.getNumRows();
+        final int columnCount = this.getNumColumns();
+        for (int i = 0; i < rowCount; i++)
+        {
+            for (int j = 0; j < columnCount; j++)
+            {
+                this.increment(i, j, value);
+            }
+        }
+    }
+
+    /**
+     * Subtracts a value from every element. For a sparse matrix this includes
+     * the elements it does not store, so a nonzero value fills it in. A
+     * diagonal matrix cannot store the result, so it throws an exception
+     * unless its only element is on the diagonal. Subtracting zero leaves
+     * storage unchanged.
+     *
+     * @param   value
+     *      The value to subtract from each element.
+     * @since   4.1.0
+     */
+    public default void decrementAll(
+        final double value)
+    {
+        this.incrementAll(-value);
+    }
+
+    /**
      * Defines the functionality for a consumer of matrix elements, which are a
      * row index, a column index and a value. Typically this interface is used
      * in conjunction with the Matrix forEachEntry method.

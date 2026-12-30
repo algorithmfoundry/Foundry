@@ -202,10 +202,7 @@ public class FactorizationMachineAlternatingLeastSquares
             
             // Update the running errors.
             final double biasChange = oldBias - newBias;
-            for (int i = 0; i < this.dataSize; i++)
-            {
-                errors.increment(i, biasChange);
-            }
+            errors.incrementAll(biasChange);
             this.totalChange += Math.abs(biasChange);
         }
         

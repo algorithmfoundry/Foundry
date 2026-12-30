@@ -744,4 +744,16 @@ public class DiagonalMatrixMTJTest
         assertThrows(IllegalArgumentException.class, () ->
             instance.getSubMatrix(0, 1, 2, 1));
     }
+
+    /**
+     * Tests incrementAll, whose result a diagonal matrix cannot store.
+     */
+    public void testIncrementAll()
+    {
+        final DiagonalMatrixMTJ instance = new DiagonalMatrixMTJ(3);
+        instance.incrementAll(0.0);
+        assertTrue(instance.isZero());
+        assertThrows(IndexOutOfBoundsException.class, () ->
+            instance.incrementAll(1.0));
+    }
 }

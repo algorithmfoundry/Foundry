@@ -2140,4 +2140,61 @@ abstract public class MatrixTestHarness
             assertEquals(4.0, matrix.getElement(0, 1), 0.0);
         }
     }
+
+    /**
+     * Test of incrementAll method, of class Matrix.
+     */
+    public void testIncrementAll()
+    {
+        this.createMatrix(0, 3).incrementAll(1.0);
+        this.createMatrix(3, 0).incrementAll(1.0);
+        for (int rows = 2; rows <= 3; rows++)
+        {
+            final Matrix matrix = this.createMatrix(rows, 5 - rows);
+            matrix.setElement(0, 0, 3.0);
+            matrix.setElement(0, 1, 4.0);
+            final Matrix original = matrix.clone();
+
+            final int entries = matrix.getEntryCount();
+            matrix.incrementAll(0.0);
+            assertEquals(original, matrix);
+            assertEquals(entries, matrix.getEntryCount());
+
+            matrix.incrementAll(-3.0);
+            for (int i = 0; i < matrix.getNumRows(); i++)
+            {
+                for (int j = 0; j < matrix.getNumColumns(); j++)
+                {
+                    assertEquals(original.getElement(i, j) - 3.0,
+                        matrix.getElement(i, j), 0.0);
+                }
+            }
+        }
+    }
+
+    /**
+     * Test of decrementAll method, of class Matrix.
+     */
+    public void testDecrementAll()
+    {
+        final Matrix matrix = this.createMatrix(2, 3);
+        matrix.setElement(0, 0, 3.0);
+        matrix.setElement(0, 1, 4.0);
+        final Matrix original = matrix.clone();
+
+        final int entries = matrix.getEntryCount();
+        matrix.decrementAll(0.0);
+        assertEquals(original, matrix);
+        assertEquals(entries, matrix.getEntryCount());
+
+        matrix.decrementAll(3.0);
+        for (int i = 0; i < matrix.getNumRows(); i++)
+        {
+            for (int j = 0; j < matrix.getNumColumns(); j++)
+            {
+                assertEquals(original.getElement(i, j) - 3.0,
+                    matrix.getElement(i, j), 0.0);
+            }
+        }
+    }
 }

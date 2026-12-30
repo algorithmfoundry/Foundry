@@ -4473,4 +4473,35 @@ public class MatrixCorrectnessTest
         assertThrows(IllegalArgumentException.class, () ->
             entry.setColumnIndex(-1));
     }
+
+    /**
+     * Tests incrementAll, whose result a diagonal matrix cannot store.
+     */
+    @Test
+    public void testIncrementAll()
+    {
+        for (final Matrix matrix
+            : new Matrix[] { new DenseMatrix(2, 3), new SparseMatrix(2, 3) })
+        {
+            matrix.setElement(0, 1, 3.0);
+            final int entries = matrix.getEntryCount();
+            matrix.incrementAll(0.0);
+            assertEquals(entries, matrix.getEntryCount());
+
+            matrix.incrementAll(-3.0);
+            final Matrix expected = new DenseMatrix(2, 3);
+            expected.setElement(0, 0, -3.0);
+            expected.setElement(0, 2, -3.0);
+            expected.setElement(1, 0, -3.0);
+            expected.setElement(1, 1, -3.0);
+            expected.setElement(1, 2, -3.0);
+            assertTrue(expected.equals(matrix, 0.0));
+        }
+
+        final DiagonalMatrix diagonal = new DiagonalMatrix(3);
+        diagonal.incrementAll(0.0);
+        assertTrue(diagonal.isZero());
+        assertThrows(IllegalArgumentException.class, () ->
+            diagonal.incrementAll(1.0));
+    }
 }
