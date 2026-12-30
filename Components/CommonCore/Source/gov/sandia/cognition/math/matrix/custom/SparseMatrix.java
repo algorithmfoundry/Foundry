@@ -17,6 +17,7 @@ import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.collection.ArrayUtil;
 import gov.sandia.cognition.math.ComplexNumber;
+import gov.sandia.cognition.math.MathUtil;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixEntry;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
@@ -1804,8 +1805,8 @@ public class SparseMatrix
             {
                 ++rowNum;
             }
-            if (Math.abs(values[i] - get(columnIndices[i], rowNum))
-                > effectiveZero)
+            if (!MathUtil.equals(values[i], get(columnIndices[i], rowNum),
+                effectiveZero))
             {
                 return false;
             }
@@ -1860,7 +1861,7 @@ public class SparseMatrix
 
         for (double d : values)
         {
-            if (Math.abs(d) > effectiveZero)
+            if (!(Math.abs(d) <= effectiveZero))
             {
                 return false;
             }

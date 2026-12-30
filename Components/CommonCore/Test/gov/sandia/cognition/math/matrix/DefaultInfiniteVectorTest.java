@@ -120,4 +120,25 @@ public class DefaultInfiniteVectorTest
         assertTrue( instance.size() < s1 );
     }
 
+    /**
+     * Tests that a NaN isn't taken for a zero, and that the infinity norm
+     * with one is NaN, but the minimum and maximum ignore it.
+     */
+    public void testNaN()
+    {
+        final DefaultInfiniteVector<String> instance =
+            new DefaultInfiniteVector<>();
+        instance.set("a", Double.NaN);
+        assertFalse(instance.isZero());
+        assertFalse(instance.isZero(2.0));
+        assertEquals(Double.NaN, instance.normInfinity());
+        assertEquals(Double.POSITIVE_INFINITY, instance.getMinValue());
+        assertEquals(Double.NEGATIVE_INFINITY, instance.getMaxValue());
+
+        instance.set("c", -3.0);
+        assertEquals(Double.NaN, instance.normInfinity());
+        assertEquals(-3.0, instance.getMinValue());
+        assertEquals(-3.0, instance.getMaxValue());
+    }
+
 }

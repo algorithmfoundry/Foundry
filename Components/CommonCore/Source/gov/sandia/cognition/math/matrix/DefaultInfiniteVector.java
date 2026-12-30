@@ -153,11 +153,15 @@ public class DefaultInfiniteVector<KeyType>
         for (ScalarMap.Entry<KeyType> entry : this.entrySet())
         {
             final double value = Math.abs(entry.getValue());
-            if (value > max)
+            if (!(value <= max))
             {
+                // The value is larger or NaN.
+                if (Double.isNaN(value))
+                {
+                    return value;
+                }
                 max = value;
             }
-
         }
         return max;
     }
@@ -193,6 +197,8 @@ public class DefaultInfiniteVector<KeyType>
         final double dotProduct = this.dotProduct(other);
         if (dotProduct == 0.0)
         {
+            // Stop here for speed, though this misses a NaN that only meets
+            // elements the other vector doesn't store.
             return 0.0;
         }
         else
@@ -428,7 +434,7 @@ public class DefaultInfiniteVector<KeyType>
         for (Map.Entry<KeyType, MutableDouble> entry : this.map.entrySet())
         {
             final double v1 = entry.getValue().value;
-            if (Math.abs(v1) > effectiveZero)
+            if (!(Math.abs(v1) <= effectiveZero))
             {
                 return false;
             }

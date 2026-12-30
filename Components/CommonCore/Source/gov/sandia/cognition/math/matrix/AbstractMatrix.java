@@ -486,7 +486,7 @@ public abstract class AbstractMatrix
     {
         for (MatrixEntry e : this)
         {
-            if (Math.abs(e.getValue()) > effectiveZero)
+            if (!(Math.abs(e.getValue()) <= effectiveZero))
             {
                 return false;
             }

@@ -68,7 +68,8 @@ public class CosineDistanceMetric
         final double firstNormSquared = firstVector.norm2Squared();
         final double secondNormSquared = secondVector.norm2Squared();
 
-        if (dotProduct == 0.0)
+        if (dotProduct == 0.0 && !Double.isNaN(firstNormSquared)
+            && !Double.isNaN(secondNormSquared))
         {
             if (firstNormSquared == 0.0 && secondNormSquared == 0.0)
             {

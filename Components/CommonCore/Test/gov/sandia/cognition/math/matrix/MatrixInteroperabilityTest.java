@@ -28,6 +28,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Random;
 import junit.framework.TestCase;
+import static junit.framework.TestCase.assertFalse;
 import static junit.framework.TestCase.assertTrue;
 import static org.junit.Assert.assertThrows;
 import org.junit.Before;
@@ -725,6 +726,68 @@ public class MatrixInteroperabilityTest
             matrix.increment(0, 1, -2.0);
             TestCase.assertEquals(3.0, matrix.get(1, 0));
             TestCase.assertEquals(0.0, matrix.get(0, 1));
+        }
+    }
+
+    /**
+     * Tests that a NaN isn't taken for a zero, and isn't symmetric with
+     * anything but another NaN.
+     */
+    @Test
+    public void testNaN()
+    {
+        final Double[][] values =
+        {
+            {1.0, null, null}, {null, null, Double.NaN}, {null, 2.0, null}
+        };
+        for (final Matrix matrix : createMatrices(values))
+        {
+            assertFalse(matrix.isSymmetric());
+            assertFalse(matrix.isSymmetric(5.0));
+            assertFalse(matrix.transpose().isSymmetric());
+            matrix.set(2, 1, Double.NaN);
+            assertTrue(matrix.isSymmetric());
+            matrix.set(2, 1, 0.0);
+            assertFalse(matrix.isSymmetric());
+
+            matrix.set(0, 0, 0.0);
+            assertFalse(matrix.isZero());
+            assertFalse(matrix.isZero(2.0));
+        }
+
+        for (final Matrix d : createDiagonals(4.0, Double.NaN, 0.0))
+        {
+            assertTrue(d.isSymmetric());
+            assertFalse(d.isZero());
+            assertFalse(d.isZero(5.0));
+            for (final Matrix inverse : Arrays.asList(
+                d.pseudoInverse(), d.pseudoInverse(1.0)))
+            {
+                TestCase.assertEquals(0.25, inverse.get(0, 0));
+                TestCase.assertEquals(Double.NaN, inverse.get(1, 1));
+                TestCase.assertEquals(0.0, inverse.get(2, 2));
+            }
+        }
+    }
+
+    /**
+     * Tests that equal infinities are symmetric and opposite ones aren't.
+     */
+    @Test
+    public void testIsSymmetricInfinity()
+    {
+        final Double[][] values =
+        {
+            {null, Double.POSITIVE_INFINITY}, {Double.POSITIVE_INFINITY, null}
+        };
+        for (final Matrix matrix : createMatrices(values))
+        {
+            assertTrue(matrix.isSymmetric());
+            assertTrue(matrix.isSymmetric(1.0));
+            matrix.set(1, 0, Double.NEGATIVE_INFINITY);
+            assertFalse(matrix.isSymmetric());
+            matrix.set(1, 0, 3.0);
+            assertFalse(matrix.isSymmetric(1.0));
         }
     }
 

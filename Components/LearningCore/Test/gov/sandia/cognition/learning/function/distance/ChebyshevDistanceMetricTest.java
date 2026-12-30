@@ -12,6 +12,7 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import gov.sandia.cognition.math.matrix.Vectorizable;
+import java.util.Arrays;
 
 /**
  * Unit tests for class: ChebyshevDistanceMetric
@@ -116,5 +117,21 @@ public class ChebyshevDistanceMetricTest
         }
     }
 
+    /**
+     * Tests that the distance to a vector with a NaN is NaN.
+     */
+    public void testEvaluateNaN()
+    {
+        final ChebyshevDistanceMetric instance = new ChebyshevDistanceMetric();
+        for (final VectorFactory<?> factory : Arrays.asList(
+            VectorFactory.getDenseDefault(), VectorFactory.getSparseDefault()))
+        {
+            final Vector x = factory.copyValues(Double.NaN, 0.0);
+            final Vector y = factory.copyValues(0.0, 1.0);
+            assertEquals(Double.NaN, instance.evaluate(x, y));
+            assertEquals(Double.NaN, instance.evaluate(y, x));
+            assertEquals(Double.NaN, instance.evaluate(x, x));
+        }
+    }
 
 }

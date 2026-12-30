@@ -440,6 +440,106 @@ public class VectorInteroperabilityTest
     }
 
     /**
+     * Tests that a NaN isn't taken for a zero, and that the infinity norm
+     * with one is NaN.
+     */
+    @Test
+    public void testNaN()
+    {
+        for (final VectorFactory<?> factory : getFactories())
+        {
+            final Vector vector = factory.createVector(3);
+            vector.set(1, Double.NaN);
+            assertFalse(vector.isZero());
+            assertFalse(vector.isZero(2.0));
+            TestCase.assertEquals(Double.NaN, vector.normInfinity());
+            vector.set(2, 5.0);
+            TestCase.assertEquals(Double.NaN, vector.normInfinity());
+        }
+    }
+
+    /**
+     * Tests that the cosine with a zero vector is zero, even when the squared
+     * norm of the other vector overflows.
+     */
+    @Test
+    public void testCosineWithZero()
+    {
+        for (final VectorFactory<?> factory : getFactories())
+        {
+            final Vector zero = factory.createVector(2);
+            TestCase.assertEquals(0.0, zero.cosine(zero));
+            for (final double value : new double[] {-3.0, 1e200})
+            {
+                final Vector vector = factory.copyValues(value, 0.0);
+                TestCase.assertEquals(0.0, zero.cosine(vector));
+                TestCase.assertEquals(0.0, vector.cosine(zero));
+            }
+        }
+    }
+
+    /**
+     * Tests that the minimum and maximum ignore NaN.
+     */
+    @Test
+    public void testMinAndMaxIgnoreNaN()
+    {
+        for (final VectorFactory<?> factory : getFactories())
+        {
+            final Vector vector = factory.copyValues(
+                Double.NaN, 3.0, -2.0, Double.NaN);
+            TestCase.assertEquals(-2.0, vector.getMinValue());
+            TestCase.assertEquals(3.0, vector.getMaxValue());
+
+            final Vector onlyNaN = factory.copyValues(Double.NaN, Double.NaN);
+            TestCase.assertEquals(
+                Double.POSITIVE_INFINITY, onlyNaN.getMinValue());
+            TestCase.assertEquals(
+                Double.NEGATIVE_INFINITY, onlyNaN.getMaxValue());
+        }
+    }
+
+    /**
+     * Tests scaling by zero, which gives NaN for NaN and infinities, and
+     * leaves nothing stored for other elements of an MTJ sparse vector.
+     */
+    @Test
+    public void testScaleByZero()
+    {
+        for (final VectorFactory<?> factory : getFactories())
+        {
+            final Vector vector = factory.copyValues(Double.NaN, 2.0, 0.0,
+                Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY);
+            final Vector scaled = vector.scale(0.0);
+            assertTrue(factory.copyValues(
+                Double.NaN, 0.0, 0.0, Double.NaN, Double.NaN).equals(scaled));
+            if (factory instanceof SparseVectorFactoryMTJ)
+            {
+                TestCase.assertEquals(3, scaled.getEntryCount());
+            }
+
+            final Vector finite = factory.copyValues(0.0, 2.0, -3.0);
+            finite.scaleEquals(0.0);
+            assertTrue(finite.isZero());
+            if (factory instanceof SparseVectorFactoryMTJ)
+            {
+                TestCase.assertEquals(0, finite.getEntryCount());
+            }
+
+            // Elements can still be set afterwards.
+            finite.set(2, 4.0);
+            finite.set(0, 1.0);
+            assertTrue(factory.copyValues(1.0, 0.0, 4.0).equals(finite));
+
+            final Vector infinite =
+                factory.copyValues(Double.POSITIVE_INFINITY, 1.0);
+            final Vector expected = factory.copyValues(Double.NaN, 0.0);
+            assertTrue(expected.equals(infinite.unitVector()));
+            assertTrue(expected.equals(VectorUtil.divideBySum(infinite)));
+        }
+    }
+
+    /**
      * Tests that setting elements that are not stored to zero, or adding zero
      * to them, does not store them in a sparse vector.
      */
