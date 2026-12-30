@@ -254,7 +254,7 @@ public class BaumWelchAlgorithm<ObservationType>
         for( Collection<? extends ObservationType> sequence : this.multicollection.subCollections() )
         {
             ArrayList<Vector> b =
-                this.result.computeObservationLikelihoods( sequence );
+                this.result.computeRelativeLikelihoods( sequence );
             ArrayList<WeightedValue<Vector>> alphas =
                 this.result.computeForwardProbabilities( b, normalize );
             ArrayList<WeightedValue<Vector>> betas =

@@ -328,10 +328,6 @@ public class BaumWelchAlgorithmTest
      */
     public void testMultiSequenceMatchesAllPaths()
     {
-        BaumWelchAlgorithm<Vector> learner = this.createInstance();
-        HiddenMarkovModel<Vector> initial = learner.getInitialGuess().clone();
-        final int numStates = initial.getNumStates();
-
         HiddenMarkovModel<Vector> target = this.createHMMInstance();
         ArrayList<ArrayList<Vector>> sequences =
             new ArrayList<ArrayList<Vector>>();
@@ -339,6 +335,41 @@ public class BaumWelchAlgorithmTest
         sequences.add( target.sample(RANDOM, 2) );
         sequences.add( target.sample(RANDOM, 6) );
         sequences.add( target.sample(RANDOM, 4) );
+        this.checkMatchesAllPaths( sequences );
+    }
+
+    /**
+     * Tests one iteration with observations whose likelihoods are too small
+     * for a double in every state.
+     */
+    public void testOutliersMatchAllPaths()
+    {
+        final HiddenMarkovModel<Vector> target = this.createHMMInstance();
+        final ArrayList<ArrayList<Vector>> sequences = new ArrayList<>();
+        for (int i = 0; i < 3; i++)
+        {
+            final ArrayList<Vector> sequence = target.sample(RANDOM, 5);
+            sequence.get(2 * i).plusEquals(VectorFactory.getDefault()
+                .createVector(
+                    HiddenMarkovModelTest.DEFAULT_OBSERVATION_DIM, 60.0));
+            sequences.add(sequence);
+        }
+        this.checkMatchesAllPaths(sequences);
+    }
+
+    /**
+     * Checks one iteration against the expected counts from adding up every
+     * possible path of states.
+     *
+     * @param   sequences
+     *      The sequences to learn from.
+     */
+    private void checkMatchesAllPaths(
+        final ArrayList<ArrayList<Vector>> sequences)
+    {
+        BaumWelchAlgorithm<Vector> learner = this.createInstance();
+        HiddenMarkovModel<Vector> initial = learner.getInitialGuess().clone();
+        final int numStates = initial.getNumStates();
 
         Vector starts = VectorFactory.getDefault().createVector( numStates );
         Matrix transitions =
