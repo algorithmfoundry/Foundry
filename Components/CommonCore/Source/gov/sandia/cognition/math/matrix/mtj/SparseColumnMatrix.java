@@ -317,6 +317,29 @@ public class SparseColumnMatrix
     }
 
     @Override
+    public void scaledPlusEquals(
+        final double scaleFactor,
+        final AbstractMTJMatrix other )
+    {
+        if (other instanceof SparseColumnMatrix)
+        {
+            // Add the matching columns, since MTJ would search for each element
+            // and shift the ones after it to insert it.
+            this.assertSameDimensions( other );
+            final SparseColumnMatrix sparse = (SparseColumnMatrix) other;
+            for (int j = 0; j < this.getNumColumns(); j++)
+            {
+                this.getColumn( j ).scaledPlusEquals(
+                    scaleFactor, sparse.getColumn( j ) );
+            }
+        }
+        else
+        {
+            super.scaledPlusEquals( scaleFactor, other );
+        }
+    }
+
+    @Override
     public void dotTimesEquals(
         final AbstractMTJMatrix matrix )
     {

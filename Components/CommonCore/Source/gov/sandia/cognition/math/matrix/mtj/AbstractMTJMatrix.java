@@ -326,8 +326,7 @@ public abstract class AbstractMTJMatrix
     public void plusEquals(
         final AbstractMTJMatrix matrix)
     {
-        this.assertSameDimensions(matrix);
-        this.internalMatrix.add(matrix.internalMatrix);
+        this.scaledPlusEquals(1.0, matrix);
     }
 
     @Override
@@ -354,10 +353,7 @@ public abstract class AbstractMTJMatrix
     public void minusEquals(
         final AbstractMTJMatrix matrix)
     {
-        this.assertSameDimensions(matrix);
-        double additionScaleFactor = -1.0;
-        this.internalMatrix.add(additionScaleFactor,
-            matrix.internalMatrix);
+        this.scaledPlusEquals(-1.0, matrix);
     }
 
     @Override

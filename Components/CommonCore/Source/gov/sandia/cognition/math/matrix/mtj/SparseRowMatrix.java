@@ -104,6 +104,29 @@ public class SparseRowMatrix
     }
 
     @Override
+    public void scaledPlusEquals(
+        final double scaleFactor,
+        final AbstractMTJMatrix other )
+    {
+        if (other instanceof SparseRowMatrix)
+        {
+            // Add the matching rows, since MTJ would search for each element
+            // and shift the ones after it to insert it.
+            this.assertSameDimensions( other );
+            final SparseRowMatrix sparse = (SparseRowMatrix) other;
+            for (int i = 0; i < this.getNumRows(); i++)
+            {
+                this.getRow( i ).scaledPlusEquals(
+                    scaleFactor, sparse.getRow( i ) );
+            }
+        }
+        else
+        {
+            super.scaledPlusEquals( scaleFactor, other );
+        }
+    }
+
+    @Override
     public void dotTimesEquals(
         final AbstractMTJMatrix matrix )
     {
