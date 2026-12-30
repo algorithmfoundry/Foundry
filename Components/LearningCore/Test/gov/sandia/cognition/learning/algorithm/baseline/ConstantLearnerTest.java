@@ -8,7 +8,7 @@
 
 package gov.sandia.cognition.learning.algorithm.baseline;
 
-import gov.sandia.cognition.learning.test.PropertyChecker;
+import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.Arrays;
 import org.junit.After;
 import org.junit.AfterClass;

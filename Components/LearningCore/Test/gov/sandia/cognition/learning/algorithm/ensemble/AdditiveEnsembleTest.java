@@ -11,7 +11,7 @@ package gov.sandia.cognition.learning.algorithm.ensemble;
 import java.util.List;
 import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.learning.function.scalar.LinearFunction;
-import gov.sandia.cognition.learning.test.PropertyChecker;
+import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.ArrayList;
 import java.util.Arrays;
 import org.junit.Test;

@@ -14,7 +14,7 @@
 
 package gov.sandia.cognition.learning.function;
 
-import gov.sandia.cognition.learning.test.PropertyChecker;
+import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.Arrays;
 import junit.framework.TestCase;
 

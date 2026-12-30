@@ -9,8 +9,8 @@
 package gov.sandia.cognition.learning.algorithm.factor.machine;
 
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
-import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.VectorFactory;
+import gov.sandia.cognition.testutil.PropertyChecker;
 import gov.sandia.cognition.util.NamedValue;
 import java.util.Arrays;
 import java.util.Collections;

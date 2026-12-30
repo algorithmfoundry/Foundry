@@ -18,9 +18,9 @@ import gov.sandia.cognition.learning.algorithm.regression.KernelBasedIterativeRe
 import gov.sandia.cognition.learning.algorithm.regression.LinearRegression;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
-import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import gov.sandia.cognition.testutil.PropertyChecker;
 import gov.sandia.cognition.util.CloneableSerializable;
 import java.util.ArrayList;
 import java.util.Arrays;

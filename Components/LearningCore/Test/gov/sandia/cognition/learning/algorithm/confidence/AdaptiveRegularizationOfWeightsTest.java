@@ -25,10 +25,10 @@ import java.util.Arrays;
 import java.util.Random;
 import gov.sandia.cognition.learning.function.categorization.DefaultConfidenceWeightedBinaryCategorizer;
 import gov.sandia.cognition.learning.performance.MeanZeroOneErrorEvaluator;
-import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.statistics.Distribution;
 import gov.sandia.cognition.statistics.distribution.IndependentVectorDistribution;
 import gov.sandia.cognition.statistics.distribution.UniformDistribution;
+import gov.sandia.cognition.testutil.PropertyChecker;
 import org.junit.Test;
 import static org.junit.Assert.*;
 

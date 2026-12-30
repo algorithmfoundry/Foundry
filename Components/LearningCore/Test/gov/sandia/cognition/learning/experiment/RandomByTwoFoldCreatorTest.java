@@ -14,7 +14,7 @@
 package gov.sandia.cognition.learning.experiment;
 
 import gov.sandia.cognition.learning.data.PartitionedDataset;
-import gov.sandia.cognition.learning.test.PropertyChecker;
+import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;

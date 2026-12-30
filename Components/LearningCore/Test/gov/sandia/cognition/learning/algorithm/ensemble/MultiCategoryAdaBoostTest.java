@@ -21,7 +21,7 @@ import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import java.util.ArrayList;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.performance.MeanZeroOneErrorEvaluator;
-import gov.sandia.cognition.learning.test.PropertyChecker;
+import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.Arrays;
 import org.junit.Test;
 import static org.junit.Assert.*;

@@ -21,9 +21,9 @@ import gov.sandia.cognition.learning.algorithm.clustering.cluster.VectorMeanCent
 import gov.sandia.cognition.learning.algorithm.clustering.divergence.CentroidClusterDivergenceFunction;
 import gov.sandia.cognition.learning.algorithm.clustering.initializer.GreedyClusterInitializer;
 import gov.sandia.cognition.learning.function.distance.EuclideanDistanceMetric;
-import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import gov.sandia.cognition.testutil.PropertyChecker;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import java.util.ArrayList;
 import java.util.Arrays;

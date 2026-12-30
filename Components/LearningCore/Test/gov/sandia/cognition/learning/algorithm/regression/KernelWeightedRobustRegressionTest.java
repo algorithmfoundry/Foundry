@@ -24,10 +24,10 @@ import gov.sandia.cognition.learning.function.scalar.LinearDiscriminant;
 import gov.sandia.cognition.learning.function.scalar.PolynomialFunction;
 import gov.sandia.cognition.learning.function.scalar.VectorFunctionLinearDiscriminant;
 import gov.sandia.cognition.learning.function.vector.ScalarBasisSet;
-import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.VectorFunction;
+import gov.sandia.cognition.testutil.PropertyChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 
 import java.util.Arrays;

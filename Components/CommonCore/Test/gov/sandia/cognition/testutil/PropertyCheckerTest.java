@@ -6,7 +6,7 @@
  * Copyright 2026 Cognitive Foundry. All rights reserved.
  */
 
-package gov.sandia.cognition.learning.test;
+package gov.sandia.cognition.testutil;
 
 import java.util.ArrayList;
 import java.util.Arrays;
