@@ -64,8 +64,17 @@ public class SparseColumnMatrixTest extends AbstractSparseMatrixTest
         assertNotSame( c1, c2 );
     }
 
-
-    
-    
+    /**
+     * Test that the copy constructor keeps stored zeros.
+     */
+    public void testCopyConstructorStoredZeros()
+    {
+        final SparseColumnMatrix matrix = this.createMatrix( 3, 2 );
+        matrix.setElement( 0, 0, 1.0 );
+        matrix.setElement( 2, 0, 1.0 );
+        matrix.setElement( 2, 0, 0.0 );
+        matrix.setElement( 1, 1, Double.NaN );
+        this.checkCopy( matrix, new SparseColumnMatrix( matrix ) );
+    }
 
 }
