@@ -360,7 +360,8 @@ public abstract class VectorFactory<VectorType extends Vector>
 
     /**
      * Creates a new vector of the given dimensionality by setting the values
-     * at the given indices.
+     * at the given indices. If an index is given more than once, the last value
+     * for it is used. Sparse vectors don't store the zeros.
      *
      * @param   dimensionality
      *      The dimensionality of the vector to create.
@@ -388,12 +389,7 @@ public abstract class VectorFactory<VectorType extends Vector>
 
         for (int i = 0; i < length; i++)
         {
-            final double value = values[i];
-
-            if (value != 0.0)
-            {
-                result.setElement(indices[i], value);
-            }
+            result.setElement(indices[i], values[i]);
         }
 
         return result;

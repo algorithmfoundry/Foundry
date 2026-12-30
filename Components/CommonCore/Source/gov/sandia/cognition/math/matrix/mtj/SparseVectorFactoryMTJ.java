@@ -82,6 +82,20 @@ public class SparseVectorFactoryMTJ
     }
 
     @Override
+    public SparseVector copyArray(
+        final int dimensionality,
+        final int[] indices,
+        final double[] values)
+    {
+        final SparseVector result =
+            super.copyArray(dimensionality, indices, values);
+
+        // Remove the zeros left where a zero replaced another value.
+        result.compact();
+        return result;
+    }
+
+    @Override
     public SparseVector createVectorCapacity(
         int dimensionality,
         int initialCapacity)

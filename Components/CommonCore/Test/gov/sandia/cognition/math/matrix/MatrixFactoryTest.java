@@ -14,6 +14,9 @@
 
 package gov.sandia.cognition.math.matrix;
 
+import gov.sandia.cognition.math.matrix.custom.CustomDenseMatrixFactory;
+import gov.sandia.cognition.math.matrix.custom.CustomSparseMatrixFactory;
+import java.util.Arrays;
 import java.util.Random;
 import static org.junit.Assert.assertThrows;
 
@@ -68,5 +71,55 @@ public class MatrixFactoryTest
         assertThrows(IllegalArgumentException.class, () ->
             MatrixFactory.getDefault().copyArray(
                 new double[][] {{1.0, 2.0}, {3.0}}));
+    }
+
+    /**
+     * Tests copyArray with the row, column and value of each entry, in random
+     * order, against setting each element.
+     */
+    public void testCopyArrayEntriesRandom()
+    {
+        // The matrix is small enough that some entries are repeated.
+        final int numRows = 7;
+        final int numColumns = 30;
+        final int count = 150;
+        final int[] rowIndices = new int[count];
+        final int[] columnIndices = new int[count];
+        final double[] values = new double[count];
+        final double[][] expected = new double[numRows][numColumns];
+        for (int i = 0; i < count; i++)
+        {
+            // Leave the last row empty.
+            rowIndices[i] = this.random.nextInt(numRows - 1);
+            columnIndices[i] = this.random.nextInt(numColumns);
+            values[i] = i % 5 == 0 ? 0.0 : this.random.nextGaussian();
+            expected[rowIndices[i]][columnIndices[i]] = values[i];
+        }
+
+        for (final MatrixFactory<?> factory : Arrays.asList(
+            MatrixFactory.getDenseDefault(),
+            MatrixFactory.getSparseDefault(),
+            CustomDenseMatrixFactory.INSTANCE,
+            CustomSparseMatrixFactory.INSTANCE))
+        {
+            final Matrix result = factory.copyArray(
+                numRows, numColumns, rowIndices, columnIndices, values);
+            assertEquals(numRows, result.getNumRows());
+            assertEquals(numColumns, result.getNumColumns());
+            for (int i = 0; i < numRows; i++)
+            {
+                for (int j = 0; j < numColumns; j++)
+                {
+                    assertEquals(expected[i][j], result.getElement(i, j), 0.0);
+                }
+            }
+
+            if (result.isSparse())
+            {
+                // No zeros are stored.
+                result.forEachEntry((i, j, value) ->
+                    assertTrue(value != 0.0));
+            }
+        }
     }
 }

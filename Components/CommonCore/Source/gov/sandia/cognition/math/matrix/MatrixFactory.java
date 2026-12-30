@@ -138,6 +138,114 @@ public abstract class MatrixFactory<MatrixType extends Matrix>
     }
     
     /**
+     * Creates a new matrix of the given size by setting the values at the given
+     * rows and columns. This is an easy way to create a sparse matrix. The
+     * entries can be in any order. If a row and column are given more than once,
+     * the last value for them is used. Sparse matrices don't store the zeros.
+     *
+     * @param   numRows
+     *      The number of rows. Cannot be negative.
+     * @param   numColumns
+     *      The number of columns. Cannot be negative.
+     * @param   rowIndices
+     *      The row of each value. Must be between 0 and numRows - 1.
+     * @param   columnIndices
+     *      The column of each value. Must be the same length as rowIndices and
+     *      between 0 and numColumns - 1.
+     * @param   values
+     *      The values to set. Must be the same length as rowIndices.
+     * @return
+     *      A new matrix with the given values, and zero everywhere else.
+     * @since   4.1.0
+     */
+    public MatrixType copyArray(
+        final int numRows,
+        final int numColumns,
+        final int[] rowIndices,
+        final int[] columnIndices,
+        final double[] values)
+    {
+        final int count = values.length;
+        ArgumentChecker.assertSameSize(
+            "rowIndices", rowIndices.length, "values", count);
+        ArgumentChecker.assertSameSize(
+            "columnIndices", columnIndices.length, "values", count);
+
+        final MatrixType result = this.createMatrix(numRows, numColumns);
+        if (result.isSparse())
+        {
+            // Adding an entry to a sparse row can move all of the entries after
+            // it, so go through them in order.
+            final long[] keys = sortEntries(numRows, rowIndices, columnIndices);
+            for (int k = 0; k < count; k++)
+            {
+                final int i = (int) keys[k];
+                final int next = k + 1 < count ? (int) keys[k + 1] : -1;
+                final boolean isReplaced = next >= 0
+                    && rowIndices[i] == rowIndices[next]
+                    && columnIndices[i] == columnIndices[next];
+                if (!isReplaced && values[i] != 0.0)
+                {
+                    result.setElement(
+                        rowIndices[i], columnIndices[i], values[i]);
+                }
+            }
+        }
+        else
+        {
+            for (int i = 0; i < count; i++)
+            {
+                result.setElement(rowIndices[i], columnIndices[i], values[i]);
+            }
+        }
+        return result;
+    }
+
+    /**
+     * Sorts entries by row, then column, then their position in the arrays.
+     *
+     * @param   numRows
+     *      The number of rows.
+     * @param   rowIndices
+     *      The row of each entry.
+     * @param   columnIndices
+     *      The column of each entry.
+     * @return
+     *      The sorted entries. The low 32 bits of each are its position in the
+     *      arrays and the high 32 bits are its column.
+     */
+    private static long[] sortEntries(
+        final int numRows,
+        final int[] rowIndices,
+        final int[] columnIndices)
+    {
+        // Find where the entries for each row end.
+        final int[] rowStarts = new int[numRows + 1];
+        for (final int rowIndex : rowIndices)
+        {
+            rowStarts[rowIndex]++;
+        }
+        for (int i = 0; i < numRows; i++)
+        {
+            rowStarts[i + 1] += rowStarts[i];
+        }
+
+        // Fill in each row from its end, which leaves where it starts.
+        final long[] result = new long[rowIndices.length];
+        for (int i = 0; i < rowIndices.length; i++)
+        {
+            result[--rowStarts[rowIndices[i]]] =
+                ((long) columnIndices[i] << 32) | i;
+        }
+
+        for (int i = 0; i < numRows; i++)
+        {
+            Arrays.sort(result, rowStarts[i], rowStarts[i + 1]);
+        }
+        return result;
+    }
+
+    /**
      * Creates an empty Matrix of the specified dimensions, all elements
      * must be all zeros!
      * @param numRows number of rows in the Matrix
