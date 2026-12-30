@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.learning.algorithm.hmm;
 
+import gov.sandia.cognition.math.MathUtil;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
@@ -25,12 +26,14 @@ import gov.sandia.cognition.statistics.MultivariateDistributionTestHarness;
 import gov.sandia.cognition.statistics.distribution.BinomialDistribution;
 import gov.sandia.cognition.statistics.distribution.DefaultDataDistribution;
 import gov.sandia.cognition.statistics.distribution.MultivariateGaussian;
+import gov.sandia.cognition.statistics.distribution.UnivariateGaussian;
 import gov.sandia.cognition.testutil.AssertUtil;
 import gov.sandia.cognition.testutil.RandomUtil;
 import gov.sandia.cognition.util.WeightedValue;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.List;
 import static org.junit.Assert.assertThrows;
 
 /**
@@ -41,6 +44,13 @@ import static org.junit.Assert.assertThrows;
 public class HiddenMarkovModelTest
     extends MultivariateDistributionTestHarness<Vector>
 {
+
+    /** Observations for the model from createForwardModel. */
+    private static final List<Double> OUTLIERS =
+        Arrays.asList(0.0, 100.0, 0.0, 60.0, 0.0);
+
+    /** Every sequence of states for the outliers. */
+    private static final List<List<Integer>> ALL_STATES = createAllStates();
 
     /**
      * Num states
@@ -598,6 +608,177 @@ public class HiddenMarkovModelTest
             .computeObservationLogLikelihood(Arrays.asList("x", "0")));
         assertEquals(Double.NEGATIVE_INFINITY, instance
             .computeObservationLogLikelihood(Arrays.asList("0", "x", "1")));
+    }
+
+    /**
+     * Tests computeObservationLogLikelihood with observations whose
+     * likelihoods are too small for a double.
+     */
+    public void testOutlierLogLikelihood()
+    {
+        // The two states are the same, so this is the same as one Gaussian.
+        final HiddenMarkovModel<Double> same = createGaussianModel(
+            VectorFactory.getDefault().createVector(2, 0.5),
+            MatrixFactory.getDefault().createMatrix(2, 2, 0.5), 0.0, 0.0);
+        for (double outlier : new double[] {38.0, 39.0, 1000.0})
+        {
+            assertEquals(-outlier * outlier / 2.0 - Math.log(2.0 * Math.PI),
+                same.computeObservationLogLikelihood(
+                    Arrays.asList(outlier, 0.0)), 1e-9);
+        }
+
+        // Add up the likelihood of every sequence of states.
+        final HiddenMarkovModel<Double> forward = createForwardModel();
+        final double[] logLikelihoods = new double[ALL_STATES.size()];
+        for (int i = 0; i < logLikelihoods.length; i++)
+        {
+            logLikelihoods[i] = forward.computeObservationLogLikelihood(
+                OUTLIERS, ALL_STATES.get(i));
+        }
+        assertEquals(MathUtil.logSumExp(logLikelihoods),
+            forward.computeObservationLogLikelihood(OUTLIERS), 1e-9);
+    }
+
+    /**
+     * Tests that the log likelihood of several sequences is the sum of the log
+     * likelihoods of each one.
+     */
+    public void testComputeMultipleObservationLogLikelihood()
+    {
+        final HiddenMarkovModel<Vector> instance = this.createInstance();
+        final List<List<Vector>> sequences = new ArrayList<>();
+        double expected = 0.0;
+        for (int length = 1; length <= 5; length++)
+        {
+            final List<Vector> sequence = instance.sample(RANDOM, length);
+            sequences.add(sequence);
+            expected += instance.computeObservationLogLikelihood(sequence);
+        }
+        assertEquals(expected,
+            instance.computeMultipleObservationLogLikelihood(sequences),
+            1e-10);
+    }
+
+    /**
+     * Tests that viterbi finds the most likely sequence of states when there
+     * are observations whose likelihoods are too small for a double.
+     */
+    public void testOutlierViterbi()
+    {
+        final HiddenMarkovModel<Double> forward = createForwardModel();
+        List<Integer> expected = null;
+        double best = Double.NEGATIVE_INFINITY;
+        for (List<Integer> states : ALL_STATES)
+        {
+            final double logLikelihood =
+                forward.computeObservationLogLikelihood(OUTLIERS, states);
+            if (logLikelihood > best)
+            {
+                best = logLikelihood;
+                expected = states;
+            }
+        }
+        assertEquals(expected, forward.viterbi(OUTLIERS));
+        assertEquals(expected,
+            new ParallelHiddenMarkovModel<>(forward).viterbi(OUTLIERS));
+
+        final HiddenMarkovModel<Double> uniform = createGaussianModel(
+            VectorFactory.getDefault().createVector(2, 0.5),
+            MatrixFactory.getDefault().createMatrix(2, 2, 0.5), 0.0, 5.0);
+        assertEquals(Arrays.asList(0, 1, 1),
+            uniform.viterbi(Arrays.asList(0.0, 60.0, 5.0)));
+
+        // No answer is right for an impossible sequence, but it gives one.
+        assertEquals(3, createStringModel(
+            VectorFactory.getDefault().createVector(2, 0.5),
+            MatrixFactory.getDefault().createMatrix(2, 2, 0.5))
+            .viterbi(Arrays.asList("0", "x", "1")).size());
+    }
+
+    /**
+     * Tests stateBeliefs with an observation whose likelihoods are too small
+     * for a double.
+     */
+    public void testOutlierStateBeliefs()
+    {
+        final HiddenMarkovModel<Double> instance = createGaussianModel(
+            VectorFactory.getDefault().createVector(2, 0.5),
+            MatrixFactory.getDefault().createMatrix(2, 2, 0.5), 0.0, 1.0);
+
+        // The log of the ratio of the likelihoods is x - 0.5.
+        final List<Double> observations = Arrays.asList(0.0, 60.0, -60.0, 1.0);
+        final ArrayList<Vector> beliefs = instance.stateBeliefs(observations);
+        assertEquals(observations.size(), beliefs.size());
+        for (int i = 0; i < beliefs.size(); i++)
+        {
+            final double expected =
+                1.0 / (1.0 + Math.exp(0.5 - observations.get(i)));
+            assertEquals(1.0 - expected, beliefs.get(i).getElement(0), 1e-14);
+            assertEquals(expected, beliefs.get(i).getElement(1), 1e-14);
+        }
+    }
+
+    /**
+     * Creates a model with two states that can never go back to the first one,
+     * so the states that look impossible have to be remembered.
+     *
+     * @return
+     *      The model.
+     */
+    private static HiddenMarkovModel<Double> createForwardModel()
+    {
+        return createGaussianModel(
+            VectorFactory.getDefault().copyValues(0.75, 0.25),
+            MatrixFactory.getDefault().copyArray(
+                new double[][] {{0.5, 0.0}, {0.5, 1.0}}), 0.0, 100.0);
+    }
+
+    /**
+     * Creates every sequence of two states with the same length as the
+     * outliers.
+     *
+     * @return
+     *      The sequences.
+     */
+    private static List<List<Integer>> createAllStates()
+    {
+        final List<List<Integer>> result = new ArrayList<>();
+        for (int i = 0; i < (1 << OUTLIERS.size()); i++)
+        {
+            final List<Integer> states = new ArrayList<>();
+            for (int n = 0; n < OUTLIERS.size(); n++)
+            {
+                states.add((i >> n) & 1);
+            }
+            result.add(states);
+        }
+        return result;
+    }
+
+    /**
+     * Creates a model where each state emits a Gaussian with a variance of 1.
+     *
+     * @param   initialProbability
+     *      The initial probability of each state.
+     * @param   transitionProbability
+     *      The transition probabilities.
+     * @param   means
+     *      The mean for each state.
+     * @return
+     *      The model.
+     */
+    private static HiddenMarkovModel<Double> createGaussianModel(
+        final Vector initialProbability,
+        final Matrix transitionProbability,
+        final double... means)
+    {
+        final ArrayList<UnivariateGaussian> emissions = new ArrayList<>();
+        for (double mean : means)
+        {
+            emissions.add(new UnivariateGaussian(mean, 1.0));
+        }
+        return new HiddenMarkovModel<>(
+            initialProbability, transitionProbability, emissions);
     }
 
     /**

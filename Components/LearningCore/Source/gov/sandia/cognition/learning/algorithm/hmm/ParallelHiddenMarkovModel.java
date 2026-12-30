@@ -23,7 +23,6 @@ import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
-import gov.sandia.cognition.math.matrix.VectorUtil;
 import gov.sandia.cognition.statistics.ComputableDistribution;
 import gov.sandia.cognition.statistics.ProbabilityFunction;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
@@ -147,11 +146,12 @@ public class ParallelHiddenMarkovModel<ObservationType>
         Collection<? extends Collection<? extends ObservationType>> sequences)
     {
 
+        final double[][] logTransitions = this.computeLogTransitions();
         ArrayList<LogLikelihoodTask> tasks =
             new ArrayList<LogLikelihoodTask>( sequences.size() );
         for( Collection<? extends ObservationType> sequence : sequences )
         {
-            tasks.add( new LogLikelihoodTask( sequence ) );
+            tasks.add( new LogLikelihoodTask( sequence, logTransitions ) );
         }
 
         ArrayList<Double> results = null;
@@ -336,7 +336,8 @@ public class ParallelHiddenMarkovModel<ObservationType>
     @Override
     protected Pair<Vector, int[]> computeViterbiRecursion(
         Vector delta,
-        Vector bn )
+        Vector bn,
+        double[][] logTransitions )
     {
 
         final int k = this.getNumStates();
@@ -359,8 +360,8 @@ public class ParallelHiddenMarkovModel<ObservationType>
         for( int i = 0; i < k; i++ )
         {
             final ViterbiTask task = this.viterbiTasks.get(i);
-            task.destinationState = i;
             task.delta = delta;
+            task.logTransitions = logTransitions[i];
         }
         
         ArrayList<WeightedValue<Integer>> results;
@@ -383,8 +384,7 @@ public class ParallelHiddenMarkovModel<ObservationType>
             nextDelta.setElement(i, value.getWeight() );
         }
 
-        nextDelta.dotTimesEquals(bn);
-        VectorUtil.divideByNorm1Equals(nextDelta);
+        nextDelta.plusEquals(bn);
 
         return DefaultPair.create( nextDelta, psis );
 
@@ -548,14 +548,15 @@ public class ParallelHiddenMarkovModel<ObservationType>
     {
 
         /**
-         * Destination state for the Viterbi Recursion.
-         */
-        int destinationState;
-
-        /**
          * Previous value of the Viterbi Recursion.
          */
         Vector delta;
+
+        /**
+         * Logarithms of the probabilities of moving to the destination state
+         * from each state.
+         */
+        double[] logTransitions;
 
         /**
          * Default constructor
@@ -568,7 +569,7 @@ public class ParallelHiddenMarkovModel<ObservationType>
             throws Exception
         {
             return ParallelHiddenMarkovModel.this.findMostLikelyState(
-                this.destinationState, this.delta);
+                this.delta, this.logTransitions);
          }
         
     }
@@ -587,20 +588,29 @@ public class ParallelHiddenMarkovModel<ObservationType>
         protected Collection<? extends ObservationType> data;
 
         /**
+         * Logarithms of the transition probabilities, by destination state.
+         */
+        protected double[][] logTransitions;
+
+        /**
          * Creates a new instance of LogLikelihoodTask
          * @param data
          * Data to compute the log-likelihood of
+         * @param logTransitions
+         * Logarithms of the transition probabilities, by destination state.
          */
         public LogLikelihoodTask(
-            Collection<? extends ObservationType> data)
+            Collection<? extends ObservationType> data,
+            double[][] logTransitions)
         {
             this.data = data;
+            this.logTransitions = logTransitions;
         }
 
         public Double call()
             throws Exception
         {
-            return computeObservationLogLikelihood( this.data );
+            return computeLogLikelihood( this.data, this.logTransitions );
         }
 
     }

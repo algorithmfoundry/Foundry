@@ -18,12 +18,12 @@ import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.collection.CollectionUtil;
 import gov.sandia.cognition.learning.algorithm.BatchLearner;
+import gov.sandia.cognition.math.MathUtil;
 import gov.sandia.cognition.math.RingAccumulator;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
-import gov.sandia.cognition.math.matrix.VectorUtil;
 import gov.sandia.cognition.statistics.ComputableDistribution;
 import gov.sandia.cognition.statistics.DiscreteSamplingUtil;
 import gov.sandia.cognition.statistics.Distribution;
@@ -229,34 +229,62 @@ public class HiddenMarkovModel<ObservationType>
     public double computeObservationLogLikelihood(
         Collection<? extends ObservationType> observations )
     {
+        return this.computeLogLikelihood(
+            observations, this.computeLogTransitions());
+    }
 
+    /**
+     * Computes the log likelihood of a sequence of observations, using log
+     * transition probabilities that can be shared between sequences.
+     *
+     * @param   observations
+     *      The observations to consider.
+     * @param   logTransitions
+     *      The result of computeLogTransitions.
+     * @return
+     *      The log likelihood of the observations.
+     * @since   4.1.0
+     */
+    protected double computeLogLikelihood(
+        final Collection<? extends ObservationType> observations,
+        final double[][] logTransitions)
+    {
+        // Everything is kept as a logarithm, because the likelihood of an
+        // unusual observation can be too small for a double.
         final int k = this.getNumStates();
-        Vector b = VectorFactory.getDefault().createVector(k);
-        Vector alpha = this.getInitialProbability().clone();
-        Matrix A = this.getTransitionProbability();
-        int index = 0;
-        double logLikelihood = 0.0;
-        for( ObservationType observation : observations )
+
+        // This is the log likelihood of the observations so far for each state
+        // that the model could be in.
+        double[] logAlpha =
+            MathUtil.log( this.getInitialProbability().toArray() );
+        final double[] terms = new double[k];
+        final ArrayList<Vector> bs =
+            this.computeStateLogLikelihoods(observations);
+        for( int n = 0; n < bs.size(); n++ )
         {
-            if( index > 0 )
+            if( n > 0 )
             {
-                alpha = A.times( alpha );
+                // Add up the ways of getting to each state.
+                final double[] next = new double[k];
+                for( int i = 0; i < k; i++ )
+                {
+                    for( int j = 0; j < k; j++ )
+                    {
+                        terms[j] = logTransitions[i][j] + logAlpha[j];
+                    }
+                    next[i] = MathUtil.logSumExp( terms );
+                }
+                logAlpha = next;
             }
-            this.computeObservationLikelihoods(observation, b);
-            alpha.dotTimesEquals(b);
-            final double weight = alpha.norm1();
-            if (weight == 0.0)
+
+            final Vector b = bs.get(n);
+            for( int i = 0; i < k; i++ )
             {
-                // No state could give this observation, so the whole sequence
-                // is impossible.
-                return Double.NEGATIVE_INFINITY;
+                logAlpha[i] += b.getElement(i);
             }
-            alpha.scaleEquals(1.0/weight);
-            logLikelihood += Math.log(weight);
-            index++;
         }
 
-        return logLikelihood;
+        return MathUtil.logSumExp( logAlpha );
 
     }
 
@@ -272,10 +300,12 @@ public class HiddenMarkovModel<ObservationType>
     protected double computeMultipleObservationLogLikelihood(
         Collection<? extends Collection<? extends ObservationType>> sequences )
     {
+        final double[][] logTransitions = this.computeLogTransitions();
         double logLikelihood = 0.0;
         for( Collection<? extends ObservationType> observations : sequences )
         {
-            logLikelihood += this.computeObservationLogLikelihood(observations);
+            logLikelihood +=
+                this.computeLogLikelihood( observations, logTransitions );
         }
         return logLikelihood;
     }
@@ -568,6 +598,92 @@ public class HiddenMarkovModel<ObservationType>
     }
 
     /**
+     * Computes the logarithms of the transition probabilities.
+     *
+     * @return
+     *      A new array with the log probability of moving to each state (row)
+     *      from each state (column).
+     * @since   4.1.0
+     */
+    protected double[][] computeLogTransitions()
+    {
+        final double[][] result = this.getTransitionProbability().toArray();
+        for (double[] row : result)
+        {
+            MathUtil.logEquals(row);
+        }
+        return result;
+    }
+
+    /**
+     * Computes the logarithm of the likelihood of each observation for each
+     * state.
+     *
+     * @param   observations
+     *      The observations to consider.
+     * @return
+     *      A vector for each observation, with the log likelihood of each state
+     *      generating it.
+     * @since   4.1.0
+     */
+    protected ArrayList<Vector> computeStateLogLikelihoods(
+        final Collection<? extends ObservationType> observations)
+    {
+        final ArrayList<ProbabilityFunction<ObservationType>> functions =
+            new ArrayList<>(this.getNumStates());
+        for (ComputableDistribution<ObservationType> emission
+            : this.getEmissionFunctions())
+        {
+            functions.add(emission.getProbabilityFunction());
+        }
+
+        final ArrayList<Vector> result = new ArrayList<>(observations.size());
+        for (ObservationType observation : observations)
+        {
+            final Vector logLikelihoods =
+                VectorFactory.getDefault().createVector(functions.size());
+            for (int i = 0; i < functions.size(); i++)
+            {
+                logLikelihoods.setElement(
+                    i, functions.get(i).logEvaluate(observation));
+            }
+            result.add(logLikelihoods);
+        }
+        return result;
+    }
+
+    /**
+     * Computes the likelihood of each observation for each state, divided by
+     * the largest one for that observation. The likelihoods of an unusual
+     * observation can all be too small for a double, but these are not. They
+     * can be used in place of the likelihoods wherever the result for each
+     * observation is normalized.
+     *
+     * @param   observations
+     *      The observations to consider.
+     * @return
+     *      A vector for each observation, with the relative likelihood of each
+     *      state generating it. The largest is one, unless no state could
+     *      generate the observation, when they are all zero.
+     * @since   4.1.0
+     */
+    protected ArrayList<Vector> computeRelativeLikelihoods(
+        final Collection<? extends ObservationType> observations)
+    {
+        final ArrayList<Vector> result =
+            this.computeStateLogLikelihoods(observations);
+        for (Vector likelihoods : result)
+        {
+            // Subtracting the log of the largest divides by it.
+            final double max = likelihoods.getMaxValue();
+            final double divisor =
+                max == Double.NEGATIVE_INFINITY ? 0.0 : max;
+            likelihoods.transformEquals(value -> Math.exp(value - divisor));
+        }
+        return result;
+    }
+
+    /**
      * Computes the backward probability recursion.
      * @param beta
      * Beta from the "next" time step.
@@ -760,23 +876,25 @@ public class HiddenMarkovModel<ObservationType>
     /**
      * Finds the most-likely next state given the previous "delta" in the
      * Viterbi algorithm.
-     * @param destinationState
-     * Destination state index to consider.
      * @param delta
-     * Previous value of the "delta".
+     * Previous value of the "delta", as logarithms.
+     * @param logTransitions
+     * Logarithms of the probabilities of moving to the destination state from
+     * each state.
      * @return
-     * Most-likely previous state, weighted by its likelihood.
+     * Most-likely previous state, weighted by the logarithm of its likelihood.
      */
     protected WeightedValue<Integer> findMostLikelyState(
-        int destinationState, Vector delta )
+        Vector delta,
+        double[] logTransitions )
     {
         double best = Double.NEGATIVE_INFINITY;
-        int index = -1;
+        int index = 0;
         double dj;
         final int k = delta.getDimensionality();
         for( int j = 0; j < k; j++ )
         {
-            dj = this.transitionProbability.getElement(destinationState,j) * delta.getElement(j);
+            dj = logTransitions[j] + delta.getElement(j);
             if( best < dj )
             {
                 best = dj;
@@ -789,17 +907,21 @@ public class HiddenMarkovModel<ObservationType>
     }
 
     /**
-     * Computes the Viterbi recursion for a given "delta" and "b"
+     * Computes the Viterbi recursion for a given "delta" and "b". Both are
+     * logarithms, so that unlikely states and observations don't round to zero.
      * @param delta
-     * Previous value of the Viterbi recursion.
+     * Previous value of the Viterbi recursion, as logarithms.
      * @param bn
-     * Current observation likelihood.
+     * Logarithm of the current observation likelihood.
+     * @param logTransitions
+     * Logarithms of the transition probabilities, by destination state.
      * @return
-     * Updated "delta" and state backpointers.
+     * Updated "delta", as logarithms, and state backpointers.
      */
     protected Pair<Vector,int[]> computeViterbiRecursion(
         Vector delta,
-        Vector bn )
+        Vector bn,
+        double[][] logTransitions )
     {
 
         final int k = delta.getDimensionality();
@@ -808,15 +930,13 @@ public class HiddenMarkovModel<ObservationType>
         for( int i = 0; i < k; i++ )
         {
             WeightedValue<Integer> transition =
-                this.findMostLikelyState(i, delta);
+                this.findMostLikelyState(delta, logTransitions[i]);
             psi[i] = transition.getValue();
             dn.setElement(i, transition.getWeight());
         }
-        dn.dotTimesEquals( bn );
-        delta = dn;
-        VectorUtil.divideByNorm1Equals(delta);
+        dn.plusEquals( bn );
 
-        return DefaultPair.create( delta, psi );
+        return DefaultPair.create( dn, psi );
     }
 
     /**
@@ -841,8 +961,10 @@ public class HiddenMarkovModel<ObservationType>
         
         final int N = observations.size();
         final int k = this.getNumStates();
-        ArrayList<Vector> bs = this.computeObservationLikelihoods(observations);
-        Vector delta = this.getInitialProbability().dotTimes( bs.get(0) );
+        ArrayList<Vector> bs = this.computeStateLogLikelihoods(observations);
+        Vector delta = this.getInitialProbability().transform( Math::log );
+        delta.plusEquals( bs.get(0) );
+        final double[][] logTransitions = this.computeLogTransitions();
         ArrayList<int[]> psis = new ArrayList<int[]>( N );
         int[] psi = new int[ k ];
         for( int i = 0; i < k; i++ )
@@ -856,13 +978,14 @@ public class HiddenMarkovModel<ObservationType>
         {
             states.add( null );
             Pair<Vector,int[]> pair =
-                this.computeViterbiRecursion( delta, bs.get(n) );
+                this.computeViterbiRecursion(
+                    delta, bs.get(n), logTransitions );
             delta = pair.getFirst();
             psis.add( pair.getSecond() );
         }
 
         // Backchaining
-        int finalState = -1;
+        int finalState = 0;
         double best = Double.NEGATIVE_INFINITY;
         for( int i = 0; i < k; i++ )
         {
@@ -896,7 +1019,7 @@ public class HiddenMarkovModel<ObservationType>
         Collection<? extends ObservationType> observations )
     {
 
-        ArrayList<Vector> bs = this.computeObservationLikelihoods(observations);
+        ArrayList<Vector> bs = this.computeRelativeLikelihoods(observations);
         ArrayList<WeightedValue<Vector>> alphas =
             this.computeForwardProbabilities(bs, true);
         ArrayList<Vector> beliefs = new ArrayList<Vector>( alphas.size() );
