@@ -18,6 +18,7 @@ import gov.sandia.cognition.math.UnivariateStatisticsUtil;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.statistics.SmoothUnivariateDistributionTestHarness;
 import gov.sandia.cognition.testutil.PropertyChecker;
+import gov.sandia.cognition.util.DefaultWeightedValue;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
@@ -418,7 +419,10 @@ public class UnivariateGaussianTest
         System.out.println( "Batch : " + batch );
 
         assertEquals( batch.getMean(), result.getMean(), TOLERANCE );
-        assertEquals( batch.getVariance(), result.getVariance(), TOLERANCE );
+        // The batch estimate divides by n and the incremental one by n - 1.
+        final double count = samples.size();
+        assertEquals( batch.getVariance() * count / (count - 1.0),
+            result.getVariance(), TOLERANCE );
 
         UnivariateGaussian.SufficientStatistic clone = ss.clone();
         assertEquals( ss.getCount(), clone.getCount() );
@@ -625,6 +629,32 @@ public class UnivariateGaussianTest
             assertEquals(variance, instance.getVariance(), epsilon);
             assertEquals(sampleVariance, instance.getSampleVariance(), epsilon);
         }
+    }
+
+    /**
+     * Tests that the maximum likelihood estimators divide the variance by n,
+     * and agree when the weights are equal.
+     */
+    public void testMaximumLikelihoodVariance()
+    {
+        final List<Double> data = Arrays.asList(1.0, 3.0, 8.0);
+        final List<DefaultWeightedValue<Double>> weighted = new ArrayList<>();
+        for (Double value : data)
+        {
+            weighted.add(new DefaultWeightedValue<>(value, 2.0));
+        }
+
+        // The squared differences from the mean of 4 are 9, 1 and 16.
+        assertEquals(26.0 / 3.0, UnivariateGaussian.MaximumLikelihoodEstimator
+            .learn(data, 0.0).getVariance(), 1e-14);
+        assertEquals(26.0 / 3.0,
+            UnivariateGaussian.WeightedMaximumLikelihoodEstimator
+                .learn(weighted, 0.0).getVariance(), 1e-14);
+
+        assertEquals(0.5, UnivariateGaussian.MaximumLikelihoodEstimator
+            .learn(Arrays.asList(3.0), 0.5).getVariance());
+        assertEquals(0.5, UnivariateGaussian.MaximumLikelihoodEstimator
+            .learn(new ArrayList<Double>(), 0.5).getVariance());
     }
 
 }

@@ -278,17 +278,16 @@ public class ScalarMixtureDensityModel
     public double getVariance()
     {
         final double mean = this.getMean();
-        final double mean2 = mean*mean;
-
         final double priorWeightSum = this.getPriorWeightSum();
         
         double result = 0.0;
         int i = 0;
         for( SmoothUnivariateDistribution distribution : this.getDistributions() )
         {
-            final double mi = distribution.getMean();
+            final double difference = distribution.getMean() - mean;
             final double prior = this.priorWeights[i] / priorWeightSum;
-            result += prior*(mi*mi + distribution.getVariance()) - mean2;
+            result += prior
+                * (distribution.getVariance() + difference * difference);
             i++;
         }
 
@@ -466,7 +465,16 @@ public class ScalarMixtureDensityModel
         public double logEvaluate(
             final double input)
         {
-            return Math.log( this.evaluate(input) );
+            // Work with logs since the densities can be too small for a double.
+            final double[] logs = MathUtil.log( this.priorWeights );
+            int i = 0;
+            for( SmoothUnivariateDistribution d : this.distributions )
+            {
+                logs[i] += d.getProbabilityFunction().logEvaluate(input);
+                i++;
+            }
+            return MathUtil.logSumExp( logs )
+                - Math.log( this.getPriorWeightSum() );
         }
 
     }

@@ -264,7 +264,10 @@ public class MultivariateDecorrelatorTest
             assertEquals( mean, instance.getMean() );
         }
 
-        Matrix covariance = MultivariateStatisticsUtil.computeVariance(data,mean);
+        // The covariance is divided by n, not n - 1.
+        final double count = data.size();
+        Matrix covariance = MultivariateStatisticsUtil.computeVariance(data,mean)
+            .scale( (count - 1.0) / count );
         if( !covariance.equals(instance.getCovariance(), TOLERANCE ) )
         {
             assertEquals( covariance, instance.getCovariance() );

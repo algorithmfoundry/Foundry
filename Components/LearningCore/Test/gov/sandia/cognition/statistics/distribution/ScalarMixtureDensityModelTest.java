@@ -325,4 +325,44 @@ System.out.println("Mean: " + UnivariateStatisticsUtil.computeMean(samples));
         MONTE_CARLO_FACTOR = temp;
     }
 
+    /**
+     * Tests the variance of a mixture whose mean is not zero.
+     */
+    public void testGetVarianceKnownValues()
+    {
+        // Each variance is 1 and each mean is 1 from the mean of 11.
+        final ScalarMixtureDensityModel equal = new ScalarMixtureDensityModel(
+            new UnivariateGaussian(10.0, 1.0),
+            new UnivariateGaussian(12.0, 1.0));
+        assertEquals(2.0, equal.getVariance(), 1e-14);
+
+        // The mean is 11.5: 0.25 * (1 + 2.25) + 0.75 * (2 + 0.25).
+        final ScalarMixtureDensityModel weighted =
+            new ScalarMixtureDensityModel(Arrays.asList(
+                new UnivariateGaussian(10.0, 1.0),
+                new UnivariateGaussian(12.0, 2.0)), new double[] {1.0, 3.0});
+        assertEquals(2.5, weighted.getVariance(), 1e-14);
+    }
+
+    /**
+     * Tests logEvaluate where the density is too small for a double, and where
+     * it is zero.
+     */
+    public void testLogEvaluateUnderflow()
+    {
+        final UnivariateGaussian.PDF near = new UnivariateGaussian.PDF(0.0, 1.0);
+        final ScalarMixtureDensityModel.PDF gaussians =
+            new ScalarMixtureDensityModel.PDF(
+                near, new UnivariateGaussian(-1000.0, 1.0));
+        assertEquals(Math.log(0.5) + near.logEvaluate(100.0),
+            gaussians.logEvaluate(100.0), 1e-10);
+
+        final ScalarMixtureDensityModel.PDF uniforms =
+            new ScalarMixtureDensityModel.PDF(
+                new UniformDistribution(0.0, 1.0),
+                new UniformDistribution(2.0, 3.0));
+        assertEquals(Double.NEGATIVE_INFINITY, uniforms.logEvaluate(1.5));
+        assertEquals(Math.log(0.5), uniforms.logEvaluate(0.5), 1e-14);
+    }
+
 }

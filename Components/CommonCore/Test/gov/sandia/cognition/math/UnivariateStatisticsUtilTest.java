@@ -21,6 +21,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Random;
@@ -451,6 +452,60 @@ public class UnivariateStatisticsUtilTest
         Collection<Double> data = Arrays.asList( 0.2, 0.6, 0.2 );
         assertEquals( 1.370951, UnivariateStatisticsUtil.computeEntropy(data), EPS );
         
+    }
+
+    /**
+     * Tests computeMeanAndPopulationVariance and computeMeanAndSampleVariance.
+     */
+    public void testComputeMeanAndPopulationAndSampleVariance()
+    {
+        // The squared differences from the mean of 4 are 9, 1 and 16.
+        final List<Double> data = Arrays.asList(1.0, 3.0, 8.0);
+        Pair<Double, Double> population =
+            UnivariateStatisticsUtil.computeMeanAndPopulationVariance(data);
+        Pair<Double, Double> sample =
+            UnivariateStatisticsUtil.computeMeanAndSampleVariance(data);
+        assertEquals(4.0, population.getFirst(), 1e-14);
+        assertEquals(26.0 / 3.0, population.getSecond(), 1e-14);
+        assertEquals(4.0, sample.getFirst(), 1e-14);
+        assertEquals(13.0, sample.getSecond(), 1e-14);
+
+        assertEquals(population, UnivariateStatisticsUtil
+            .computeMeanAndPopulationVariance(readOnce(data)));
+        assertEquals(sample, UnivariateStatisticsUtil
+            .computeMeanAndSampleVariance(readOnce(data)));
+
+        // A single value has no variance, and no data gives zeros.
+        for (List<Double> small : Arrays.asList(
+            Arrays.asList(3.0), new ArrayList<Double>()))
+        {
+            final double mean = small.isEmpty() ? 0.0 : 3.0;
+            population = UnivariateStatisticsUtil
+                .computeMeanAndPopulationVariance(small);
+            sample =
+                UnivariateStatisticsUtil.computeMeanAndSampleVariance(small);
+            assertEquals(mean, population.getFirst());
+            assertEquals(0.0, population.getSecond());
+            assertEquals(mean, sample.getFirst());
+            assertEquals(0.0, sample.getSecond());
+        }
+    }
+
+    /**
+     * Creates an iterable that can only be read once.
+     *
+     * @param   <T>
+     *      The type of value.
+     * @param   data
+     *      The data to read.
+     * @return
+     *      The iterable.
+     */
+    private static <T> Iterable<T> readOnce(
+        final Iterable<T> data)
+    {
+        final Iterator<T> iterator = data.iterator();
+        return () -> iterator;
     }
 
     public void testComputeMeanAndVariance()

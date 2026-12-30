@@ -17,6 +17,7 @@ package gov.sandia.cognition.statistics.distribution;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.statistics.SmoothUnivariateDistributionTestHarness;
 import gov.sandia.cognition.testutil.PropertyChecker;
+import gov.sandia.cognition.util.DefaultWeightedValue;
 import java.util.Arrays;
 import java.util.Random;
 
@@ -228,6 +229,30 @@ public class LogNormalDistributionTest
         LogNormalDistribution.WeightedMaximumLikelihoodEstimator learner =
             new LogNormalDistribution.WeightedMaximumLikelihoodEstimator();
         this.weightedDistributionEstimatorTest(learner);
+    }
+
+    /**
+     * Tests that the maximum likelihood estimators divide the variance of the
+     * logs by n, and agree when the weights are equal.
+     */
+    public void testMaximumLikelihoodVariance()
+    {
+        // The logs are 1 and 3.
+        final double first = Math.exp(1.0);
+        final double second = Math.exp(3.0);
+        final LogNormalDistribution result =
+            new LogNormalDistribution.MaximumLikelihoodEstimator().learn(
+                Arrays.asList(first, second));
+        assertEquals(2.0, result.getLogNormalMean(), 1e-14);
+        assertEquals(1.0, result.getLogNormalVariance(), 1e-14);
+
+        final LogNormalDistribution weighted =
+            new LogNormalDistribution.WeightedMaximumLikelihoodEstimator()
+                .learn(Arrays.asList(
+                    new DefaultWeightedValue<>(first, 2.0),
+                    new DefaultWeightedValue<>(second, 2.0)));
+        assertEquals(2.0, weighted.getLogNormalMean(), 1e-14);
+        assertEquals(1.0, weighted.getLogNormalVariance(), 1e-14);
     }
 
 }

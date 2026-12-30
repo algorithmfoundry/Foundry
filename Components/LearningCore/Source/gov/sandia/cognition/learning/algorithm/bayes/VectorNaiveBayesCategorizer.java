@@ -518,7 +518,8 @@ public class VectorNaiveBayesCategorizer<CategoryType, DistributionType extends 
                         examples.size() - statistic.getCount());
                     conditionals.add(new UnivariateGaussian.PDF(
                         statistic.getMean(),
-                        this.defaultVariance + statistic.getVariance()));
+                        this.defaultVariance
+                            + statistic.getSampleVariance()));
                 }
 
                 // Add the category to the priors and its conditional.

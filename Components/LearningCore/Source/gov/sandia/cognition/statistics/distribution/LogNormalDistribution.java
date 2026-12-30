@@ -539,7 +539,8 @@ public class LogNormalDistribution
             }
 
             Pair<Double,Double> pair =
-                UnivariateStatisticsUtil.computeMeanAndVariance( logdata );
+                UnivariateStatisticsUtil.computeMeanAndPopulationVariance(
+                    logdata );
             return new LogNormalDistribution.PDF(
                 pair.getFirst(), pair.getSecond() );
         }

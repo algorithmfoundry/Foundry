@@ -15,11 +15,14 @@
 package gov.sandia.cognition.statistics.montecarlo;
 
 import gov.sandia.cognition.evaluator.Evaluator;
+import gov.sandia.cognition.math.MultivariateStatisticsUtil;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.statistics.distribution.MultivariateGaussian;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
+import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.DefaultWeightedValue;
+import gov.sandia.cognition.util.Pair;
 import gov.sandia.cognition.util.WeightedValue;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -63,8 +66,7 @@ public class MultivariateMonteCarloIntegrator
             outputs.add( expectationFunction.evaluate(sample).convertToVector() );
         }
 
-        return MultivariateGaussian.MaximumLikelihoodEstimator.learn(
-            outputs, DEFAULT_VARIANCE );
+        return fitSampleCovariance( outputs );
     }
 
     public <SampleType> MultivariateGaussian.PDF integrate(
@@ -87,8 +89,7 @@ public class MultivariateMonteCarloIntegrator
         Collection<? extends Vector> samples)
     {
         MultivariateGaussian.PDF pdf =
-            MultivariateGaussian.MaximumLikelihoodEstimator.learn(
-                samples,DEFAULT_VARIANCE);
+            fitSampleCovariance( samples );
         Matrix C = pdf.getCovariance().scale( 1.0/samples.size() );
         pdf.setCovariance(C);
         return pdf;
@@ -112,6 +113,27 @@ public class MultivariateMonteCarloIntegrator
         Matrix C = pdf.getCovariance().scale( sumSquared / ws2 );
         pdf.setCovariance(C);
         return pdf;
+    }
+
+    /**
+     * Creates a Gaussian with the mean and sample covariance of the given
+     * samples, which divides by n - 1.
+     *
+     * @param   samples
+     *      The samples. There must be at least two.
+     * @return
+     *      The Gaussian.
+     */
+    private static MultivariateGaussian.PDF fitSampleCovariance(
+        final Collection<? extends Vector> samples)
+    {
+        ArgumentChecker.assertSizeAtLeast("samples", samples.size(), 2);
+        final Pair<Vector, Matrix> meanAndCovariance =
+            MultivariateStatisticsUtil.computeMeanAndSampleCovariance(samples);
+        final Matrix covariance = meanAndCovariance.getSecond();
+        covariance.incrementDiagonal(DEFAULT_VARIANCE);
+        return new MultivariateGaussian.PDF(
+            meanAndCovariance.getFirst(), covariance);
     }
 
 }

@@ -923,7 +923,7 @@ public class UnivariateGaussian
             final double defaultVariance )
         {
             Pair<Double,Double> mle =
-                UnivariateStatisticsUtil.computeMeanAndVariance(data);
+                UnivariateStatisticsUtil.computeMeanAndPopulationVariance(data);
             double mean = mle.getFirst();
             double variance = mle.getSecond();
             variance += defaultVariance;
