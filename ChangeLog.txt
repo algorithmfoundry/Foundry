@@ -170,6 +170,8 @@ Changes since last release:
     * Fixed HiddenMarkovModel.computeObservationLogLikelihood giving NaN after an impossible observation.
     * Fixed HiddenMarkovModel.computeObservationLogLikelihood giving infinity or wrong answers for very unlikely observations.
     * Fixed BaumWelchAlgorithm and HiddenMarkovModel.stateBeliefs giving NaN, and viterbi wrong states, for very unlikely observations.
+    * Fixed ImportanceSampler giving infinite or NaN weights for samples whose density is zero.
+    * ImportanceSampler and ImportanceSampling now give the right weights when the densities are too small for a double.
     * Fixed the mixture model EM learners ignoring points far from every initial cluster.
     * Fixed the mixture model EM learners ignoring the prior weights and failing when every density underflows.
     * Fixed SamplingImportanceResamplingParticleFilter losing every particle after a very unlikely observation.

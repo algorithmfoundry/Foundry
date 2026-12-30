@@ -15,8 +15,13 @@
 package gov.sandia.cognition.statistics.montecarlo;
 
 import gov.sandia.cognition.evaluator.Evaluator;
+import gov.sandia.cognition.math.matrix.Matrix;
+import gov.sandia.cognition.math.matrix.MatrixFactory;
+import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.statistics.ProbabilityFunction;
 import gov.sandia.cognition.statistics.distribution.GammaDistribution;
+import gov.sandia.cognition.statistics.distribution.MultivariateGaussian;
 import gov.sandia.cognition.statistics.distribution.UnivariateGaussian;
 import gov.sandia.cognition.util.DefaultWeightedValue;
 import gov.sandia.cognition.util.WeightedValue;
@@ -93,6 +98,67 @@ public class ImportanceSamplerTest
     }
 
 
+
+    /**
+     * Tests samples that round to a value whose density is zero.
+     */
+    public void testSampleZeroDensity()
+    {
+        // About half of the samples are too small for a double, and round to
+        // zero.
+        final GammaDistribution.PDF importance =
+            new GammaDistribution.PDF(0.001, 1.0);
+        final ArrayList<DefaultWeightedValue<Double>> samples =
+            new ImportanceSampler<>(importance).sample(
+                x -> 1.0, new Random(1), 100);
+        int zeros = 0;
+        for (DefaultWeightedValue<Double> sample : samples)
+        {
+            final double density = importance.evaluate(sample.getValue());
+            if (density == 0.0)
+            {
+                zeros++;
+                assertEquals(0.0, sample.getWeight());
+            }
+            else
+            {
+                assertEquals(1.0 / density, sample.getWeight());
+            }
+        }
+        assertTrue(zeros > 0);
+    }
+
+    /**
+     * Tests weights when both of the densities are too small for a double.
+     */
+    public void testSampleTinyDensities()
+    {
+        // The target has its mean one standard deviation away in the first
+        // dimension, so the log of the weight is x / deviation - 0.5.
+        final int dimensionality = 12;
+        final double deviation = 1e30;
+        final Matrix covariance = MatrixFactory.getDefault().createIdentity(
+            dimensionality, dimensionality).scale(deviation * deviation);
+        final Vector mean =
+            VectorFactory.getDefault().createVector(dimensionality);
+        final MultivariateGaussian.PDF importance =
+            new MultivariateGaussian.PDF(mean, covariance);
+        final Vector targetMean = mean.clone();
+        targetMean.setElement(0, deviation);
+        final MultivariateGaussian.PDF target =
+            new MultivariateGaussian.PDF(targetMean, covariance);
+
+        for (DefaultWeightedValue<Vector> sample
+            : new ImportanceSampler<>(importance).sample(
+                target, new Random(1), 100))
+        {
+            final Vector x = sample.getValue();
+            assertEquals(0.0, importance.evaluate(x));
+            assertEquals(0.0, target.evaluate(x));
+            assertEquals(Math.exp(x.getElement(0) / deviation - 0.5),
+                sample.getWeight(), 1e-10);
+        }
+    }
 
     /**
      * Tests the constructors of class ImportanceSamplerTest.

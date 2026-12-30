@@ -17,8 +17,8 @@ package gov.sandia.cognition.statistics.method;
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.evaluator.Evaluator;
-import gov.sandia.cognition.math.MathUtil;
 import gov.sandia.cognition.statistics.ProbabilityDensityFunction;
+import gov.sandia.cognition.statistics.montecarlo.ImportanceSampler;
 import gov.sandia.cognition.util.DefaultWeightedValue;
 import java.util.ArrayList;
 import java.util.Random;
@@ -75,20 +75,8 @@ public class ImportanceSampling
         int numSamples )
     {
 
-        ArrayList<? extends ValueType> importanceSamples =
-            importanceDistribution.sample(random, numSamples);
-
-        ArrayList<DefaultWeightedValue<ValueType>> weightedSamples =
-            new ArrayList<DefaultWeightedValue<ValueType>>( numSamples );
-        for( ValueType importanceSample : importanceSamples )
-        {
-            final double numerator = targetDistribution.evaluate(importanceSample);
-            final double denominator = importanceDistribution.evaluate(importanceSample);
-            final double weight = MathUtil.divideOrZero(numerator, denominator);
-            weightedSamples.add( new DefaultWeightedValue<ValueType>( importanceSample, weight ) );
-        }
-
-        return weightedSamples;
+        return new ImportanceSampler<ValueType>(importanceDistribution)
+            .sample(targetDistribution, random, numSamples);
 
     }
     
