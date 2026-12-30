@@ -14,6 +14,8 @@
 
 package gov.sandia.cognition.learning.function.scalar;
 
+import gov.sandia.cognition.testutil.CloneChecker;
+
 /**
  *
  * @author jdbasil
@@ -44,9 +46,7 @@ public class SigmoidFunctionTest
         System.out.println( "Clone" );
 
         SigmoidFunction f1 = new SigmoidFunction();
-        SigmoidFunction clone = f1.clone();
-        assertNotNull( clone );
-        assertNotSame( f1, clone );
+        CloneChecker.check(f1);
     }
 
     /**

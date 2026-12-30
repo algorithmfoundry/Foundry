@@ -15,6 +15,7 @@
 package gov.sandia.cognition.statistics.method;
 
 import gov.sandia.cognition.statistics.distribution.UnivariateGaussian;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.LinkedList;
@@ -50,8 +51,7 @@ public class GaussianConfidenceTest extends TestCase
         System.out.println("clone");
 
         GaussianConfidence instance = createInstance();
-        GaussianConfidence clone = (GaussianConfidence) instance.clone();
-        assertNotSame(instance, clone);
+        CloneChecker.check(instance);
     }
 
     public static GaussianConfidence.Statistic createStatisticInstance()

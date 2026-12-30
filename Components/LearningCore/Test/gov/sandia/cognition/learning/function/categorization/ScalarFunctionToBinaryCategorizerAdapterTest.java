@@ -21,6 +21,7 @@ import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.DefaultWeightedInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import java.util.ArrayList;
 import java.util.List;
@@ -115,11 +116,7 @@ public class ScalarFunctionToBinaryCategorizerAdapterTest
         System.out.println( "Clone local" );
 
         ScalarFunctionToBinaryCategorizerAdapter<String> instance = this.createInstance();
-        ScalarFunctionToBinaryCategorizerAdapter<String> clone = instance.clone();
-        assertNotNull( clone );
-        assertNotSame( instance, clone );
-        assertNotSame( instance.getEvaluator(), clone.getEvaluator() );
-
+        CloneChecker.check(instance);
     }
 
 

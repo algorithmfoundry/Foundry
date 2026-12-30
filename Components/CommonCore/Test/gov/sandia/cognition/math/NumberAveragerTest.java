@@ -13,6 +13,7 @@
  */
 package gov.sandia.cognition.math;
 
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.Collection;
 import java.util.LinkedList;
 import java.util.Random;
@@ -43,9 +44,7 @@ public class NumberAveragerTest
     {
         System.out.println( "clone" );
         NumberAverager instance = new NumberAverager();
-        NumberAverager clone = (NumberAverager) instance.clone();
-        assertNotNull( clone );
-        assertNotSame( clone, instance );
+        CloneChecker.check(instance);
     }
 
     /**

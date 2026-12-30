@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.learning.algorithm.minimization.line;
 
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.Random;
 import junit.framework.TestCase;
 
@@ -78,15 +79,7 @@ public class LineBracketTest
     {
         System.out.println( "clone" );
         LineBracket instance = this.createInstance();
-        LineBracket b2 = instance.clone();
-        assertNotNull( b2 );
-        assertNotSame( instance, b2 );
-        assertNotNull( b2.getLowerBound() );
-        assertNotNull( b2.getUpperBound() );
-        assertNotNull( b2.getOtherPoint() );
-        assertNotSame( instance.getLowerBound(), b2.getLowerBound() );
-        assertNotSame( instance.getUpperBound(), b2.getUpperBound() );
-        assertNotSame( instance.getOtherPoint(), b2.getOtherPoint() );
+        CloneChecker.check(instance);
     }
 
     /**

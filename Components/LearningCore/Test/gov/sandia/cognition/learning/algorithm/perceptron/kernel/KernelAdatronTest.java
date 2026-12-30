@@ -23,8 +23,8 @@ import gov.sandia.cognition.learning.function.kernel.PolynomialKernel;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
-import gov.sandia.cognition.util.CloneableSerializable;
 import java.util.ArrayList;
 import java.util.Arrays;
 import junit.framework.TestCase;
@@ -74,10 +74,7 @@ public class KernelAdatronTest
     {
         System.out.println( "Clone" );
         KernelAdatron<?> instance = new KernelAdatron<Vector>();
-
-        CloneableSerializable clone = instance.clone();
-        assertNotNull( clone );
-        assertNotSame( instance, clone );
+        CloneChecker.check(instance);
     }
 
 

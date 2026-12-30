@@ -8,6 +8,7 @@
 
 package gov.sandia.cognition.learning.function.scalar;
 
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.Random;
 import org.junit.Test;
 import static org.junit.Assert.*;
@@ -50,9 +51,7 @@ public class ExponentialFunctionTest
     public void testClone()
     {
         ExponentialFunction instance = new ExponentialFunction();
-        ExponentialFunction clone = instance.clone();
-        assertNotNull(clone);
-        assertNotSame(instance, clone);
+        CloneChecker.check(instance);
     }
 
     /**

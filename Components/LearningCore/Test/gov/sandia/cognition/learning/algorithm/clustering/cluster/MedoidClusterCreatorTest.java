@@ -17,7 +17,7 @@ package gov.sandia.cognition.learning.algorithm.clustering.cluster;
 import gov.sandia.cognition.learning.function.distance.EuclideanDistanceMetric;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
-import gov.sandia.cognition.util.CloneableSerializable;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
@@ -57,10 +57,7 @@ public class MedoidClusterCreatorTest
     {
         System.out.println( "Clone" );
         MedoidClusterCreator<?> instance = new MedoidClusterCreator<Vector>();
-
-        CloneableSerializable clone = instance.clone();
-        assertNotNull( clone );
-        assertNotSame( instance, clone );
+        CloneChecker.check(instance);
     }
 
 

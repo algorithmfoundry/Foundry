@@ -9,6 +9,7 @@
 package gov.sandia.cognition.learning.function.scalar;
 
 import gov.sandia.cognition.math.DifferentiableUnivariateScalarFunction;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.Arrays;
 import org.junit.Test;
@@ -65,10 +66,7 @@ public class LeakyRectifiedLinearFunctionTest
     public void testClone()
     {
         LeakyRectifiedLinearFunction instance = new LeakyRectifiedLinearFunction();
-        LeakyRectifiedLinearFunction clone = instance.clone();
-        assertNotSame(instance, clone);
-        assertNotNull(clone);
-        assertNotSame(clone, instance.clone());
+        CloneChecker.check(instance);
     }
     
     /**

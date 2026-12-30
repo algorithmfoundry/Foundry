@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.learning.function.kernel;
 
+import gov.sandia.cognition.testutil.CloneChecker;
 import junit.framework.TestCase;
 
 
@@ -47,9 +48,7 @@ public class ZeroKernelTest
     public void testClone()
     {
         ZeroKernel instance = new ZeroKernel();
-        ZeroKernel clone = instance.clone();
-        assertNotNull( clone );
-        assertNotSame( instance, clone );
+        CloneChecker.check(instance);
     }
 
     /**

@@ -15,9 +15,7 @@
 package gov.sandia.cognition.learning.algorithm;
 
 import gov.sandia.cognition.learning.algorithm.baseline.MeanLearner;
-import gov.sandia.cognition.learning.data.InputOutputPair;
-import gov.sandia.cognition.learning.function.ConstantEvaluator;
-import java.util.Collection;
+import gov.sandia.cognition.testutil.CloneChecker;
 import junit.framework.TestCase;
 import java.util.Random;
 
@@ -87,11 +85,7 @@ public class AbstractBatchLearnerWrapperTest
     {
         System.out.println("clone");
         AbstractBatchLearnerContainer<?> instance = this.createInstance();
-        AbstractBatchLearnerContainer<?> clone = instance.clone();
-        assertNotNull(clone);
-        assertNotSame(instance, clone);
-        assertNotNull(clone.getLearner());
-        assertNotSame(instance.getLearner(), clone.getLearner());
+        CloneChecker.check(instance);
     }
 
     /**

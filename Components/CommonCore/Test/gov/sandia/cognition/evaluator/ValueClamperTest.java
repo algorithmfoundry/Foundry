@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.evaluator;
 
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.Arrays;
 import junit.framework.TestCase;
@@ -62,11 +63,7 @@ public class ValueClamperTest
         Double minimum = 10.0;
         Double maximum = 20.0;
         ValueClamper<Double> instance = new ValueClamper<Double>(minimum, maximum);
-        ValueClamper<Double> clone = instance.clone();
-        assertNotNull( clone );
-        assertNotSame( instance, clone );
-
-
+        CloneChecker.check(instance);
     }
 
     /**

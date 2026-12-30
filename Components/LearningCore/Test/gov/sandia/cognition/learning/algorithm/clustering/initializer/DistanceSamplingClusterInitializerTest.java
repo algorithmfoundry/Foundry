@@ -17,6 +17,7 @@ import gov.sandia.cognition.learning.algorithm.clustering.cluster.VectorMeanCent
 import gov.sandia.cognition.learning.function.distance.EuclideanDistanceMetric;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.ArrayList;
 import java.util.Random;
 import junit.framework.TestCase;
@@ -55,12 +56,7 @@ public class DistanceSamplingClusterInitializerTest
         DistanceSamplingClusterInitializer<CentroidCluster<Vector>, Vector> instance =
             new DistanceSamplingClusterInitializer<CentroidCluster<Vector>, Vector>(
                 metric, creator, random);
-
-        DistanceSamplingClusterInitializer<CentroidCluster<Vector>, Vector> clone =
-            instance.clone();
-
-        assertNotSame(clone, instance);
-        assertNotSame(clone, instance.clone());
+        new CloneChecker(instance).shares("random").check();
     }
 
     /**

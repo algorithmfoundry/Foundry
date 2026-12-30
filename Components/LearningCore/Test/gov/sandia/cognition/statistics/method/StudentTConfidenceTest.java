@@ -16,6 +16,7 @@ package gov.sandia.cognition.statistics.method;
 
 import gov.sandia.cognition.statistics.distribution.StudentTDistribution;
 import gov.sandia.cognition.statistics.distribution.UnivariateGaussian;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.Random;
@@ -110,8 +111,7 @@ public class StudentTConfidenceTest
     {
         System.out.println("clone");
         StudentTConfidence t = new StudentTConfidence();
-        StudentTConfidence clone = (StudentTConfidence) t.clone();
-        assertNotSame(t, clone);
+        CloneChecker.check(t);
     }
 
     /**

@@ -18,7 +18,7 @@ import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.function.ConstantEvaluator;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
-import gov.sandia.cognition.util.CloneableSerializable;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.ArrayList;
 import junit.framework.TestCase;
 
@@ -58,10 +58,7 @@ public class MostFrequentLearnerTest
     {
         System.out.println( "Clone" );
         MostFrequentLearner<?> instance = new MostFrequentLearner<String>();
-
-        CloneableSerializable clone = instance.clone();
-        assertNotNull( clone );
-        assertNotSame( instance, clone );
+        CloneChecker.check(instance);
     }
 
     /**

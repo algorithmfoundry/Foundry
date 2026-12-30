@@ -20,8 +20,8 @@ import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
-import gov.sandia.cognition.util.CloneableSerializable;
 import java.util.ArrayList;
 import java.util.Arrays;
 import junit.framework.TestCase;
@@ -93,10 +93,7 @@ public class RegressionTreeLearnerTest
     {
         System.out.println( "Clone" );
         RegressionTreeLearner<?> instance = new RegressionTreeLearner<Vectorizable>();
-
-        CloneableSerializable clone = instance.clone();
-        assertNotNull( clone );
-        assertNotSame( instance, clone );
+        CloneChecker.check(instance);
     }
 
     /**

@@ -8,6 +8,7 @@
 
 package gov.sandia.cognition.learning.algorithm.baseline;
 
+import gov.sandia.cognition.testutil.CloneChecker;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
@@ -44,9 +45,7 @@ public class IdentityLearnerTest
     public void testClone()
     {
         IdentityLearner<String> instance = new IdentityLearner<String>();
-        IdentityLearner<String> clone = instance.clone();
-        assertNotSame(instance, clone);
-        assertNotSame(clone, instance.clone());
+        CloneChecker.check(instance);
     }
 
     /**

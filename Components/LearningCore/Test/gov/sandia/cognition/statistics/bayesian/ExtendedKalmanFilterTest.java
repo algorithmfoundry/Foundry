@@ -24,6 +24,7 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.signals.LinearDynamicalSystem;
 import gov.sandia.cognition.statistics.distribution.MultivariateGaussian;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.ArrayList;
 
 /**
@@ -87,13 +88,7 @@ public class ExtendedKalmanFilterTest
     {
         System.out.println("clone");
         ExtendedKalmanFilter instance = this.createInstance();
-        ExtendedKalmanFilter clone = instance.clone();
-        assertNotNull( clone );
-        assertNotSame( instance, clone );
-        assertNotNull( clone.getMotionModel() );
-        assertNotSame( instance.getMotionModel(), clone.getMotionModel() );
-        assertNotNull( clone.getObservationModel() );
-        assertNotSame( instance.getMotionModel(), clone.getMotionModel() );
+        CloneChecker.check(instance);
     }
 
     /**

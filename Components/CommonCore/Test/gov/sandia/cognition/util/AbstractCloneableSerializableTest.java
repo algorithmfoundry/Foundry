@@ -13,6 +13,7 @@
  */
 package gov.sandia.cognition.util;
 
+import gov.sandia.cognition.testutil.CloneChecker;
 import junit.framework.TestCase;
 
 /**
@@ -40,12 +41,8 @@ public class AbstractCloneableSerializableTest
     {
         System.out.println( "clone" );
         AbstractCloneableSerializable instance =
-            new DefaultPair<Double,Integer>( new Double( Math.PI ), new Integer( -1 ) );        
-        
-        CloneableSerializable clone = instance.clone();
-        assertNotNull( clone );
-        assertNotSame( instance, clone );
-        
+            new DefaultPair<Double,Integer>( new Double( Math.PI ), new Integer( -1 ) );
+        CloneChecker.check(instance);
     }
 
     /**

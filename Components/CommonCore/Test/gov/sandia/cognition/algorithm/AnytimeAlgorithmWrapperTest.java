@@ -16,6 +16,7 @@ package gov.sandia.cognition.algorithm;
 
 import gov.sandia.cognition.io.serialization.XStreamSerializationHandler;
 import gov.sandia.cognition.math.LentzMethod;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.Random;
 import junit.framework.TestCase;
 import static org.junit.Assert.assertThrows;
@@ -176,11 +177,7 @@ extends TestCase
         System.out.println( "Clone" );
 
         AAWrapper instance = this.createInstance();
-        AAWrapper clone = (AAWrapper) instance.clone();
-        assertNotNull( clone );
-        assertNotSame( instance, clone );
-        assertNotNull( clone.getAlgorithm() );
-        assertNotSame( instance.getAlgorithm(), clone.getAlgorithm() );
+        CloneChecker.check(instance);
     }
 
     /**

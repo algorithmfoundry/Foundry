@@ -23,6 +23,7 @@ import gov.sandia.cognition.learning.algorithm.clustering.initializer.GreedyClus
 import gov.sandia.cognition.learning.function.distance.EuclideanDistanceMetric;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import java.util.ArrayList;
@@ -85,15 +86,7 @@ public class ParameterAdaptableBatchLearnerWrapperTest
 
         double fraction = 0.25;
         instance.addParameterAdapter(new DummyParameterAdapter(fraction));
-        ParameterAdaptableBatchLearnerWrapper<Collection<? extends Vector>, Collection<CentroidCluster<Vector>>, KMeansClusterer<Vector, CentroidCluster<Vector>>>
-            clone = instance.clone();
-        assertNotNull( clone );
-        assertNotSame( instance, clone );
-        assertNotNull( clone.getLearner() );
-        assertNotSame( instance.getLearner(), clone.getLearner() );
-        assertNotNull( clone.getParameterAdapters() );
-        assertNotSame( instance.getParameterAdapters(), clone.getParameterAdapters() );
-
+        CloneChecker.check(instance);
     }
 
     /**

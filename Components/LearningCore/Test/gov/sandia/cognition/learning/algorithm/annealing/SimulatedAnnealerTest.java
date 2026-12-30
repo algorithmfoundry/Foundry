@@ -21,6 +21,7 @@ import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import java.util.Random;
 import junit.framework.Test;
@@ -108,11 +109,8 @@ public class SimulatedAnnealerTest
 
     public void testClone()
     {
-
-        SimulatedAnnealer<?,?> clone = this.simulatedAnnealer.clone();
-        assertNotNull( clone );
-        assertNotSame( this.simulatedAnnealer, clone );
-
+        // The clone starts over instead of continuing from the same point.
+        new CloneChecker(this.simulatedAnnealer).resets("current").check();
     }
 
     /**

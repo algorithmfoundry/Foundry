@@ -26,6 +26,7 @@ import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFunction;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.ArrayList;
 import java.util.Collection;
 import junit.framework.TestCase;
@@ -181,12 +182,7 @@ public abstract class SupervisedCostFunctionTestHarness<InputType,TargetType>
         AbstractSupervisedCostFunction<InputType,TargetType> instance =
             this.createInstance();
         instance.setCostParameters( this.createRandomCostParameters() );
-        AbstractSupervisedCostFunction<InputType,TargetType> clone =
-            instance.clone();
-        assertNotNull( clone );
-        assertNotSame( instance, clone );
-        assertNotNull( clone.getCostParameters() );
-        assertNotSame( instance.getCostParameters(), clone.getCostParameters() );
+        CloneChecker.check(instance);
     }
 
     /**

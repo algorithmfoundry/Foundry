@@ -16,6 +16,7 @@ package gov.sandia.cognition.evaluator;
 
 import gov.sandia.cognition.evaluator.CompositeEvaluatorPairTest.Adder;
 import gov.sandia.cognition.evaluator.CompositeEvaluatorPairTest.Multiplier;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.ArrayList;
 import junit.framework.TestCase;
 
@@ -94,10 +95,7 @@ public class CompositeEvaluatorListTest
         
         CompositeEvaluatorList<Number, Number> instance =
             new CompositeEvaluatorList<Number, Number>(evaluatorsArray);
-        CompositeEvaluatorList<Number, Number> clone = instance.clone();
-        assertNotNull( clone );
-        assertNotSame( instance, clone );
-
+        CloneChecker.check(instance);
     }
 
     /**

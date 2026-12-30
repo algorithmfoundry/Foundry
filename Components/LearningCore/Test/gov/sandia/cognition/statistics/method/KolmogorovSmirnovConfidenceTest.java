@@ -20,6 +20,7 @@ import gov.sandia.cognition.statistics.distribution.StudentTDistribution;
 import gov.sandia.cognition.statistics.distribution.UniformDistribution;
 import gov.sandia.cognition.statistics.distribution.UnivariateGaussian;
 import gov.sandia.cognition.statistics.method.KolmogorovSmirnovConfidence.Statistic;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedList;
@@ -56,8 +57,7 @@ public class KolmogorovSmirnovConfidenceTest extends TestCase
         System.out.println("clone");
 
         KolmogorovSmirnovConfidence instance = new KolmogorovSmirnovConfidence();
-        KolmogorovSmirnovConfidence clone = (KolmogorovSmirnovConfidence) instance.clone();
-        assertNotSame(instance, clone);
+        CloneChecker.check(instance);
     }
 
     /**

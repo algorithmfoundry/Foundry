@@ -18,6 +18,7 @@ import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.learning.function.vector.ScalarBasisSet;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.Random;
 import junit.framework.TestCase;
 
@@ -56,11 +57,7 @@ public class VectorFunctionLinearDiscriminantTest
     {
         System.out.println( "clone" );
         VectorFunctionLinearDiscriminant<?> instance = this.createInstance();
-        VectorFunctionLinearDiscriminant<?> clone = instance.clone();
-        assertNotSame( instance, clone );
-        assertNotNull( clone.getVectorFunction() );
-        assertNotSame( instance.getVectorFunction(), clone.getVectorFunction() );
-        assertNotSame( instance.getDiscriminant(), clone.getDiscriminant() );
+        CloneChecker.check(instance);
     }
 
     /**

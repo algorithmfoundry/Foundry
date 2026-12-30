@@ -17,6 +17,7 @@ package gov.sandia.cognition.statistics.method;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.function.categorization.ScalarThresholdBinaryCategorizer;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedList;
@@ -86,11 +87,7 @@ public class ReceiverOperatingCharacteristicTest extends TestCase
         System.out.println( "clone" );
 
         ReceiverOperatingCharacteristic roc = createKnownInstance();
-        ReceiverOperatingCharacteristic clone = roc.clone();
-        assertNotNull( clone );
-        assertNotSame( roc, clone );
-        assertNotSame( roc.getSortedROCData(), clone.getSortedROCData() );
-        assertNotSame( roc.getUtest(), clone.getUtest() );
+        CloneChecker.check(roc);
     }
 
     /**

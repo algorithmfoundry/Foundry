@@ -8,6 +8,8 @@
 
 package gov.sandia.cognition.learning.function.scalar;
 
+import gov.sandia.cognition.testutil.CloneChecker;
+
 /**
  * Unit tests for class IdentityScalarFunction.
  *
@@ -51,10 +53,7 @@ public class IdentityScalarFunctionTest
     public void testClone()
     {
         IdentityScalarFunction instance = new IdentityScalarFunction();
-        IdentityScalarFunction clone = instance.clone();
-        assertNotSame(instance, clone);
-        assertNotSame(clone, instance.clone());
-        assertNotSame(clone, clone.clone());
+        CloneChecker.check(instance);
     }
 
     /**

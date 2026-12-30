@@ -15,6 +15,7 @@
 package gov.sandia.cognition.learning.function.distance;
 
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.Arrays;
 import junit.framework.TestCase;
@@ -64,10 +65,7 @@ public class DefaultDivergenceFunctionContainerTest
         DefaultDivergenceFunctionContainer<Vector, Vector> instance =
             new DefaultDivergenceFunctionContainer<Vector, Vector>(
                 EuclideanDistanceMetric.INSTANCE );
-        DefaultDivergenceFunctionContainer<Vector, Vector> clone = instance.clone();
-        assertNotNull( clone );
-        assertNotNull( clone.getDivergenceFunction() );
-        assertNotSame( instance.getDivergenceFunction(), clone.getDivergenceFunction() );
+        CloneChecker.check(instance);
     }
 
     /**

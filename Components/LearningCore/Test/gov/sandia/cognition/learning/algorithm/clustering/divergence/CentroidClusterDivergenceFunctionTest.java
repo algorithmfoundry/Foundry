@@ -18,6 +18,7 @@ import gov.sandia.cognition.learning.algorithm.clustering.cluster.CentroidCluste
 import gov.sandia.cognition.learning.function.distance.EuclideanDistanceMetric;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
+import gov.sandia.cognition.testutil.CloneChecker;
 import junit.framework.TestCase;
 
 /**
@@ -52,13 +53,7 @@ public class CentroidClusterDivergenceFunctionTest
         EuclideanDistanceMetric metric = EuclideanDistanceMetric.INSTANCE;
         CentroidClusterDivergenceFunction<Vector> f =
             new CentroidClusterDivergenceFunction<Vector>(metric);
-
-        CentroidClusterDivergenceFunction<Vector> clone = f.clone();
-        assertNotNull( clone );
-        assertNotSame( f, clone );
-        assertNotNull( clone.getDivergenceFunction() );
-        assertNotSame( f.getDivergenceFunction(), clone.getDivergenceFunction() );
-
+        CloneChecker.check(f);
     }
 
     /**

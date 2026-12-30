@@ -17,6 +17,7 @@ package gov.sandia.cognition.learning.function.vector;
 import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.learning.function.scalar.PolynomialFunction;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.Collection;
 import java.util.Random;
 import junit.framework.TestCase;
@@ -55,8 +56,7 @@ public class ScalarBasisSetTest
     {
         System.out.println( "clone" );
         ScalarBasisSet<?> instance = this.createInstance();
-        ScalarBasisSet<?> clone = (ScalarBasisSet<?>) instance.clone();
-        assertNotSame( instance, clone );
+        new CloneChecker(instance).shares("basisFunctions").check();
     }
 
     /**
