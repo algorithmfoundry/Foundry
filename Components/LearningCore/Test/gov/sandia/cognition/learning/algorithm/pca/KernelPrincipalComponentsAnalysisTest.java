@@ -380,8 +380,10 @@ public class KernelPrincipalComponentsAnalysisTest
             for (final Vector item : inputs)
             {
                 final Vector expected = item.minus(mean).times(directions);
-                assertTrue(expected.transform(Math::abs).equals(
-                    actual.evaluate(item).transform(Math::abs), 1e-8));
+                // Java 8 finds Math::abs ambiguous here.
+                assertTrue(expected.transform(value -> Math.abs(value)).equals(
+                    actual.evaluate(item).transform(value -> Math.abs(value)),
+                    1e-8));
             }
         }
     }
