@@ -17,6 +17,7 @@ package gov.sandia.cognition.statistics.method;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.statistics.method.MannWhitneyUConfidence.Statistic;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.LinkedList;
@@ -45,8 +46,7 @@ public class MannWhitneyUConfidenceTest extends TestCase
         System.out.println("clone");
         
         MannWhitneyUConfidence instance = new MannWhitneyUConfidence();
-        MannWhitneyUConfidence clone = (MannWhitneyUConfidence) instance.clone();
-        assertNotSame( instance, clone );
+        CloneChecker.check(instance);
     }
     
     /**

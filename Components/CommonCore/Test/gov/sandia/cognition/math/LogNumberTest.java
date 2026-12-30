@@ -8,6 +8,8 @@
 
 package gov.sandia.cognition.math;
 
+import gov.sandia.cognition.testutil.EqualsChecker;
+
 /**
  * Unit tests for class {@link LogNumber}.
  *
@@ -974,6 +976,18 @@ System.out.println("value: " + value + " power: " + power + " expected: " + expe
             instance.setLogValue(logValue);
             assertEquals(logValue, instance.getLogValue(), 0.0);
         }
+    }
+
+    /**
+     * Tests that equal values have equal hash codes, including for both zeros.
+     */
+    public void testHashCodeOfZeros()
+    {
+        new EqualsChecker()
+            .addGroup(LogNumber.createFromLogValue(0.0),
+                LogNumber.createFromLogValue(-0.0))
+            .addGroup(LogNumber.createFromLogValue(1.0))
+            .check();
     }
 
 }

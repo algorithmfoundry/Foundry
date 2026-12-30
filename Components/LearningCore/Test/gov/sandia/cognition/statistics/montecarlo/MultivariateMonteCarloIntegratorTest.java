@@ -22,6 +22,7 @@ import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.statistics.distribution.ChiSquareDistribution;
 import gov.sandia.cognition.statistics.distribution.MultivariateGaussian;
 import gov.sandia.cognition.testutil.AssertUtil;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.util.DefaultWeightedValue;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -93,10 +94,7 @@ public class MultivariateMonteCarloIntegratorTest
         System.out.println( "clone" );
         MultivariateMonteCarloIntegrator instance =
             new MultivariateMonteCarloIntegrator();
-        MultivariateMonteCarloIntegrator clone =
-            (MultivariateMonteCarloIntegrator) instance.clone();
-        assertNotSame( instance, clone );
-        assertNotNull( clone );
+        CloneChecker.check(instance);
     }
 
     /**

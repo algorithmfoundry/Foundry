@@ -16,6 +16,7 @@ package gov.sandia.cognition.math;
 
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.util.DefaultWeightedValue;
 import java.util.ArrayList;
 import junit.framework.TestCase;
@@ -70,9 +71,7 @@ public class WeightedRingAveragerTest
         System.out.println( "Clone" );
 
         WeightedRingAverager<?> instance = new WeightedRingAverager<Vector>();
-        WeightedRingAverager<?> clone = (WeightedRingAverager<?>) instance.clone();
-        assertNotSame( instance, clone );
-        assertNotNull( clone );
+        CloneChecker.check(instance);
     }
 
     /**

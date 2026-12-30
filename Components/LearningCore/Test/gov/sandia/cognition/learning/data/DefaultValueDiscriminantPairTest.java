@@ -12,6 +12,7 @@
 
 package gov.sandia.cognition.learning.data;
 
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.Arrays;
 import junit.framework.TestCase;
@@ -63,11 +64,7 @@ public class DefaultValueDiscriminantPairTest
     {
         DefaultValueDiscriminantPair<String, Integer> instance =
             new DefaultValueDiscriminantPair<String, Integer>();
-
-        DefaultValueDiscriminantPair<String, Integer> clone =
-            instance.clone();
-        assertNotSame(clone, instance);
-        assertNotSame(clone, instance.clone());
+        CloneChecker.check(instance);
     }
 
     /**

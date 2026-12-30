@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.text.term;
 
+import gov.sandia.cognition.testutil.EqualsChecker;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
@@ -94,12 +95,10 @@ public class DefaultTermTest
     @Test
     public void testEquals()
     {
-        DefaultTerm instance = new DefaultTerm("yay");
-        assertTrue(instance.equals(instance));
-        assertFalse(instance.equals(null));
-        assertFalse(instance.equals(new Object()));
-        assertTrue(instance.equals(new DefaultTerm("yay")));
-        assertFalse(instance.equals(new DefaultTerm("no")));
+        new EqualsChecker()
+            .addGroup(new DefaultTerm("yay"), new DefaultTerm("yay"))
+            .addGroup(new DefaultTerm("no"))
+            .check();
     }
 
 }

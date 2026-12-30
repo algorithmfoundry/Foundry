@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.learning.algorithm;
 
+import gov.sandia.cognition.algorithm.DummyIterativeLearnerListener;
 import gov.sandia.cognition.algorithm.IterativeAlgorithmListener;
 import gov.sandia.cognition.algorithm.IterativeAlgorithm;
 import gov.sandia.cognition.testutil.PropertyChecker;

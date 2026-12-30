@@ -23,6 +23,7 @@ import gov.sandia.cognition.learning.algorithm.clustering.divergence.ClusterToCl
 import gov.sandia.cognition.learning.function.distance.EuclideanDistanceMetric;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -121,16 +122,7 @@ public class AgglomerativeClustererTest
         AgglomerativeClusterer<Vector, CentroidCluster<Vector>> instance =
             new AgglomerativeClusterer<Vector, CentroidCluster<Vector>>(
                 this.clusterMetric, this.creator);
-
-        AgglomerativeClusterer<Vector, CentroidCluster<Vector>> clone = instance.clone();
-
-        assertNotNull( clone );
-        assertNotSame( instance, clone );
-        assertNotNull( clone.getDivergenceFunction() );
-        assertNotSame( instance.getDivergenceFunction(), clone.getDivergenceFunction() );
-        assertNotNull( clone.getCreator() );
-        assertNotSame( instance.getCreator(), clone.getCreator() );
-
+        CloneChecker.check(instance);
     }
 
     /**

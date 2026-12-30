@@ -18,6 +18,7 @@ import gov.sandia.cognition.learning.data.DefaultWeightedValueDiscriminant;
 import gov.sandia.cognition.learning.function.categorization.AbstractDiscriminantCategorizer;
 import gov.sandia.cognition.statistics.distribution.DefaultDataDistribution;
 import gov.sandia.cognition.util.ArgumentChecker;
+import gov.sandia.cognition.util.ObjectUtil;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -85,6 +86,19 @@ public class VotingCategorizerEnsemble<InputType, CategoryType, MemberType exten
         super(categories);
 
         this.setMembers(members);
+    }
+
+    @Override
+    public VotingCategorizerEnsemble<InputType, CategoryType, MemberType> clone()
+    {
+        @SuppressWarnings("unchecked")
+        final VotingCategorizerEnsemble<InputType, CategoryType, MemberType> clone =
+            (VotingCategorizerEnsemble<InputType, CategoryType, MemberType>)
+            super.clone();
+
+        clone.members = ObjectUtil.cloneSmartElementsAsArrayList(this.members);
+
+        return clone;
     }
 
     /**

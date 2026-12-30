@@ -23,6 +23,7 @@ import gov.sandia.cognition.math.matrix.mtj.Vector3;
 import gov.sandia.cognition.statistics.DataDistribution;
 import gov.sandia.cognition.statistics.distribution.DefaultDataDistribution;
 import gov.sandia.cognition.statistics.distribution.UnivariateGaussian;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -76,9 +77,7 @@ public class VectorNaiveBayesCategorizerTest
     public void testClone()
     {
         VectorNaiveBayesCategorizer<String, UnivariateGaussian.PDF> instance = new VectorNaiveBayesCategorizer<String, UnivariateGaussian.PDF>();
-        VectorNaiveBayesCategorizer<String, UnivariateGaussian.PDF> clone = instance.clone();
-        assertNotSame(instance.getPriors(), clone.getPriors());
-        assertNotSame(instance.getConditionals(), clone.getConditionals());
+        CloneChecker.check(instance);
     }
 
     /**

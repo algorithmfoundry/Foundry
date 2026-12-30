@@ -210,9 +210,8 @@ public class DefaultDuration
     @Override
     public int hashCode()
     {
-        final long bits = Double.doubleToLongBits(this.milliseconds);
-        
-        return (int) (bits ^ (bits >>> 32));
+        // Adding 0.0 turns -0.0 into 0.0, which is equal to it.
+        return Double.hashCode(this.milliseconds + 0.0);
     }
 
     public int compareTo(

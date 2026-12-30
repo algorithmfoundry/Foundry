@@ -22,6 +22,7 @@ import java.util.ArrayList;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.Random;
 import junit.framework.TestCase;
 
@@ -79,11 +80,7 @@ public class VectorizablePerturberTest
     public void testClone()
     {
         System.out.println( "Clone" );
-        VectorizablePerturber clone = this.perturber.clone();
-        assertNotNull( clone );
-        assertNotSame( this.perturber, clone );
-        assertNotNull( clone.getCovarianceSqrt() );
-        assertNotSame( this.perturber.getCovarianceSqrt(), clone.getCovarianceSqrt() );
+        CloneChecker.check(this.perturber);
     }
 
     /**

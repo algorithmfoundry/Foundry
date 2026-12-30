@@ -11,6 +11,7 @@ package gov.sandia.cognition.learning.function.vector;
 import gov.sandia.cognition.learning.function.scalar.SigmoidFunction;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.Random;
 import org.junit.Test;
 import static gov.sandia.cognition.testutil.AssertUtil.*;
@@ -54,9 +55,7 @@ public class SoftmaxFunctionTest
     public void testClone()
     {
         SoftmaxFunction instance = new SoftmaxFunction();
-        SoftmaxFunction clone = instance.clone();
-        assertNotNull(clone);
-        assertNotSame(instance, clone);
+        CloneChecker.check(instance);
     }
 
     /**

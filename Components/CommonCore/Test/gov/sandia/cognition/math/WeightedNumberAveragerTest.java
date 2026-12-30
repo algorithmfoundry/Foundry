@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.math;
 
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.util.DefaultWeightedValue;
 import gov.sandia.cognition.util.WeightedValue;
 import java.util.ArrayList;
@@ -70,9 +71,7 @@ public class WeightedNumberAveragerTest
         System.out.println( "Clone" );
 
         WeightedNumberAverager instance = new WeightedNumberAverager();
-        WeightedNumberAverager clone = (WeightedNumberAverager) instance.clone();
-        assertNotSame( instance, clone );
-        assertNotNull( clone );
+        CloneChecker.check(instance);
     }
 
     /**

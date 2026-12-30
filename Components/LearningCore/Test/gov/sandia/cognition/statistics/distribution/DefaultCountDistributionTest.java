@@ -11,6 +11,7 @@ package gov.sandia.cognition.statistics.distribution;
 import gov.sandia.cognition.math.matrix.DefaultInfiniteVector;
 import gov.sandia.cognition.math.matrix.InfiniteVector;
 import gov.sandia.cognition.statistics.CountDistribution;
+import gov.sandia.cognition.testutil.RandomUtil;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedList;
@@ -1105,35 +1106,13 @@ public class DefaultCountDistributionTest
         instance.increment("b", 3);
         instance.increment("c");
         instance.decrement("c");
-        assertEquals("b", instance.sample(this.createFixedRandom(0.0)));
+        assertEquals("b", instance.sample(RandomUtil.createFixedDouble(0.0)));
         assertEquals("b", instance.sample(
-            this.createFixedRandom(Math.nextDown(1.0))));
+            RandomUtil.createFixedDouble(Math.nextDown(1.0))));
         for (int i = 0; i < 100; i++)
         {
             assertEquals("b", instance.sample(random));
         }
-    }
-
-    /**
-     * Creates a random number generator whose nextDouble always returns the
-     * given value.
-     *
-     * @param   value
-     *      The value for nextDouble to return.
-     * @return
-     *      The random number generator.
-     */
-    protected Random createFixedRandom(
-        final double value)
-    {
-        return new Random(1)
-        {
-            @Override
-            public double nextDouble()
-            {
-                return value;
-            }
-        };
     }
 
     /**

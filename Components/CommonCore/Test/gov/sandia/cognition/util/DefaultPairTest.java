@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.util;
 
+import gov.sandia.cognition.testutil.EqualsChecker;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -88,42 +89,13 @@ public class DefaultPairTest
 
     public void testEquals()
     {
-        DefaultPair<String, Character> empty = DefaultPair.create();
-            //new DefaultPair<String, Character>();
-        DefaultPair<String, Character> ab = DefaultPair.create("a", 'b');
-        DefaultPair<String, Character> ba = DefaultPair.create("b", 'a');
-
-        assertTrue(empty.equals(empty));
-        assertFalse(empty.equals(ab));
-        assertFalse(empty.equals(ba));
-        assertFalse(empty.equals(null));
-        assertFalse(empty.equals(new Object()));
-
-        assertTrue(ab.equals(ab));
-        assertTrue(ab.equals(DefaultPair.create("a", 'b')));
-        assertFalse(ab.equals(empty));
-        assertFalse(ab.equals(ba));
-        assertFalse(ab.equals(null));
-        assertFalse(ab.equals(new Object()));
-
-        assertTrue(ba.equals(ba));
-        assertTrue(ba.equals(DefaultPair.create("b", 'a')));
-        assertFalse(ba.equals(empty));
-        assertFalse(ba.equals(ab));
-        assertFalse(ba.equals(null));
-        assertFalse(ba.equals(new Object()));
+        new EqualsChecker()
+            .addGroup(DefaultPair.create(), new DefaultPair<Object, Object>())
+            .addGroup(DefaultPair.create("a", 'b'), DefaultPair.create("a", 'b'))
+            .addGroup(DefaultPair.create("b", 'a'), DefaultPair.create("b", 'a'))
+            .check();
     }
 
-
-    public void testHashCode()
-    {
-        DefaultPair<Object, Object> pair = new DefaultPair<Object, Object>();
-        assertEquals(pair.hashCode(), new DefaultPair<Object, Object>().hashCode());
-
-        pair.setFirst("a");
-        pair.setSecond("b");
-        assertEquals(pair.hashCode(), DefaultPair.create("a", "b").hashCode());
-    }
 
     public void testMergeCollections()
     {

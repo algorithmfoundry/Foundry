@@ -123,8 +123,9 @@ public class ObjectUtil
      * Attempts to clone a given object. If the passed object is null, then
      * null is returned. Otherwise, it checks to see if the object implements
      * the {@code CloneableSerializable} interface. If  it does, it calls the
-     * {@code cloneSafe} method with it. If not, it attempts to see if there is
-     * a clone method on the given object, and if so it attempts to call the
+     * {@code cloneSafe} method with it. If it is an array, it copies the array
+     * but not its elements. If not, it attempts to see if there is a public
+     * clone method on the given object, and if so it attempts to call the
      * method. If this fails, then it just returns the given object.
      * 
      * Note: It assumes that the given object's clone method will return the
@@ -150,13 +151,23 @@ public class ObjectUtil
             // Try to clone via the CloneableSerializable interface.
             return (T) cloneSafe((CloneableSerializable) object);
         }
-        
-        // Look for a clone method by reflection.
+
         final Class<?> clazz = object.getClass();
+        if (clazz.isArray())
+        {
+            // Reflection can't find the clone method of an array.
+            final int length = Array.getLength(object);
+            final Object clone =
+                Array.newInstance(clazz.getComponentType(), length);
+            System.arraycopy(object, 0, clone, 0, length);
+            return (T) clone;
+        }
+
+        // Look for a clone method by reflection, including inherited ones.
         Method cloneMethod = null;
         try
         {
-            cloneMethod = clazz.getDeclaredMethod("clone");
+            cloneMethod = clazz.getMethod("clone");
         }
         catch (NoSuchMethodException ex)
         {

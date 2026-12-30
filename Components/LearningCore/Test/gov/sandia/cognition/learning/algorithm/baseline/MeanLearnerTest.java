@@ -19,7 +19,7 @@ import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.function.ConstantEvaluator;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
-import gov.sandia.cognition.util.CloneableSerializable;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.ArrayList;
 import junit.framework.TestCase;
 
@@ -59,10 +59,7 @@ public class MeanLearnerTest
     {
         System.out.println( "Clone" );
         MeanLearner instance = new MeanLearner();
-
-        CloneableSerializable clone = instance.clone();
-        assertNotNull( clone );
-        assertNotSame( instance, clone );
+        CloneChecker.check(instance);
     }
 
     /**

@@ -18,6 +18,7 @@ import gov.sandia.cognition.collection.ScalarMap;
 import gov.sandia.cognition.math.MutableDouble;
 import gov.sandia.cognition.statistics.DataDistribution;
 import gov.sandia.cognition.statistics.ProbabilityMassFunctionUtil;
+import gov.sandia.cognition.testutil.RandomUtil;
 import gov.sandia.cognition.util.DefaultWeightedValue;
 import gov.sandia.cognition.util.WeightedValue;
 import java.util.ArrayList;
@@ -124,28 +125,6 @@ public class MapBasedPointMassDistributionTest
     }
 
     /**
-     * Creates a random number generator whose nextDouble always returns the
-     * given value.
-     *
-     * @param   value
-     *      The value for nextDouble to return.
-     * @return
-     *      The random number generator.
-     */
-    protected Random createFixedRandom(
-        final double value)
-    {
-        return new Random(1)
-        {
-            @Override
-            public double nextDouble()
-            {
-                return value;
-            }
-        };
-    }
-
-    /**
      * Tests that keys with a value of zero are never sampled.
      */
     public void testSampleZeroValues()
@@ -171,7 +150,7 @@ public class MapBasedPointMassDistributionTest
         final String[] expected = {"b", "b", "d", "d", "d"};
         for (int i = 0; i < values.length; i++)
         {
-            final Random fixed = this.createFixedRandom(values[i]);
+            final Random fixed = RandomUtil.createFixedDouble(values[i]);
             assertEquals(expected[i], instance.sample(fixed));
             assertEquals(expected[i], instance.sample(fixed, 1).get(0));
         }
@@ -189,7 +168,7 @@ public class MapBasedPointMassDistributionTest
         instance.increment("b", 3.0);
         instance.set("a", 0.0);
         assertTrue(instance.getTotal() > 3.0);
-        assertEquals("b", instance.sample(this.createFixedRandom(0.9)));
+        assertEquals("b", instance.sample(RandomUtil.createFixedDouble(0.9)));
     }
 
     /**

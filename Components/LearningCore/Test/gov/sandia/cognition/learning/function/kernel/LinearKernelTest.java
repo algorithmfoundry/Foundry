@@ -18,6 +18,7 @@ import gov.sandia.cognition.math.matrix.DimensionalityMismatchException;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.Random;
 import junit.framework.TestCase;
 import static org.junit.Assert.assertThrows;
@@ -55,9 +56,7 @@ public class LinearKernelTest
     public void testClone()
     {
         LinearKernel instance = new LinearKernel();
-        LinearKernel clone = instance.clone();
-        assertNotNull( clone );
-        assertNotSame(instance, clone);
+        CloneChecker.check(instance);
     }
 
     /**

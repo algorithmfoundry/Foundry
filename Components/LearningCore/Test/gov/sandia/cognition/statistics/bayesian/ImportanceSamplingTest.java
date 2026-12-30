@@ -23,6 +23,7 @@ import gov.sandia.cognition.statistics.distribution.GammaDistribution;
 import gov.sandia.cognition.statistics.distribution.LogNormalDistribution;
 import gov.sandia.cognition.statistics.distribution.UniformDistribution;
 import gov.sandia.cognition.statistics.distribution.UnivariateGaussian;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import gov.sandia.cognition.util.DefaultWeightedValue;
 import gov.sandia.cognition.util.WeightedValue;
@@ -84,10 +85,7 @@ public class ImportanceSamplingTest
         instance.setRandom(RANDOM);
         instance.setNumSamples(1000);
         instance.setUpdater( new ImportanceSampling.DefaultUpdater<Integer,Double>() );
-        ImportanceSampling<Integer,Double> clone = instance.clone();
-        assertNotSame( instance, clone );
-        assertNotSame( instance.getUpdater(), clone.getUpdater() );
-        assertNotNull( clone.getUpdater() );
+        CloneChecker.check(instance);
     }
 
     /**

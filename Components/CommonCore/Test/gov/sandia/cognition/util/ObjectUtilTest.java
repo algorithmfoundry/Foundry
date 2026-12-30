@@ -22,6 +22,8 @@ import gov.sandia.cognition.math.matrix.mtj.DenseVector;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
 import java.util.LinkedList;
 import java.util.Random;
 import junit.framework.TestCase;
@@ -125,6 +127,23 @@ public class ObjectUtilTest
         Double dc = ObjectUtil.cloneSmart(d);
         assertNotNull( dc );
         assertSame( d, dc );
+
+        // Arrays and classes that inherit their clone method are cloned too.
+        final double[] array = { 1.0, 2.0 };
+        final double[] arrayClone = ObjectUtil.cloneSmart(array);
+        assertNotSame(array, arrayClone);
+        assertTrue(Arrays.equals(array, arrayClone));
+        final Vector[] vectors = { v, null };
+        final Vector[] vectorsClone = ObjectUtil.cloneSmart(vectors);
+        assertNotSame(vectors, vectorsClone);
+        assertSame(v, vectorsClone[0]);
+        assertNull(vectorsClone[1]);
+        final LinkedHashMap<String, Double> map = new LinkedHashMap<>();
+        map.put("a", 1.0);
+        final LinkedHashMap<String, Double> mapClone =
+            ObjectUtil.cloneSmart(map);
+        assertNotSame(map, mapClone);
+        assertEquals(map, mapClone);
 
         PublicClone pc = new PublicClone();
         PublicClone pcc = pc.clone();

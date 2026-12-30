@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.statistics.method;
 
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.LinkedList;
@@ -44,9 +45,7 @@ public class AnalysisOfVarianceOneWayTest
         System.out.println( "clone" );
 
         AnalysisOfVarianceOneWay instance = new AnalysisOfVarianceOneWay();
-        AnalysisOfVarianceOneWay clone = (AnalysisOfVarianceOneWay) instance.clone();
-        assertNotSame( instance, clone );
-
+        CloneChecker.check(instance);
     }
 
     /**

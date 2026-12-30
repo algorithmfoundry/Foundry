@@ -253,10 +253,8 @@ public class LogNumber
     {
         int hash = 7;
         hash = 17 * hash + (this.negative && !this.isZero() ? 1 : 0);
-        hash =
-            17 * hash +
-            (int) (Double.doubleToLongBits(this.logValue)
-            ^ (Double.doubleToLongBits(this.logValue) >>> 32));
+        // Adding 0.0 turns -0.0 into 0.0, which is equal to it.
+        hash = 17 * hash + Double.hashCode(this.logValue + 0.0);
         return hash;
     }
 

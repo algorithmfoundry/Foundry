@@ -23,6 +23,7 @@ import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import gov.sandia.cognition.util.NamedValue;
 import java.util.ArrayList;
@@ -62,10 +63,7 @@ public class KernelBasedIterativeRegressionTest
     {
         System.out.println( "Clone" );
         KernelBasedIterativeRegression<?> instance = new KernelBasedIterativeRegression<String>();
-
-        KernelBasedIterativeRegression<?> clone = instance.clone();
-        assertNotNull( clone );
-        assertNotSame( instance, clone );
+        CloneChecker.check(instance);
     }
 
 

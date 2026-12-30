@@ -19,6 +19,7 @@ import gov.sandia.cognition.learning.function.categorization.AbstractDiscriminan
 import gov.sandia.cognition.math.MathUtil;
 import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.DefaultWeightedValue;
+import gov.sandia.cognition.util.ObjectUtil;
 import gov.sandia.cognition.util.WeightedValue;
 import java.util.ArrayList;
 import java.util.List;
@@ -64,6 +65,19 @@ public class WeightedBinaryEnsemble<InputType, MemberType extends Evaluator<? su
         super();
 
         this.setMembers(members);
+    }
+
+    @Override
+    public WeightedBinaryEnsemble<InputType, MemberType> clone()
+    {
+        @SuppressWarnings("unchecked")
+        final WeightedBinaryEnsemble<InputType, MemberType> clone =
+            (WeightedBinaryEnsemble<InputType, MemberType>)
+            super.clone();
+
+        clone.members = ObjectUtil.cloneSmartElementsAsArrayList(this.members);
+
+        return clone;
     }
 
     /**

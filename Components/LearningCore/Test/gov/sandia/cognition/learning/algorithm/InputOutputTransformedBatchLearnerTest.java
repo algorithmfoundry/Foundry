@@ -23,6 +23,7 @@ import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.function.scalar.LinearDiscriminantWithBias;
 import gov.sandia.cognition.math.UnivariateStatisticsUtil;
 import gov.sandia.cognition.math.matrix.VectorReader;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import java.util.ArrayList;
@@ -88,19 +89,7 @@ public class InputOutputTransformedBatchLearnerTest
         NormalizerLearner outputLearner = new NormalizerLearner();
         InputOutputTransformedBatchLearner<String, Vector, Double, Integer> instance =
             InputOutputTransformedBatchLearner.create(inputLearner, learner, outputLearner);
-
-        InputOutputTransformedBatchLearner<String, Vector, Double, Integer> clone =
-            instance.clone();
-
-        assertNotSame(clone, instance);
-        assertNotSame(clone, instance.clone());
-        
-        assertNotSame(instance.getInputLearner(), clone.getInputLearner());
-        assertNotNull(clone.getInputLearner());
-        assertNotSame(instance.getLearner(), clone.getLearner());
-        assertNotNull(clone.getLearner());
-        assertNotSame(instance.getOutputLearner(), clone.getOutputLearner());
-        assertNotNull(clone.getOutputLearner());
+        CloneChecker.check(instance);
     }
 
     /**

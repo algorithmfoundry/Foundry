@@ -8,6 +8,7 @@
 
 package gov.sandia.cognition.learning.function.scalar;
 
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.Random;
 import org.junit.Test;
 import static org.junit.Assert.*;
@@ -48,8 +49,7 @@ public class HardTanHFunctionTest
     public void testClone()
     {
         HardTanHFunction instance = new HardTanHFunction();
-        assertNotSame(instance, instance.clone());
-        assertNotNull(instance.clone());
+        CloneChecker.check(instance);
     }
 
     /**

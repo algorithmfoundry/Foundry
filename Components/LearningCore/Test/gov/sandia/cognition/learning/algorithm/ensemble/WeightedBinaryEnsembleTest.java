@@ -15,13 +15,16 @@
 
 package gov.sandia.cognition.learning.algorithm.ensemble;
 
+import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.learning.function.categorization.KernelBinaryCategorizer;
 import gov.sandia.cognition.learning.function.categorization.LinearBinaryCategorizer;
 import gov.sandia.cognition.learning.function.categorization.BinaryCategorizer;
+import gov.sandia.cognition.learning.function.categorization.ScalarThresholdBinaryCategorizer;
 import gov.sandia.cognition.learning.function.kernel.PolynomialKernel;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.util.DefaultWeightedValue;
 import gov.sandia.cognition.util.WeightedValue;
 import java.util.ArrayList;
@@ -191,6 +194,23 @@ public class WeightedBinaryEnsembleTest
 
         instance.setMembers(null);
         assertNull(instance.getMembers());
+    }
+
+    /**
+     * Test of clone method, of class WeightedBinaryEnsemble.
+     */
+    public void testClone()
+    {
+        final WeightedBinaryEnsemble<Double, Evaluator<Double, Boolean>>
+            instance = new WeightedBinaryEnsemble<>();
+        instance.add(new ScalarThresholdBinaryCategorizer(0.5));
+        instance.add(new ScalarThresholdBinaryCategorizer(-0.6));
+        CloneChecker.check(instance);
+
+        instance.clone().add(new ScalarThresholdBinaryCategorizer(1.0));
+        assertEquals(2, instance.getMembers().size());
+        assertNotSame(instance.getMembers().get(0),
+            instance.clone().getMembers().get(0));
     }
 
 }

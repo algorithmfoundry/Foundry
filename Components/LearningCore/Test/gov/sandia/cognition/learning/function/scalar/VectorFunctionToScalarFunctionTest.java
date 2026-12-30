@@ -23,6 +23,7 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.ArrayList;
 import junit.framework.TestCase;
 import java.util.Random;
@@ -87,12 +88,7 @@ public class VectorFunctionToScalarFunctionTest
     {
         System.out.println("clone");
         VectorFunctionToScalarFunction<?> instance = this.createInstance();
-        VectorFunctionToScalarFunction<?> clone = instance.clone();
-        assertNotNull( clone );
-        assertNotSame( instance, clone );
-        assertNotNull( clone.getVectorFunction() );
-        assertNotSame( instance.getVectorFunction(), clone.getVectorFunction() );
-
+        CloneChecker.check(instance);
     }
 
     /**

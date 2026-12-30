@@ -15,6 +15,7 @@
 package gov.sandia.cognition.statistics.method;
 
 import gov.sandia.cognition.statistics.method.FisherSignConfidence.Statistic;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.Random;
@@ -45,8 +46,7 @@ public class FisherSignConfidenceTest
         System.out.println("clone");
 
         FisherSignConfidence instance = new FisherSignConfidence();
-        FisherSignConfidence clone = (FisherSignConfidence) instance.clone();
-        assertNotSame(instance, clone);
+        CloneChecker.check(instance);
     }
 
     /**

@@ -18,6 +18,7 @@ import gov.sandia.cognition.learning.function.scalar.PolynomialFunction.Linear;
 import gov.sandia.cognition.statistics.distribution.UnivariateGaussian;
 import gov.sandia.cognition.statistics.method.ConfidenceInterval;
 import gov.sandia.cognition.statistics.method.StudentTConfidence;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.util.DefaultWeightedValue;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -80,10 +81,7 @@ public class UnivariateMonteCarloIntegratorTest
 
         UnivariateMonteCarloIntegrator instance =
             new UnivariateMonteCarloIntegrator();
-        UnivariateMonteCarloIntegrator clone =
-            (UnivariateMonteCarloIntegrator) instance.clone();
-        assertNotSame( instance, clone );
-        assertNotNull( clone );
+        CloneChecker.check(instance);
     }
 
     /**

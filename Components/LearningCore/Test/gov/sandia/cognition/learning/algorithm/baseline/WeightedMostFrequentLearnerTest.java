@@ -15,10 +15,9 @@
 package gov.sandia.cognition.learning.algorithm.baseline;
 
 import gov.sandia.cognition.learning.data.DefaultWeightedInputOutputPair;
-import gov.sandia.cognition.learning.data.WeightedInputOutputPair;
 import gov.sandia.cognition.learning.function.ConstantEvaluator;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
-import gov.sandia.cognition.util.CloneableSerializable;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.ArrayList;
 import junit.framework.TestCase;
 
@@ -58,10 +57,7 @@ public class WeightedMostFrequentLearnerTest
     {
         System.out.println( "Clone" );
         WeightedMostFrequentLearner<?> instance = new WeightedMostFrequentLearner<String>();
-
-        CloneableSerializable clone = instance.clone();
-        assertNotNull( clone );
-        assertNotSame( instance, clone );
+        CloneChecker.check(instance);
     }
 
     /**

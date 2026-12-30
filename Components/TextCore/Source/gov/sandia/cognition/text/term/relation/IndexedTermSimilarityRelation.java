@@ -83,8 +83,8 @@ public class IndexedTermSimilarityRelation
         int hash = 7;
         hash = 71 * hash + ObjectUtil.hashCodeSafe(this.source);
         hash = 71 * hash + ObjectUtil.hashCodeSafe(this.target);
-        hash = 71 * hash + (int) (Double.doubleToLongBits(this.similarity) ^
-            (Double.doubleToLongBits(this.similarity) >>> 32));
+        // Adding 0.0 turns -0.0 into 0.0, which is equal to it.
+        hash = 71 * hash + Double.hashCode(this.similarity + 0.0);
         return hash;
     }
 

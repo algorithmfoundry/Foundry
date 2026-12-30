@@ -18,6 +18,7 @@ import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.math.matrix.mtj.SparseVectorFactoryMTJ;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -83,9 +84,7 @@ public class DivergencesEvaluatorTest
     public void testClone()
     {
         DivergencesEvaluator<Vector, Vector> instance = new DivergencesEvaluator<Vector, Vector>();
-        DivergencesEvaluator<Vector, Vector> clone = instance.clone();
-        assertNotSame(clone, instance);
-        assertNotSame(clone, instance.clone());
+        CloneChecker.check(instance);
     }
 
     /**

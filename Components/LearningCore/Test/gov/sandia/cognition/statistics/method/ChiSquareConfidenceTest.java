@@ -15,6 +15,7 @@
 package gov.sandia.cognition.statistics.method;
 
 import gov.sandia.cognition.statistics.distribution.BinomialDistribution;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.util.ObjectUtil;
 import java.util.Arrays;
 import java.util.Collection;
@@ -56,9 +57,7 @@ public class ChiSquareConfidenceTest
     {
         System.out.println("clone");
         ChiSquareConfidence instance = new ChiSquareConfidence();
-        ChiSquareConfidence clone = (ChiSquareConfidence) instance.clone();
-        assertNotNull(clone);
-        assertNotSame(instance, clone);
+        CloneChecker.check(instance);
     }
 
     /**

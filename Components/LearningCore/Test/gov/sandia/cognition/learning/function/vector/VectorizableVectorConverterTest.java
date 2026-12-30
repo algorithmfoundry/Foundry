@@ -16,6 +16,7 @@
 package gov.sandia.cognition.learning.function.vector;
 
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.Random;
 import junit.framework.TestCase;
 
@@ -62,9 +63,7 @@ public class VectorizableVectorConverterTest
     {
         VectorizableVectorConverter instance =
             new VectorizableVectorConverter();
-        VectorizableVectorConverter clone = instance.clone();
-        assertNotNull(clone);
-        assertNotSame(clone, instance);
+        CloneChecker.check(instance);
     }
 
     /**

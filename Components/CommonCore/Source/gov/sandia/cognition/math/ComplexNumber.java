@@ -334,8 +334,9 @@ public class ComplexNumber
     public int hashCode()
     {
         int hash = 7;
-        hash = 47 * hash + (int) (Double.doubleToLongBits(this.realPart) ^ (Double.doubleToLongBits(this.realPart) >>> 32));
-        hash = 47 * hash + (int) (Double.doubleToLongBits(this.imaginaryPart) ^ (Double.doubleToLongBits(this.imaginaryPart) >>> 32));
+        // Adding 0.0 turns -0.0 into 0.0, which is equal to it.
+        hash = 47 * hash + Double.hashCode(this.realPart + 0.0);
+        hash = 47 * hash + Double.hashCode(this.imaginaryPart + 0.0);
         return hash;
     }
 

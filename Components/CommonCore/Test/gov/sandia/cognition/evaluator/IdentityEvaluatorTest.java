@@ -8,6 +8,7 @@
 
 package gov.sandia.cognition.evaluator;
 
+import gov.sandia.cognition.testutil.CloneChecker;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
@@ -44,9 +45,7 @@ public class IdentityEvaluatorTest
     public void testClone()
     {
         IdentityEvaluator<String> instance = new IdentityEvaluator<String>();
-        IdentityEvaluator<String> clone = instance.clone();
-        assertNotSame(instance, clone);
-        assertNotSame(clone, instance.clone());
+        CloneChecker.check(instance);
     }
 
     /**

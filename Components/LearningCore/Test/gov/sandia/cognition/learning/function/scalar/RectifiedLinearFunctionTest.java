@@ -8,7 +8,7 @@
 
 package gov.sandia.cognition.learning.function.scalar;
 
-import gov.sandia.cognition.math.DifferentiableUnivariateScalarFunction;
+import gov.sandia.cognition.testutil.CloneChecker;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
@@ -57,10 +57,7 @@ public class RectifiedLinearFunctionTest
     public void testClone()
     {
         RectifiedLinearFunction instance = new RectifiedLinearFunction();
-        RectifiedLinearFunction clone = instance.clone();
-        assertNotSame(instance, clone);
-        assertNotNull(clone);
-        assertNotSame(clone, instance.clone());
+        CloneChecker.check(instance);
     }
 
     /**

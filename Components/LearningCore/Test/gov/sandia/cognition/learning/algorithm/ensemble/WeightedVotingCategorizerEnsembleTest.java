@@ -16,6 +16,7 @@ package gov.sandia.cognition.learning.algorithm.ensemble;
 
 import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.learning.function.categorization.ScalarThresholdBinaryCategorizer;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.util.WeightedValue;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -199,6 +200,24 @@ public class WeightedVotingCategorizerEnsembleTest
         members = null;
         instance.setMembers(null);
         assertSame(members, instance.getMembers());
+    }
+
+    /**
+     * Test of clone method, of class WeightedVotingCategorizerEnsemble.
+     */
+    public void testClone()
+    {
+        final WeightedVotingCategorizerEnsemble<Double, Boolean,
+            Evaluator<Double, Boolean>> instance =
+                new WeightedVotingCategorizerEnsemble<>();
+        instance.add(new ScalarThresholdBinaryCategorizer(0.5));
+        instance.add(new ScalarThresholdBinaryCategorizer(-0.6));
+        CloneChecker.check(instance);
+
+        instance.clone().add(new ScalarThresholdBinaryCategorizer(1.0));
+        assertEquals(2, instance.getMembers().size());
+        assertNotSame(instance.getMembers().get(0),
+            instance.clone().getMembers().get(0));
     }
 
 }
