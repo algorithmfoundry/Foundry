@@ -392,13 +392,13 @@ public class KDTree<VectorType extends Vectorizable, DataType, PairType extends 
     }
 
     /**
-     * Finds the "num" nearest neighbors to the given "key" stored in the
+     * Finds the "k" nearest neighbors to the given "key" stored in the
      * KDTree.
      *
      * @param key Vector to find the nearest neighbors of.
      * @param k Number of neighbors to find.
      * @param metric Metric to use to evaluate the nearness of other points.
-     * @return Collection of nearest points to the "key" query. If "num" is
+     * @return Collection of nearest points to the "key" query. If "k" is
      * greater than or equal to the number of points in the KDTRee, then the
      * KDTree is returned.
      */
@@ -423,7 +423,7 @@ public class KDTree<VectorType extends Vectorizable, DataType, PairType extends 
     }
 
     /**
-     * Finds the "num" nearest neighbors to the given "key" stored in the
+     * Finds the "k" nearest neighbors to the given "key" stored in the
      * KDTree.
      *
      * @param key Vector to find the nearest neighbors of.
@@ -476,11 +476,7 @@ public class KDTree<VectorType extends Vectorizable, DataType, PairType extends 
             // If there's still space, then recurse to the further tree.
             if (further != null)
             {
-//                if( !neighborhood.isFull() )
-                {
-                    further.findNearest(key, k, neighborhood, metric);
-//                    further.findNearest(key, num, neighborhood, metric);
-                }
+                further.findNearest(key, k, neighborhood, metric);
             }
 
         }
@@ -500,7 +496,7 @@ public class KDTree<VectorType extends Vectorizable, DataType, PairType extends 
                 neighborhood.offer(this.value, distance);
                 if (further != null)
                 {
-                    further.findNearest(key, num, neighborhood, metric);
+                    further.findNearest(key, k, neighborhood, metric);
                 }
 
             }

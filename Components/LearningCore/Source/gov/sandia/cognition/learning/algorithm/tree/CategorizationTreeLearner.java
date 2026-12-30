@@ -161,7 +161,7 @@ public class CategorizationTreeLearner<InputType, OutputType>
         for (OutputType category : rootCounts.getDomain()) 
         {
             int freq = (int)(rootCounts.get(category));
-            trainCounts.put(category, new Integer(freq));
+            trainCounts.put(category, freq);
         }
 
         // Configure prior weights if supported by split criterion.

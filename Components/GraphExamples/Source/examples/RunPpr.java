@@ -22,7 +22,6 @@ import gov.sandia.cognition.util.Pair;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
-import java.util.Comparator;
 import java.util.List;
 import java.util.Random;
 import java.util.Set;
@@ -136,17 +135,8 @@ public class RunPpr
                 sorted.add(new DefaultKeyValuePair<>(graph.getNode(i),
                     scores.get(i)));
             }
-            Collections.sort(sorted, new Comparator<Pair<String, Double>>()
-            {
-
-                @Override
-                public int compare(Pair<String, Double> o1,
-                    Pair<String, Double> o2)
-                {
-                    return Double.compare(o2.getSecond(), o1.getSecond());
-                }
-
-            });
+            Collections.sort(sorted, (first, second) ->
+                Double.compare(second.getSecond(), first.getSecond()));
 
             // Print out resulting ppr scores
             System.out.println("NodeId,PprSimilarityScore");

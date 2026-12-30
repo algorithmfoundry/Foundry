@@ -218,6 +218,7 @@ Changes since last release:
     * Fixed the MiniBatchKMeansClusterer builder not giving its Random and cluster creator to the default initializer.
     * Fixed clones of, and distributions created from, multivariate Gaussian and Bayesian regression sufficient statistics changing with later updates.
     * Fixed MultipartiteValenceMatrix not being readable after it was serialized.
+    * Added ProbabilityMassFunctionUtil.sampleInto for sampling integers into an array.
   * Text:
     * Preserved small counts in logarithmic term weights.
     * Fixed ParallelLatentDirichletAllocationVectorGibbsSampler failing on counts that are not integers.
@@ -236,6 +237,7 @@ Changes since last release:
     * GraphWalker.probablisticSelect no longer selects weights of zero and refuses weights without a positive sum.
     * Fixed GraphMetrics eccentricity of some leaf nodes, metrics of very small graphs, and clear keeping the betweenness.
     * Fixed GraphMetrics betweenness centrality being twice what it should be.
+    * Faster creation of Louvain.
   * Framework:
     * Fixed ModelFileHandler throwing ClassCastException for files without a model factory.
     * Fixed files being left open after reading CSV models.

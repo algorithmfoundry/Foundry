@@ -4325,6 +4325,91 @@ public class MatrixCorrectnessTest
     }
 
     /**
+     * Tests the plusEquals and minusEquals methods between every pair of matrix
+     * types against the sum and difference of each pair of elements. A sum that
+     * a diagonal matrix can't store is refused.
+     */
+    @Test
+    public void testPlusEqualsAndMinusEqualsAllTypes()
+    {
+        final double[][] values =
+        {
+            {1.5, 0.0, -2.0},
+            {0.0, Double.POSITIVE_INFINITY, 0.1},
+            {0.3, 0.0, Double.NaN}
+        };
+        final double[][] otherValues =
+        {
+            {0.7, -4.0, 2.0},
+            {0.0, Double.POSITIVE_INFINITY, 0.0},
+            {0.1, 0.0, 6.0}
+        };
+        for (int i = 0; i < 3; i++)
+        {
+            for (int j = 0; j < 3; j++)
+            {
+                final BaseMatrix original = createOfType(i, values);
+                final BaseMatrix other = createOfType(j, otherValues);
+                final BaseMatrix sum = (BaseMatrix) original.clone();
+                final BaseMatrix difference = (BaseMatrix) original.clone();
+                if (i == 2 && j != 2)
+                {
+                    assertThrows(IllegalArgumentException.class,
+                        () -> sum.plusEquals(other));
+                    assertThrows(IllegalArgumentException.class,
+                        () -> difference.minusEquals(other));
+                    continue;
+                }
+
+                sum.plusEquals(other);
+                difference.minusEquals(other);
+                for (int row = 0; row < values.length; row++)
+                {
+                    for (int column = 0; column < values.length; column++)
+                    {
+                        final double a = original.getElement(row, column);
+                        final double b = other.getElement(row, column);
+                        assertEquals(a + b, sum.getElement(row, column), 0.0);
+                        assertEquals(a - b,
+                            difference.getElement(row, column), 0.0);
+                    }
+                }
+            }
+        }
+    }
+
+    /**
+     * Creates a matrix of one of the three types.
+     *
+     * @param type 0 for dense, 1 for sparse and 2 for diagonal.
+     * @param values The values of the matrix. A diagonal matrix only uses the
+     * ones on the diagonal.
+     * @return The matrix.
+     */
+    private static BaseMatrix createOfType(
+        final int type,
+        final double[][] values)
+    {
+        if (type == 0)
+        {
+            return new DenseMatrix(values);
+        }
+        else if (type == 1)
+        {
+            return new SparseMatrix(new DenseMatrix(values));
+        }
+        else
+        {
+            final DiagonalMatrix result = new DiagonalMatrix(values.length);
+            for (int i = 0; i < values.length; i++)
+            {
+                result.setElement(i, i, values[i][i]);
+            }
+            return result;
+        }
+    }
+
+    /**
      * Tests the iterator method of sparse matrices that have no entries,
      * including ones that have no rows.
      */

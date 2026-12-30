@@ -338,16 +338,6 @@ public class DefaultSemanticNetwork
         }
         
         /**
-         * Gets the label of the node.
-         *
-         * @return The label of the node.
-         */
-        private SemanticLabel getLabel()
-        {
-            return this.label;
-        }
-
-        /**
          * Gets the links going into the node.
          *
          * @return The links going into the node.

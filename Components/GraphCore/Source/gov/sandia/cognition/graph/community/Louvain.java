@@ -17,11 +17,9 @@ package gov.sandia.cognition.graph.community;
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.graph.DirectedNodeEdgeGraph;
-import gov.sandia.cognition.graph.DirectedWeightedNodeEdgeGraph;
 import gov.sandia.cognition.collection.DoubleArrayList;
 import gov.sandia.cognition.collection.IntArrayList;
 import gov.sandia.cognition.util.ArgumentChecker;
-import gov.sandia.cognition.util.Pair;
 import gov.sandia.cognition.util.Randomized;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -197,38 +195,17 @@ public class Louvain<NodeNameType>
         this.neighborCommId = new IntArrayList(numNodes);
         this.nodeMap = new HashMap<>(numNodes);
 
+        // Collect the neighbors of each node and the weights of their edges
+        YaleFormatWeightedNeighbors<NodeNameType> yale
+            = new YaleFormatWeightedNeighbors<>(graph, false);
+        this.neighbors = yale.getNeighbors();
+        this.wNeighbors = yale.getNeighborsWeights();
+        this.neighborsFirstIdx = yale.getNeighborsFirstIndex();
+
         // Initialize the per-node values
-        int neighborsSoFar = 0;
         this.numNeighborCommunities = 0;
         this.totalWeight = 0;
-        Map<Integer, HashMap<Integer, Double>> edges = new HashMap<>(
-            graph.getNumNodes());
-        for (int i = 0; i < graph.getNumNodes(); ++i)
-        {
-            edges.put(i, new HashMap<>());
-        }
-        for (int i = 0; i < graph.getNumEdges(); ++i)
-        {
-            Pair<Integer, Integer> edge = graph.getEdgeEndpointIds(i);
-            int l = edge.getFirst();
-            int r = edge.getSecond();
-            double w = 1.0;
-            if (graph instanceof DirectedWeightedNodeEdgeGraph)
-            {
-                w = ((DirectedWeightedNodeEdgeGraph) graph).getEdgeWeight(i);
-            }
-            if (!edges.get(l).containsKey(r))
-            {
-                edges.get(l).put(r, 0.0);
-            }
-            edges.get(l).put(r, w + edges.get(l).get(r));
-            if (!edges.get(r).containsKey(l))
-            {
-                edges.get(r).put(l, 0.0);
-            }
-            edges.get(r).put(l, w + edges.get(r).get(l));
-        }
-        for (int i = 0; i < graph.getNumNodes(); ++i)
+        for (int i = 0; i < numNodes; ++i)
         {
             // Save the vertex-to-id map for myself going forward
             this.nodeMap.put(graph.getNode(i), i);
@@ -237,27 +214,21 @@ public class Louvain<NodeNameType>
             // These are their "null" values
             this.neighborCommWeight.add(-1);
             this.neighborCommId.add(0);
-            // Initialize all of these to zero ... they are computed in the per-edge for loop
-            this.weightedNodeDegree.add(0);
-            this.weightedSelfLoops.add(0);
-            neighborsSoFar += edges.get(i).size();
-        }
-        // Initialize the per-edge values
-        for (Map.Entry<Integer, HashMap<Integer, Double>> edgeMap
-            : edges.entrySet())
-        {
-            int l = edgeMap.getKey();
-            for (Map.Entry<Integer, Double> edge : edgeMap.getValue().entrySet())
+            // Sum the weights of the node's edges and of its self loops
+            double degree = 0;
+            double selfLoops = 0;
+            for (int j = this.neighborsFirstIdx.get(i);
+                j < this.neighborsFirstIdx.get(i + 1); ++j)
             {
-                int r = edge.getKey();
-                double w = edge.getValue();
-                // It's a self loop
-                if (l == r)
+                double w = this.wNeighbors.get(j);
+                degree += w;
+                if (this.neighbors.get(j) == i)
                 {
-                    this.weightedSelfLoops.plusEquals(l, w);
+                    selfLoops += w;
                 }
-                this.weightedNodeDegree.plusEquals(l, w);
             }
+            this.weightedNodeDegree.add(degree);
+            this.weightedSelfLoops.add(selfLoops);
         }
         this.communityTotal = new DoubleArrayList(numNodes);
         this.communityInternal = new DoubleArrayList(numNodes);
@@ -270,11 +241,6 @@ public class Louvain<NodeNameType>
             // And the total weight for the graph
             this.totalWeight += this.weightedNodeDegree.get(i);
         }
-        YaleFormatWeightedNeighbors<NodeNameType> yale
-            = new YaleFormatWeightedNeighbors<>(graph, false);
-        this.neighbors = new IntArrayList(yale.getNeighbors());
-        this.wNeighbors = new DoubleArrayList(yale.getNeighborsWeights());
-        this.neighborsFirstIdx = new IntArrayList(yale.getNeighborsFirstIndex());
 
         this.random = new Random();
         results = new LouvainHierarchy<>(nodeMap);

@@ -450,7 +450,7 @@ public class HiddenMarkovModel<ObservationType>
                 weightedAverage += mean.doubleValue() * p.getElement(i);
                 i++;
             }
-            return (ObservationType) (new Double( weightedAverage ));
+            return (ObservationType) Double.valueOf( weightedAverage );
         }
         else
         {

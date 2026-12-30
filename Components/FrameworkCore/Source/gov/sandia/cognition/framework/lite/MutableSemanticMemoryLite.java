@@ -348,16 +348,6 @@ public class MutableSemanticMemoryLite
     }
     
     /**
-     * Gets the mutable recognizer.
-     *
-     * @return The mutable recognizer.
-     */
-    private MutablePatternRecognizerLite getMutableRecognizer()
-    {
-        return this.mutableRecognizer;
-    }
-    
-    /**
      * Sets the mutable recognizer.
      *
      * @param mutableRecognizer The new mutable recognizer.

@@ -283,11 +283,11 @@ public class MaximumAPosterioriCategorizer<ObservationType,CategoryType>
             {
                 if( mean == null )
                 {
-                    mean = (ObservationType) new Double( 0.0 );
+                    mean = (ObservationType) Double.valueOf( 0.0 );
                 }
                 double weightedCategoryMean = prior * ((Number) categoryMean).doubleValue();
                 mean = (ObservationType)
-                    new Double( ((Number) mean).doubleValue() + weightedCategoryMean );
+                    Double.valueOf( ((Number) mean).doubleValue() + weightedCategoryMean );
             }
             else if( categoryMean instanceof Ring<?> )
             {

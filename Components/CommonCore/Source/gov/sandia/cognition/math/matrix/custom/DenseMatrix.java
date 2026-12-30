@@ -463,104 +463,42 @@ public class DenseMatrix
     public final void plusEquals(
         final SparseMatrix other)
     {
-        this.assertSameDimensions(other);
-        if (!other.isCompressed())
-        {
-            other.compress();
-        }
-
-        double[] ovals = other.getValues();
-        int[] ocolIdxs = other.getColumnIndices();
-        int[] ofirstRows = other.getFirstInRows();
-        int rownum = 0;
-        for (int i = 0; i < ovals.length; ++i)
-        {
-            while (ofirstRows[rownum + 1] <= i)
-            {
-                ++rownum;
-            }
-            this.rows[rownum].values[ocolIdxs[i]] += ovals[i];
-        }
+        this.scaledPlusEquals(other, 1.0);
     }
 
     @Override
     public final void plusEquals(
         final DenseMatrix other)
     {
-        this.assertSameDimensions(other);
-        final int numRows = this.getNumRows();
-        final int numColumns = this.getNumColumns();
-        for (int i = 0; i < numRows; ++i)
-        {
-            for (int j = 0; j < numColumns; ++j)
-            {
-                this.rows[i].values[j] += other.rows[i].values[j];
-            }
-        }
+        this.scaledPlusEquals(other, 1.0);
     }
 
     @Override
     public final void plusEquals(
         final DiagonalMatrix other)
     {
-        this.assertSameDimensions(other);
-        final int numRows = this.getNumRows();
-        for (int i = 0; i < numRows; ++i)
-        {
-            this.rows[i].values[i] += other.get(i, i);
-        }
+        this.scaledPlusEquals(other, 1.0);
     }
 
     @Override
     public final void minusEquals(
         final SparseMatrix other)
     {
-        this.assertSameDimensions(other);
-        if (!other.isCompressed())
-        {
-            other.compress();
-        }
-
-        double[] ovals = other.getValues();
-        int[] ocolIdxs = other.getColumnIndices();
-        int[] ofirstRows = other.getFirstInRows();
-        int rownum = 0;
-        for (int i = 0; i < ovals.length; ++i)
-        {
-            while (ofirstRows[rownum + 1] <= i)
-            {
-                ++rownum;
-            }
-            this.rows[rownum].values[ocolIdxs[i]] -= ovals[i];
-        }
+        this.scaledPlusEquals(other, -1.0);
     }
 
     @Override
     public final void minusEquals(
         final DenseMatrix other)
     {
-        this.assertSameDimensions(other);
-        final int numRows = this.getNumRows();
-        final int numColumns = this.getNumColumns();
-        for (int i = 0; i < numRows; ++i)
-        {
-            for (int j = 0; j < numColumns; ++j)
-            {
-                this.rows[i].values[j] -= other.rows[i].values[j];
-            }
-        }
+        this.scaledPlusEquals(other, -1.0);
     }
 
     @Override
     public final void minusEquals(
         final DiagonalMatrix other)
     {
-        this.assertSameDimensions(other);
-        final int numRows = this.getNumRows();
-        for (int i = 0; i < numRows; ++i)
-        {
-            this.rows[i].values[i] -= other.get(i, i);
-        }
+        this.scaledPlusEquals(other, -1.0);
     }
 
     /**

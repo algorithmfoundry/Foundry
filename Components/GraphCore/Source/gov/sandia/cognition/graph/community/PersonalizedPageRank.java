@@ -25,7 +25,6 @@ import gov.sandia.cognition.util.Pair;
 import gov.sandia.cognition.util.Randomized;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Comparator;
 import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
@@ -581,17 +580,8 @@ public class PersonalizedPageRank<NodeNameType>
             }
             sorted.add(new DefaultKeyValuePair<>(i, x.get(i)));
         }
-        Collections.sort(sorted, new Comparator<Pair<Integer, Double>>()
-        {
-
-            @Override
-            public int compare(Pair<Integer, Double> o1,
-                Pair<Integer, Double> o2)
-            {
-                return Double.compare(o2.getSecond(), o1.getSecond());
-            }
-
-        });
+        Collections.sort(sorted, (first, second) ->
+            Double.compare(second.getSecond(), first.getSecond()));
         double bestCond = Double.MAX_VALUE;
         Set<Integer> bestSet = null;
         for (int r = 0; r < numRunsCut; ++r)

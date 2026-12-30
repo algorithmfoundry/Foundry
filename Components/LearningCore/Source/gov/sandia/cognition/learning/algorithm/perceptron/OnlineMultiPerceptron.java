@@ -106,15 +106,7 @@ public class OnlineMultiPerceptron<CategoryType>
         final Vector input = example.getInput().convertToVector();
         final CategoryType actual = example.getOutput();
 
-        final boolean knownCategory = target.getCategories().contains(actual);
-        if (!knownCategory)
-        {
-            // This category was never seen, so create a new prototype for it.
-            final Vector initialWeights = this.getVectorFactory().createVector(
-                input.getDimensionality());
-            target.getPrototypes().put(actual,
-                new LinearBinaryCategorizer(initialWeights, 0.0));
-        }
+        this.addPrototypeIfNew(target, actual, input.getDimensionality());
 
         // See what the predicted category is.
         CategoryType predicted = null;
@@ -138,18 +130,66 @@ public class OnlineMultiPerceptron<CategoryType>
         if (!correct)
         {
             // Increment the prototype for the actual category.
-            final LinearBinaryCategorizer actualPrototype =
-                target.getPrototypes().get(actual);
-            actualPrototype.getWeights().plusEquals(input);
-            actualPrototype.setBias(actualPrototype.getBias() + 1.0);
+            this.updatePrototype(target, actual, 1.0, input);
 
             // Decrement the prototype for the predicted category.
-            final LinearBinaryCategorizer predictedPrototype =
-                target.getPrototypes().get(predicted);
-            predictedPrototype.getWeights().minusEquals(input);
-            predictedPrototype.setBias(predictedPrototype.getBias() - 1.0);
+            this.updatePrototype(target, predicted, -1.0, input);
         }
         // else - Not an error, no need to update.
+    }
+
+    /**
+     * Adds a prototype for the given category, with weights and a bias of
+     * zero, if the categorizer does not have one yet.
+     *
+     * @param   target
+     *      The categorizer to add the prototype to.
+     * @param   category
+     *      The category that needs a prototype.
+     * @param   dimensionality
+     *      The dimensionality of the input.
+     * @since   4.1.0
+     */
+    protected void addPrototypeIfNew(
+        final LinearMultiCategorizer<CategoryType> target,
+        final CategoryType category,
+        final int dimensionality)
+    {
+        if (!target.getCategories().contains(category))
+        {
+            final Vector initialWeights =
+                this.getVectorFactory().createVector(dimensionality);
+            target.getPrototypes().put(category,
+                new LinearBinaryCategorizer(initialWeights, 0.0));
+        }
+        // else - The category already has a prototype.
+    }
+
+    /**
+     * Adds a scaled input to the prototype of the given category. The scale
+     * factor is also added to its bias, as if the input ended with a 1.
+     *
+     * @param   target
+     *      The categorizer that has the prototype.
+     * @param   category
+     *      The category whose prototype to update. Must have a prototype.
+     * @param   scaleFactor
+     *      The amount to scale the input by. Negative to lower the score of the
+     *      category for the input.
+     * @param   input
+     *      The input to add.
+     * @since   4.1.0
+     */
+    protected void updatePrototype(
+        final LinearMultiCategorizer<CategoryType> target,
+        final CategoryType category,
+        final double scaleFactor,
+        final Vector input)
+    {
+        final LinearBinaryCategorizer prototype =
+            target.getPrototypes().get(category);
+        prototype.getWeights().scaledPlusEquals(scaleFactor, input);
+        prototype.setBias(prototype.getBias() + scaleFactor);
     }
 
     /**
@@ -263,21 +303,10 @@ public class OnlineMultiPerceptron<CategoryType>
             final LinearMultiCategorizer<CategoryType> target,
             final InputOutputPair<? extends Vectorizable, CategoryType> example)
         {
-            // TODO: This shares a lot of code with the parent class update.
-            // Figure out a way to combine them in a sensible way.
-            // -- jdbasil (2011-01-30)
             final Vector input = example.getInput().convertToVector();
             final CategoryType actual = example.getOutput();
 
-            final boolean knownCategory = target.getCategories().contains(actual);
-            if (!knownCategory)
-            {
-                // This category was never seen, so create a new prototype for it.
-                final Vector initialWeights = this.getVectorFactory().createVector(
-                    input.getDimensionality());
-                target.getPrototypes().put(actual,
-                    new LinearBinaryCategorizer(initialWeights, 0.0));
-            }
+            this.addPrototypeIfNew(target, actual, input.getDimensionality());
 
             // See what the predicted category is.
             final double actualScore =
@@ -297,20 +326,13 @@ public class OnlineMultiPerceptron<CategoryType>
             if (!correct)
             {
                 // Increment the prototype for the actual category.
-                final LinearBinaryCategorizer actualPrototype =
-                    target.getPrototypes().get(actual);
-                actualPrototype.getWeights().plusEquals(input);
-                actualPrototype.setBias(actualPrototype.getBias() + 1.0);
+                this.updatePrototype(target, actual, 1.0, input);
 
-                // Decrement the prototype for the predicted category.
+                // Decrement the prototypes for the incorrect categories.
                 final double errorWeight = 1.0 / errors.size();
-                final Vector errorUpdate = input.scale(errorWeight);
                 for (CategoryType category : errors)
                 {
-                    final LinearBinaryCategorizer prototype =
-                        target.getPrototypes().get(category);
-                    prototype.getWeights().minusEquals(errorUpdate);
-                    prototype.setBias(prototype.getBias() - errorWeight);
+                    this.updatePrototype(target, category, -errorWeight, input);
                 }
             }
             // else - Not an error, no need to update.
@@ -385,21 +407,10 @@ public class OnlineMultiPerceptron<CategoryType>
             final LinearMultiCategorizer<CategoryType> target,
             final InputOutputPair<? extends Vectorizable, CategoryType> example)
         {
-            // TODO: This shares a lot of code with the parent class update.
-            // Figure out a way to combine them in a sensible way.
-            // -- jdbasil (2011-01-30)
             final Vector input = example.getInput().convertToVector();
             final CategoryType actual = example.getOutput();
 
-            final boolean knownCategory = target.getCategories().contains(actual);
-            if (!knownCategory)
-            {
-                // This category was never seen, so create a new prototype for it.
-                final Vector initialWeights = this.getVectorFactory().createVector(
-                    input.getDimensionality());
-                target.getPrototypes().put(actual,
-                    new LinearBinaryCategorizer(initialWeights, 0.0));
-            }
+            this.addPrototypeIfNew(target, actual, input.getDimensionality());
 
             // See what the predicted category is.
             final double actualScore = target.evaluateAsDouble(input, actual) - minMargin;
@@ -423,19 +434,14 @@ public class OnlineMultiPerceptron<CategoryType>
             if (!correct)
             {
                 // Increment the prototype for the actual category.
-                final LinearBinaryCategorizer actualPrototype =
-                    target.getPrototypes().get(actual);
-                actualPrototype.getWeights().plusEquals(input);
-                actualPrototype.setBias(actualPrototype.getBias() + 1.0);
+                this.updatePrototype(target, actual, 1.0, input);
 
-                // Decrement the prototype for the predicted category.
+                // Decrement the prototypes for the incorrect categories.
                 for (DefaultWeightedValue<CategoryType> category : errors)
                 {
-                    final LinearBinaryCategorizer prototype =
-                        target.getPrototypes().get(category.getValue());
                     final double errorWeight = category.getWeight() / differenceSum;
-                    prototype.getWeights().scaledMinusEquals(errorWeight, input);
-                    prototype.setBias(prototype.getBias() - errorWeight);
+                    this.updatePrototype(target, category.getValue(),
+                        -errorWeight, input);
                 }
             }
             // else - Not an error, no need to update.

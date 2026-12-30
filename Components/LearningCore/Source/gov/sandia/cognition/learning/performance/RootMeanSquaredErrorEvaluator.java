@@ -54,40 +54,16 @@ public class RootMeanSquaredErrorEvaluator<InputType>
     }
 
     /**
-     * Computes the mean squared error for the given pairs of values. The
-     * squared difference between the two values in each pair is computed and
-     * then the mean over all the values is returned.
+     * Computes the root mean squared error for the given pairs of values, which
+     * is the square root of their mean squared error.
      *
-     * @param  data The data to compute the mean squared error over.
-     * @return The mean squared error.
+     * @param  data The data to compute the root mean squared error over.
+     * @return The root mean squared error.
      */
     public static double compute(
         final Collection<? extends TargetEstimatePair<? extends Double, ? extends Double>> data )
     {
-        // Since we compute the mean we need to know how many items there are.
-        final int count = data.size();
-
-        if (count <= 0)
-        {
-            // There must be at least one item to compute a mean.
-            return 0.0;
-        }
-
-        // Compute the error for each pair and add it to the sum.
-        double errorSum = 0.0;
-        for (TargetEstimatePair<? extends Double, ? extends Double> pair : data)
-        {
-            final double target = pair.getTarget();
-            final double estimate = pair.getEstimate();
-            final double difference = target - estimate;
-
-            // The error is the squared difference.
-            final double error = difference * difference;
-            errorSum += error;
-        }
-
-        // Compute the mean of the error sum.
-        return Math.sqrt( errorSum / (double) count );
+        return Math.sqrt(MeanSquaredErrorEvaluator.compute(data));
     }
 
 }

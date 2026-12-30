@@ -31,7 +31,6 @@ import gov.sandia.cognition.statistics.ProbabilityMassFunction;
 import gov.sandia.cognition.statistics.ProbabilityMassFunctionUtil;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import gov.sandia.cognition.util.ArgumentChecker;
-import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Random;
 
@@ -164,12 +163,8 @@ public class BinomialDistribution
         final int start,
         final int length)
     {
-// TODO: See if there is a way to do this without any boxing.
-        final ArrayList<Number> samples = this.sample(random, length);
-        for (int i = 0; i < length; i++)
-        {
-            output[start + i] = samples.get(i).intValue();
-        }
+        ProbabilityMassFunctionUtil.sampleInto(
+            this.getProbabilityFunction(), random, output, start, length);
     }
     
     @Override
