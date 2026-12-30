@@ -20,8 +20,10 @@ import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import junit.framework.*;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.function.categorization.VectorElementThresholdCategorizer;
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
 import gov.sandia.cognition.util.DefaultPair;
+import java.util.Arrays;
 import java.util.LinkedList;
 import static org.junit.Assert.assertThrows;
 
@@ -184,21 +186,11 @@ public class VectorThresholdVarianceLearnerTest
     
     public void testSetDimensionsToConsider()
     {
-        int[] dimensionsToConsider = null;
         VectorThresholdVarianceLearner instance = new VectorThresholdVarianceLearner();
-        assertSame(dimensionsToConsider, instance.getDimensionsToConsider());
-        
-        dimensionsToConsider = new int[] {1,2,5};
-        instance.setDimensionsToConsider(dimensionsToConsider);
-        assertSame(dimensionsToConsider, instance.getDimensionsToConsider());
-
-        dimensionsToConsider = new int[] {0, 9, 12};
-        instance.setDimensionsToConsider(dimensionsToConsider);
-        assertSame(dimensionsToConsider, instance.getDimensionsToConsider());
-        
-        dimensionsToConsider = null;
-        instance.setDimensionsToConsider(dimensionsToConsider);
-        assertSame(dimensionsToConsider, instance.getDimensionsToConsider()); 
+        PropertyChecker.checkGetSetSame(instance::getDimensionsToConsider,
+            instance::setDimensionsToConsider,
+            null,
+            Arrays.asList(new int[] {1,2,5}, new int[] {0, 9, 12}, null));
     }
     
     /**

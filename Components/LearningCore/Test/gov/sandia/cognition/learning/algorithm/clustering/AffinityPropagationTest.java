@@ -23,7 +23,6 @@ import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import java.util.ArrayList;
 import java.util.Arrays;
-import gov.sandia.cognition.math.DivergenceFunction;
 import java.util.Collection;
 import java.util.Random;
 import junit.framework.TestCase;
@@ -171,19 +170,12 @@ public class AffinityPropagationTest
     {
         AffinityPropagation<Vectorizable> instance =
             new AffinityPropagation<Vectorizable>();
-        assertNull( instance.getDivergence() );
-
-        DivergenceFunction<Vectorizable,Vectorizable> metric =
-            EuclideanDistanceSquaredMetric.INSTANCE;
-        instance.setDivergence( metric );
-        assertSame( metric, instance.getDivergence() );
-
-        metric = EuclideanDistanceMetric.INSTANCE;
-        instance.setDivergence( metric );
-        assertSame( metric, instance.getDivergence() );
-
-        instance.setDivergence( null );
-        assertNull( instance.getDivergence() );
+        PropertyChecker.checkGetSetSame(instance::getDivergence,
+            instance::setDivergence,
+            null,
+            Arrays.asList(
+                EuclideanDistanceSquaredMetric.INSTANCE,
+                EuclideanDistanceMetric.INSTANCE, null));
     }
 
     /**
@@ -223,20 +215,10 @@ public class AffinityPropagationTest
     {
         AffinityPropagation<Vectorizable> instance =
             new AffinityPropagation<Vectorizable>();
-        assertEquals( AffinityPropagation.DEFAULT_SELF_DIVERGENCE,
-            instance.getSelfDivergence() );
-
-        double selfDivergence = this.random.nextDouble();
-        instance.setSelfDivergence( selfDivergence );
-        assertEquals( selfDivergence, instance.getSelfDivergence() );
-
-        selfDivergence = 0.0;
-        instance.setSelfDivergence( selfDivergence );
-        assertEquals( selfDivergence, instance.getSelfDivergence() );
-
-        selfDivergence = 1.0;
-        instance.setSelfDivergence( selfDivergence );
-        assertEquals( selfDivergence, instance.getSelfDivergence() );
+        PropertyChecker.checkGetSet(instance::getSelfDivergence,
+            instance::setSelfDivergence,
+            AffinityPropagation.DEFAULT_SELF_DIVERGENCE,
+            Arrays.asList(this.random.nextDouble(), 0.0, 1.0));
     }
 
     /**

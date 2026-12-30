@@ -21,6 +21,7 @@ import gov.sandia.cognition.learning.algorithm.regression.LinearRegression;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.function.scalar.LinearDiscriminantWithBias;
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.UnivariateStatisticsUtil;
 import gov.sandia.cognition.math.matrix.VectorReader;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
@@ -150,22 +151,14 @@ public class InputOutputTransformedBatchLearnerTest
     @Test
     public void testSetInputLearner()
     {
-        BatchLearner<? super Collection<? extends String>, ? extends Evaluator<? super String, ? extends Vector>> inputLearner = null;
         InputOutputTransformedBatchLearner<String, Vector, ?, ?> instance =
             new InputOutputTransformedBatchLearner<String, Vector, Double, Number>();
-        assertSame(inputLearner, instance.getInputLearner());
-
-        inputLearner = new UniqueStringEncoderLearner();
-        instance.setInputLearner(inputLearner);
-        assertSame(inputLearner, instance.getInputLearner());
-
-        inputLearner = null;
-        instance.setInputLearner(inputLearner);
-        assertSame(inputLearner, instance.getInputLearner());
-
-        inputLearner = new UniqueStringEncoderLearner();
-        instance.setInputLearner(inputLearner);
-        assertSame(inputLearner, instance.getInputLearner());
+        PropertyChecker.checkGetSetSame(instance::getInputLearner,
+            instance::setInputLearner,
+            null,
+            Arrays.asList(
+                new UniqueStringEncoderLearner(), null,
+                new UniqueStringEncoderLearner()));
     }
 
     /**
@@ -183,22 +176,13 @@ public class InputOutputTransformedBatchLearnerTest
     @Test
     public void testSetOutputLearner()
     {
-        BatchLearner<? super Collection<? extends Integer>, ? extends ReversibleDataConverter<Integer, Double>> outputLearner = null;
         InputOutputTransformedBatchLearner<?, ?, Double, Integer> instance =
             new InputOutputTransformedBatchLearner<String, Vector, Double, Integer>();
-        assertSame(outputLearner, instance.getOutputLearner());
-
-        outputLearner = new NormalizerLearner();
-        instance.setOutputLearner(outputLearner);
-        assertSame(outputLearner, instance.getOutputLearner());
-
-        outputLearner = null;
-        instance.setOutputLearner(outputLearner);
-        assertSame(outputLearner, instance.getOutputLearner());
-        
-        outputLearner = new NormalizerLearner();
-        instance.setOutputLearner(outputLearner);
-        assertSame(outputLearner, instance.getOutputLearner());
+        PropertyChecker.checkGetSetSame(instance::getOutputLearner,
+            instance::setOutputLearner,
+            null,
+            Arrays.asList(
+                new NormalizerLearner(), null, new NormalizerLearner()));
     }
 
     /**

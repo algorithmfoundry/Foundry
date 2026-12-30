@@ -444,29 +444,11 @@ instance.setDeciderLearner(new VectorThresholdHellingerDistanceLearner<String>()
 
     public void testSetMaxDepth()
     {
-        int maxDepth = CategorizationTreeLearner.DEFAULT_MAX_DEPTH;
         CategorizationTreeLearner<Vector3, String> instance =
             new CategorizationTreeLearner<Vector3, String>();
-        assertEquals(maxDepth, instance.getMaxDepth());
-
-        maxDepth = 1;
-        instance.setMaxDepth(maxDepth);
-        assertEquals(maxDepth, instance.getMaxDepth());
-
-        maxDepth = 2;
-        instance.setMaxDepth(maxDepth);
-        assertEquals(maxDepth, instance.getMaxDepth());
-
-        maxDepth = 10;
-        instance.setMaxDepth(maxDepth);
-        assertEquals(maxDepth, instance.getMaxDepth());
-
-        maxDepth = 0;
-        instance.setMaxDepth(maxDepth);
-        assertEquals(maxDepth, instance.getMaxDepth());
-
-        maxDepth = -1;
-        instance.setMaxDepth(maxDepth);
-        assertEquals(maxDepth, instance.getMaxDepth());
+        PropertyChecker.checkGetSet(instance::getMaxDepth,
+            instance::setMaxDepth,
+            CategorizationTreeLearner.DEFAULT_MAX_DEPTH,
+            Arrays.asList(1, 2, 10, 0, -1));
     }
 }

@@ -8,7 +8,9 @@
 
 package gov.sandia.cognition.learning.function.scalar;
 
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.DifferentiableUnivariateScalarFunction;
+import java.util.Arrays;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
@@ -127,37 +129,13 @@ public class LeakyRectifiedLinearFunctionTest
     @Test
     public void testSetLeakage()
     {
-        double leakage = LeakyRectifiedLinearFunction.DEFAULT_LEAKAGE;
         LeakyRectifiedLinearFunction instance = new LeakyRectifiedLinearFunction();
-        assertEquals(leakage, instance.getLeakage(), 0.0);
-        
-        double[] goodValues = { 0.0, 0.001, 0.5, 1.0, this.RANDOM.nextDouble() };
-        for (double value : goodValues)
-        {
-            leakage = value;
-            instance.setLeakage(leakage);
-            assertEquals(leakage, instance.getLeakage(), 0.0);
-        }
-
-        double[] badValues = { -0.1, 1.1, -this.RANDOM.nextDouble(), 
-            Double.NaN, Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY };
-        for (double badValue : badValues)
-        {
-            boolean exceptionThrown = false;
-            try
-            {
-                instance.setLeakage(badValue);
-            }
-            catch (IllegalArgumentException e)
-            {
-                exceptionThrown = true;
-            }
-            finally
-            {
-                assertTrue( "" + badValue, exceptionThrown);
-            }
-            assertEquals(leakage, instance.getLeakage(), 0.0);
-        }
+        PropertyChecker.checkGetSet(instance::getLeakage, instance::setLeakage,
+            LeakyRectifiedLinearFunction.DEFAULT_LEAKAGE,
+            Arrays.asList(0.0, 0.001, 0.5, 1.0, this.RANDOM.nextDouble()),
+            Arrays.asList(-0.1, 1.1, -this.RANDOM.nextDouble(),
+                Double.NaN, Double.POSITIVE_INFINITY,
+                Double.NEGATIVE_INFINITY));
     }
 
     

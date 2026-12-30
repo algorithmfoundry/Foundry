@@ -18,14 +18,15 @@ package gov.sandia.cognition.learning.algorithm.perceptron.kernel;
 import gov.sandia.cognition.learning.algorithm.perceptron.kernel.KernelAdatron;
 import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
-import gov.sandia.cognition.learning.function.kernel.Kernel;
 import gov.sandia.cognition.learning.function.kernel.LinearKernel;
 import gov.sandia.cognition.learning.function.kernel.PolynomialKernel;
 import gov.sandia.cognition.learning.data.InputOutputPair;
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import gov.sandia.cognition.util.CloneableSerializable;
 import java.util.ArrayList;
+import java.util.Arrays;
 import junit.framework.TestCase;
 
 /**
@@ -170,18 +171,12 @@ public class KernelAdatronTest
     public void testSetKernel()
     {
         KernelAdatron<Vector> instance = new KernelAdatron<Vector>();
-        assertNull( instance.getKernel() );
-
-        Kernel<? super Vector> kernel = LinearKernel.getInstance();
-        instance.setKernel( kernel );
-        assertSame( kernel, instance.getKernel() );
-
-        kernel = new PolynomialKernel( 4, 7.0 );
-        instance.setKernel( kernel );
-        assertSame( kernel, instance.getKernel() );
-
-        instance.setKernel( null );
-        assertNull( instance.getKernel() );
+        PropertyChecker.checkGetSetSame(instance::getKernel,
+            instance::setKernel,
+            null,
+            Arrays.asList(
+                LinearKernel.getInstance(),
+                new PolynomialKernel( 4, 7.0 ), null));
     }
 
     /**

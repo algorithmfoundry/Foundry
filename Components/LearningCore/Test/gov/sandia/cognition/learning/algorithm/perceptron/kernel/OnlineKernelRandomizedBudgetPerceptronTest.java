@@ -19,6 +19,8 @@ import gov.sandia.cognition.learning.function.kernel.Kernel;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.learning.function.categorization.DefaultKernelBinaryCategorizer;
 import gov.sandia.cognition.learning.function.kernel.PolynomialKernel;
+import gov.sandia.cognition.learning.test.PropertyChecker;
+import java.util.Arrays;
 import java.util.Random;
 import org.junit.Test;
 import static org.junit.Assert.*;
@@ -132,22 +134,13 @@ public class OnlineKernelRandomizedBudgetPerceptronTest
     @Test
     public void testSetRandom()
     {
-        Random random = null;
         OnlineKernelRandomizedBudgetPerceptron<Vector> instance =
             new OnlineKernelRandomizedBudgetPerceptron<Vector>();
         assertNotNull(instance.getRandom());
-
-        random = new Random(1);
-        instance.setRandom(random);
-        assertSame(random, instance.getRandom());
-
-        random = null;
-        instance.setRandom(random);
-        assertSame(random, instance.getRandom());
-
-        random = new Random(1);
-        instance.setRandom(random);
-        assertSame(random, instance.getRandom());
+        PropertyChecker.checkGetSetSame(instance::getRandom,
+            instance::setRandom,
+            instance.getRandom(),
+            Arrays.asList(new Random(1), null, new Random(1)));
     }
 
 }

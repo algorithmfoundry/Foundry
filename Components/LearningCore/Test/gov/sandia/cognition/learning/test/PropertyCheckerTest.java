@@ -8,6 +8,7 @@
 
 package gov.sandia.cognition.learning.test;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -52,6 +53,46 @@ public class PropertyCheckerTest
         PropertyChecker.checkGetSet(() -> name[0], v -> name[0] = v, null,
             Arrays.asList("a", null, "b"), Collections.emptyList());
         assertEquals("b", name[0]);
+    }
+
+    /**
+     * Test of checkGetSet method, of class PropertyChecker, without bad values.
+     */
+    @Test
+    public void testCheckGetSetNoBadValues()
+    {
+        PropertyChecker.checkGetSet(
+            () -> this.value, this::setValue, 1.0, GOOD);
+        assertEquals(0.5, this.value, 0.0);
+        assertThrows(AssertionError.class, () -> PropertyChecker.checkGetSet(
+            () -> this.value, v -> this.checkValue(v), 0.5, GOOD));
+    }
+
+    /**
+     * Test of checkGetSetSame method, of class PropertyChecker.
+     */
+    @Test
+    public void testCheckGetSetSame()
+    {
+        final List<?>[] list = { null };
+        final List<List<String>> values =
+            Arrays.asList(new ArrayList<>(), null, new ArrayList<>());
+        PropertyChecker.checkGetSetSame(
+            () -> list[0], v -> list[0] = v, null, values);
+        assertSame(values.get(2), list[0]);
+
+        // The wrong initial value, though it is equal.
+        assertThrows(AssertionError.class,
+            () -> PropertyChecker.checkGetSetSame(
+                () -> list[0], v -> list[0] = v, new ArrayList<>(), values));
+
+        // Sets an equal copy.
+        list[0] = null;
+        assertThrows(AssertionError.class,
+            () -> PropertyChecker.checkGetSetSame(
+                () -> list[0],
+                v -> list[0] = v == null ? null : new ArrayList<>(v),
+                null, values));
     }
 
     /**

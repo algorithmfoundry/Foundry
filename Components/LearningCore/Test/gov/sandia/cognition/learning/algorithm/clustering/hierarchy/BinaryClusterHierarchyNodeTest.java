@@ -15,6 +15,8 @@
 package gov.sandia.cognition.learning.algorithm.clustering.hierarchy;
 
 import gov.sandia.cognition.learning.algorithm.clustering.cluster.DefaultCluster;
+import gov.sandia.cognition.learning.test.PropertyChecker;
+import java.util.Arrays;
 import java.util.List;
 import junit.framework.TestCase;
 
@@ -144,23 +146,15 @@ public class BinaryClusterHierarchyNodeTest
      */
     public void testSetFirstChild()
     {
-        ClusterHierarchyNode<String, DefaultCluster<String>> firstChild = null;
-        
         BinaryClusterHierarchyNode<String, DefaultCluster<String>> instance =
             new BinaryClusterHierarchyNode<String, DefaultCluster<String>>();
-        assertSame(firstChild, instance.getFirstChild());
-        
-        firstChild = new BinaryClusterHierarchyNode<String, DefaultCluster<String>>();
-        instance.setFirstChild(firstChild);
-        assertSame(firstChild, instance.getFirstChild());
-        
-        firstChild = new BinaryClusterHierarchyNode<String, DefaultCluster<String>>();
-        instance.setFirstChild(firstChild);
-        assertSame(firstChild, instance.getFirstChild());
-        
-        firstChild = null;
-        instance.setFirstChild(firstChild);
-        assertSame(firstChild, instance.getFirstChild());
+        PropertyChecker.checkGetSetSame(instance::getFirstChild,
+            instance::setFirstChild,
+            null,
+            Arrays.asList(
+                new BinaryClusterHierarchyNode<String, DefaultCluster<String>>(),
+                new BinaryClusterHierarchyNode<String, DefaultCluster<String>>(),
+                null));
     }
 
     /**
@@ -176,24 +170,15 @@ public class BinaryClusterHierarchyNodeTest
      */
     public void testSetSecondChild()
     {
-        ClusterHierarchyNode<String, DefaultCluster<String>> secondChild = null;
-        
         BinaryClusterHierarchyNode<String, DefaultCluster<String>> instance =
             new BinaryClusterHierarchyNode<String, DefaultCluster<String>>();
-        assertSame(secondChild, instance.getSecondChild());
-        
-        secondChild = new BinaryClusterHierarchyNode<String, DefaultCluster<String>>();
-        instance.setSecondChild(secondChild);
-        assertSame(secondChild, instance.getSecondChild());
-        
-        secondChild = new BinaryClusterHierarchyNode<String, DefaultCluster<String>>();
-        instance.setSecondChild(secondChild);
-        assertSame(secondChild, instance.getSecondChild());
-        
-        secondChild = null;
-        instance.setSecondChild(secondChild);
-        assertSame(secondChild, instance.getSecondChild());
-        
+        PropertyChecker.checkGetSetSame(instance::getSecondChild,
+            instance::setSecondChild,
+            null,
+            Arrays.asList(
+                new BinaryClusterHierarchyNode<String, DefaultCluster<String>>(),
+                new BinaryClusterHierarchyNode<String, DefaultCluster<String>>(),
+                null));
     }
 
 }

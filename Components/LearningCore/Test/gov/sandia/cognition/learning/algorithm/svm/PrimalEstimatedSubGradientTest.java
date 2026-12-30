@@ -211,25 +211,12 @@ public class PrimalEstimatedSubGradientTest
      */
     public void testSetRandom()
     {
-        Random random = null;
         PrimalEstimatedSubGradient instance = new PrimalEstimatedSubGradient();
         assertNotNull(instance.getRandom());
-
-        random = new Random(1);
-        instance.setRandom(random);
-        assertSame(random, instance.getRandom());
-
-        random = new Random(1);
-        instance.setRandom(random);
-        assertSame(random, instance.getRandom());
-
-        random = null;
-        instance.setRandom(random);
-        assertSame(random, instance.getRandom());
-
-        random = new Random(1);
-        instance.setRandom(random);
-        assertSame(random, instance.getRandom());
+        PropertyChecker.checkGetSetSame(instance::getRandom,
+            instance::setRandom,
+            instance.getRandom(),
+            Arrays.asList(new Random(1), new Random(1), null, new Random(1)));
     }
 
 }

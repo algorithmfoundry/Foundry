@@ -11,6 +11,7 @@ package gov.sandia.cognition.learning.function.distance;
 import org.junit.Test;
 import gov.sandia.cognition.learning.algorithm.clustering.KMeansFactory;
 import gov.sandia.cognition.learning.algorithm.clustering.cluster.CentroidCluster;
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.DivergenceFunction;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
@@ -143,21 +144,13 @@ public class DivergencesEvaluatorTest
     @Test
     public void testSetDivergenceFunction()
     {
-        DivergenceFunction<Vectorizable, Vectorizable> divergenceFunction = null;
         DivergencesEvaluator<Vector, Vector> instance = new DivergencesEvaluator<Vector, Vector>();
-        assertSame(divergenceFunction, instance.getDivergenceFunction());
-
-        divergenceFunction = new ManhattanDistanceMetric();
-        instance.setDivergenceFunction(divergenceFunction);
-        assertSame(divergenceFunction, instance.getDivergenceFunction());
-
-        divergenceFunction = null;
-        instance.setDivergenceFunction(divergenceFunction);
-        assertSame(divergenceFunction, instance.getDivergenceFunction());
-
-        divergenceFunction = new EuclideanDistanceSquaredMetric();
-        instance.setDivergenceFunction(divergenceFunction);
-        assertSame(divergenceFunction, instance.getDivergenceFunction());
+        PropertyChecker.checkGetSetSame(instance::getDivergenceFunction,
+            instance::setDivergenceFunction,
+            null,
+            Arrays.asList(
+                new ManhattanDistanceMetric(), null,
+                new EuclideanDistanceSquaredMetric()));
     }
 
     /**

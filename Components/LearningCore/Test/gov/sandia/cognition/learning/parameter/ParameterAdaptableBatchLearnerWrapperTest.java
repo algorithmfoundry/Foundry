@@ -21,10 +21,12 @@ import gov.sandia.cognition.learning.algorithm.clustering.cluster.VectorMeanCent
 import gov.sandia.cognition.learning.algorithm.clustering.divergence.CentroidClusterDivergenceFunction;
 import gov.sandia.cognition.learning.algorithm.clustering.initializer.GreedyClusterInitializer;
 import gov.sandia.cognition.learning.function.distance.EuclideanDistanceMetric;
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.LinkedList;
 import java.util.Random;
@@ -144,18 +146,13 @@ public class ParameterAdaptableBatchLearnerWrapperTest
      */
     public void testSetLearner()
     {
-        KMeansClusterer<String, CentroidCluster<String>> learner = null;
         ParameterAdaptableBatchLearnerWrapper<Collection<? extends String>, Collection<CentroidCluster<String>>, KMeansClusterer<String, CentroidCluster<String>>>
             instance = new ParameterAdaptableBatchLearnerWrapper<Collection<? extends String>, Collection<CentroidCluster<String>>, KMeansClusterer<String, CentroidCluster<String>>>();
-        assertSame(learner, instance.getLearner());
-        
-        learner = new KMeansClusterer<String, CentroidCluster<String>>();
-        instance.setLearner(learner);
-        assertSame(learner, instance.getLearner());
-        
-        learner = null;
-        instance.setLearner(learner);
-        assertSame(learner, instance.getLearner());
+        PropertyChecker.checkGetSetSame(instance::getLearner,
+            instance::setLearner,
+            null,
+            Arrays.asList(
+                new KMeansClusterer<String, CentroidCluster<String>>(), null));
     }
 
     /**

@@ -155,21 +155,11 @@ public class WinnowTest
      */
     public void testSetDemoteToZero()
     {
-        boolean demoteToZero = Winnow.DEFAULT_DEMOTE_TO_ZERO;
         Winnow instance = new Winnow();
-        assertEquals(demoteToZero, instance.isDemoteToZero());
-
-        demoteToZero = true;
-        instance.setDemoteToZero(demoteToZero);
-        assertEquals(demoteToZero, instance.isDemoteToZero());
-
-        demoteToZero = false;
-        instance.setDemoteToZero(demoteToZero);
-        assertEquals(demoteToZero, instance.isDemoteToZero());
-
-        demoteToZero = true;
-        instance.setDemoteToZero(demoteToZero);
-        assertEquals(demoteToZero, instance.isDemoteToZero());
+        PropertyChecker.checkGetSet(instance::isDemoteToZero,
+            instance::setDemoteToZero,
+            Winnow.DEFAULT_DEMOTE_TO_ZERO,
+            Arrays.asList(true, false, true));
     }
 
 }

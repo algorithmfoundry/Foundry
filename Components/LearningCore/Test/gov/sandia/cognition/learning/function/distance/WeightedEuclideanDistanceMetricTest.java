@@ -14,12 +14,14 @@
 
 package gov.sandia.cognition.learning.function.distance;
 
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.Semimetric;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import java.util.Arrays;
 
 /**
  * Unit tests for class WeightedEuclideanDistanceMetric.
@@ -98,22 +100,13 @@ public class WeightedEuclideanDistanceMetricTest
      */
     public void testSetWeights()
     {
-        Vector weights = null;
         WeightedEuclideanDistanceMetric instance =
             new WeightedEuclideanDistanceMetric();
-        assertSame(weights, instance.getWeights());
-
-        weights = new Vector2(9.0, -3.2);
-        instance.setWeights(weights);
-        assertSame(weights, instance.getWeights());
-
-        weights = null;
-        instance.setWeights(weights);
-        assertSame(weights, instance.getWeights());
-
-        weights = new Vector3(9.0, 0.0, -3.2);
-        instance.setWeights(weights);
-        assertSame(weights, instance.getWeights());
+        PropertyChecker.checkGetSetSame(instance::getWeights,
+            instance::setWeights,
+            null,
+            Arrays.asList(
+                new Vector2(9.0, -3.2), null, new Vector3(9.0, 0.0, -3.2)));
     }
 
     @Override

@@ -14,7 +14,9 @@
 
 package gov.sandia.cognition.learning.function.distance;
 
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.Vector;
+import java.util.Arrays;
 import junit.framework.TestCase;
 
 /**
@@ -81,18 +83,12 @@ public class DefaultDivergenceFunctionContainerTest
      */
     public void testSetDivergenceFunction()
     {
-        EuclideanDistanceMetric divergenceFunction = null;
         DefaultDivergenceFunctionContainer<Vector, Vector> instance =
             new DefaultDivergenceFunctionContainer<Vector, Vector>();
-        assertSame(divergenceFunction, instance.getDivergenceFunction());
-        
-        divergenceFunction = EuclideanDistanceMetric.INSTANCE;
-        instance.setDivergenceFunction(divergenceFunction);
-        assertSame(divergenceFunction, instance.getDivergenceFunction());
-        
-        divergenceFunction = null;
-        instance.setDivergenceFunction(divergenceFunction);
-        assertSame(divergenceFunction, instance.getDivergenceFunction());
+        PropertyChecker.checkGetSetSame(instance::getDivergenceFunction,
+            instance::setDivergenceFunction,
+            null,
+            Arrays.asList(EuclideanDistanceMetric.INSTANCE, null));
     }
 
 }

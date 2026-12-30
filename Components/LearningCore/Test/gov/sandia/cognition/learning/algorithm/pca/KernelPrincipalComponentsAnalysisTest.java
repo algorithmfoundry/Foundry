@@ -346,22 +346,12 @@ public class KernelPrincipalComponentsAnalysisTest
      */
     public void testSetCenterData()
     {
-        boolean centerData = KernelPrincipalComponentsAnalysis.DEFAULT_CENTER_DATA;
         KernelPrincipalComponentsAnalysis<?> instance =
             new KernelPrincipalComponentsAnalysis<Vector>();
-        assertEquals(centerData, instance.isCenterData());
-
-        centerData = false;
-        instance.setCenterData(centerData);
-        assertEquals(centerData, instance.isCenterData());
-
-        centerData = true;
-        instance.setCenterData(centerData);
-        assertEquals(centerData, instance.isCenterData());
-        
-        centerData = false;
-        instance.setCenterData(centerData);
-        assertEquals(centerData, instance.isCenterData());
+        PropertyChecker.checkGetSet(instance::isCenterData,
+            instance::setCenterData,
+            KernelPrincipalComponentsAnalysis.DEFAULT_CENTER_DATA,
+            Arrays.asList(false, true, false));
     }
 
     

@@ -19,9 +19,11 @@ import gov.sandia.cognition.learning.function.categorization.VectorElementThresh
 import gov.sandia.cognition.learning.function.kernel.LinearKernel;
 import junit.framework.*;
 import gov.sandia.cognition.learning.function.scalar.KernelScalarFunction;
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
 import gov.sandia.cognition.util.DefaultWeightedValue;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Random;
 
@@ -208,15 +210,9 @@ public class RegressionTreeNodeTest
     {
         RegressionTreeNode<Vectorizable, Object> instance =
             new RegressionTreeNode<Vectorizable, Object>();
-        assertEquals(RegressionTreeNode.DEFAULT_VALUE, instance.getValue());
-
-        double value = this.random.nextDouble();
-        instance.setValue(value);
-        assertEquals(value, instance.getValue());
-
-        value = -this.random.nextDouble();
-        instance.setValue(value);
-        assertEquals(value, instance.getValue());
+        PropertyChecker.checkGetSet(instance::getValue, instance::setValue,
+            RegressionTreeNode.DEFAULT_VALUE,
+            Arrays.asList(this.random.nextDouble(), -this.random.nextDouble()));
     }
 
 }

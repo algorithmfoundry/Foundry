@@ -14,10 +14,12 @@
 
 package gov.sandia.cognition.learning.function.scalar;
 
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.DimensionalityMismatchException;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import java.util.Arrays;
 import java.util.Random;
 import junit.framework.TestCase;
 import static org.junit.Assert.assertThrows;
@@ -214,21 +216,10 @@ public class LinearVectorScalarFunctionTest
      */
     public void testSetBias()
     {
-        double bias = 0.0;
         LinearVectorScalarFunction instance = new LinearVectorScalarFunction();
-        assertEquals(bias, instance.getBias());
-        
-        bias = 4.0;
-        instance.setBias(bias);
-        assertEquals(bias, instance.getBias());
-        
-        bias = -7.0;
-        instance.setBias(bias);
-        assertEquals(bias, instance.getBias());
-        
-        bias = 0.0;
-        instance.setBias(bias);
-        assertEquals(bias, instance.getBias());
+        PropertyChecker.checkGetSet(instance::getBias, instance::setBias,
+            0.0,
+            Arrays.asList(4.0, -7.0, 0.0));
     }
 
     /**

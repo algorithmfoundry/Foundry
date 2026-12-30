@@ -14,6 +14,9 @@
 
 package gov.sandia.cognition.learning.function.scalar;
 
+import gov.sandia.cognition.learning.test.PropertyChecker;
+import java.util.Arrays;
+
 /**
  * Unit tests for class LinearFunction.
  *
@@ -158,21 +161,13 @@ public class LinearFunctionTest
      */
     public void testSetSlope()
     {
-        double slope = LinearFunction.DEFAULT_SLOPE;
         LinearFunction instance = new LinearFunction();
-        assertEquals(slope, instance.getSlope(), 0.0);
-
-        double[] goodValues =
-        {
-            0.0, 1.0, -2.0, RANDOM.nextDouble(), -RANDOM.nextDouble(),
-            Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY, Double.NaN
-        };
-        for (double goodValue : goodValues)
-        {
-            slope = goodValue;
-            instance.setSlope(slope);
-            assertEquals(slope, instance.getSlope(), 0.0);
-        }
+        PropertyChecker.checkGetSet(instance::getSlope, instance::setSlope,
+            LinearFunction.DEFAULT_SLOPE,
+            Arrays.asList(
+                0.0, 1.0, -2.0, RANDOM.nextDouble(), -RANDOM.nextDouble(),
+                Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY,
+                Double.NaN));
     }
 
     /**
@@ -188,21 +183,13 @@ public class LinearFunctionTest
      */
     public void testSetOffset()
     {
-        double offset = LinearFunction.DEFAULT_OFFSET;
         LinearFunction instance = new LinearFunction();
-        assertEquals(offset, instance.getOffset(), 0.0);
-
-        double[] goodValues =
-        {
-            0.0, 1.0, -2.0, RANDOM.nextDouble(), -RANDOM.nextDouble(),
-            Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY, Double.NaN
-        };
-        for (double goodValue : goodValues)
-        {
-            offset = goodValue;
-            instance.setOffset(offset);
-            assertEquals(offset, instance.getOffset(), 0.0);
-        }
+        PropertyChecker.checkGetSet(instance::getOffset, instance::setOffset,
+            LinearFunction.DEFAULT_OFFSET,
+            Arrays.asList(
+                0.0, 1.0, -2.0, RANDOM.nextDouble(), -RANDOM.nextDouble(),
+                Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY,
+                Double.NaN));
     }
 
 }

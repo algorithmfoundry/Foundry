@@ -19,14 +19,15 @@ import gov.sandia.cognition.learning.algorithm.perceptron.Perceptron;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.function.categorization.LinearBinaryCategorizer;
+import gov.sandia.cognition.learning.test.PropertyChecker;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.statistics.distribution.DefaultDataDistribution;
 import gov.sandia.cognition.util.WeightedValue;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Random;
 import junit.framework.TestCase;
-import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for class IVotingCategorizerLearner.
@@ -164,26 +165,13 @@ public class IVotingCategorizerLearnerTest
      */
     public void testSetLearner()
     {
-        Perceptron learner = null;
         IVotingCategorizerLearner<Vector, Boolean> instance =
             new IVotingCategorizerLearner<Vector, Boolean>();
-        assertSame(learner, instance.getLearner());
-
-        learner = new Perceptron();
-        instance.setLearner(learner);
-        assertSame(learner, instance.getLearner());
-
-        learner = new Perceptron();
-        instance.setLearner(learner);
-        assertSame(learner, instance.getLearner());
-
-        learner = null;
-        instance.setLearner(learner);
-        assertSame(learner, instance.getLearner());
-
-        learner = new Perceptron();
-        instance.setLearner(learner);
-        assertSame(learner, instance.getLearner());
+        PropertyChecker.checkGetSetSame(instance::getLearner,
+            instance::setLearner,
+            null,
+            Arrays.asList(
+                new Perceptron(), new Perceptron(), null, new Perceptron()));
     }
 
 
@@ -200,41 +188,14 @@ public class IVotingCategorizerLearnerTest
      */
     public void testSetPercentToSample()
     {
-        double percentToSample = IVotingCategorizerLearner.DEFAULT_PERCENT_TO_SAMPLE;
         IVotingCategorizerLearner<Vector, Boolean> instance =
             new IVotingCategorizerLearner<Vector, Boolean>();
-        assertEquals(percentToSample, instance.getPercentToSample(), 0.0);
-
-        percentToSample = random.nextDouble();
-        instance.setPercentToSample(percentToSample);
-        assertEquals(percentToSample, instance.getPercentToSample(), 0.0);
-        
-        percentToSample = random.nextDouble();
-        instance.setPercentToSample(percentToSample);
-        assertEquals(percentToSample, instance.getPercentToSample(), 0.0);
-        
-        percentToSample = 1.0;
-        instance.setPercentToSample(percentToSample);
-        assertEquals(percentToSample, instance.getPercentToSample(), 0.0);
-
-        // Test to see if values > 1 are allowed.
-        percentToSample = 1.1;
-        instance.setPercentToSample(percentToSample);
-        assertEquals(percentToSample, instance.getPercentToSample(), 0.0);
-
-        // Try another random value.
-        percentToSample = random.nextDouble();
-        instance.setPercentToSample(percentToSample);
-        assertEquals(percentToSample, instance.getPercentToSample(), 0.0);
-
-        // Values <= 0.0 are not allowed.
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setPercentToSample(0.0));
-        assertEquals(percentToSample, instance.getPercentToSample(), 0.0);
-
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setPercentToSample(-0.1));
-        assertEquals(percentToSample, instance.getPercentToSample(), 0.0);
+        // Values more than 1 are allowed, but not 0.
+        PropertyChecker.checkGetSet(instance::getPercentToSample,
+            instance::setPercentToSample,
+            IVotingCategorizerLearner.DEFAULT_PERCENT_TO_SAMPLE,
+            Arrays.asList(random.nextDouble(), 1.0, 1.1, random.nextDouble()),
+            Arrays.asList(0.0, -0.1));
     }
 
     /**
@@ -250,41 +211,13 @@ public class IVotingCategorizerLearnerTest
      */
     public void testSetProportionIncorrectInSample()
     {
-        double proportionIncorrectInSample = IVotingCategorizerLearner.DEFAULT_PROPORTION_INCORRECT_IN_SAMPLE;
         IVotingCategorizerLearner<Vector, Boolean> instance =
             new IVotingCategorizerLearner<Vector, Boolean>();
-        assertEquals(proportionIncorrectInSample, instance.getProportionIncorrectInSample(), 0.0);
-
-        proportionIncorrectInSample = random.nextDouble();
-        instance.setProportionIncorrectInSample(proportionIncorrectInSample);
-        assertEquals(proportionIncorrectInSample, instance.getProportionIncorrectInSample(), 0.0);
-
-        proportionIncorrectInSample = random.nextDouble();
-        instance.setProportionIncorrectInSample(proportionIncorrectInSample);
-        assertEquals(proportionIncorrectInSample, instance.getProportionIncorrectInSample(), 0.0);
-
-        proportionIncorrectInSample = 0.0;
-        instance.setProportionIncorrectInSample(proportionIncorrectInSample);
-        assertEquals(proportionIncorrectInSample, instance.getProportionIncorrectInSample(), 0.0);
-
-        proportionIncorrectInSample = 1.0;
-        instance.setProportionIncorrectInSample(proportionIncorrectInSample);
-        assertEquals(proportionIncorrectInSample, instance.getProportionIncorrectInSample(), 0.0);
-
-        proportionIncorrectInSample = random.nextDouble();
-        instance.setProportionIncorrectInSample(proportionIncorrectInSample);
-        assertEquals(proportionIncorrectInSample, instance.getProportionIncorrectInSample(), 0.0);
-
-        // Values < 0.0 are not allowed.
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setProportionIncorrectInSample(-0.1));
-        assertEquals(proportionIncorrectInSample, instance.getProportionIncorrectInSample(), 0.0);
-
-        // Values > 1.0 are not allowed.
-        assertThrows(IllegalArgumentException.class,
-            () -> instance.setProportionIncorrectInSample(1.1));
-        assertEquals(proportionIncorrectInSample, instance.getProportionIncorrectInSample(), 0.0);
-
+        PropertyChecker.checkGetSet(instance::getProportionIncorrectInSample,
+            instance::setProportionIncorrectInSample,
+            IVotingCategorizerLearner.DEFAULT_PROPORTION_INCORRECT_IN_SAMPLE,
+            Arrays.asList(random.nextDouble(), 0.0, 1.0, random.nextDouble()),
+            Arrays.asList(-0.1, 1.1));
     }
 
     /**
@@ -300,19 +233,12 @@ public class IVotingCategorizerLearnerTest
      */
     public void testSetVoteOutOfBagOnly()
     {
-
-        boolean voteOutOfBagOnly = IVotingCategorizerLearner.DEFAULT_VOTE_OUT_OF_BAG_ONLY;
         IVotingCategorizerLearner<Vector, Boolean> instance =
             new IVotingCategorizerLearner<Vector, Boolean>();
-        assertEquals(voteOutOfBagOnly, instance.isVoteOutOfBagOnly());
-
-        voteOutOfBagOnly = false;
-        instance.setVoteOutOfBagOnly(voteOutOfBagOnly);
-        assertEquals(voteOutOfBagOnly, instance.isVoteOutOfBagOnly());
-
-        voteOutOfBagOnly = true;
-        instance.setVoteOutOfBagOnly(voteOutOfBagOnly);
-        assertEquals(voteOutOfBagOnly, instance.isVoteOutOfBagOnly());
+        PropertyChecker.checkGetSet(instance::isVoteOutOfBagOnly,
+            instance::setVoteOutOfBagOnly,
+            IVotingCategorizerLearner.DEFAULT_VOTE_OUT_OF_BAG_ONLY,
+            Arrays.asList(false, true));
     }
 
     /**
@@ -329,22 +255,11 @@ public class IVotingCategorizerLearnerTest
     public void testSetRandom()
     {
         IVotingCategorizerLearner<?,?> instance = new IVotingCategorizerLearner<Vector, Boolean>();
-        assertNotNull(instance.getRandom());
-
         Random random = new Random(1);
-        instance.setRandom(random);
-        assertSame(random, instance.getRandom());
-
-        random = new Random(1);
-        instance.setRandom(random);
-        assertSame(random, instance.getRandom());
-
-        random = null;
-        instance.setRandom(random);
-        assertSame(random, instance.getRandom());
-
-        random = new Random(1);
-        instance.setRandom(random);
-        assertSame(random, instance.getRandom());
+        assertNotNull(instance.getRandom());
+        PropertyChecker.checkGetSetSame(instance::getRandom,
+            instance::setRandom,
+            instance.getRandom(),
+            Arrays.asList(random, new Random(1), null, new Random(1)));
     }
 }

@@ -21,6 +21,8 @@ import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import java.util.ArrayList;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.performance.MeanZeroOneErrorEvaluator;
+import gov.sandia.cognition.learning.test.PropertyChecker;
+import java.util.Arrays;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
@@ -165,22 +167,14 @@ public class MultiCategoryAdaBoostTest
     @Test
     public void testSetWeakLearner()
     {
-        BinaryCategorizerSelector<Vectorizable> weakLearner = null;
         MultiCategoryAdaBoost<Vectorizable, Boolean> instance =
             new MultiCategoryAdaBoost<Vectorizable, Boolean>();
-        assertSame(weakLearner, instance.getWeakLearner());
-
-        weakLearner = new BinaryCategorizerSelector<Vectorizable>();
-        instance.setWeakLearner(weakLearner);
-        assertSame(weakLearner, instance.getWeakLearner());
-
-        weakLearner = null;
-        instance.setWeakLearner(weakLearner);
-        assertSame(weakLearner, instance.getWeakLearner());
-
-        weakLearner = new BinaryCategorizerSelector<Vectorizable>();
-        instance.setWeakLearner(weakLearner);
-        assertSame(weakLearner, instance.getWeakLearner());
+        PropertyChecker.checkGetSetSame(instance::getWeakLearner,
+            instance::setWeakLearner,
+            null,
+            Arrays.asList(
+                new BinaryCategorizerSelector<Vectorizable>(), null,
+                new BinaryCategorizerSelector<Vectorizable>()));
     }
 
 }

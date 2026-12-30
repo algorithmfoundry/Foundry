@@ -12,6 +12,8 @@
 
 package gov.sandia.cognition.learning.data;
 
+import gov.sandia.cognition.learning.test.PropertyChecker;
+import java.util.Arrays;
 import junit.framework.TestCase;
 
 /**
@@ -116,26 +118,12 @@ public class DefaultValueDiscriminantPairTest
      */
     public void testSetDiscriminant()
     {
-        Integer discriminant = null;
         DefaultValueDiscriminantPair<String, Integer> instance =
             new DefaultValueDiscriminantPair<String, Integer>();
-        assertSame(discriminant, instance.getDiscriminant());
-
-        discriminant = 4;
-        instance.setDiscriminant(discriminant);
-        assertSame(discriminant, instance.getDiscriminant());
-
-        discriminant = 0;
-        instance.setDiscriminant(discriminant);
-        assertSame(discriminant, instance.getDiscriminant());
-
-        discriminant = null;
-        instance.setDiscriminant(discriminant);
-        assertSame(discriminant, instance.getDiscriminant());
-
-        discriminant = -1;
-        instance.setDiscriminant(discriminant);
-        assertSame(discriminant, instance.getDiscriminant());
+        PropertyChecker.checkGetSet(instance::getDiscriminant,
+            instance::setDiscriminant,
+            null,
+            Arrays.asList(4, 0, null, -1));
     }
 
     /**
