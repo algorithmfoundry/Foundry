@@ -16,6 +16,7 @@ package gov.sandia.cognition.text.term;
 
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import gov.sandia.cognition.util.ArgumentChecker;
+import gov.sandia.cognition.util.ObjectUtil;
 import java.util.HashMap;
 import java.util.Set;
 
@@ -48,6 +49,14 @@ public class DefaultTermCounts
 
         this.setTotalCount(0);
         this.setTermToCountMap(new HashMap<Term, Integer>());
+    }
+
+    @Override
+    public DefaultTermCounts clone()
+    {
+        final DefaultTermCounts clone = (DefaultTermCounts) super.clone();
+        clone.termToCountMap = ObjectUtil.cloneSmart(this.termToCountMap);
+        return clone;
     }
 
     /**
