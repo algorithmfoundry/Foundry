@@ -112,6 +112,34 @@ public class ProbabilityMassFunctionUtilTest
     }
 
     /**
+     * Test of sampleInto method with an array of ints, of class
+     * ProbabilityMassFunctionUtil. It gives the same samples as the sample
+     * method, and only writes to its part of the array.
+     */
+    public void testSampleIntoInts()
+    {
+        final BinomialDistribution.PMF pmf =
+            new BinomialDistribution.PMF(10, 0.4);
+        final int start = 2;
+        for (final int length : new int[] {0, 1, 5, 100})
+        {
+            final long seed = this.random.nextLong();
+            final ArrayList<Number> expected =
+                ProbabilityMassFunctionUtil.sample(pmf, new Random(seed), length);
+            final int[] output = new int[length + 5];
+            Arrays.fill(output, -1);
+            ProbabilityMassFunctionUtil.sampleInto(
+                pmf, new Random(seed), output, start, length);
+            for (int i = 0; i < output.length; i++)
+            {
+                final boolean inside = i >= start && i < start + length;
+                assertEquals(inside ? expected.get(i - start).intValue() : -1,
+                    output[i]);
+            }
+        }
+    }
+
+    /**
      * Single sample
      */
     public void testSingleSample()
