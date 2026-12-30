@@ -581,6 +581,25 @@ public class HiddenMarkovModelTest
     }
 
     /**
+     * Tests computeObservationLogLikelihood with observations that no state
+     * could give.
+     */
+    public void testImpossibleObservationLogLikelihood()
+    {
+        final HiddenMarkovModel<String> instance = createStringModel(
+            VectorFactory.getDefault().createVector(2, 0.5),
+            MatrixFactory.getDefault().createMatrix(2, 2, 0.5));
+        assertEquals(2.0 * Math.log(0.5), instance
+            .computeObservationLogLikelihood(Arrays.asList("0", "1")), 1e-14);
+        assertEquals(Double.NEGATIVE_INFINITY, instance
+            .computeObservationLogLikelihood(Arrays.asList("0", "x")));
+        assertEquals(Double.NEGATIVE_INFINITY, instance
+            .computeObservationLogLikelihood(Arrays.asList("x", "0")));
+        assertEquals(Double.NEGATIVE_INFINITY, instance
+            .computeObservationLogLikelihood(Arrays.asList("0", "x", "1")));
+    }
+
+    /**
      * Creates a model where each state only emits its own index.
      *
      * @param   initialProbability
