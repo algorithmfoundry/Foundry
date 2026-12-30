@@ -336,11 +336,11 @@ public class VectorNaiveBayesCategorizerTest
             new VectorNaiveBayesCategorizer.BatchGaussianLearner<String>(0.0)
                 .learn(data).getConditionals().get("a");
         assertEquals(offset + 3.0, gaussians.get(0).getMean(), 1.0e-6);
-        assertEquals(2.5, gaussians.get(0).getVariance(), 1.0e-10);
+        assertEquals(2.0, gaussians.get(0).getVariance(), 1.0e-10);
         assertEquals(-offset - 6.0, gaussians.get(1).getMean(), 1.0e-6);
-        assertEquals(10.0, gaussians.get(1).getVariance(), 1.0e-10);
+        assertEquals(8.0, gaussians.get(1).getVariance(), 1.0e-10);
         assertEquals(3.0, gaussians.get(2).getMean(), 1.0e-10);
-        assertEquals(2.5, gaussians.get(2).getVariance(), 1.0e-10);
+        assertEquals(2.0, gaussians.get(2).getVariance(), 1.0e-10);
     }
 
     /**
@@ -397,7 +397,7 @@ public class VectorNaiveBayesCategorizerTest
         assertEquals(0.0, learner.getDefaultVariance());
         final double withoutVariance = learner.learn(data)
             .getConditionals().get("a").get(0).getVariance();
-        assertEquals(28.0 / 3.0, withoutVariance, 1.0e-10);
+        assertEquals(56.0 / 9.0, withoutVariance, 1.0e-10);
         assertEquals(withoutVariance + 0.5, withVariance, 1.0e-10);
 
         for (final double badValue : new double[] {-1.0, Double.NaN})

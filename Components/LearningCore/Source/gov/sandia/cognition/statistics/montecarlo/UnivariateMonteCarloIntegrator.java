@@ -15,9 +15,11 @@
 package gov.sandia.cognition.statistics.montecarlo;
 
 import gov.sandia.cognition.evaluator.Evaluator;
+import gov.sandia.cognition.math.UnivariateStatisticsUtil;
 import gov.sandia.cognition.statistics.distribution.UnivariateGaussian;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import gov.sandia.cognition.util.DefaultWeightedValue;
+import gov.sandia.cognition.util.Pair;
 import gov.sandia.cognition.util.WeightedValue;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -80,11 +82,11 @@ public class UnivariateMonteCarloIntegrator
     public UnivariateGaussian.PDF getMean(
         Collection<? extends Double> samples)
     {
-        UnivariateGaussian.PDF pdf =
-            UnivariateGaussian.MaximumLikelihoodEstimator.learn(
-                samples,DEFAULT_VARIANCE);
-        pdf.setVariance( pdf.getVariance() / samples.size() );
-        return pdf;
+        final Pair<Double, Double> meanAndVariance =
+            UnivariateStatisticsUtil.computeMeanAndSampleVariance(samples);
+        final double variance = meanAndVariance.getSecond() + DEFAULT_VARIANCE;
+        return new UnivariateGaussian.PDF(
+            meanAndVariance.getFirst(), variance / samples.size() );
     }
 
     public UnivariateGaussian.PDF getMean(

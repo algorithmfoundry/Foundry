@@ -20,6 +20,7 @@ import gov.sandia.cognition.statistics.method.ConfidenceInterval;
 import gov.sandia.cognition.statistics.method.StudentTConfidence;
 import gov.sandia.cognition.util.DefaultWeightedValue;
 import java.util.ArrayList;
+import java.util.Arrays;
 import junit.framework.TestCase;
 import java.util.Random;
 
@@ -360,6 +361,16 @@ public class UnivariateMonteCarloIntegratorTest
         
     }
 
-
+    /**
+     * Tests that the variance of the mean uses the sample variance, which
+     * divides by n - 1.
+     */
+    public void testGetMeanKnownValues()
+    {
+        final UnivariateGaussian result = UnivariateMonteCarloIntegrator.INSTANCE
+            .getMean(Arrays.asList(1.0, 3.0, 8.0));
+        assertEquals(4.0, result.getMean(), 1e-14);
+        assertEquals(13.0 / 3.0, result.getVariance(), 1e-14);
+    }
 
 }

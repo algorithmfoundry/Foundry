@@ -17,11 +17,14 @@ package gov.sandia.cognition.math;
 import gov.sandia.cognition.collection.CollectionUtil;
 import gov.sandia.cognition.math.matrix.DimensionalityMismatchException;
 import gov.sandia.cognition.math.matrix.Matrix;
+import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
+import gov.sandia.cognition.testutil.AssertUtil;
 import gov.sandia.cognition.util.DefaultWeightedValue;
 import gov.sandia.cognition.util.Pair;
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.Random;
 import junit.framework.TestCase;
@@ -362,5 +365,74 @@ public class MultivariateStatisticsUtilTest
 
     }
 
+    /**
+     * Tests computeMeanAndPopulationCovariance and
+     * computeMeanAndSampleCovariance.
+     */
+    public void testComputeMeanAndPopulationAndSampleCovariance()
+    {
+        final ArrayList<Vector> data = new ArrayList<>();
+        assertNull(MultivariateStatisticsUtil
+            .computeMeanAndPopulationCovariance(data));
+        assertNull(MultivariateStatisticsUtil
+            .computeMeanAndSampleCovariance(data));
+
+        // A single vector has no covariance.
+        final Vector first = VectorFactory.getDefault().copyValues(1.0, 0.0);
+        final Matrix zeros = MatrixFactory.getDefault().createMatrix(2, 2);
+        data.add(first);
+        Pair<Vector, Matrix> population = MultivariateStatisticsUtil
+            .computeMeanAndPopulationCovariance(data);
+        Pair<Vector, Matrix> sample = MultivariateStatisticsUtil
+            .computeMeanAndSampleCovariance(data);
+        assertEquals(first, population.getFirst());
+        assertEquals(zeros, population.getSecond());
+        assertEquals(first, sample.getFirst());
+        assertEquals(zeros, sample.getSecond());
+
+        data.add(VectorFactory.getDefault().copyValues(3.0, 4.0));
+        population = MultivariateStatisticsUtil
+            .computeMeanAndPopulationCovariance(data);
+        sample = MultivariateStatisticsUtil
+            .computeMeanAndSampleCovariance(data);
+        final Vector mean = VectorFactory.getDefault().copyValues(2.0, 2.0);
+        final Matrix expected = MatrixFactory.getDefault().copyArray(
+            new double[][] {{1.0, 2.0}, {2.0, 4.0}});
+        AssertUtil.assertEquals(mean, population.getFirst(), 1e-14);
+        AssertUtil.assertEquals(expected, population.getSecond(), 1e-14);
+        AssertUtil.assertEquals(mean, sample.getFirst(), 1e-14);
+        AssertUtil.assertEquals(expected.scale(2.0), sample.getSecond(), 1e-14);
+
+        // Each of them only reads the data once.
+        assertEquals(population.getSecond(), MultivariateStatisticsUtil
+            .computeMeanAndPopulationCovariance(readOnce(data)).getSecond());
+        assertEquals(sample.getSecond(), MultivariateStatisticsUtil
+            .computeMeanAndSampleCovariance(readOnce(data)).getSecond());
+        assertEquals(
+            VectorFactory.getDefault().copyValues(1.0, 4.0),
+            MultivariateStatisticsUtil.computeMeanAndPopulationVariance(
+                readOnce(data)).getSecond());
+        assertEquals(
+            VectorFactory.getDefault().copyValues(2.0, 8.0),
+            MultivariateStatisticsUtil.computeMeanAndSampleVariance(
+                readOnce(data)).getSecond());
+    }
+
+    /**
+     * Creates an iterable that can only be read once.
+     *
+     * @param   <T>
+     *      The type of value.
+     * @param   data
+     *      The data to read.
+     * @return
+     *      The iterable.
+     */
+    private static <T> Iterable<T> readOnce(
+        final Iterable<T> data)
+    {
+        final Iterator<T> iterator = data.iterator();
+        return () -> iterator;
+    }
 
 }

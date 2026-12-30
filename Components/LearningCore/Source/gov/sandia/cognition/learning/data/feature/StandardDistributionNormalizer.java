@@ -228,7 +228,7 @@ public class StandardDistributionNormalizer
         ArgumentChecker.assertIsInRangeUpperExclusive(
             "outlierPercent", outlierPercent, 0.0, 1.0);
 
-        int count = values.size();
+        final int count = values.size();
 
         // Figure out the collection to compute the mean and variance on.
         Collection<? extends Number> included = values;
@@ -245,14 +245,11 @@ public class StandardDistributionNormalizer
             }
         }
 
-        // Get the new count of values to compute.
-        count = included.size();
-
         // Compute the mean.
         Pair<Double,Double> result =
-            UnivariateStatisticsUtil.computeMeanAndVariance(included);
+            UnivariateStatisticsUtil.computeMeanAndPopulationVariance(included);
         double mean = result.getFirst();
-        double variance = ((count-1.0)/(count))*result.getSecond();
+        double variance = result.getSecond();
         if( variance <= 0.0 )
         {
             variance = 1.0;

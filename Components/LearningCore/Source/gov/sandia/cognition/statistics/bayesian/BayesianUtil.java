@@ -223,7 +223,10 @@ public class BayesianUtil
                 predictiveDistribution.getConditionalDistribution(), observations ) );
         }
 
-        return UnivariateGaussian.MaximumLikelihoodEstimator.learn(deviances,0.0);
+        final Pair<Double, Double> meanAndVariance =
+            UnivariateStatisticsUtil.computeMeanAndSampleVariance(deviances);
+        return new UnivariateGaussian(
+            meanAndVariance.getFirst(), meanAndVariance.getSecond());
 
     }
 
@@ -238,7 +241,8 @@ public class BayesianUtil
     public static UnivariateGaussian getMean(
         final Collection<? extends Double> samples)
     {
-        Pair<Double,Double> pair = UnivariateStatisticsUtil.computeMeanAndVariance(samples);
+        Pair<Double,Double> pair =
+            UnivariateStatisticsUtil.computeMeanAndSampleVariance(samples);
         double mean = pair.getFirst();
         double variance = pair.getSecond() / samples.size();
         return new UnivariateGaussian( mean, variance );

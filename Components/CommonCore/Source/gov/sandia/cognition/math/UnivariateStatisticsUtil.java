@@ -767,11 +767,70 @@ public class UnivariateStatisticsUtil
 
     /**
      * Computes the mean and unbiased variance of a Collection of data using
-     * the one-pass approach.
+     * the one-pass approach. This is the sample variance, the same as
+     * {@link #computeMeanAndSampleVariance(Iterable)}. See
+     * {@link #computeMeanAndPopulationVariance(Iterable)} for the other one.
      * @param data
      * Data to consider
      * @return
      * Mean and unbiased Variance Pair.
+     */
+    public static Pair<Double,Double> computeMeanAndVariance(
+        Iterable<? extends Number> data)
+    {
+        return computeMeanAndSampleVariance(data);
+    }
+
+    /**
+     * Computes the mean and population variance of the given data. The
+     * population variance divides the sum of squared differences from the mean
+     * by n, where n is the number of values. This is the variance of the data
+     * itself and the maximum likelihood estimate for a Gaussian.
+     *
+     * @param   data
+     *      The data to consider.
+     * @return
+     *      The mean and population variance. The variance is zero for a single
+     *      value. Both are zero if there is no data.
+     * @see     #computeMeanAndSampleVariance(Iterable)
+     * @since   4.1.0
+     */
+    public static Pair<Double, Double> computeMeanAndPopulationVariance(
+        final Iterable<? extends Number> data)
+    {
+        return computeMeanAndVariance(data, 0);
+    }
+
+    /**
+     * Computes the mean and sample variance of the given data. The sample
+     * variance divides the sum of squared differences from the mean by n - 1,
+     * where n is the number of values. This makes it an unbiased estimate of
+     * the variance of what the data was sampled from.
+     *
+     * @param   data
+     *      The data to consider.
+     * @return
+     *      The mean and sample variance. The variance is zero for a single
+     *      value. Both are zero if there is no data.
+     * @see     #computeMeanAndPopulationVariance(Iterable)
+     * @since   4.1.0
+     */
+    public static Pair<Double, Double> computeMeanAndSampleVariance(
+        final Iterable<? extends Number> data)
+    {
+        return computeMeanAndVariance(data, 1);
+    }
+
+    /**
+     * Computes the mean and variance of the given data in one pass.
+     *
+     * @param   data
+     *      The data to consider.
+     * @param   countOffset
+     *      The amount to subtract from the count before dividing by it: 0 for
+     *      the population variance and 1 for the sample variance.
+     * @return
+     *      The mean and variance.
      */
     @PublicationReference(
         title="Algorithms for calculating variance",
@@ -779,8 +838,9 @@ public class UnivariateStatisticsUtil
         year=2010,
         author="Wikipedia",
         url="http://en.wikipedia.org/wiki/Algorithms_for_calculating_variance")
-    public static Pair<Double,Double> computeMeanAndVariance(
-        Iterable<? extends Number> data)
+    private static Pair<Double, Double> computeMeanAndVariance(
+        final Iterable<? extends Number> data,
+        final int countOffset)
     {
         // Note: This is more compilcated than a straight-forward algorithm
         // that just computes the sum and sum-of-squares to get around
@@ -801,7 +861,7 @@ public class UnivariateStatisticsUtil
         double variance;
         if (n >= 2)
         {
-            variance = m2 / (n - 1);
+            variance = m2 / (n - countOffset);
         }
         else
         {
@@ -812,14 +872,15 @@ public class UnivariateStatisticsUtil
     }
 
     /**
-     * Computes the mean and unbiased variance of a Collection of data using
-     * the one-pass approach. The absolute value is used to handle negative
-     * weights.
+     * Computes the mean and variance of a Collection of data using the
+     * one-pass approach. The variance is divided by the sum of the weights, so
+     * for equal weights it is the population variance. The absolute value is
+     * used to handle negative weights.
      *
      * @param   data
      *      Data to consider.
      * @return
-     *      Mean and unbiased Variance Pair.
+     *      Mean and Variance Pair.
      */
     @PublicationReference(
         title="Algorithms for calculating variance",

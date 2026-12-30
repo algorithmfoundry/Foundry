@@ -76,19 +76,16 @@ public class GaussianConfidence
         Collection<? extends Number> data1,
         Collection<? extends Number> data2 )
     {
-        int N1 = data1.size();
-        UnivariateGaussian g1 =
-            UnivariateGaussian.MaximumLikelihoodEstimator.learn( data1, 0.0 );
-        double std1 = Math.sqrt( g1.getVariance() );
+        final Pair<Double, Double> meanAndVariance1 =
+            UnivariateStatisticsUtil.computeMeanAndSampleVariance( data1 );
+        final Pair<Double, Double> meanAndVariance2 =
+            UnivariateStatisticsUtil.computeMeanAndSampleVariance( data2 );
 
-        int N2 = data2.size();
-        UnivariateGaussian g2 =
-            UnivariateGaussian.MaximumLikelihoodEstimator.learn( data2, 0.0 );
-        double std2 = Math.sqrt( g2.getVariance() );
-
-        double numerator = Math.abs( g1.getMean() - g2.getMean() );
-        double denominator =
-            Math.sqrt( ((std1 * std1) / N1) + ((std2 * std2) / N2) );
+        double numerator = Math.abs(
+            meanAndVariance1.getFirst() - meanAndVariance2.getFirst() );
+        double denominator = Math.sqrt(
+            meanAndVariance1.getSecond() / data1.size()
+            + meanAndVariance2.getSecond() / data2.size() );
 
         double z = numerator / denominator;
 
@@ -116,7 +113,7 @@ public class GaussianConfidence
     {
 
         Pair<Double,Double> result =
-            UnivariateStatisticsUtil.computeMeanAndVariance(data1);
+            UnivariateStatisticsUtil.computeMeanAndSampleVariance(data1);
         double mean = result.getFirst();
         double variance = result.getSecond();
 
@@ -150,11 +147,13 @@ public class GaussianConfidence
         Collection<? extends Number> data,
         double confidence )
     {
-        UnivariateGaussian g = UnivariateGaussian.MaximumLikelihoodEstimator.learn(
-            data, UnivariateGaussian.MaximumLikelihoodEstimator.DEFAULT_VARIANCE );
+        final Pair<Double, Double> meanAndVariance =
+            UnivariateStatisticsUtil.computeMeanAndSampleVariance( data );
+        final double variance = meanAndVariance.getSecond()
+            + UnivariateGaussian.MaximumLikelihoodEstimator.DEFAULT_VARIANCE;
 
-        return GaussianConfidence.computeConfidenceInterval(
-            g, data.size(), confidence );
+        return this.computeConfidenceInterval(
+            meanAndVariance.getFirst(), variance, data.size(), confidence );
     }
 
     /**

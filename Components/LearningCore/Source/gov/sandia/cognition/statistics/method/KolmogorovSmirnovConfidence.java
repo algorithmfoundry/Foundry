@@ -17,11 +17,13 @@ package gov.sandia.cognition.statistics.method;
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.collection.NumberComparator;
+import gov.sandia.cognition.math.UnivariateStatisticsUtil;
 import gov.sandia.cognition.statistics.CumulativeDistributionFunction;
 import gov.sandia.cognition.statistics.distribution.KolmogorovDistribution;
 import gov.sandia.cognition.statistics.distribution.UnivariateGaussian;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import gov.sandia.cognition.util.ArgumentChecker;
+import gov.sandia.cognition.util.Pair;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
@@ -267,12 +269,13 @@ public class KolmogorovSmirnovConfidence
         Collection<Double> data)
     {
 
-        // First, fit the ML Gaussian to the data
-        UnivariateGaussian gaussian =
-            UnivariateGaussian.MaximumLikelihoodEstimator.learn(data, 0.0);
-        UnivariateGaussian.CDF cdf = new UnivariateGaussian.CDF(gaussian);
+        // First, fit a Gaussian with the mean and sample variance of the data
+        final Pair<Double, Double> meanAndVariance =
+            UnivariateStatisticsUtil.computeMeanAndSampleVariance(data);
+        UnivariateGaussian.CDF cdf = new UnivariateGaussian.CDF(
+            meanAndVariance.getFirst(), meanAndVariance.getSecond());
 
-        // Now, run a standard K-S test against the data and the ML gaussian
+        // Now, run a standard K-S test against the data and the Gaussian
         return evaluateNullHypothesis(data, cdf);
 
     }

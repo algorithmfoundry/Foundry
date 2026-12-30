@@ -750,7 +750,8 @@ public class MultivariateGaussian
             final int N = data.size();
             ArgumentChecker.assertSizeAtLeast("data", N, 2);
             Pair<Vector, Matrix> mle
-                = MultivariateStatisticsUtil.computeMeanAndCovariance(data);
+                = MultivariateStatisticsUtil.computeMeanAndPopulationCovariance(
+                    data);
             Vector mean = mle.getFirst();
             Matrix covariance = mle.getSecond();
 

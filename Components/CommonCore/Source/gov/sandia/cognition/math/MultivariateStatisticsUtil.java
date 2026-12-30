@@ -16,7 +16,6 @@ package gov.sandia.cognition.math;
 
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationType;
-import gov.sandia.cognition.collection.CollectionUtil;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
@@ -149,14 +148,59 @@ public class MultivariateStatisticsUtil
      * @see     #computeMeanAndSampleVariance(Iterable)
      * @since   4.1.0
      */
+    public static Pair<Vector, Vector> computeMeanAndPopulationVariance(
+        final Iterable<? extends Vectorizable> data)
+    {
+        return computeMeanAndVariance(data, 0);
+    }
+
+    /**
+     * Computes the mean and sample variance of each element of the given
+     * vectors. The sample variance divides the sum of squared differences from
+     * the mean by n - 1, where n is the number of vectors. This makes it an
+     * unbiased estimate of the variance of what the data was sampled from. It
+     * is the diagonal of the covariance matrix from
+     * {@link #computeMeanAndSampleCovariance(Iterable)}, without computing the
+     * rest of the matrix.
+     *
+     * @param   data
+     *      The vectors to consider. They must all have the same
+     *      dimensionality. They are not modified.
+     * @return
+     *      The mean and sample variance of each element. The variance is
+     *      exactly zero for an element that is the same in every vector, and
+     *      for a single vector. Null if there are no vectors.
+     * @see     #computeMeanAndPopulationVariance(Iterable)
+     * @since   4.1.0
+     */
+    public static Pair<Vector, Vector> computeMeanAndSampleVariance(
+        final Iterable<? extends Vectorizable> data)
+    {
+        return computeMeanAndVariance(data, 1);
+    }
+
+    /**
+     * Computes the mean and variance of each element of the given vectors in
+     * one pass.
+     *
+     * @param   data
+     *      The vectors to consider.
+     * @param   countOffset
+     *      The amount to subtract from the count before dividing by it: 0 for
+     *      the population variance and 1 for the sample variance.
+     * @return
+     *      The mean and variance of each element. Null if there are no
+     *      vectors.
+     */
     @PublicationReference(
         title="Algorithms for calculating variance",
         type=PublicationType.WebPage,
         year=2010,
         author="Wikipedia",
         url="http://en.wikipedia.org/wiki/Algorithms_for_calculating_variance")
-    public static Pair<Vector, Vector> computeMeanAndPopulationVariance(
-        final Iterable<? extends Vectorizable> data)
+    private static Pair<Vector, Vector> computeMeanAndVariance(
+        final Iterable<? extends Vectorizable> data,
+        final int countOffset)
     {
         Vector mean = null;
         Vector variance = null;
@@ -193,48 +237,20 @@ public class MultivariateStatisticsUtil
             return null;
         }
 
-        variance.scaleEquals(1.0 / count);
+        if (count >= 2)
+        {
+            variance.scaleEquals(1.0 / (count - countOffset));
+        }
+        // else - The variance is zero.
+
         return DefaultPair.create(mean, variance);
     }
 
     /**
-     * Computes the mean and sample variance of each element of the given
-     * vectors. The sample variance divides the sum of squared differences from
-     * the mean by n - 1, where n is the number of vectors. This makes it an
-     * unbiased estimate of the variance of what the data was sampled from. It
-     * is the diagonal of the covariance matrix from
-     * {@link #computeMeanAndCovariance(Iterable)}, without computing the rest
-     * of the matrix.
-     *
-     * @param   data
-     *      The vectors to consider. They must all have the same
-     *      dimensionality. They are not modified.
-     * @return
-     *      The mean and sample variance of each element. The variance is
-     *      exactly zero for an element that is the same in every vector, and
-     *      for a single vector. Null if there are no vectors.
-     * @see     #computeMeanAndPopulationVariance(Iterable)
-     * @since   4.1.0
-     */
-    public static Pair<Vector, Vector> computeMeanAndSampleVariance(
-        final Iterable<? extends Vectorizable> data)
-    {
-        final Pair<Vector, Vector> result =
-            computeMeanAndPopulationVariance(data);
-        final int count = CollectionUtil.size(data);
-        if (count >= 2)
-        {
-            // Divide by n - 1 instead of n.
-            result.getSecond().scaleEquals(count / (count - 1.0));
-        }
-        // else - There is no variance to scale.
-
-        return result;
-    }
-
-    /**
      * Computes the mean and unbiased covariance Matrix of a multivariate
-     * data set.
+     * data set. This is the sample covariance, the same as
+     * {@link #computeMeanAndSampleCovariance(Iterable)}. See
+     * {@link #computeMeanAndPopulationCovariance(Iterable)} for the other one.
      * @param data
      * Data set to consider
      * @return
@@ -242,6 +258,67 @@ public class MultivariateStatisticsUtil
      */
     public static Pair<Vector,Matrix> computeMeanAndCovariance(
         Iterable<? extends Vectorizable> data )
+    {
+        return computeMeanAndSampleCovariance(data);
+    }
+
+    /**
+     * Computes the mean and population covariance matrix of the given vectors.
+     * The population covariance divides by n, where n is the number of
+     * vectors. This is the covariance of the data itself and the maximum
+     * likelihood estimate for a multivariate Gaussian.
+     *
+     * @param   data
+     *      The vectors to consider. They must all have the same
+     *      dimensionality. They are not modified.
+     * @return
+     *      The mean and population covariance. The covariance is zero for a
+     *      single vector. Null if there are no vectors.
+     * @see     #computeMeanAndSampleCovariance(Iterable)
+     * @since   4.1.0
+     */
+    public static Pair<Vector, Matrix> computeMeanAndPopulationCovariance(
+        final Iterable<? extends Vectorizable> data)
+    {
+        return computeMeanAndCovariance(data, 0);
+    }
+
+    /**
+     * Computes the mean and sample covariance matrix of the given vectors. The
+     * sample covariance divides by n - 1, where n is the number of vectors.
+     * This makes it an unbiased estimate of the covariance of what the data
+     * was sampled from.
+     *
+     * @param   data
+     *      The vectors to consider. They must all have the same
+     *      dimensionality. They are not modified.
+     * @return
+     *      The mean and sample covariance. The covariance is zero for a single
+     *      vector. Null if there are no vectors.
+     * @see     #computeMeanAndPopulationCovariance(Iterable)
+     * @since   4.1.0
+     */
+    public static Pair<Vector, Matrix> computeMeanAndSampleCovariance(
+        final Iterable<? extends Vectorizable> data)
+    {
+        return computeMeanAndCovariance(data, 1);
+    }
+
+    /**
+     * Computes the mean and covariance matrix of the given vectors in one
+     * pass.
+     *
+     * @param   data
+     *      The vectors to consider.
+     * @param   countOffset
+     *      The amount to subtract from the count before dividing by it: 0 for
+     *      the population covariance and 1 for the sample covariance.
+     * @return
+     *      The mean and covariance. Null if there are no vectors.
+     */
+    private static Pair<Vector, Matrix> computeMeanAndCovariance(
+        final Iterable<? extends Vectorizable> data,
+        final int countOffset)
     {
 
         RingAccumulator<Vector> sum = new RingAccumulator<Vector>();
@@ -275,10 +352,11 @@ public class MultivariateStatisticsUtil
         Matrix C;
         if( n >= 2 )
         {
-            Vector s2 = sum.getSum().scale( 1.0/(n-1) );
+            final double scale = 1.0 / (n - countOffset);
+            Vector s2 = sum.getSum().scale( scale );
             mean = sum.getSum();
             mean.scaleEquals(1.0/n);
-            C = sum2.scale( 1.0/(n-1) ).minus( mean.outerProduct(s2) );
+            C = sum2.scale( scale ).minus( mean.outerProduct(s2) );
         }
         else if( n == 1 )
         {

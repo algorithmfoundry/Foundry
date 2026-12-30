@@ -15,6 +15,7 @@
 package gov.sandia.cognition.statistics.method;
 
 import gov.sandia.cognition.statistics.distribution.UnivariateGaussian;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.LinkedList;
 import java.util.Random;
@@ -166,6 +167,19 @@ public class GaussianConfidenceTest extends TestCase
         assertEquals(g.getMean() + delta, c.getUpperBound(), TOLERANCE);
         assertEquals(N, c.getNumSamples());
         assertEquals(confidence, c.getConfidence());
+    }
+
+    /**
+     * Tests that the statistic uses the sample variance, which divides by
+     * n - 1.
+     */
+    public void testEvaluateNullHypothesisKnownValues()
+    {
+        // The variances are 13 and 2, and the means are 4 and 1.
+        final GaussianConfidence.Statistic result =
+            GaussianConfidence.INSTANCE.evaluateNullHypothesis(
+                Arrays.asList(1.0, 3.0, 8.0), Arrays.asList(0.0, 2.0));
+        assertEquals(3.0 / Math.sqrt(13.0 / 3.0 + 1.0), result.getZ(), 1e-14);
     }
 
 }
