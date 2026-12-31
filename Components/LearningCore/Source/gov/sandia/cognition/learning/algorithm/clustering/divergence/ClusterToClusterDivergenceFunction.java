@@ -30,6 +30,7 @@ import gov.sandia.cognition.math.DivergenceFunction;
  * @author Justin Basilico
  * @since  1.0
  */
+@FunctionalInterface
 public interface ClusterToClusterDivergenceFunction
     <ClusterType extends Cluster<DataType>, DataType>
     extends DivergenceFunction<ClusterType, ClusterType>

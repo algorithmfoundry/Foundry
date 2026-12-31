@@ -28,6 +28,7 @@ import java.util.Collection;
  * @author Kevin R. Dixon
  * @since  1.0
  */
+@FunctionalInterface
 public interface ClusterCreator<ClusterType extends Cluster<DataType>, DataType>
 {
     /**

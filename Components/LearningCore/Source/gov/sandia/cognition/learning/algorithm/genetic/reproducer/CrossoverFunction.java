@@ -25,6 +25,7 @@ import java.io.Serializable;
  * @author Jonathan McClain
  * @since 1.0
  */
+@FunctionalInterface
 public interface CrossoverFunction<GenomeType>
     extends Serializable
 {

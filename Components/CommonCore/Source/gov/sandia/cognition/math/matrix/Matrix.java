@@ -924,6 +924,7 @@ public interface Matrix
      *
      * @since   4.1.0
      */
+    @FunctionalInterface
     public interface RowColumnValueConsumer
     {
 
@@ -952,6 +953,7 @@ public interface Matrix
      *
      * @since   4.1.0
      */
+    @FunctionalInterface
     public interface RowColumnValueTransform
     {
 

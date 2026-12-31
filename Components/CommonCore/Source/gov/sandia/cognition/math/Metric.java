@@ -37,6 +37,7 @@ import gov.sandia.cognition.annotation.PublicationType;
     year=2009,
     url="http://en.wikipedia.org/wiki/Metric_(mathematics)"
 )
+@FunctionalInterface
 public interface Metric<EvaluatedType>
     extends Semimetric<EvaluatedType>
 {

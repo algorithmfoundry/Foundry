@@ -25,6 +25,7 @@ import java.util.Collection;
  * @author Justin Basilico
  * @since  2.0
  */
+@FunctionalInterface
 public interface DataPartitioner<DataType>
 {
     /**

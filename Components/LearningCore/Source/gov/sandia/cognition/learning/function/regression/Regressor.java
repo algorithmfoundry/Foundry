@@ -22,6 +22,7 @@ import gov.sandia.cognition.math.ScalarFunction;
  * @author  Justin Basilico
  * @since   3.3.3
  */
+@FunctionalInterface
 public interface Regressor<InputType>
     extends ScalarFunction<InputType>
 {
