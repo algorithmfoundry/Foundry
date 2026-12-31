@@ -192,7 +192,7 @@ public class ConjugateGradientWithPreconditionerMatrixSolver
     final protected InputOutputPair<Vector, Vector> completeSolver()
     {
         InputOutputPair<Vector, Vector> result =
-            new DefaultInputOutputPair<Vector, Vector>(x0, x);
+            new DefaultInputOutputPair<Vector, Vector>(x, x);
         A = null;
         residual = null;
         x = null;
