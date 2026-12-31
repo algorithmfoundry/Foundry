@@ -428,7 +428,7 @@ public class InverseWishartDistribution
         {
             double logSum = 0.0;
             logSum += p*(p-1)/4.0 * LOG_PI;
-            for( int j = 1; j < p; j++ )
+            for( int j = 1; j <= p; j++ )
             {
                 final double y = x + (1-j)/2.0;
                 logSum += MathUtil.logGammaFunction(y);

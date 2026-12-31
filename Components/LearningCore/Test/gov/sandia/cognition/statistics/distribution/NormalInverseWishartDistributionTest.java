@@ -206,7 +206,8 @@ public class NormalInverseWishartDistributionTest
         NormalInverseWishartDistribution.PDF pdf = this.createInstance().getProbabilityFunction();
         Matrix xmean = pdf.getMean();
         double pmean = pdf.evaluate(xmean);
-        assertEquals( 0.00206457531653, pmean, TOLERANCE );
+        assertEquals( Math.exp( -1.0 ) / (16.0 * Math.PI * Math.PI), pmean,
+            TOLERANCE );
     }
 
     @Override
