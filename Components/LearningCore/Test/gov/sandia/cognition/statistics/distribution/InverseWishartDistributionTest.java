@@ -160,13 +160,44 @@ public class InverseWishartDistributionTest
         InverseWishartDistribution.PDF pdf =
             this.createInstance().getProbabilityFunction();
         Matrix x = pdf.getInverseScale();
-        assertEquals( 0.012972109294, pdf.evaluate(x), TOLERANCE );
+        assertEquals( Math.exp( -1.0 ) / (8.0 * Math.PI), pdf.evaluate(x),
+            TOLERANCE );
     }
 
     @Override
     public void testKnownValues()
     {
         System.out.println( "Known Values" );
+
+        // With one dimension it is an inverse gamma distribution whose shape
+        // is half of the degrees of freedom and whose scale is half of the
+        // inverse scale.
+        InverseWishartDistribution instance = new InverseWishartDistribution(
+            MatrixFactory.getDefault().createMatrix( 1, 1, 4.0 ), 6 );
+        assertEquals( 1.0, instance.getMean().getElement( 0, 0 ), TOLERANCE );
+
+        InverseGammaDistribution.PDF expected =
+            new InverseGammaDistribution.PDF( 3.0, 2.0 );
+        for( double x : new double[] { 0.5, 1.0, 2.0 } )
+        {
+            assertEquals( expected.evaluate( x ),
+                instance.getProbabilityFunction().evaluate(
+                    MatrixFactory.getDefault().createMatrix( 1, 1, x ) ),
+                TOLERANCE );
+        }
+    }
+
+    /**
+     * Test of logEvaluate method, of class MultivariateGammaFunction.
+     */
+    public void testMultivariateGammaFunctionLogEvaluate()
+    {
+        // With one dimension it is the gamma function, and with two it is
+        // sqrt(pi) * gamma(x) * gamma(x - 1/2).
+        assertEquals( Math.log( 2.0 ), InverseWishartDistribution
+            .MultivariateGammaFunction.logEvaluate( 3.0, 1 ), TOLERANCE );
+        assertEquals( Math.log( Math.PI / 2.0 ), InverseWishartDistribution
+            .MultivariateGammaFunction.logEvaluate( 2.0, 2 ), TOLERANCE );
     }
 
     @Override

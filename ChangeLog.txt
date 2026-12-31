@@ -234,6 +234,7 @@ Changes since last release:
     * Fixed SuccessiveOverrelaxation losing the weight of an example that is in the data twice.
     * Kernel learners now key their protected maps of supports by example index, so each repeated example has its own weight.
     * Made LogisticRegression extend AbstractLogisticRegression. It can't read XML of the learner from earlier versions.
+    * Fixed the densities of InverseWishartDistribution and NormalInverseWishartDistribution being off by a constant factor.
   * Text:
     * Preserved small counts in logarithmic term weights.
     * Fixed ParallelLatentDirichletAllocationVectorGibbsSampler failing on counts that are not integers.
