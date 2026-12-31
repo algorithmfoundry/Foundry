@@ -31,10 +31,9 @@ import gov.sandia.cognition.util.Randomized;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
-import java.util.Map;
 import java.util.Random;
 import java.util.RandomAccess;
-import static java.util.stream.Collectors.*;
+import static java.util.stream.Collectors.toList;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
@@ -187,24 +186,31 @@ public class MiniBatchKMeansClusterer<DataType extends Vector>
 
         int[] sampleAssignments = this.assignDataToClusters(samples);
 
-        ClusterCreator<MiniBatchCentroidCluster, Vector> creator
-            = getCreator();
+        // Bin the samples into their clusters, in the order they were sampled.
+        // The order matters because it changes how the sums are rounded.
+        final int numClusters = this.getNumClusters();
+        final ArrayList<ArrayList<DataType>> samplesInCluster
+            = new ArrayList<>(numClusters);
+        for (int i = 0; i < numClusters; i++)
+        {
+            samplesInCluster.add(new ArrayList<>());
+        }
+        for (int i = 0; i < sampleAssignments.length; i++)
+        {
+            samplesInCluster.get(sampleAssignments[i]).add(samples.get(i));
+        }
 
-        // Bin all of the samples into their clusters
-        Map<MiniBatchCentroidCluster, List<DataType>> samplesInCluster
-            = IntStream.range(0, sampleIndices.size()).parallel()
-            .mapToObj(Integer::valueOf)
-            .collect(groupingByConcurrent(
-                idx -> clusters.get(sampleAssignments[idx]),
-                mapping(idx -> samples.get(idx), toList())
-            ));
-
-        // Update centroids
-        samplesInCluster.entrySet().stream().parallel().forEach(
-            (Map.Entry<MiniBatchCentroidCluster, List<DataType>> clusterAndSamples)
-            -> clusterAndSamples.getKey().updateCluster(
-                clusterAndSamples.getValue())
-        );
+        // Update the centroids in parallel, which gives the same result in any
+        // order since each cluster only changes itself.
+        IntStream.range(0, numClusters).parallel().forEach((
+            final int i) ->
+        {
+            final ArrayList<DataType> clusterSamples = samplesInCluster.get(i);
+            if (!clusterSamples.isEmpty())
+            {
+                this.clusters.get(i).updateCluster(clusterSamples);
+            }
+        });
 
         int numChanged = 0;
 
@@ -230,20 +236,16 @@ public class MiniBatchKMeansClusterer<DataType extends Vector>
     {
         if (clusters.size() > 0)
         {
-            List<? extends DataType> data = getData();
-            assignments = assignDataToClusters(data);
+            assignments = assignDataToClusters(getData());
 
-            clusters.forEach(cluster -> cluster.getMembers().clear());
-            IntStream.range(0, assignments.length).parallel()
-                .mapToObj(Integer::valueOf)
-                .collect(
-                    groupingByConcurrent(idx -> assignments[idx]))
-                .forEach((clusterIdx, clusterPoints)
-                    -> clusters.get(clusterIdx).getMembers()
-                    .addAll(
-                        clusterPoints.stream()
-                        .map(idx -> data.get(idx))
-                        .collect(toList())));
+            final ArrayList<ArrayList<Vector>> clustersMembers
+                = this.assignDataFromIndices();
+            for (int i = 0; i < clustersMembers.size(); i++)
+            {
+                final ArrayList<Vector> members = clusters.get(i).getMembers();
+                members.clear();
+                members.addAll(clustersMembers.get(i));
+            }
         }
     }
 
