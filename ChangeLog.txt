@@ -237,6 +237,7 @@ Changes since last release:
     * Fixed the densities of InverseWishartDistribution and NormalInverseWishartDistribution being off by a constant factor.
     * Fixed the penalty of FactorizationMachineAlternatingLeastSquares using the bias rather than its square.
     * FactorizationMachineAlternatingLeastSquares.getObjective now adds the whole penalty rather than half of it.
+    * Fixed the density of NormalInverseWishartDistribution, which didn't match its samples.
   * Text:
     * Preserved small counts in logarithmic term weights.
     * Fixed ParallelLatentDirichletAllocationVectorGibbsSampler failing on counts that are not integers.

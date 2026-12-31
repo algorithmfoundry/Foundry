@@ -210,6 +210,54 @@ public class NormalInverseWishartDistributionTest
             TOLERANCE );
     }
 
+    /**
+     * Tests that with one dimension the density is the one of the normal
+     * inverse gamma distribution, whose shape is half of the degrees of freedom
+     * and whose scale is half of the inverse scale.
+     */
+    public void testProbabilityFunctionOneDimension()
+    {
+        MatrixFactory<?> factory = MatrixFactory.getDefault();
+        NormalInverseWishartDistribution.PDF instance =
+            new NormalInverseWishartDistribution.PDF(
+                new MultivariateGaussian(
+                    VectorFactory.getDefault().copyValues( 1.0 ),
+                    factory.createIdentity( 1, 1 ) ),
+                new InverseWishartDistribution(
+                    factory.createMatrix( 1, 1, 4.0 ), 6 ), 2.0 );
+        NormalInverseGammaDistribution.PDF expected =
+            new NormalInverseGammaDistribution.PDF( 1.0, 2.0, 3.0, 2.0 );
+        for( double mean : new double[] { -1.0, 1.0, 2.5 } )
+        {
+            for( double variance : new double[] { 0.5, 1.0, 3.0 } )
+            {
+                Matrix input = factory.copyArray(
+                    new double[][] { { mean, variance } } );
+                assertEquals(
+                    expected.logEvaluate( VectorFactory.getDefault()
+                        .copyValues( mean, variance ) ),
+                    instance.logEvaluate( input ), TOLERANCE );
+            }
+        }
+    }
+
+    /**
+     * Tests that the covariance divisor scales the covariance of the mean and
+     * that sampling doesn't change the density.
+     */
+    public void testProbabilityFunctionCovarianceDivisor()
+    {
+        NormalInverseWishartDistribution.PDF instance =
+            new NormalInverseWishartDistribution.PDF( 2, 2.0 );
+        Matrix input = MatrixFactory.getDefault().copyArray(
+            new double[][] { { 0.0, 1.0, 0.0 }, { 0.0, 0.0, 1.0 } } );
+        double expected = Math.exp( -1.0 ) / (8.0 * Math.PI * Math.PI);
+        assertEquals( expected, instance.evaluate( input ), TOLERANCE );
+
+        instance.sample( RANDOM );
+        assertEquals( expected, instance.evaluate( input ), TOLERANCE );
+    }
+
     @Override
     public void testKnownConvertToVector()
     {
