@@ -18,7 +18,6 @@ import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationReferences;
 import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.evaluator.CompositeEvaluatorPair;
-import gov.sandia.cognition.learning.algorithm.AbstractAnytimeSupervisedBatchLearner;
 import gov.sandia.cognition.learning.data.DatasetUtil;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.data.feature.VectorStandardizer;
@@ -31,8 +30,6 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.statistics.distribution.LogisticDistribution;
-import gov.sandia.cognition.util.ArgumentChecker;
-import gov.sandia.cognition.util.ObjectUtil;
 
 /**
  * Performs Logistic Regression by means of the iterative reweighted least
@@ -78,45 +75,8 @@ import gov.sandia.cognition.util.ObjectUtil;
     }
 )
 public class LogisticRegression
-    extends AbstractAnytimeSupervisedBatchLearner<Vectorizable,Double,LogisticRegression.Function>
+    extends AbstractLogisticRegression<Vectorizable,Double,LogisticRegression.Function>
 {
-
-    /**
-     * Default number of iterations before stopping, {@value}
-     */
-    public static final int DEFAULT_MAX_ITERATIONS = 100;
-    
-    /**
-     * Default tolerance change in weights before stopping, {@value}
-     */
-    public static final double DEFAULT_TOLERANCE = 1e-10;
-    
-    /**
-     * Default regularization, {@value}.
-     */
-    public static final double DEFAULT_REGULARIZATION = 0.0;
-
-    /**
-     * The object to optimize, used as a factory on successive runs of the
-     * algorithm.
-     */
-    private LogisticRegression.Function objectToOptimize;
-
-    /**
-     * Return value from the algorithm
-     */
-    private LogisticRegression.Function result;
-    
-    /**
-     * Tolerance change in weights before stopping
-     */
-    private double tolerance;
-
-    /**
-     * L2 ridge regularization term, must be nonnegative, a value of zero is
-     * equivalent to unregularized regression.
-     */
-    private double regularization;
 
     /**
      * Default constructor, with no regularization.
@@ -153,9 +113,7 @@ public class LogisticRegression
         double tolerance,
         int maxIterations )
     {
-        super( maxIterations );
-        this.setRegularization(regularization);
-        this.setTolerance( tolerance );
+        super( regularization, tolerance, maxIterations );
     }
     
     /**
@@ -191,12 +149,7 @@ public class LogisticRegression
     @Override
     public LogisticRegression clone()
     {
-        LogisticRegression clone = (LogisticRegression) super.clone();
-        clone.setObjectToOptimize(
-            ObjectUtil.cloneSafe( this.getObjectToOptimize() ) );
-        clone.setResult(
-            ObjectUtil.cloneSafe( this.getResult() ) );
-        return clone;
+        return (LogisticRegression) super.clone();
     }
 
     @Override
@@ -291,35 +244,6 @@ public class LogisticRegression
     }
 
     /**
-     * Getter for objectToOptimize
-     * @return
-     * The object to optimize, used as a factory on successive runs of the
-     * algorithm.
-     */
-    public LogisticRegression.Function getObjectToOptimize()
-    {
-        return this.objectToOptimize;
-    }
-
-    /**
-     * Setter for objectToOptimize
-     * @param objectToOptimize
-     * The object to optimize, used as a factory on successive runs of the
-     * algorithm.
-     */
-    public void setObjectToOptimize(
-        LogisticRegression.Function objectToOptimize )
-    {
-        this.objectToOptimize = objectToOptimize;
-    }
-
-    @Override
-    public LogisticRegression.Function getResult()
-    {
-        return this.result;
-    }
-
-    /**
      * Setter for result
      * @param result
      * Return value from the algorithm
@@ -330,52 +254,6 @@ public class LogisticRegression
         this.result = result;
     }
 
-    /**
-     * Getter for tolerance
-     * @return
-     * Tolerance change in weights before stopping, must be nonnegative.
-     */
-    public double getTolerance()
-    {
-        return this.tolerance;
-    }
-
-    /**
-     * Setter for tolerance
-     * @param tolerance
-     * Tolerance change in weights before stopping, must be nonnegative.
-     */
-    public void setTolerance(
-        double tolerance )
-    {
-        ArgumentChecker.assertIsNonNegative("tolerance", tolerance);
-        this.tolerance = tolerance;
-    }
-
-    /**
-     * Getter for regularization
-     * @return 
-     * L2 ridge regularization term, must be nonnegative, a value of zero is
-     * equivalent to unregularized regression.
-     */
-    public double getRegularization()
-    {
-        return this.regularization;
-    }
-
-    /**
-     * Setter for regularization
-     * @param regularization
-     * L2 ridge regularization term, must be nonnegative, a value of zero is
-     * equivalent to unregularized regression.
-     */
-    public void setRegularization(
-        double regularization)
-    {
-        ArgumentChecker.assertIsNonNegative("regularization", regularization);
-        this.regularization = regularization;
-    }
-    
     /**
      * Class that is a linear discriminant, followed by a sigmoid function.
      */
