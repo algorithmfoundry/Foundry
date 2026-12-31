@@ -459,6 +459,44 @@ public class VectorInteroperabilityTest
     }
 
     /**
+     * Tests isAllFinite and hasNaN with a bad element in each position.
+     */
+    @Test
+    public void testIsAllFiniteAndHasNaN()
+    {
+        for (final VectorFactory<?> factory : getFactories())
+        {
+            assertTrue(factory.createVector(0).isAllFinite());
+            assertFalse(factory.createVector(0).hasNaN());
+            assertTrue(factory.createVector(3).isAllFinite());
+            assertFalse(factory.createVector(3).hasNaN());
+
+            for (int i = 0; i < 3; i++)
+            {
+                final Vector vector = factory.copyValues(
+                    Double.MAX_VALUE, 0.0, -Double.MAX_VALUE);
+                assertTrue(vector.isAllFinite());
+                assertFalse(vector.hasNaN());
+                vector.set(i, Double.POSITIVE_INFINITY);
+                assertFalse(vector.isAllFinite());
+                assertFalse(vector.hasNaN());
+                vector.set(i, Double.NEGATIVE_INFINITY);
+                assertFalse(vector.isAllFinite());
+                assertFalse(vector.hasNaN());
+                vector.set(i, Double.NaN);
+                assertFalse(vector.isAllFinite());
+                assertTrue(vector.hasNaN());
+            }
+
+            // The infinities add up to NaN, but neither of them is one.
+            final Vector infinities = factory.copyValues(
+                Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY);
+            assertFalse(infinities.isAllFinite());
+            assertFalse(infinities.hasNaN());
+        }
+    }
+
+    /**
      * Tests that the cosine with a zero vector is zero, even when the squared
      * norm of the other vector overflows.
      */

@@ -979,6 +979,29 @@ public class MathUtil
     }
 
     /**
+     * Determines if any of the values in an array are NaN. To also find
+     * infinite values, use {@link #isAllFinite}.
+     *
+     * @param   values
+     *      The values to check.
+     * @return
+     *      True if at least one of the values is NaN.
+     * @since   4.1.0
+     */
+    public static boolean hasNaN(
+        final double[] values)
+    {
+        for (final double value : values)
+        {
+            if (Double.isNaN(value))
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
      * Divides the numerator by the denominator, unless the denominator is zero,
      * in which case it returns zero. This is useful for averages, where there
      * may be nothing to average.

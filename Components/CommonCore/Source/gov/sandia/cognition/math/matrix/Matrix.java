@@ -15,6 +15,7 @@
 package gov.sandia.cognition.math.matrix;
 
 import gov.sandia.cognition.math.ComplexNumber;
+import gov.sandia.cognition.math.MutableBoolean;
 import gov.sandia.cognition.math.Ring;
 import java.text.NumberFormat;
 import java.util.Iterator;
@@ -464,6 +465,57 @@ public interface Matrix
      *      The number of active entries in the matrix.
      */
     public int getEntryCount();
+
+    /**
+     * Determines if all of the elements in this matrix are finite, which means
+     * that none of them are NaN or infinite. Only the entries that the matrix
+     * stores are visited, since the others are zero.
+     *
+     * @return
+     *      True if all of the elements are finite, including when there are
+     *      none.
+     * @since   4.1.0
+     */
+    public default boolean isAllFinite()
+    {
+        final MutableBoolean result = new MutableBoolean(true);
+        this.forEachEntry((
+            final int rowIndex,
+            final int columnIndex,
+            final double value) ->
+        {
+            if (!Double.isFinite(value))
+            {
+                result.value = false;
+            }
+        });
+        return result.value;
+    }
+
+    /**
+     * Determines if any of the elements in this matrix are NaN. To also find
+     * infinite elements, use {@link #isAllFinite}. Only the entries that the
+     * matrix stores are visited, since the others are zero.
+     *
+     * @return
+     *      True if at least one of the elements is NaN.
+     * @since   4.1.0
+     */
+    public default boolean hasNaN()
+    {
+        final MutableBoolean result = new MutableBoolean(false);
+        this.forEachEntry((
+            final int rowIndex,
+            final int columnIndex,
+            final double value) ->
+        {
+            if (Double.isNaN(value))
+            {
+                result.value = true;
+            }
+        });
+        return result.value;
+    }
 
     /**
      * Gets the specified column from the zero-based index and returns a

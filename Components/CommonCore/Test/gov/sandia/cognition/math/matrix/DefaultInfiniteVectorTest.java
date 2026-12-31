@@ -141,4 +141,36 @@ public class DefaultInfiniteVectorTest
         assertEquals(-3.0, instance.getMaxValue());
     }
 
+    /**
+     * Test of isAllFinite and hasNaN methods, of class InfiniteVector.
+     */
+    public void testIsAllFiniteAndHasNaN()
+    {
+        final DefaultInfiniteVector<String> instance =
+            new DefaultInfiniteVector<>();
+        assertTrue(instance.isAllFinite());
+        assertFalse(instance.hasNaN());
+
+        instance.set("a", -3.0);
+        assertTrue(instance.isAllFinite());
+        assertFalse(instance.hasNaN());
+
+        for (final double value : new double[]
+            {Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY})
+        {
+            instance.set("b", value);
+            assertFalse(instance.isAllFinite());
+            assertFalse(instance.hasNaN());
+        }
+
+        instance.set("b", Double.NaN);
+        assertFalse(instance.isAllFinite());
+        assertTrue(instance.hasNaN());
+
+        // A later finite entry doesn't hide it.
+        instance.set("c", 5.0);
+        assertFalse(instance.isAllFinite());
+        assertTrue(instance.hasNaN());
+    }
+
 }

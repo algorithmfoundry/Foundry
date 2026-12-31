@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.math.matrix;
 
+import gov.sandia.cognition.math.MutableBoolean;
 import gov.sandia.cognition.math.UnivariateScalarFunction;
 import java.text.NumberFormat;
 import java.util.List;
@@ -469,6 +470,55 @@ public interface Vector
      *      The number of non-zero values in the vector.
      */
     public int countNonZeros();
+
+    /**
+     * Determines if all of the elements in this vector are finite, which means
+     * that none of them are NaN or infinite. Only the entries that the vector
+     * stores are visited, since the others are zero.
+     *
+     * @return
+     *      True if all of the elements are finite, including when there are
+     *      none.
+     * @since   4.1.0
+     */
+    public default boolean isAllFinite()
+    {
+        final MutableBoolean result = new MutableBoolean(true);
+        this.forEachEntry((
+            final int index,
+            final double value) ->
+        {
+            if (!Double.isFinite(value))
+            {
+                result.value = false;
+            }
+        });
+        return result.value;
+    }
+
+    /**
+     * Determines if any of the elements in this vector are NaN. To also find
+     * infinite elements, use {@link #isAllFinite}. Only the entries that the
+     * vector stores are visited, since the others are zero.
+     *
+     * @return
+     *      True if at least one of the elements is NaN.
+     * @since   4.1.0
+     */
+    public default boolean hasNaN()
+    {
+        final MutableBoolean result = new MutableBoolean(false);
+        this.forEachEntry((
+            final int index,
+            final double value) ->
+        {
+            if (Double.isNaN(value))
+            {
+                result.value = true;
+            }
+        });
+        return result.value;
+    }
 
     /**
      * Converts this vector to a new array of doubles, in the same order as they
