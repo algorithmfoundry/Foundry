@@ -181,6 +181,7 @@ Changes since last release:
     * Added DefaultDataDistribution.remove.
     * Fixed Burrows and cosine delta categorizers changing when their learner is used again.
     * Fixed linear regression statistics accepting mismatched sample counts.
+    * Fixed BinomialBayesianEstimator accepting negative counts or more successes than trials.
     * Gaussian and log-normal maximum likelihood estimators now divide the variance by n, not n - 1. VectorNaiveBayesCategorizer.BatchGaussianLearner does too.
     * Fixed mixture model log densities and component probabilities when the densities underflow.
     * Fixed ScalarMixtureDensityModel.getVariance, which could give a negative variance.

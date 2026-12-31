@@ -20,6 +20,7 @@ import gov.sandia.cognition.statistics.distribution.BinomialDistribution;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.Arrays;
 import java.util.List;
+import static org.junit.Assert.assertThrows;
 
 /**
  * Unit tests for BinomialBayesianEstimatorTest.
@@ -97,6 +98,30 @@ public class BinomialBayesianEstimatorTest
         BetaDistribution posterior = instance.learn(values);
         assertEquals( 4.8+26, posterior.getAlpha(), TOLERANCE );
         assertEquals( 19.2+74, posterior.getBeta(), TOLERANCE );
+    }
+
+    /**
+     * Tests that update accepts only counts of successes from 0 to n.
+     */
+    public void testUpdateRange()
+    {
+        final BinomialBayesianEstimator instance =
+            new BinomialBayesianEstimator(10);
+        final BetaDistribution belief = new BetaDistribution(20.0, 20.0);
+        for (final int count : new int[] {-1, 11})
+        {
+            assertThrows(IllegalArgumentException.class,
+                () -> instance.update(belief, count));
+            assertEquals(20.0, belief.getAlpha());
+            assertEquals(20.0, belief.getBeta());
+        }
+
+        instance.update(belief, 0);
+        assertEquals(20.0, belief.getAlpha());
+        assertEquals(30.0, belief.getBeta());
+        instance.update(belief, 10);
+        assertEquals(30.0, belief.getAlpha());
+        assertEquals(30.0, belief.getBeta());
     }
 
     /**

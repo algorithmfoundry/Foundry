@@ -115,6 +115,7 @@ public class BinomialBayesianEstimator
     {
         final int n = this.getN();
         final int success = data.intValue();
+        ArgumentChecker.assertIsInRangeInclusive("data", success, 0, n);
         final int failure = n-success;
         double alpha = target.getAlpha();
         double beta = target.getBeta();
