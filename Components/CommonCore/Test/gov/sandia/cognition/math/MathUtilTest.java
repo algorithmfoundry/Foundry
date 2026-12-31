@@ -633,6 +633,18 @@ public class MathUtilTest
     }
 
     /**
+     * Test of hasNaN method, of class MathUtil.
+     */
+    public void testHasNaN()
+    {
+        assertFalse(MathUtil.hasNaN(new double[0]));
+        assertFalse(MathUtil.hasNaN(new double[]
+            {0.0, Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY}));
+        assertTrue(MathUtil.hasNaN(new double[] {Double.NaN, 1.0}));
+        assertTrue(MathUtil.hasNaN(new double[] {1.0, Double.NaN}));
+    }
+
+    /**
      * Test of divideOrZero method, of class MathUtil.
      */
     public void testDivideOrZero()

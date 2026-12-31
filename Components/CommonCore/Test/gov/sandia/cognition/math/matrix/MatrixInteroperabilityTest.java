@@ -779,6 +779,72 @@ public class MatrixInteroperabilityTest
     }
 
     /**
+     * Tests isAllFinite and hasNaN for every type of matrix, with a bad
+     * element in each position.
+     */
+    @Test
+    public void testIsAllFiniteAndHasNaN()
+    {
+        final List<Matrix> matrices = createMatrices(new Double[][]
+            {{null, Double.MAX_VALUE, 0.0}, {null, null, null}});
+        matrices.addAll(createMatrices(new Double[2][3]));
+        for (final Matrix matrix : matrices)
+        {
+            for (int i = 0; i < matrix.getNumRows(); i++)
+            {
+                for (int j = 0; j < matrix.getNumColumns(); j++)
+                {
+                    assertFindsNonFinite(matrix, i, j);
+                }
+            }
+        }
+        for (final Matrix matrix
+            : createDiagonals(4.0, 0.0, -Double.MAX_VALUE))
+        {
+            for (int i = 0; i < matrix.getNumRows(); i++)
+            {
+                assertFindsNonFinite(matrix, i, i);
+            }
+        }
+        for (final MatrixFactory<?> factory : getFactories())
+        {
+            assertTrue(factory.createMatrix(0, 3).isAllFinite());
+            assertFalse(factory.createMatrix(3, 0).hasNaN());
+        }
+    }
+
+    /**
+     * Asserts that a matrix is finite until an element of it is set to NaN or
+     * infinity.
+     *
+     * @param   original
+     *      The finite matrix. It is not changed.
+     * @param   i
+     *      The row of the element to set.
+     * @param   j
+     *      The column of the element to set.
+     */
+    private static void assertFindsNonFinite(
+        final Matrix original,
+        final int i,
+        final int j)
+    {
+        final String message = original.getClass().toString();
+        final Matrix matrix = original.clone();
+        assertTrue(message, matrix.isAllFinite());
+        assertFalse(message, matrix.hasNaN());
+        matrix.set(i, j, Double.POSITIVE_INFINITY);
+        assertFalse(message, matrix.isAllFinite());
+        assertFalse(message, matrix.hasNaN());
+        matrix.set(i, j, Double.NEGATIVE_INFINITY);
+        assertFalse(message, matrix.isAllFinite());
+        assertFalse(message, matrix.hasNaN());
+        matrix.set(i, j, Double.NaN);
+        assertFalse(message, matrix.isAllFinite());
+        assertTrue(message, matrix.hasNaN());
+    }
+
+    /**
      * Tests that the MTJ sparse matrices print their stored entries.
      */
     @Test

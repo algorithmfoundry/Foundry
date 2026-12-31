@@ -15,6 +15,7 @@
 package gov.sandia.cognition.math.matrix;
 
 import gov.sandia.cognition.collection.ScalarMap;
+import gov.sandia.cognition.math.MutableBoolean;
 
 /**
  * A Vector that has a potentially infinite number of indices (keys), but will
@@ -58,6 +59,55 @@ public interface InfiniteVector<KeyType>
     public void forEachNonZero(
         final KeyValueConsumer<? super KeyType> consumer);
     
+    /**
+     * Determines if all of the elements in this vector are finite, which means
+     * that none of them are NaN or infinite. Only the entries that the vector
+     * stores are visited, since the others are zero.
+     *
+     * @return
+     *      True if all of the elements are finite, including when there are
+     *      none.
+     * @since   4.1.0
+     */
+    public default boolean isAllFinite()
+    {
+        final MutableBoolean result = new MutableBoolean(true);
+        this.forEachEntry((
+            final KeyType key,
+            final double value) ->
+        {
+            if (!Double.isFinite(value))
+            {
+                result.value = false;
+            }
+        });
+        return result.value;
+    }
+
+    /**
+     * Determines if any of the elements in this vector are NaN. To also find
+     * infinite elements, use {@link #isAllFinite}. Only the entries that the
+     * vector stores are visited, since the others are zero.
+     *
+     * @return
+     *      True if at least one of the elements is NaN.
+     * @since   4.1.0
+     */
+    public default boolean hasNaN()
+    {
+        final MutableBoolean result = new MutableBoolean(false);
+        this.forEachEntry((
+            final KeyType key,
+            final double value) ->
+        {
+            if (Double.isNaN(value))
+            {
+                result.value = true;
+            }
+        });
+        return result.value;
+    }
+
     /**
      * Entry for a InfiniteVector
      * @param <KeyType>

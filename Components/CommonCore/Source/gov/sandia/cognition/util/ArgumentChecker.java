@@ -625,4 +625,121 @@ public class ArgumentChecker
                 + matrix.getNumColumns() + ").");
         }
     }
+
+    /**
+     * Asserts that all elements of the given vector are finite, which means
+     * that none of them are NaN or infinite. If the assertion is violated, an
+     * IllegalArgumentException is thrown that says which element is not.
+     *
+     * @param   argument
+     *      The name of the argument.
+     * @param   vector
+     *      The vector to check the elements of. Cannot be null.
+     * @since   4.1.0
+     */
+    public static void assertIsAllFinite(
+        final String argument,
+        final Vector vector)
+    {
+        assertIsNotNull(argument, vector);
+        vector.forEachEntry((
+            final int index,
+            final double value) ->
+        {
+            if (!Double.isFinite(value))
+            {
+                throw new IllegalArgumentException(argument + " element "
+                    + index + " must be finite (was " + value + ").");
+            }
+        });
+    }
+
+    /**
+     * Asserts that all elements of the given matrix are finite, which means
+     * that none of them are NaN or infinite. If the assertion is violated, an
+     * IllegalArgumentException is thrown that gives the row and column of an
+     * element that is not.
+     *
+     * @param   argument
+     *      The name of the argument.
+     * @param   matrix
+     *      The matrix to check the elements of. Cannot be null.
+     * @since   4.1.0
+     */
+    public static void assertIsAllFinite(
+        final String argument,
+        final Matrix matrix)
+    {
+        assertIsNotNull(argument, matrix);
+        matrix.forEachEntry((
+            final int rowIndex,
+            final int columnIndex,
+            final double value) ->
+        {
+            if (!Double.isFinite(value))
+            {
+                throw new IllegalArgumentException(argument + " element ("
+                    + rowIndex + ", " + columnIndex
+                    + ") must be finite (was " + value + ").");
+            }
+        });
+    }
+
+    /**
+     * Asserts that none of the elements of the given vector are NaN. Infinite
+     * elements are allowed. If the assertion is violated, an
+     * IllegalArgumentException is thrown that says which element is NaN.
+     *
+     * @param   argument
+     *      The name of the argument.
+     * @param   vector
+     *      The vector to check the elements of. Cannot be null.
+     * @since   4.1.0
+     */
+    public static void assertHasNoNaN(
+        final String argument,
+        final Vector vector)
+    {
+        assertIsNotNull(argument, vector);
+        vector.forEachEntry((
+            final int index,
+            final double value) ->
+        {
+            if (Double.isNaN(value))
+            {
+                throw new IllegalArgumentException(argument + " element "
+                    + index + " cannot be NaN.");
+            }
+        });
+    }
+
+    /**
+     * Asserts that none of the elements of the given matrix are NaN. Infinite
+     * elements are allowed. If the assertion is violated, an
+     * IllegalArgumentException is thrown that gives the row and column of an
+     * element that is NaN.
+     *
+     * @param   argument
+     *      The name of the argument.
+     * @param   matrix
+     *      The matrix to check the elements of. Cannot be null.
+     * @since   4.1.0
+     */
+    public static void assertHasNoNaN(
+        final String argument,
+        final Matrix matrix)
+    {
+        assertIsNotNull(argument, matrix);
+        matrix.forEachEntry((
+            final int rowIndex,
+            final int columnIndex,
+            final double value) ->
+        {
+            if (Double.isNaN(value))
+            {
+                throw new IllegalArgumentException(argument + " element ("
+                    + rowIndex + ", " + columnIndex + ") cannot be NaN.");
+            }
+        });
+    }
 }

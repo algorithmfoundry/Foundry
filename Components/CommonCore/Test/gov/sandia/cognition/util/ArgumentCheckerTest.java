@@ -13,10 +13,12 @@
 
 package gov.sandia.cognition.util;
 
+import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.SparseVectorFactoryMTJ;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import java.util.Arrays;
 import java.util.Collections;
 import junit.framework.TestCase;
 import static org.junit.Assert.assertThrows;
@@ -546,5 +548,105 @@ public class ArgumentCheckerTest
             error.getMessage());
         assertThrows(IllegalArgumentException.class, () ->
             ArgumentChecker.assertIsAtLeast("x", Double.NaN, 1.5));
+    }
+
+    /**
+     * Test of assertIsAllFinite method for a vector, of class ArgumentChecker.
+     */
+    public void testAssertIsAllFiniteVector()
+    {
+        ArgumentChecker.assertIsAllFinite("x",
+            new Vector3(-Double.MAX_VALUE, 0.0, Double.MAX_VALUE));
+        final Vector sparse = SparseVectorFactoryMTJ.INSTANCE.createVector(9);
+        ArgumentChecker.assertIsAllFinite("x", sparse);
+
+        // The index is the one in the vector, not among the stored entries.
+        sparse.set(2, 1.0);
+        sparse.set(7, Double.NaN);
+        IllegalArgumentException error = assertThrows(
+            IllegalArgumentException.class, () ->
+            ArgumentChecker.assertIsAllFinite("x", sparse));
+        assertEquals("x element 7 must be finite (was NaN).",
+            error.getMessage());
+        error = assertThrows(IllegalArgumentException.class, () ->
+            ArgumentChecker.assertIsAllFinite("x",
+                new Vector3(1.0, Double.NEGATIVE_INFINITY, Double.NaN)));
+        assertEquals("x element 1 must be finite (was -Infinity).",
+            error.getMessage());
+        error = assertThrows(IllegalArgumentException.class, () ->
+            ArgumentChecker.assertIsAllFinite("x", (Vector) null));
+        assertEquals("x cannot be null.", error.getMessage());
+    }
+
+    /**
+     * Test of assertIsAllFinite method for a matrix, of class ArgumentChecker.
+     */
+    public void testAssertIsAllFiniteMatrix()
+    {
+        for (final MatrixFactory<?> factory : Arrays.asList(
+            MatrixFactory.getDenseDefault(), MatrixFactory.getSparseDefault()))
+        {
+            final Matrix matrix = factory.createMatrix(3, 5);
+            matrix.set(0, 1, 2.0);
+            ArgumentChecker.assertIsAllFinite("x", matrix);
+
+            matrix.set(1, 4, Double.POSITIVE_INFINITY);
+            final IllegalArgumentException error = assertThrows(
+                IllegalArgumentException.class, () ->
+                ArgumentChecker.assertIsAllFinite("x", matrix));
+            assertEquals("x element (1, 4) must be finite (was Infinity).",
+                error.getMessage());
+        }
+        final IllegalArgumentException error = assertThrows(
+            IllegalArgumentException.class, () ->
+            ArgumentChecker.assertIsAllFinite("x", (Matrix) null));
+        assertEquals("x cannot be null.", error.getMessage());
+    }
+
+    /**
+     * Test of assertHasNoNaN method for a vector, of class ArgumentChecker.
+     */
+    public void testAssertHasNoNaNVector()
+    {
+        ArgumentChecker.assertHasNoNaN("x", new Vector3(
+            Double.NEGATIVE_INFINITY, 0.0, Double.POSITIVE_INFINITY));
+        final Vector sparse = SparseVectorFactoryMTJ.INSTANCE.createVector(9);
+        ArgumentChecker.assertHasNoNaN("x", sparse);
+
+        // The index is the one in the vector, not among the stored entries.
+        sparse.set(2, Double.POSITIVE_INFINITY);
+        sparse.set(7, Double.NaN);
+        IllegalArgumentException error = assertThrows(
+            IllegalArgumentException.class, () ->
+            ArgumentChecker.assertHasNoNaN("x", sparse));
+        assertEquals("x element 7 cannot be NaN.", error.getMessage());
+        error = assertThrows(IllegalArgumentException.class, () ->
+            ArgumentChecker.assertHasNoNaN("x", (Vector) null));
+        assertEquals("x cannot be null.", error.getMessage());
+    }
+
+    /**
+     * Test of assertHasNoNaN method for a matrix, of class ArgumentChecker.
+     */
+    public void testAssertHasNoNaNMatrix()
+    {
+        for (final MatrixFactory<?> factory : Arrays.asList(
+            MatrixFactory.getDenseDefault(), MatrixFactory.getSparseDefault()))
+        {
+            final Matrix matrix = factory.createMatrix(3, 5);
+            matrix.set(0, 1, Double.NEGATIVE_INFINITY);
+            ArgumentChecker.assertHasNoNaN("x", matrix);
+
+            matrix.set(1, 4, Double.NaN);
+            final IllegalArgumentException error = assertThrows(
+                IllegalArgumentException.class, () ->
+                ArgumentChecker.assertHasNoNaN("x", matrix));
+            assertEquals("x element (1, 4) cannot be NaN.",
+                error.getMessage());
+        }
+        final IllegalArgumentException error = assertThrows(
+            IllegalArgumentException.class, () ->
+            ArgumentChecker.assertHasNoNaN("x", (Matrix) null));
+        assertEquals("x cannot be null.", error.getMessage());
     }
 }
