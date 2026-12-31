@@ -48,6 +48,7 @@ Changes since last release:
     * Fixed MTJ normFrobenius giving NaN for several infinite elements.
     * Eigenvalue and singular value decompositions now refuse NaN and infinite elements, which could hang.
     * Added MathUtil.isAllFinite.
+    * Added MutableBoolean.
     * Fixed MTJ SparseVector minimum and maximum being 0 for some full vectors.
     * Faster division of sparse vectors by dense vectors, where zeros now always stay zero.
     * Faster hashCode for sparse vectors.
