@@ -16,19 +16,21 @@ Fix what you can. Then report what you checked, what you fixed, and anything
 left for the maintainer to decide.
 
 ## 1. Scope
-- `git log --oneline <base>..HEAD` and `git diff --stat <base>`: one concept
-  per branch, no unrelated changes, no reformatting of code the change does
-  not otherwise touch, and a reformat only in its own earlier commit.
+- `git log --oneline <base>..HEAD` and `git diff --stat <base>...HEAD` (three
+  dots, so newer changes on the base don't show): one concept per branch, no
+  unrelated changes, no reformatting of code the change does not otherwise
+  touch, and a reformat only in its own earlier commit.
 - Work that is no longer needed has been removed: counters, buffers, helpers
   or branches left from an earlier version of the change.
 
 ## 2. Mechanical checks
-- `git diff --check <base>`: no trailing whitespace or tabs.
+- `git diff --check <base>...HEAD`: no trailing whitespace or tabs.
 - Apply the [80-column target](../../../StyleGuide.md#layout),
   including its exceptions.
 - Imports: single-type, no wildcards, no unused ones.
 - Code still compiles on Java 8 (the build uses `--release 8`): no `var`,
-  streams, `Optional` or newer APIs.
+  streams, `Optional` or newer APIs, and no overloaded method reference passed
+  to an overloaded method (see `AGENTS.md`).
 
 ## 3. The principles, against the diff
 Answer each question in `Contributing.md`'s Principles for this change, by
@@ -41,17 +43,23 @@ looking rather than from memory. For each, this is what to do:
    Where speed matters, check that there is both a flexible way in and a fast
    one, and that callers in loops use the fast one.
 3. **Existing users:** find the callers of everything whose behavior changed,
-   and check what each relies on.
+   and check what each relies on. For a fix, compare everything the method
+   returns or changes with the last release, not only the part that was wrong.
 4. **One pass:** read the diff next to a similar class, and note where you had
    to stop or go back.
 5. **One idea:** describe each new class, interface and method in one sentence.
    If that takes an "and", or it names several other classes, try splitting
    it. For an interface, ask whether each method is essential to the idea or
    could be built from the others.
-6. **Smallest:** look for an existing utility for each new helper or loop.
+6. **Smallest:** look for an existing utility for each new helper or loop, by
+   searching the `*Util`, `Vector` and `Matrix` methods for what it does.
+   Handwritten versions of `MathUtil.divideOrZero` and
+   `ArrayUtil.gallopingSearch` both reached review.
    Then count the added lines of library code, without tests and comments. Try
    a smaller version of every large new piece, not only the largest, and
    report the sizes before and after. Look for:
+   - a new method or special case that isn't needed once a condition, or
+     something it calls, is corrected;
    - the same logic written twice, or a helper that only moves lines out of
      its one caller instead of naming a step of its own;
    - a setting or flag for something existing pieces can already be combined
@@ -65,12 +73,13 @@ looking rather than from memory. For each, this is what to do:
    found and what you did about each.
 9. **Work:** follow what each loop calls, into the class's own methods and the
    libraries', looking for copies and repeated work. Say what the change adds
-   to the common case.
+   to the common case, and time that case as well as the one you changed.
 10. **Same answer:** change the order of the input and the implementation it
     runs on, and run it twice.
 11. **Evidence:** run the feature or algorithm from the outside. If the change
-    affects a formula, a gradient, a statistic or an optimizer, don't wait to
-    be asked for a double check:
+    affects a formula, a gradient, a statistic, a sampler, an optimizer or an
+    algorithm with a textbook definition, such as a clustering or a graph
+    measure, don't wait to be asked for a double check:
     - Compare it with a separate calculation from the definition, or with a
       published example, on many random and difficult inputs.
     - Break the code on purpose in a few places, and see whether the tests

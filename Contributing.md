@@ -27,7 +27,7 @@ For the people who use it:
 
 1. **Would it surprise someone who only sees the call?** Names, defaults, return types and side effects should be what a caller expects without reading the code, and bad input should fail right away with a clear message. `createRange` replaced `range`, which could have been returning a shared array. When unsure, see what the JDK and well-known libraries do.
 2. **Can someone build on it in a way we didn't think of?** Follow the principle of least constraint: accept the most general type that works, return something useful, and leave the choices to the caller. Settings are properties, strategies and randomness are passed in, and classes can be extended. Being flexible shouldn't mean being slow: offer a general way in and a fast one beside it.
-3. **What happens to code that already uses it?** Prefer adding to changing, and give existing code an easy way across. When behavior has to change, check what callers rely on, inside the library too, and say so in the ChangeLog.
+3. **What happens to code that already uses it?** Prefer adding to changing, and give existing code an easy way across. When behavior has to change, check what callers rely on, inside the library too, and say so in the ChangeLog. A fix can change more than the bug: stopping the matrix solvers from overwriting their starting guess also changed which vector they returned. When the documentation and the released behavior disagree, avoid a change that callers wouldn't notice until their results were wrong.
 
 For the people who read it:
 
@@ -39,7 +39,7 @@ For the people who read it:
 For the results:
 
 8. **Where else does this happen?** A bug, a slow loop or a repeated piece of code is rarely the only one. Look in sibling classes, parallel implementations, opposite operations and callers, and search for what the code does as well as its name. The same softmax loop, written by hand, was in several learners and in the graph code. Report what you find, and fix it on the same branch only if it is the same concept.
-9. **Does it do only the work the result needs?** Time and memory should follow the size of the real input: no hidden copies, and nothing in a loop that could be done once. Know what a change adds to the common case.
+9. **Does it do only the work the result needs?** Time and memory should follow the size of the real input: no hidden copies, and nothing in a loop that could be done once. Know what a change adds to the common case, and don't slow it down to handle a rare one: `cosine` can miss a NaN because checking for it would slow down every pair of vectors with nothing in common, which is most pairs of short texts. Look for a check that ordinary input doesn't pay for, or leave the rare case and document it. Leave optional work, such as sorting the input, to the caller, and say in the Javadoc what makes the method faster.
 10. **Is the answer the same whichever way it is computed?** It shouldn't depend on the order of the input, on which implementation is used, or on the run, unless that is the point. Randomness is passed in, so that a run can be repeated.
 11. **What shows that it works?** Prefer evidence to argument: a test that failed before, a measurement, a comparison with an independent calculation. Check the result a user would get, not only the line that changed. A feature that exists but is hard to find or awkward to use is not finished.
 
@@ -120,6 +120,7 @@ The Foundry tries to follow a few patterns with respect to implementations:
 - Avoid adding dependencies on other libraries.
 - Before writing a loop, check, clone or statistic by hand, look for an existing utility (`ArrayUtil`, `CollectionUtil`, `ObjectUtil`, `MathUtil`, `VectorUtil` and so on).
 - Sparse code stays sparse: no dense intermediates and no loops over every index. Code that works with vectors and matrices follows [Vectors and matrices](StyleGuide.md#514-vectors-and-matrices) in the style guide.
+- Go through an `Iterable` only once: count in the main loop rather than calling `CollectionUtil.size` first. Some can't be read twice.
 - Use `long` for counts that add up sizes and can pass `Integer.MAX_VALUE`.
 - Measure before choosing between designs for performance, across small, large and unusual inputs. Leave an unproven optimization as a `// COULD DO:` comment rather than code.
 
@@ -135,6 +136,7 @@ The Foundry is a production-grade Java library for machine learning and associat
 - When code chooses between paths, test every path, including state reused between them, empty input and boundary values.
 - Make tests repeatable. Seed randomness with a `Random` field such as `protected Random random = new Random(1);`, and pass it to the code under test through `setRandom` or its constructor.
 - Compare results with the library's own equality (`Vector.equals(other, epsilon)`, `Matrix.equals(other, epsilon)`, `MathUtil.equals`) rather than writing new assertion helpers.
+- Use the shared test tools in `gov.sandia.cognition.testutil` for clones, equality and bean properties, and `assertThrows` for exceptions. [StyleGuide.md](StyleGuide.md#7-tests) lists them.
 - Keep test comments in step with the code they describe.
 - Avoid real input and output in tests, so they stay fast: use in-memory streams, readers and writers rather than files.
 
