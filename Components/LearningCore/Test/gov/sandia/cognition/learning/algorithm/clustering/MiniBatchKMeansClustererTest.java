@@ -222,6 +222,59 @@ public class MiniBatchKMeansClustererTest
     }
 
     /**
+     * Tests that clustering again with the same seed gives exactly the same
+     * centroids, and the same members in the same order.
+     */
+    public void testRepeatable()
+    {
+        final ArrayList<Vector> elements = new ArrayList<>();
+        for (int i = 0; i < 1000; i++)
+        {
+            elements.add(new Vector2(
+                this.random.nextGaussian() + 3.0 * (i % 3),
+                this.random.nextGaussian()));
+        }
+
+        final ArrayList<MiniBatchCentroidCluster> expected =
+            this.learnWithSameSeed(elements);
+        assertEquals(3, expected.size());
+
+        // Repeat this since threads may finish in the same order by chance.
+        for (int run = 0; run < 5; run++)
+        {
+            final ArrayList<MiniBatchCentroidCluster> actual =
+                this.learnWithSameSeed(elements);
+            assertEquals(expected.size(), actual.size());
+            for (int i = 0; i < expected.size(); i++)
+            {
+                assertEquals(expected.get(i).getCentroid(),
+                    actual.get(i).getCentroid());
+                assertEquals(expected.get(i).getMembers(),
+                    actual.get(i).getMembers());
+            }
+        }
+    }
+
+    /**
+     * Clusters the given elements with a new clusterer that always uses the
+     * same seed.
+     *
+     * @param elements The elements to cluster.
+     * @return The clusters.
+     */
+    private ArrayList<MiniBatchCentroidCluster> learnWithSameSeed(
+        final Collection<Vector> elements)
+    {
+        final MiniBatchKMeansClusterer<Vector> instance =
+            new MiniBatchKMeansClusterer.Builder<Vector>(3)
+                .withMaxIterations(10)
+                .withMinibatchSize(500)
+                .withRandom(new Random(1))
+                .build();
+        return new ArrayList<>(instance.learn(elements));
+    }
+
+    /**
      * Tests that the builder's default initializer uses the random number
      * generator and cluster creator given to the builder.
      */
