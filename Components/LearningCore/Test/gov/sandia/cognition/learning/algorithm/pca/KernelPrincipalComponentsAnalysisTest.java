@@ -389,6 +389,31 @@ public class KernelPrincipalComponentsAnalysisTest
     }
 
     /**
+     * Test that changing the list of data after learning does not change the
+     * learned function.
+     */
+    public void testLearnCopiesList()
+    {
+        final ArrayList<Vector> data = new ArrayList<>();
+        for (int i = 0; i < 5; i++)
+        {
+            data.add(VectorFactory.getDefault().createGaussianRandom(
+                3, random));
+        }
+        final KernelPrincipalComponentsAnalysis.Function<Vector> function =
+            new KernelPrincipalComponentsAnalysis<Vector>(
+                new LinearKernel(), 2).learn(data);
+        final Vector input =
+            VectorFactory.getDefault().createGaussianRandom(3, random);
+        final Vector expected = function.evaluate(input);
+
+        data.set(0, input);
+        assertEquals(expected, function.evaluate(input));
+        data.clear();
+        assertEquals(expected, function.evaluate(input));
+    }
+
+    /**
      * Test of the learn method for a nonlinear kernel. All of the components
      * together should keep the inner products in the centered kernel space.
      */

@@ -16,7 +16,6 @@ package gov.sandia.cognition.learning.algorithm.pca;
 import gov.sandia.cognition.annotation.PublicationReference;
 import gov.sandia.cognition.annotation.PublicationReferences;
 import gov.sandia.cognition.annotation.PublicationType;
-import gov.sandia.cognition.collection.CollectionUtil;
 import gov.sandia.cognition.learning.algorithm.BatchLearner;
 import gov.sandia.cognition.learning.function.kernel.DefaultKernelContainer;
 import gov.sandia.cognition.learning.function.kernel.Kernel;
@@ -140,8 +139,8 @@ public class KernelPrincipalComponentsAnalysis<DataType>
         final Collection<? extends DataType> data)
     {
         final int dataSize = data.size();
-        final ArrayList<? extends DataType> dataList =
-            CollectionUtil.asArrayList(data);
+        // The function keeps the list, so it needs its own copy.
+        final ArrayList<DataType> dataList = new ArrayList<DataType>(data);
         final DenseMatrix kernelMatrix =
             new DenseMatrixFactoryMTJ().createMatrix(dataSize, dataSize);
         for (int i = 0; i < dataSize; i++)

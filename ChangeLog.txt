@@ -159,6 +159,7 @@ Changes since last release:
     * Added an example of layering learners (#11).
     * PCA learners can now be combined with other learners.
     * Fixed KernelPrincipalComponentsAnalysis not centering the data and giving wrong components for repeated eigenvalues. It now leaves out components with no variance.
+    * Fixed the function learned by KernelPrincipalComponentsAnalysis changing when the list of data was changed later.
     * StandardDistributionNormalizer can now be reversed and used to normalize outputs.
     * Fixed CompositeBatchLearnerPair.clone sharing its learners.
     * Fixed MaximumAPosterioriCategorizer choosing the wrong category for unlikely inputs, getMean never returning and clone sharing state.
