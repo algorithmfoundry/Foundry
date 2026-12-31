@@ -48,6 +48,7 @@ import gov.sandia.cognition.annotation.PublicationType;
         )
     }
 )
+@FunctionalInterface
 public interface Semimetric<InputType>
     extends DivergenceFunction<InputType,InputType>
 {    

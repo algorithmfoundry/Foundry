@@ -33,6 +33,7 @@ import java.util.List;
  * @author Justin Basilico
  * @since  2.0
  */
+@FunctionalInterface
 public interface ValidationFoldCreator<InputDataType, FoldDataType>
     extends Serializable
 {

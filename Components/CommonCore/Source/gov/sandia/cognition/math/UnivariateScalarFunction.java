@@ -28,6 +28,7 @@ import gov.sandia.cognition.util.CloneableSerializable;
  * @since  2.0
  *
  */
+@FunctionalInterface
 public interface UnivariateScalarFunction
     extends Evaluator<Double, Double>,
         ScalarFunction<Double>

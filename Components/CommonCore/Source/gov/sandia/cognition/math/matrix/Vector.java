@@ -580,6 +580,7 @@ public interface Vector
      *
      * @since   3.4.2
      */
+    @FunctionalInterface
     public interface IndexValueConsumer
     {
 
@@ -604,6 +605,7 @@ public interface Vector
      *
      * @since   3.4.3
      */
+    @FunctionalInterface
     public interface IndexValueTransform
     {
         

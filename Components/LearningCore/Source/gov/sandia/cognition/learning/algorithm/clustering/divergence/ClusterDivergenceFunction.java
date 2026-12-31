@@ -29,6 +29,7 @@ import gov.sandia.cognition.math.DivergenceFunction;
  * @author Kevin R. Dixon
  * @since  1.0
  */
+@FunctionalInterface
 public interface ClusterDivergenceFunction<ClusterType extends Cluster<DataType>, DataType>
     extends DivergenceFunction<ClusterType, DataType>
 {

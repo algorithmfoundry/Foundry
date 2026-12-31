@@ -127,6 +127,7 @@ public interface InfiniteVector<KeyType>
      * @param   <KeyType> 
      *      The type of key in the infinite vector.
      */
+    @FunctionalInterface
     public interface KeyValueConsumer<KeyType>
     {
 

@@ -33,6 +33,7 @@ import gov.sandia.cognition.util.CloneableSerializable;
  * @author Kevin R. Dixon
  * @since  1.0
  */
+@FunctionalInterface
 public interface DivergenceFunction<FirstType, SecondType>
 {
 

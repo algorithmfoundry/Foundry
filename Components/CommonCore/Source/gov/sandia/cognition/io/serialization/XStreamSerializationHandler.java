@@ -70,6 +70,11 @@ import java.util.List;
  * the classes it has refused, so allowing one afterwards has no effect, and
  * it should not be reconfigured while another thread uses it.
  * <BR><BR>
+ * Lambdas and method references are not saved. An object that holds one is
+ * written with {@code null} in its place, without an error, unless it was cast
+ * to {@code Serializable}. To save a model, give it a class, such as a
+ * {@code Kernel} implementation, instead.
+ * <BR><BR>
  * On Java 17 and later, XStream can only read and write some JDK classes,
  * such as {@code TreeMap} and {@code Random}, if the Java program is started
  * with arguments that open those JDK packages to it:

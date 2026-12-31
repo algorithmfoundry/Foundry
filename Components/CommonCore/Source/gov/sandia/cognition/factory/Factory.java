@@ -23,6 +23,7 @@ package gov.sandia.cognition.factory;
  * @author  Justin Basilico
  * @since   2.1
  */
+@FunctionalInterface
 public interface Factory<CreatedType>
 {
 

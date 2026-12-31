@@ -24,6 +24,7 @@ import gov.sandia.cognition.evaluator.Evaluator;
  * @author  Justin Basilico
  * @since   3.0
  */
+@FunctionalInterface
 public interface DataConverter<InputType, OutputType>
     extends Evaluator<InputType, OutputType>
 {

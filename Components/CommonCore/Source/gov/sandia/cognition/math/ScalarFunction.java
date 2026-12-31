@@ -18,6 +18,7 @@ import gov.sandia.cognition.evaluator.Evaluator;
  * @author  Justin Basilico
  * @since   3.3.3
  */
+@FunctionalInterface
 public interface ScalarFunction<InputType>
     extends Evaluator<InputType, Double>
 {

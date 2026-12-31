@@ -34,6 +34,7 @@ import gov.sandia.cognition.evaluator.Evaluator;
  * @author Justin Basilico
  * @since 1.0
  */
+@FunctionalInterface
 public interface VectorFunction
     extends Evaluator<Vector, Vector>
 {

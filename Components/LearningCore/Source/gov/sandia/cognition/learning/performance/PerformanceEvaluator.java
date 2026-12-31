@@ -31,6 +31,7 @@ import gov.sandia.cognition.util.CloneableSerializable;
  * @author  Justin Basilico
  * @since   2.0
  */
+@FunctionalInterface
 public interface PerformanceEvaluator<ObjectType, DataType, ResultType>
 {
     /**
