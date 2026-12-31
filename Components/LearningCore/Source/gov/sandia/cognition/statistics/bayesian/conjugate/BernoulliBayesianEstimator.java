@@ -36,6 +36,7 @@ import gov.sandia.cognition.statistics.distribution.BetaDistribution;
 )
 public class BernoulliBayesianEstimator
     extends AbstractConjugatePriorBayesianEstimator<Number,Double,BernoulliDistribution,BetaDistribution>
+    implements ConjugatePriorBayesianEstimatorPredictor<Number,Double,BernoulliDistribution,BetaDistribution>
 {
 
     /** 
@@ -116,6 +117,25 @@ public class BernoulliBayesianEstimator
         double alpha = belief.getAlpha();
         double beta = belief.getBeta();
         return alpha + beta + 1.0;
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * It is a Bernoulli distribution whose probability of a one is the mean of
+     * the posterior.
+     *
+     * @param   posterior
+     *      {@inheritDoc}
+     * @return
+     *      {@inheritDoc}
+     * @since   4.1.0
+     */
+    @Override
+    public BernoulliDistribution createPredictiveDistribution(
+        final BetaDistribution posterior)
+    {
+        return new BernoulliDistribution(posterior.getMeanAsDouble());
     }
 
     /**

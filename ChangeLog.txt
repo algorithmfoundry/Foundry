@@ -145,6 +145,7 @@ Changes since last release:
     * Fixed VectorNaiveBayesCategorizer.BatchGaussianLearner failing for constant features and losing precision for large values. Added a default variance to it.
     * Added updateRepeated to UnivariateGaussian.SufficientStatistic.
     * Added incremental estimators for Bernoulli and binomial distributions (#63).
+    * Added BernoulliBayesianEstimator.createPredictiveDistribution.
     * UnivariateGaussian.SufficientStatistic.getSampleVariance now divides by n - 1, not n. Added getPopulationVariance, which divides by n.
     * Fixed negative samples for small geometric and Yule-Simon parameters.
     * Fixed beta and Dirichlet samples of NaN or all zeros for small parameters.
