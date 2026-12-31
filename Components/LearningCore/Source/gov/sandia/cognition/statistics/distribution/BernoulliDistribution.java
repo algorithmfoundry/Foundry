@@ -21,6 +21,8 @@ import gov.sandia.cognition.math.ProbabilityUtil;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.statistics.AbstractClosedFormIntegerDistribution;
+import gov.sandia.cognition.statistics.AbstractIncrementalEstimator;
+import gov.sandia.cognition.statistics.AbstractSufficientStatistic;
 import gov.sandia.cognition.statistics.ClosedFormDiscreteUnivariateDistribution;
 import gov.sandia.cognition.statistics.ClosedFormCumulativeDistributionFunction;
 import gov.sandia.cognition.statistics.ProbabilityMassFunction;
@@ -372,5 +374,138 @@ public class BernoulliDistribution
         }
 
     }
-    
+
+    /**
+     * Sufficient statistics for a Bernoulli distribution, which are the number
+     * of values and how many of them are 1. The estimated probability is the
+     * fraction of the values that are 1, which is its maximum likelihood.
+     *
+     * @since   4.1.0
+     */
+    public static class SufficientStatistic
+        extends AbstractSufficientStatistic<Number, BernoulliDistribution>
+    {
+
+        /** The number of values that are 1. */
+        protected long successCount;
+
+        /**
+         * Creates a new, empty {@link SufficientStatistic}.
+         */
+        public SufficientStatistic()
+        {
+            super();
+
+            this.successCount = 0;
+        }
+
+        @Override
+        public SufficientStatistic clone()
+        {
+            return (SufficientStatistic) super.clone();
+        }
+
+        /**
+         * Adds a value to the sufficient statistics.
+         *
+         * @param   value
+         *      The value to add. Must be 0 or 1.
+         */
+        @Override
+        public void update(
+            final Number value)
+        {
+            final double number = value.doubleValue();
+            if (number != 0.0 && number != 1.0)
+            {
+                throw new IllegalArgumentException(
+                    "value must be 0 or 1 (was " + value + ").");
+            }
+
+            this.update(number == 1.0);
+        }
+
+        /**
+         * Adds a boolean value to the sufficient statistics.
+         *
+         * @param   value
+         *      The value to add. True is the same as 1 and false as 0.
+         */
+        public void update(
+            final boolean value)
+        {
+            this.count++;
+            if (value)
+            {
+                this.successCount++;
+            }
+        }
+
+        @Override
+        public BernoulliDistribution.PMF create()
+        {
+            final BernoulliDistribution.PMF result =
+                new BernoulliDistribution.PMF();
+            this.create(result);
+            return result;
+        }
+
+        @Override
+        public void create(
+            final BernoulliDistribution distribution)
+        {
+            distribution.setP(this.getP());
+        }
+
+        /**
+         * Gets the number of values that are 1.
+         *
+         * @return
+         *      The number of values that are 1.
+         */
+        public long getSuccessCount()
+        {
+            return this.successCount;
+        }
+
+        /**
+         * Gets the maximum likelihood estimate of the Bernoulli parameter.
+         *
+         * @return
+         *      The fraction of the values that are 1. If there are no values,
+         *      {@link BernoulliDistribution#DEFAULT_P}.
+         */
+        public double getP()
+        {
+            return this.count == 0 ? DEFAULT_P
+                : (double) this.successCount / this.count;
+        }
+
+    }
+
+    /**
+     * Estimates a Bernoulli distribution incrementally, one value at a time.
+     *
+     * @since   4.1.0
+     */
+    public static class IncrementalEstimator
+        extends AbstractIncrementalEstimator<Number, BernoulliDistribution, BernoulliDistribution.SufficientStatistic>
+    {
+
+        /**
+         * Creates a new {@link IncrementalEstimator}.
+         */
+        public IncrementalEstimator()
+        {
+            super();
+        }
+
+        @Override
+        public BernoulliDistribution.SufficientStatistic createInitialLearnedObject()
+        {
+            return new BernoulliDistribution.SufficientStatistic();
+        }
+
+    }
+
 }

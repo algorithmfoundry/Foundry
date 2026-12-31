@@ -23,6 +23,8 @@ import gov.sandia.cognition.math.UnivariateStatisticsUtil;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.statistics.AbstractClosedFormIntegerDistribution;
+import gov.sandia.cognition.statistics.AbstractIncrementalEstimator;
+import gov.sandia.cognition.statistics.AbstractSufficientStatistic;
 import gov.sandia.cognition.statistics.ClosedFormDiscreteUnivariateDistribution;
 import gov.sandia.cognition.statistics.ClosedFormCumulativeDistributionFunction;
 import gov.sandia.cognition.statistics.DistributionEstimator;
@@ -539,5 +541,185 @@ public class BinomialDistribution
 
     }
 
+    /**
+     * Sufficient statistics for a binomial distribution with a known number of
+     * trials (N). They are the number of values and their sum. The estimated
+     * probability is the fraction of all of the trials that had a positive
+     * outcome, which is its maximum likelihood.
+     *
+     * @since   4.1.0
+     */
+    public static class SufficientStatistic
+        extends AbstractSufficientStatistic<Number, BinomialDistribution>
+    {
+
+        /** The number of trials behind each value. */
+        protected int numTrials;
+
+        /** The number of positive outcomes, which is the sum of the values. */
+        protected long successCount;
+
+        /**
+         * Creates a new, empty {@link SufficientStatistic}.
+         *
+         * @param   numTrials
+         *      The number of trials behind each value. Must be positive.
+         */
+        public SufficientStatistic(
+            final int numTrials)
+        {
+            super();
+
+            ArgumentChecker.assertIsPositive("numTrials", numTrials);
+            this.numTrials = numTrials;
+            this.successCount = 0;
+        }
+
+        @Override
+        public SufficientStatistic clone()
+        {
+            return (SufficientStatistic) super.clone();
+        }
+
+        /**
+         * Adds a value to the sufficient statistics.
+         *
+         * @param   value
+         *      The number of positive outcomes. Must be an integer from 0 to
+         *      the number of trials.
+         */
+        @Override
+        public void update(
+            final Number value)
+        {
+            final double number = value.doubleValue();
+            ArgumentChecker.assertIsInRangeInclusive(
+                "value", number, 0.0, this.numTrials);
+            if (number != Math.rint(number))
+            {
+                throw new IllegalArgumentException(
+                    "value must be an integer (was " + value + ").");
+            }
+
+            this.count++;
+            this.successCount += (long) number;
+        }
+
+        @Override
+        public BinomialDistribution.PMF create()
+        {
+            final BinomialDistribution.PMF result =
+                new BinomialDistribution.PMF();
+            this.create(result);
+            return result;
+        }
+
+        @Override
+        public void create(
+            final BinomialDistribution distribution)
+        {
+            distribution.setN(this.getNumTrials());
+            distribution.setP(this.getP());
+        }
+
+        /**
+         * Gets the number of trials behind each value.
+         *
+         * @return
+         *      The number of trials. Must be positive.
+         */
+        public int getNumTrials()
+        {
+            return this.numTrials;
+        }
+
+        /**
+         * Gets the number of positive outcomes, which is the sum of the values.
+         *
+         * @return
+         *      The number of positive outcomes.
+         */
+        public long getSuccessCount()
+        {
+            return this.successCount;
+        }
+
+        /**
+         * Gets the maximum likelihood estimate of the probability of a positive
+         * outcome.
+         *
+         * @return
+         *      The fraction of the trials that had a positive outcome. If
+         *      there are no values, {@link BinomialDistribution#DEFAULT_P}.
+         */
+        public double getP()
+        {
+            return this.count == 0 ? DEFAULT_P
+                : (double) this.successCount / this.count / this.numTrials;
+        }
+
+    }
+
+    /**
+     * Estimates a binomial distribution incrementally, one value at a time. The
+     * number of trials (N) must be given, because the values alone say little
+     * about it. {@link MaximumLikelihoodEstimator} guesses it as one more
+     * than the largest value, which is usually too low when p is small.
+     *
+     * @since   4.1.0
+     */
+    public static class IncrementalEstimator
+        extends AbstractIncrementalEstimator<Number, BinomialDistribution, BinomialDistribution.SufficientStatistic>
+    {
+
+        /** The number of trials behind each value. */
+        protected int numTrials;
+
+        /**
+         * Creates a new {@link IncrementalEstimator}.
+         *
+         * @param   numTrials
+         *      The number of trials behind each value. Must be positive.
+         */
+        public IncrementalEstimator(
+            final int numTrials)
+        {
+            super();
+
+            this.setNumTrials(numTrials);
+        }
+
+        @Override
+        public BinomialDistribution.SufficientStatistic createInitialLearnedObject()
+        {
+            return new BinomialDistribution.SufficientStatistic(
+                this.getNumTrials());
+        }
+
+        /**
+         * Gets the number of trials behind each value.
+         *
+         * @return
+         *      The number of trials. Must be positive.
+         */
+        public int getNumTrials()
+        {
+            return this.numTrials;
+        }
+
+        /**
+         * Sets the number of trials behind each value.
+         *
+         * @param   numTrials
+         *      The number of trials. Must be positive.
+         */
+        public void setNumTrials(
+            final int numTrials)
+        {
+            ArgumentChecker.assertIsPositive("numTrials", numTrials);
+            this.numTrials = numTrials;
+        }
+
+    }
 
 }
