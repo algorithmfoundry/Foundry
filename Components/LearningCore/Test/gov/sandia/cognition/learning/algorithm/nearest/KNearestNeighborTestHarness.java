@@ -17,8 +17,6 @@ package gov.sandia.cognition.learning.algorithm.nearest;
 import gov.sandia.cognition.collection.CollectionUtil;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
-import gov.sandia.cognition.learning.function.distance.EuclideanDistanceMetric;
-import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.util.Summarizer;
 import gov.sandia.cognition.math.DivergenceFunction;
@@ -51,24 +49,6 @@ public abstract class KNearestNeighborTestHarness
      * Tolerance for tests
      */
     public final double TOLERANCE = 1e-5;
-
-    public static class CounterEuclidenDistance
-        extends EuclideanDistanceMetric
-    {
-
-        public int evaluations = 0;
-
-        @Override
-        public double evaluate(Vectorizable first,
-            Vectorizable second)
-        {
-            this.evaluations++;
-            return super.evaluate(first, second);
-        }
-
-        
-
-    }
 
     /**
      * Example from http://en.wikipedia.org/wiki/Kd-tree#Construction

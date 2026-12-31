@@ -21,8 +21,7 @@ import gov.sandia.cognition.math.DifferentiableEvaluator;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.statistics.method.StudentTConfidence;
-import gov.sandia.cognition.util.AbstractCloneableSerializable;
-import gov.sandia.cognition.util.CloneableSerializable;
+import gov.sandia.cognition.testutil.CountingDifferentiableEvaluator;
 import java.util.ArrayList;
 import java.util.Random;
 import junit.framework.TestCase;
@@ -188,38 +187,19 @@ public abstract class LineMinimizerTestHarness<EvaluatorType extends Evaluator<D
      * Quadratic function, minimum at vec(0.0)
      */
     class VectorFunctionQuadratic
-        extends AbstractCloneableSerializable
-        implements Evaluator<Vector, Double>,
-        DifferentiableEvaluator<Vector, Double, Vector>
+        implements DifferentiableEvaluator<Vector, Double, Vector>
     {
-        /**
-         * Number of function evaluations
-         */
-        int NUM_EVALS = 0;
 
-        /**
-         * Number of gradient evaluations
-         */
-        int NUM_GRADS = 0;
-        
         public Double evaluate(
             Vector input )
         {
-            NUM_EVALS++;
             return input.norm2();
         }
 
         public Vector differentiate(
             Vector input )
         {
-            NUM_GRADS++;
             return input;
-        }
-
-        @Override
-        public CloneableSerializable clone()
-        {
-            return new VectorFunctionQuadratic();
         }
 
     }   
@@ -403,7 +383,9 @@ public abstract class LineMinimizerTestHarness<EvaluatorType extends Evaluator<D
         int dim = 3;
         double r = 1.0;
         int num = 1000;
-        VectorFunctionQuadratic f = new VectorFunctionQuadratic();
+        CountingDifferentiableEvaluator<Vector, Double, Vector> f =
+            new CountingDifferentiableEvaluator<>(
+                new VectorFunctionQuadratic() );
         LineMinimizer<?> instance = this.createInstance();
         ArrayList<Double> iters = new ArrayList<Double>( num );
         ArrayList<Double> grads = new ArrayList<Double>( num );
@@ -412,8 +394,7 @@ public abstract class LineMinimizerTestHarness<EvaluatorType extends Evaluator<D
         
         for (int n = 0; n < num; n++)
         {
-            f.NUM_EVALS = 0;
-            f.NUM_GRADS = 0;
+            f.resetCounts();
             Vector vectorOffset = VectorFactory.getDefault().createUniformRandom( dim, -r, r, random );
             Vector direction = VectorFactory.getDefault().createUniformRandom( dim, -r, r, random );
             DirectionalVectorToDifferentiableScalarFunction function =
@@ -424,8 +405,8 @@ public abstract class LineMinimizerTestHarness<EvaluatorType extends Evaluator<D
                 function, functionValue, f.differentiate( vectorOffset ) );
 //        assertEquals( 0.0, result.getOutput() );
 //            System.out.println( "original = " + function.evaluate( 0.0 ) + ", result = " + result.getOutput() );
-            evals.add( (double) f.NUM_EVALS );
-            grads.add( (double) f.NUM_GRADS );
+            evals.add( (double) f.getEvaluateCount() );
+            grads.add( (double) f.getDifferentiateCount() );
             iters.add( (double) instance.getIteration() );
             fs.add( result.getOutput() );
         }

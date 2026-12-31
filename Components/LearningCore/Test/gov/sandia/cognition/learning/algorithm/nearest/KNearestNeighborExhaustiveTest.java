@@ -50,7 +50,7 @@ public class KNearestNeighborExhaustiveTest
         Collection<? extends InputOutputPair<Vector, Double>> data)
     {
         return new KNearestNeighborExhaustive<Vector, Double>(
-            k, data, CounterEuclidenDistance.INSTANCE, NumberAverager.INSTANCE );
+            k, data, EuclideanDistanceMetric.INSTANCE, NumberAverager.INSTANCE );
     }
 
     @Override
