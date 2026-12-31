@@ -25,6 +25,7 @@ import gov.sandia.cognition.learning.function.vector.ElementWiseDifferentiableVe
 import gov.sandia.cognition.math.DifferentiableEvaluator;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.testutil.CountingDifferentiableEvaluator;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.Random;
@@ -54,47 +55,20 @@ public abstract class FunctionMinimizerTestHarness<EvaluatorType extends Evaluat
     }
 
     /**
-     * Function containing function/gradient counts
-     */
-    public abstract static class AbstractMinimizationTestFunction
-        implements DifferentiableEvaluator<Vector, Double, Vector>
-    {
-
-        /**
-         * Number of function evaluations
-         */
-        public int FUNCTION_EVALUATIONS = 0;
-        
-        /**
-         * Number of gradient evaluations
-         */
-        public int GRADIENT_EVALUATIONS = 0;
-        
-        @Override
-        public AbstractMinimizationTestFunction clone()
-        {
-            return this;
-        }
-        
-    }
-    
-    /**
      * 2-norm function
      */
     public static class VectorFunctionQuadratic
-        extends AbstractMinimizationTestFunction
+        implements DifferentiableEvaluator<Vector, Double, Vector>
     {
 
         public Double evaluate(Vector input)
         {
-            this.FUNCTION_EVALUATIONS++;
             return input.norm2();
         }
 
         public Vector differentiate(
             Vector input)
         {
-            this.GRADIENT_EVALUATIONS++;
             return input.scale(2.0);
         }
 
@@ -104,7 +78,7 @@ public abstract class FunctionMinimizerTestHarness<EvaluatorType extends Evaluat
      * 2-norm of element-wise atan function
      */
     public static class VectorFunctionAtanQuadratic
-        extends AbstractMinimizationTestFunction
+        implements DifferentiableEvaluator<Vector, Double, Vector>
     {
 
         /**
@@ -115,15 +89,12 @@ public abstract class FunctionMinimizerTestHarness<EvaluatorType extends Evaluat
 
         public Double evaluate(Vector input)
         {
-            this.FUNCTION_EVALUATIONS++;
             return f.evaluate(input).norm2Squared();
         }
 
         public Vector differentiate(
             Vector input)
         {
-            this.GRADIENT_EVALUATIONS++;
-            
             // This is g(f(x)), where g(x) == x^2
             // By the chain rule, we have f'(x)*2.0*f(x)
             return f.differentiate( input ).times( f.evaluate( input ) ).scale( 2.0 );
@@ -138,12 +109,11 @@ public abstract class FunctionMinimizerTestHarness<EvaluatorType extends Evaluat
      * Minimum is at xstar = ones() and f(ones()) = 0.0;
      */
     public static class VectorRosenbrockFunction
-        extends AbstractMinimizationTestFunction
+        implements DifferentiableEvaluator<Vector, Double, Vector>
     {
 
         public Vector differentiate( Vector input )
         {
-            this.GRADIENT_EVALUATIONS++;            
             Vector gradient = VectorFactory.getDefault().createVector(
                 input.getDimensionality() );
             for( int i = 0; i < input.getDimensionality()-1; i++ )
@@ -162,7 +132,6 @@ public abstract class FunctionMinimizerTestHarness<EvaluatorType extends Evaluat
 
         public Double evaluate( Vector input )
         {
-            this.FUNCTION_EVALUATIONS++;
             double sum = 0.0;
             for( int i = 0; i < input.getDimensionality()-1; i++ )
             {
@@ -177,7 +146,7 @@ public abstract class FunctionMinimizerTestHarness<EvaluatorType extends Evaluat
     }
 
     public static class VectorFreudensteinFunction
-        extends AbstractMinimizationTestFunction
+        implements DifferentiableEvaluator<Vector, Double, Vector>
     {
 
         private Vector innerFunction( Vector input )
@@ -252,14 +221,16 @@ public abstract class FunctionMinimizerTestHarness<EvaluatorType extends Evaluat
 
     /**
      * Test the performance of the minimizer against this function
-     * @param f
+     * @param function
      * Function to test
      */
     @SuppressWarnings("unchecked")
     public void functionBakeOff(
-        AbstractMinimizationTestFunction f,
+        DifferentiableEvaluator<Vector, Double, Vector> function,
         int M )
     {
+        CountingDifferentiableEvaluator<Vector, Double, Vector> f =
+            new CountingDifferentiableEvaluator<>( function );
         ArrayList<Vector> guesses = this.createInitialGuesses(M, 100);
 
         FunctionMinimizer<Vector, Double, EvaluatorType> mini = this.createInstance();
@@ -283,16 +254,15 @@ public abstract class FunctionMinimizerTestHarness<EvaluatorType extends Evaluat
         int which = 0;
         for (Vector initialGuess : guesses)
         {
-            f.FUNCTION_EVALUATIONS = 0;
-            f.GRADIENT_EVALUATIONS = 0;
+            f.resetCounts();
             long start = System.currentTimeMillis();
             mini.setInitialGuess( initialGuess );
             
             result = mini.learn((EvaluatorType) f);
             long stop = System.currentTimeMillis();
             i1.add( (double) mini.getIteration() );
-            e1.add( (double) f.FUNCTION_EVALUATIONS );
-            g1.add( (double) f.GRADIENT_EVALUATIONS );
+            e1.add( (double) f.getEvaluateCount() );
+            g1.add( (double) f.getDifferentiateCount() );
             t1.add((double) (stop - start));
             
             double feval = f.evaluate( result.getInput() );
@@ -306,7 +276,7 @@ public abstract class FunctionMinimizerTestHarness<EvaluatorType extends Evaluat
 
         StudentTConfidence ttest = new StudentTConfidence();
         double confidence = 0.95;
-        System.out.println("==============" + mini.getClass() + ", Function: " + f.getClass() + "==============");
+        System.out.println("==============" + mini.getClass() + ", Function: " + function.getClass() + "==============");
         System.out.println(
             "Iterations: " + ttest.computeConfidenceInterval(i1, confidence) +
             "\nEvaluations: " + ttest.computeConfidenceInterval(e1, confidence) +

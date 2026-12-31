@@ -80,7 +80,7 @@ public class NearestNeighborExhaustiveTest
         
         NearestNeighborExhaustive<Vector, String> instance =
             new NearestNeighborExhaustive<Vector, String>(
-                CounterEuclidenDistance.INSTANCE, data);
+                EuclideanDistanceMetric.INSTANCE, data);
         assertEquals("a", instance.evaluate(new Vector3(0.0, 0.0, 0.0)));
         assertEquals("c", instance.evaluate(new Vector3(0.0, 0.0, 4.0)));
         assertEquals("b", instance.evaluate(new Vector3(0.0, 3.0, 0.0)));
@@ -118,7 +118,7 @@ public class NearestNeighborExhaustiveTest
         Collection<? extends InputOutputPair<Vector, Double>> data)
     {
         return new NearestNeighborExhaustive<Vector, Double>(
-            CounterEuclidenDistance.INSTANCE, data );
+            EuclideanDistanceMetric.INSTANCE, data );
     }
 
     @Override
@@ -129,7 +129,7 @@ public class NearestNeighborExhaustiveTest
             new NearestNeighborExhaustive.Learner<Vector, Double>();
         assertNull( learner.getDivergenceFunction() );
         learner = new NearestNeighborExhaustive.Learner<Vector, Double>(
-            CounterEuclidenDistance.INSTANCE );
+            EuclideanDistanceMetric.INSTANCE );
 
         NearestNeighbor<Vector,Double> nn = learner.learn(POINTS);
         assertTrue( nn.getData().containsAll(POINTS) );

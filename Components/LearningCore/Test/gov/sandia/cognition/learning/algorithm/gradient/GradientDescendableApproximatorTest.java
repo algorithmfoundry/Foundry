@@ -57,9 +57,6 @@ public class GradientDescendableApproximatorTest extends TestCase
         extends MultivariateDiscriminant
     {
 
-        public int evals = 0;
-        
-
         public F1(
             int numInputs,
             int numOutputs,
@@ -79,20 +76,11 @@ public class GradientDescendableApproximatorTest extends TestCase
             return new F1(this);
         }
 
-        public Vector evaluate(
-            Vector input)
-        {
-            this.evals++;
-            return super.evaluate(input);
-        }
-
     }
 
     public static class F2
         extends DifferentiableGeneralizedLinearModel
     {
-
-        public int evals = 0;
 
         public F2(
             int numInputs,
@@ -114,13 +102,6 @@ public class GradientDescendableApproximatorTest extends TestCase
         public F2 clone()
         {
             return new F2(this);
-        }
-
-        public Vector evaluate(
-            Vector input)
-        {
-            this.evals++;
-            return super.evaluate(input);
         }
 
     }
@@ -400,7 +381,6 @@ public class GradientDescendableApproximatorTest extends TestCase
 
             double delta = J.minus(Jhat).normFrobenius();
             System.out.println("Norm = " + delta);
-//                + ", Evals: " + ((F1) instance.getFunction()).evals + " J: " + J.getNumRows() * J.getNumColumns() );
 
             if (delta > 1e-3)
             {

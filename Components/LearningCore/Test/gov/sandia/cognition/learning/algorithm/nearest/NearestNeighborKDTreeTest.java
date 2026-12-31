@@ -130,7 +130,7 @@ public class NearestNeighborKDTreeTest
 
         NearestNeighborExhaustive<Vector, String> instance =
             new NearestNeighborExhaustive<Vector, String>(
-                CounterEuclidenDistance.INSTANCE, data);
+                EuclideanDistanceMetric.INSTANCE, data);
         assertEquals("a", instance.evaluate(new Vector3(0.0, 0.0, 0.0)));
         assertEquals("c", instance.evaluate(new Vector3(0.0, 0.0, 4.0)));
         assertEquals("b", instance.evaluate(new Vector3(0.0, 3.0, 0.0)));
@@ -147,7 +147,7 @@ public class NearestNeighborKDTreeTest
         KDTree<Vector,Double,InputOutputPair<? extends Vector,Double>> kdtree =
             new KDTree<Vector, Double, InputOutputPair<? extends Vector, Double>>( data );
         return new NearestNeighborKDTree<Vector, Double>(
-                kdtree, CounterEuclidenDistance.INSTANCE );
+                kdtree, EuclideanDistanceMetric.INSTANCE );
     }
 
     @Override
@@ -158,7 +158,7 @@ public class NearestNeighborKDTreeTest
             new NearestNeighborKDTree.Learner<Vector, Double>();
         assertNull( learner.getDivergenceFunction() );
 
-        Metric<? super Vectorizable> metric = CounterEuclidenDistance.INSTANCE;
+        Metric<? super Vectorizable> metric = EuclideanDistanceMetric.INSTANCE;
         learner = new NearestNeighborKDTree.Learner<Vector, Double>( metric );
         assertSame( metric, learner.getDivergenceFunction() );
 

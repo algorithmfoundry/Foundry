@@ -20,6 +20,7 @@ import gov.sandia.cognition.math.AbstractUnivariateScalarFunction;
 import gov.sandia.cognition.math.DifferentiableEvaluator;
 import gov.sandia.cognition.statistics.method.StudentTConfidence;
 import gov.sandia.cognition.testutil.CloneChecker;
+import gov.sandia.cognition.testutil.CountingDifferentiableEvaluator;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -49,83 +50,27 @@ public abstract class RootFinderTestHarness
         super(testName);
     }
 
-    public static abstract class RootFinderFunction
+    /**
+     * Cubic function with roots at -2, 1 and 3
+     */
+    public static class CubicFunction
         extends AbstractUnivariateScalarFunction
         implements DifferentiableEvaluator<Double,Double,Double>
     {
-
-        public int NUM_EVALUATIONS;
-
-        public DifferentiableEvaluator<Double,Double,Double> f;
-
-        public RootFinderFunction(
-            DifferentiableEvaluator<Double,Double,Double> f )
-
-        {
-            this.f = f;
-            NUM_EVALUATIONS = 0;
-        }
-
         public double evaluate(
-            double input)
+            double input )
         {
-            NUM_EVALUATIONS++;
-            return this.f.evaluate(input);
+            double x = input;
+            return (x-1.0)*(x+2.0)*(x-3.0);
         }
 
         public Double differentiate(
             Double input)
         {
-            return this.f.differentiate(input);
+            double x = input;
+            return 3*x*x - 4*x - 5;
         }
 
-    }
-
-    public static class AtanRootFunction
-        extends RootFinderFunction
-    {
-        public AtanRootFunction()
-        {
-            super( new AtanFunction() );
-        }
-    }
-    
-    public static class CosineRootFunction
-        extends RootFinderFunction
-    {
-        public CosineRootFunction()
-        {
-            super( new CosineFunction() );
-        }
-    }
-
-    public static class CubicRootFunction
-        extends RootFinderFunction
-    {
-        public static class CubicFunction
-            extends AbstractUnivariateScalarFunction
-            implements DifferentiableEvaluator<Double,Double,Double>
-        {
-            public double evaluate(
-                double input )
-            {
-                double x = input;
-                return (x-1.0)*(x+2.0)*(x-3.0);
-            }
-
-            public Double differentiate(
-                Double input)
-            {
-                double x = input;
-                return 3*x*x - 4*x - 5;
-            }
-
-        }
-
-        public CubicRootFunction()
-        {
-            super( new CubicFunction() );
-        }
     }
 
     /**
@@ -135,10 +80,12 @@ public abstract class RootFinderTestHarness
     public abstract RootFinder createInstance();
 
     public void testRootFunction(
-        RootFinderFunction f,
+        DifferentiableEvaluator<Double,Double,Double> function,
         double toleranceMultiplier )
     {
-        String name = f.getClass().getSimpleName();
+        CountingDifferentiableEvaluator<Double,Double,Double> f =
+            new CountingDifferentiableEvaluator<>( function );
+        String name = function.getClass().getSimpleName();
         System.out.println( "Testing " + name );
         int num = 100;
         ArrayList<Double> evals = new ArrayList<Double>();
@@ -146,11 +93,11 @@ public abstract class RootFinderTestHarness
         {
             RootFinder instance = this.createInstance();
             instance.setInitialGuess( random.nextGaussian() );
-            f.NUM_EVALUATIONS = 0;
+            f.resetCounts();
             InputOutputPair<Double,Double> root = instance.learn( f );
             assertEquals( f.evaluate(root.getInput()), root.getOutput() );
             assertEquals( 0.0, root.getOutput(), instance.getTolerance()*toleranceMultiplier );
-            evals.add( (double) f.NUM_EVALUATIONS );
+            evals.add( (double) f.getEvaluateCount() );
         }
 
         StudentTConfidence ttest = new StudentTConfidence();
@@ -177,7 +124,7 @@ public abstract class RootFinderTestHarness
     public void testCosine()
     {
         System.out.println( "Cosine" );
-        this.testRootFunction( new CosineRootFunction(), 100.0 );
+        this.testRootFunction( new CosineFunction(), 100.0 );
     }
     
     /**
@@ -186,7 +133,7 @@ public abstract class RootFinderTestHarness
     public void testAtan()
     {
         System.out.println( "Atan" );
-        this.testRootFunction( new AtanRootFunction(), 1.0 );
+        this.testRootFunction( new AtanFunction(), 1.0 );
     }
     
     /**
@@ -195,7 +142,7 @@ public abstract class RootFinderTestHarness
     public void testCubic()
     {
         System.out.println( "Cubic" );
-        this.testRootFunction( new CubicRootFunction(), 1000.0 );
+        this.testRootFunction( new CubicFunction(), 1000.0 );
     }
     
 

@@ -50,7 +50,7 @@ public class KNearestNeighborKDTreeTest
         KDTree<Vector,Double,InputOutputPair<? extends Vector,Double>> tree =
             new KDTree<Vector, Double, InputOutputPair<? extends Vector, Double>>( POINTS );
         return new KNearestNeighborKDTree<Vector, Double>(
-            k, tree, new CounterEuclidenDistance(), NumberAverager.INSTANCE );
+            k, tree, new EuclideanDistanceMetric(), NumberAverager.INSTANCE );
     }
 
     /**
