@@ -212,11 +212,11 @@ public final class IntArrayList
     /**
      * Takes the elements of this and alters their order to a random order
      * (using a variant of Fisher-Yates shuffle called Durstenfeld shuffle).
+     *
+     * @deprecated Since 4.1.0. Its order can't be repeated. Use
+     *      randomizeOrder(Random).
      */
-    @PublicationReference(type = PublicationType.WebPage, 
-        title = "Fisher-Yates Suffle: The modern algorithm", year = 2016, 
-        url = "https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle#The_modern_algorithm",
-        author = "Wikipedia")
+    @Deprecated
     public void randomizeOrder()
     {
         randomizeOrder(ThreadLocalRandom.current());
@@ -228,6 +228,10 @@ public final class IntArrayList
      *
      * @param r The random number generator to be used here
      */
+    @PublicationReference(type = PublicationType.WebPage,
+        title = "Fisher-Yates Shuffle: The modern algorithm", year = 2016,
+        url = "https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle#The_modern_algorithm",
+        author = "Wikipedia")
     public void randomizeOrder(Random r)
     {
         for (int i = size() - 1; i > 0; --i)
