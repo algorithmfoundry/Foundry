@@ -825,14 +825,11 @@ public class IterativeMatrixSolversTest
     {
         field.setAccessible(true);
         assertEquals(first, second);
-        final Object value = createValue(field);
-        field.set(first, value);
+        field.set(first, createValue(field));
         assertFalse(field.toString(), first.equals(second));
         assertFalse(field.toString(), second.equals(first));
         assertNotEquals(field.toString(), first.hashCode(), second.hashCode());
-        // Input-output pairs don't define equals, so share the same one.
-        field.set(second, value instanceof InputOutputPair
-            ? value : createValue(field));
+        field.set(second, createValue(field));
         assertEquals(first, second);
         assertEquals(first.hashCode(), second.hashCode());
 

@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.learning.data;
 
+import gov.sandia.cognition.testutil.EqualsChecker;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -147,5 +148,24 @@ public class DefaultWeightedInputOutputPairTest extends TestCase
         assertThrows(IllegalArgumentException.class, () ->
             DefaultWeightedInputOutputPair.mergeCollections(
                 Arrays.asList(1), Arrays.asList(2, 3), Arrays.asList(4)));
+    }
+
+    /**
+     * Test of equals and hashCode methods, of class
+     * DefaultWeightedInputOutputPair.
+     */
+    public void testEquals()
+    {
+        new EqualsChecker()
+            .addGroup(new DefaultWeightedInputOutputPair<>("a", "b", 1.0),
+                new DefaultWeightedInputOutputPair<>("a", "b", 1.0))
+            .addGroup(new DefaultWeightedInputOutputPair<>("a", "b", 2.0))
+            .addGroup(new DefaultWeightedInputOutputPair<>("a", "c", 1.0))
+            .addGroup(new DefaultWeightedInputOutputPair<>("c", "b", 1.0))
+            // A NaN weight is only equal to another NaN weight.
+            .addGroup(
+                new DefaultWeightedInputOutputPair<>("a", "b", Double.NaN),
+                new DefaultWeightedInputOutputPair<>("a", "b", Double.NaN))
+            .check();
     }
 }

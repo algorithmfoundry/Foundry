@@ -16,6 +16,7 @@ package gov.sandia.cognition.learning.algorithm.minimization.line;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.testutil.CloneChecker;
+import gov.sandia.cognition.testutil.EqualsChecker;
 import java.util.Random;
 import junit.framework.TestCase;
 
@@ -123,4 +124,19 @@ public class InputOutputSlopeTripletTest
         
     }
 
+    /**
+     * Test of equals and hashCode methods, of class InputOutputSlopeTriplet.
+     */
+    public void testEquals()
+    {
+        new EqualsChecker()
+            .addGroup(new InputOutputSlopeTriplet(1.0, 2.0, 3.0),
+                new InputOutputSlopeTriplet(1.0, 2.0, 3.0))
+            .addGroup(new InputOutputSlopeTriplet(1.0, 2.0, 4.0))
+            .addGroup(new InputOutputSlopeTriplet(1.0, 4.0, 3.0))
+            .addGroup(new InputOutputSlopeTriplet(1.0, 2.0, null),
+                new InputOutputSlopeTriplet(1.0, 2.0, null))
+            .addGroup(new DefaultInputOutputPair<>(1.0, 2.0))
+            .check();
+    }
 }
