@@ -13,7 +13,11 @@
  */
 package gov.sandia.cognition.learning.data;
 
+import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import gov.sandia.cognition.testutil.CloneChecker;
+import gov.sandia.cognition.testutil.EqualsChecker;
+import gov.sandia.cognition.util.DefaultPair;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.Random;
@@ -177,4 +181,32 @@ public class DefaultTargetEstimatePairTest
 
     }
 
+    /**
+     * Test of equals and hashCode methods, of class DefaultTargetEstimatePair.
+     * Pairs of different classes are not equal, whichever one is asked.
+     */
+    public void testEquals()
+    {
+        final DefaultTargetEstimatePair<Vector, String> instance =
+            new DefaultTargetEstimatePair<>(new Vector2(1.0, 2.0), "a");
+        new EqualsChecker()
+            .addGroup(instance, instance.clone(),
+                new DefaultTargetEstimatePair<>(new Vector2(1.0, 2.0), "a"))
+            .addGroup(new DefaultTargetEstimatePair<>(
+                new Vector2(1.0, 3.0), "a"))
+            .addGroup(new DefaultTargetEstimatePair<>(
+                new Vector2(1.0, 2.0), "b"))
+            .addGroup(new DefaultTargetEstimatePair<>(null, "a"),
+                new DefaultTargetEstimatePair<>(null, "a"))
+            .addGroup(new DefaultTargetEstimatePair<>("a", null),
+                new DefaultTargetEstimatePair<>("a", null))
+            .addGroup(new DefaultTargetEstimatePair<>(),
+                new DefaultTargetEstimatePair<>())
+            .addGroup(new DefaultWeightedTargetEstimatePair<>(
+                new Vector2(1.0, 2.0), "a", 1.0))
+            .addGroup(new DefaultInputOutputPair<>(
+                new Vector2(1.0, 2.0), "a"))
+            .addGroup(DefaultPair.create(new Vector2(1.0, 2.0), "a"))
+            .check();
+    }
 }

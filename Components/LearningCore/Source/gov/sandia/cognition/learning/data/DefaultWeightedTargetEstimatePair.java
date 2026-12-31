@@ -77,6 +77,21 @@ public class DefaultWeightedTargetEstimatePair<TargetType, EstimateType>
         this(other.getTarget(), other.getEstimate(), other.getWeight());
     }
 
+    @Override
+    public boolean equals(
+        final Object other)
+    {
+        return super.equals(other)
+            && Double.compare(this.weight,
+                ((DefaultWeightedTargetEstimatePair<?, ?>) other).weight) == 0;
+    }
+
+    @Override
+    public int hashCode()
+    {
+        return 23 * super.hashCode() + Double.hashCode(this.weight);
+    }
+
     public double getWeight()
     {
         return this.weight;

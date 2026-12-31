@@ -83,6 +83,41 @@ public class DefaultTargetEstimatePair<TargetType, EstimateType>
     }
 
     /**
+     * Determines if the other object is of the same class and has an equal
+     * target and estimate. A subclass that adds a value must also compare it.
+     *
+     * @param   other
+     *      The other object. May be null.
+     * @return
+     *      True if the objects are equal.
+     */
+    @Override
+    public boolean equals(
+        final Object other)
+    {
+        if (other == null || this.getClass() != other.getClass())
+        {
+            // Only compare pairs of the same kind, so that the result is the
+            // same whichever pair is asked.
+            return false;
+        }
+
+        final DefaultTargetEstimatePair<?, ?> pair =
+            (DefaultTargetEstimatePair<?, ?>) other;
+        return ObjectUtil.equalsSafe(this.target, pair.target)
+            && ObjectUtil.equalsSafe(this.estimate, pair.estimate);
+    }
+
+    @Override
+    public int hashCode()
+    {
+        int hash = 3;
+        hash = 23 * hash + ObjectUtil.hashCodeSafe(this.target);
+        hash = 23 * hash + ObjectUtil.hashCodeSafe(this.estimate);
+        return hash;
+    }
+
+    /**
      * Merges together two Collections into a single target-estimate pair
      * Collection.
      *
