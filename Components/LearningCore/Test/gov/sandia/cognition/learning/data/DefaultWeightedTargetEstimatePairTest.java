@@ -9,6 +9,7 @@
 package gov.sandia.cognition.learning.data;
 
 import gov.sandia.cognition.testutil.CloneChecker;
+import gov.sandia.cognition.testutil.EqualsChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.Arrays;
 import org.junit.Test;
@@ -101,4 +102,23 @@ public class DefaultWeightedTargetEstimatePairTest
             1.0, Arrays.asList(0.0, 2.5));
     }
 
+    /**
+     * Test of equals and hashCode methods, of class
+     * DefaultWeightedTargetEstimatePair.
+     */
+    @Test
+    public void testEquals()
+    {
+        new EqualsChecker()
+            .addGroup(new DefaultWeightedTargetEstimatePair<>("a", "b", 1.0),
+                new DefaultWeightedTargetEstimatePair<>("a", "b", 1.0))
+            .addGroup(new DefaultWeightedTargetEstimatePair<>("a", "b", 2.0))
+            .addGroup(new DefaultWeightedTargetEstimatePair<>("a", "c", 1.0))
+            .addGroup(new DefaultWeightedTargetEstimatePair<>("c", "b", 1.0))
+            // A NaN weight is only equal to another NaN weight.
+            .addGroup(
+                new DefaultWeightedTargetEstimatePair<>("a", "b", Double.NaN),
+                new DefaultWeightedTargetEstimatePair<>("a", "b", Double.NaN))
+            .check();
+    }
 }

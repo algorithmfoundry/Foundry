@@ -104,6 +104,7 @@ Changes since last release:
     * Custom SparseMatrix and SparseVector iterators now throw NoSuchElementException when no entries are left.
     * Fixed Vector and Matrix equals treating NaN as equal to other values (#79).
     * DefaultWeightedPair equals and hashCode now include the weight (#74).
+    * DefaultPair and DefaultWeightedPair are now only equal to pairs of the same class.
     * Fixed IntArrayList and DoubleArrayList failing to grow from zero capacity, and shrinkToFit doing nothing.
     * DoubleArrayList equals now treats NaN as equal to itself and 0.0 as different from -0.0, matching hashCode.
     * Fixed DynamicArrayMap entries not being equal to other Map.Entry objects.
@@ -222,6 +223,7 @@ Changes since last release:
     * Fixed MultipartiteValenceMatrix not being readable after it was serialized.
     * Added ProbabilityMassFunctionUtil.sampleInto for sampling integers into an array.
     * DefaultInputOutputPair, DefaultWeightedInputOutputPair and InputOutputSlopeTriplet now define equals and hashCode.
+    * DefaultTargetEstimatePair and DefaultWeightedTargetEstimatePair now define equals and hashCode.
     * Fixed SuccessiveOverrelaxation losing the weight of an example that is in the data twice.
     * Kernel learners now key their protected maps of supports by example index, so each repeated example has its own weight.
     * Made LogisticRegression extend AbstractLogisticRegression. It can't read XML of the learner from earlier versions.

@@ -17,6 +17,7 @@ package gov.sandia.cognition.util;
 import gov.sandia.cognition.testutil.EqualsChecker;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Date;
 import java.util.List;
 import junit.framework.TestCase;
 import static org.junit.Assert.assertThrows;
@@ -138,4 +139,23 @@ public class DefaultPairTest
         
     }
 
+    /**
+     * Tests that pairs of different classes are never equal, whichever one is
+     * asked.
+     */
+    public void testEqualsOtherPairs()
+    {
+        final Date date = new Date(1);
+        new EqualsChecker()
+            .addGroup(DefaultPair.create(date, "a"),
+                DefaultPair.create(date, "a"))
+            .addGroup(new DefaultKeyValuePair<>(date, "a"))
+            .addGroup(new DefaultTemporalValue<>(date, "a"))
+            .addGroup(new DefaultWeightedPair<>(date, "a", 0.0))
+            .addGroup(new DefaultPair<Date, String>(date, "a")
+            {
+                // A subclass that could have more to compare.
+            })
+            .check();
+    }
 }
