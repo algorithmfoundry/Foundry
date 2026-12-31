@@ -132,11 +132,6 @@ public class ParallelizedKMeansClusterer<DataType, ClusterType extends Cluster<D
         this.threadPool = threadPool;
     }
     
-    public int getNumThreads()
-    {
-        return ParallelUtil.getNumThreads( this );
-    }
-    
     /**
      * Creates the assignment tasks given the number of threads requested
      */

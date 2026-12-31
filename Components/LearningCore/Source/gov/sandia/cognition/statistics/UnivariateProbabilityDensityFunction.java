@@ -45,4 +45,11 @@ public interface UnivariateProbabilityDensityFunction
     public double logEvaluate(
         final double input);
 
+    @Override
+    public default double logEvaluate(
+        final Double input)
+    {
+        return this.logEvaluate(input.doubleValue());
+    }
+
 }

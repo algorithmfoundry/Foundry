@@ -100,11 +100,6 @@ public class ParallelBaumWelchAlgorithm<ObservationType>
         this.threadPool = threadPool;
     }
 
-    public int getNumThreads()
-    {
-        return ParallelUtil.getNumThreads(this);
-    }
-
     @Override
     protected boolean initializeAlgorithm()
     {

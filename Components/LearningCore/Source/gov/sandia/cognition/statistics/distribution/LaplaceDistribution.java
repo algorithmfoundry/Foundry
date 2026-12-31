@@ -282,20 +282,6 @@ public class LaplaceDistribution
         }
 
         @Override
-        public Double evaluate(
-            final Double input)
-        {
-            return this.evaluate(input.doubleValue());
-        }
-        
-        @Override
-        public double evaluateAsDouble(
-            final Double input)
-        {
-            return this.evaluate(input.doubleValue());
-        }
-
-        @Override
         public double evaluate(
             final double input)
         {
@@ -370,13 +356,6 @@ public class LaplaceDistribution
             return this.getProbabilityFunction();
         }
 
-        @Override
-        public Double differentiate(
-            final Double input)
-        {
-            return this.getDerivative().evaluate(input);
-        }
-
     }
 
     /**
@@ -426,27 +405,6 @@ public class LaplaceDistribution
             double front = 0.5 / this.scale;
             double exponent = -Math.abs(input-this.mean) / this.scale;
             return front * Math.exp(exponent);
-        }
-
-        @Override
-        public Double evaluate(
-            Double input)
-        {
-            return this.evaluate( input.doubleValue() );
-        }
-        
-        @Override
-        public double evaluateAsDouble(
-            final Double input)
-        {
-            return this.evaluate(input.doubleValue());
-        }
-
-        @Override
-        public double logEvaluate(
-            final Double input)
-        {
-            return this.logEvaluate((double) input);
         }
 
         @Override

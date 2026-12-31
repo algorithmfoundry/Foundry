@@ -577,20 +577,6 @@ public class GammaDistribution
         }
 
         @Override
-        public Double evaluate(
-            final Double input )
-        {
-            return this.evaluate( input.doubleValue() );
-        }
-        
-        @Override
-        public double evaluateAsDouble(
-            final Double input)
-        {
-            return this.evaluate(input.doubleValue());
-        }
-        
-        @Override
         public double evaluate(
             final double input )
         {
@@ -629,13 +615,6 @@ public class GammaDistribution
             }
 
             return p;
-        }
-
-        @Override
-        public double logEvaluate(
-            final Double input)
-        {
-            return this.logEvaluate((double) input);
         }
 
         @Override
@@ -731,20 +710,6 @@ public class GammaDistribution
         
 
         @Override
-        public Double evaluate(
-            final Double input )
-        {
-            return this.evaluate( input.doubleValue() );
-        }
-        
-        @Override
-        public double evaluateAsDouble(
-            final Double input)
-        {
-            return this.evaluate(input.doubleValue());
-        }
-        
-        @Override
         public double evaluate(
             final double input )
         {
@@ -793,13 +758,6 @@ public class GammaDistribution
         public GammaDistribution.PDF getDerivative()
         {
             return this.getProbabilityFunction();
-        }
-
-        @Override
-        public Double differentiate(
-            final Double input)
-        {
-            return this.getDerivative().evaluate(input);
         }
 
     }

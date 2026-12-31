@@ -279,30 +279,9 @@ public class CauchyDistribution
 
         @Override
         public double logEvaluate(
-            final Double input)
-        {
-            return this.logEvaluate((double) input);
-        }
-
-        @Override
-        public double logEvaluate(
             final double input)
         {
             return Math.log(this.evaluate(input));
-        }
-
-        @Override
-        public Double evaluate(
-            final Double input)
-        {
-            return this.evaluate( input.doubleValue() );
-        }
-        
-        @Override
-        public double evaluateAsDouble(
-            final Double input)
-        {
-            return this.evaluate(input.doubleValue());
         }
 
         @Override
@@ -366,20 +345,6 @@ public class CauchyDistribution
         }
 
         @Override
-        public Double evaluate(
-            final Double input)
-        {
-            return this.evaluate( input.doubleValue() );
-        }
-        
-        @Override
-        public double evaluateAsDouble(
-            final Double input)
-        {
-            return this.evaluate(input.doubleValue());
-        }
-
-        @Override
         public double evaluate(
             final double input)
         {
@@ -397,13 +362,6 @@ public class CauchyDistribution
         public CauchyDistribution.PDF getDerivative()
         {
             return this.getProbabilityFunction();
-        }
-
-        @Override
-        public Double differentiate(
-            final Double input)
-        {
-            return this.getDerivative().evaluate(input);
         }
 
     }

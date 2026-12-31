@@ -23,7 +23,6 @@ import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.statistics.AbstractDistribution;
 import gov.sandia.cognition.statistics.ClosedFormComputableDiscreteDistribution;
 import gov.sandia.cognition.statistics.ProbabilityMassFunction;
-import gov.sandia.cognition.statistics.ProbabilityMassFunctionUtil;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.ArrayList;
@@ -367,12 +366,6 @@ public class ChineseRestaurantProcess
         public ChineseRestaurantProcess.PMF getProbabilityFunction()
         {
             return this;
-        }
-
-        @Override
-        public double getEntropy()
-        {
-            return ProbabilityMassFunctionUtil.getEntropy(this);
         }
 
         /**

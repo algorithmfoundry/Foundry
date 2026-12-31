@@ -109,6 +109,10 @@ public interface DataDistribution<DataType>
         extends DataDistribution<KeyType>,
         ProbabilityMassFunction<KeyType>
     {
+
+        // Both parents have this method, so Java needs it declared here.
+        @Override
+        public double getEntropy();
     }
 
 }

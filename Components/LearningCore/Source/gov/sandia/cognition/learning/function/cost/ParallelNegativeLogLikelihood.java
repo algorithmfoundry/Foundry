@@ -143,11 +143,6 @@ public class ParallelNegativeLogLikelihood<DataType>
         this.threadPool = threadPool;
     }
 
-    public int getNumThreads()
-    {
-        return ParallelUtil.getNumThreads(this);
-    }
-
     /**
      * Task for computing partial log likelihoods
      * @param <DataType>

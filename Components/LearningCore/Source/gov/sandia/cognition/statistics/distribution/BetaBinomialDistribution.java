@@ -386,12 +386,6 @@ public class BetaBinomialDistribution
             return logSum;
         }
 
-        @Override
-        public double getEntropy()
-        {
-            return ProbabilityMassFunctionUtil.getEntropy(this);
-        }
-
     }
 
     /**

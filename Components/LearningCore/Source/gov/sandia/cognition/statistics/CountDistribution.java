@@ -111,6 +111,10 @@ public interface CountDistribution<DataType>
         extends CountDistribution<KeyType>,
         ProbabilityMassFunction<KeyType>
     {
+
+        // Both parents have this method, so Java needs it declared here.
+        @Override
+        public double getEntropy();
     }
 
 }

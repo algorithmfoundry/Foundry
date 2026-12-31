@@ -269,13 +269,6 @@ public class WeibullDistribution
 
         @Override
         public double logEvaluate(
-            final Double input)
-        {
-            return this.logEvaluate((double) input);
-        }
-
-        @Override
-        public double logEvaluate(
             final double input)
         {
             if( input < 0.0 )
@@ -288,20 +281,6 @@ public class WeibullDistribution
             logSum += (this.shape-1.0) * Math.log(input/this.scale);
             logSum -= Math.pow( input/this.scale, this.shape );
             return logSum;
-        }
-
-        @Override
-        public Double evaluate(
-            Double input)
-        {
-            return this.evaluate( input.doubleValue() );
-        }
-        
-        @Override
-        public double evaluateAsDouble(
-            final Double input)
-        {
-            return this.evaluate(input.doubleValue());
         }
 
         @Override
@@ -367,20 +346,6 @@ public class WeibullDistribution
         }
 
         @Override
-        public Double evaluate(
-            final Double input)
-        {
-            return this.evaluate(input.doubleValue());
-        }
-        
-        @Override
-        public double evaluateAsDouble(
-            final Double input)
-        {
-            return this.evaluate(input.doubleValue());
-        }
-
-        @Override
         public double evaluate(
             final double input)
         {
@@ -392,13 +357,6 @@ public class WeibullDistribution
             {
                 return -MathUtil.expMinus1Plus(-Math.pow(input / this.scale, this.shape));
             }
-        }
-
-        @Override
-        public Double differentiate(
-            final Double input)
-        {
-            return this.getDerivative().evaluate( input );
         }
 
         @Override

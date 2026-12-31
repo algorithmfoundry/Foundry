@@ -65,11 +65,6 @@ public class ParallelDirichletProcessMixtureModel<ObservationType>
         return clone;
     }
 
-    public int getNumThreads()
-    {
-        return ParallelUtil.getNumThreads(this);
-    }
-
     public ThreadPoolExecutor getThreadPool()
     {
         if (this.threadPool == null)

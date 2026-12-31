@@ -273,20 +273,6 @@ public class LogisticDistribution
         }
 
         @Override
-        public Double evaluate(
-            final Double input)
-        {
-            return this.evaluate( input.doubleValue() );
-        }
-        
-        @Override
-        public double evaluateAsDouble(
-            final Double input)
-        {
-            return this.evaluate(input.doubleValue());
-        }
-
-        @Override
         public double evaluate(
             final double input)
         {
@@ -350,20 +336,6 @@ public class LogisticDistribution
         public LogisticDistribution.PDF getDerivative()
         {
             return new PDF( this );
-        }
-
-        @Override
-        public Double evaluate(
-            final Double input)
-        {
-            return this.evaluate(input.doubleValue());
-        }
-
-        @Override
-        public double evaluateAsDouble(
-            final Double input)
-        {
-            return this.evaluate(input.doubleValue());
         }
 
         @Override

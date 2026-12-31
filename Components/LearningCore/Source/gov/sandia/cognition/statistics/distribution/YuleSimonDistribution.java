@@ -24,7 +24,6 @@ import gov.sandia.cognition.statistics.AbstractClosedFormIntegerDistribution;
 import gov.sandia.cognition.statistics.ClosedFormDiscreteUnivariateDistribution;
 import gov.sandia.cognition.statistics.ClosedFormCumulativeDistributionFunction;
 import gov.sandia.cognition.statistics.ProbabilityMassFunction;
-import gov.sandia.cognition.statistics.ProbabilityMassFunctionUtil;
 import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.Collection;
 import java.util.Random;
@@ -260,12 +259,6 @@ public class YuleSimonDistribution
             final YuleSimonDistribution other )
         {
             super( other );
-        }
-
-        @Override
-        public double getEntropy()
-        {
-            return ProbabilityMassFunctionUtil.getEntropy(this);
         }
 
         @Override

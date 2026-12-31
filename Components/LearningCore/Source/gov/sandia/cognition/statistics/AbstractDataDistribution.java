@@ -125,16 +125,6 @@ public abstract class AbstractDataDistribution<KeyType>
     }
 
     @Override
-    public ArrayList<KeyType> sample(
-        final Random random,
-        final int numSamples)
-    {
-        final ArrayList<KeyType> result = new ArrayList<KeyType>(numSamples);
-        this.sampleInto(random, numSamples, result);
-        return result;
-    }
-
-    @Override
     public void sampleInto(
         final Random random,
         final int sampleCount,

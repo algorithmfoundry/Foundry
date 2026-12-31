@@ -572,16 +572,6 @@ public class AdaptiveRejectionSampling
         }
         
         @Override
-        public ArrayList<Double> sample(
-            final Random random,
-            final int numSamples)
-        {
-            final ArrayList<Double> result = new ArrayList<Double>(numSamples);
-            this.sampleInto(random, numSamples, result);
-            return result;
-        }
-        
-        @Override
         public void sampleInto(
             final Random random,
             final int sampleCount,

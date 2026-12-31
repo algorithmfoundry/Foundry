@@ -76,13 +76,6 @@ public class AdditiveEnsemble<InputType, MemberType extends Evaluator<? super In
     }
 
     @Override
-    public Double evaluate(
-        final InputType input)
-    {
-        return this.evaluateAsDouble(input);
-    }
-
-    @Override
     public double evaluateAsDouble(
         final InputType input)
     {

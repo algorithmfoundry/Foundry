@@ -533,13 +533,6 @@ public class UnivariateGaussian
         }
         
         @Override
-        public double evaluateAsDouble(
-            final Double input)
-        {
-            return this.evaluate(input.doubleValue());
-        }
-        
-        @Override
         public double evaluate(
             final double z )
         {
@@ -604,13 +597,6 @@ public class UnivariateGaussian
         }
 
         @Override
-        public Double differentiate(
-            final Double input)
-        {
-            return this.getDerivative().evaluate(input);
-        }
-
-        @Override
         public Double inverse(
             final double probability)
         {
@@ -661,20 +647,6 @@ public class UnivariateGaussian
                 final UnivariateGaussian other )
             {
                 super( other.getMean(), other.getVariance() );
-            }
-            
-            @Override
-            public Double evaluate(
-                final Double input )
-            {
-                return this.evaluate( input.doubleValue() );
-            }
-        
-            @Override
-            public double evaluateAsDouble(
-                final Double input)
-            {
-                return this.evaluate(input.doubleValue());
             }
             
             /**
@@ -769,20 +741,6 @@ public class UnivariateGaussian
             final UnivariateGaussian other )
         {
             super( other.getMean(), other.getVariance() );
-        }
-        
-        @Override
-        public Double evaluate(
-            final Double input )
-        {
-            return this.evaluate( input.doubleValue() );
-        }
-        
-        @Override
-        public double evaluateAsDouble(
-            final Double input)
-        {
-            return this.evaluate(input.doubleValue());
         }
         
         @Override

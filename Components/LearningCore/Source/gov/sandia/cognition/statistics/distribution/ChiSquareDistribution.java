@@ -270,20 +270,6 @@ public class ChiSquareDistribution
         }
     
         @Override
-        public Double evaluate(
-            final Double input )
-        {
-            return this.evaluate( input.doubleValue() );
-        }
-        
-        @Override
-        public double evaluateAsDouble(
-            final Double input)
-        {
-            return this.evaluate(input.doubleValue());
-        }
-        
-        @Override
         public double evaluate(
             final double input )
         {
@@ -304,13 +290,6 @@ public class ChiSquareDistribution
             final double degreesOfFreedom )
         {
             return Math.exp(logEvaluate(x, degreesOfFreedom));
-        }
-
-        @Override
-        public double logEvaluate(
-            final Double input)
-        {
-            return this.logEvaluate((double) input);
         }
 
         @Override
@@ -390,20 +369,6 @@ public class ChiSquareDistribution
             return evaluate( input, this.getDegreesOfFreedom() );
         }
         
-        @Override
-        public Double evaluate(
-            final Double input )
-        {
-            return this.evaluate( input.doubleValue() );
-        }        
-        
-        @Override
-        public double evaluateAsDouble(
-            final Double input)
-        {
-            return this.evaluate(input.doubleValue());
-        }
-
         /**
          * Computes the values of the Chi-Square CDF for the given input and
          * degrees of freedom
@@ -434,13 +399,6 @@ public class ChiSquareDistribution
         public ChiSquareDistribution.PDF getDerivative()
         {
             return this.getProbabilityFunction();
-        }
-
-        @Override
-        public Double differentiate(
-            final Double input)
-        {
-            return this.getDerivative().evaluate(input);
         }
 
     }

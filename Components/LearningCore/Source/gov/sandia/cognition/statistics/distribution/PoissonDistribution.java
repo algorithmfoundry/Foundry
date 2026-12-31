@@ -276,12 +276,6 @@ public class PoissonDistribution
         }
 
         @Override
-        public double getEntropy()
-        {
-            return ProbabilityMassFunctionUtil.getEntropy(this);
-        }
-
-        @Override
         public Double evaluate(
             Number input)
         {

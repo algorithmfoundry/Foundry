@@ -272,12 +272,6 @@ public class CategoricalDistribution
         }
 
         @Override
-        public double getEntropy()
-        {
-            return ProbabilityMassFunctionUtil.getEntropy(this);
-        }
-
-        @Override
         public double logEvaluate(
             Vector input)
         {

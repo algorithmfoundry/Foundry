@@ -387,33 +387,12 @@ public class StudentTDistribution
         }
 
         @Override
-        public Double evaluate(
-            final Double input )
-        {
-            return this.evaluate( input.doubleValue() );
-        }
-        
-        @Override
-        public double evaluateAsDouble(
-            final Double input)
-        {
-            return this.evaluate(input.doubleValue());
-        }
-        
-        @Override
         public double evaluate(
             final double input )
         {
             return Math.exp( this.logEvaluate(input) );
         }
 
-
-        @Override
-        public double logEvaluate(
-            final Double input)
-        {
-            return this.logEvaluate((double) input);
-        }
 
         @Override
         public double logEvaluate(
@@ -498,20 +477,6 @@ public class StudentTDistribution
         }
 
         @Override
-        public Double evaluate(
-            final Double input )
-        {
-            return this.evaluate( input.doubleValue() );
-        }
-        
-        @Override
-        public double evaluateAsDouble(
-            final Double input)
-        {
-            return this.evaluate(input.doubleValue());
-        }
-
-        @Override
         public double evaluate(
             final double input )
         {
@@ -566,13 +531,6 @@ public class StudentTDistribution
         public StudentTDistribution.PDF getDerivative()
         {
             return this.getProbabilityFunction();
-        }
-
-        @Override
-        public Double differentiate(
-            final Double input)
-        {
-            return this.getDerivative().evaluate(input);
         }
 
     }

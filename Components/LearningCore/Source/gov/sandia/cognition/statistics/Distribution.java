@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.statistics;
 
+import gov.sandia.cognition.collection.CollectionUtil;
 import gov.sandia.cognition.util.CloneableSerializable;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -33,19 +34,24 @@ public interface Distribution<DataType>
     extends CloneableSerializable
 {
     /**
-     * Draws a single random sample from the distribution.
+     * Draws a single random sample from the distribution. By default, this
+     * draws a list of one sample.
      * @param random
      * Random-number generator to use in order to generate random numbers.
      * @return
      * Sample drawn according to this distribution.
      */
-    public DataType sample(
-        final Random random);
+    public default DataType sample(
+        final Random random)
+    {
+        return CollectionUtil.getFirst(this.sample(random, 1));
+    }
     
     /**
      * Draws multiple random samples from the distribution.  It is generally
      * more efficient to use this multiple-sample method than multiple calls of
-     * the single-sample method.  (But not always.)
+     * the single-sample method.  (But not always.) By default, this calls
+     * {@code sampleInto} with a new list.
      * @param random
      * Random-number generator to use in order to generate random numbers.
      * @param numSamples
@@ -53,9 +59,14 @@ public interface Distribution<DataType>
      * @return
      * Samples drawn according to this distribution.
      */
-    public ArrayList<DataType> sample(
+    public default ArrayList<DataType> sample(
         final Random random,
-        final int numSamples);
+        final int numSamples)
+    {
+        final ArrayList<DataType> result = new ArrayList<>(numSamples);
+        this.sampleInto(random, numSamples, result);
+        return result;
+    }
 
     /**
      * Draws multiple random samples from the distribution and puts the result

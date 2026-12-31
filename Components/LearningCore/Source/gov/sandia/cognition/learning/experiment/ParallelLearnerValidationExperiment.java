@@ -140,11 +140,6 @@ public class ParallelLearnerValidationExperiment<InputDataType, FoldDataType, Le
         this.threadPool = threadPool;
     }
     
-    public int getNumThreads()
-    {
-        return ParallelUtil.getNumThreads( this );
-    }
-    
     /**
      * Callable task for a single evaluation trial
      */

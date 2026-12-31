@@ -401,12 +401,6 @@ public class BinomialDistribution
         }
 
         @Override
-        public double getEntropy()
-        {
-            return ProbabilityMassFunctionUtil.getEntropy( this );
-        }
-
-        @Override
         public BinomialDistribution.PMF getProbabilityFunction()
         {
             return this;

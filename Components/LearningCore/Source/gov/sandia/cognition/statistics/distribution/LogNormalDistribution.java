@@ -309,20 +309,6 @@ public class LogNormalDistribution
         }
 
         @Override
-        public Double evaluate(
-            final Double input )
-        {
-            return this.evaluate( input.doubleValue() );
-        }
-        
-        @Override
-        public double evaluateAsDouble(
-            final Double input)
-        {
-            return this.evaluate(input.doubleValue());
-        }
-        
-        @Override
         public double evaluate(
             final double input )
         {
@@ -356,13 +342,6 @@ public class LogNormalDistribution
             double exp = Math.exp( delta * delta / (-2.0 * logNormalVariance) );
             double denom = SQRT2PI * input * Math.sqrt( logNormalVariance );
             return exp / denom;
-        }
-
-        @Override
-        public double logEvaluate(
-            final Double input)
-        {
-            return this.logEvaluate((double) input);
         }
 
         @Override
@@ -479,20 +458,6 @@ public class LogNormalDistribution
         }
 
         @Override
-        public Double evaluate(
-            final Double input )
-        {
-            return this.evaluate( input.doubleValue() );
-        }        
-        
-        @Override
-        public double evaluateAsDouble(
-            final Double input)
-        {
-            return this.evaluate(input.doubleValue());
-        }
-
-        @Override
         public LogNormalDistribution.CDF getCDF()
         {
             return this;
@@ -502,13 +467,6 @@ public class LogNormalDistribution
         public LogNormalDistribution.PDF getDerivative()
         {
             return this.getProbabilityFunction();
-        }
-
-        @Override
-        public Double differentiate(
-            final Double input)
-        {
-            return this.getDerivative().evaluate(input);
         }
 
     }

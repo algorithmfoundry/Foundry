@@ -21,6 +21,7 @@ Changes since last release:
     * Added ArgumentChecker checks for positive and non-negative vectors, integer ranges and decimal minimums.
     * Added ArgumentChecker.assertIsNotEmpty for collections.
     * Added Evaluator.evaluateAll for evaluating collections in order.
+    * ParallelAlgorithm.getNumThreads now has a default implementation.
     * Upgraded XStream to 1.4.21. XML reading now allows only Foundry, MTJ and standard Java types by default.
     * On Java 17 and later, XStream needs --add-opens for java.base/java.util and java.base/java.lang.
     * MTJ products with a sparse matrix or vector now visit only stored entries and store no zeros (#34).
@@ -126,6 +127,7 @@ Changes since last release:
     * ObjectUtil.cloneSmart now copies arrays and objects that inherit their clone method, such as LinkedHashMap.
     * Fixed MTJ sparse matrix equals with a tolerance missing the last different element.
   * Learning:
+    * Distribution.sample and ProbabilityMassFunction.getEntropy now have default implementations.
     * Fixed Chebyshev and cosine distances ignoring some NaN elements.
     * Fixed normalized centroid creation modifying a zero first member.
     * Fixed OptimizedKMeansClusterer failing for empty clusters and in clone, and computing more distances than needed.
