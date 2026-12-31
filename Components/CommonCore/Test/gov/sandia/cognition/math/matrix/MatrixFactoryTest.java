@@ -120,6 +120,15 @@ public class MatrixFactoryTest
                 result.forEachEntry((i, j, value) ->
                     assertTrue(value != 0.0));
             }
+
+            // Bad indices are not allowed, even for a zero.
+            for (final int bad : new int[] {-1, 3})
+            {
+                assertThrows(RuntimeException.class, () -> factory.copyArray(
+                    3, 3, new int[] {bad}, new int[] {1}, new double[] {0.0}));
+                assertThrows(RuntimeException.class, () -> factory.copyArray(
+                    3, 3, new int[] {1}, new int[] {bad}, new double[] {0.0}));
+            }
         }
     }
 }
