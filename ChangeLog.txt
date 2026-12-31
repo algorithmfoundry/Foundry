@@ -91,6 +91,7 @@ Changes since last release:
     * Fixed the incomplete gamma and beta functions throwing exceptions for NaN. They now give NaN.
     * Fixed the incomplete gamma and beta functions failing for large parameters.
     * Fixed MutableInteger and MutableLong scaledPlusEquals and scaledMinusEquals not matching scaledPlus and scaledMinus.
+    * Added plus, minus, times and divide methods that take primitives to MutableInteger, MutableLong and MutableDouble (#62).
     * Fixed custom SparseVector dotTimes and dotTimesEquals failing for some sparse vectors.
     * Fixed custom SparseVector stack failing when a vector stores zeros.
     * Custom SparseVector outerProduct and subVector no longer store zeros.

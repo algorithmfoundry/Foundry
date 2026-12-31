@@ -461,4 +461,80 @@ public class MutableDoubleTest
 
     }
 
+    /**
+     * Test of plus and plusEquals methods with a double.
+     */
+    public void testPlusDouble()
+    {
+        for (final double x : this.getGoodValues())
+        {
+            for (final double y : this.getGoodValues())
+            {
+                final MutableDouble instance = new MutableDouble(x);
+                assertEquals(x + y, instance.plus(y).getValue(), 0.0);
+                assertEquals(x, instance.getValue(), 0.0);
+
+                instance.plusEquals(y);
+                assertEquals(x + y, instance.getValue(), 0.0);
+            }
+        }
+    }
+
+    /**
+     * Test of minus and minusEquals methods with a double.
+     */
+    public void testMinusDouble()
+    {
+        for (final double x : this.getGoodValues())
+        {
+            for (final double y : this.getGoodValues())
+            {
+                final MutableDouble instance = new MutableDouble(x);
+                assertEquals(x - y, instance.minus(y).getValue(), 0.0);
+                assertEquals(x, instance.getValue(), 0.0);
+
+                instance.minusEquals(y);
+                assertEquals(x - y, instance.getValue(), 0.0);
+            }
+        }
+    }
+
+    /**
+     * Test of times and timesEquals methods with a double.
+     */
+    public void testTimesDouble()
+    {
+        for (final double x : this.getGoodValues())
+        {
+            for (final double y : this.getGoodValues())
+            {
+                final MutableDouble instance = new MutableDouble(x);
+                assertEquals(x * y, instance.times(y).getValue(), 0.0);
+                assertEquals(x, instance.getValue(), 0.0);
+
+                instance.timesEquals(y);
+                assertEquals(x * y, instance.getValue(), 0.0);
+            }
+        }
+    }
+
+    /**
+     * Test of divide and divideEquals methods with a double.
+     */
+    public void testDivideDouble()
+    {
+        for (final double x : this.getGoodValues())
+        {
+            for (final double y : this.getGoodValues())
+            {
+                final MutableDouble instance = new MutableDouble(x);
+                assertEquals(x / y, instance.divide(y).getValue(), 0.0);
+                assertEquals(x, instance.getValue(), 0.0);
+
+                instance.divideEquals(y);
+                assertEquals(x / y, instance.getValue(), 0.0);
+            }
+        }
+    }
+
 }

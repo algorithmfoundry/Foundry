@@ -511,5 +511,94 @@ public class MutableLongTest
         }
     }
 
+    /**
+     * Test of plus and plusEquals methods with a long.
+     */
+    public void testPlusLong()
+    {
+        for (final long x : this.getGoodValues())
+        {
+            for (final long y : this.getGoodValues())
+            {
+                final MutableLong instance = new MutableLong(x);
+                assertEquals(x + y, instance.plus(y).getValue());
+                assertEquals(x, instance.getValue());
+
+                instance.plusEquals(y);
+                assertEquals(x + y, instance.getValue());
+            }
+        }
+    }
+
+    /**
+     * Test of minus and minusEquals methods with a long.
+     */
+    public void testMinusLong()
+    {
+        for (final long x : this.getGoodValues())
+        {
+            for (final long y : this.getGoodValues())
+            {
+                final MutableLong instance = new MutableLong(x);
+                assertEquals(x - y, instance.minus(y).getValue());
+                assertEquals(x, instance.getValue());
+
+                instance.minusEquals(y);
+                assertEquals(x - y, instance.getValue());
+            }
+        }
+    }
+
+    /**
+     * Test of times and timesEquals methods with a long.
+     */
+    public void testTimesLong()
+    {
+        for (final long x : this.getGoodValues())
+        {
+            for (final long y : this.getGoodValues())
+            {
+                final MutableLong instance = new MutableLong(x);
+                assertEquals(x * y, instance.times(y).getValue());
+                assertEquals(x, instance.getValue());
+
+                instance.timesEquals(y);
+                assertEquals(x * y, instance.getValue());
+            }
+        }
+
+        // Unlike with scale, values beyond the precision of a double are kept.
+        final long large = (1L << 53) + 1;
+        assertEquals(large, new MutableLong(large).times(1).getValue());
+    }
+
+    /**
+     * Test of divide and divideEquals methods with a long.
+     */
+    public void testDivideLong()
+    {
+        for (final long x : this.getGoodValues())
+        {
+            for (final long y : this.getGoodValues())
+            {
+                final MutableLong instance = new MutableLong(x);
+                if (y == 0)
+                {
+                    assertThrows(ArithmeticException.class,
+                        () -> instance.divide(y));
+                    assertThrows(ArithmeticException.class,
+                        () -> instance.divideEquals(y));
+                    assertEquals(x, instance.getValue());
+                    continue;
+                }
+
+                assertEquals(x / y, instance.divide(y).getValue());
+                assertEquals(x, instance.getValue());
+
+                instance.divideEquals(y);
+                assertEquals(x / y, instance.getValue());
+            }
+        }
+    }
 
 }
