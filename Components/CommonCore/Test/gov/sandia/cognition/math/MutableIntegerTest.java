@@ -499,5 +499,90 @@ public class MutableIntegerTest
         }
     }
 
+    /**
+     * Test of plus and plusEquals methods with an int.
+     */
+    public void testPlusInt()
+    {
+        for (final int x : this.getGoodValues())
+        {
+            for (final int y : this.getGoodValues())
+            {
+                final MutableInteger instance = new MutableInteger(x);
+                assertEquals(x + y, instance.plus(y).getValue());
+                assertEquals(x, instance.getValue());
+
+                instance.plusEquals(y);
+                assertEquals(x + y, instance.getValue());
+            }
+        }
+    }
+
+    /**
+     * Test of minus and minusEquals methods with an int.
+     */
+    public void testMinusInt()
+    {
+        for (final int x : this.getGoodValues())
+        {
+            for (final int y : this.getGoodValues())
+            {
+                final MutableInteger instance = new MutableInteger(x);
+                assertEquals(x - y, instance.minus(y).getValue());
+                assertEquals(x, instance.getValue());
+
+                instance.minusEquals(y);
+                assertEquals(x - y, instance.getValue());
+            }
+        }
+    }
+
+    /**
+     * Test of times and timesEquals methods with an int.
+     */
+    public void testTimesInt()
+    {
+        for (final int x : this.getGoodValues())
+        {
+            for (final int y : this.getGoodValues())
+            {
+                final MutableInteger instance = new MutableInteger(x);
+                assertEquals(x * y, instance.times(y).getValue());
+                assertEquals(x, instance.getValue());
+
+                instance.timesEquals(y);
+                assertEquals(x * y, instance.getValue());
+            }
+        }
+    }
+
+    /**
+     * Test of divide and divideEquals methods with an int.
+     */
+    public void testDivideInt()
+    {
+        for (final int x : this.getGoodValues())
+        {
+            for (final int y : this.getGoodValues())
+            {
+                final MutableInteger instance = new MutableInteger(x);
+                if (y == 0)
+                {
+                    assertThrows(ArithmeticException.class,
+                        () -> instance.divide(y));
+                    assertThrows(ArithmeticException.class,
+                        () -> instance.divideEquals(y));
+                    assertEquals(x, instance.getValue());
+                    continue;
+                }
+
+                assertEquals(x / y, instance.divide(y).getValue());
+                assertEquals(x, instance.getValue());
+
+                instance.divideEquals(y);
+                assertEquals(x / y, instance.getValue());
+            }
+        }
+    }
 
 }

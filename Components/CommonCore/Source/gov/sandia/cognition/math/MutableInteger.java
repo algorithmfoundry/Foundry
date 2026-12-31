@@ -221,11 +221,37 @@ public class MutableInteger
         return new MutableInteger(this.value + other.value);
     }
 
+    /**
+     * Adds a given integer to this value, giving a new object.
+     *
+     * @param   other
+     *      The integer to add.
+     * @return
+     *      A new {@code MutableInteger} with the sum.
+     */
+    public MutableInteger plus(
+        final int other)
+    {
+        return new MutableInteger(this.value + other);
+    }
+
     @Override
     public void plusEquals(
         final MutableInteger other)
     {
         this.value += other.value;
+    }
+
+    /**
+     * Adds a given integer to this value, changing this object.
+     *
+     * @param   other
+     *      The integer to add.
+     */
+    public void plusEquals(
+        final int other)
+    {
+        this.value += other;
     }
 
     @Override
@@ -235,11 +261,37 @@ public class MutableInteger
         return new MutableInteger(this.value - other.value);
     }
 
+    /**
+     * Subtracts a given integer from this value, giving a new object.
+     *
+     * @param   other
+     *      The integer to subtract.
+     * @return
+     *      A new {@code MutableInteger} with the difference.
+     */
+    public MutableInteger minus(
+        final int other)
+    {
+        return new MutableInteger(this.value - other);
+    }
+
     @Override
     public void minusEquals(
         final MutableInteger other)
     {
         this.value -= other.value;
+    }
+
+    /**
+     * Subtracts a given integer from this value, changing this object.
+     *
+     * @param   other
+     *      The integer to subtract.
+     */
+    public void minusEquals(
+        final int other)
+    {
+        this.value -= other;
     }
 
     @Override
@@ -249,11 +301,37 @@ public class MutableInteger
         return new MutableInteger(this.value * other.value);
     }
 
+    /**
+     * Multiplies this value by a given integer, giving a new object.
+     *
+     * @param   other
+     *      The integer to multiply by.
+     * @return
+     *      A new {@code MutableInteger} with the product.
+     */
+    public MutableInteger times(
+        final int other)
+    {
+        return new MutableInteger(this.value * other);
+    }
+
     @Override
     public void timesEquals(
         final MutableInteger other)
     {
         this.value *= other.value;
+    }
+
+    /**
+     * Multiplies this value by a given integer, changing this object.
+     *
+     * @param   other
+     *      The integer to multiply by.
+     */
+    public void timesEquals(
+        final int other)
+    {
+        this.value *= other;
     }
 
     @Override
@@ -263,11 +341,38 @@ public class MutableInteger
         return new MutableInteger(this.value / other.value);
     }
 
+    /**
+     * Divides this value by a given integer, giving a new object.
+     *
+     * @param   other
+     *      The integer to divide by. Must not be zero.
+     * @return
+     *      A new {@code MutableInteger} with the quotient, rounded toward
+     *      zero.
+     */
+    public MutableInteger divide(
+        final int other)
+    {
+        return new MutableInteger(this.value / other);
+    }
+
     @Override
     public void divideEquals(
         final MutableInteger other)
     {
         this.value /= other.value;
+    }
+
+    /**
+     * Divides this value by a given integer, changing this object.
+     *
+     * @param   other
+     *      The integer to divide by. Must not be zero.
+     */
+    public void divideEquals(
+        final int other)
+    {
+        this.value /= other;
     }
 
     @Override

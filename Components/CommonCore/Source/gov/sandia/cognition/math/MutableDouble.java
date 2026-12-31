@@ -218,11 +218,37 @@ public class MutableDouble
         return new MutableDouble(this.value + other.value);
     }
 
+    /**
+     * Adds a given double to this value, giving a new object.
+     *
+     * @param   other
+     *      The double to add.
+     * @return
+     *      A new {@code MutableDouble} with the sum.
+     */
+    public MutableDouble plus(
+        final double other)
+    {
+        return new MutableDouble(this.value + other);
+    }
+
     @Override
     public void plusEquals(
         final MutableDouble other)
     {
         this.value += other.value;
+    }
+
+    /**
+     * Adds a given double to this value, changing this object.
+     *
+     * @param   other
+     *      The double to add.
+     */
+    public void plusEquals(
+        final double other)
+    {
+        this.value += other;
     }
 
     @Override
@@ -232,11 +258,37 @@ public class MutableDouble
         return new MutableDouble(this.value - other.value);
     }
 
+    /**
+     * Subtracts a given double from this value, giving a new object.
+     *
+     * @param   other
+     *      The double to subtract.
+     * @return
+     *      A new {@code MutableDouble} with the difference.
+     */
+    public MutableDouble minus(
+        final double other)
+    {
+        return new MutableDouble(this.value - other);
+    }
+
     @Override
     public void minusEquals(
         final MutableDouble other)
     {
         this.value -= other.value;
+    }
+
+    /**
+     * Subtracts a given double from this value, changing this object.
+     *
+     * @param   other
+     *      The double to subtract.
+     */
+    public void minusEquals(
+        final double other)
+    {
+        this.value -= other;
     }
 
     @Override
@@ -246,11 +298,37 @@ public class MutableDouble
         return new MutableDouble(this.value * other.value);
     }
 
+    /**
+     * Multiplies this value by a given double, giving a new object.
+     *
+     * @param   other
+     *      The double to multiply by.
+     * @return
+     *      A new {@code MutableDouble} with the product.
+     */
+    public MutableDouble times(
+        final double other)
+    {
+        return new MutableDouble(this.value * other);
+    }
+
     @Override
     public void timesEquals(
         final MutableDouble other)
     {
         this.value *= other.value;
+    }
+
+    /**
+     * Multiplies this value by a given double, changing this object.
+     *
+     * @param   other
+     *      The double to multiply by.
+     */
+    public void timesEquals(
+        final double other)
+    {
+        this.value *= other;
     }
 
     @Override
@@ -260,11 +338,37 @@ public class MutableDouble
         return new MutableDouble(this.value / other.value);
     }
 
+    /**
+     * Divides this value by a given double, giving a new object.
+     *
+     * @param   other
+     *      The double to divide by.
+     * @return
+     *      A new {@code MutableDouble} with the quotient.
+     */
+    public MutableDouble divide(
+        final double other)
+    {
+        return new MutableDouble(this.value / other);
+    }
+
     @Override
     public void divideEquals(
         final MutableDouble other)
     {
         this.value /= other.value;
+    }
+
+    /**
+     * Divides this value by a given double, changing this object.
+     *
+     * @param   other
+     *      The double to divide by.
+     */
+    public void divideEquals(
+        final double other)
+    {
+        this.value /= other;
     }
     
     @Override

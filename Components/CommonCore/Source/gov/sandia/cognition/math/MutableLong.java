@@ -220,11 +220,37 @@ public class MutableLong
         return new MutableLong(this.value + other.value);
     }
 
+    /**
+     * Adds a given long to this value, giving a new object.
+     *
+     * @param   other
+     *      The long to add.
+     * @return
+     *      A new {@code MutableLong} with the sum.
+     */
+    public MutableLong plus(
+        final long other)
+    {
+        return new MutableLong(this.value + other);
+    }
+
     @Override
     public void plusEquals(
         final MutableLong other)
     {
         this.value += other.value;
+    }
+
+    /**
+     * Adds a given long to this value, changing this object.
+     *
+     * @param   other
+     *      The long to add.
+     */
+    public void plusEquals(
+        final long other)
+    {
+        this.value += other;
     }
 
     @Override
@@ -234,11 +260,37 @@ public class MutableLong
         return new MutableLong(this.value - other.value);
     }
 
+    /**
+     * Subtracts a given long from this value, giving a new object.
+     *
+     * @param   other
+     *      The long to subtract.
+     * @return
+     *      A new {@code MutableLong} with the difference.
+     */
+    public MutableLong minus(
+        final long other)
+    {
+        return new MutableLong(this.value - other);
+    }
+
     @Override
     public void minusEquals(
         final MutableLong other)
     {
         this.value -= other.value;
+    }
+
+    /**
+     * Subtracts a given long from this value, changing this object.
+     *
+     * @param   other
+     *      The long to subtract.
+     */
+    public void minusEquals(
+        final long other)
+    {
+        this.value -= other;
     }
 
     @Override
@@ -248,11 +300,37 @@ public class MutableLong
         return new MutableLong(this.value * other.value);
     }
 
+    /**
+     * Multiplies this value by a given long, giving a new object.
+     *
+     * @param   other
+     *      The long to multiply by.
+     * @return
+     *      A new {@code MutableLong} with the product.
+     */
+    public MutableLong times(
+        final long other)
+    {
+        return new MutableLong(this.value * other);
+    }
+
     @Override
     public void timesEquals(
         final MutableLong other)
     {
         this.value *= other.value;
+    }
+
+    /**
+     * Multiplies this value by a given long, changing this object.
+     *
+     * @param   other
+     *      The long to multiply by.
+     */
+    public void timesEquals(
+        final long other)
+    {
+        this.value *= other;
     }
 
     @Override
@@ -262,11 +340,38 @@ public class MutableLong
         return new MutableLong(this.value / other.value);
     }
 
+    /**
+     * Divides this value by a given long, giving a new object.
+     *
+     * @param   other
+     *      The long to divide by. Must not be zero.
+     * @return
+     *      A new {@code MutableLong} with the quotient, rounded toward
+     *      zero.
+     */
+    public MutableLong divide(
+        final long other)
+    {
+        return new MutableLong(this.value / other);
+    }
+
     @Override
     public void divideEquals(
         final MutableLong other)
     {
         this.value /= other.value;
+    }
+
+    /**
+     * Divides this value by a given long, changing this object.
+     *
+     * @param   other
+     *      The long to divide by. Must not be zero.
+     */
+    public void divideEquals(
+        final long other)
+    {
+        this.value /= other;
     }
 
     @Override
