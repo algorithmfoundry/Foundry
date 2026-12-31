@@ -168,7 +168,8 @@ abstract public class IterativeMatrixSolver<Operator extends MatrixVectorMultipl
      * is contained in function).
      *
      * @param function Matrix wrapper
-     * @return The input b and resulting x found.
+     * @return The x found, as both the input and the output. Unlike for other
+     * minimizers, the output is not the value of the function for the input.
      */
     @Override
     final public InputOutputPair<Vector, Vector> learn(

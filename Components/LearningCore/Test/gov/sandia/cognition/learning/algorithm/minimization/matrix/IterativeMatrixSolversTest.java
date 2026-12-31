@@ -343,6 +343,26 @@ public class IterativeMatrixSolversTest
     }
 
     /**
+     * Tests that both parts of the result are the solution, not the initial
+     * guess.
+     */
+    @Test
+    public void testLearnResult()
+    {
+        final Vector guess = new DenseVector(new double[] { 2, 1 });
+        final Vector rhs = new DenseVector(new double[] { 1, 2 });
+        final Vector solution =
+            new DenseVector(new double[] { 1.0 / 11.0, 7.0 / 11.0 });
+        for (final IterativeMatrixSolver<?> solver : createSolvers(guess, rhs))
+        {
+            final InputOutputPair<Vector, Vector> result = learn(solver);
+            assertSame(result, solver.getResult());
+            assertEquals(solution, result.getInput(), 1e-6);
+            assertEquals(solution, result.getOutput(), 1e-6);
+        }
+    }
+
+    /**
      * Tests starting from the exact answer, where there is no direction left
      * to move in, and a right-hand side of zero, where that is the default.
      */
