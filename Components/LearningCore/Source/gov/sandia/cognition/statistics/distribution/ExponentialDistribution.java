@@ -256,20 +256,6 @@ public class ExponentialDistribution
         }
 
         @Override
-        public Double evaluate(
-            Double input)
-        {
-            return this.evaluate( input.doubleValue() );
-        }
-        
-        @Override
-        public double evaluateAsDouble(
-            final Double input)
-        {
-            return this.evaluate(input.doubleValue());
-        }
-
-        @Override
         public double evaluate(
             final double input)
         {
@@ -281,13 +267,6 @@ public class ExponentialDistribution
             {
                 return this.rate * Math.exp( -input * this.rate );
             }
-        }
-
-        @Override
-        public double logEvaluate(
-            final Double input)
-        {
-            return this.logEvaluate((double) input);
         }
 
         @Override
@@ -354,20 +333,6 @@ public class ExponentialDistribution
         }
         
         @Override
-        public Double evaluate(
-            final Double input)
-        {
-            return this.evaluate(input.doubleValue());
-        }
-        
-        @Override
-        public double evaluateAsDouble(
-            final Double input)
-        {
-            return this.evaluate(input.doubleValue());
-        }
-
-        @Override
         public double evaluate(
             final double input)
         {
@@ -391,13 +356,6 @@ public class ExponentialDistribution
         public ExponentialDistribution.PDF getDerivative()
         {
             return this.getProbabilityFunction();
-        }
-
-        @Override
-        public Double differentiate(
-            final Double input)
-        {
-            return this.getDerivative().evaluate(input);
         }
 
         @Override

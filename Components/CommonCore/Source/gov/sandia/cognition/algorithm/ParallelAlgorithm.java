@@ -53,6 +53,9 @@ public interface ParallelAlgorithm
      * @return
      *      Number of threads in the thread pool
      */
-    public int getNumThreads();
+    public default int getNumThreads()
+    {
+        return ParallelUtil.getNumThreads(this);
+    }
 
 }

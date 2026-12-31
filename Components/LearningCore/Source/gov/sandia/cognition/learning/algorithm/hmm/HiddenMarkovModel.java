@@ -364,23 +364,6 @@ public class HiddenMarkovModel<ObservationType>
     }
 
     @Override
-    public ObservationType sample(
-        Random random)
-    {
-        return CollectionUtil.getFirst( this.sample(random, 1) );
-    }
-
-    @Override
-    public ArrayList<ObservationType> sample(
-        Random random,
-        int numSamples )
-    {
-        final ArrayList<ObservationType> samples = new ArrayList<ObservationType>(numSamples);
-        this.sampleInto(random, numSamples, samples);
-        return samples;
-    }
-
-    @Override
     public void sampleInto(
         final Random random,
         final int sampleCount,

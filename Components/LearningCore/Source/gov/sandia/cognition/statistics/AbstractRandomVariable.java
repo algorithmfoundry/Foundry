@@ -14,10 +14,8 @@
 
 package gov.sandia.cognition.statistics;
 
-import gov.sandia.cognition.collection.CollectionUtil;
 import gov.sandia.cognition.math.AbstractRing;
 import gov.sandia.cognition.util.Randomized;
-import java.util.Random;
 
 /**
  * Partial implementation of RandomVariable.
@@ -31,12 +29,5 @@ public abstract class AbstractRandomVariable<DataType>
     implements RandomVariable<DataType>,
     Randomized
 {    
-    
-    @Override
-    public DataType sample(
-        final Random random )
-    {
-        return CollectionUtil.getFirst( this.sample( random, 1 ) );
-    }
     
 }

@@ -53,6 +53,9 @@ public interface ProbabilityMassFunction<DataType>
      *
      * @return The entropy of the values in the histogram.
      */
-    public double getEntropy();
+    public default double getEntropy()
+    {
+        return ProbabilityMassFunctionUtil.getEntropy(this);
+    }
     
 }

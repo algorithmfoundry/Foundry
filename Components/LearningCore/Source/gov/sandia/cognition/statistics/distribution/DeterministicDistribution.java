@@ -23,7 +23,6 @@ import gov.sandia.cognition.statistics.AbstractClosedFormUnivariateDistribution;
 import gov.sandia.cognition.statistics.ClosedFormDiscreteUnivariateDistribution;
 import gov.sandia.cognition.statistics.ClosedFormCumulativeDistributionFunction;
 import gov.sandia.cognition.statistics.ProbabilityMassFunction;
-import gov.sandia.cognition.statistics.ProbabilityMassFunctionUtil;
 import gov.sandia.cognition.util.ArgumentChecker;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -227,12 +226,6 @@ public class DeterministicDistribution
         }
 
         @Override
-        public double getEntropy()
-        {
-            return ProbabilityMassFunctionUtil.getEntropy(this);
-        }
-
-        @Override
         public double logEvaluate(
             final Double input)
         {
@@ -292,20 +285,6 @@ public class DeterministicDistribution
             super( other );
         }
         
-        @Override
-        public Double evaluate(
-            final Double input )
-        {
-            return this.evaluate( input.doubleValue() );
-        }
-        
-        @Override
-        public double evaluateAsDouble(
-            final Double input)
-        {
-            return this.evaluate(input.doubleValue());
-        }
-
         @Override
         public double evaluate(
             final double input )

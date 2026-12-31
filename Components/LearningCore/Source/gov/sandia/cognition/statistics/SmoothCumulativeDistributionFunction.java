@@ -32,4 +32,11 @@ public interface SmoothCumulativeDistributionFunction
     @Override
     public UnivariateProbabilityDensityFunction getDerivative();
 
+    @Override
+    public default Double differentiate(
+        final Double input)
+    {
+        return this.getDerivative().evaluate(input);
+    }
+
 }

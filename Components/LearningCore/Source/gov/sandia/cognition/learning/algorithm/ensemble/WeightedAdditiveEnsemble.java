@@ -75,14 +75,6 @@ public class WeightedAdditiveEnsemble<InputType, MemberType extends Evaluator<? 
     }
 
     @Override
-    public Double evaluate(
-        final InputType input)
-    {
-        // Return the input evaluated as a double.
-        return this.evaluateAsDouble(input);
-    }
-
-    @Override
     public double evaluateAsDouble(
         final InputType input)
     {

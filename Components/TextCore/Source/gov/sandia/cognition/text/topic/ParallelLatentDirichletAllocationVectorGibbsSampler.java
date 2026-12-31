@@ -238,9 +238,4 @@ public class ParallelLatentDirichletAllocationVectorGibbsSampler
         this.threadPool = threadPool;
     }
 
-    @Override
-    public int getNumThreads()
-    {
-        return ParallelUtil.getNumThreads(this);
-    }
 }

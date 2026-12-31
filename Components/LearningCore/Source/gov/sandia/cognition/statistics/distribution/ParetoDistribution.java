@@ -339,20 +339,6 @@ public class ParetoDistribution
         }
 
         @Override
-        public Double evaluate(
-            Double input)
-        {
-            return this.evaluate(input.doubleValue());
-        }
-        
-        @Override
-        public double evaluateAsDouble(
-            final Double input)
-        {
-            return this.evaluate(input.doubleValue());
-        }
-
-        @Override
         public double evaluate(
             double input)
         {
@@ -376,13 +362,6 @@ public class ParetoDistribution
         public ParetoDistribution.PDF getDerivative()
         {
             return this.getProbabilityFunction();
-        }
-
-        @Override
-        public Double differentiate(
-            final Double input)
-        {
-            return this.getDerivative().evaluate(input);
         }
 
         @Override
@@ -457,13 +436,6 @@ public class ParetoDistribution
 
         @Override
         public double logEvaluate(
-            final Double input)
-        {
-            return this.logEvaluate((double) input);
-        }
-
-        @Override
-        public double logEvaluate(
             final double input)
         {
 //            if( input > this.scale )
@@ -477,20 +449,6 @@ public class ParetoDistribution
             {
                 return Math.log(0.0);
             }
-        }
-
-        @Override
-        public Double evaluate(
-            final Double input)
-        {
-            return this.evaluate(input.doubleValue());
-        }
-        
-        @Override
-        public double evaluateAsDouble(
-            final Double input)
-        {
-            return this.evaluate(input.doubleValue());
         }
 
         @Override

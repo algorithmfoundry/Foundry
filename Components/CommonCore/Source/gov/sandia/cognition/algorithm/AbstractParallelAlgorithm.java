@@ -69,11 +69,6 @@ public abstract class AbstractParallelAlgorithm
         return clone;
     }
 
-    public int getNumThreads()
-    {
-        return ParallelUtil.getNumThreads(this);
-    }
-
     public ThreadPoolExecutor getThreadPool()
     {
         if (this.threadPool == null)

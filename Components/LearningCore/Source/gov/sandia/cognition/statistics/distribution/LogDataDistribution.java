@@ -845,16 +845,6 @@ public class LogDataDistribution<KeyType>
         return result;
     }
 
-    @Override
-    public ArrayList<KeyType> sample(
-        final Random random,
-        final int numSamples)
-    {
-        final ArrayList<KeyType> result = new ArrayList<>(numSamples);
-        this.sampleInto(random, numSamples, result);
-        return result;
-    }
-
     /**
      * {@inheritDoc}
      *

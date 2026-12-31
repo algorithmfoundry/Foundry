@@ -292,20 +292,6 @@ public class InverseGammaDistribution
         }
 
         @Override
-        public Double evaluate(
-            final Double input)
-        {
-            return this.evaluate(input.doubleValue());
-        }
-        
-        @Override
-        public double evaluateAsDouble(
-            final Double input)
-        {
-            return this.evaluate(input.doubleValue());
-        }
-
-        @Override
         public double evaluate(
             final double input)
         {
@@ -329,13 +315,6 @@ public class InverseGammaDistribution
         public InverseGammaDistribution.PDF getDerivative()
         {
             return this.getProbabilityFunction();
-        }
-
-        @Override
-        public Double differentiate(
-            final Double input)
-        {
-            return this.getDerivative().evaluate(input);
         }
 
     }
@@ -389,13 +368,6 @@ public class InverseGammaDistribution
 
         @Override
         public double logEvaluate(
-            final Double input)
-        {
-            return this.logEvaluate((double) input);
-        }
-
-        @Override
-        public double logEvaluate(
             final double input)
         {
             if( input > 0.0 )
@@ -411,20 +383,6 @@ public class InverseGammaDistribution
             {
                 return Math.log(0.0);
             }
-        }
-
-        @Override
-        public Double evaluate(
-            final Double input)
-        {
-            return this.evaluate( input.doubleValue() );
-        }
-
-        @Override
-        public double evaluateAsDouble(
-            final Double input)
-        {
-            return this.evaluate(input.doubleValue());
         }
 
         @Override

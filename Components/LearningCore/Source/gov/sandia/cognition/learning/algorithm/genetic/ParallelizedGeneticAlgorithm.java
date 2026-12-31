@@ -121,16 +121,6 @@ public class ParallelizedGeneticAlgorithm <CostParametersType, GenomeType>
 
     
     /**
-     * Getter for #threads
-     * @return
-     * #threads 
-     */
-    public int getNumThreads()
-    {
-        return ParallelUtil.getNumThreads( this );
-    }
-    
-    /**
      * Creates the evaluation tasks to execute in parallel.
      *
      * @param   population

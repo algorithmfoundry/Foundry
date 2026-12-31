@@ -327,12 +327,6 @@ public class NegativeBinomialDistribution
         }
 
         @Override
-        public double getEntropy()
-        {
-            return ProbabilityMassFunctionUtil.getEntropy(this);
-        }
-
-        @Override
         public double logEvaluate(
             final Number input)
         {

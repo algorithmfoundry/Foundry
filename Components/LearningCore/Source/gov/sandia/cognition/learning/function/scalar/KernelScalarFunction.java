@@ -116,21 +116,6 @@ public class KernelScalarFunction<InputType>
 
     /**
      * Evaluates the given input vector as a double by:
-     * 
-     *     sum w_i * k(input, x_i)
-     *
-     * @param  input The input to categorize.
-     * @return The output categorization as a double where the sign is the
-     *         categorization.
-     */
-    public Double evaluate(
-        final InputType input)
-    {
-        return this.evaluateAsDouble(input);
-    }
-    
-    /**
-     * Evaluates the given input vector as a double by:
      *
      *     sum w_i * k(input, x_i)
      *

@@ -145,11 +145,6 @@ public class ParallelHiddenMarkovModel<ObservationType>
         this.threadPool = threadPool;
     }
 
-    public int getNumThreads()
-    {
-        return ParallelUtil.getNumThreads(this);
-    }
-
     /**
      * Observation likelihood tasks
      */

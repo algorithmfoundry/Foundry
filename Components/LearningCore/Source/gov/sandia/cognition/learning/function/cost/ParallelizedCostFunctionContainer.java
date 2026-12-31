@@ -248,11 +248,6 @@ public class ParallelizedCostFunctionContainer
         this.threadPool = threadPool;
     }
 
-    public int getNumThreads()
-    {
-        return ParallelUtil.getNumThreads( this );
-    }
-    
     /**
      * Creates the thread pool using the Foundry's global thread pool.
      */

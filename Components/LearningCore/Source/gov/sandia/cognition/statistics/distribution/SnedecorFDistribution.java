@@ -290,20 +290,6 @@ public class SnedecorFDistribution
             return evaluate( input, this.getV1(), this.getV2() );
         }
 
-        @Override
-        public Double evaluate(
-            final Double input )
-        {
-            return this.evaluate( input.doubleValue() );
-        }
-        
-        @Override
-        public double evaluateAsDouble(
-            final Double input)
-        {
-            return this.evaluate(input.doubleValue());
-        }
-        
         /**
          * Evaluates the F-distribution CDF(input,v1,v2)
          * @param input 

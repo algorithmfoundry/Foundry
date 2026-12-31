@@ -104,11 +104,6 @@ public class ParallelClusterDistortionMeasure<DataType,ClusterType extends Clust
         this.threadPool = threadPool;
     }
 
-    public int getNumThreads()
-    {
-        return ParallelUtil.getNumThreads( this );
-    }
-    
     /**
      * Task that computes the distortion for a single cluster, used for
      * parallelization.
