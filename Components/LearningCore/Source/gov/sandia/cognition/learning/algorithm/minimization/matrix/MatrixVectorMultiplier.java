@@ -18,6 +18,7 @@ import gov.sandia.cognition.annotation.PublicationType;
 import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.util.ObjectUtil;
 import java.io.Serializable;
 
 /**
@@ -105,22 +106,14 @@ public class MatrixVectorMultiplier
             return false;
         }
         MatrixVectorMultiplier other = (MatrixVectorMultiplier) o;
-        if ((m == null) && (other.m != null))
-        {
-            return false;
-        }
-        else if ((m != null) && !m.equals(other.m))
-        {
-            return false;
-        }
-        return true;
+        return ObjectUtil.equalsSafe(m, other.m);
     }
 
     @Override
     public int hashCode()
     {
         int hash = 1;
-        return hash * 17 + ((m == null) ? 0 : m.hashCode());
+        return hash * 17 + ObjectUtil.hashCodeSafe(m);
     }
 
 }

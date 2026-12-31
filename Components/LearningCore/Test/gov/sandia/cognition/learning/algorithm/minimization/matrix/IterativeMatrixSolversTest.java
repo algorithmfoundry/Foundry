@@ -4,6 +4,7 @@ package gov.sandia.cognition.learning.algorithm.minimization.matrix;
 import gov.sandia.cognition.algorithm.event.AbstractIterativeAlgorithmListener;
 import gov.sandia.cognition.algorithm.IterativeAlgorithm;
 import gov.sandia.cognition.algorithm.IterativeAlgorithmListener;
+import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.math.matrix.DimensionalityMismatchException;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
@@ -12,10 +13,14 @@ import gov.sandia.cognition.math.matrix.custom.DenseVector;
 import gov.sandia.cognition.math.matrix.custom.DiagonalMatrix;
 import gov.sandia.cognition.math.matrix.custom.SparseMatrix;
 import gov.sandia.cognition.math.matrix.custom.SparseVector;
+import java.lang.reflect.Field;
+import java.lang.reflect.Modifier;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import gov.sandia.cognition.testutil.EqualsChecker;
 import java.util.Random;
+import java.util.Set;
 import org.junit.Test;
 
 import static gov.sandia.cognition.testutil.AssertUtil.*;
@@ -759,6 +764,129 @@ public class IterativeMatrixSolversTest
             .addGroup(new OverconstrainedConjugateGradientMatrixMinimizer(
                 x, b, 1e-5))
             .check();
+    }
+
+    /**
+     * Tests that the equals and hashCode methods of each solver use every
+     * field that it changes while it learns, whether or not it is null.
+     *
+     * @throws IllegalAccessException If a field can't be set.
+     */
+    @Test
+    public void testEqualsFields()
+        throws IllegalAccessException
+    {
+        final Vector guess = new DenseVector(2);
+        final Vector rhs = new DenseVector(new double[] {1, 2});
+        for (int i = 0; i < createSolvers(guess, rhs).size(); i++)
+        {
+            final Class<?> type = createSolvers(guess, rhs).get(i).getClass();
+            for (final Field field : type.getDeclaredFields())
+            {
+                // The minimizer computes AtransB from other fields, so its
+                // equals method leaves it out.
+                if (!field.isSynthetic()
+                    && !Modifier.isStatic(field.getModifiers())
+                    && !field.getName().equals("AtransB"))
+                {
+                    checkEqualsField(field, createSolvers(guess, rhs).get(i),
+                        createSolvers(guess, rhs).get(i));
+                }
+            }
+            for (final Field field
+                : IterativeMatrixSolver.class.getDeclaredFields())
+            {
+                if (field.getName().equals("x0")
+                    || field.getName().equals("rhs")
+                    || field.getName().equals("result")
+                    || field.getName().equals("listeners"))
+                {
+                    checkEqualsField(field, createSolvers(guess, rhs).get(i),
+                        createSolvers(guess, rhs).get(i));
+                }
+            }
+        }
+    }
+
+    /**
+     * Checks that two equal solvers differ when one has another value for a
+     * field, and are equal again when both have it.
+     *
+     * @param field The field to set.
+     * @param first The first solver.
+     * @param second The second solver.
+     * @throws IllegalAccessException If the field can't be set.
+     */
+    private static void checkEqualsField(
+        final Field field,
+        final IterativeMatrixSolver<?> first,
+        final IterativeMatrixSolver<?> second)
+        throws IllegalAccessException
+    {
+        field.setAccessible(true);
+        assertEquals(first, second);
+        final Object value = createValue(field);
+        field.set(first, value);
+        assertFalse(field.toString(), first.equals(second));
+        assertFalse(field.toString(), second.equals(first));
+        assertNotEquals(field.toString(), first.hashCode(), second.hashCode());
+        // Input-output pairs don't define equals, so share the same one.
+        field.set(second, value instanceof InputOutputPair
+            ? value : createValue(field));
+        assertEquals(first, second);
+        assertEquals(first.hashCode(), second.hashCode());
+
+        if (!field.getType().isPrimitive())
+        {
+            // The method must also handle a null on either side.
+            field.set(first, null);
+            assertFalse(field.toString(), first.equals(second));
+            assertFalse(field.toString(), second.equals(first));
+            field.set(second, null);
+            assertEquals(first, second);
+            assertEquals(first.hashCode(), second.hashCode());
+        }
+    }
+
+    /**
+     * Creates a value for a field of a solver. It is equal each time, but is
+     * not the same object.
+     *
+     * @param field The field.
+     * @return The value.
+     */
+    private static Object createValue(
+        final Field field)
+    {
+        final DiagonalMatrix matrix = new DiagonalMatrix(2);
+        matrix.setElement(0, 0, 3.0);
+        matrix.setElement(1, 1, 4.0);
+        final Vector vector = new DenseVector(new double[] {5, 6});
+        final Class<?> type = field.getType();
+        if (type == double.class)
+        {
+            return 7.0;
+        }
+        else if (type == Vector.class)
+        {
+            return vector;
+        }
+        else if (type == Set.class)
+        {
+            return Collections.singleton("listener");
+        }
+        else if (type == OverconstrainedMatrixVectorMultiplier.class)
+        {
+            return new OverconstrainedMatrixVectorMultiplier(matrix);
+        }
+        else if (MatrixVectorMultiplier.class.isAssignableFrom(type))
+        {
+            return new MatrixVectorMultiplierDiagonalPreconditioner(matrix);
+        }
+        else
+        {
+            return DefaultInputOutputPair.create(vector, vector);
+        }
     }
 
     /**
