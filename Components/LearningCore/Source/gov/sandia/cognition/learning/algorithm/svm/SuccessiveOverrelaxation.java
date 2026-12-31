@@ -91,11 +91,10 @@ public class SuccessiveOverrelaxation<InputType>
     protected ArrayList<Entry> entries;
     
     /**
-     * The mapping of weight objects to non-zero weighted examples 
-     * (support vectors).
+     * The mapping of the index of each entry with a non-zero weight (support
+     * vector) to the entry.
      */
-    protected LinkedHashMap<InputOutputPair<? extends InputType, ? extends Boolean>, Entry> 
-        supportsMap;
+    protected LinkedHashMap<Integer, Entry> supportsMap;
     
     /**
      * Creates a new instance of {@code SuccessiveOverrelaxation}.
@@ -173,12 +172,12 @@ public class SuccessiveOverrelaxation<InputType>
         {
             if (example != null && example.getOutput() != null)
             {
-                this.entries.add(new Entry(example));
+                this.entries.add(new Entry(this.entries.size(), example));
             }
         }
         
         this.setSupportsMap(
-            new LinkedHashMap<InputOutputPair<? extends InputType, ? extends Boolean>, Entry>());
+            new LinkedHashMap<Integer, Entry>());
         
         // We set up the binary categorizer we are building to use the
         // support vectors data structure as the basis for categorization. We
@@ -305,7 +304,7 @@ public class SuccessiveOverrelaxation<InputType>
             if (!entry.supportInserted)
             {
                 // The entry is now a support, so add it to the map.
-                this.supportsMap.put(entry.example, entry);
+                this.supportsMap.put(entry.index, entry);
                 entry.supportInserted = true;
             }
             // else - Entry is already a support.
@@ -316,7 +315,7 @@ public class SuccessiveOverrelaxation<InputType>
             {
                 // The entry is no longer a support, so remove it from the
                 // map.
-                this.supportsMap.remove(entry.example);
+                this.supportsMap.remove(entry.index);
                 entry.supportInserted = false;
             }
             // else - Entry is already not a support.
@@ -484,24 +483,24 @@ public class SuccessiveOverrelaxation<InputType>
     }
     
     /**
-     * Gets the mapping of examples to weight objects (support vectors).
+     * Gets the mapping of the index of each entry that is a support vector
+     * to the entry.
      *
-     * @return The mapping of examples to weight objects.
+     * @return The mapping of entry indices to entries.
      */
-    protected LinkedHashMap<InputOutputPair<? extends InputType, ? extends Boolean>, Entry> 
-        getSupportsMap()
+    protected LinkedHashMap<Integer, Entry> getSupportsMap()
     {
         return supportsMap;
     }
 
     /**
-     * Gets the mapping of examples to weight objects (support vectors).
+     * Sets the mapping of the index of each entry that is a support vector
+     * to the entry.
      *
-     * @param  supportsMap The mapping of examples to weight objects.
+     * @param  supportsMap The mapping of entry indices to entries.
      */
     protected void setSupportsMap(
-        final LinkedHashMap<InputOutputPair<? extends InputType, ? extends Boolean>, Entry> 
-            supportsMap)
+        final LinkedHashMap<Integer, Entry> supportsMap)
     {
         this.supportsMap = supportsMap;
     }
@@ -548,6 +547,12 @@ public class SuccessiveOverrelaxation<InputType>
         extends DefaultWeightedValue<InputType>
         implements Comparable<Entry>
     {
+        /**
+         * The index of the entry in the order of the data. It identifies the
+         * entry, since the data can have equal examples.
+         */
+        protected int index;
+
         /** The example the data pertains to. */
         protected InputOutputPair<? extends InputType, ? extends Boolean> example;
         
@@ -584,14 +589,17 @@ public class SuccessiveOverrelaxation<InputType>
         /**
          * Creates a new {@code Entry} for the given example.
          * 
+         * @param   index The index of the entry in the order of the data.
          * @param   example The example to create the entry for.
          */
         protected Entry(
+            final int index,
             final InputOutputPair<? extends InputType, ? extends Boolean> example)
         {
             super(example.getInput(), 0.0);
             
             InputType input = example.getInput();
+            this.index = index;
             this.example = example;
             this.output = example.getOutput();
             this.outputDouble = this.output ? +1.0 : -1.0;

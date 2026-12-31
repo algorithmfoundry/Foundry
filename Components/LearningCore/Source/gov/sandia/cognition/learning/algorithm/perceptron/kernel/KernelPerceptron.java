@@ -88,9 +88,9 @@ public class KernelPerceptron<InputType>
     /** The number of errors on the most recent iteration. */
     private int errorCount;
 
-    /** The mapping of weight objects to non-zero weighted examples 
-     *  (support vectors). */
-    private LinkedHashMap<InputOutputPair<? extends InputType, ? extends Boolean>, DefaultWeightedValue<InputType>> supportsMap;
+    /** The mapping of the index of each example with a non-zero weight (support
+     *  vector) to its weight object. */
+    private LinkedHashMap<Integer, DefaultWeightedValue<InputType>> supportsMap;
 
     /**
      * Creates a new instance of KernelPerceptron.
@@ -163,7 +163,7 @@ public class KernelPerceptron<InputType>
 
         // Set up the learning variables.
         this.setErrorCount(validCount);
-        this.setSupportsMap(new LinkedHashMap<InputOutputPair<? extends InputType, ? extends Boolean>, DefaultWeightedValue<InputType>>());
+        this.setSupportsMap(new LinkedHashMap<Integer, DefaultWeightedValue<InputType>>());
         this.setResult(new DefaultKernelBinaryCategorizer<InputType>(
             this.getKernel(), this.getSupportsMap().values(), 0.0));
 
@@ -177,8 +177,10 @@ public class KernelPerceptron<InputType>
         this.setErrorCount(0);
 
         // Loop over all the training instances.
+        int index = -1;
         for (InputOutputPair<? extends InputType, ? extends Boolean> example : this.getData())
         {
+            index++;
             if (example == null)
             {
                 continue;
@@ -204,7 +206,7 @@ public class KernelPerceptron<InputType>
                 // If the weight exists get it from the support for the 
                 // example.
                 DefaultWeightedValue<InputType> support =
-                    this.supportsMap.get(example);
+                    this.supportsMap.get(index);
                 if (support != null)
                 {
                     weight = support.getWeight();
@@ -229,12 +231,12 @@ public class KernelPerceptron<InputType>
                 {
                     // Add a support for this example.
                     support = new DefaultWeightedValue<InputType>(input, weight);
-                    this.supportsMap.put(example, support);
+                    this.supportsMap.put(index, support);
                 }
                 else if (weight == 0.0)
                 {
                     // This example is no longer a support.
-                    this.supportsMap.remove(example);
+                    this.supportsMap.remove(index);
                 }
                 else
                 {
@@ -381,22 +383,24 @@ public class KernelPerceptron<InputType>
     }
 
     /**
-     * Gets the mapping of examples to weight objects (support vectors).
+     * Gets the mapping of the index of each example that is a support vector
+     * to its weight object.
      *
-     * @return The mapping of examples to weight objects.
+     * @return The mapping of example indices to weight objects.
      */
-    protected LinkedHashMap<InputOutputPair<? extends InputType, ? extends Boolean>, DefaultWeightedValue<InputType>> getSupportsMap()
+    protected LinkedHashMap<Integer, DefaultWeightedValue<InputType>> getSupportsMap()
     {
         return supportsMap;
     }
 
     /**
-     * Gets the mapping of examples to weight objects (support vectors).
+     * Sets the mapping of the index of each example that is a support vector
+     * to its weight object.
      *
-     * @param  supportsMap The mapping of examples to weight objects.
+     * @param  supportsMap The mapping of example indices to weight objects.
      */
     protected void setSupportsMap(
-        final LinkedHashMap<InputOutputPair<? extends InputType, ? extends Boolean>, DefaultWeightedValue<InputType>> supportsMap)
+        final LinkedHashMap<Integer, DefaultWeightedValue<InputType>> supportsMap)
     {
         this.supportsMap = supportsMap;
     }

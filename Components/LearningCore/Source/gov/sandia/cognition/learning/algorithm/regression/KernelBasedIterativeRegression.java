@@ -89,9 +89,9 @@ public class KernelBasedIterativeRegression<InputType>
     /** The number of errors on the most recent iteration. */
     private int errorCount;
 
-    /** The mapping of weight objects to non-zero weighted examples 
-     *  (support vectors). */
-    private transient LinkedHashMap<InputOutputPair<? extends InputType, Double>, DefaultWeightedValue<InputType>> supportsMap;
+    /** The mapping of the index of each example with a non-zero weight (support
+     *  vector) to its weight object. */
+    private transient LinkedHashMap<Integer, DefaultWeightedValue<InputType>> supportsMap;
 
     /**
      * Creates a new instance of KernelBasedIterativeRegression.
@@ -171,7 +171,7 @@ public class KernelBasedIterativeRegression<InputType>
 
         // Set up the learning variables.
         this.setErrorCount( validCount );
-        this.setSupportsMap( new LinkedHashMap<InputOutputPair<? extends InputType, Double>, DefaultWeightedValue<InputType>>() );
+        this.setSupportsMap( new LinkedHashMap<Integer, DefaultWeightedValue<InputType>>() );
         this.setResult( new KernelScalarFunction<InputType>(
             this.getKernel(), this.getSupportsMap().values(), 0.0 ) );
 
@@ -194,8 +194,10 @@ public class KernelBasedIterativeRegression<InputType>
         }
 
         // Loop over all the training instances.
+        int index = -1;
         for (InputOutputPair<? extends InputType, Double> example : this.getData())
         {
+            index++;
             if (example == null)
             {
                 continue;
@@ -226,7 +228,7 @@ public class KernelBasedIterativeRegression<InputType>
             // Also a check is made such that the weight value (alpha_i) is
             // not updated when the prediction error is less than the minimum
             // sensitivity.
-            DefaultWeightedValue<InputType> support = this.supportsMap.get( example );
+            DefaultWeightedValue<InputType> support = this.supportsMap.get( index );
             final double oldWeight = support == null ? 0.0 : support.getWeight();
 
             double newWeight = oldWeight;
@@ -304,12 +306,12 @@ public class KernelBasedIterativeRegression<InputType>
                 {
                     // Add a support for this example.
                     support = new DefaultWeightedValue<InputType>( input, newWeight );
-                    this.supportsMap.put( example, support );
+                    this.supportsMap.put( index, support );
                 }
                 else if (newWeight == 0.0)
                 {
                     // This example is no longer a support.
-                    this.supportsMap.remove( example );
+                    this.supportsMap.remove( index );
                 }
                 else
                 {
@@ -400,22 +402,24 @@ public class KernelBasedIterativeRegression<InputType>
     }
 
     /**
-     * Gets the mapping of examples to weight objects (support vectors).
+     * Gets the mapping of the index of each example that is a support vector
+     * to its weight object.
      *
-     * @return The mapping of examples to weight objects.
+     * @return The mapping of example indices to weight objects.
      */
-    protected LinkedHashMap<InputOutputPair<? extends InputType, Double>, DefaultWeightedValue<InputType>> getSupportsMap()
+    protected LinkedHashMap<Integer, DefaultWeightedValue<InputType>> getSupportsMap()
     {
         return supportsMap;
     }
 
     /**
-     * Gets the mapping of examples to weight objects (support vectors).
+     * Sets the mapping of the index of each example that is a support vector
+     * to its weight object.
      *
-     * @param  supportsMap The mapping of examples to weight objects.
+     * @param  supportsMap The mapping of example indices to weight objects.
      */
     protected void setSupportsMap(
-        final LinkedHashMap<InputOutputPair<? extends InputType, Double>, DefaultWeightedValue<InputType>> supportsMap )
+        final LinkedHashMap<Integer, DefaultWeightedValue<InputType>> supportsMap )
     {
         this.supportsMap = supportsMap;
     }
