@@ -202,6 +202,27 @@ public class BetaDistributionTest
     }
 
     /**
+     * Tests sampling with parameters so small that both of the gamma samples
+     * it uses can round to zero.
+     */
+    public void testSampleSmallParameters()
+    {
+        final double[][] parameters = {{0.001, 0.002}, {1.0e-5, 1.0e-5},
+            {3.0e-300, 1.0e-300}};
+        for (final double[] p : parameters)
+        {
+            final BetaDistribution instance = new BetaDistribution(p[0], p[1]);
+            double sum = 0.0;
+            for (final double sample : instance.sampleAsDoubles(RANDOM, 10000))
+            {
+                assertTrue(sample >= 0.0 && sample <= 1.0);
+                sum += sample;
+            }
+            assertEquals(instance.getMeanAsDouble(), sum / 10000, 0.02);
+        }
+    }
+
+    /**
      * Learner
      */
     public void testLearner()

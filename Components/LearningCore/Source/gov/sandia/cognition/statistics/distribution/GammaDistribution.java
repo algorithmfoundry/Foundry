@@ -380,6 +380,27 @@ public class GammaDistribution
     }
     
     /**
+     * Samples the logarithm of a gamma-distributed value with a scale of one.
+     * A gamma sample itself can round to zero for a small shape.
+     *
+     * @param   shape
+     *      The shape. Must be positive.
+     * @param   random
+     *      The random number generator.
+     * @return
+     *      The logarithm of a sample from the gamma distribution.
+     */
+    static double sampleStandardLog(
+        final double shape,
+        final Random random)
+    {
+        // A gamma sample is distributed as one whose shape is larger by one,
+        // times u^(1 / shape), for u uniform on (0, 1].
+        return Math.log(sampleStandard(shape + 1.0, random))
+            + Math.log(1.0 - random.nextDouble()) / shape;
+    }
+
+    /**
      * Provides a single sample from a Gamma distribution with the given shape
      * and a scale of 1.
      * 

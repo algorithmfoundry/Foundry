@@ -134,7 +134,29 @@ public class BetaDistribution
     {
         final double x = GammaDistribution.sampleStandard(this.alpha, random);
         final double y = GammaDistribution.sampleStandard(this.beta, random);
-        return x / (x + y);
+        final double sum = x + y;
+        // Both can round to zero when alpha and beta are small.
+        return sum > 0.0 ? x / sum : this.sampleInLogSpace(random);
+    }
+
+    /**
+     * Samples using the logarithms of gamma samples. This is slower than using
+     * the gamma samples themselves, but works however small alpha and beta
+     * are.
+     *
+     * @param   random
+     *      The random number generator.
+     * @return
+     *      A sample from this distribution.
+     */
+    private double sampleInLogSpace(
+        final Random random)
+    {
+        final double logX =
+            GammaDistribution.sampleStandardLog(this.alpha, random);
+        final double logY =
+            GammaDistribution.sampleStandardLog(this.beta, random);
+        return 1.0 / (1.0 + Math.exp(logY - logX));
     }
     
     @Override

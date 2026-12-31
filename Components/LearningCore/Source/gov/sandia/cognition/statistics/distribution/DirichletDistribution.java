@@ -131,12 +131,40 @@ public class DirichletDistribution
             sum += yi;
         }
         
-        if (sum != 0.0)
+        if (sum < Double.MIN_NORMAL)
         {
-            y.scaleEquals(1.0 / sum);
+            // The parameters are small, and the sum is zero or too small to
+            // divide by accurately.
+            return this.sampleInLogSpace(random);
         }
-        
+
+        y.scaleEquals(1.0 / sum);
         return y;
+    }
+
+    /**
+     * Samples using the logarithms of gamma samples. This is slower than using
+     * the gamma samples themselves, but works however small the parameters
+     * are.
+     *
+     * @param   random
+     *      The random number generator.
+     * @return
+     *      A sample from this distribution.
+     */
+    private Vector sampleInLogSpace(
+        final Random random)
+    {
+        final int dimensionality = this.getParameters().getDimensionality();
+        final Vector result =
+            VectorFactory.getDenseDefault().createVector(dimensionality);
+        for (int i = 0; i < dimensionality; i++)
+        {
+            result.set(i, GammaDistribution.sampleStandardLog(
+                this.parameters.get(i), random));
+        }
+        VectorUtil.softmaxEquals(result);
+        return result;
     }
     
     @Override
@@ -166,7 +194,11 @@ public class DirichletDistribution
                 y.set(i, yin);
                 sum += yin;
             }
-            if (sum != 0.0)
+            if (sum < Double.MIN_NORMAL)
+            {
+                y = this.sampleInLogSpace(random);
+            }
+            else
             {
                 y.scaleEquals(1.0 / sum);
             }
