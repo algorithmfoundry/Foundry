@@ -251,4 +251,25 @@ public class KernelPerceptronTest
     // Tested by learn.
     }
 
+    /**
+     * Tests that each example has its own weight when the data repeats one,
+     * whether it is the same object or an equal one.
+     */
+    public void testLearnRepeatedExample()
+    {
+        final InputOutputPair<Vector, Boolean> example =
+            new DefaultInputOutputPair<>(new Vector2(1.0, 0.0), true);
+        final InputOutputPair<Vector, Boolean> other =
+            new DefaultInputOutputPair<>(new Vector2(2.0, 0.0), false);
+        final InputOutputPair<Vector, Boolean> equal =
+            new DefaultInputOutputPair<>(new Vector2(1.0, 0.0), true);
+        for (final InputOutputPair<Vector, Boolean> repeated
+            : Arrays.asList(example, equal))
+        {
+            final KernelPerceptron<Vector> instance = new KernelPerceptron<>(
+                LinearKernel.getInstance(), 1);
+            assertEquals(3, instance.learn(
+                Arrays.asList(example, other, repeated)).getExamples().size());
+        }
+    }
 }

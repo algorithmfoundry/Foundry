@@ -16,6 +16,7 @@ package gov.sandia.cognition.learning.algorithm.minimization.line;
 
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.util.CloneableSerializable;
+import gov.sandia.cognition.util.ObjectUtil;
 
 /**
  * Stores an InputOutputPair with corresponding slope (gradient) information
@@ -74,6 +75,21 @@ public class InputOutputSlopeTriplet
         InputOutputSlopeTriplet clone = (InputOutputSlopeTriplet) super.clone();
         clone.setSlope(this.getSlope());
         return clone;
+    }
+
+    @Override
+    public boolean equals(
+        final Object other)
+    {
+        return super.equals(other)
+            && ObjectUtil.equalsSafe(this.slope,
+                ((InputOutputSlopeTriplet) other).slope);
+    }
+
+    @Override
+    public int hashCode()
+    {
+        return 23 * super.hashCode() + ObjectUtil.hashCodeSafe(this.slope);
     }
 
     /**

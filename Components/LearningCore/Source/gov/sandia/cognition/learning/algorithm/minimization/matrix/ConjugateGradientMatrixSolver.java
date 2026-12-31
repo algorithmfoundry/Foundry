@@ -19,6 +19,7 @@ import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.util.CloneableSerializable;
+import gov.sandia.cognition.util.ObjectUtil;
 
 /**
  * Implements a matrix solver using Conjugate Gradient.
@@ -212,44 +213,12 @@ public class ConjugateGradientMatrixSolver
             return false;
         }
         ConjugateGradientMatrixSolver other = (ConjugateGradientMatrixSolver) o;
-        if ((A == null) && (other.A != null))
-        {
-            return false;
-        }
-        else if ((A != null) && !A.equals(other.A))
-        {
-            return false;
-        }
-        else if ((residual == null) && (other.residual != null))
-        {
-            return false;
-        }
-        else if ((residual != null) && !residual.equals(other.residual))
-        {
-            return false;
-        }
-        else if ((x == null) && (other.x != null))
-        {
-            return false;
-        }
-        else if ((x != null) && !x.equals(other.x))
-        {
-            return false;
-        }
-        else if ((d == null) && (other.d != null))
-        {
-            return false;
-        }
-        else if ((d != null) && !d.equals(other.d))
-        {
-            return false;
-        }
-        else if (delta != other.delta)
-        {
-            return false;
-        }
-
-        return super.equals(o);
+        return ObjectUtil.equalsSafe(A, other.A)
+            && ObjectUtil.equalsSafe(residual, other.residual)
+            && ObjectUtil.equalsSafe(x, other.x)
+            && ObjectUtil.equalsSafe(d, other.d)
+            && delta == other.delta
+            && super.equals(o);
     }
 
     @Override
@@ -257,10 +226,10 @@ public class ConjugateGradientMatrixSolver
     {
         int hash = 1;
         hash = hash * 17 + super.hashCode();
-        hash = hash * 17 + ((A == null) ? 0 : A.hashCode());
-        hash = hash * 17 + ((residual == null) ? 0 : residual.hashCode());
-        hash = hash * 17 + ((x == null) ? 0 : x.hashCode());
-        hash = hash * 17 + ((d == null) ? 0 : d.hashCode());
+        hash = hash * 17 + ObjectUtil.hashCodeSafe(A);
+        hash = hash * 17 + ObjectUtil.hashCodeSafe(residual);
+        hash = hash * 17 + ObjectUtil.hashCodeSafe(x);
+        hash = hash * 17 + ObjectUtil.hashCodeSafe(d);
         hash = hash * 17
             + Long.valueOf(Double.doubleToLongBits(delta)).hashCode();
 

@@ -22,6 +22,7 @@ import gov.sandia.cognition.math.matrix.DimensionalityMismatchException;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.util.ArgumentChecker;
 import gov.sandia.cognition.util.CloneableSerializable;
+import gov.sandia.cognition.util.ObjectUtil;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -385,55 +386,14 @@ abstract public class IterativeMatrixSolver<Operator extends MatrixVectorMultipl
             return false;
         }
         IterativeMatrixSolver<?> other = (IterativeMatrixSolver) o;
-        if (tolerance != other.tolerance)
-        {
-            return false;
-        }
-        else if ((x0 == null) && (other.x0 != null))
-        {
-            return false;
-        }
-        else if ((x0 != null) && !x0.equals(other.x0))
-        {
-            return false;
-        }
-        else if ((rhs == null) && (other.rhs != null))
-        {
-            return false;
-        }
-        else if ((rhs != null) && !rhs.equals(other.rhs))
-        {
-            return false;
-        }
-        else if (maxIterations != other.maxIterations)
-        {
-            return false;
-        }
-        else if ((listeners == null) && (other.listeners != null))
-        {
-            return false;
-        }
-        else if ((listeners != null) && !listeners.equals(other.listeners))
-        {
-            return false;
-        }
-        else if (iterationCounter != other.iterationCounter)
-        {
-            return false;
-        }
-        else if (shouldStop != other.shouldStop)
-        {
-            return false;
-        }
-        else if ((result == null) && (other.result != null))
-        {
-            return false;
-        }
-        else if ((result != null) && !result.equals(other.result))
-        {
-            return false;
-        }
-        return true;
+        return tolerance == other.tolerance
+            && ObjectUtil.equalsSafe(x0, other.x0)
+            && ObjectUtil.equalsSafe(rhs, other.rhs)
+            && maxIterations == other.maxIterations
+            && ObjectUtil.equalsSafe(listeners, other.listeners)
+            && iterationCounter == other.iterationCounter
+            && shouldStop == other.shouldStop
+            && ObjectUtil.equalsSafe(result, other.result);
     }
 
     /**
@@ -445,13 +405,13 @@ abstract public class IterativeMatrixSolver<Operator extends MatrixVectorMultipl
         int hash = 1;
         hash = hash * 17
             + Long.valueOf(Double.doubleToLongBits(tolerance)).hashCode();
-        hash = hash * 17 + ((x0 == null) ? 0 : x0.hashCode());
-        hash = hash * 17 + ((rhs == null) ? 0 : rhs.hashCode());
+        hash = hash * 17 + ObjectUtil.hashCodeSafe(x0);
+        hash = hash * 17 + ObjectUtil.hashCodeSafe(rhs);
         hash = hash * 17 + Long.valueOf(maxIterations).hashCode();
-        hash = hash * 17 + ((listeners == null) ? 0 : listeners.hashCode());
+        hash = hash * 17 + ObjectUtil.hashCodeSafe(listeners);
         hash = hash * 17 + Long.valueOf(iterationCounter).hashCode();
         hash = hash * 17 + Boolean.valueOf(shouldStop).hashCode();
-        hash = hash * 17 + ((result == null) ? 0 : result.hashCode());
+        hash = hash * 17 + ObjectUtil.hashCodeSafe(result);
 
         return hash;
     }

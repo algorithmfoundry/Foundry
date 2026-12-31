@@ -14,6 +14,9 @@
 
 package gov.sandia.cognition.learning.data;
 
+import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.math.matrix.mtj.Vector2;
+import gov.sandia.cognition.testutil.EqualsChecker;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.Random;
@@ -231,5 +234,29 @@ public class DefaultInputOutputPairTest extends TestCase
             new DefaultInputOutputPair<Double,Double>(1.0,2.0);
         assertSame( instance.getOutput(), instance.getSecond() );
 
+    }
+
+    /**
+     * Test of equals and hashCode methods, of class DefaultInputOutputPair. A
+     * pair with a weight is not equal to one without.
+     */
+    public void testEquals()
+    {
+        final DefaultInputOutputPair<Vector, String> instance =
+            new DefaultInputOutputPair<>(new Vector2(1.0, 2.0), "a");
+        new EqualsChecker()
+            .addGroup(instance, instance.clone(),
+                new DefaultInputOutputPair<>(new Vector2(1.0, 2.0), "a"))
+            .addGroup(new DefaultInputOutputPair<>(new Vector2(1.0, 3.0), "a"))
+            .addGroup(new DefaultInputOutputPair<>(new Vector2(1.0, 2.0), "b"))
+            .addGroup(new DefaultInputOutputPair<>(null, "a"),
+                new DefaultInputOutputPair<>(null, "a"))
+            .addGroup(new DefaultInputOutputPair<>("a", null),
+                new DefaultInputOutputPair<>("a", null))
+            .addGroup(new DefaultInputOutputPair<>(),
+                new DefaultInputOutputPair<>())
+            .addGroup(new DefaultWeightedInputOutputPair<>(
+                new Vector2(1.0, 2.0), "a", 1.0))
+            .check();
     }
 }

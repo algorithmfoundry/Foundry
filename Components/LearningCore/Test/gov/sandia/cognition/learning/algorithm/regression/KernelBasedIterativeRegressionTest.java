@@ -226,4 +226,25 @@ public class KernelBasedIterativeRegressionTest
 
     }
 
+    /**
+     * Tests that each example has its own weight when the data repeats one,
+     * whether it is the same object or an equal one.
+     */
+    public void testLearnRepeatedExample()
+    {
+        final InputOutputPair<Vector, Double> example =
+            new DefaultInputOutputPair<>(new Vector2(1.0, 0.0), 10.0);
+        final InputOutputPair<Vector, Double> other =
+            new DefaultInputOutputPair<>(new Vector2(2.0, 0.0), -10.0);
+        final InputOutputPair<Vector, Double> equal =
+            new DefaultInputOutputPair<>(new Vector2(1.0, 0.0), 10.0);
+        for (final InputOutputPair<Vector, Double> repeated
+            : Arrays.asList(example, equal))
+        {
+            final KernelBasedIterativeRegression<Vector> instance = new KernelBasedIterativeRegression<>(
+                LinearKernel.getInstance(), 0.1, 1);
+            assertEquals(3, instance.learn(
+                Arrays.asList(example, other, repeated)).getExamples().size());
+        }
+    }
 }

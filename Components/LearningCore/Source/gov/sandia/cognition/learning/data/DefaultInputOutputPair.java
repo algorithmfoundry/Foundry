@@ -15,6 +15,7 @@
 package gov.sandia.cognition.learning.data;
 
 import gov.sandia.cognition.util.ArgumentChecker;
+import gov.sandia.cognition.util.ObjectUtil;
 import gov.sandia.cognition.util.Pair;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -83,6 +84,41 @@ public class DefaultInputOutputPair<InputType, OutputType>
         final Pair<? extends InputType, ? extends OutputType> pair)
     {
         this(pair.getFirst(), pair.getSecond());
+    }
+
+    /**
+     * Determines if the other object is of the same class and has an equal
+     * input and output. A subclass that adds a value must also compare it.
+     *
+     * @param   other
+     *      The other object. May be null.
+     * @return
+     *      True if the objects are equal.
+     */
+    @Override
+    public boolean equals(
+        final Object other)
+    {
+        if (other == null || this.getClass() != other.getClass())
+        {
+            // Only compare pairs of the same kind, so that the result is the
+            // same whichever pair is asked.
+            return false;
+        }
+
+        final DefaultInputOutputPair<?, ?> pair =
+            (DefaultInputOutputPair<?, ?>) other;
+        return ObjectUtil.equalsSafe(this.input, pair.input)
+            && ObjectUtil.equalsSafe(this.output, pair.output);
+    }
+
+    @Override
+    public int hashCode()
+    {
+        int hash = 3;
+        hash = 23 * hash + ObjectUtil.hashCodeSafe(this.input);
+        hash = 23 * hash + ObjectUtil.hashCodeSafe(this.output);
+        return hash;
     }
 
     public InputType getInput()
