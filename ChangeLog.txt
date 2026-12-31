@@ -65,6 +65,7 @@ Changes since last release:
     * Faster MTJ dotTimes for dense matrices and for sparse matrices stored the same way.
     * Element-wise products with an MTJ SparseVector are faster and treat unstored elements as zero, even against NaN.
     * Fixed IntArrayList.randomizeOrder never giving some orders.
+    * Deprecated IntArrayList.randomizeOrder() in favor of the one that takes a Random.
     * Added getTopValueKeys and getBottomValueKeys to NumericMap (#20).
     * Added CollectionUtil.countNonNull and findFirstK.
     * Added ArrayUtil.countNonZeros, gallopingSearch and createRange.
