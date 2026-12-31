@@ -470,7 +470,7 @@ public class BetaBinomialDistribution
         publication="Annals of the Institute of Statistical Mathematics",
         year=1994,
         pages={317,331},
-        notes="Equation 2.11"
+        notes="Equation 2.10"
     )
     public static class MomentMatchingEstimator
         extends AbstractCloneableSerializable
@@ -490,28 +490,9 @@ public class BetaBinomialDistribution
         {
             Pair<Double,Double> pair =
                 UnivariateStatisticsUtil.computeMeanAndVariance(data);
-            double mean = pair.getFirst();
-            double max = UnivariateStatisticsUtil.computeMaximum(data);
-            int N = (int) Math.ceil( max );
-
-            double eta = 0.0;
-            double smooth = 1.0;
-            for( Number value : data )
-            {
-                double numPositive = value.doubleValue() + smooth;
-                double numNegative = N - value.doubleValue() + smooth;
-                double e = numPositive / numNegative;
-                eta += e;
-            }
-            eta /= N;
-
-            double denom = N*mean - (N-mean)*eta;
-            double alpha = Math.abs( ((N-1) * eta * mean) / denom );
-            double beta = Math.abs( (N-1)*(N-mean)*eta / denom );
-
-            BetaBinomialDistribution.PMF distribution =
-                new BetaBinomialDistribution.PMF( N, alpha, beta );
-            return distribution;
+            final int N = (int) Math.ceil(
+                UnivariateStatisticsUtil.computeMaximum(data) );
+            return learn( N, pair.getFirst(), pair.getSecond() );
         }
 
         /**
@@ -524,17 +505,26 @@ public class BetaBinomialDistribution
          * Variance of the distribution
          * @return
          * Beta-Binomial distribution that has the same mean/variance as the
-         * given parameters.
+         * given parameters. The variance must be more than that of a binomial
+         * distribution with the same N and mean, and less than N times it.
+         * Outside that range only the mean is the same, and exactly at its
+         * ends the parameters are infinite or invalid.
          */
         public static BetaBinomialDistribution.PMF learn(
             final int N,
             final double mean,
             final double variance )
         {
-
-            double denom = N*((variance/mean) - mean - 1.0) + mean;
-            double alpha = Math.abs((N*mean - variance) / denom);
-            double beta = Math.abs( (N-mean)*(N-(variance/mean)) / denom );
+            // This is Equation 2.10, written with the variance instead of the
+            // factorial moments. The variance is the one of a binomial with
+            // the same mean, times (sum + N) / (sum + 1), where sum is
+            // alpha + beta.
+            final double p = mean / N;
+            final double binomialVariance = mean * (1.0 - p);
+            final double sum = (N*binomialVariance - variance)
+                / (variance - binomialVariance);
+            final double alpha = Math.abs(sum * p);
+            final double beta = Math.abs(sum * (1.0 - p));
             BetaBinomialDistribution.PMF distribution =
                 new BetaBinomialDistribution.PMF( N, alpha, beta );
             return distribution;

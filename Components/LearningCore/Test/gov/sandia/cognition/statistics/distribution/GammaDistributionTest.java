@@ -325,4 +325,31 @@ public class GammaDistributionTest
         }
     }
 
+    /**
+     * Tests sampling the logarithm of a gamma sample, including for a shape so
+     * small that many of the samples themselves would round to zero.
+     */
+    public void testSampleStandardLog()
+    {
+        final int numSamples = 100000;
+        // The shape, then the mean and standard deviation of the logarithm,
+        // which are the digamma function and the square root of its
+        // derivative.
+        final double[][] knownValues = {
+            {0.001, -1000.5755719, 1000.0008},
+            {0.01, -100.5608855, 100.0081},
+            {1.0, -0.5772157, 1.28255},
+            {5.0, 1.5061177, 0.47044}};
+        for (final double[] known : knownValues)
+        {
+            double sum = 0.0;
+            for (int i = 0; i < numSamples; i++)
+            {
+                sum += GammaDistribution.sampleStandardLog(known[0], RANDOM);
+            }
+            assertEquals(known[1], sum / numSamples,
+                4.0 * known[2] / Math.sqrt(numSamples));
+        }
+    }
+
 }

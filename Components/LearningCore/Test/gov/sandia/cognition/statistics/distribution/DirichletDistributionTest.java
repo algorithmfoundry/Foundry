@@ -17,6 +17,9 @@ package gov.sandia.cognition.statistics.distribution;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.statistics.MultivariateClosedFormComputableDistributionTestHarness;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import static org.junit.Assert.assertThrows;
 
 /**
@@ -95,6 +98,42 @@ public class DirichletDistributionTest
         this.TOLERANCE = 1e-2;
         super.testGetMean();
         this.TOLERANCE = temp;
+    }
+
+    /**
+     * Tests sampling with parameters so small that all of the gamma samples
+     * it uses can round to zero, or have a sum whose inverse is infinite.
+     */
+    public void testSampleSmallParameters()
+    {
+        final int numSamples = 10000;
+        final double[][] arrays = {{0.001, 0.003, 0.0005},
+            {1.0e-5, 1.0e-5}, {3.0e-300, 1.0e-300}};
+        for (final double[] array : arrays)
+        {
+            final DirichletDistribution instance = new DirichletDistribution(
+                VectorFactory.getDefault().copyArray(array));
+            final List<Vector> together = instance.sample(RANDOM, numSamples);
+            final List<Vector> single = new ArrayList<>(numSamples);
+            for (int i = 0; i < numSamples; i++)
+            {
+                single.add(instance.sample(RANDOM));
+            }
+
+            for (final List<Vector> samples : Arrays.asList(together, single))
+            {
+                final Vector mean =
+                    VectorFactory.getDefault().createVector(array.length);
+                for (final Vector sample : samples)
+                {
+                    assertEquals(1.0, sample.sum(), TOLERANCE);
+                    assertTrue(sample.getMinValue() >= 0.0);
+                    mean.plusEquals(sample);
+                }
+                mean.scaleEquals(1.0 / numSamples);
+                assertTrue(instance.getMean().equals(mean, 0.02));
+            }
+        }
     }
 
     /**
