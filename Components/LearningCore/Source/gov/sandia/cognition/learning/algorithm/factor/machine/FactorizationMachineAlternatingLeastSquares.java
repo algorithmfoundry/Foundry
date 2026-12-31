@@ -318,7 +318,8 @@ public class FactorizationMachineAlternatingLeastSquares
             return 0.0;
         }
         
-        double penalty = this.biasRegularization * this.result.getBias();
+        final double bias = this.result.getBias();
+        double penalty = this.biasRegularization * bias * bias;
         
         if (this.result.hasWeights())
         {
@@ -334,8 +335,9 @@ public class FactorizationMachineAlternatingLeastSquares
     }
     
     /**
-     * Gets the total objective, which is the squared error plus the 
-     * regularization terms.
+     * Gets the total objective, which is the mean squared error plus the
+     * regularization penalty. The updates don't divide the squared error by the
+     * number of examples, so this can increase from one iteration to the next.
      * 
      * @return 
      *      The value of the optimization objective.
@@ -343,12 +345,12 @@ public class FactorizationMachineAlternatingLeastSquares
     public double getObjective()
     {
         return this.getTotalError() / Math.max(1, this.dataSize)
-            + 0.5 * this.getRegularizationPenalty();
+            + this.getRegularizationPenalty();
     }
     
     /**
-     * Gets the total objective, which is the squared error plus the 
-     * regularization terms.
+     * Computes the total objective from the data, rather than using the error
+     * from the current iteration.
      * 
      * @return 
      *      The value of the optimization objective.
@@ -367,7 +369,7 @@ public class FactorizationMachineAlternatingLeastSquares
             error += difference * difference;
         }
         return error / Math.max(1, this.dataSize)
-            + 0.5 * this.getRegularizationPenalty();
+            + this.getRegularizationPenalty();
     }
 
     @Override

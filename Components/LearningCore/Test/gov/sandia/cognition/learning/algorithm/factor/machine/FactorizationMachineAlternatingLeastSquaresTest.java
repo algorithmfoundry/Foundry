@@ -316,7 +316,9 @@ public class FactorizationMachineAlternatingLeastSquaresTest
         instance.result.setBias(3);
         assertEquals(0.0, instance.getRegularizationPenalty(), 0.0);
         instance.setBiasRegularization(2.0);
-        assertEquals(6.0, instance.getRegularizationPenalty(), 0.0);
+        assertEquals(18.0, instance.getRegularizationPenalty(), 0.0);
+        instance.result.setBias(-3);
+        assertEquals(18.0, instance.getRegularizationPenalty(), 0.0);
         instance.setBiasRegularization(0);
         
         instance.result.getWeights().set(0, 4);
@@ -385,6 +387,32 @@ public class FactorizationMachineAlternatingLeastSquaresTest
         });
         instance.learn(data);
         assertEquals(3, steps.get());
+    }
+
+    /**
+     * Test of getObjective method, of class
+     * FactorizationMachineAlternatingLeastSquares.
+     */
+    @Test
+    public void testGetObjective()
+    {
+        // With only a bias, the outputs 1 and 3 and a regularization of 2, the
+        // learned bias is (1 + 3) / (2 + 2) = 1. The mean squared error is
+        // (0 + 4) / 2 and the penalty is 2 * 1.
+        final FactorizationMachineAlternatingLeastSquares instance =
+            new FactorizationMachineAlternatingLeastSquares(
+                0, 2.0, 0.0, 0.0, 0.0, 10, 0.0, this.random);
+        instance.setWeightsEnabled(false);
+        final Vector input = VectorFactory.getDefault().createVector(1);
+        final FactorizationMachine result = instance.learn(Arrays.asList(
+            DefaultInputOutputPair.create(input, 1.0),
+            DefaultInputOutputPair.create(input, 3.0)));
+        assertEquals(1.0, result.getBias(), 1e-10);
+        assertEquals(4.0, instance.getTotalError(), 1e-10);
+        assertEquals(4.0, instance.getObjective(), 1e-10);
+        assertEquals("objective", instance.getPerformance().getName());
+        assertEquals(4.0,
+            instance.getPerformance().getValue().doubleValue(), 1e-10);
     }
 
     /**

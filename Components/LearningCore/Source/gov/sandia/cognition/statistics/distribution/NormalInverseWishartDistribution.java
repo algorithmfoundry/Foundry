@@ -361,8 +361,12 @@ public class NormalInverseWishartDistribution
             final int d = input.getNumRows();
             Vector mean = input.getColumn(0);
             Matrix C = input.getSubMatrix(0,d-1,1,d);
-            C.scaleEquals(1.0/this.covarianceDivisor);
-            double lpg = this.gaussian.getProbabilityFunction().logEvaluate(mean);
+            // The covariance of the mean depends on the input covariance, as in
+            // sampleInto, so the covariance of the Gaussian isn't used.
+            MultivariateGaussian.PDF meanDistribution =
+                new MultivariateGaussian.PDF( this.gaussian.getMean(),
+                    C.scale(1.0/this.covarianceDivisor) );
+            double lpg = meanDistribution.logEvaluate(mean);
             double lpiw = this.inverseWishart.getProbabilityFunction().logEvaluate(C);
             return lpg + lpiw;
         }
