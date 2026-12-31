@@ -22,6 +22,7 @@ import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
 import gov.sandia.cognition.testutil.AssertUtil;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.Iterator;
 import java.util.Random;
 import junit.framework.TestCase;
@@ -582,4 +583,48 @@ public class VectorUtilTest
             () -> VectorUtil.assertDimensionalitiesAllEqual(
                 Arrays.<Vector>asList(new Vector2(), new Vector3()), 2));
     }
+
+    /**
+     * Test of assertIsAllFinite method, of class VectorUtil.
+     */
+    public void testAssertIsAllFinite()
+    {
+        VectorUtil.assertIsAllFinite(Collections.<Vector>emptyList());
+        VectorUtil.assertIsAllFinite(Arrays.asList(
+            new Vector2(Double.MAX_VALUE, 0.0), new Vector3(1.0, 2.0, 3.0)));
+
+        // The null is ignored, but counts as an example.
+        IllegalArgumentException error = assertThrows(
+            IllegalArgumentException.class,
+            () -> VectorUtil.assertIsAllFinite(Arrays.asList(
+                new Vector2(1.0, 2.0), null,
+                new Vector2(3.0, Double.NEGATIVE_INFINITY))));
+        assertEquals("data example 2 element 1 must be finite (was -Infinity).",
+            error.getMessage());
+        error = assertThrows(IllegalArgumentException.class,
+            () -> VectorUtil.assertIsAllFinite(null));
+        assertEquals("data cannot be null.", error.getMessage());
+    }
+
+    /**
+     * Test of assertHasNoNaN method, of class VectorUtil.
+     */
+    public void testAssertHasNoNaN()
+    {
+        VectorUtil.assertHasNoNaN(Collections.<Vector>emptyList());
+        VectorUtil.assertHasNoNaN(Arrays.asList(
+            new Vector2(Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY)));
+
+        // The null is ignored, but counts as an example.
+        IllegalArgumentException error = assertThrows(
+            IllegalArgumentException.class,
+            () -> VectorUtil.assertHasNoNaN(Arrays.asList(
+                new Vector2(1.0, 2.0), null, new Vector2(3.0, Double.NaN))));
+        assertEquals("data example 2 element 1 cannot be NaN.",
+            error.getMessage());
+        error = assertThrows(IllegalArgumentException.class,
+            () -> VectorUtil.assertHasNoNaN(null));
+        assertEquals("data cannot be null.", error.getMessage());
+    }
+
 }

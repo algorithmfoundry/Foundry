@@ -86,6 +86,7 @@ Changes since last release:
     * Added compact to the custom SparseVector and SparseMatrix.
     * Added VectorIntersectionIterator and VectorUtil.nextNonZeroOrNull.
     * Added VectorUtil.divideBySum and divideBySumEquals.
+    * Added VectorUtil.assertIsAllFinite and assertHasNoNaN for collections of vectors.
     * Added softmax and softmaxEquals to MathUtil for arrays and VectorUtil for vectors.
     * Added MathUtil.logSumExp.
     * Added MathUtil.log and logEquals for arrays.
@@ -148,6 +149,7 @@ Changes since last release:
     * Fixed SequentialMinimalOptimization stopping before the optimum, ignoring errorTolerance and failing for many examples.
     * Added DatasetUtil.createTargetEstimatePairs for model predictions.
     * Added DatasetUtil.createInputOutputPairs for labeling inputs with a function.
+    * Added DatasetUtil.assertIsAllFinite and assertHasNoNaN for finding bad examples.
     * Added MaximumAPosterioriCategorizer.sampleInputOutputPairs for sampling labeled data.
     * Improved accuracy of distribution tails and log probabilities.
     * Fixed VectorNaiveBayesCategorizer.BatchGaussianLearner failing for constant features and losing precision for large values. Added a default variance to it.
