@@ -67,7 +67,9 @@ class MatrixIterator
     @Override
     final public boolean hasNext()
     {
-        return (rowIndex < matrix.getNumRows());
+        // With no columns, no row has a value.
+        return rowIndex < matrix.getNumRows()
+            && columnIndex < matrix.getNumColumns();
     }
 
     @Override
