@@ -52,7 +52,8 @@ public class BinomialBayesianEstimatorTest
         BinomialBayesianEstimator instance = new BinomialBayesianEstimator();
         assertEquals( BinomialBayesianEstimator.DEFAULT_N, instance.getN() );
         assertNotNull( instance.getParameter() );
-        assertEquals( 3.0, instance.computeEquivalentSampleSize( instance.getInitialBelief() ) );
+        assertEquals( 2.0, instance.computeEquivalentSampleSize( instance.getInitialBelief() ) );
+        assertEquals( 0.5, new BinomialBayesianEstimator( 10 ).computeEquivalentSampleSize( new BetaDistribution( 2.0, 3.0 ) ) );
 
         int n = RANDOM.nextInt(10) + 10;
         instance = new BinomialBayesianEstimator(n);

@@ -132,7 +132,7 @@ public class BinomialBayesianEstimator
     {
         double alpha = belief.getAlpha();
         double beta = belief.getBeta();
-        return (alpha + beta)/this.getN() + 1.0;
+        return (alpha + beta)/this.getN();
     }
 
     public BetaBinomialDistribution createPredictiveDistribution(

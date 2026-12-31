@@ -58,6 +58,25 @@ public class BernoulliBayesianEstimatorTest
 
     }
 
+    /**
+     * Tests that the prior counts as as many samples as alpha plus beta, which
+     * is its weight in the mean of the posterior.
+     */
+    public void testComputeEquivalentSampleSizeKnownValues()
+    {
+        final BernoulliBayesianEstimator instance =
+            new BernoulliBayesianEstimator(new BetaDistribution(3.0, 1.0));
+        final double priorSize = instance.computeEquivalentSampleSize(
+            instance.getInitialBelief());
+        assertEquals(4.0, priorSize);
+
+        // The mean of the prior is 3 / 4 and that of the data is 1 / 5.
+        final BetaDistribution posterior =
+            instance.learn(Arrays.asList(0, 0, 1, 0, 0));
+        assertEquals((priorSize * 0.75 + 5.0 * 0.2) / (priorSize + 5.0),
+            posterior.getMeanAsDouble(), TOLERANCE);
+    }
+
     @Override
     public BernoulliBayesianEstimator createInstance()
     {

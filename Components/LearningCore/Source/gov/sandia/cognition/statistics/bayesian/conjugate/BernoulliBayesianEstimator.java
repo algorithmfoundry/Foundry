@@ -116,7 +116,7 @@ public class BernoulliBayesianEstimator
     {
         double alpha = belief.getAlpha();
         double beta = belief.getBeta();
-        return alpha + beta + 1.0;
+        return alpha + beta;
     }
 
     /**
