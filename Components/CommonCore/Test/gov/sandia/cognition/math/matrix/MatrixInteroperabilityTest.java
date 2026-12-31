@@ -845,6 +845,20 @@ public class MatrixInteroperabilityTest
     }
 
     /**
+     * Tests that the iterator of a matrix with no rows or no columns is empty.
+     */
+    @Test
+    public void testIteratorEmpty()
+    {
+        for (final MatrixFactory<?> factory : getFactories())
+        {
+            assertFalse(factory.createMatrix(0, 3).iterator().hasNext());
+            assertFalse(factory.createMatrix(3, 0).iterator().hasNext());
+            assertFalse(factory.createMatrix(0, 0).iterator().hasNext());
+        }
+    }
+
+    /**
      * Tests that the MTJ sparse matrices print their stored entries.
      */
     @Test

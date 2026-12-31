@@ -44,6 +44,7 @@ Changes since last release:
     * Fixed SparseColumnMatrix clone dropping stored zeros, and made it faster.
     * Fixed custom DiagonalMatrix pseudoInverse giving zero for NaN.
     * Fixed copying an MTJ diagonal matrix to a custom sparse one failing.
+    * Fixed iterating over a custom dense matrix with rows but no columns failing.
     * MTJ matrix sums, products and solve now throw DimensionalityMismatchException for mismatched sizes.
     * Fixed MTJ normFrobenius giving NaN for several infinite elements.
     * Eigenvalue and singular value decompositions now refuse NaN and infinite elements, which could hang.
