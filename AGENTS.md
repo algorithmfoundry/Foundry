@@ -31,10 +31,10 @@ Maven layout (`src/main/java` and so on).
 - `Components/<Name>/Source`: the code of each component.
 - `Components/<Name>/Test`: its tests, in the same packages as the code.
 - `gov.sandia.cognition.testutil`, in CommonCore's tests: assertions and checks
-  for any component's tests. LearningCore and TextCore can use CommonCore's test
-  classes. To let another component, copy the `test-jar` dependency in their
-  `pom.xml` and the `common-core.test.classes` lines in their
-  `nbproject/project.properties`.
+  for any component's tests, described in section 7 of `StyleGuide.md`.
+  LearningCore and TextCore can use CommonCore's test classes. To let another
+  component, copy the `test-jar` dependency in their `pom.xml` and the
+  `common-core.test.classes` lines in their `nbproject/project.properties`.
 - `Components/<Name>/Build`: build output. Never commit it.
 - `Tools/PackageAll`: builds one combined jar of everything.
 - `Tools/Configuration`: settings for Checkstyle and the other Ant build tools.
@@ -93,8 +93,10 @@ and copied code reports for all of the components.
   local Maven repository, where other builds and checkouts can pick them up.
   With `-pl`, add `-am` so the components it needs are built from this
   checkout too.
-- A full build and test run takes about half a minute once dependencies are
-  downloaded.
+- A full build and test run takes from half a minute to a few minutes,
+  depending on the computer and what else is running. Adding `-T 3` builds
+  components in parallel. Other agents may be building too, so run only one or
+  two builds at once.
 - On Java 9 and later, a profile compiles against the Java 8 API
   (`--release 8`). Don't remove it: newer Java APIs clash with some Foundry
   classes (for example `FiniteCapacityBuffer.addFirst` against Java 21's
@@ -187,6 +189,16 @@ and copied code reports for all of the components.
   default handler serves the static methods in `gov.sandia.cognition.io`;
   configure it only once, when the program starts. Fields that should never
   be written or read, like a reflective `Constructor`, are `transient`.
+- **A newer JDK doesn't catch every Java 8 compile error.** `--release 8` checks
+  the API, but not Java 8's own compiler rules. `vector.transform(Math::abs)`
+  built locally and broke `master` on Java 8, which finds it ambiguous because
+  both `abs` and `transform` are overloaded. Pass a lambda there
+  (`value -> Math.abs(value)`). GitHub lets a pull request merge while its
+  checks are failing, so look at the Java 8 job and tell the maintainer if it
+  fails.
+- **Web fetch tools often can't read a paper's PDF**, especially a scan.
+  Download it and read the pages as text or images. If you can't, say so rather
+  than citing it from memory.
 - **netlib-java** picks native or pure Java BLAS once, when it loads; nothing
   in the Foundry switches it at run time. It has no native libraries for Apple
   Silicon or 64-bit ARM Linux.
@@ -226,14 +238,19 @@ In the matrix code (`gov.sandia.cognition.math.matrix`):
   and doubts, and anything found but left alone.
 - Give a `git diff` command that works now in every message that asks for a
   review, even if an earlier message had one: branches move, and the
-  maintainer may be coming back days later. For a large change, add a second
+  maintainer may be coming back days later. Give one for each branch that waits
+  for review. Use three dots (`git diff upstream/master...<branch>`): with two,
+  newer changes on `master` look as if the branch removed them. Compare a branch
+  that builds on another with that branch. For a large change, add a second
   command for the library code alone.
 - Explain in the packet any line that would make a reader stop, such as a
   method that returns a constant, a removed limit or an unusual `finally`. If
   the reason isn't clear from the code, put it in a comment there too.
 - Write for someone who last saw the code ten years ago. Say what a class or
   algorithm is for before what is wrong with it, and show the problem with a
-  small example: the input, what it gave, and what it should give.
+  small example: the input, what it gave, and what it should give. Do the same
+  for each follow-up you suggest: say who would notice and what they would see,
+  so that it can be chosen without asking what it means.
 - When a decision is the maintainer's (a public API or behavior change, a new
   utility, anything hard to undo), give the options with a recommendation,
   smallest first, and ask. For each option show the few lines of code that

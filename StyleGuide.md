@@ -249,6 +249,10 @@ Older code puts the description on the same line as the tag
     that is a new list (`KDTree.findNearest`, `CollectionUtil.findFirstK`).
   - Watch for words that promise something else. `storedDotProduct` read as if
     the result were cached, so it became `intersectionDotProduct`.
+  - A name covers everything the method does. `normalizeSample` also drew a new
+    sample when the first one failed, so that part became its own method,
+    `sampleInLogSpace`.
+  - `is` suits a yes or no question (`isZero`, `MathUtil.isAllFinite`).
   - Leave out what the call already shows, such as the parameter types:
     `timesInto(..., DenseMatrix ...)` rather than `timesDenseInto`.
 - **`getInternal*` returns the object's own internals, uncopied**, like
@@ -382,6 +386,11 @@ be independent and reset per-run state (`clone.result = null;`). Override
 fields or run state should override it. This is what lets learners be used as
 prototypes in ensembles, cross-validation and factories.
 
+A clone doesn't share state that either object changes. It copies its `Random`
+(`ObjectUtil.deepCopy`), so that the results of one don't depend on how the
+other is used, and any helper that keeps state while it runs, such as a line
+minimizer. For the same reason, don't keep such a helper in a `static` field.
+
 Don't add `serialVersionUID`. Objects are saved as XML through XStream, and
 were never meant for long-term storage.
 
@@ -482,7 +491,10 @@ that shape and plug into the matching `*TestHarness`.
 Algorithms cite their sources with `@PublicationReference` /
 `@PublicationReferences` (author, title, year, `PublicationType`,
 publication, url, and `notes` such as "Algorithm 1"). New algorithm
-implementations include one. Related: `@ModelingApproximation`,
+implementations include one. Read the source before citing it: the first
+reference should describe the method that the code implements, and `notes` says
+what each one covers, such as the equation used or a proof. Say in the Javadoc
+where the code differs from it. Related: `@ModelingApproximation`,
 `@SoftwareReference`, `@Documentation`.
 
 ### 5.13 Conservative API evolution
@@ -514,11 +526,16 @@ Text, Graph).
   every element; results store only nonzeros. So a stored zero times NaN
   gives NaN, but an unstored entry gives no term, whichever way the vectors
   and matrices are stored. Dense times dense goes to BLAS and is the
-  exception.
+  exception. For NaN and infinity this is a preference: follow it where that
+  costs nothing, but don't add code or time only to enforce it. Matrix
+  `dotTimes` doesn't always follow it.
 - **Keep the two matrix packages parallel.** Put an operation in each
   package's abstract base classes rather than in a `default` method on
   `Vector` or `Matrix`: a package that didn't override the default could
   switch to the other package's types without anyone noticing.
+- **The two packages aren't meant to be mixed.** An operation on one matrix from
+  each has to give the right values, but the general methods in the abstract
+  classes are enough for that. Don't add special cases to make it fast.
 - Measure across densities and shapes, including very wide, very tall, empty
   and cancelling ones, in a small heap.
 - Vector times matrix is more common in the Foundry than matrix times
@@ -655,12 +672,23 @@ repeated, and the principle of least constraint for interfaces and generics.
   constructor), passed to the code under test with `setRandom`, and checked
   with `assertSame(random, instance.getRandom())`. When a test picks between
   implementations at random, draw from one shared seeded `Random`, not a new
-  one each time, or it will always pick the same one. There is no shared
-  seeded-random test helper; adding one would be a new abstraction to
-  discuss first.
+  one each time, or it will always pick the same one.
 - Compare with the library's own equality (`Vector.equals(other, epsilon)`,
   `Matrix.equals(other, epsilon)`, `MathUtil.equals`) rather than new
   assertion helpers.
+- **Use the shared test tools** in `gov.sandia.cognition.testutil` rather than
+  writing the same checks by hand:
+
+  | Tool | What it checks or does |
+  |---|---|
+  | `CloneChecker` | A clone has equal fields and shares nothing that can change. It reads the fields themselves, since a getter may copy and hide a problem. |
+  | `EqualsChecker` | `equals` and `hashCode` agree, within and between groups of equal objects. |
+  | `PropertyChecker` | A getter and setter: the initial value, good values, and bad ones that must be refused. |
+  | `AssertUtil.assertEquals` | Two vectors or matrices are equal within a tolerance, showing both if not. |
+  | `CountingEvaluator` | Counts how often a function is called. |
+  | `RandomUtil.createFixedDouble` | Creates a `Random` that always gives the same `nextDouble`. |
+
+- Check for exceptions with `assertThrows`, not a `try` block and a flag.
 - When code chooses between paths, test every path and any state reused
   between them (scratch arrays, buffers), including empty and cancelling
   inputs. For sparse code, check entry counts as well as values, and include
