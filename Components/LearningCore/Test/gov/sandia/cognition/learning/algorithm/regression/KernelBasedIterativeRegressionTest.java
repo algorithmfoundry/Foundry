@@ -20,6 +20,7 @@ import gov.sandia.cognition.learning.function.kernel.Kernel;
 import gov.sandia.cognition.learning.function.kernel.LinearKernel;
 import gov.sandia.cognition.learning.function.kernel.PolynomialKernel;
 import gov.sandia.cognition.learning.data.InputOutputPair;
+import gov.sandia.cognition.learning.function.scalar.KernelScalarFunction;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
@@ -28,6 +29,7 @@ import gov.sandia.cognition.testutil.PropertyChecker;
 import gov.sandia.cognition.util.NamedValue;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Random;
 import junit.framework.TestCase;
 
@@ -180,7 +182,24 @@ public class KernelBasedIterativeRegressionTest
      */
     public void testGetResult()
     {
-    // Tested by learn.
+        final KernelBasedIterativeRegression<Vector> instance =
+            new KernelBasedIterativeRegression<>(
+                LinearKernel.getInstance(), 0.2);
+        assertNull(instance.getResult());
+
+        final List<InputOutputPair<Vector, Double>> data = Arrays.asList(
+            new DefaultInputOutputPair<Vector, Double>(
+                new Vector2(1.0, 0.0), 0.1),
+            new DefaultInputOutputPair<Vector, Double>(
+                new Vector2(2.0, 0.0), 1.0));
+        final KernelScalarFunction<Vector> first = instance.learn(data);
+        assertNotNull(first);
+        assertSame(first, instance.getResult());
+
+        // Learning again makes a new result.
+        final KernelScalarFunction<Vector> second = instance.learn(data);
+        assertNotSame(first, second);
+        assertSame(second, instance.getResult());
     }
 
     /**
@@ -188,7 +207,21 @@ public class KernelBasedIterativeRegressionTest
      */
     public void testGetErrorCount()
     {
-    // Tested by learn.
+        final KernelBasedIterativeRegression<Vector> instance =
+            new KernelBasedIterativeRegression<>(
+                LinearKernel.getInstance(), 0.2);
+        assertEquals(0, instance.getErrorCount());
+
+        // The first iteration only counts the second example, because the first
+        // is within the minimum sensitivity.
+        final List<InputOutputPair<Vector, Double>> data = Arrays.asList(
+            new DefaultInputOutputPair<Vector, Double>(
+                new Vector2(1.0, 0.0), 0.1),
+            new DefaultInputOutputPair<Vector, Double>(
+                new Vector2(2.0, 0.0), 1.0));
+        instance.setMaxIterations(1);
+        instance.learn(data);
+        assertEquals(1, instance.getErrorCount());
     }
 
     /**

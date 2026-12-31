@@ -147,6 +147,17 @@ public class InverseGammaDistributionTest
     public void testPDFKnownValues()
     {
         System.out.println( "PDF Known Values" );
+
+        // The density is
+        // scale^shape / Gamma(shape) * x^(-shape-1) * e^(-scale/x),
+        // which for these parameters is 4 * x^-4 * e^(-2/x).
+        InverseGammaDistribution.PDF pdf =
+            new InverseGammaDistribution.PDF( 3.0, 2.0 );
+        assertEquals( 64.0 * Math.exp( -4.0 ), pdf.evaluate( 0.5 ), TOLERANCE );
+        assertEquals( 4.0 * Math.exp( -2.0 ), pdf.evaluate( 1.0 ), TOLERANCE );
+        assertEquals( 0.25 * Math.exp( -1.0 ), pdf.evaluate( 2.0 ), TOLERANCE );
+        assertEquals( 0.0, pdf.evaluate( 0.0 ) );
+        assertEquals( 0.0, pdf.evaluate( -1.0 ) );
     }
 
     @Override

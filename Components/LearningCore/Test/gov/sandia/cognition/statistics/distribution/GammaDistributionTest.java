@@ -18,6 +18,7 @@ import gov.sandia.cognition.math.UnivariateStatisticsUtil;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.statistics.SmoothUnivariateDistributionTestHarness;
 import gov.sandia.cognition.testutil.PropertyChecker;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Random;
@@ -187,6 +188,23 @@ public class GammaDistributionTest
         assertEquals( 0.0549772417, GammaDistribution.CDF.evaluate( 1.5, 2.0, 4.0 ), TOLERANCE );
         assertEquals( 0.0231152878, GammaDistribution.CDF.evaluate( 1.5, 3.0, 2.5 ), TOLERANCE );
 
+    }
+
+    /**
+     * Tests that the static sample method gives the values from
+     * sampleAsDoubles.
+     */
+    public void testSampleStatic()
+    {
+        ArrayList<Double> result =
+            GammaDistribution.sample( 2.0, 3.0, new Random( 4 ), 10 );
+        double[] expected =
+            GammaDistribution.sampleAsDoubles( 2.0, 3.0, new Random( 4 ), 10 );
+        assertEquals( 10, result.size() );
+        for( int i = 0; i < 10; i++ )
+        {
+            assertEquals( expected[i], result.get( i ), 0.0 );
+        }
     }
 
     @Override

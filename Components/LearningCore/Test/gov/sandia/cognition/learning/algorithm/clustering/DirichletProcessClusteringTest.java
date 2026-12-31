@@ -124,4 +124,23 @@ public class DirichletProcessClusteringTest
         }
     }
 
+    /**
+     * Test of getPerformance method, of class DirichletProcessClustering.
+     */
+    public void testGetPerformance()
+    {
+        DirichletProcessClustering instance =
+            new DirichletProcessClustering( 2 );
+        instance.setRandom( RANDOM );
+        assertEquals( DirichletProcessClustering.PERFORMANCE_DESCRIPTION,
+            instance.getPerformance().getName() );
+        assertEquals( 0, instance.getPerformance().getValue().intValue() );
+
+        instance.learn( new MultivariateGaussian( 2 ).sample( RANDOM, 5 ) );
+        assertEquals(
+            instance.getAlgorithm().getCurrentParameter().getNumClusters(),
+            instance.getPerformance().getValue().intValue() );
+        assertTrue( instance.getPerformance().getValue() > 0 );
+    }
+
 }

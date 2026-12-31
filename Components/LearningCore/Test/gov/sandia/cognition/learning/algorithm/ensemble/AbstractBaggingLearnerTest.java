@@ -8,10 +8,15 @@
 
 package gov.sandia.cognition.learning.algorithm.ensemble;
 
+import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.learning.algorithm.perceptron.Perceptron;
+import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
+import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.math.matrix.Vector;
+import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Random;
 import junit.framework.TestCase;
 
@@ -75,7 +80,24 @@ public class AbstractBaggingLearnerTest
      */
     public void testGetResult()
     {
-        // Tested by testLearn.
+        final AbstractBaggingLearner<Vector, Boolean, ?, ?> instance =
+            new BaggingCategorizerLearner<>(
+                new Perceptron(), 2, 1.0, new Random(1));
+        assertNull(instance.getResult());
+
+        final List<InputOutputPair<Vector, Boolean>> data = Arrays.asList(
+            new DefaultInputOutputPair<Vector, Boolean>(
+                new Vector2(1.0, 0.0), true),
+            new DefaultInputOutputPair<Vector, Boolean>(
+                new Vector2(3.0, 0.0), false));
+        final Evaluator<?, ?> first = instance.learn(data);
+        assertNotNull(first);
+        assertSame(first, instance.getResult());
+
+        // Learning again makes a new result.
+        final Evaluator<?, ?> second = instance.learn(data);
+        assertNotSame(first, second);
+        assertSame(second, instance.getResult());
     }
 
     /**

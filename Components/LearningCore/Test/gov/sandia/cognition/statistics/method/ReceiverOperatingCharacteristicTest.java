@@ -18,6 +18,8 @@ import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.function.categorization.ScalarThresholdBinaryCategorizer;
 import gov.sandia.cognition.testutil.CloneChecker;
+import gov.sandia.cognition.util.DefaultPair;
+import gov.sandia.cognition.util.Pair;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedList;
@@ -186,6 +188,39 @@ public class ReceiverOperatingCharacteristicTest extends TestCase
         assertEquals( -1.903005, stat.getZ(), EPS );
         assertEquals(  0.057040, stat.getNullHypothesisProbability(), EPS );
         
+    }
+
+    /**
+     * Tests that pairs of a target and an estimate give the same curve as
+     * pairs of an estimate and a target.
+     */
+    public void testCreateFromTargetEstimatePairs()
+    {
+        double[] estimates = { 1.0, 2.0, 3.0, 4.0, 5.0 };
+        boolean[] targets = { false, true, false, true, true };
+        ArrayList<Pair<Boolean, Double>> pairs = new ArrayList<>();
+        ArrayList<InputOutputPair<Double, Boolean>> data = new ArrayList<>();
+        for( int i = 0; i < estimates.length; i++ )
+        {
+            pairs.add( DefaultPair.create( targets[i], estimates[i] ) );
+            data.add(
+                DefaultInputOutputPair.create( estimates[i], targets[i] ) );
+        }
+        ReceiverOperatingCharacteristic expected =
+            ReceiverOperatingCharacteristic.create( data );
+        ReceiverOperatingCharacteristic result =
+            ReceiverOperatingCharacteristic
+                .createFromTargetEstimatePairs( pairs );
+        assertEquals( expected.getSortedROCData().size(),
+            result.getSortedROCData().size() );
+        for( double x : new double[] { 0.0, 0.25, 0.5, 0.75, 1.0 } )
+        {
+            assertEquals( expected.evaluate( x ), result.evaluate( x ) );
+        }
+
+        // 5 of the 6 pairs of a positive and a negative are in the right order.
+        assertEquals( 5.0 / 6.0,
+            result.computeStatistics().getAreaUnderCurve(), 1e-10 );
     }
     
     /**

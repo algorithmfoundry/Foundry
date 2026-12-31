@@ -23,6 +23,7 @@ import gov.sandia.cognition.testutil.PropertyChecker;
 import gov.sandia.cognition.util.WeightedValue;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Random;
 import junit.framework.TestCase;
 
@@ -160,7 +161,25 @@ public class SimplifiedSequentialMinimalOptimizationTest
      */
     public void testGetResult()
     {
-        // Tested by testLearn.
+        final SimplifiedSequentialMinimalOptimization<Vector> instance =
+            new SimplifiedSequentialMinimalOptimization<>();
+        instance.setKernel(LinearKernel.getInstance());
+        instance.setRandom(new Random(1));
+        assertNull(instance.getResult());
+
+        final List<InputOutputPair<Vector, Boolean>> data = Arrays.asList(
+            new DefaultInputOutputPair<Vector, Boolean>(
+                new Vector2(1.0, 0.0), true),
+            new DefaultInputOutputPair<Vector, Boolean>(
+                new Vector2(3.0, 0.0), false));
+        final KernelBinaryCategorizer<Vector, ?> first = instance.learn(data);
+        assertNotNull(first);
+        assertSame(first, instance.getResult());
+
+        // Learning again makes a new result.
+        final KernelBinaryCategorizer<Vector, ?> second = instance.learn(data);
+        assertNotSame(first, second);
+        assertSame(second, instance.getResult());
     }
 
     /**

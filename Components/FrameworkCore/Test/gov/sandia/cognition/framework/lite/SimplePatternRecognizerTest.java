@@ -72,6 +72,30 @@ public class SimplePatternRecognizerTest
         assertEquals(3, recognizer.getOutputDimensionality());
         assertEquals(3, recognizer.createEmptyInputVector().getDimensionality());
     }
+
+    /**
+     * Tests that a copy has the same network and changes on its own.
+     */
+    public void testCopyConstructor()
+    {
+        DefaultSemanticLabel a = new DefaultSemanticLabel("a");
+        DefaultSemanticLabel b = new DefaultSemanticLabel("b");
+        DefaultSemanticLabel c = new DefaultSemanticLabel("c");
+        DefaultSemanticNetwork network = new DefaultSemanticNetwork();
+        network.addNode(a);
+        network.addNode(b);
+        network.setAssociation(a, b, 2.0);
+        SimplePatternRecognizer instance = new SimplePatternRecognizer(network);
+
+        SimplePatternRecognizer copy = new SimplePatternRecognizer(instance);
+        assertEquals(2, copy.getInputDimensionality());
+        assertEquals(2.0, copy.getNetwork().getAssociation(a, b));
+
+        copy.setAssociation(a, b, 3.0);
+        copy.addNode(c);
+        assertFalse(instance.getNetwork().isNode(c));
+        assertEquals(2.0, instance.getNetwork().getAssociation(a, b));
+    }
     
     /**
      * Tests the getNetwork method in SimplePatternRecognizer.

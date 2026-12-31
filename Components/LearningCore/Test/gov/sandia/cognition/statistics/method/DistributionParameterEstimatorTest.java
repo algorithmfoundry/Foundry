@@ -14,6 +14,8 @@
 
 package gov.sandia.cognition.statistics.method;
 
+import gov.sandia.cognition.learning.algorithm.minimization.FunctionMinimizerBFGS;
+import gov.sandia.cognition.learning.algorithm.minimization.FunctionMinimizerDirectionSetPowell;
 import gov.sandia.cognition.learning.function.cost.KolmogorovSmirnovDivergence;
 import gov.sandia.cognition.learning.function.cost.NegativeLogLikelihood;
 import gov.sandia.cognition.learning.function.cost.ParallelNegativeLogLikelihood;
@@ -64,7 +66,21 @@ public class DistributionParameterEstimatorTest
     public void testConstructors()
     {
         System.out.println( "Constructors" );
-//        fail("The test case is a prototype.");
+
+        UnivariateGaussian distribution = new UnivariateGaussian();
+        NegativeLogLikelihood<Double> costFunction =
+            new NegativeLogLikelihood<Double>();
+        DistributionParameterEstimator<Double, UnivariateGaussian> instance =
+            new DistributionParameterEstimator<>( distribution, costFunction );
+        assertTrue( instance.getAlgorithm() instanceof FunctionMinimizerBFGS );
+        assertNull( instance.getResult() );
+
+        FunctionMinimizerDirectionSetPowell algorithm =
+            new FunctionMinimizerDirectionSetPowell();
+        instance = new DistributionParameterEstimator<>(
+            distribution, costFunction, algorithm );
+        assertSame( algorithm, instance.getAlgorithm() );
+        assertNull( instance.getResult() );
     }
 
     /**
@@ -73,7 +89,28 @@ public class DistributionParameterEstimatorTest
     public void testClone()
     {
         System.out.println("clone");
-//        fail("The test case is a prototype.");
+
+        DistributionParameterEstimator<Double, UnivariateGaussian> instance =
+            new DistributionParameterEstimator<>( new UnivariateGaussian(),
+                new NegativeLogLikelihood<Double>() );
+        DistributionParameterEstimator<Double, UnivariateGaussian> clone =
+            instance.clone();
+        assertNotSame( instance, clone );
+        assertNotSame( instance.getAlgorithm(), clone.getAlgorithm() );
+
+        // The clone learns the same thing on its own.
+        ArrayList<Double> data =
+            new UnivariateGaussian( 1.0, 2.0 ).sample( RANDOM, 100 );
+        UnivariateGaussian result = instance.learn( data );
+        assertNull( clone.getResult() );
+        assertEquals( result.convertToVector(),
+            clone.learn( data ).convertToVector() );
+
+        // Cloning after learning copies the result.
+        clone = instance.clone();
+        assertNotSame( result, clone.getResult() );
+        assertEquals( result.convertToVector(),
+            clone.getResult().convertToVector() );
     }
 
 

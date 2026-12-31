@@ -14,6 +14,8 @@
 
 package gov.sandia.cognition.learning.experiment;
 
+import gov.sandia.cognition.learning.algorithm.baseline.ConstantLearner;
+import gov.sandia.cognition.learning.function.ConstantEvaluator;
 import gov.sandia.cognition.learning.function.kernel.PolynomialKernel;
 import gov.sandia.cognition.learning.algorithm.perceptron.kernel.KernelPerceptron;
 import gov.sandia.cognition.learning.algorithm.perceptron.Perceptron;
@@ -29,6 +31,7 @@ import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.util.DefaultPair;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import junit.framework.TestCase;
 
 /**
@@ -44,6 +47,23 @@ public class LearnerComparisonExperimentTest
         String testName)
     {
         super(testName);
+    }
+
+    /**
+     * Creates an experiment that leaves out one example at a time.
+     *
+     * @return
+     *      A new experiment.
+     */
+    private static LearnerComparisonExperiment<InputOutputPair<Vector, Boolean>,
+        InputOutputPair<Vector, Boolean>,
+        Evaluator<? super Vector, ? extends Boolean>,
+        Number, ConfidenceInterval> createExperiment()
+    {
+        return new LearnerComparisonExperiment<>(
+            new LeaveOneOutFoldCreator<InputOutputPair<Vector, Boolean>>(),
+            new MeanZeroOneErrorEvaluator<Vector, Boolean>(),
+            new StudentTConfidence(), new StudentTConfidence.Summary(0.95));
     }
 
     public void testConstructors()
@@ -228,7 +248,25 @@ public class LearnerComparisonExperimentTest
      */
     public void testGetLearners()
     {
-        // Tested by evaluate.
+        final LearnerComparisonExperiment<InputOutputPair<Vector, Boolean>,
+            InputOutputPair<Vector, Boolean>,
+            Evaluator<? super Vector, ? extends Boolean>,
+            Number, ConfidenceInterval> instance = createExperiment();
+        assertNull(instance.getLearners());
+
+        final List<InputOutputPair<Vector, Boolean>> examples = Arrays.asList(
+            new DefaultInputOutputPair<Vector, Boolean>(new Vector2(), true),
+            new DefaultInputOutputPair<Vector, Boolean>(new Vector2(), true),
+            new DefaultInputOutputPair<Vector, Boolean>(new Vector2(), false));
+        final ConstantLearner<Evaluator<? super Vector, ? extends Boolean>>
+            learner1 =
+            new ConstantLearner<>(new ConstantEvaluator<Boolean>(true));
+        final ConstantLearner<Evaluator<? super Vector, ? extends Boolean>>
+            learner2 =
+            new ConstantLearner<>(new ConstantEvaluator<Boolean>(false));
+        instance.evaluate(learner1, learner2, examples);
+        assertSame(learner1, instance.getLearners().getFirst());
+        assertSame(learner2, instance.getLearners().getSecond());
     }
 
     /**
@@ -236,7 +274,27 @@ public class LearnerComparisonExperimentTest
      */
     public void testGetStatistics()
     {
-        // Tested by evaluate.
+        final LearnerComparisonExperiment<InputOutputPair<Vector, Boolean>,
+            InputOutputPair<Vector, Boolean>,
+            Evaluator<? super Vector, ? extends Boolean>,
+            Number, ConfidenceInterval> instance = createExperiment();
+        assertNull(instance.getStatistics());
+
+        final List<InputOutputPair<Vector, Boolean>> examples = Arrays.asList(
+            new DefaultInputOutputPair<Vector, Boolean>(new Vector2(), true),
+            new DefaultInputOutputPair<Vector, Boolean>(new Vector2(), true),
+            new DefaultInputOutputPair<Vector, Boolean>(new Vector2(), false));
+        final ConstantLearner<Evaluator<? super Vector, ? extends Boolean>>
+            learner1 =
+            new ConstantLearner<>(new ConstantEvaluator<Boolean>(true));
+        final ConstantLearner<Evaluator<? super Vector, ? extends Boolean>>
+            learner2 =
+            new ConstantLearner<>(new ConstantEvaluator<Boolean>(false));
+        instance.evaluate(learner1, learner2, examples);
+        assertEquals(Arrays.asList(0.0, 0.0, 1.0),
+            instance.getStatistics().getFirst());
+        assertEquals(Arrays.asList(1.0, 1.0, 0.0),
+            instance.getStatistics().getSecond());
     }
 
     /**
@@ -244,7 +302,30 @@ public class LearnerComparisonExperimentTest
      */
     public void testGetConfidence()
     {
-        // Tested by evaluate.
+        final LearnerComparisonExperiment<InputOutputPair<Vector, Boolean>,
+            InputOutputPair<Vector, Boolean>,
+            Evaluator<? super Vector, ? extends Boolean>,
+            Number, ConfidenceInterval> instance = createExperiment();
+        assertNull(instance.getConfidence());
+
+        final List<InputOutputPair<Vector, Boolean>> examples = Arrays.asList(
+            new DefaultInputOutputPair<Vector, Boolean>(new Vector2(), true),
+            new DefaultInputOutputPair<Vector, Boolean>(new Vector2(), true),
+            new DefaultInputOutputPair<Vector, Boolean>(new Vector2(), false));
+        final ConstantLearner<Evaluator<? super Vector, ? extends Boolean>>
+            learner1 =
+            new ConstantLearner<>(new ConstantEvaluator<Boolean>(true));
+        final ConstantLearner<Evaluator<? super Vector, ? extends Boolean>>
+            learner2 =
+            new ConstantLearner<>(new ConstantEvaluator<Boolean>(false));
+        final LearnerComparisonExperiment.Result<ConfidenceInterval> result =
+            instance.evaluate(learner1, learner2, examples);
+        assertSame(result.getConfidence(), instance.getConfidence());
+        assertEquals(
+            new StudentTConfidence().evaluateNullHypothesis(
+                Arrays.asList(0.0, 0.0, 1.0), Arrays.asList(1.0, 1.0, 0.0))
+                .getNullHypothesisProbability(),
+            result.getConfidence().getNullHypothesisProbability(), 1e-10);
     }
 
     /**
@@ -252,7 +333,29 @@ public class LearnerComparisonExperimentTest
      */
     public void testGetSummaries()
     {
-        // Tested by evaluate.
+        final LearnerComparisonExperiment<InputOutputPair<Vector, Boolean>,
+            InputOutputPair<Vector, Boolean>,
+            Evaluator<? super Vector, ? extends Boolean>,
+            Number, ConfidenceInterval> instance = createExperiment();
+        assertNull(instance.getSummaries());
+
+        final List<InputOutputPair<Vector, Boolean>> examples = Arrays.asList(
+            new DefaultInputOutputPair<Vector, Boolean>(new Vector2(), true),
+            new DefaultInputOutputPair<Vector, Boolean>(new Vector2(), true),
+            new DefaultInputOutputPair<Vector, Boolean>(new Vector2(), false));
+        final ConstantLearner<Evaluator<? super Vector, ? extends Boolean>>
+            learner1 =
+            new ConstantLearner<>(new ConstantEvaluator<Boolean>(true));
+        final ConstantLearner<Evaluator<? super Vector, ? extends Boolean>>
+            learner2 =
+            new ConstantLearner<>(new ConstantEvaluator<Boolean>(false));
+        final LearnerComparisonExperiment.Result<ConfidenceInterval> result =
+            instance.evaluate(learner1, learner2, examples);
+        assertSame(result.getSummaries(), instance.getSummaries());
+        assertEquals(1.0 / 3.0,
+            result.getSummaries().getFirst().getCentralValue(), 1e-10);
+        assertEquals(2.0 / 3.0,
+            result.getSummaries().getSecond().getCentralValue(), 1e-10);
     }
     
     public static class ResultTest extends TestCase

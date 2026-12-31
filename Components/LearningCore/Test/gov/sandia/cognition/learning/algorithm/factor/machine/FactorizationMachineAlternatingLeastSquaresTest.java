@@ -11,6 +11,7 @@ package gov.sandia.cognition.learning.algorithm.factor.machine;
 import gov.sandia.cognition.algorithm.IterativeAlgorithm;
 import gov.sandia.cognition.algorithm.event.AbstractIterativeAlgorithmListener;
 import gov.sandia.cognition.learning.data.DatasetUtil;
+import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.performance.MeanSquaredErrorEvaluator;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
@@ -23,9 +24,11 @@ import gov.sandia.cognition.testutil.PropertyChecker;
 import gov.sandia.cognition.util.NamedValue;
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
+import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
@@ -346,6 +349,42 @@ public class FactorizationMachineAlternatingLeastSquaresTest
         NamedValue<? extends Number> result = instance.getPerformance();
         assertEquals("objective", result.getName());
         assertEquals(0.0, result.getValue());
+    }
+
+    /**
+     * Tests that computing the objective from the data gives the same value as
+     * the one kept up to date while learning.
+     */
+    @Test
+    public void testComputeObjective()
+    {
+        final FactorizationMachineAlternatingLeastSquares instance =
+            new FactorizationMachineAlternatingLeastSquares(
+                2, 0.0, 0.1, 0.1, 0.2, 3, 0.0, this.random);
+        final ArrayList<InputOutputPair<Vector, Double>> data =
+            new ArrayList<>();
+        for (int i = 0; i < 10; i++)
+        {
+            final Vector input = VectorFactory.getDenseDefault()
+                .createUniformRandom(3, -1.0, 1.0, this.random);
+            data.add(DefaultInputOutputPair.create(
+                input, input.get(0) + 2.0 * input.get(1) * input.get(2)));
+        }
+        final AtomicInteger steps = new AtomicInteger();
+        instance.addIterativeAlgorithmListener(
+            new AbstractIterativeAlgorithmListener()
+        {
+            @Override
+            public void stepEnded(
+                final IterativeAlgorithm algorithm)
+            {
+                steps.incrementAndGet();
+                assertEquals(instance.computeObjective(),
+                    instance.getObjective(), 1e-10);
+            }
+        });
+        instance.learn(data);
+        assertEquals(3, steps.get());
     }
 
     /**

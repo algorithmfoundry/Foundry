@@ -27,6 +27,7 @@ import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Random;
 import org.junit.Test;
 import static gov.sandia.cognition.testutil.AssertUtil.*;
@@ -178,7 +179,23 @@ public class ProbabilisticLatentSemanticAnalysisTest
     @Test
     public void testGetResult()
     {
-        // Tested by testLearn.
+        final ProbabilisticLatentSemanticAnalysis instance =
+            new ProbabilisticLatentSemanticAnalysis(2, 0.01, new Random(1));
+        assertNull(instance.getResult());
+
+        final List<Vector> data = Arrays.asList(
+            VectorFactory.getDefault().copyValues(1.0, 1.0, 0.0),
+            VectorFactory.getDefault().copyValues(0.0, 1.0, 1.0));
+        final ProbabilisticLatentSemanticAnalysis.Result first =
+            instance.learn(data);
+        assertNotNull(first);
+        assertSame(first, instance.getResult());
+
+        // Learning again makes a new result.
+        final ProbabilisticLatentSemanticAnalysis.Result second =
+            instance.learn(data);
+        assertNotSame(first, second);
+        assertSame(second, instance.getResult());
     }
 
     /**

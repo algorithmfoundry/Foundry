@@ -19,6 +19,7 @@ import gov.sandia.cognition.learning.algorithm.perceptron.kernel.KernelPerceptro
 import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.learning.algorithm.perceptron.Perceptron;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
+import gov.sandia.cognition.learning.function.categorization.DefaultKernelBinaryCategorizer;
 import gov.sandia.cognition.learning.function.kernel.LinearKernel;
 import gov.sandia.cognition.learning.function.kernel.PolynomialKernel;
 import gov.sandia.cognition.learning.data.InputOutputPair;
@@ -27,6 +28,7 @@ import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Random;
 import junit.framework.TestCase;
 
@@ -240,7 +242,25 @@ public class KernelPerceptronTest
      */
     public void testGetResult()
     {
-    // Tested by learn.
+        final KernelPerceptron<Vector> instance =
+            new KernelPerceptron<>(LinearKernel.getInstance());
+        assertNull(instance.getResult());
+
+        final List<InputOutputPair<Vector, Boolean>> data = Arrays.asList(
+            new DefaultInputOutputPair<Vector, Boolean>(
+                new Vector2(1.0, 0.0), true),
+            new DefaultInputOutputPair<Vector, Boolean>(
+                new Vector2(3.0, 0.0), false));
+        final DefaultKernelBinaryCategorizer<Vector> first =
+            instance.learn(data);
+        assertNotNull(first);
+        assertSame(first, instance.getResult());
+
+        // Learning again makes a new result.
+        final DefaultKernelBinaryCategorizer<Vector> second =
+            instance.learn(data);
+        assertNotSame(first, second);
+        assertSame(second, instance.getResult());
     }
 
     /**
@@ -248,7 +268,25 @@ public class KernelPerceptronTest
      */
     public void testGetErrorCount()
     {
-    // Tested by learn.
+        final KernelPerceptron<Vector> instance =
+            new KernelPerceptron<>(LinearKernel.getInstance());
+        assertEquals(0, instance.getErrorCount());
+
+        // This is the number of errors in the last iteration only.
+        final List<InputOutputPair<Vector, Boolean>> data = Arrays.asList(
+            new DefaultInputOutputPair<Vector, Boolean>(
+                new Vector2(1.0, 0.0), true),
+            new DefaultInputOutputPair<Vector, Boolean>(
+                new Vector2(3.0, 0.0), false));
+        instance.setMaxIterations(1);
+        instance.learn(data);
+        assertEquals(2, instance.getErrorCount());
+        instance.setMaxIterations(2);
+        instance.learn(data);
+        assertEquals(1, instance.getErrorCount());
+        instance.setMaxIterations(3);
+        instance.learn(data);
+        assertEquals(2, instance.getErrorCount());
     }
 
     /**

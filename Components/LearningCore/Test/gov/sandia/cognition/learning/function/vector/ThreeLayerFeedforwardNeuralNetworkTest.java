@@ -162,6 +162,21 @@ extends TestCase
     }
 
     /**
+     * Test of getNumParameters method, of class
+     * ThreeLayerFeedforwardNeuralNetwork.
+     */
+    public void testGetNumParameters()
+    {
+        ThreeLayerFeedforwardNeuralNetwork instance =
+            new ThreeLayerFeedforwardNeuralNetwork( 2, 3, 4 );
+
+        // There are 2*3 + 3 parameters for the hidden layer and 3*4 + 4 for the
+        // output layer.
+        assertEquals( 25, instance.getNumParameters() );
+        assertEquals( 25, instance.convertToVector().getDimensionality() );
+    }
+
+    /**
      * Test of convertFromVector method, of class ThreeLayerFeedforwardNeuralNetwork.
      */
     public void testConvertFromVector()
@@ -235,6 +250,24 @@ extends TestCase
         assertThrows( Exception.class,
             () -> instance.initializeWeights(numInputs, numHidden, 0 ) );
 
+    }
+
+    /**
+     * Test of reinitializeWeights method, of class
+     * ThreeLayerFeedforwardNeuralNetwork.
+     */
+    public void testReinitializeWeights()
+    {
+        ThreeLayerFeedforwardNeuralNetwork instance =
+            new ThreeLayerFeedforwardNeuralNetwork( 2, 3, 4 );
+        Vector before = instance.convertToVector();
+        instance.reinitializeWeights();
+        assertEquals( 2, instance.getInputDimensionality() );
+        assertEquals( 3, instance.getHiddenDimensionality() );
+        assertEquals( 4, instance.getOutputDimensionality() );
+        Vector after = instance.convertToVector();
+        assertEquals( before.getDimensionality(), after.getDimensionality() );
+        assertFalse( before.equals( after ) );
     }
 
     /**

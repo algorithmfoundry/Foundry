@@ -321,6 +321,28 @@ public class DirichletProcessMixtureModelTest
     }
 
     /**
+     * Tests that removing unused clusters keeps the others in order, including
+     * when there are two unused clusters in a row.
+     */
+    public void testRemoveUnusedClusters()
+    {
+        MultivariateGaussian.PDF pdf = new MultivariateGaussian.PDF( DIM );
+        ArrayList<DirichletProcessMixtureModel.DPMMCluster<Vector>> clusters =
+            new ArrayList<>();
+        for( int count : new int[] { 0, 0, 2, 0, 1 } )
+        {
+            clusters.add( new DirichletProcessMixtureModel.DPMMCluster<Vector>(
+                pdf.sample( RANDOM, count ), pdf ) );
+        }
+        DirichletProcessMixtureModel.Sample<Vector> instance =
+            new DirichletProcessMixtureModel.Sample<>( 1.0, clusters );
+        instance.removeUnusedClusters();
+        assertEquals( 2, instance.getNumClusters() );
+        assertEquals( 2, instance.getClusters().get( 0 ).getMembers().size() );
+        assertEquals( 1, instance.getClusters().get( 1 ).getMembers().size() );
+    }
+
+    /**
      * Tests assignObservationToCluster with the smallest random number, which
      * must not pick a cluster with a weight of zero, and with an observation
      * that every cluster gives a likelihood of zero.

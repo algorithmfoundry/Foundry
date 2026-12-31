@@ -20,11 +20,14 @@ import gov.sandia.cognition.learning.function.categorization.VectorElementThresh
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
 import gov.sandia.cognition.statistics.distribution.DefaultDataDistribution;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.util.DefaultPair;
 import java.lang.reflect.*;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.LinkedList;
+import java.util.Map;
 import junit.framework.TestCase;
 
 /**
@@ -57,6 +60,25 @@ public class VectorThresholdInformationGainLearnerTest
         minSplitSize = 6;
         instance = new VectorThresholdInformationGainLearner<>(minSplitSize);
         assertEquals(minSplitSize, instance.getMinSplitSize());
+    }
+
+    /**
+     * Test of clone method, of class VectorThresholdInformationGainLearner.
+     */
+    public void testClone()
+    {
+        VectorThresholdInformationGainLearner<String> instance =
+            new VectorThresholdInformationGainLearner<>(3);
+        CloneChecker.check(instance);
+
+        Map<String, Double> priors = new LinkedHashMap<>();
+        priors.put("a", 0.25);
+        priors.put("b", 0.75);
+        Map<String, Integer> counts = new LinkedHashMap<>();
+        counts.put("a", 2);
+        counts.put("b", 5);
+        instance.configure(priors, counts);
+        CloneChecker.check(instance);
     }
     
     /**

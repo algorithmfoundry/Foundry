@@ -51,6 +51,23 @@ public class DefaultKernelsContainerTest
     }
 
     /**
+     * Tests that a copy has the same kernels in a collection of its own.
+     */
+    public void testCopyConstructor()
+    {
+        Collection<Kernel<Vectorizable>> kernels = new LinkedList<>();
+        kernels.add(new PolynomialKernel(2));
+        DefaultKernelsContainer<Vectorizable> instance =
+            new DefaultKernelsContainer<Vectorizable>(kernels);
+        DefaultKernelsContainer<Vectorizable> copy =
+            new DefaultKernelsContainer<Vectorizable>(instance);
+        kernels.clear();
+        assertEquals(1, copy.getKernels().size());
+        assertEquals(2, ((PolynomialKernel)
+            copy.getKernels().iterator().next()).getDegree());
+    }
+
+    /**
      * Test of clone method, of class gov.sandia.cognition.learning.kernel.DefaultKernelsContainer.
      */
     public void testClone()

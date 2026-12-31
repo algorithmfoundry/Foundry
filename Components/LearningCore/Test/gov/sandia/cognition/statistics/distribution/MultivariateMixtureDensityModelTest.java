@@ -199,5 +199,21 @@ public class MultivariateMixtureDensityModelTest
         this.testProbabilityFunctionKnownValues();
     }
 
+    /**
+     * Tests that the likelihoods are the densities, without the weights.
+     */
+    public void testComputeRandomVariableLikelihoods()
+    {
+        MixtureOfGaussians.PDF instance = this.createInstance();
+        Vector input = instance.sample( RANDOM );
+        double[] result = instance.computeRandomVariableLikelihoods( input );
+        assertEquals( instance.getDistributionCount(), result.length );
+        for( int i = 0; i < result.length; i++ )
+        {
+            assertEquals( instance.getDistributions().get( i )
+                .getProbabilityFunction().evaluate( input ), result[i] );
+        }
+    }
+
 
 }

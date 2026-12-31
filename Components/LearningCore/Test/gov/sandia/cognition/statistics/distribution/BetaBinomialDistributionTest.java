@@ -233,6 +233,14 @@ public class BetaBinomialDistributionTest
     public void testCDFKnownValues()
     {
         System.out.println( "CDF Known vaules" );
+
+        // The probabilities of 0, 1 and 2 are 1/6, 1/3 and 1/2.
+        BetaBinomialDistribution.CDF cdf =
+            new BetaBinomialDistribution.CDF( 2, 2.0, 1.0 );
+        assertEquals( 0.0, cdf.evaluate( -1 ), TOLERANCE );
+        assertEquals( 1.0 / 6.0, cdf.evaluate( 0 ), TOLERANCE );
+        assertEquals( 0.5, cdf.evaluate( 1 ), TOLERANCE );
+        assertEquals( 1.0, cdf.evaluate( 2 ), TOLERANCE );
     }
 
     @Override

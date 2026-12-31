@@ -352,6 +352,21 @@ public abstract class MatrixFactoryTestHarness
         }
 
     }
+
+    /**
+     * Tests that createUniformRandom uses values from 0 to 1 by default.
+     */
+    public void testCreateUniformRandomDefaultRange()
+    {
+        final Matrix m = this.createRandomMatrix();
+        final int numRows = m.getNumRows();
+        final int numColumns = m.getNumColumns();
+        final MatrixFactory<?> factory = this.createFactory();
+        assertEquals(
+            factory.createUniformRandom(
+                numRows, numColumns, 0.0, 1.0, new Random(2)),
+            factory.createUniformRandom(numRows, numColumns, new Random(2)));
+    }
     
     
     /**

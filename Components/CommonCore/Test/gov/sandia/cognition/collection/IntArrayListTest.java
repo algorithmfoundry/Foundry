@@ -199,4 +199,26 @@ public class IntArrayListTest
         assertEquals(4, instance.get(0), 0.0);
     }
 
+    /**
+     * Tests that a copy has the same values and its own storage.
+     */
+    @Test
+    public void testCopyConstructor()
+    {
+        final IntArrayList original = new IntArrayList();
+        original.add(4);
+        original.add(7);
+        final IntArrayList copy = new IntArrayList(original);
+        assertEquals(2, copy.size());
+        assertEquals(4, copy.get(0));
+        assertEquals(7, copy.get(1));
+
+        copy.set(0, 5);
+        copy.add(9);
+        assertEquals(2, original.size());
+        assertEquals(4, original.get(0));
+
+        assertEquals(0, new IntArrayList(new IntArrayList()).size());
+    }
+
 }

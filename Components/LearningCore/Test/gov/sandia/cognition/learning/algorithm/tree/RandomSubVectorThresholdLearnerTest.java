@@ -22,6 +22,7 @@ import gov.sandia.cognition.learning.function.categorization.VectorElementThresh
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Vectorizable;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import gov.sandia.cognition.util.AbstractCloneableSerializable;
 import java.util.ArrayList;
@@ -98,6 +99,19 @@ public class RandomSubVectorThresholdLearnerTest
         assertSame(dimensionsToConsider, instance.getDimensionsToConsider());
         assertSame(random, instance.getRandom());
         assertSame(vectorFactory, instance.getVectorFactory());
+    }
+
+    /**
+     * Test of clone method, of class RandomSubVectorThresholdLearner.
+     */
+    public void testClone()
+    {
+        RandomSubVectorThresholdLearner<String> instance =
+            new RandomSubVectorThresholdLearner<>(
+                new VectorThresholdInformationGainLearner<String>(), 0.5,
+                new int[] {5, 12}, random, VectorFactory.getSparseDefault());
+        CloneChecker.check(instance);
+        CloneChecker.check(new RandomSubVectorThresholdLearner<String>());
     }
 
     /**

@@ -17,6 +17,7 @@ package gov.sandia.cognition.statistics.method;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.testutil.CloneChecker;
+import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.Random;
 import junit.framework.TestCase;
@@ -60,6 +61,24 @@ public class ConvexReceiverOperatingCharacteristicTest
     public void testConstructors()
     {
         System.out.println( "Constructors" );
+
+        // The hull goes from one corner to the other and never gets steeper.
+        ArrayList<ReceiverOperatingCharacteristic.DataPoint> hull =
+            createKnownInstance().getConvexHull();
+        assertEquals( 0.0, hull.get( 0 ).getFalsePositiveRate() );
+        assertEquals( 1.0, hull.get( hull.size() - 1 ).getFalsePositiveRate() );
+        assertEquals( 1.0, hull.get( hull.size() - 1 ).getTruePositiveRate() );
+        double lastSlope = Double.POSITIVE_INFINITY;
+        for( int i = 1; i < hull.size(); i++ )
+        {
+            double run = hull.get( i ).getFalsePositiveRate()
+                - hull.get( i - 1 ).getFalsePositiveRate();
+            double rise = hull.get( i ).getTruePositiveRate()
+                - hull.get( i - 1 ).getTruePositiveRate();
+            double slope = rise / run;
+            assertTrue( slope <= lastSlope );
+            lastSlope = slope;
+        }
     }
 
     public static ConvexReceiverOperatingCharacteristic createKnownInstance()

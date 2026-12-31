@@ -242,6 +242,22 @@ public class NormalInverseGammaDistributionTest
     public void testKnownValues()
     {
         System.out.println( "Known Values" );
+
+        // The density at (x, v) is the Gaussian density of x with mean 1 and
+        // variance v / 2, times the inverse gamma density of v.
+        NormalInverseGammaDistribution instance =
+            new NormalInverseGammaDistribution( 1.0, 2.0, 3.0, 2.0 );
+        assertEquals( VectorFactory.getDefault().copyValues( 1.0, 1.0 ),
+            instance.getMean() );
+        double inverseGamma = 4.0 * Math.exp( -2.0 );
+        assertEquals( inverseGamma / Math.sqrt( Math.PI ),
+            instance.getProbabilityFunction().evaluate(
+                VectorFactory.getDefault().copyValues( 1.0, 1.0 ) ),
+                TOLERANCE );
+        assertEquals( inverseGamma * Math.exp( -4.0 ) / Math.sqrt( Math.PI ),
+            instance.getProbabilityFunction().evaluate(
+                VectorFactory.getDefault().copyValues( 3.0, 1.0 ) ),
+                TOLERANCE );
     }
 
     @Override

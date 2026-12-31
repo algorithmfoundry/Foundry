@@ -16,6 +16,11 @@ package gov.sandia.cognition.graph;
 
 import gov.sandia.cognition.util.DefaultKeyValuePair;
 import gov.sandia.cognition.util.Pair;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Iterator;
 import org.junit.Test;
@@ -142,6 +147,43 @@ public class WeightedDenseMemoryGraphTest
         graph.clear();
         assertEquals(0, graph.getNumNodes());
         assertEquals(0, graph.getNumEdges());
+    }
+
+    /**
+     * Tests that a graph is the same after it is written and read.
+     */
+    @Test
+    public void testSerialization()
+        throws Exception
+    {
+        final WeightedDenseMemoryGraph<String> graph =
+            new WeightedDenseMemoryGraph<>();
+        graph.addNode("alone");
+        graph.addEdge("a", "b", 2.0);
+        graph.addEdge("b", "c", 0.5);
+        final ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        try (ObjectOutputStream out = new ObjectOutputStream(bytes))
+        {
+            out.writeObject(graph);
+        }
+        final WeightedDenseMemoryGraph<?> result;
+        try (ObjectInputStream in = new ObjectInputStream(
+            new ByteArrayInputStream(bytes.toByteArray())))
+        {
+            result = (WeightedDenseMemoryGraph<?>) in.readObject();
+        }
+
+        assertEquals(new ArrayList<>(graph.getNodes()),
+            new ArrayList<>(result.getNodes()));
+        assertEquals(graph.getNumEdges(), result.getNumEdges());
+        for (int i = 0; i < graph.getNumEdges(); i++)
+        {
+            assertEquals(graph.getEdgeEndpointIds(i).getFirst(),
+                result.getEdgeEndpointIds(i).getFirst());
+            assertEquals(graph.getEdgeEndpointIds(i).getSecond(),
+                result.getEdgeEndpointIds(i).getSecond());
+            assertEquals(graph.getEdgeWeight(i), result.getEdgeWeight(i), 0.0);
+        }
     }
 
     /**
