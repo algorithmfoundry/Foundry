@@ -169,7 +169,7 @@ public class UniformIntegerDistributionTest
             {
                 assertEquals(sum, cdf.evaluate(x), TOLERANCE);
                 assertEquals(sum, cdf.evaluateAsDouble(x), TOLERANCE);
-                assertEquals(sum, cdf.evaluate(x + RANDOM.nextDouble() * Math.signum(x)), TOLERANCE);
+                assertEquals(sum, cdf.evaluate(x + RANDOM.nextDouble()), TOLERANCE);
                 sum += expected;
             }
         }
@@ -351,19 +351,16 @@ public class UniformIntegerDistributionTest
     }
     
     /**
-     * Tests the CDF between integers for a positive support. This CDF drops
-     * the fraction of its input, which testCDFKnownValues checks, so it rounds
-     * negative ones up.
+     * Tests the CDF between integers for a negative support.
      */
-    @Override
-    public void testCDFBetweenIntegers()
+    public void testCDFNegativeSupport()
     {
         final UniformIntegerDistribution.CDF cdf =
-            new UniformIntegerDistribution(1, 4).getCDF();
-        assertEquals(0.0, cdf.evaluate(0.5));
-        assertEquals(0.25, cdf.evaluate(1.5));
-        assertEquals(0.75, cdf.evaluate(3.5));
-        assertEquals(1.0, cdf.evaluate(4.5));
+            new UniformIntegerDistribution(-4, -1).getCDF();
+        assertEquals(0.0, cdf.evaluate(-4.5));
+        assertEquals(0.25, cdf.evaluate(-3.5));
+        assertEquals(0.75, cdf.evaluate(-1.5));
+        assertEquals(1.0, cdf.evaluate(-0.5));
     }
 
     public void testMaximumLikelihoodEstimator()

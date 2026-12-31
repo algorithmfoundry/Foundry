@@ -446,7 +446,8 @@ public class UniformIntegerDistribution
         public Double evaluate(
             final Number input)
         {
-            return this.evaluateAsDouble(input.intValue());
+            return this.evaluateAsDouble(
+                (int) Math.floor(input.doubleValue()));
         }
         
         /**
