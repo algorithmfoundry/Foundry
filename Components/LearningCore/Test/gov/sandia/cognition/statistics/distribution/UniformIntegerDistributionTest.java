@@ -350,6 +350,22 @@ public class UniformIntegerDistributionTest
             () -> cdf.convertFromVector(new Vector1()));
     }
     
+    /**
+     * Tests the CDF between integers for a positive support. This CDF drops
+     * the fraction of its input, which testCDFKnownValues checks, so it rounds
+     * negative ones up.
+     */
+    @Override
+    public void testCDFBetweenIntegers()
+    {
+        final UniformIntegerDistribution.CDF cdf =
+            new UniformIntegerDistribution(1, 4).getCDF();
+        assertEquals(0.0, cdf.evaluate(0.5));
+        assertEquals(0.25, cdf.evaluate(1.5));
+        assertEquals(0.75, cdf.evaluate(3.5));
+        assertEquals(1.0, cdf.evaluate(4.5));
+    }
+
     public void testMaximumLikelihoodEstimator()
     {
         UniformIntegerDistribution.MaximumLikelihoodEstimator learner =

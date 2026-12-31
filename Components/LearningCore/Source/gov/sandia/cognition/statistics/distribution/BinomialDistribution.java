@@ -459,7 +459,7 @@ public class BinomialDistribution
         public Double evaluate(
             final Number input )
         {
-            int k = input.intValue();
+            int k = (int) Math.floor(input.doubleValue());
             return evaluate( this.getN(), k, this.getP() );
         }
 

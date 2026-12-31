@@ -352,11 +352,12 @@ public class BernoulliDistribution
         public Double evaluate(
             final Number input )
         {
-            if( input.intValue() < 0 )
+            final double x = input.doubleValue();
+            if( x < 0.0 )
             {
                 return 0.0;
             }
-            else if( input.intValue() <= 0 )
+            else if( x < 1.0 )
             {
                 return 1.0-this.getP();
             }

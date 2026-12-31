@@ -37,6 +37,22 @@ public abstract class ClosedFormIntegerDistributionTestHarness
     public abstract AbstractClosedFormIntegerDistribution createInstance();
 
     /**
+     * Tests that the CDF is flat between integers and zero below the support.
+     */
+    public void testCDFBetweenIntegers()
+    {
+        final AbstractClosedFormIntegerDistribution instance =
+            this.createInstance();
+        final CumulativeDistributionFunction<Number> cdf = instance.getCDF();
+        final int min = instance.getMinSupport().intValue();
+        assertEquals(0.0, cdf.evaluate(min - 0.5));
+        for (int x = min; x < min + 5; x++)
+        {
+            assertEquals(cdf.evaluate(x), cdf.evaluate(x + 0.5));
+        }
+    }
+
+    /**
      * Test of sampleAsInt method, of class IntegerDistribution.
      */
     public void testDistributionSampleAsInt()

@@ -444,7 +444,7 @@ public class BetaBinomialDistribution
             final Number input)
         {
             return ProbabilityMassFunctionUtil.computeCumulativeValue(
-                input.intValue(),this);
+                (int) Math.floor(input.doubleValue()),this);
         }
 
         @Override

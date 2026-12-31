@@ -334,7 +334,7 @@ public class GeometricDistribution
         public Double evaluate(
             final Number input)
         {
-            final int k = input.intValue();
+            final int k = (int) Math.floor(input.doubleValue());
             if( k < 0 )
             {
                 return 0.0;
