@@ -363,6 +363,9 @@ public abstract class VectorFactory<VectorType extends Vector>
      * at the given indices. If an index is given more than once, the last value
      * for it is used. Sparse vectors don't store the zeros.
      *
+     * The indices can be in any order, but creating a sparse vector can be much
+     * faster when they are sorted.
+     *
      * @param   dimensionality
      *      The dimensionality of the vector to create.
      * @param   indices

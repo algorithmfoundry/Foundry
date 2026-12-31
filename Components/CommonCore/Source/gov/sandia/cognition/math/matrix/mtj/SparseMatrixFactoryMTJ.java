@@ -54,6 +54,22 @@ public class SparseMatrixFactoryMTJ
         return new SparseMatrix( numRows, numColumns );
     }
     
+    @Override
+    public SparseMatrix copyArray(
+        final int numRows,
+        final int numColumns,
+        final int[] rowIndices,
+        final int[] columnIndices,
+        final double[] values)
+    {
+        final SparseMatrix result = super.copyArray(
+            numRows, numColumns, rowIndices, columnIndices, values);
+
+        // Remove the zeros left where a zero replaced another value.
+        result.compact();
+        return result;
+    }
+
     /**
      * Creates a new wrapper for a sparse column MTJ matrix.
      *
