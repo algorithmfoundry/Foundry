@@ -15,10 +15,14 @@ package gov.sandia.cognition.statistics.distribution;
 
 import gov.sandia.cognition.collection.CollectionUtil;
 import gov.sandia.cognition.collection.IntegerSpan;
+import gov.sandia.cognition.math.UnivariateStatisticsUtil;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.statistics.ClosedFormIntegerDistributionTestHarness;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
+import java.util.ArrayList;
 import java.util.Arrays;
+import static org.junit.Assert.assertThrows;
 
 /**
  * JUnit tests for class BernoulliDistributionTest
@@ -196,6 +200,90 @@ public class BernoulliDistributionTest
         BernoulliDistribution.PMF d2 = new BernoulliDistribution.PMF( instance );
         assertNotSame( instance, d2 );
         assertEquals( instance.getP(), d2.getP() );
+    }
+
+    /**
+     * Test of class BernoulliDistribution.SufficientStatistic.
+     */
+    public void testSufficientStatistic()
+    {
+        final BernoulliDistribution.SufficientStatistic instance =
+            new BernoulliDistribution.SufficientStatistic();
+        assertEquals(0, instance.getCount());
+        assertEquals(0, instance.getSuccessCount());
+        assertEquals(BernoulliDistribution.DEFAULT_P, instance.getP());
+        assertEquals(BernoulliDistribution.DEFAULT_P, instance.create().getP());
+
+        // Any type of number can be used.
+        instance.update(1);
+        assertEquals(1.0, instance.getP());
+        instance.update(0.0);
+        instance.update(Arrays.asList(0L, 0));
+        assertEquals(4, instance.getCount());
+        assertEquals(1, instance.getSuccessCount());
+        assertEquals(0.25, instance.getP());
+        assertEquals(0.25, instance.create().getP());
+
+        final BernoulliDistribution target = new BernoulliDistribution(0.9);
+        instance.create(target);
+        assertEquals(0.25, target.getP());
+
+        for (final Number bad : new Number[] {-1, 2, 0.5, Double.NaN})
+        {
+            assertThrows(IllegalArgumentException.class,
+                () -> instance.update(bad));
+        }
+        assertEquals(4, instance.getCount());
+        assertEquals(1, instance.getSuccessCount());
+
+        CloneChecker.check(instance);
+    }
+
+    /**
+     * Test of method BernoulliDistribution.SufficientStatistic.update(boolean).
+     */
+    public void testSufficientStatisticUpdateBoolean()
+    {
+        final BernoulliDistribution.SufficientStatistic instance =
+            new BernoulliDistribution.SufficientStatistic();
+        instance.update(false);
+        assertEquals(1, instance.getCount());
+        assertEquals(0, instance.getSuccessCount());
+        instance.update(true);
+        assertEquals(2, instance.getCount());
+        assertEquals(1, instance.getSuccessCount());
+
+        // Boolean objects and numbers can be used together with it.
+        instance.update(Boolean.FALSE);
+        instance.update(0);
+        assertEquals(4, instance.getCount());
+        assertEquals(1, instance.getSuccessCount());
+        assertEquals(0.25, instance.getP());
+    }
+
+    /**
+     * Test of class BernoulliDistribution.IncrementalEstimator.
+     */
+    public void testIncrementalEstimator()
+    {
+        final BernoulliDistribution.IncrementalEstimator instance =
+            new BernoulliDistribution.IncrementalEstimator();
+        final double p = 0.3;
+        final ArrayList<Number> data =
+            new BernoulliDistribution(p).sample(RANDOM, 10000);
+
+        final BernoulliDistribution.SufficientStatistic result =
+            instance.createInitialLearnedObject();
+        for (final Number value : data)
+        {
+            instance.update(result, value);
+        }
+        assertEquals(p, result.getP(), 0.02);
+        assertEquals(UnivariateStatisticsUtil.computeMean(data),
+            result.create().getP(), 1e-12);
+        assertEquals(result.getP(), instance.learn(data).getP());
+
+        CloneChecker.check(instance);
     }
 
 }

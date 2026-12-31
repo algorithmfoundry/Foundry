@@ -17,7 +17,9 @@ package gov.sandia.cognition.statistics.distribution;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.statistics.ClosedFormIntegerDistributionTestHarness;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
+import java.util.ArrayList;
 import java.util.Arrays;
 import static org.junit.Assert.assertThrows;
 
@@ -290,4 +292,114 @@ public class BinomialDistributionTest
         assertEquals(-1e-20,
             new BinomialDistribution.PMF(1, 1e-20).logEvaluate(0), 1e-35);
     }
+
+    /**
+     * Test of class BinomialDistribution.SufficientStatistic.
+     */
+    public void testSufficientStatistic()
+    {
+        final BinomialDistribution.SufficientStatistic statistic =
+            new BinomialDistribution.SufficientStatistic(4);
+        assertEquals(4, statistic.getNumTrials());
+        assertEquals(0, statistic.getCount());
+        assertEquals(0, statistic.getSuccessCount());
+        assertEquals(BinomialDistribution.DEFAULT_P, statistic.getP());
+
+        // Any type of number can be used.
+        statistic.update(4);
+        assertEquals(1.0, statistic.getP());
+        statistic.update(0.0);
+        statistic.update(Arrays.asList(1L, 1));
+        assertEquals(4, statistic.getCount());
+        assertEquals(6, statistic.getSuccessCount());
+        assertEquals(6.0 / 16.0, statistic.getP());
+
+        final BinomialDistribution created = statistic.create();
+        assertEquals(4, created.getN());
+        assertEquals(6.0 / 16.0, created.getP());
+
+        final BinomialDistribution target = new BinomialDistribution(9, 0.9);
+        statistic.create(target);
+        assertEquals(4, target.getN());
+        assertEquals(6.0 / 16.0, target.getP());
+
+        for (final Number bad : new Number[] {-1, 5, 0.5, Double.NaN})
+        {
+            assertThrows(IllegalArgumentException.class,
+                () -> statistic.update(bad));
+        }
+        assertEquals(4, statistic.getCount());
+        assertEquals(6, statistic.getSuccessCount());
+        assertThrows(IllegalArgumentException.class,
+            () -> new BinomialDistribution.SufficientStatistic(0));
+
+        CloneChecker.check(statistic);
+    }
+
+    /**
+     * Test of class BinomialDistribution.IncrementalEstimator.
+     */
+    public void testIncrementalEstimator()
+    {
+        final BinomialDistribution.IncrementalEstimator instance =
+            new BinomialDistribution.IncrementalEstimator(5);
+        PropertyChecker.checkGetSet(instance::getNumTrials,
+            instance::setNumTrials, 5, Arrays.asList(2, 100),
+            Arrays.asList(0, -1));
+
+        final int numTrials = 8;
+        final double p = 0.3;
+        final BinomialDistribution.IncrementalEstimator estimator =
+            new BinomialDistribution.IncrementalEstimator(numTrials);
+        assertEquals(numTrials, estimator.getNumTrials());
+        final ArrayList<Number> data =
+            new BinomialDistribution(numTrials, p).sample(RANDOM, 10000);
+
+        final BinomialDistribution.SufficientStatistic result =
+            estimator.createInitialLearnedObject();
+        for (final Number value : data)
+        {
+            estimator.update(result, value);
+        }
+        assertEquals(p, result.getP(), 0.01);
+        assertEquals(result.getP(), estimator.learn(data).getP());
+
+        // No other probability should make the data more likely.
+        final double best =
+            logLikelihood(data, numTrials, result.getP());
+        assertTrue(best
+            > logLikelihood(data, numTrials, result.getP() - 1e-3));
+        assertTrue(best
+            > logLikelihood(data, numTrials, result.getP() + 1e-3));
+
+        CloneChecker.check(estimator);
+    }
+
+    /**
+     * Computes the log likelihood of data for a binomial distribution.
+     *
+     * @param   data
+     *      The data.
+     * @param   numTrials
+     *      The number of trials.
+     * @param   p
+     *      The probability of a positive outcome.
+     * @return
+     *      The log likelihood.
+     */
+    private static double logLikelihood(
+        final ArrayList<Number> data,
+        final int numTrials,
+        final double p)
+    {
+        final BinomialDistribution.PMF distribution =
+            new BinomialDistribution.PMF(numTrials, p);
+        double result = 0.0;
+        for (final Number value : data)
+        {
+            result += distribution.logEvaluate(value);
+        }
+        return result;
+    }
+
 }
