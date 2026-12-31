@@ -379,4 +379,70 @@ public class VectorUtil
         return null;
     }
 
+    /**
+     * Asserts that there are no NaN or infinite values in a collection of
+     * vectors, such as the data to cluster. If the assertion is violated, an
+     * IllegalArgumentException is thrown that says which example and element is
+     * the problem, counting from zero. Null examples are ignored. For
+     * input-output pairs, use DatasetUtil.assertIsAllFinite.
+     *
+     * @param   data
+     *      The vectors to check. Cannot be null.
+     * @since   4.1.0
+     */
+    public static void assertIsAllFinite(
+        final Iterable<? extends Vectorizable> data)
+    {
+        ArgumentChecker.assertIsNotNull("data", data);
+        int index = 0;
+        for (final Vectorizable example : data)
+        {
+            if (example != null)
+            {
+                // Only make the name when it is needed, since most data is
+                // good.
+                final Vector vector = example.convertToVector();
+                if (!vector.isAllFinite())
+                {
+                    ArgumentChecker.assertIsAllFinite(
+                        "data example " + index, vector);
+                }
+            }
+            index++;
+        }
+    }
+
+    /**
+     * Asserts that there are no NaN values in a collection of vectors, such as
+     * the data to cluster. Infinite values are allowed. If the assertion is
+     * violated, an IllegalArgumentException is thrown that says which example
+     * and element is the problem, counting from zero. Null examples are
+     * ignored. For input-output pairs, use DatasetUtil.assertHasNoNaN.
+     *
+     * @param   data
+     *      The vectors to check. Cannot be null.
+     * @since   4.1.0
+     */
+    public static void assertHasNoNaN(
+        final Iterable<? extends Vectorizable> data)
+    {
+        ArgumentChecker.assertIsNotNull("data", data);
+        int index = 0;
+        for (final Vectorizable example : data)
+        {
+            if (example != null)
+            {
+                // Only make the name when it is needed, since most data is
+                // good.
+                final Vector vector = example.convertToVector();
+                if (vector.hasNaN())
+                {
+                    ArgumentChecker.assertHasNoNaN(
+                        "data example " + index, vector);
+                }
+            }
+            index++;
+        }
+    }
+
 }

@@ -1063,4 +1063,139 @@ public class DatasetUtil
         return result;
     }
 
+    /**
+     * Asserts that there are no NaN or infinite values in the inputs, outputs
+     * and weights of a dataset. If the assertion is violated, an
+     * IllegalArgumentException is thrown that says which example is the
+     * problem, counting from zero.
+     * Learners don't call this themselves, so call it before learning from data
+     * that could have a bad value.
+     *
+     * Inputs and outputs are checked if they are a {@code Number} or
+     * {@code Vectorizable}, such as a vector. Others, such as categories and
+     * nulls, are ignored. To check a collection of vectors, use
+     * {@link VectorUtil#assertIsAllFinite}.
+     *
+     * @param   data
+     *      The dataset to check. Cannot be null.
+     * @since   4.1.0
+     */
+    public static void assertIsAllFinite(
+        final Iterable<? extends InputOutputPair<?, ?>> data)
+    {
+        ArgumentChecker.assertIsNotNull("data", data);
+        int index = 0;
+        for (final InputOutputPair<?, ?> example : data)
+        {
+            assertIsAllFinite(index, "input", example.getInput());
+            assertIsAllFinite(index, "output", example.getOutput());
+            assertIsAllFinite(index, "weight", getWeight(example));
+            index++;
+        }
+    }
+
+    /**
+     * Asserts that there are no NaN or infinite values in one part of an
+     * example.
+     *
+     * @param   index
+     *      The index of the example in the dataset.
+     * @param   part
+     *      The name of the part of the example.
+     * @param   value
+     *      The value of the part. Ignored if it is not a number or vector.
+     */
+    private static void assertIsAllFinite(
+        final int index,
+        final String part,
+        final Object value)
+    {
+        if (value instanceof Number)
+        {
+            final double number = ((Number) value).doubleValue();
+            if (!Double.isFinite(number))
+            {
+                throw new IllegalArgumentException("data example " + index
+                    + " " + part + " must be finite (was " + number + ").");
+            }
+        }
+        else if (value instanceof Vectorizable)
+        {
+            // Only make the name when it is needed, since most data is good.
+            final Vector vector = ((Vectorizable) value).convertToVector();
+            if (!vector.isAllFinite())
+            {
+                ArgumentChecker.assertIsAllFinite(
+                    "data example " + index + " " + part, vector);
+            }
+        }
+    }
+
+    /**
+     * Asserts that there are no NaN values in the inputs, outputs and weights
+     * of a dataset. Infinite values are allowed. If the assertion is violated,
+     * an IllegalArgumentException is thrown that says which example is the
+     * problem, counting from zero.
+     * Learners don't call this themselves, so call it before learning from data
+     * that could have a bad value.
+     *
+     * Inputs and outputs are checked if they are a {@code Number} or
+     * {@code Vectorizable}, such as a vector. Others, such as categories and
+     * nulls, are ignored. To check a collection of vectors, use
+     * {@link VectorUtil#assertHasNoNaN}.
+     *
+     * @param   data
+     *      The dataset to check. Cannot be null.
+     * @since   4.1.0
+     */
+    public static void assertHasNoNaN(
+        final Iterable<? extends InputOutputPair<?, ?>> data)
+    {
+        ArgumentChecker.assertIsNotNull("data", data);
+        int index = 0;
+        for (final InputOutputPair<?, ?> example : data)
+        {
+            assertHasNoNaN(index, "input", example.getInput());
+            assertHasNoNaN(index, "output", example.getOutput());
+            assertHasNoNaN(index, "weight", getWeight(example));
+            index++;
+        }
+    }
+
+    /**
+     * Asserts that there are no NaN values in one part of an example.
+     *
+     * @param   index
+     *      The index of the example in the dataset.
+     * @param   part
+     *      The name of the part of the example.
+     * @param   value
+     *      The value of the part. Ignored if it is not a number or vector.
+     */
+    private static void assertHasNoNaN(
+        final int index,
+        final String part,
+        final Object value)
+    {
+        if (value instanceof Number)
+        {
+            final double number = ((Number) value).doubleValue();
+            if (Double.isNaN(number))
+            {
+                throw new IllegalArgumentException("data example " + index
+                    + " " + part + " cannot be NaN.");
+            }
+        }
+        else if (value instanceof Vectorizable)
+        {
+            // Only make the name when it is needed, since most data is good.
+            final Vector vector = ((Vectorizable) value).convertToVector();
+            if (vector.hasNaN())
+            {
+                ArgumentChecker.assertHasNoNaN(
+                    "data example " + index + " " + part, vector);
+            }
+        }
+    }
+
 }

@@ -751,4 +751,126 @@ public class DatasetUtilTest
         }
     }
 
+    /**
+     * Test of assertIsAllFinite method, of class DatasetUtil.
+     */
+    public void testAssertIsAllFinite()
+    {
+        DatasetUtil.assertIsAllFinite(createDataset(0.0, 0.0, 0.0));
+        DatasetUtil.assertIsAllFinite(createDataset(
+            Double.MAX_VALUE, -Double.MAX_VALUE, 0.0));
+
+        assertNotAllFinite(
+            "data example 1 input element 2 must be finite (was NaN).",
+            createDataset(Double.NaN, 0.0, 0.0));
+        assertNotAllFinite("data example 1 output must be finite (was NaN).",
+            createDataset(0.0, Double.NaN, 0.0));
+        assertNotAllFinite(
+            "data example 1 weight must be finite (was Infinity).",
+            createDataset(0.0, 0.0, Double.POSITIVE_INFINITY));
+
+        // Vector outputs and number inputs are checked too.
+        assertNotAllFinite(
+            "data example 0 output element 1 must be finite (was -Infinity).",
+            Collections.singleton(DefaultInputOutputPair.create(
+                1.0, new Vector2(1.0, Double.NEGATIVE_INFINITY))));
+        assertNotAllFinite("data example 0 input must be finite (was NaN).",
+            Collections.singleton(DefaultInputOutputPair.create(
+                Double.NaN, true)));
+    }
+
+    /**
+     * Test of assertHasNoNaN method, of class DatasetUtil.
+     */
+    public void testAssertHasNoNaN()
+    {
+        DatasetUtil.assertHasNoNaN(createDataset(0.0, 0.0, 0.0));
+        DatasetUtil.assertHasNoNaN(createDataset(Double.POSITIVE_INFINITY,
+            Double.NEGATIVE_INFINITY, Double.POSITIVE_INFINITY));
+
+        assertHasNaN("data example 1 input element 2 cannot be NaN.",
+            createDataset(Double.NaN, 0.0, 0.0));
+        assertHasNaN("data example 1 output cannot be NaN.",
+            createDataset(0.0, Double.NaN, 0.0));
+        assertHasNaN("data example 1 weight cannot be NaN.",
+            createDataset(0.0, 0.0, Double.NaN));
+        assertHasNaN("data example 0 output element 1 cannot be NaN.",
+            Collections.singleton(DefaultInputOutputPair.create(
+                1.0, new Vector2(1.0, Double.NaN))));
+    }
+
+    /**
+     * Tests that the checks for NaN and infinity ignore inputs and outputs
+     * that aren't numbers or vectors, and allow no data, but not null data.
+     */
+    public void testAssertFiniteOtherData()
+    {
+        final List<InputOutputPair<String, Boolean>> data = Arrays.asList(
+            DefaultInputOutputPair.create("NaN", true),
+            DefaultInputOutputPair.create(null, null));
+        DatasetUtil.assertIsAllFinite(data);
+        DatasetUtil.assertHasNoNaN(data);
+        DatasetUtil.assertIsAllFinite(Collections.emptyList());
+        DatasetUtil.assertHasNoNaN(Collections.emptyList());
+        assertNotAllFinite("data cannot be null.", null);
+        assertHasNaN("data cannot be null.", null);
+    }
+
+    /**
+     * Creates a dataset where the second of its three examples has the given
+     * values.
+     *
+     * @param   inputElement
+     *      The last element of the input.
+     * @param   output
+     *      The output.
+     * @param   weight
+     *      The weight.
+     * @return
+     *      The dataset.
+     */
+    private static List<InputOutputPair<Vector, Double>> createDataset(
+        final double inputElement,
+        final double output,
+        final double weight)
+    {
+        return Arrays.asList(
+            DefaultInputOutputPair.create(new Vector3(1.0, 2.0, 3.0), 4.0),
+            DefaultWeightedInputOutputPair.create(
+                new Vector3(5.0, 0.0, inputElement), output, weight),
+            DefaultInputOutputPair.create(new Vector3(6.0, 7.0, 8.0), 9.0));
+    }
+
+    /**
+     * Asserts that assertIsAllFinite fails with the given message.
+     *
+     * @param   message
+     *      The expected message.
+     * @param   data
+     *      The dataset.
+     */
+    private static void assertNotAllFinite(
+        final String message,
+        final Iterable<? extends InputOutputPair<?, ?>> data)
+    {
+        assertEquals(message, assertThrows(IllegalArgumentException.class,
+            () -> DatasetUtil.assertIsAllFinite(data)).getMessage());
+    }
+
+    /**
+     * Asserts that assertHasNoNaN fails with the given message.
+     *
+     * @param   message
+     *      The expected message.
+     * @param   data
+     *      The dataset.
+     */
+    private static void assertHasNaN(
+        final String message,
+        final Iterable<? extends InputOutputPair<?, ?>> data)
+    {
+        assertEquals(message, assertThrows(IllegalArgumentException.class,
+            () -> DatasetUtil.assertHasNoNaN(data)).getMessage());
+    }
+
 }
