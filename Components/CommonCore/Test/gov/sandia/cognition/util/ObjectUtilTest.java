@@ -312,8 +312,13 @@ public class ObjectUtilTest
     {
         System.out.println( "inspectAPI" );
 
-        System.out.println( ObjectUtil.inspectAPI( DenseVector.class ) );
-        System.out.println( ObjectUtil.inspectAPI( AbstractVector.class ) );
+        String result = ObjectUtil.inspectAPI( DefaultPair.class );
+        String name = DefaultPair.class.getName();
+        assertTrue( result.contains( "public " + name + "()\n" ) );
+        assertTrue(
+            result.contains( "public " + name + "( Object, Object )\n" ) );
+        assertTrue( result.contains( "public Object getFirst()\n" ) );
+        assertTrue( result.contains( "public void setFirst( Object )\n" ) );
     }
 
     /**

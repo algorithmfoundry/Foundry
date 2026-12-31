@@ -16,10 +16,14 @@ package gov.sandia.cognition.statistics.distribution;
 
 import gov.sandia.cognition.collection.CollectionUtil;
 import gov.sandia.cognition.collection.IntegerSpan;
+import gov.sandia.cognition.math.UnivariateStatisticsUtil;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.statistics.ClosedFormIntegerDistributionTestHarness;
 import gov.sandia.cognition.testutil.PropertyChecker;
+import gov.sandia.cognition.util.DefaultWeightedValue;
+import gov.sandia.cognition.util.WeightedValue;
+import java.util.ArrayList;
 import java.util.Arrays;
 import static org.junit.Assert.assertThrows;
 
@@ -243,6 +247,25 @@ public class NegativeBinomialDistributionTest
         System.out.println( "Learner" );
         
         this.distributionEstimatorTest( new NegativeBinomialDistribution.MaximumLikelihoodEstimator() );
+    }
+
+    /**
+     * Tests that the weighted learner matches the mean and variance of the
+     * weighted data.
+     */
+    public void testWeightedLearner()
+    {
+        ArrayList<WeightedValue<Double>> data = new ArrayList<>();
+        data.add( DefaultWeightedValue.create( 1.0, 2.0 ) );
+        data.add( DefaultWeightedValue.create( 9.0, 1.0 ) );
+        data.add( DefaultWeightedValue.create( 3.0, 1.0 ) );
+        data.add( DefaultWeightedValue.create( 100.0, 0.0 ) );
+        NegativeBinomialDistribution result = new NegativeBinomialDistribution
+            .WeightedMaximumLikelihoodEstimator().learn( data );
+        assertEquals( 3.5, result.getMeanAsDouble(), TOLERANCE );
+        assertEquals(
+            UnivariateStatisticsUtil.computeWeightedMeanAndVariance( data )
+            .getSecond(), result.getVariance(), TOLERANCE );
     }
 
     /** Checks accuracy at the edge of the distribution. */

@@ -21,12 +21,14 @@ import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.learning.function.categorization.LinearBinaryCategorizer;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
+import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import gov.sandia.cognition.statistics.distribution.DefaultDataDistribution;
 import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import gov.sandia.cognition.util.WeightedValue;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Random;
 import junit.framework.TestCase;
 
@@ -150,7 +152,26 @@ public class IVotingCategorizerLearnerTest
      */
     public void testGetResult()
     {
-        // Tested by testLearn.
+        final IVotingCategorizerLearner<Vector, Boolean> instance =
+            new IVotingCategorizerLearner<>(
+                new Perceptron(), 2, 1.0, this.random);
+        assertNull(instance.getResult());
+
+        final List<InputOutputPair<Vector, Boolean>> data = Arrays.asList(
+            new DefaultInputOutputPair<Vector, Boolean>(
+                new Vector2(1.0, 0.0), true),
+            new DefaultInputOutputPair<Vector, Boolean>(
+                new Vector2(3.0, 0.0), false));
+        final WeightedVotingCategorizerEnsemble<Vector, Boolean, ?> first =
+            instance.learn(data);
+        assertNotNull(first);
+        assertSame(first, instance.getResult());
+
+        // Learning again makes a new result.
+        final WeightedVotingCategorizerEnsemble<Vector, Boolean, ?> second =
+            instance.learn(data);
+        assertNotSame(first, second);
+        assertSame(second, instance.getResult());
     }
 
     /**

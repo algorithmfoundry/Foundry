@@ -20,10 +20,12 @@ import gov.sandia.cognition.learning.function.distance.EuclideanDistanceSquaredM
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.Vectorizable;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.List;
 import java.util.Random;
 import junit.framework.TestCase;
 
@@ -143,6 +145,28 @@ public class AffinityPropagationTest
             assertTrue( index >= 0 );
             assertEquals( membershipCounts[index], cluster.getMembers().size() );
         }
+    }
+
+    /**
+     * Test of clone method, of class AffinityPropagation.
+     */
+    public void testClone()
+    {
+        AffinityPropagation<Vectorizable> instance = new AffinityPropagation<>(
+            EuclideanDistanceSquaredMetric.INSTANCE, 1.0, 0.5, 1);
+        CloneChecker.check(instance);
+
+        // The clone doesn't keep what was learned, but learns the same thing.
+        List<Vector2> data = Arrays.asList(new Vector2(0.0, 0.0),
+            new Vector2(0.1, 0.0), new Vector2(5.0, 5.0),
+            new Vector2(5.1, 5.0));
+        int expected = instance.learn(data).size();
+        AffinityPropagation<Vectorizable> clone = instance.clone();
+        assertNull(clone.getResult());
+        assertTrue(instance.getChangedCount() > 0);
+        assertEquals(0, clone.getChangedCount());
+        assertEquals(expected, instance.getResult().size());
+        assertEquals(expected, clone.learn(data).size());
     }
 
     /**

@@ -15,6 +15,11 @@
 package gov.sandia.cognition.graph;
 
 import gov.sandia.cognition.util.Pair;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.util.ArrayList;
 import java.util.Collection;
 import org.junit.Test;
 
@@ -144,6 +149,41 @@ public class DenseMemoryGraphTest
         graph.clear();
         assertEquals(0, graph.getNumNodes());
         assertEquals(0, graph.getNumEdges());
+    }
+
+    /**
+     * Tests that a graph is the same after it is written and read.
+     */
+    @Test
+    public void testSerialization()
+        throws Exception
+    {
+        final DenseMemoryGraph<String> graph = new DenseMemoryGraph<>();
+        graph.addNode("alone");
+        graph.addEdge("a", "b");
+        graph.addEdge("b", "c");
+        final ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        try (ObjectOutputStream out = new ObjectOutputStream(bytes))
+        {
+            out.writeObject(graph);
+        }
+        final DenseMemoryGraph<?> result;
+        try (ObjectInputStream in = new ObjectInputStream(
+            new ByteArrayInputStream(bytes.toByteArray())))
+        {
+            result = (DenseMemoryGraph<?>) in.readObject();
+        }
+
+        assertEquals(new ArrayList<>(graph.getNodes()),
+            new ArrayList<>(result.getNodes()));
+        assertEquals(graph.getNumEdges(), result.getNumEdges());
+        for (int i = 0; i < graph.getNumEdges(); i++)
+        {
+            assertEquals(graph.getEdgeEndpointIds(i).getFirst(),
+                result.getEdgeEndpointIds(i).getFirst());
+            assertEquals(graph.getEdgeEndpointIds(i).getSecond(),
+                result.getEdgeEndpointIds(i).getSecond());
+        }
     }
 
 }

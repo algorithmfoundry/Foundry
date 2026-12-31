@@ -75,6 +75,32 @@ public class CognitiveModelLiteStateTest
     }
 
     /**
+     * Tests that a copy has its own cogxels and module states.
+     */
+    public void testCopyConstructor()
+    {
+        DefaultSemanticIdentifierMap map = new DefaultSemanticIdentifierMap();
+        SemanticIdentifier a = map.addLabel(new DefaultSemanticLabel("a"));
+        CognitiveModelLiteState instance = new CognitiveModelLiteState(2);
+        instance.setInitialized(true);
+        instance.setInput(new DummyModelInput());
+        instance.getCogxels().getOrCreateCogxel(
+            a, DefaultCogxelFactory.INSTANCE);
+        instance.getModuleStatesArray()[0] = new DummyModuleState();
+
+        CognitiveModelLiteState copy = new CognitiveModelLiteState(instance);
+        assertTrue(copy.isInitialized());
+        assertSame(instance.getInput(), copy.getInput());
+        assertNotSame(instance.getCogxels(), copy.getCogxels());
+        assertEquals(1, copy.getCogxels().getNumCogxels());
+        assertEquals(2, copy.getNumModuleStates());
+        assertNotNull(copy.getModuleStatesArray()[0]);
+        assertNotSame(instance.getModuleStatesArray()[0],
+            copy.getModuleStatesArray()[0]);
+        assertNull(copy.getModuleStatesArray()[1]);
+    }
+
+    /**
      * Test of clear method, of class gov.sandia.isrc.cognition.framework.lite.CognitiveModelLiteState.
      */
     public void testClear()

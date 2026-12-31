@@ -191,7 +191,19 @@ public class DefaultStopListTest
     @Test
     public void testContains_String()
     {
-        // Tested by testAdd.
+        final DefaultStopList instance = new DefaultStopList();
+        for (final String word : TEST_WORDS)
+        {
+            assertFalse(instance.contains(word));
+        }
+
+        instance.addAll(TEST_WORDS);
+        for (final String word : TEST_WORDS)
+        {
+            assertTrue(instance.contains(word));
+            assertTrue(instance.contains(word.toUpperCase()));
+        }
+        assertFalse(instance.contains("not a stop word"));
     }
 
     /**

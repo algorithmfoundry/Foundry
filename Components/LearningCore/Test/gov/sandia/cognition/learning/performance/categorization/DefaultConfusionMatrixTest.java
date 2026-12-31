@@ -13,6 +13,8 @@
 package gov.sandia.cognition.learning.performance.categorization;
 
 import gov.sandia.cognition.learning.data.DefaultTargetEstimatePair;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.LinkedList;
 import java.util.Random;
 import gov.sandia.cognition.learning.data.TargetEstimatePair;
@@ -194,6 +196,34 @@ public class DefaultConfusionMatrixTest
         assertEquals(2.6, instance.getCount("a", null), 0.0);
         assertEquals(0.2, instance.getCount(null, "a"), 0.0);
         assertEquals(0.2, instance.getCount(null, null), 0.0);
+    }
+
+    /**
+     * Tests that the summarizer adds the matrices together.
+     */
+    @Test
+    public void testCombineSummarizer()
+    {
+        final DefaultConfusionMatrix<String> first = this.createEmptyInstance();
+        first.add("a", "a", 2.0);
+        first.add("a", "b", 1.0);
+        final DefaultConfusionMatrix<String> second =
+            this.createEmptyInstance();
+        second.add("a", "a", 3.0);
+        second.add("b", "a", 4.0);
+
+        final DefaultConfusionMatrix.CombineSummarizer<String> instance =
+            new DefaultConfusionMatrix.CombineSummarizer<String>();
+        final DefaultConfusionMatrix<String> result =
+            instance.summarize(Arrays.asList(first, second));
+        assertEquals(5.0, result.getCount("a", "a"), 0.0);
+        assertEquals(1.0, result.getCount("a", "b"), 0.0);
+        assertEquals(4.0, result.getCount("b", "a"), 0.0);
+        assertEquals(0.0, result.getCount("b", "b"), 0.0);
+        assertEquals(3.0, first.getTotalCount(), 0.0);
+
+        assertTrue(instance.summarize(
+            Collections.<DefaultConfusionMatrix<String>>emptyList()).isEmpty());
     }
 
     /**

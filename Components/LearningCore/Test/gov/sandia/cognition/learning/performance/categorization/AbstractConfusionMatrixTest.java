@@ -14,6 +14,8 @@ package gov.sandia.cognition.learning.performance.categorization;
 
 import gov.sandia.cognition.learning.performance.categorization.AbstractConfusionMatrix;
 import gov.sandia.cognition.learning.performance.categorization.DefaultConfusionMatrix;
+import gov.sandia.cognition.learning.performance.categorization.ConfusionMatrix;
+import java.util.Set;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
@@ -351,6 +353,95 @@ public class AbstractConfusionMatrixTest
         instance = this.createExampleInstance();
         assertEquals((2.0 / 4.0 + 0.0 / 1.0 + 1.0 / 2.0 + 1.0 / 3.0 + 0.0 / 6.0) / 5.0,
             instance.getAverageCategoryErrorRate(), EPSILON);
+    }
+
+    /**
+     * Tests that a matrix that doesn't keep the count for each actual category
+     * adds up the counts for it.
+     */
+    @Test
+    public void testGetActualCountDefault()
+    {
+        AbstractConfusionMatrix<String> instance =
+            new MinimalConfusionMatrix(this.createExampleInstance());
+        assertEquals(4.0, instance.getActualCount("a"), 0.0);
+        assertEquals(3.0, instance.getActualCount("d"), 0.0);
+        assertEquals(0.0, instance.getActualCount("other"), 0.0);
+        assertEquals(16.0, instance.getTotalCount(), 0.0);
+    }
+
+    /**
+     * A confusion matrix with only the methods that
+     * {@link AbstractConfusionMatrix} leaves out, passed on to another matrix.
+     */
+    private static class MinimalConfusionMatrix
+        extends AbstractConfusionMatrix<String>
+    {
+
+        /** The matrix with the counts. */
+        private final ConfusionMatrix<String> matrix;
+
+        /**
+         * Creates a new {@code MinimalConfusionMatrix}.
+         *
+         * @param   matrix
+         *      The matrix with the counts.
+         */
+        private MinimalConfusionMatrix(
+            final ConfusionMatrix<String> matrix)
+        {
+            super();
+            this.matrix = matrix;
+        }
+
+        @Override
+        public void add(
+            final String target,
+            final String estimate,
+            final double value)
+        {
+            this.matrix.add(target, estimate, value);
+        }
+
+        @Override
+        public void clear()
+        {
+            this.matrix.clear();
+        }
+
+        @Override
+        public double getCount(
+            final String target,
+            final String estimate)
+        {
+            return this.matrix.getCount(target, estimate);
+        }
+
+        @Override
+        public Set<String> getCategories()
+        {
+            return this.matrix.getCategories();
+        }
+
+        @Override
+        public Set<String> getActualCategories()
+        {
+            return this.matrix.getActualCategories();
+        }
+
+        @Override
+        public Set<String> getPredictedCategories()
+        {
+            return this.matrix.getPredictedCategories();
+        }
+
+        @Override
+        public Set<String> getPredictedCategories(
+            final String actual)
+        {
+            return this.matrix.getPredictedCategories(actual);
+        }
+
     }
 
 }

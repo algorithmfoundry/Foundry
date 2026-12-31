@@ -20,6 +20,10 @@ import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.VectorFactory;
 import gov.sandia.cognition.math.matrix.Matrix;
 import gov.sandia.cognition.math.matrix.MatrixFactory;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.text.NumberFormat;
+import java.util.Locale;
 import junit.framework.Test;
 import junit.framework.TestSuite;
 import static org.junit.Assert.assertThrows;
@@ -717,6 +721,20 @@ public class DiagonalMatrixMTJTest
         String r = instance.toString();
         assertNotNull( r );
         System.out.println( "String:\n" + r );
+    }
+
+    /**
+     * Test of toString method with a number format, of class
+     * DiagonalMatrixMTJ.
+     */
+    public void testToStringWithFormat()
+    {
+        DiagonalMatrixMTJ instance =
+            DiagonalMatrixFactoryMTJ.INSTANCE.diagonalValues(
+            new double[] { 1.0, 2.25 } );
+        NumberFormat format = new DecimalFormat( "0.0",
+            DecimalFormatSymbols.getInstance( Locale.ROOT ) );
+        assertEquals( "(2x2), diagonal: 1.0 2.2", instance.toString( format ) );
     }
 
     /**

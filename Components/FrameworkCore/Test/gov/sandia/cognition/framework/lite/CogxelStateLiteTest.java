@@ -69,6 +69,25 @@ public class CogxelStateLiteTest
     }
 
     /**
+     * Tests that a copy has its own copies of the cogxels.
+     */
+    public void testCopyConstructor()
+    {
+        DefaultSemanticIdentifierMap map = new DefaultSemanticIdentifierMap();
+        SemanticIdentifier a = map.addLabel(new DefaultSemanticLabel("a"));
+        CogxelStateLite instance = new CogxelStateLite();
+        instance.addCogxel(new DefaultCogxel(a, 2.0));
+
+        CogxelStateLite copy = new CogxelStateLite(instance);
+        assertEquals(1, copy.getNumCogxels());
+        assertNotSame(instance.getCogxel(a), copy.getCogxel(a));
+        assertEquals(2.0, copy.getCogxel(a).getActivation());
+
+        copy.getCogxel(a).setActivation(3.0);
+        assertEquals(2.0, instance.getCogxel(a).getActivation());
+    }
+
+    /**
      * Test of addCogxel method, of class gov.sandia.isrc.cognition.framework.lite.CogxelStateLite.
      */
     public void testAddCogxel()

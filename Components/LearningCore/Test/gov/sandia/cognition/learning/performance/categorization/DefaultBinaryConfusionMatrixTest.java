@@ -230,6 +230,33 @@ public class DefaultBinaryConfusionMatrixTest
     }
 
     /**
+     * Tests that the summarizer adds the matrices together.
+     */
+    @Test
+    public void testCombineSummarizer()
+    {
+        final DefaultBinaryConfusionMatrix first = this.createEmptyInstance();
+        first.add(true, true, 2.0);
+        first.add(true, false, 1.0);
+        final DefaultBinaryConfusionMatrix second = this.createEmptyInstance();
+        second.add(true, true, 3.0);
+        second.add(false, true, 4.0);
+
+        final DefaultBinaryConfusionMatrix.CombineSummarizer instance =
+            new DefaultBinaryConfusionMatrix.CombineSummarizer();
+        final DefaultBinaryConfusionMatrix result =
+            instance.summarize(Arrays.asList(first, second));
+        assertEquals(5.0, result.getCount(true, true), 0.0);
+        assertEquals(1.0, result.getCount(true, false), 0.0);
+        assertEquals(4.0, result.getCount(false, true), 0.0);
+        assertEquals(0.0, result.getCount(false, false), 0.0);
+        assertEquals(3.0, first.getTotalCount(), 0.0);
+
+        assertTrue(instance.summarize(
+            Collections.<DefaultBinaryConfusionMatrix>emptyList()).isEmpty());
+    }
+
+    /**
      * Test of clear method, of class DefaultBinaryConfusionMatrix.
      */
     @Test

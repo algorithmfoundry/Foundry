@@ -18,6 +18,7 @@ package gov.sandia.cognition.learning.algorithm.perceptron.kernel;
 import gov.sandia.cognition.learning.algorithm.perceptron.kernel.KernelAdatron;
 import gov.sandia.cognition.evaluator.Evaluator;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
+import gov.sandia.cognition.learning.function.categorization.KernelBinaryCategorizer;
 import gov.sandia.cognition.learning.function.kernel.LinearKernel;
 import gov.sandia.cognition.learning.function.kernel.PolynomialKernel;
 import gov.sandia.cognition.learning.data.InputOutputPair;
@@ -27,6 +28,7 @@ import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import junit.framework.TestCase;
 
 /**
@@ -176,7 +178,23 @@ public class KernelAdatronTest
      */
     public void testGetResult()
     {
-    // Tested by learn.
+        final KernelAdatron<Vector> instance =
+            new KernelAdatron<>(LinearKernel.getInstance());
+        assertNull(instance.getResult());
+
+        final List<InputOutputPair<Vector, Boolean>> data = Arrays.asList(
+            new DefaultInputOutputPair<Vector, Boolean>(
+                new Vector2(1.0, 0.0), true),
+            new DefaultInputOutputPair<Vector, Boolean>(
+                new Vector2(3.0, 0.0), false));
+        final KernelBinaryCategorizer<Vector, ?> first = instance.learn(data);
+        assertNotNull(first);
+        assertSame(first, instance.getResult());
+
+        // Learning again makes a new result.
+        final KernelBinaryCategorizer<Vector, ?> second = instance.learn(data);
+        assertNotSame(first, second);
+        assertSame(second, instance.getResult());
     }
 
     /**
@@ -184,7 +202,19 @@ public class KernelAdatronTest
      */
     public void testGetErrorCount()
     {
-    // Tested by learn.
+        final KernelAdatron<Vector> instance =
+            new KernelAdatron<>(LinearKernel.getInstance());
+        assertEquals(0, instance.getErrorCount());
+
+        // This is the number of errors in the last iteration only.
+        final List<InputOutputPair<Vector, Boolean>> data = Arrays.asList(
+            new DefaultInputOutputPair<Vector, Boolean>(
+                new Vector2(1.0, 0.0), true),
+            new DefaultInputOutputPair<Vector, Boolean>(
+                new Vector2(3.0, 0.0), false));
+        instance.setMaxIterations(1);
+        instance.learn(data);
+        assertEquals(2, instance.getErrorCount());
     }
 
     /**

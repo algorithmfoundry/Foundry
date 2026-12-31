@@ -21,6 +21,7 @@ import gov.sandia.cognition.math.matrix.mtj.SparseVectorFactoryMTJ;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
 import gov.sandia.cognition.testutil.AssertUtil;
+import java.util.Arrays;
 import java.util.Iterator;
 import java.util.Random;
 import junit.framework.TestCase;
@@ -567,5 +568,18 @@ public class VectorUtilTest
         assertNextNonZero(iter, 3, -1.5);
         assertNextNonZero(iter, 8, 4.0);
         assertNull(VectorUtil.nextNonZeroOrNull(iter));
+    }
+
+    /**
+     * Test of assertDimensionalitiesAllEqual method, of class VectorUtil.
+     */
+    public void testAssertDimensionalitiesAllEqual()
+    {
+        VectorUtil.assertDimensionalitiesAllEqual(null, 2);
+        VectorUtil.assertDimensionalitiesAllEqual(
+            Arrays.<Vector>asList(new Vector2(), null, new Vector2()), 2);
+        assertThrows(DimensionalityMismatchException.class,
+            () -> VectorUtil.assertDimensionalitiesAllEqual(
+                Arrays.<Vector>asList(new Vector2(), new Vector3()), 2));
     }
 }

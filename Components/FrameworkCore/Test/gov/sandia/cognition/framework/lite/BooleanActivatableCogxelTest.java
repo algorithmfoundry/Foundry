@@ -100,5 +100,23 @@ public class BooleanActivatableCogxelTest extends TestCase
                 "activated returned true when it should have returned false.", 
                 cogxel.isActivated());
     }
+
+    /**
+     * Tests that a copy has the same values and changes on its own.
+     */
+    public void testCopyConstructor()
+    {
+        BooleanActivatableCogxel instance = new BooleanActivatableCogxel(
+            new DefaultSemanticIdentifier(new DefaultSemanticLabel("a"), 0),
+            2.0, true);
+        BooleanActivatableCogxel copy = new BooleanActivatableCogxel(instance);
+        assertSame(
+            instance.getSemanticIdentifier(), copy.getSemanticIdentifier());
+        assertEquals(2.0, copy.getActivation());
+        assertTrue(copy.isActivated());
+
+        copy.setActivated(false);
+        assertTrue(instance.isActivated());
+    }
     
 }

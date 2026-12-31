@@ -14,6 +14,7 @@
 
 package gov.sandia.cognition.statistics.method;
 
+import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedList;
@@ -95,6 +96,29 @@ public class FieldConfidenceIntervalTest
         
         assertEquals( 7, fcis.size() );
         
+    }
+
+    /**
+     * Tests checking the value of a field, including a private one.
+     */
+    public void testWithinInterval()
+        throws NoSuchFieldException
+    {
+        TestClass value = new TestClass( random );
+        Field field = TestClass.class.getDeclaredField( "d1" );
+        value.d1 = 2.0;
+        FieldConfidenceInterval instance = new FieldConfidenceInterval(
+            field, new ConfidenceInterval( 2.0, 1.0, 3.0, 0.95, 10 ) );
+        assertTrue( instance.withinInterval( value ) );
+        value.d1 = 3.5;
+        assertFalse( instance.withinInterval( value ) );
+
+        // An object without the field is never within the interval.
+        assertFalse( instance.withinInterval( "other" ) );
+
+        assertTrue( instance.isMatch( field ) );
+        assertTrue( instance.isMatch( "d1" ) );
+        assertFalse( instance.isMatch( "i1" ) );
     }
     
 }

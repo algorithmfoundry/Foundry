@@ -12,6 +12,10 @@
 
 package gov.sandia.cognition.learning.experiment;
 
+import gov.sandia.cognition.learning.algorithm.baseline.ConstantLearner;
+import gov.sandia.cognition.learning.data.DefaultPartitionedDataset;
+import gov.sandia.cognition.learning.function.ConstantEvaluator;
+import java.util.List;
 import java.util.Random;
 import gov.sandia.cognition.learning.algorithm.perceptron.Perceptron;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
@@ -145,7 +149,22 @@ public class LearnerRepeatExperimentTest
     @Test
     public void testGetLearner()
     {
-        // Tested by evaluate.
+        final LearnerRepeatExperiment<InputOutputPair<Vector, Boolean>,
+            Evaluator<? super Vector, Boolean>, Double, ConfidenceInterval>
+            instance = new LearnerRepeatExperiment<>(2,
+                new MeanZeroOneErrorEvaluator<Vector, Boolean>(),
+                new StudentTConfidence.Summary(0.95));
+        assertNull(instance.getLearner());
+
+        final List<InputOutputPair<Vector, Boolean>> examples = Arrays.asList(
+            new DefaultInputOutputPair<Vector, Boolean>(new Vector2(), true),
+            new DefaultInputOutputPair<Vector, Boolean>(new Vector2(), true),
+            new DefaultInputOutputPair<Vector, Boolean>(new Vector2(), false));
+        final ConstantLearner<Evaluator<? super Vector, Boolean>> learner =
+            new ConstantLearner<>(new ConstantEvaluator<Boolean>(true));
+        instance.evaluatePerformance(
+            learner, new DefaultPartitionedDataset<>(examples, examples));
+        assertSame(learner, instance.getLearner());
     }
 
     /**
@@ -154,7 +173,24 @@ public class LearnerRepeatExperimentTest
     @Test
     public void testGetStatistics()
     {
-        // Tested by evaluate.
+        final LearnerRepeatExperiment<InputOutputPair<Vector, Boolean>,
+            Evaluator<? super Vector, Boolean>, Double, ConfidenceInterval>
+            instance = new LearnerRepeatExperiment<>(2,
+                new MeanZeroOneErrorEvaluator<Vector, Boolean>(),
+                new StudentTConfidence.Summary(0.95));
+        assertNull(instance.getStatistics());
+
+        // Always answering true is only wrong for one of the three examples.
+        final List<InputOutputPair<Vector, Boolean>> examples = Arrays.asList(
+            new DefaultInputOutputPair<Vector, Boolean>(new Vector2(), true),
+            new DefaultInputOutputPair<Vector, Boolean>(new Vector2(), true),
+            new DefaultInputOutputPair<Vector, Boolean>(new Vector2(), false));
+        final ConstantLearner<Evaluator<? super Vector, Boolean>> learner =
+            new ConstantLearner<>(new ConstantEvaluator<Boolean>(true));
+        instance.evaluatePerformance(
+            learner, new DefaultPartitionedDataset<>(examples, examples));
+        assertEquals(
+            Arrays.asList(1.0 / 3.0, 1.0 / 3.0), instance.getStatistics());
     }
 
     /**
@@ -163,7 +199,23 @@ public class LearnerRepeatExperimentTest
     @Test
     public void testGetSummary()
     {
-        // Tested by evaluate.
+        final LearnerRepeatExperiment<InputOutputPair<Vector, Boolean>,
+            Evaluator<? super Vector, Boolean>, Double, ConfidenceInterval>
+            instance = new LearnerRepeatExperiment<>(2,
+                new MeanZeroOneErrorEvaluator<Vector, Boolean>(),
+                new StudentTConfidence.Summary(0.95));
+        assertNull(instance.getSummary());
+
+        final List<InputOutputPair<Vector, Boolean>> examples = Arrays.asList(
+            new DefaultInputOutputPair<Vector, Boolean>(new Vector2(), true),
+            new DefaultInputOutputPair<Vector, Boolean>(new Vector2(), true),
+            new DefaultInputOutputPair<Vector, Boolean>(new Vector2(), false));
+        final ConstantLearner<Evaluator<? super Vector, Boolean>> learner =
+            new ConstantLearner<>(new ConstantEvaluator<Boolean>(true));
+        final ConfidenceInterval result = instance.evaluatePerformance(
+            learner, new DefaultPartitionedDataset<>(examples, examples));
+        assertSame(result, instance.getSummary());
+        assertEquals(1.0 / 3.0, result.getCentralValue(), 1e-10);
     }
 
     /**

@@ -16,6 +16,7 @@ package gov.sandia.cognition.text.term.vector.weighter;
 
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import gov.sandia.cognition.text.term.vector.weighter.global.EntropyGlobalTermWeighter;
 import gov.sandia.cognition.text.term.vector.weighter.global.GlobalTermWeighter;
@@ -68,6 +69,19 @@ public class CompositeLocalGlobalTermWeighterTest
         assertSame(globalWeighter, instance.getGlobalWeighter());
         assertSame(normalizer, instance.getNormalizer());
 
+    }
+
+    /**
+     * Test of clone method, of class CompositeLocalGlobalTermWeighter.
+     */
+    @Test
+    public void testClone()
+    {
+        CloneChecker.check(new CompositeLocalGlobalTermWeighter());
+        CloneChecker.check(new CompositeLocalGlobalTermWeighter(
+            new TermFrequencyLocalTermWeighter(),
+            new InverseDocumentFrequencyGlobalTermWeighter(),
+            new UnitTermWeightNormalizer()));
     }
 
     /**

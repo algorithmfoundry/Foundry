@@ -18,6 +18,7 @@ import gov.sandia.cognition.graph.DenseMemoryGraph;
 import gov.sandia.cognition.graph.DirectedNodeEdgeGraph;
 import gov.sandia.cognition.graph.WeightedDenseMemoryGraph;
 import gov.sandia.cognition.collection.DoubleArrayList;
+import java.util.Arrays;
 import java.util.Random;
 import java.util.Set;
 import org.junit.Test;
@@ -386,6 +387,31 @@ public class PersonalizedPageRankTest
         // The algorithm draws from the given random.
         instance.getScoresForAllNodesById(0, true);
         assertNotEquals(new Random(1).nextLong(), random.nextLong());
+    }
+
+    /**
+     * Tests that seeding with nodes is the same as with their ids, which here
+     * are in a different order.
+     */
+    @Test
+    public void testGetScoresForAllNodesList()
+    {
+        final DirectedNodeEdgeGraph<Integer> graph = new DenseMemoryGraph<>();
+        graph.addEdge(3, 2);
+        graph.addEdge(2, 1);
+        graph.addEdge(1, 0);
+        final PersonalizedPageRank<Integer> instance =
+            new PersonalizedPageRank<>(graph);
+        final DoubleArrayList expected =
+            instance.getScoresForAllNodesByIds(Arrays.asList(0, 1));
+        final DoubleArrayList result =
+            instance.getScoresForAllNodes(Arrays.asList(3, 2));
+        assertEquals(4, result.size());
+        for (int i = 0; i < 4; i++)
+        {
+            assertEquals(expected.get(i), result.get(i), 0.0);
+        }
+        assertTrue(result.get(0) > result.get(3));
     }
 
     /**

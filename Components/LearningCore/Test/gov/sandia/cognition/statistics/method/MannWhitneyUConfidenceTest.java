@@ -16,6 +16,7 @@ package gov.sandia.cognition.statistics.method;
 
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
+import gov.sandia.cognition.statistics.distribution.UnivariateGaussian;
 import gov.sandia.cognition.statistics.method.MannWhitneyUConfidence.Statistic;
 import gov.sandia.cognition.testutil.CloneChecker;
 import java.util.Arrays;
@@ -161,8 +162,17 @@ public class MannWhitneyUConfidenceTest extends TestCase
     public void testStatisticComputeU()
     {
         System.out.println("Statistic.computeU");
-        
-        System.out.println( "This is checked in testEvaluateNullHypothesis()" );
+
+        // These are the rank sums from testEvaluateNullHypothesis(). The order
+        // of the groups doesn't matter.
+        assertEquals( 7.0,
+            MannWhitneyUConfidence.Statistic.computeU( 22.0, 5, 69.0, 8 ) );
+        assertEquals( 7.0,
+            MannWhitneyUConfidence.Statistic.computeU( 69.0, 8, 22.0, 5 ) );
+
+        // All of the first group ranks below the second.
+        assertEquals( 0.0,
+            MannWhitneyUConfidence.Statistic.computeU( 3.0, 2, 12.0, 3 ) );
     }
     
     /**
@@ -171,9 +181,15 @@ public class MannWhitneyUConfidenceTest extends TestCase
     public void testStatisticComputeZ()
     {
         System.out.println("Statistic.computeZ");
-        
-        System.out.println( "This is checked in testEvaluateNullHypothesis()" );
 
+        assertEquals( -1.903005,
+            MannWhitneyUConfidence.Statistic.computeZ( 7.0, 5, 8 ), 1e-5 );
+        assertEquals( 0.0,
+            MannWhitneyUConfidence.Statistic.computeZ( 20.0, 5, 8 ) );
+
+        // The standard deviation is zero when a group is empty.
+        assertEquals( UnivariateGaussian.BIG_Z,
+            MannWhitneyUConfidence.Statistic.computeZ( 0.0, 0, 8 ) );
     }
     
     /**
@@ -182,9 +198,13 @@ public class MannWhitneyUConfidenceTest extends TestCase
     public void testStatisticComputeNullHypothesisProbability()
     {
         System.out.println("Statistic.computeNullHypothesisProbability");
-        
-        System.out.println( "This is checked in testEvaluateNullHypothesis()" );
 
+        assertEquals( 1.0, MannWhitneyUConfidence.Statistic
+            .computeNullHypothesisProbability( 0.0 ), 1e-10 );
+        assertEquals( 0.057040, MannWhitneyUConfidence.Statistic
+            .computeNullHypothesisProbability( -1.903005 ), 1e-5 );
+        assertEquals( 0.057040, MannWhitneyUConfidence.Statistic
+            .computeNullHypothesisProbability( 1.903005 ), 1e-5 );
     }
     
     /**

@@ -19,9 +19,11 @@ import gov.sandia.cognition.learning.function.categorization.VectorElementThresh
 import gov.sandia.cognition.learning.data.InputOutputPair;
 import gov.sandia.cognition.math.matrix.mtj.Vector3;
 import gov.sandia.cognition.statistics.distribution.DefaultDataDistribution;
+import gov.sandia.cognition.testutil.CloneChecker;
 import gov.sandia.cognition.testutil.PropertyChecker;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.LinkedHashMap;
 import java.util.LinkedList;
 import java.util.HashMap;
 import java.util.Map;
@@ -54,6 +56,22 @@ public class CategorizationTreeLearnerTest
             new VectorThresholdInformationGainLearner<String>();
         instance = new CategorizationTreeLearner<Vector3, String>(deciderLearner);
         assertSame(deciderLearner, instance.getDeciderLearner());
+    }
+
+    /**
+     * Test of clone method, of class CategorizationTreeLearner.
+     */
+    public void testClone()
+    {
+        Map<String, Double> priors = new LinkedHashMap<>();
+        priors.put("a", 0.25);
+        priors.put("b", 0.75);
+        CategorizationTreeLearner<Vector3, String> instance =
+            new CategorizationTreeLearner<>(
+                new VectorThresholdInformationGainLearner<String>(), 3, 4,
+                priors);
+        CloneChecker.check(instance);
+        CloneChecker.check(new CategorizationTreeLearner<Vector3, String>());
     }
     
     /**

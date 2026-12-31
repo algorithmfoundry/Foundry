@@ -15,9 +15,11 @@
 package gov.sandia.cognition.learning.experiment;
 
 import gov.sandia.cognition.evaluator.Evaluator;
+import gov.sandia.cognition.learning.algorithm.baseline.ConstantLearner;
 import gov.sandia.cognition.learning.algorithm.perceptron.Perceptron;
 import gov.sandia.cognition.learning.data.DefaultInputOutputPair;
 import gov.sandia.cognition.learning.data.InputOutputPair;
+import gov.sandia.cognition.learning.function.ConstantEvaluator;
 import gov.sandia.cognition.learning.performance.MeanZeroOneErrorEvaluator;
 import gov.sandia.cognition.math.matrix.Vector;
 import gov.sandia.cognition.math.matrix.mtj.Vector2;
@@ -25,6 +27,7 @@ import gov.sandia.cognition.statistics.method.ConfidenceInterval;
 import gov.sandia.cognition.statistics.method.StudentTConfidence;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import junit.framework.TestCase;
 
 
@@ -226,7 +229,25 @@ public class LearnerValidationExperimentTest
      */
     public void testGetStatistics()
     {
-        // Tested by evaluate.
+        final LearnerValidationExperiment<InputOutputPair<Vector, Boolean>,
+            InputOutputPair<Vector, Boolean>,
+            Evaluator<? super Vector, Boolean>,
+            Double, ConfidenceInterval>
+            instance = new LearnerValidationExperiment<>(
+                new LeaveOneOutFoldCreator<InputOutputPair<Vector, Boolean>>(),
+                new MeanZeroOneErrorEvaluator<Vector, Boolean>(),
+                new StudentTConfidence.Summary(0.95));
+        assertNull(instance.getStatistics());
+
+        // Always answering true is only wrong for the last example.
+        final List<InputOutputPair<Vector, Boolean>> examples = Arrays.asList(
+            new DefaultInputOutputPair<Vector, Boolean>(new Vector2(), true),
+            new DefaultInputOutputPair<Vector, Boolean>(new Vector2(), true),
+            new DefaultInputOutputPair<Vector, Boolean>(new Vector2(), false));
+        final ConstantLearner<Evaluator<? super Vector, Boolean>> learner =
+            new ConstantLearner<>(new ConstantEvaluator<Boolean>(true));
+        instance.evaluatePerformance(learner, examples);
+        assertEquals(Arrays.asList(0.0, 0.0, 1.0), instance.getStatistics());
     }
 
     /**
@@ -234,6 +255,25 @@ public class LearnerValidationExperimentTest
      */
     public void testGetSummary()
     {
-        // Tested by evaluate.
+        final LearnerValidationExperiment<InputOutputPair<Vector, Boolean>,
+            InputOutputPair<Vector, Boolean>,
+            Evaluator<? super Vector, Boolean>,
+            Double, ConfidenceInterval>
+            instance = new LearnerValidationExperiment<>(
+                new LeaveOneOutFoldCreator<InputOutputPair<Vector, Boolean>>(),
+                new MeanZeroOneErrorEvaluator<Vector, Boolean>(),
+                new StudentTConfidence.Summary(0.95));
+        assertNull(instance.getSummary());
+
+        final List<InputOutputPair<Vector, Boolean>> examples = Arrays.asList(
+            new DefaultInputOutputPair<Vector, Boolean>(new Vector2(), true),
+            new DefaultInputOutputPair<Vector, Boolean>(new Vector2(), true),
+            new DefaultInputOutputPair<Vector, Boolean>(new Vector2(), false));
+        final ConstantLearner<Evaluator<? super Vector, Boolean>> learner =
+            new ConstantLearner<>(new ConstantEvaluator<Boolean>(true));
+        final ConfidenceInterval result =
+            instance.evaluatePerformance(learner, examples);
+        assertSame(result, instance.getSummary());
+        assertEquals(1.0 / 3.0, result.getCentralValue(), EPSILON);
     }
 }
