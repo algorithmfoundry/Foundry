@@ -95,13 +95,22 @@ public class DefaultPair<FirstType, SecondType>
             && this.equals((Pair<FirstType, SecondType>) other);
     }
 
+    /**
+     * Determines if the other pair is of the same class and has equal values.
+     * A subclass that adds a value must also compare it.
+     *
+     * @param   other
+     *      The other pair. May be null.
+     * @return
+     *      True if the pairs are equal.
+     */
     public boolean equals(
         final Pair<FirstType, SecondType> other)
     {
-        // A pair with a weight is not equal to one without, so that the result
-        // is the same whichever pair is asked.
+        // Only compare pairs of the same kind, so that the result is the same
+        // whichever pair is asked.
         return other != null
-            && !(other instanceof WeightedPair)
+            && this.getClass() == other.getClass()
             && ObjectUtil.equalsSafe(this.getFirst(),  other.getFirst())
             && ObjectUtil.equalsSafe(this.getSecond(), other.getSecond());
     }
